@@ -1,0 +1,532 @@
+# CURB, every city in full
+
+> The rules behind each of CURB's city maps, in plain words, from each city's data on curb.guide. The posted street sign
+> always has the final word: temporary signs and holidays override everything here. Short version: https://curb.guide/llms.txt
+
+## San Francisco, California
+
+Map: https://curb.guide/. Rules and research: https://curb.guide/about. Holidays: https://curb.guide/holidays
+
+Street sweeping on a posted schedule per block side (a weekday, some or every week of the month, a 1 to 2 hour window).
+A $105 ticket. Regular sweeping stops on City holidays; about 590 blocks have a posted holiday schedule. The real ticket
+window is about 20 minutes, landing a median of about 19 minutes after the sweeper passes.
+
+## Boston, Massachusetts
+
+Map: https://curb.guide/boston. Rules page: https://curb.guide/boston/about
+
+Street cleaning on posted days per street side, plus paid and permit curbs from the City's curb data.
+
+## Berkeley, California
+
+Map: https://curb.guide/berkeley. Rules page: https://curb.guide/berkeley/about. JSON: https://curb.guide/data/berkeley/city.json
+
+Street sweeping. Each side of a residential block is swept once a month on a set day, like the 2nd Tuesday: no parking 9 AM to noon or 12:30 to 3:30 PM, as the signs say.
+
+All year · not on City holidays (swept on the next scheduled day) · $73 ticket, no tow
+
+Fine: $73. Tow: no.
+
+Berkeley Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr.'s Birthday (Mon, Jan 19, 2026); Lincoln's Birthday (Thu, Feb 12, 2026); Washington's Birthday (Mon, Feb 16, 2026); César Chávez Day (observed) (Mon, Mar 30, 2026); Malcolm X's Birthday (observed) (Mon, May 18, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Indigenous Peoples' Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Thanksgiving Holiday (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr.'s Birthday (observed) (Mon, Jan 18, 2027); Lincoln's Birthday (Fri, Feb 12, 2027); Washington's Birthday (observed) (Mon, Feb 15, 2027); César Chávez Farmworkers Day (observed) (Mon, Mar 29, 2027); Malcolm X's Birthday (observed) (Mon, May 17, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Indigenous Peoples' Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Thanksgiving Holiday (Fri, Nov 26, 2027); Christmas (observed) (Fri, Dec 24, 2027).
+
+The City's own page: https://berkeleyca.gov/city-services/streets-sidewalks-sewers-and-utilities/street-sweeping
+
+Sources:
+- Residential Street Sweeping Schedule (Public Works): three PDFs, streets A-G and numbered streets (created 2018-02-08), H-Z (created 2025-09-25) (license: not stated (City of Berkeley public document)): https://berkeleyca.gov/city-services/streets-sidewalks-sewers-and-utilities/street-sweeping
+- Street Sweep Status (Public Works GIS): street centerline with house number ranges (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/PublicWorks/PubWorks/MapServer/28
+- Addresses (City GIS portal), house number and street only, to tell the odd side (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/Public/GISportal/MapServer/0
+
+## Chicago, Illinois
+
+Map: https://curb.guide/chicago. Rules page: https://curb.guide/chicago/about. JSON: https://curb.guide/data/chicago/city.json
+
+Street sweeping. Residential streets are swept ward section by ward section on two weekdays a month, April to November, between 9 AM and 2 PM; bright orange signs go up two days before.
+
+One side is swept on each of the two days; the orange signs say which. Both days show on both sides. Season April 1 to November 20, $60 ticket. On the winter overnight ban streets, no parking 3 to 7 AM, December 1 to April 1: cars are towed.
+
+Fine: $60. Tow: sometimes.
+
+Chicago Department of Streets and Sanitation holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Dr. Martin Luther King Jr.'s Birthday (Mon, Jan 19, 2026); Lincoln's Birthday (Thu, Feb 12, 2026); Washington's Birthday (Mon, Feb 16, 2026); Pulaski Day (Mon, Mar 2, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth Day (Fri, Jun 19, 2026); Independence Day (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Columbus Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Dr. Martin Luther King Jr.'s Birthday (Mon, Jan 18, 2027); Lincoln's Birthday (Fri, Feb 12, 2027); Washington's Birthday (Mon, Feb 15, 2027); Pulaski Day (Mon, Mar 1, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth Day (Fri, Jun 18, 2027); Independence Day (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Columbus Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (Fri, Dec 24, 2027).
+
+The City's own page: https://www.chicago.gov/city/en/depts/streets/provdrs/streets_san/svcs/street_sweeping2026.html
+
+Sources:
+- Street Sweeping Zones - 2026 (Streets and Sanitation) (license: City of Chicago Data Portal terms of use): https://data.cityofchicago.org/d/2r7q-emq3
+- Street Sweeping Schedule - 2026 (Streets and Sanitation) (license: City of Chicago Data Portal terms of use): https://data.cityofchicago.org/d/u5ai-3efk
+- Street Center Lines (license: City of Chicago Data Portal terms of use): https://data.cityofchicago.org/d/6imu-meau
+- Winter Overnight Parking Restrictions (Streets and Sanitation) (license: City of Chicago Data Portal terms of use): https://data.cityofchicago.org/d/mcad-r2g5
+- Boundaries - Community Areas (license: City of Chicago Data Portal terms of use): https://data.cityofchicago.org/d/igwz-8jzy
+
+## Denver, Colorado
+
+Map: https://curb.guide/denver. Rules page: https://curb.guide/denver/about. JSON: https://curb.guide/data/denver/city.json
+
+Street sweeping. Posted blocks are swept once a month, April to November: each side on its own week and weekday (the 2nd Tuesday, say), 8 AM to 5 PM. Some downtown streets are swept overnight, 2 to 6 AM.
+
+Day sweeps skip City holidays. A $50 ticket, and the car may be relocated for a $100 fee.
+
+Fine: $50. Tow: sometimes.
+
+Denver Department of Transportation and Infrastructure (DOTI) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Cesar Chavez Day ("Sí, Se Puede" Day) (Mon, Mar 30, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Indigenous Peoples' Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Cesar Chavez Day ("Sí, Se Puede" Day) (Mon, Mar 29, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Indigenous Peoples' Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://www.denvergov.org/Online-Services-Hub/Street-Sweeping-Schedules
+
+Sources:
+- Street Centerline (ODC_TRANS_STREET_L) (license: CC BY 3.0 (City of Denver Open Data Catalog)): https://opendata-geospatialdenver.hub.arcgis.com/
+- Street Sweep Schedule areas (ODC_ADMN_STREETSWEEPSCHEDULE_A) (license: CC BY 3.0 (City of Denver Open Data Catalog)): https://opendata-geospatialdenver.hub.arcgis.com/
+- Sign inventory, December 2025 export (Signs_12022025) (license: not stated): https://opendata-geospatialdenver.hub.arcgis.com/
+- Statistical Neighborhoods (ODC_ADMN_NEIGHBORHOOD_A) (license: CC BY 3.0 (City of Denver Open Data Catalog)): https://opendata-geospatialdenver.hub.arcgis.com/
+
+## Glendale, California
+
+Map: https://curb.guide/glendale. Rules page: https://curb.guide/glendale/about. JSON: https://curb.guide/data/glendale/city.json
+
+Street sweeping. Where street sweeping signs are posted, no parking on the day and hours on the sign, every week; the two sides of a street often have different days.
+
+All year · not on the 9 sweeping holidays · a ticket where signs are posted, no tow
+
+Fine: not published. Tow: no.
+
+City of Glendale Public Works, Integrated Waste Management holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Presidents' Day (Mon, Feb 16, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Presidents' Day (Mon, Feb 15, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (Sat, Jun 19, 2027); Independence Day (Sun, Jul 4, 2027); Labor Day (Mon, Sep 6, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://glendalerecycles.com/street-sweeping/
+
+Sources:
+- Street Sweeping routes (Public Works) (license: not stated): https://gismap.glendaleca.gov/arcgis/rest/services/PW/StreetSweeping/MapServer/0
+- Streets (from LA County CAMS, edited by the City) (license: not stated): https://gismap.glendaleca.gov/arcgis/rest/services/Common/Streets/FeatureServer/0
+- Neighborhood Zones (license: not stated): https://gismap.glendaleca.gov/arcgis/rest/services/Common/NeighborhoodZones/FeatureServer/1
+
+## Hoboken, New Jersey
+
+Map: https://curb.guide/hoboken. Rules page: https://curb.guide/hoboken/about. JSON: https://curb.guide/data/hoboken/city.json
+
+Alternate side parking. Alternate side parking for street cleaning, all year: no parking on one side of the street during its posted hour each week (on Washington St, every weekday morning).
+
+A $50 ticket. Towing only where a Tow Away Zone sign is posted. Suspended on City holidays and some storm days.
+
+Fine: $50. Tow: sometimes.
+
+Hoboken Parking Utility holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Birthday (Mon, Jan 19, 2026); Presidents Day (Mon, Feb 16, 2026); Good Friday (Fri, Apr 3, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Columbus Day (Mon, Oct 12, 2026); Election Day (Tue, Nov 3, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Floating Holiday (Thu, Dec 24, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Birthday (Mon, Jan 18, 2027); Presidents Day (Mon, Feb 15, 2027); Good Friday (Fri, Mar 26, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Columbus Day (Mon, Oct 11, 2027); Election Day (Tue, Nov 2, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027).
+
+The City's own page: https://www.hobokennj.gov/resources/street-cleaning-schedule
+
+Sources:
+- Hoboken Code § 190-28, Alternate parking locations (the schedule) (license: Municipal code (public law), transcribed): https://ecode360.com/15236904
+- Hoboken Streets (City of Hoboken GIS): street lines, and an older copy of the schedule for the comparison (license: No license stated (public City of Hoboken layer)): https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Hoboken_Streets/FeatureServer/0
+- Street Cleaning Schedule (City of Hoboken), compared only (license: City web page): https://www.hobokennj.gov/resources/street-cleaning-schedule
+
+## Lodi, New Jersey
+
+Map: https://curb.guide/lodi. Rules page: https://curb.guide/lodi/about. JSON: https://curb.guide/data/lodi/city.json
+
+Street sweeping. No parking on the side of the street the Borough's schedule names during its street sweeping hours: one day a week, 9 AM to 3 PM.
+
+Each side has its own day, and the sign on your side wins. A fine of up to $50. The Code calls the schedule off when the Borough's sweepers are not running.
+
+Fine: up to $50. Tow: no.
+
+The City's own page: https://ecode360.com/13641874
+
+Sources:
+- Code of the Borough of Lodi, Chapter 560, § 560-38, Schedule II: No Parking Certain Hours (streets, sides, days and hours) (license: Municipal code (public law), transcribed): https://ecode360.com/13641874
+- Road Centerlines of NJ, NG9-1-1 (NJ Office of GIS; block lines, names, address ranges) (license: NJOGIS conditions of use (njgin, "as is"); acknowledgement of NJOGIS requested): https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/ArcGIS/rest/services/Tran_road/FeatureServer/0
+
+## Los Angeles, California
+
+Map: https://curb.guide/los-angeles. Rules page: https://curb.guide/los-angeles/about. JSON: https://curb.guide/data/los-angeles/city.json
+
+Street sweeping. Posted streets are swept every other week, on the 1st and 3rd or the 2nd and 4th time that weekday comes in the month: one side of the street on one day, the other side on another, during the hours on the sign.
+
+All year. No sweeping on City holidays, and no make-up day. $73 ticket, no tow.
+
+Fine: $73. Tow: no.
+
+StreetsLA (Bureau of Street Services) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); César Chávez Day (Mon, Mar 30, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Indigenous Peoples' Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); César Chávez Day (Mon, Mar 29, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Indigenous Peoples' Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://streets.lacity.gov/services/street-sweeping
+
+Sources:
+- Posted Street Sweeping Routes (StreetsLA) (license: not stated): https://services1.arcgis.com/PTh9WC0Sf2WS7AAq/arcgis/rest/services/Posted_Street_Sweeping_Routes_Update/FeatureServer/0
+- Streets (Centerline) (Bureau of Engineering, LA GeoHub) (license: not stated): https://maps.lacity.org/lahub/rest/services/Street_Information/MapServer/36
+- Parking Citations (LADOT, Los Angeles Open Data) (license: CC0 1.0): https://data.lacity.org/Transportation/Parking-Citations/4f5p-udkv
+- Street Sweeping 2026 Biweekly Schedule (StreetsLA) (license: City web page): https://streets.lacity.gov/sites/default/files/2025-12/Sweeping2026.pdf
+- Neighborhood Councils (Certified) (LA GeoHub) (license: not stated): https://maps.lacity.org/lahub/rest/services/Boundaries/MapServer/18
+
+## Madison, Wisconsin
+
+Map: https://curb.guide/madison. Rules page: https://curb.guide/madison/about. JSON: https://curb.guide/data/madison/city.json
+
+Street sweeping. Posted street sweeping (Clean Streets Clean Lakes), one weekday morning or midday a week per side; and from November 15 to March 15, 1 to 7 AM, park on the odd-numbered side on odd dates and the even side on even dates, outside the Snow Emergency Zone.
+
+Sweeping signs: a $35 ticket. Winter alternate side: $20, $60 in a declared snow emergency, and the car can be towed ($115). Last winter the City enforced it from its first plowing and paused it in dry spells.
+
+Fine: $35. Tow: sometimes.
+
+City of Madison Parking Utility and Streets Division holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (Sat, Jun 19, 2027); Independence Day (Sun, Jul 4, 2027); Labor Day (Mon, Sep 6, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.cityofmadison.com/streets/street-maintenance/clean-streets-clean-lakes
+
+Sources:
+- Street Sweeping Restrictions (Parking Utility, Clean Streets Clean Lakes) (license: City of Madison Data Policy (MGO 3.72: no use restrictions)): https://data-cityofmadison.opendata.arcgis.com/
+- Pavement Centerlines (City Engineering) (license: City of Madison Data Policy (MGO 3.72: no use restrictions)): https://data-cityofmadison.opendata.arcgis.com/
+- Neighborhood Associations (license: City of Madison Data Policy (MGO 3.72: no use restrictions)): https://data-cityofmadison.opendata.arcgis.com/
+- Snow Emergency Zone map (City of Madison) (license: City page): https://www.cityofmadison.com/live-work/winter/parking/declared-snow-emergencies
+- Winter parking rules, MGO 12.1335 (license: facts): https://www.cityofmadison.com/live-work/winter/parking
+
+## Milwaukee, Wisconsin
+
+Map: https://curb.guide/milwaukee. Rules page: https://curb.guide/milwaukee/about. JSON: https://curb.guide/data/milwaukee/city.json
+
+Night parking. Night parking needs a City permit. With one, park on the side with even house numbers on nights with an even date (the date before midnight) and on the odd side on odd dates, 2 to 6 AM. Most streets alternate all year; from December 1 to March 1 through highways and bus routes have no night parking on either side.
+
+Wrong side: a $30 ticket ($25 with no night permit, $35 on a through highway or bus route in winter). Sunday mornings and the mornings of and after seven holidays are free. In a declared snow emergency the hours are 10 PM to 6 AM, tickets are $50 to $150, and cars can be towed.
+
+Fine: $30. Tow: sometimes.
+
+City of Milwaukee Department of Public Works, Parking Services holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); New Year's Day, the morning after (Fri, Jan 2, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Martin Luther King Jr. Day, the morning after (Tue, Jan 20, 2026); Memorial Day (Mon, May 25, 2026); Memorial Day, the morning after (Tue, May 26, 2026); Independence Day (Sat, Jul 4, 2026); Independence Day, the morning after (Sun, Jul 5, 2026); Labor Day (Mon, Sep 7, 2026); Labor Day, the morning after (Tue, Sep 8, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Thanksgiving Day, the morning after (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); Christmas Day, the morning after (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); New Year's Day, the morning after (Sat, Jan 2, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Martin Luther King Jr. Day, the morning after (Tue, Jan 19, 2027); Memorial Day (Mon, May 31, 2027); Memorial Day, the morning after (Tue, Jun 1, 2027); Independence Day (Sun, Jul 4, 2027); Independence Day, the morning after (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Labor Day, the morning after (Tue, Sep 7, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Thanksgiving Day, the morning after (Fri, Nov 26, 2027); Christmas Day (Sat, Dec 25, 2027); Christmas Day, the morning after (Sun, Dec 26, 2027).
+
+The City's own page: https://city.milwaukee.gov/Parking/ParkingRegulations
+
+Sources:
+- Centerline - City Streets (City of Milwaukee ITMD) (license: Creative Commons Attribution): https://data.milwaukee.gov/dataset/streets
+- Exception Streets map: TwoSidedParking and noNightParkingD1M1 (DPW) (license: public City map (no license stated)): https://www.arcgis.com/home/item.html?id=6695832372454e918e0bb871959e85c9
+- Neighborhoods (City of Milwaukee) (license: public City map service): https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/AGO/neighborhoods/MapServer
+- Parking Regulations (night parking, alternate side, winter) (license: facts): https://city.milwaukee.gov/Parking/ParkingRegulations
+- Milwaukee Code of Ordinances, ch. 101 (101-26, 101-27) (license: facts): https://city.milwaukee.gov/ImageLibrary/Groups/ccClerk/Ordinances/Volume-1/CH101.pdf
+
+## Montréal, Quebec
+
+Map: https://curb.guide/montreal. Rules page: https://curb.guide/montreal/about. JSON: https://curb.guide/data/montreal/city.json
+
+Street cleaning. Each side of the street has its own street cleaning time on the signs: no parking for a few hours, usually one day a week, from April 1 to December 1 in most boroughs.
+
+Signs give exact dates, April 1 to December 1 in most boroughs; the map moves each date to the nearest first of a month (December 1 is left out, March 15 starts March 1, November 15 ends October 31). Also on holidays. A ticket, sometimes a tow.
+
+Fine: not published. Tow: sometimes.
+
+Ville de Montréal (boroughs) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); National Patriots' Day (Mon, May 18, 2026); Fête nationale du Québec (Wed, Jun 24, 2026); Canada Day (Wed, Jul 1, 2026); Labour Day (Mon, Sep 7, 2026); Thanksgiving (Mon, Oct 12, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); National Patriots' Day (Mon, May 24, 2027); Fête nationale du Québec (Thu, Jun 24, 2027); Canada Day (Thu, Jul 1, 2027); Labour Day (Mon, Sep 6, 2027); Thanksgiving (Mon, Oct 11, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://montreal.ca/en/how-to/find-out-when-parking-prohibited-street-maintenance
+
+Sources:
+- Signalisation (stationnement sur rue), Ville de Montréal (license: CC BY 4.0): https://donnees.montreal.ca/dataset/stationnement-sur-rue-signalisation-courant
+- Géobase double: côtés de rue du réseau routier, Ville de Montréal (license: CC BY 4.0): https://donnees.montreal.ca/dataset/geobase-double
+- Géobase: réseau routier, Ville de Montréal (license: CC BY 4.0): https://donnees.montreal.ca/dataset/geobase
+- Remorquages de véhicules gênants, Ville de Montréal (cross-check only) (license: CC BY 4.0): https://donnees.montreal.ca/dataset/remorquages-de-vehicules-genants
+
+## New York City, New York
+
+Map: https://curb.guide/new-york. Rules page: https://curb.guide/new-york/about. JSON: https://curb.guide/data/new-york/city.json
+
+Alternate side parking. Alternate side parking: no parking on the side of the street and at the hours the broom sign shows, Monday to Saturday, all year, so the sweeper can pass.
+
+All year, Monday to Saturday. A $65 ticket, no tow. No ASP on the City's suspension days (holidays, and some snow days).
+
+Fine: $65. Tow: no.
+
+NYC Department of Sanitation (the brooms) and NYC DOT (the signs) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Three Kings' Day (Tue, Jan 6, 2026); Martin Luther King Jr.'s Birthday (Mon, Jan 19, 2026); Lincoln's Birthday (Thu, Feb 12, 2026); Lunar New Year's Eve and Washington's Birthday (Presidents Day) (Mon, Feb 16, 2026); Lunar New Year (Tue, Feb 17, 2026); Losar (Tibetan New Year) and Ash Wednesday (Wed, Feb 18, 2026); Purim (Tue, Mar 3, 2026); Idul-Fitr (Eid Al-Fitr) (Fri, Mar 20, 2026); Idul-Fitr (Eid Al-Fitr) (Sat, Mar 21, 2026); Passover and Holy Thursday (Thu, Apr 2, 2026); Passover and Good Friday (Fri, Apr 3, 2026); Passover (seventh and eighth days) (Wed, Apr 8, 2026); Orthodox Holy Thursday and Passover (seventh and eighth days) (Thu, Apr 9, 2026); Orthodox Good Friday (Fri, Apr 10, 2026); Solemnity of the Ascension (Thu, May 14, 2026); Shavuoth (Fri, May 22, 2026); Shavuoth (Sat, May 23, 2026); Memorial Day (Mon, May 25, 2026); Idul-Adha (Eid Al-Adha) (Wed, May 27, 2026); Idul-Adha (Eid Al-Adha) (Thu, May 28, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (Fri, Jul 3, 2026); Independence Day (Sat, Jul 4, 2026); Tisha B'Av (Thu, Jul 23, 2026); Feast of the Assumption (Sat, Aug 15, 2026); Labor Day (Mon, Sep 7, 2026); Rosh Hashanah (Sat, Sep 12, 2026); Rosh Hashanah (Sun, Sep 13, 2026); Yom Kippur (Mon, Sep 21, 2026); Succoth (Sat, Sep 26, 2026); Succoth (Sun, Sep 27, 2026); Shemini Atzereth (Sat, Oct 3, 2026); Simchas Torah (Sun, Oct 4, 2026); Columbus Day (Mon, Oct 12, 2026); All Saints' Day (Sun, Nov 1, 2026); Election Day (Tue, Nov 3, 2026); Diwali (Sun, Nov 8, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026).
+
+The City's own page: https://www.nyc.gov/html/dot/html/motorist/alternate-side-parking.shtml
+
+Sources:
+- Parking Regulation Locations and Signs (NYC DOT) (license: NYC Open Data Terms of Use): https://data.cityofnewyork.us/d/nfid-uabd
+- Centerline, CSCL (NYC Office of Technology and Innovation) (license: NYC Open Data Terms of Use): https://data.cityofnewyork.us/d/inkn-q76z
+- 2020 Neighborhood Tabulation Areas (NYC Department of City Planning) (license: NYC Open Data Terms of Use): https://data.cityofnewyork.us/d/9nt8-h7nd
+- Alternate Side Parking suspension calendar (NYC DOT) (license: NYC.gov terms of use): https://www.nyc.gov/html/dot/html/motorist/alternate-side-parking.shtml
+
+## Norfolk, Virginia
+
+Map: https://curb.guide/norfolk. Rules page: https://curb.guide/norfolk/about. JSON: https://curb.guide/data/norfolk/city.json
+
+Street sweeping. Streets with regulatory street sweeping signs are swept on the same day each month, like the second Tuesday: no parking during the hours on the sign.
+
+All year. $60 ticket, and the car can be towed. No sweeping on City holidays, and a missed signed sweep is not made up.
+
+Fine: $60. Tow: sometimes.
+
+Norfolk Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King's Birthday (Mon, Jan 19, 2026); Washington's Birthday (Mon, Feb 16, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Election Day (Tue, Nov 3, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Eve (Thu, Dec 24, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King's Birthday (Mon, Jan 18, 2027); Washington's Birthday (Mon, Feb 15, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Election Day (Tue, Nov 2, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Eve (observed) (Thu, Dec 23, 2027); Christmas Day (observed) (Fri, Dec 24, 2027).
+
+The City's own page: https://www.norfolk.gov/2658/Street-Sweeping
+
+Sources:
+- Street Sweeping Schedule (Public Works) (license: not stated (City of Norfolk Open Data)): https://data.norfolk.gov/d/pic8-i2xr
+- Street Centerline (Public Works, Division of Surveys) (license: not stated (City of Norfolk GIS)): https://gisshare.norfolk.gov/pubserver/rest/services/OpenData/Public_Works/FeatureServer/1
+- Planning Districts (Planning and Community Development) (license: not stated (City of Norfolk GIS)): https://gisshare.norfolk.gov/pubserver/rest/services/OpenData/Planning/FeatureServer/2
+- Parking Citations (street cleaning tickets, time and street only) (license: not stated (City of Norfolk Open Data)): https://data.norfolk.gov/d/ei2q-6g8n
+
+## Oakland, California
+
+Map: https://curb.guide/oakland. Rules page: https://curb.guide/oakland/about. JSON: https://curb.guide/data/oakland/city.json
+
+Street sweeping. Each side of the street has its own posted sweeping day, one for the odd house numbers and one for the even, most often the 1st and 3rd or the 2nd and 4th time that weekday comes in the month; main streets are swept at night.
+
+All year. A $72 ticket, no tow. No sweeping on City holidays.
+
+Fine: $72. Tow: no.
+
+Oakland Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents Day (Mon, Feb 16, 2026); Farmworkers Day (Tue, Mar 31, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (Observed) (Fri, Jul 3, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); California Admission Day (Wed, Sep 9, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Day After Thanksgiving (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents Day (Mon, Feb 15, 2027); Farmworkers Day (Wed, Mar 31, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (Observed) (Fri, Jun 18, 2027); Juneteenth (Sat, Jun 19, 2027); Independence Day (Sun, Jul 4, 2027); Independence Day (Observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); California Admission Day (Thu, Sep 9, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Day After Thanksgiving (Fri, Nov 26, 2027); Christmas Day (Observed) (Fri, Dec 24, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.oaklandca.gov/Public-Safety-Streets/Streets/Street-Sweeping
+
+Sources:
+- Street Sweeping Routes (Oakland Public Works) (license: not stated): https://www.oaklandca.gov/Public-Safety-Streets/Streets/Street-Sweeping/Map-Your-Streets-Sweeping
+- OaklandDayRouteSweepingSegments (Public Works, daytime routes as of Feb 2024) (license: not stated): https://services.arcgis.com/9tC74aDHuml0x5Yz/arcgis/rest/services/OaklandDayRouteSweepingSegments/FeatureServer/0
+- Citation Data Portal (OakDOT), violation 10.28.240 (license: not stated): https://data.oaklandca.gov/d/58em-y96b
+- Neighborhoods (City of Oakland) (license: not stated): https://data.oaklandca.gov/d/sb4q-6bkc
+- Oakland Addresses as of December 2022, revised view (City GIS) (license: not stated): https://services.arcgis.com/9tC74aDHuml0x5Yz/arcgis/rest/services/Oakland_Addresses_as_of_December_2022_revised_view/FeatureServer/0
+- Street Sweeping page (holidays) (license: City web page): https://www.oaklandca.gov/Public-Safety-Streets/Streets/Street-Sweeping
+
+## Paterson, New Jersey
+
+Map: https://curb.guide/paterson. Rules page: https://curb.guide/paterson/about. JSON: https://curb.guide/data/paterson/city.json
+
+Street cleaning. No parking on your block during its posted street cleaning hours: most routes twice a week, 8 AM to noon or 1 to 3:30 PM, and downtown daily 6 to 8 AM.
+
+On two-day routes each side is swept on one of the two days; the sign says which · $50 ticket plus $30 court costs, and the car can be towed
+
+Fine: $50. Tow: yes.
+
+Paterson Department of Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Good Friday (Fri, Apr 3, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Columbus Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Eve (Thu, Dec 24, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Good Friday (Fri, Mar 26, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Columbus Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://www.arcgis.com/apps/mapviewer/index.html?webmap=59a6a355c8384b9da3f0d9afee8f61ae
+
+Sources:
+- Street Sweeping Map (City of Paterson; routes, days and hours) (license: Public layer, no license stated; the City asks users of its open data to cite the City of Paterson Open Data Portal): https://services7.arcgis.com/24MTNeTGsw9FVZm6/arcgis/rest/services/City_of_Paterson_Street_Sweeping_Map_WFL1/FeatureServer/0
+- Road Centerlines of NJ, NG9-1-1 (NJ Office of GIS; block lines, names, address ranges) (license: NJOGIS conditions of use (njgin, "as is"); acknowledgement of NJOGIS requested): https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/ArcGIS/rest/services/Tran_road/FeatureServer/0
+- Ward boundaries (City of Paterson) (license: Public layer, no license stated): https://services7.arcgis.com/24MTNeTGsw9FVZm6/arcgis/rest/services/Paterson_Ward_Lookup_Map/FeatureServer/0
+
+## Philadelphia, Pennsylvania
+
+Map: https://curb.guide/philadelphia. Rules page: https://curb.guide/philadelphia/about. JSON: https://curb.guide/data/philadelphia/city.json
+
+Street cleaning. Mechanical street cleaning, April 6 to October 29, Monday to Thursday: on signed blocks, no parking during the posted two hour window (9 to 11 AM, 11 AM to 1 PM, or 1 to 3 PM).
+
+Signs are posted on select blocks only. A $31 ticket, no tow. No cleaning on City holidays.
+
+Fine: $31. Tow: no.
+
+Philadelphia Department of Sanitation holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King, Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Good Friday (Fri, Apr 3, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); Columbus Day/Indigenous Peoples' Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving (Thu, Nov 26, 2026); Thanksgiving Friday (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King, Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Good Friday (Fri, Mar 26, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (Sat, Jun 19, 2027); Independence Day (Sun, Jul 4, 2027); Labor Day (Mon, Sep 6, 2027); Columbus Day/Indigenous Peoples' Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving (Thu, Nov 25, 2027); Thanksgiving Friday (Fri, Nov 26, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.phila.gov/programs/mechanical-street-cleaning/cleaning-schedule/
+
+Sources:
+- SweepPHL Route Locations (Streets Department, Mechanical Broom Routes) (license: No license stated (a public City of Philadelphia layer, not in the OpenDataPhilly catalog)): https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Broom_Routes_SweepPHL/FeatureServer/0
+- Street Centerline (OpenDataPhilly), node ids and street names only, for cross streets (license: City of Philadelphia open data terms (OpenDataPhilly)): https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Street_Centerline/FeatureServer/0
+
+## Pittsburgh, Pennsylvania
+
+Map: https://curb.guide/pittsburgh. Rules page: https://curb.guide/pittsburgh/about. JSON: https://curb.guide/data/pittsburgh/city.json
+
+Street cleaning. Posted street cleaning once a month on each side, April 1 to November 30: no parking on the side's signed day (for example the 2nd Monday), from 8 AM to about 2:30 PM.
+
+A $30 ticket, mailed after a Parking Authority camera car records the plate. A City holiday cancels that day's cleaning until the next signed day.
+
+Fine: $30. Tow: no.
+
+Pittsburgh Department of Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Good Friday (Fri, Apr 3, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Good Friday (Fri, Mar 26, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027).
+
+The City's own page: https://www.pittsburghpa.gov/Resident-Services/Road-Maintenance/Street-Maintenance/Street-Sweeping
+
+Sources:
+- Pittsburgh Street Centerline (Public Works; sweep_left and sweep_right) (license: Creative Commons CCZero (WPRDC)): https://data.wprdc.org/dataset/pittsburgh-street-centerlines
+- Neighborhoods (City of Pittsburgh), names only (license: City of Pittsburgh GIS data, provided as is (no license named)): https://services1.arcgis.com/YZCmUqbcsUpOKfj7/arcgis/rest/services/PGHWebNeighborhoods/FeatureServer/0
+
+## Riverside, California
+
+Map: https://curb.guide/riverside. Rules page: https://curb.guide/riverside/about. JSON: https://curb.guide/data/riverside/city.json
+
+Street sweeping. No parking on your street's posted sweeping day, the 1st & 3rd or 2nd & 4th Tuesday, Wednesday, Thursday or Friday of the month, 7:30 to 11:30 AM or 11:30 AM to 3:30 PM.
+
+All year · no sweeping on City holidays or a 5th week, and no make-up day · $46 ticket, no tow
+
+Fine: $46. Tow: no.
+
+Riverside Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); César Chávez Day (Tue, Mar 31, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Columbus Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); César Chávez Day (Wed, Mar 31, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Columbus Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://riversideca.gov/publicworks/streets/street-sweeping/street-sweeping-program
+
+Sources:
+- Street Sweeping Zones (City of Riverside Public Works, open data) (license: City of Riverside Open Data (no license stated)): https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/Street_Sweeping_Zones/FeatureServer/0
+- Street Sweeping Schedule map (City of Riverside; the week pair of each route, read by hand) (license: City document): https://riversideca.gov/publicworks/sites/riversideca.gov.publicworks/files/Street%20Sweeping%20Schedule.pdf
+- Streets (Riverside County TLMA GIS; block lines, names, address ranges) (license: Riverside County GIS open data, public use): https://gis.countyofriverside.us/arcgis_Mapping/rest/services/OpenData/Transportation/MapServer/0
+- Street Centerlines (City of Riverside; only to drop private streets) (license: City of Riverside Open Data (no license stated)): https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/Riverside_Street_Centerline/FeatureServer/0
+- Neighborhoods (City of Riverside) (license: City of Riverside Open Data (no license stated)): https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/RiversideNeighborhoods/FeatureServer/0
+
+## Sacramento, California
+
+Map: https://curb.guide/sacramento. Rules page: https://curb.guide/sacramento/about. JSON: https://curb.guide/data/sacramento/city.json
+
+Street sweeping. In parts of Downtown and Midtown, signs say no parking 8 AM to noon for City services: Monday on the south side of lettered streets, Tuesday the north side, Wednesday the west side of numbered streets, Thursday the east side; every week on blocks with weekly garbage pickup, the first week of the month on the others.
+
+All year, holidays included · $72.50 ticket
+
+Fine: $72.50. Tow: yes.
+
+City of Sacramento Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Cesar Chavez Day (Tue, Mar 31, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Thanksgiving (observed) (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Cesar Chavez Day (Wed, Mar 31, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Thanksgiving (observed) (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://www.cityofsacramento.gov/public-works/recycling-solid-waste/Collectionservices/StreetSweeping
+
+Sources:
+- City of Sacramento On-street Parking Data (Public Works) (license: not stated (City open data)): https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/ONSTREETPARKING/FeatureServer/0
+- Sacramento County Street Centerlines (license: not stated (County GIS)): https://mapservices.gis.saccounty.net/arcgis/rest/services/BASE_MAP_LABELS/MapServer/7
+- Streetsweep Sign Inventory (City of Sacramento, 2018) (license: not stated (City open data)): https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/StreetServicesSignInventory_VW/FeatureServer/0
+- City of Sacramento Neighborhoods (license: not stated (City open data)): https://services5.arcgis.com/54falWtcpty3V47Z/arcgis/rest/services/Neighborhoods/FeatureServer/0
+
+## Saint Paul, Minnesota
+
+Map: https://curb.guide/saint-paul. Rules page: https://curb.guide/saint-paul/about. JSON: https://curb.guide/data/saint-paul/city.json
+
+Street sweeping. During the fall sweep, temporary No Parking signs go up 24 to 48 hours ahead: no parking 8 AM to 6 PM on the block's sweep date.
+
+Fall sweep Oct 19 to Nov 18, 2026, one day per block; the City can move a date for weather. Parked cars can be ticketed and towed.
+
+Fine: not published. Tow: yes.
+
+Saint Paul Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://www.stpaul.gov/departments/public-works/street-maintenance/street-sweeping-operations
+
+Sources:
+- Street Sweeping (Saint Paul Public Works; the data behind the City's Street Sweep Map) (license: City of Saint Paul GIS data notice (Minnesota Government Data Practices Act): provided as is; a copy must include the notice): https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Street_Sweeping/FeatureServer/0
+- District Councils (planning districts) (license: Public domain (City of Saint Paul notice)): https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/District_Councils/FeatureServer/0
+- Centerlines (2019), only to name swept blocks whose street name is blank (license: City of Saint Paul GIS data (no license stated)): https://services1.arcgis.com/9meaaHE3uiba0zr8/arcgis/rest/services/Centerlines/FeatureServer/0
+
+## San Diego, California
+
+Map: https://curb.guide/san-diego. Rules page: https://curb.guide/san-diego/about. JSON: https://curb.guide/data/san-diego/city.json
+
+Street sweeping. Where street sweeping signs are posted, no parking during the hours on the sign, on the days it names: weekly on busier streets, once or twice a month on most residential blocks, every other month on some. No sweeping or tickets when it rains.
+
+All year · not on City holidays · $83.50 ticket, no tow
+
+Fine: $83.50. Tow: no.
+
+City of San Diego Stormwater Department holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Cesar Chavez Day (Tue, Mar 31, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Cesar Chavez Day (Wed, Mar 31, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://www.sandiego.gov/stormwater/services/streetsweeping
+
+Sources:
+- Street Sweeping Schedule (Stormwater Department) (license: ODC PDDL): https://data.sandiego.gov/datasets/street-sweeping-schedule/
+- Community Planning Areas (license: ODC PDDL): https://data.sandiego.gov/datasets/gis-community-planning-districts/
+- Parking Citations (license: ODC PDDL): https://data.sandiego.gov/datasets/parking-citations/
+- Address Points (SANDAG) (license: ODC PDDL): https://data.sandiego.gov/datasets/gis-address-points-apn/
+
+## San Jose, California
+
+Map: https://curb.guide/san-jose. Rules page: https://curb.guide/san-jose/about. JSON: https://curb.guide/data/san-jose/city.json
+
+Street sweeping. Residential streets with no parking signs: once a month, on the weekday and hours on the sign, both sides the same day. Downtown and major streets with signs: the night or morning on the sign, often a different day for each side.
+
+All year · residential sweeps in the weeks of Thanksgiving, Christmas and New Year's Day move one day later · $65 ticket, no tow
+
+Fine: $65. Tow: no.
+
+City of San Jose Department of Transportation holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); New Year's week (Friday sweeps move to Saturday) (Fri, Jan 2, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Thanksgiving week (Friday sweeps move to Saturday) (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Thanksgiving week (Friday sweeps move to Saturday) (Fri, Nov 26, 2027).
+
+The City's own page: https://www.sanjoseca.gov/your-government/departments-offices/transportation/streets/street-sweeping
+
+Sources:
+- Residential Street Sweeping Routes (Department of Transportation) (license: CC BY): https://data.sanjoseca.gov/dataset/residential-street-sweeping-routes
+- Major Road Street Sweeping Routes (Department of Transportation) (license: CC BY): https://data.sanjoseca.gov/dataset/major-road-street-sweeping-routes
+- Streets (license: CC BY): https://geo.sanjoseca.gov/server/rest/services/OPN/OPN_OpenDataService/MapServer/60
+- Neighborhoods (license: CC BY): https://geo.sanjoseca.gov/server/rest/services/OPN/OPN_OpenDataService/MapServer/549
+
+## Santa Monica, California
+
+Map: https://curb.guide/santa-monica. Rules page: https://curb.guide/santa-monica/about. JSON: https://curb.guide/data/santa-monica/city.json
+
+Street sweeping. Weekly street sweeping: no parking on the day and two hours on the curb's sign; the two sides of a street are usually swept on different days.
+
+All year · not on City holidays · $73 ticket, no tow
+
+Fine: $73. Tow: no.
+
+City of Santa Monica Public Works (Resource Recovery and Recycling) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Farmworkers Day (Mon, Mar 30, 2026); Memorial Day (Mon, May 25, 2026); Labor Day (Mon, Sep 7, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Eve (Thu, Dec 24, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Eve (Thu, Dec 31, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Farmworkers Day (Mon, Mar 29, 2027); Memorial Day (Mon, May 31, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Eve and Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Eve and New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://www.santamonica.gov/street-sweeping
+
+Sources:
+- Street Sweeping (Public Works, Resource Recovery and Recycling) (license: ODC-By 1.0): https://gis.santamonica.gov/server/rest/services/Street_Sweeping/FeatureServer/0
+- Street Centerlines (license: ODC-By 1.0): https://gis.santamonica.gov/server/rest/services/Street_Centerlines/FeatureServer/0
+- Neighborhood Organizations (license: ODC-By 1.0): https://gis.santamonica.gov/server/rest/services/Neighborhood_Organizations/FeatureServer/0
+
+## Somerville, Massachusetts
+
+Map: https://curb.guide/somerville. Rules page: https://curb.guide/somerville/about. JSON: https://curb.guide/data/somerville/city.json
+
+Street sweeping. The odd side is swept on the 1st and 3rd of its weekday each month and the even side on the 2nd and 4th, 8 AM to noon, as the signs say; main streets and squares are also swept at night.
+
+April 1 to December 31. $50 ticket, and the car can be towed. No sweeping on City holidays.
+
+Fine: $50. Tow: yes.
+
+Somerville Department of Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Patriots' Day (Mon, Apr 20, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); Indigenous Peoples' Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Patriots' Day (Mon, Apr 19, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (Sat, Jun 19, 2027); Independence Day (Sun, Jul 4, 2027); Labor Day (Mon, Sep 6, 2027); Indigenous Peoples' Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving (Thu, Nov 25, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.somervillema.gov/departments/sweeping
+
+Sources:
+- Street sweeping section pages (City of Somerville) (license: City of Somerville public web pages (no license stated)): https://www.somervillema.gov/departments/sweeping
+- MassGIS Roads (NG911 road centerlines) (license: MassGIS (Commonwealth of Massachusetts), public data): https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer
+- MassGIS Master Address Points (license: MassGIS (Commonwealth of Massachusetts), public data): https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer
+
+## Toronto, Ontario
+
+Map: https://curb.guide/toronto. Rules page: https://curb.guide/toronto/about. JSON: https://curb.guide/data/toronto/city.json
+
+Winter parking. Two winter rules: no parking on snow routes while the City declares a Major Snowstorm Condition, and no parking 2 to 6 AM from December 1 to March 31 in the former North York.
+
+Snow routes: fines up to $500 and a tow while a snowstorm is declared. North York ban: a $50 ticket, and the car can be towed. It has no signs.
+
+Fine: $50. Tow: sometimes.
+
+City of Toronto Transportation Services holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Family Day (Mon, Feb 16, 2026); Good Friday (Fri, Apr 3, 2026); Victoria Day (Mon, May 18, 2026); Canada Day (Wed, Jul 1, 2026); Civic Holiday (Mon, Aug 3, 2026); Labour Day (Mon, Sep 7, 2026); Thanksgiving (Mon, Oct 12, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Family Day (Mon, Feb 15, 2027); Good Friday (Fri, Mar 26, 2027); Victoria Day (Mon, May 24, 2027); Canada Day (Thu, Jul 1, 2027); Civic Holiday (Mon, Aug 2, 2027); Labour Day (Mon, Sep 6, 2027); Thanksgiving (Mon, Oct 11, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027).
+
+The City's own page: https://www.toronto.ca/services-payments/streets-parking-transportation/road-maintenance/winter-maintenance/major-snow-event/
+
+Sources:
+- Traffic and Parking By-Law Schedules (Municipal Code Chapter 950) (license: Open Government Licence – Toronto): https://open.toronto.ca/dataset/traffic-and-parking-by-law-schedules/
+- Toronto Centreline (TCL) (license: Open Government Licence – Toronto): https://open.toronto.ca/dataset/toronto-centreline-tcl/
+- Former Municipality Boundaries (license: Open Government Licence – Toronto): https://open.toronto.ca/dataset/former-municipality-boundaries/
+- Parking Tickets 2025 (the cross-check in report.json) (license: Open Government Licence – Toronto): https://open.toronto.ca/dataset/parking-tickets/
+- Municipal Code Chapter 950, Traffic and Parking (§ 950-400D(9), § 950-406) (license: City of Toronto by-law): https://www.toronto.ca/legdocs/municode/1184_950.pdf
+- Snow routes list, Schedule XVII-A (current to December 31, 2025) (license: City page): https://www.toronto.ca/wp-content/uploads/2026/01/8d15-Major-Snow-Storm-Condition-Routes-List.pdf
+- Major Snowstorm Condition news release (January 15, 2026) (license: City page): https://www.toronto.ca/news/city-of-toronto-activates-new-snow-event-response-plan-as-major-snowstorm-condition-and-significant-weather-event-declared/
+
+## Unincorporated LA County, California
+
+Map: https://curb.guide/la-county. Rules page: https://curb.guide/la-county/about. JSON: https://curb.guide/data/la-county/city.json
+
+Street sweeping. Posted streets are swept once a week, on the day and in the hours on the sign, one curb at a time: each side of a street has its own sign.
+
+All year. On County holidays the sweeper skips, but the Sheriff still tickets during posted hours. About $60, no tow.
+
+Fine: $60. Tow: no.
+
+LA County Public Works (Road Maintenance) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); César Chávez Day (Tue, Mar 31, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Indigenous Peoples' Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); César Chávez Day (Wed, Mar 31, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Indigenous Peoples' Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://pw.lacounty.gov/rmd/streetsweeping/faqs.shtml
+
+Sources:
+- Street Sweeping Routes (Public Works, Road Maintenance Division) (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://data.lacounty.gov/datasets/los-angeles-county-public-works-road-maintenance-division-street-sweeping-routes
+- CAMS Address Lines (LA County eGIS) (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0
+- Unincorporated LA County communities (Board of Supervisors boundaries) (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Unincorporated_LA_County/FeatureServer/0
+
+## Washington, DC, District of Columbia
+
+Map: https://curb.guide/washington-dc. Rules page: https://curb.guide/washington-dc/about. JSON: https://curb.guide/data/washington-dc/city.json
+
+Street cleaning. Posted street cleaning: each side one weekday a week, 9:30 to 11:30 AM or 12:30 to 2:30 PM (overnight on some main roads), March to October.
+
+Not on DC holidays. A $45 ticket, and the car can be relocated for a $100 fee.
+
+Fine: $45. Tow: sometimes.
+
+DC Department of Public Works (DPW) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Washington's Birthday (Mon, Feb 16, 2026); DC Emancipation Day (Thu, Apr 16, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Indigenous Peoples' Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Washington's Birthday (Mon, Feb 15, 2027); DC Emancipation Day (Fri, Apr 16, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Indigenous Peoples' Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://dpw.dc.gov/page/street-and-alley-cleaning
+
+Sources:
+- Parking Zones (DDOT) (license: CC BY 4.0): https://opendata.dc.gov/datasets/DCGIS::parking-zones
+- Roadway Block (DDOT) (license: CC BY 4.0): https://opendata.dc.gov/datasets/DCGIS::roadway-block
+- Parking Violations Issued, 2026 (DPW, DDOT) (license: CC BY 4.0): https://opendata.dc.gov/
+- Neighborhood Names (Office of Planning) (license: CC BY 4.0): https://opendata.dc.gov/
