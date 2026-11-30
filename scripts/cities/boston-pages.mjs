@@ -275,7 +275,7 @@ const aboutScript = `<script>
 fs.mkdirSync(ROOT + 'boston', { recursive: true });
 fs.writeFileSync(ROOT + 'boston/about.html', page({
   path: '/boston/about',
-  title: 'Boston Street Cleaning: Rules, Fines and Holidays | CURB',
+  title: 'Boston Street Cleaning Schedule and Rules | CURB',   // what people search (see city-pages.mjs aboutPage)
   description: 'Boston street sweeping, block by block: how the map works, Boston\'s sweeping rules and holidays, and where the data comes from.',
   body: aboutBody, script: aboutScript,
 }));

@@ -175,9 +175,15 @@ export function aboutPage(f) {
   const seo = seoWords(c);
   // a holiday changes nothing where every rule runs on holidays too (Toronto's winter rules): no holiday table there
   const showHolidays = holidays.length > 0 && (f.sweeps || !f.nonWinter || f.flagged < f.nonWinter);
-  const long = `${name} ${seo.Term}: Rules${showHolidays ? ', Fines and Holidays' : ' and Fines'} | CURB`;
-  const title = long.length <= 60 ? long : `${name} ${seo.Term} Rules | CURB`;
-  const description = `How ${term} works in ${name}, in plain words: the rule, the fine${c.tow && c.tow !== 'no' ? ' and towing' : ''}, ${showHolidays ? 'the holidays ' : ''}and where CURB's map gets its data.`;
+  // what people search: "<city> street sweeping schedule" (Search Console, Oct 23 to Nov 29 2026: these pages showed up
+  // thousands of times at about position 8 and were clicked about 1% of the time under "<City> <Term>: Rules, Fines...")
+  const title = [`${name} ${seo.Term} Schedule and Rules | CURB`, `${name} ${seo.Term} Schedule | CURB`, `${name} ${seo.Term} | CURB`]
+    .find((t) => t.length <= 60) || `${name} | CURB`;
+  const years = [...new Set(holidays.map(([iso]) => iso.slice(0, 4)))].join(' and ');
+  const tow = c.tow === 'yes' ? ' and tow' : '';
+  const ticket = c.fine ? (/^\$/.test(c.fine) ? `the ${c.fine} ticket` : `the ticket (${c.fine})`) + tow : tow && 'the ticket and tow';
+  const parts = [`when your side ${sweeps ? 'is swept' : 'closes'}`, ticket, showHolidays && years && `the ${years} holidays`].filter(Boolean);
+  const description = `${cap(term)} in ${name}, block by block: ${parts.join(', ')}, and free alerts before it starts.`;
   const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'CURB', item: 'https://curb.guide/' },
     { '@type': 'ListItem', position: 2, name: 'Cities', item: 'https://curb.guide/cities' },
