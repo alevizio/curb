@@ -8,7 +8,7 @@
 <meta name="description" content="Night parking in Milwaukee, block by block: when your side closes, the $30 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/milwaukee/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Milwaukee map","item":"https://curb.guide/milwaukee"},{"@type":"ListItem","position":4,"name":"How night parking works in Milwaukee","item":"https://curb.guide/milwaukee/about"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Milwaukee map","item":"https://curb.guide/milwaukee"},{"@type":"ListItem","position":4,"name":"How night parking works in Milwaukee","item":"https://curb.guide/milwaukee/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does night parking work in Milwaukee?","acceptedAnswer":{"@type":"Answer","text":"Night parking needs a City permit. With one, park on the side with even house numbers on nights with an even date (the date before midnight) and on the odd side on odd dates, 2 to 6 AM. Most streets alternate all year; from December 1 to March 1 through highways and bus routes have no night parking on either side."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Wrong side: a $30 ticket ($25 with no night permit, $35 on a through highway or bus route in winter). Sunday mornings and the mornings of and after seven holidays are free. In a declared snow emergency the hours are 10 PM to 6 AM, tickets are $50 to $150, and cars can be towed."}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $30, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then turn on alerts: a push around 9 PM on the nights your side closes, on Milwaukee time, or put them in your calendar. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Milwaukee map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -309,6 +309,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .crumbs{font-size:13px;font-weight:700;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px}
   .crumbs a{color:var(--ink-soft);text-underline-offset:3px}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
 </head>
 <body data-city="milwaukee" data-city-name="Milwaukee" data-city-data="https://data.milwaukee.gov/dataset/streets">
@@ -321,6 +322,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
       <nav class="crumbs rise d1" aria-label="Breadcrumb"><a href="/cities">Cities</a><span aria-hidden="true">›</span><span>Milwaukee, Wisconsin</span></nav>
       <h1 class="rise d1" style="margin-top:12px">Night parking in Milwaukee<span class="dot">.</span></h1>
       <p class="sub rise d2" style="max-width:40em">Night parking needs a City permit. With one, park on the side with even house numbers on nights with an even date (the date before midnight) and on the odd side on odd dates, 2 to 6 AM. Most streets alternate all year; from December 1 to March 1 through highways and bus routes have no night parking on either side.</p>
+      
       <div class="ctas rise d3">
         <a class="btn" href="/milwaukee">Open the map →</a>
         <a class="btn ghost" href="#rules">The rules</a>

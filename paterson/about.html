@@ -8,7 +8,7 @@
 <meta name="description" content="Street cleaning in Paterson, block by block: when your side is swept, the $50 ticket and tow, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/paterson/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Paterson map","item":"https://curb.guide/paterson"},{"@type":"ListItem","position":4,"name":"How street cleaning works in Paterson","item":"https://curb.guide/paterson/about"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Paterson map","item":"https://curb.guide/paterson"},{"@type":"ListItem","position":4,"name":"How street cleaning works in Paterson","item":"https://curb.guide/paterson/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street cleaning today?","acceptedAnswer":{"@type":"Answer","text":"It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street cleaning work in Paterson?","acceptedAnswer":{"@type":"Answer","text":"No parking on your block during its posted street cleaning hours: most routes twice a week, 8 AM to noon or 1 to 3:30 PM, and downtown daily 6 to 8 AM."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"On two-day routes each side is swept on one of the two days; the sign says which · $50 ticket plus $30 court costs, and the car can be towed"}},{"@type":"Question","name":"Is there street cleaning on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street cleaning stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $50, and the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Paterson time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Paterson map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -309,6 +309,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .crumbs{font-size:13px;font-weight:700;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px}
   .crumbs a{color:var(--ink-soft);text-underline-offset:3px}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
 </head>
 <body data-city="paterson" data-city-name="Paterson" data-city-data="https://www.arcgis.com/apps/mapviewer/index.html?webmap=59a6a355c8384b9da3f0d9afee8f61ae">
@@ -321,6 +322,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
       <nav class="crumbs rise d1" aria-label="Breadcrumb"><a href="/cities">Cities</a><span aria-hidden="true">›</span><span>Paterson, New Jersey</span></nav>
       <h1 class="rise d1" style="margin-top:12px">Street cleaning in Paterson<span class="dot">.</span></h1>
       <p class="sub rise d2" style="max-width:40em">No parking on your block during its posted street cleaning hours: most routes twice a week, 8 AM to noon or 1 to 3:30 PM, and downtown daily 6 to 8 AM.</p>
+      <p class="today rise d2" id="today" hidden></p>
       <div class="ctas rise d3">
         <a class="btn" href="/paterson">Open the map →</a>
         <a class="btn ghost" href="#rules">The rules</a>
@@ -342,12 +344,20 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <h2>The rules, in plain words.</h2>
     <div class="steps" style="margin-top:26px">
       <div class="qa">
+        <h3>Is there street cleaning today?</h3>
+        <p>It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays.</p>
+      </div>
+      <div class="qa">
         <h3>How does street cleaning work in Paterson?</h3>
         <p>No parking on your block during its posted street cleaning hours: most routes twice a week, 8 AM to noon or 1 to 3:30 PM, and downtown daily 6 to 8 AM.</p>
       </div>
       <div class="qa">
         <h3>When does it apply?</h3>
         <p>On two-day routes each side is swept on one of the two days; the sign says which · $50 ticket plus $30 court costs, and the car can be towed</p>
+      </div>
+      <div class="qa">
+        <h3>Is there street cleaning on holidays?</h3>
+        <p>Street cleaning stops on these holidays, and CURB's colors and alerts skip them. <a href="#holidays">The City's holidays&nbsp;↓</a></p>
       </div>
       <div class="qa">
         <h3>What does a ticket cost?</h3>
@@ -423,6 +433,25 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   document.querySelectorAll('#holtbl tr[data-iso]').forEach(function(r){
     if(r.dataset.iso<t)r.classList.add('past'); else if(!next){next=r;r.classList.add('next');}
   });
+})();
+</script>
+<script>
+(function(){
+  var e=document.getElementById('today'); if(!e)return;
+  var H={"2026-01-01":"New Year's Day","2026-01-19":"Martin Luther King Jr. Day","2026-02-16":"Presidents' Day","2026-04-03":"Good Friday","2026-05-25":"Memorial Day","2026-06-19":"Juneteenth","2026-07-03":"Independence Day (observed)","2026-09-07":"Labor Day","2026-10-12":"Columbus Day","2026-11-11":"Veterans Day","2026-11-26":"Thanksgiving Day","2026-12-24":"Christmas Eve","2026-12-25":"Christmas Day","2027-01-01":"New Year's Day","2027-01-18":"Martin Luther King Jr. Day","2027-02-15":"Presidents' Day","2027-03-26":"Good Friday","2027-05-31":"Memorial Day","2027-06-18":"Juneteenth (observed)","2027-07-05":"Independence Day (observed)","2027-09-06":"Labor Day","2027-10-11":"Columbus Day","2027-11-11":"Veterans Day","2027-11-25":"Thanksgiving Day","2027-12-24":"Christmas Day (observed)","2027-12-31":"New Year's Day (observed)"}, T={"holidays":"stop","season":4095,"seasonWords":"","listed":[],"term":"street cleaning"}, tz="America/New_York", now=new Date();
+  var iso=now.toLocaleDateString('en-CA',{timeZone:tz}), m=+iso.slice(5,7)-1;
+  var day=function(d){return d.toLocaleDateString('en-US',{timeZone:tz,weekday:'long',month:'long',day:'numeric'});};
+  // the season first (a holiday out of season changes nothing), then the holiday, then the posted schedule
+  var today='Today, '+day(now), s, listedToday=T.listed.indexOf(iso)>=0;
+  if(!listedToday&&!T.season){var n=T.listed.filter(function(d){return d>iso;})[0];
+    s=today+': no '+T.term+' is scheduled in CURB\'s data.'+(n?' Next: '+day(new Date(n+'T12:00:00Z'))+'.':'');}
+  else if(!listedToday&&T.season!==4095&&!(T.season>>m&1))s=today+', is outside the '+T.term+' season ('+T.seasonWords+').';
+  else if(H[iso])s=T.holidays==='run'?'Today is '+H[iso]+', and '+T.term+' runs on holidays too.'
+    :T.holidays==='mixed'?'Today is '+H[iso]+': most '+T.term+' stops, some overnight rules still run.'
+    :'Today is '+H[iso]+': no '+T.term+'.';
+  else if(listedToday)s=today+': '+T.term+' is scheduled on some blocks. Tap your curb on the map.';
+  else s=today+', is not a holiday: '+T.term+' runs on the posted schedule. Tap your curb on the map for your side.';
+  e.textContent=s; e.hidden=false;
 })();
 </script>
 </body>

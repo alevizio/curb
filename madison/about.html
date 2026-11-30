@@ -8,7 +8,7 @@
 <meta name="description" content="Street sweeping in Madison, block by block: when your side is swept, the $35 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/madison/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Madison map","item":"https://curb.guide/madison"},{"@type":"ListItem","position":4,"name":"How street sweeping works in Madison","item":"https://curb.guide/madison/about"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Madison map","item":"https://curb.guide/madison"},{"@type":"ListItem","position":4,"name":"How street sweeping works in Madison","item":"https://curb.guide/madison/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It runs on holidays too."}},{"@type":"Question","name":"How does street sweeping work in Madison?","acceptedAnswer":{"@type":"Answer","text":"Posted street sweeping (Clean Streets Clean Lakes), one weekday morning or midday a week per side; and from November 15 to March 15, 1 to 7 AM, park on the odd-numbered side on odd dates and the even side on even dates, outside the Snow Emergency Zone."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Sweeping signs: a $35 ticket. Winter alternate side: $20, $60 in a declared snow emergency, and the car can be towed ($115). Last winter the City enforced it from its first plowing and paused it in dry spells."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"CURB keeps the rules on these days too, to be safe. The posted sign has the final word. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $35, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Madison time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Madison map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -309,6 +309,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .crumbs{font-size:13px;font-weight:700;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px}
   .crumbs a{color:var(--ink-soft);text-underline-offset:3px}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
 </head>
 <body data-city="madison" data-city-name="Madison" data-city-data="https://data-cityofmadison.opendata.arcgis.com/">
@@ -321,6 +322,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
       <nav class="crumbs rise d1" aria-label="Breadcrumb"><a href="/cities">Cities</a><span aria-hidden="true">›</span><span>Madison, Wisconsin</span></nav>
       <h1 class="rise d1" style="margin-top:12px">Street sweeping in Madison<span class="dot">.</span></h1>
       <p class="sub rise d2" style="max-width:40em">Posted street sweeping (Clean Streets Clean Lakes), one weekday morning or midday a week per side; and from November 15 to March 15, 1 to 7 AM, park on the odd-numbered side on odd dates and the even side on even dates, outside the Snow Emergency Zone.</p>
+      <p class="today rise d2" id="today" hidden></p>
       <div class="ctas rise d3">
         <a class="btn" href="/madison">Open the map →</a>
         <a class="btn ghost" href="#rules">The rules</a>
@@ -342,12 +344,20 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <h2>The rules, in plain words.</h2>
     <div class="steps" style="margin-top:26px">
       <div class="qa">
+        <h3>Is there street sweeping today?</h3>
+        <p>It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It runs on holidays too.</p>
+      </div>
+      <div class="qa">
         <h3>How does street sweeping work in Madison?</h3>
         <p>Posted street sweeping (Clean Streets Clean Lakes), one weekday morning or midday a week per side; and from November 15 to March 15, 1 to 7 AM, park on the odd-numbered side on odd dates and the even side on even dates, outside the Snow Emergency Zone.</p>
       </div>
       <div class="qa">
         <h3>When does it apply?</h3>
         <p>Sweeping signs: a $35 ticket. Winter alternate side: $20, $60 in a declared snow emergency, and the car can be towed ($115). Last winter the City enforced it from its first plowing and paused it in dry spells.</p>
+      </div>
+      <div class="qa">
+        <h3>Is there street sweeping on holidays?</h3>
+        <p>CURB keeps the rules on these days too, to be safe. The posted sign has the final word. <a href="#holidays">The City's holidays&nbsp;↓</a></p>
       </div>
       <div class="qa">
         <h3>What does a ticket cost?</h3>
@@ -415,6 +425,25 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   document.querySelectorAll('#holtbl tr[data-iso]').forEach(function(r){
     if(r.dataset.iso<t)r.classList.add('past'); else if(!next){next=r;r.classList.add('next');}
   });
+})();
+</script>
+<script>
+(function(){
+  var e=document.getElementById('today'); if(!e)return;
+  var H={"2026-01-01":"New Year's Day","2026-01-19":"Martin Luther King Jr. Day","2026-05-25":"Memorial Day","2026-06-19":"Juneteenth","2026-07-04":"Independence Day","2026-09-07":"Labor Day","2026-11-26":"Thanksgiving Day","2026-12-25":"Christmas Day","2027-01-01":"New Year's Day","2027-01-18":"Martin Luther King Jr. Day","2027-05-31":"Memorial Day","2027-06-19":"Juneteenth","2027-07-04":"Independence Day","2027-09-06":"Labor Day","2027-11-25":"Thanksgiving Day","2027-12-25":"Christmas Day"}, T={"holidays":"run","season":4095,"seasonWords":"","listed":[],"term":"street sweeping"}, tz="America/Chicago", now=new Date();
+  var iso=now.toLocaleDateString('en-CA',{timeZone:tz}), m=+iso.slice(5,7)-1;
+  var day=function(d){return d.toLocaleDateString('en-US',{timeZone:tz,weekday:'long',month:'long',day:'numeric'});};
+  // the season first (a holiday out of season changes nothing), then the holiday, then the posted schedule
+  var today='Today, '+day(now), s, listedToday=T.listed.indexOf(iso)>=0;
+  if(!listedToday&&!T.season){var n=T.listed.filter(function(d){return d>iso;})[0];
+    s=today+': no '+T.term+' is scheduled in CURB\'s data.'+(n?' Next: '+day(new Date(n+'T12:00:00Z'))+'.':'');}
+  else if(!listedToday&&T.season!==4095&&!(T.season>>m&1))s=today+', is outside the '+T.term+' season ('+T.seasonWords+').';
+  else if(H[iso])s=T.holidays==='run'?'Today is '+H[iso]+', and '+T.term+' runs on holidays too.'
+    :T.holidays==='mixed'?'Today is '+H[iso]+': most '+T.term+' stops, some overnight rules still run.'
+    :'Today is '+H[iso]+': no '+T.term+'.';
+  else if(listedToday)s=today+': '+T.term+' is scheduled on some blocks. Tap your curb on the map.';
+  else s=today+', is not a holiday: '+T.term+' runs on the posted schedule. Tap your curb on the map for your side.';
+  e.textContent=s; e.hidden=false;
 })();
 </script>
 </body>

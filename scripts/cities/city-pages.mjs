@@ -33,20 +33,30 @@ const slug = (s) => 'in-' + String(s).toLowerCase().normalize('NFKD').replace(/[
 // ---- each public city's facts, from its build ----------------------------------------------------------------------------
 export function cityFacts(id) {
   const c = read(`data/${id}/city.json`), seg = read(`data/${id}/segments.json`);
-  let sides = 0, nonWinter = 0, flagged = 0, winterish = false;
+  // for the "today" answer: season = the months a weekly or monthly rule runs (4095 = all year, 0 = no such rule); listed =
+  // every date a rule on listed dates runs (Chicago's sweeps, Norfolk's, Saint Paul's fall sweep)
+  let sides = 0, nonWinter = 0, flagged = 0, winterish = false, season = 0;
+  const listed = new Set();
   for (const b of seg.b) {
     sides += b.d.length;
-    for (const [, , rules] of b.d) for (const r of rules) {
-      if (r[5] & 4) { winterish = true; continue; }          // a side-switching winter rule (Madison, Milwaukee)
-      nonWinter++;
-      if (r[5] & 1) flagged++;                               // runs on holidays too
-      if (r[5] & 8 || (r[4] && !(r[4] & ~WINTER_MONTHS))) winterish = true;   // a rule only in winter (Chicago's overnight ban)
+    for (const [, , rules] of b.d) {
+      const winterHours = new Set();
+      for (const r of rules) {
+        if (r[5] & 4) { winterish = true; continue; }          // a side-switching winter rule (Madison, Milwaukee)
+        nonWinter++;
+        if (r[5] & 1) flagged++;                               // runs on holidays too
+        if (r[5] & 8 || (r[4] && !(r[4] & ~WINTER_MONTHS))) { winterish = true; winterHours.add(r[1] + '-' + r[2]); continue; }   // a rule only in winter (Chicago's overnight ban)
+        if (r[0] !== -1) season |= r[4] || 4095;
+      }
+      // dates at a winter rule's hours on the same side are that rule too (Chicago's ban lists its last morning, April 1)
+      for (const r of rules) if (r[0] === -1 && !(r[5] & 4) && !winterHours.has(r[1] + '-' + r[2]))
+        for (const d of Array.isArray(r[6]) ? r[6] : (seg.dates || {})[r[6]] || []) listed.add(d);
     }
   }
   const term = ruleTerm(c), sweeps = sweepsIn(c);
   const covers = [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) ? ['Winter rules'] : [])];  // not twice (Toronto's winter parking)
   return { id, c, name: c.name, region: c.region || '', blocks: seg.b.length, sides, generated: String(seg._meta.generated).slice(0, 10),
-    term, sweeps, covers, nonWinter, flagged, path: '/' + id, about: `/${id}/about` };
+    term, sweeps, covers, nonWinter, flagged, season, listed: [...listed].sort(), path: '/' + id, about: `/${id}/about` };
 }
 
 // Boston's entry on the hub. Built by hand (boston-page.mjs, boston-pages.mjs), it has no city.json: its place and name come
@@ -94,6 +104,7 @@ const EXTRA = `
   .crumbs{font-size:13px;font-weight:700;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px}
   .crumbs a{color:var(--ink-soft);text-underline-offset:3px}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
+  .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 `;
 
 function page({ path, title, description, image, body, ld, city = null, script = '', style = '' }) {
@@ -150,6 +161,46 @@ function holidayLine(f) {
   if (f.flagged === f.nonWinter) return 'CURB keeps the rules on these days too, to be safe. The posted sign has the final word.';
   return 'Most rules stop on these holidays. Rules that run anyway, like some overnight ones, stay on: CURB\'s colors and alerts already know which.';
 }
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// a season in words: "April to November" (one run of months, wrapping past December), else the months one by one
+function monthsWords(mask) {
+  const on = (m) => (mask >> ((m + 12) % 12)) & 1;
+  const start = MONTHS.findIndex((_, m) => on(m) && !on(m - 1));
+  if (start < 0) return '';
+  let end = start; while (on(end + 1) && end - start < 11) end++;
+  const run = MONTHS.every((_, m) => !!on(m) === ((m - start + 12) % 12 <= end - start));
+  return run ? `${MONTHS[start]} to ${MONTHS[end % 12]}` : MONTHS.filter((_, m) => on(m)).join(', ');
+}
+// "Is there street sweeping today?": the answer for any day (the page is static), and the facts the page's script reads to
+// answer for today, in the city's time. Sweeping cities only: a winter or night rule (Milwaukee, Toronto) runs by its own switch.
+function todayFacts(f, owner) {
+  const holidays = !f.flagged ? 'stop' : f.flagged === f.nonWinter ? 'run' : 'mixed';   // called only with rules (f.nonWinter)
+  const when = f.season === 4095 ? 'It runs all year.'
+    : f.season ? `It runs ${monthsWords(f.season)}.`
+    : f.listed.length ? `It runs on the dates the ${owner} lists for each block: in CURB's data, ${longDay(f.listed[0])} to ${longDay(f.listed[f.listed.length - 1])}.` : '';
+  const hol = { stop: `It stops on the ${owner}'s holidays.`, run: 'It runs on holidays too.', mixed: `Most of it stops on the ${owner}'s holidays; some overnight rules still run.` }[holidays];
+  const answer = `${when} On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. ${hol}`.trim();
+  return { answer, data: { holidays, season: f.season, seasonWords: monthsWords(f.season), listed: f.listed, term: f.term } };
+}
+const TODAY_SCRIPT = (tz, hol, t) => `<script>
+(function(){
+  var e=document.getElementById('today'); if(!e)return;
+  var H=${jsonLd(hol)}, T=${jsonLd(t)}, tz=${JSON.stringify(tz)}, now=new Date();
+  var iso=now.toLocaleDateString('en-CA',{timeZone:tz}), m=+iso.slice(5,7)-1;
+  var day=function(d){return d.toLocaleDateString('en-US',{timeZone:tz,weekday:'long',month:'long',day:'numeric'});};
+  // the season first (a holiday out of season changes nothing), then the holiday, then the posted schedule
+  var today='Today, '+day(now), s, listedToday=T.listed.indexOf(iso)>=0;
+  if(!listedToday&&!T.season){var n=T.listed.filter(function(d){return d>iso;})[0];
+    s=today+': no '+T.term+' is scheduled in CURB\\'s data.'+(n?' Next: '+day(new Date(n+'T12:00:00Z'))+'.':'');}
+  else if(!listedToday&&T.season!==4095&&!(T.season>>m&1))s=today+', is outside the '+T.term+' season ('+T.seasonWords+').';
+  else if(H[iso])s=T.holidays==='run'?'Today is '+H[iso]+', and '+T.term+' runs on holidays too.'
+    :T.holidays==='mixed'?'Today is '+H[iso]+': most '+T.term+' stops, some overnight rules still run.'
+    :'Today is '+H[iso]+': no '+T.term+'.';
+  else if(listedToday)s=today+': '+T.term+' is scheduled on some blocks. Tap your curb on the map.';
+  else s=today+', is not a holiday: '+T.term+' runs on the posted schedule. Tap your curb on the map for your side.';
+  e.textContent=s; e.hidden=false;
+})();
+</script>`;
 // the City's open data for the footer: city.json's portal, else the first source a person can read
 const readable = (u) => typeof u === 'string' && /^https:/.test(u) && !/\/rest\/services\/|FeatureServer|MapServer|\/resource\/|\/api\/|\.(json|csv|zip|pdf)(\?|$)/i.test(u);
 const portalOf = (c) => c.portal || (c.sources || []).flatMap((x) => [x.page, x.url]).find(readable) || c.scheduleUrl || '';
@@ -184,18 +235,34 @@ export function aboutPage(f) {
   const ticket = c.fine ? (/^\$/.test(c.fine) ? `the ${c.fine} ticket` : `the ticket (${c.fine})`) + tow : tow && 'the ticket and tow';
   const parts = [`when your side ${sweeps ? 'is swept' : 'closes'}`, ticket, showHolidays && years && `the ${years} holidays`].filter(Boolean);
   const description = `${cap(term)} in ${name}, block by block: ${parts.join(', ')}, and free alerts before it starts.`;
-  const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'CURB', item: 'https://curb.guide/' },
-    { '@type': 'ListItem', position: 2, name: 'Cities', item: 'https://curb.guide/cities' },
-    { '@type': 'ListItem', position: 3, name: `${name} map`, item: `https://curb.guide${f.path}` },
-    { '@type': 'ListItem', position: 4, name: `How ${term} works in ${name}`, item: url },
-  ] };
   const line = holidayLine(f);
+  const today = sweeps && f.nonWinter ? todayFacts(f, owner) : null;
+  // the questions people ask, answered on the page and as FAQ structured data (search and AI answers read it)
+  const qas = [
+    today && [`Is there ${term} today?`, esc(today.answer)],
+    [`How does ${term} work in ${name}?`, esc(words.rule || '')],
+    ['When does it apply?', esc(words.afterpass || '')],
+    showHolidays && line && [`Is there ${term} on holidays?`, `${esc(line)} <a href="#holidays">The ${owner}'s holidays&nbsp;↓</a>`],
+    ['What does a ticket cost?', `${esc(fine)}${c.fineNote ? ' ' + esc(c.fineNote) + '.' : ''}${c.fineSource ? ` <a href="${esc(c.fineSource)}" rel="noopener">The ${owner}'s page&nbsp;↗</a>` : ''}`],
+    ['Can CURB remind me?', remind],
+    ['Is CURB free?', `Yes. Free, with no account and no ads, and open source on <a href="https://github.com/alevizio/curb" rel="noopener">GitHub</a>. CURB started in San Francisco; the ${esc(name)} map is built on ${words.source ? esc(words.source) : `the ${owner}'s open data`}.`],
+  ].filter((q) => q && q[1]);
+  const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s*[↗↓]$/, '').trim();
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'CURB', item: 'https://curb.guide/' },
+      { '@type': 'ListItem', position: 2, name: 'Cities', item: 'https://curb.guide/cities' },
+      { '@type': 'ListItem', position: 3, name: `${name} map`, item: `https://curb.guide${f.path}` },
+      { '@type': 'ListItem', position: 4, name: `How ${term} works in ${name}`, item: url },
+    ] },
+    { '@type': 'FAQPage', mainEntity: qas.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
+  ] };
   const body = `  <section class="wrap hero" style="grid-template-columns:1fr">
     <div>
       <nav class="crumbs rise d1" aria-label="Breadcrumb"><a href="/cities">Cities</a><span aria-hidden="true">›</span><span>${esc(name)}${f.region ? ', ' + esc(f.region) : ''}</span></nav>
       <h1 class="rise d1" style="margin-top:12px">${esc(Term)} in ${esc(name)}<span class="dot">.</span></h1>
       <p class="sub rise d2" style="max-width:40em">${esc(words.rule || seo.description)}</p>
+      ${today ? '<p class="today rise d2" id="today" hidden></p>' : ''}
       <div class="ctas rise d3">
         <a class="btn" href="${f.path}">Open the map →</a>
         <a class="btn ghost" href="#rules">The rules</a>
@@ -216,26 +283,10 @@ export function aboutPage(f) {
     <div class="k">How it works in ${esc(name)}</div>
     <h2>The rules, in plain words.</h2>
     <div class="steps" style="margin-top:26px">
-      <div class="qa">
-        <h3>How does ${esc(term)} work in ${esc(name)}?</h3>
-        <p>${esc(words.rule || '')}</p>
-      </div>
-      <div class="qa">
-        <h3>When does it apply?</h3>
-        <p>${esc(words.afterpass || '')}</p>
-      </div>
-      <div class="qa">
-        <h3>What does a ticket cost?</h3>
-        <p>${esc(fine)}${c.fineNote ? ' ' + esc(c.fineNote) + '.' : ''}${c.fineSource ? ` <a href="${esc(c.fineSource)}" rel="noopener">The ${owner}'s page&nbsp;↗</a>` : ''}</p>
-      </div>
-      <div class="qa">
-        <h3>Can CURB remind me?</h3>
-        <p>${remind}</p>
-      </div>
-      <div class="qa">
-        <h3>Is CURB free?</h3>
-        <p>Yes. Free, with no account and no ads, and open source on <a href="https://github.com/alevizio/curb" rel="noopener">GitHub</a>. CURB started in San Francisco; the ${esc(name)} map is built on ${words.source ? esc(words.source) : `the ${owner}'s open data`}.</p>
-      </div>
+      ${qas.map(([q, a]) => `<div class="qa">
+        <h3>${esc(q)}</h3>
+        <p>${a}</p>
+      </div>`).join('\n      ')}
     </div>
   </section>
 
@@ -272,7 +323,7 @@ export function aboutPage(f) {
     if(r.dataset.iso<t)r.classList.add('past'); else if(!next){next=r;r.classList.add('next');}
   });
 })();
-</script>`;
+</script>${today ? '\n' + TODAY_SCRIPT(c.tz, Object.fromEntries(holidays), today.data) : ''}`;
   return page({ path: f.about, title, description, image: `https://curb.guide/og-${f.id}.png?v=1`, body, ld, script,
     city: { id: f.id, name, data: portalOf(c) } });
 }
