@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-18T18:41:52.295Z",
+ "generated": "2026-11-30T20:35:11.169Z",
  "signs": {
   "designs": 540,
   "signs": 195571,
@@ -731,13 +731,12 @@
   }
  ],
  "holidays": {
-  "days": 42,
+  "days": 91,
   "years": [
-   2026
-  ],
-  "missing": [
+   2026,
    2027
   ],
+  "missing": [],
   "rule": "all: ASP is off for the whole day citywide (overnight signs too)"
  },
  "ticketCheck": {
@@ -1151,7 +1150,7 @@
  },
  "notes": {
   "season": "All year, Monday to Saturday (8 signs also name Sunday). No season, so every rule has months 0.",
-  "holidays": "The City's 2026 ASP suspension calendar (DOT's .ics, read with a browser user agent: nyc.gov answers 403 otherwise). The 2027 calendar is not published yet (checked 2026-10-18); every build asks again and adds it once it is. Snow and emergency suspensions are announced the same day (311, Notify NYC) and are in no calendar.",
+  "holidays": "The City's 2026, 2027 ASP suspension calendar (DOT's .ics, read with a browser user agent: nyc.gov answers 403 otherwise).  Snow and emergency suspensions are announced the same day (311, Notify NYC) and are in no calendar.",
   "sides": "Sign points lie on the centerline (median 1.2 m from the walk), at the sign's distance from the corner, so they tell the line, never the side. The side is the order's compass side, taken against each line's own direction, or the walk's where a line runs along that compass direction.",
   "partialBlocks": "A sign order covers one block side, sometimes a few blocks. Some carry a second schedule on part of the block (a daily \"except Sunday\" sign by a commercial corner, with its arrow and distance). The format has no extent shorter than a block, so the side shows every schedule its signs carry.",
   "dividedRoads": "Divided streets (Queens Blvd, Ocean Pkwy, Grand Concourse, Delancey St) keep one name on every roadbed in CSCL; the sign points choose the roadbed, and a walk that crosses to the other roadbed and back is refused. Without sign points the shortest walk is taken, which can be the main roadbed.",
