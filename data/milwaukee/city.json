@@ -75,33 +75,33 @@
    "url": "https://data.milwaukee.gov/dataset/streets",
    "api": "https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/reference/CenterlinDatasets/MapServer/1",
    "license": "Creative Commons Attribution",
-   "fetched": "2026-10-19"
+   "fetched": "2026-11-30"
   },
   {
    "name": "Exception Streets map: TwoSidedParking and noNightParkingD1M1 (DPW)",
    "url": "https://www.arcgis.com/home/item.html?id=6695832372454e918e0bb871959e85c9",
    "api": "https://services1.arcgis.com/5ly0cVV70qsN8Soc/arcgis/rest/services/TwoSidedParking/FeatureServer/0 ; https://services1.arcgis.com/5ly0cVV70qsN8Soc/arcgis/rest/services/noNightParkingD1M1/FeatureServer/0",
    "license": "public City map (no license stated)",
-   "fetched": "2026-10-19"
+   "fetched": "2026-11-30"
   },
   {
    "name": "Neighborhoods (City of Milwaukee)",
    "url": "https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/AGO/neighborhoods/MapServer",
    "api": "https://milwaukeemaps.milwaukee.gov/arcgis/rest/services/AGO/neighborhoods/MapServer/0",
    "license": "public City map service",
-   "fetched": "2026-10-19"
+   "fetched": "2026-11-30"
   },
   {
    "name": "Parking Regulations (night parking, alternate side, winter)",
    "url": "https://city.milwaukee.gov/Parking/ParkingRegulations",
    "license": "facts",
-   "fetched": "2026-10-19"
+   "fetched": "2026-11-30"
   },
   {
    "name": "Milwaukee Code of Ordinances, ch. 101 (101-26, 101-27)",
    "url": "https://city.milwaukee.gov/ImageLibrary/Groups/ccClerk/Ordinances/Volume-1/CH101.pdf",
    "license": "facts",
-   "fetched": "2026-10-19"
+   "fetched": "2026-11-30"
   }
  ]
 }

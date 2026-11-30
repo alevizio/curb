@@ -1,22 +1,22 @@
 {
- "generated": "2026-10-22T17:12:24.262Z",
+ "generated": "2026-11-30T20:29:07.521Z",
  "centerlines": {
-  "fetched": 17649,
-  "official": 17445,
-  "inTheCity": 17426,
+  "fetched": 17651,
+  "official": 17447,
+  "inTheCity": 17428,
   "boundaryStreetsOneSide": 289
  },
  "exceptionStreetsMap": {
-  "level2BothSides": 3082,
-  "level1WinterOnly": 33,
+  "level2BothSides": 3091,
+  "level1WinterOnly": 24,
   "otherLinesNotOnTheMap": 156,
   "questionable": 2,
   "noNightParking": 1892,
   "classes": {
    "alternate": 10054,
-   "both sides": 2380,
-   "ban": 4949,
-   "winter alternate": 43
+   "both sides": 2389,
+   "ban": 4951,
+   "winter alternate": 34
   },
   "coverRule": "a centerline takes a class when that layer runs along 50% of it (red first, then green, then blue)",
   "partial": {
@@ -288,19 +288,19 @@
    "ban": 71
   },
   "alternate": {
-   "segments": 10091,
-   "blockSides": 20081,
-   "winterOnlyStreets": 43
+   "segments": 10082,
+   "blockSides": 20063,
+   "winterOnlyStreets": 34
   },
   "ban": {
-   "segments": 4949,
-   "sides": 9712,
+   "segments": 4951,
+   "sides": 9716,
    "noRangesSides": 62
   }
  },
  "leftOut": {
   "both sides every night (Exception Streets map, Level 2)": {
-   "n": 2380,
+   "n": 2389,
    "examples": [
     49,
     50,
@@ -413,21 +413,21 @@
   "dpwListing": {
    "No Winter Parking/48 Hour Exception": {
     "rows": 99,
-    "segments": 712,
-    "sameClass": 693,
+    "segments": 713,
+    "sameClass": 694,
     "classes": {
      "both sides": 18,
-     "ban": 693,
+     "ban": 694,
      "alternate": 1
     },
     "share": 97.3
    },
    "No Winter Night Parking": {
     "rows": 264,
-    "segments": 4101,
-    "sameClass": 4054,
+    "segments": 4102,
+    "sameClass": 4055,
     "classes": {
-     "ban": 4054,
+     "ban": 4055,
      "alternate": 45,
      "both sides": 2
     },
@@ -448,11 +448,12 @@
    "Non Winter Exception to Alternate Side Night Parking": {
     "rows": 13,
     "segments": 42,
-    "sameClass": 42,
+    "sameClass": 33,
     "classes": {
-     "winter alternate": 42
+     "winter alternate": 33,
+     "both sides": 9
     },
-    "share": 100
+    "share": 78.6
    },
    "No Winter Night Parking (EVEN side only)": {
     "rows": 1,
@@ -486,9 +487,9 @@
  "sweeping": "not included: the City publishes sweeping route areas (DPW_Sanitation/MapServer/19, a route name only) and a 2008 frequency map, no days and hours by block side; posted sweeping tow away streets (MCO 101-26.7) are listed only in Common Council proceedings",
  "tickets": "not published: no citation data with time and place on data.milwaukee.gov",
  "output": {
-  "blocks": 15040,
-  "blockSides": 29793,
-  "bytes": 4041468,
-  "gzipBytes": 500758
+  "blocks": 15033,
+  "blockSides": 29779,
+  "bytes": 4039910,
+  "gzipBytes": 500615
  }
 }
