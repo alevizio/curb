@@ -233,7 +233,9 @@ describe('the Android beta (owner, 2026-10-20)', () => {
     expect(home).toContain('Get the free iPhone app</a><a class="ios-play" href="/android">Android beta: join on Google Play</a></div>');
     expect(site).toContain("var ANDROID = '/android', BETA = 'Android beta: join on Google Play';");
     expect(site).toContain('+ links([[ANDROID, BETA]], 1)');   // the More and phone menus
-    expect(site.match(/'<a class="sn-(?:soon|fplay)" href="' \+ ANDROID \+ '"/g)).toHaveLength(2);   // the nav, the footer
+    // the nav: its own tertiary button next to the iOS app's (owner, 2026-11-30); the footer: under the App Store link
+    expect(site).toContain(`'<a class="sn-cta sn-tert" href="' + ANDROID + '">Android beta</a>'`);
+    expect(site.match(/'<a class="sn-fplay" href="' \+ ANDROID \+ '"/g)).toHaveLength(1);
     expect(press.match(/App Store<\/a>\.(?:<\/li>)?\s*(?:<li>)?<a href="\/android">Android beta: join on Google Play<\/a>/g)).toHaveLength(2);
     for (const [f, t] of [['index.html', home], ['site.js', site], ['press.html', press]]) expect(t, f).not.toMatch(/coming soon/i);
   });

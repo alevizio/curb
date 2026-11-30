@@ -3275,6 +3275,9 @@ function mapAt(lat,lng,but){
 }
 // A fix this coarse (an IP guess, a phone with Precise Location off) can't pick a city.
 const CITY_FIX_MAX=20000;
+// Outside every map, the view of all of them, their pins on the outlines (owner, 2026-11-30: "if city not found shouldnt
+// default to sf, should default to zoom out view of all the cities")
+function showAllCities(){ map.fitBounds(L.latLngBounds(CITY_MAPS.map(m=>m.center)).pad(.12),{animate:false}); }
 // The welcome card's other cities (owner, 2026-11-30, "Cities first"): the five biggest maps, then the way to all of them
 (function welcomeCities(){
   const ul=document.getElementById('wcityList'); if(!ul)return;
@@ -3377,7 +3380,7 @@ function placeFix(p,quiet){
     if(there)toastLink("You're outside "+CITY_NAME[CITY]+", in "+there.name+".",there.path,'Open the '+there.name+' map');
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
-    else if(!mapAt(c.latitude,c.longitude))toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it");
+    else if(!mapAt(c.latitude,c.longitude)){ showAllCities(); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
     else toast("You're outside Santa Ana, and this map only covers Santa Ana. Search a street or tap a curb.");
     return;
   }
@@ -3489,6 +3492,7 @@ const IS_BOT=navigator.webdriver===true||/(?:bot|crawler|spider)\/|\+https?:\/\/
     }
     if(m){ if(mine)placeFix(p,true); return; }
     track('first_visit_elsewhere');
+    if(mine)showAllCities();   // untouched: show every city CURB maps, not San Francisco
     toastLink("CURB isn't in your area yet.",'/cities','See the cities, or request yours');
   },()=>{},{enableHighAccuracy:true,timeout:20000,maximumAge:600000});
 })();

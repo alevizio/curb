@@ -24,7 +24,7 @@ function maps() { const g = {}; vm.createContext(g); vm.runInContext(MAPS + '\nt
 // One page load: storage, user agent and the answer to the prompt are the visitor's; what the page did is recorded.
 function visit({ at = 'chicago', answer = 'allow', accuracy = 30, store = {}, ua = PHONE, webdriver = false, app = false, path = '/', search = '', city = 'sf',
   embed = false, moved = false, picked = false, storage = true } = {}) {
-  const did = { asked: [], replaced: null, toast: null, placed: null, tracked: [] };
+  const did = { asked: [], replaced: null, toast: null, placed: null, tracked: [], allCities: false };
   const localStorage = storage ? { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } }
     : { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
   let dragHandler = null;
@@ -39,7 +39,7 @@ function visit({ at = 'chicago', answer = 'allow', accuracy = 30, store = {}, ua
     window: app ? { __curbNativeGeoInstalled: true } : {},
     location: { pathname: path, replace(p) { did.replaced = p; } },
     map: { once(ev, f) { dragHandler = f; }, off() {} },
-    track: (e) => did.tracked.push(e), toastLink: (m, href, label) => { did.toast = { m, href, label }; }, placeFix: (p, quiet) => { did.placed = { p, quiet }; },
+    showAllCities: () => { did.allCities = true; }, track: (e) => did.tracked.push(e), toastLink: (m, href, label) => { did.toast = { m, href, label }; }, placeFix: (p, quiet) => { did.placed = { p, quiet }; },
   };
   vm.createContext(g);
   vm.runInContext(MAPS + '\n' + FIRST, g);
@@ -81,9 +81,11 @@ describe('a first visit', () => {
     expect(did.toast).toBe(null);
     expect(did.placed.quiet).toBe(true);
   });
-  it('outside every map: stays and offers the cities page', () => {
+  it('outside every map: stays, zooms out to every city and offers the cities page (owner, 2026-11-30)', () => {
     const { did } = visit({ at: 'miami' });
     expect(did.replaced).toBe(null);
+    expect(did.allCities).toBe(true);
+    expect(visit({ at: 'miami', moved: true }).did.allCities).toBe(false);   // a map they've moved stays where they put it
     expect(did.toast).toEqual({ m: 'CURB isn\'t in your area yet.', href: '/cities', label: 'See the cities, or request yours' });
     expect(visit({ at: 'boston' }).did.replaced).toBe('/boston');
   });

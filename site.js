@@ -87,8 +87,10 @@
             '<div class="sn-pop" hidden>' + links(secondary, 1) + extLinks + '</div>' +
           '</div>' +
         '</nav>' +
-        (APPS ? '<span class="sn-apps"><a class="sn-cta sn-ghost" href="' + APP + '" rel="noopener">Download iOS app</a>'
-          + '<a class="sn-soon" href="' + ANDROID + '">' + BETA + '</a></span>' : '') +
+        // three buttons, three weights (owner, 2026-11-30: "android beta and ios app ... two separate buttons", "primary,
+        // secondary and tertiary"): the iOS app outlined, the Android beta as text, Open the map filled
+        (APPS ? '<a class="sn-cta sn-ghost" href="' + APP + '" rel="noopener">iOS app</a>'
+          + '<a class="sn-cta sn-tert" href="' + ANDROID + '">Android beta</a>' : '') +
         '<a class="sn-cta" href="' + HOME + '">Open the map</a>' +
         '<button class="sn-burger" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false">' + burgerIcon + '</button>' +
         '<div class="sn-menu" hidden>' + links(mapLink, 1) + links(primary, 1) + '<hr>' + links(secondary, 1) + extLinks + '</div>' +

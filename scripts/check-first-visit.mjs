@@ -64,7 +64,7 @@ async function visitOnce({ at, answer = 'allow', person = true, seen = false, ap
         toast: document.getElementById('toast')?.classList.contains('show') ? document.getElementById('toast').textContent : '',
         link: document.querySelector('#toast a')?.getAttribute('href') || '', stored: (() => { try { return localStorage.getItem('curbCityAsk'); } catch (_) { return 'x'; } })(),
         // `map` is the page's own const: without Leaflet its script stopped before it, and reading it would throw
-        noLeaflet: !window.L, center: window.L && window.map ? [map.getCenter().lat, map.getCenter().lng] : null }));
+        noLeaflet: !window.L, center: window.L && window.map ? [map.getCenter().lat, map.getCenter().lng] : null, zoom: window.L && window.map ? map.getZoom() : null }));
     } catch (e) { if (!/context|navigat|detached/i.test(String(e && e.message))) throw e; await new Promise((r) => setTimeout(r, 1000)); }
   }
   return { p, ctx, out: out || {}, errors };
@@ -90,8 +90,8 @@ try {
   await v.ctx.close();
 
   v = await visit({ at: 'miami' });
-  check(v.out.path === '/' && /isn't in your area yet/.test(v.out.toast) && v.out.link === '/cities',
-    `outside every map it stays and offers the cities page (toast "${v.out.toast}", link ${v.out.link})`);
+  check(v.out.path === '/' && /isn't in your area yet/.test(v.out.toast) && v.out.link === '/cities' && v.out.zoom <= 6,
+    `outside every map it zooms out to every city and offers the cities page (zoom ${v.out.zoom}, toast "${v.out.toast}", link ${v.out.link})`);
   await v.ctx.close();
 
   v = await visit({ at: 'boston' });
@@ -140,8 +140,8 @@ try {
   await v.p.evaluate(() => { localStorage.setItem('curbCityAsk', '1'); });
   await v.p.click('#locate');
   await v.p.waitForFunction(() => /your city yet/.test(document.getElementById('toast')?.textContent || ''), { timeout: 20000, polling: 250 }).catch(() => {});
-  const away = await v.p.evaluate(() => ({ t: document.getElementById('toast').textContent, a: document.querySelector('#toast a')?.getAttribute('href') }));
-  check(/^CURB isn't in your city yet\./.test(away.t) && away.a === '/cities#request', `locate outside every map asks for the city ("${away.t}" → ${away.a})`);
+  const away = await v.p.evaluate(() => ({ t: document.getElementById('toast').textContent, a: document.querySelector('#toast a')?.getAttribute('href'), z: map.getZoom() }));
+  check(/^CURB isn't in your city yet\./.test(away.t) && away.a === '/cities#request' && away.z <= 6, `locate outside every map zooms out to every city and asks for the city (zoom ${away.z}, "${away.t}" → ${away.a})`);
   await v.ctx.close();
 
   // the zoomed out view: a pin per other map, and a tap on one opens it
