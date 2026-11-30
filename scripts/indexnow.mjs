@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Tell IndexNow (Bing, Yandex, Seznam, Naver… — Google doesn't take part) which curb.guide URLs
 // changed, so they recrawl in hours instead of whenever. "Changed" = URLs added, removed, or with a
-// new <lastmod> between two versions of sitemap.xml + sitemap-blocks.xml: a git ref vs the working
+// new <lastmod> between two versions of sitemap.xml, sitemap-blocks.xml and sitemap-cities.xml: a git ref vs the working
 // tree. Free, no account: the key file <KEY>.txt at the site root proves we own the host.
 //
 //   npm run indexnow -- [--since <git-ref>] [--dry-run]
@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 export const KEY = '71aabb1f18854413823b971dfe671c61';
 const HOST = 'curb.guide';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
-const SITEMAPS = ['sitemap.xml', 'sitemap-blocks.xml'];
+const SITEMAPS = ['sitemap.xml', 'sitemap-blocks.xml', 'sitemap-cities.xml'];
 const BATCH = 10000; // IndexNow's per-request URL cap
 
 /** <loc> → <lastmod> ('' when absent) for one sitemap. */

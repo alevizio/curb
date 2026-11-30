@@ -296,6 +296,214 @@
       "destination": "/cambridge.html"
     },
     {
+      "source": "/berkeley/n",
+      "destination": "/berkeley/n/index.html"
+    },
+    {
+      "source": "/berkeley/n/:slug",
+      "destination": "/berkeley/n/:slug.html"
+    },
+    {
+      "source": "/chicago/n",
+      "destination": "/chicago/n/index.html"
+    },
+    {
+      "source": "/chicago/n/:slug",
+      "destination": "/chicago/n/:slug.html"
+    },
+    {
+      "source": "/denver/n",
+      "destination": "/denver/n/index.html"
+    },
+    {
+      "source": "/denver/n/:slug",
+      "destination": "/denver/n/:slug.html"
+    },
+    {
+      "source": "/glendale/n",
+      "destination": "/glendale/n/index.html"
+    },
+    {
+      "source": "/glendale/n/:slug",
+      "destination": "/glendale/n/:slug.html"
+    },
+    {
+      "source": "/hoboken/n",
+      "destination": "/hoboken/n/index.html"
+    },
+    {
+      "source": "/hoboken/n/:slug",
+      "destination": "/hoboken/n/:slug.html"
+    },
+    {
+      "source": "/la-county/n",
+      "destination": "/la-county/n/index.html"
+    },
+    {
+      "source": "/la-county/n/:slug",
+      "destination": "/la-county/n/:slug.html"
+    },
+    {
+      "source": "/lodi/n",
+      "destination": "/lodi/n/index.html"
+    },
+    {
+      "source": "/lodi/n/:slug",
+      "destination": "/lodi/n/:slug.html"
+    },
+    {
+      "source": "/los-angeles/n",
+      "destination": "/los-angeles/n/index.html"
+    },
+    {
+      "source": "/los-angeles/n/:slug",
+      "destination": "/los-angeles/n/:slug.html"
+    },
+    {
+      "source": "/madison/n",
+      "destination": "/madison/n/index.html"
+    },
+    {
+      "source": "/madison/n/:slug",
+      "destination": "/madison/n/:slug.html"
+    },
+    {
+      "source": "/milwaukee/n",
+      "destination": "/milwaukee/n/index.html"
+    },
+    {
+      "source": "/milwaukee/n/:slug",
+      "destination": "/milwaukee/n/:slug.html"
+    },
+    {
+      "source": "/montreal/n",
+      "destination": "/montreal/n/index.html"
+    },
+    {
+      "source": "/montreal/n/:slug",
+      "destination": "/montreal/n/:slug.html"
+    },
+    {
+      "source": "/new-york/n",
+      "destination": "/new-york/n/index.html"
+    },
+    {
+      "source": "/new-york/n/:slug",
+      "destination": "/new-york/n/:slug.html"
+    },
+    {
+      "source": "/norfolk/n",
+      "destination": "/norfolk/n/index.html"
+    },
+    {
+      "source": "/norfolk/n/:slug",
+      "destination": "/norfolk/n/:slug.html"
+    },
+    {
+      "source": "/oakland/n",
+      "destination": "/oakland/n/index.html"
+    },
+    {
+      "source": "/oakland/n/:slug",
+      "destination": "/oakland/n/:slug.html"
+    },
+    {
+      "source": "/paterson/n",
+      "destination": "/paterson/n/index.html"
+    },
+    {
+      "source": "/paterson/n/:slug",
+      "destination": "/paterson/n/:slug.html"
+    },
+    {
+      "source": "/philadelphia/n",
+      "destination": "/philadelphia/n/index.html"
+    },
+    {
+      "source": "/philadelphia/n/:slug",
+      "destination": "/philadelphia/n/:slug.html"
+    },
+    {
+      "source": "/pittsburgh/n",
+      "destination": "/pittsburgh/n/index.html"
+    },
+    {
+      "source": "/pittsburgh/n/:slug",
+      "destination": "/pittsburgh/n/:slug.html"
+    },
+    {
+      "source": "/riverside/n",
+      "destination": "/riverside/n/index.html"
+    },
+    {
+      "source": "/riverside/n/:slug",
+      "destination": "/riverside/n/:slug.html"
+    },
+    {
+      "source": "/sacramento/n",
+      "destination": "/sacramento/n/index.html"
+    },
+    {
+      "source": "/sacramento/n/:slug",
+      "destination": "/sacramento/n/:slug.html"
+    },
+    {
+      "source": "/saint-paul/n",
+      "destination": "/saint-paul/n/index.html"
+    },
+    {
+      "source": "/saint-paul/n/:slug",
+      "destination": "/saint-paul/n/:slug.html"
+    },
+    {
+      "source": "/san-diego/n",
+      "destination": "/san-diego/n/index.html"
+    },
+    {
+      "source": "/san-diego/n/:slug",
+      "destination": "/san-diego/n/:slug.html"
+    },
+    {
+      "source": "/san-jose/n",
+      "destination": "/san-jose/n/index.html"
+    },
+    {
+      "source": "/san-jose/n/:slug",
+      "destination": "/san-jose/n/:slug.html"
+    },
+    {
+      "source": "/santa-monica/n",
+      "destination": "/santa-monica/n/index.html"
+    },
+    {
+      "source": "/santa-monica/n/:slug",
+      "destination": "/santa-monica/n/:slug.html"
+    },
+    {
+      "source": "/somerville/n",
+      "destination": "/somerville/n/index.html"
+    },
+    {
+      "source": "/somerville/n/:slug",
+      "destination": "/somerville/n/:slug.html"
+    },
+    {
+      "source": "/toronto/n",
+      "destination": "/toronto/n/index.html"
+    },
+    {
+      "source": "/toronto/n/:slug",
+      "destination": "/toronto/n/:slug.html"
+    },
+    {
+      "source": "/washington-dc/n",
+      "destination": "/washington-dc/n/index.html"
+    },
+    {
+      "source": "/washington-dc/n/:slug",
+      "destination": "/washington-dc/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

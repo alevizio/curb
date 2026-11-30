@@ -14,25 +14,14 @@
 //
 // Run: npm run build:hoodpages   (Node 18+, no deps)
 
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync, openSync, readSync, closeSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import { slug, pagedHoods } from '../lib/hoods.js';   // MIN_TICKETS floor lives there (shared with /b/ links)
 import { schedShort } from '../api/block.js';         // same schedule wording as the /b/ pages
-import { gitDate, today } from './lastmod.mjs';
+import { gitDate, today, cityDataDate } from './lastmod.mjs';
 import { HOLIDAY_SCHEDULE_BLOCKS } from './build-holidays-page.mjs'; // the /holidays page's count, so the FAQ agrees
 import { PUBLIC, BOSTON } from './cities/public.mjs';  // the cities in the sitemap
 
 const ROOT = new URL('../', import.meta.url);
-// The day a city's data was built ("YYYY-MM-DD"): its segments.json starts with _meta.generated, so the file's first bytes
-// tell it (Chicago's is 20 MB); the whole file is read only if they don't.
-function cityDataDate(id) {
-  const file = new URL(`data/${id}/segments.json`, ROOT);
-  try {
-    const fd = openSync(file, 'r'), buf = Buffer.alloc(4096);
-    const n = readSync(fd, buf, 0, buf.length, 0); closeSync(fd);
-    const m = /"generated"\s*:\s*"(\d{4}-\d{2}-\d{2})/.exec(buf.toString('utf8', 0, n));
-    return m ? m[1] : String(JSON.parse(readFileSync(file, 'utf8'))._meta.generated).slice(0, 10);
-  } catch { return null; }
-}
 const stats = JSON.parse(readFileSync(new URL('data/stats.json', ROOT), 'utf8'));
 
 const FINE = 105;           // current SF street-cleaning fine (2026)

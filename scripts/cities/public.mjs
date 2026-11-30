@@ -8,7 +8,7 @@
 //
 // Making a built city public is one line here, then run, in order:
 //   node scripts/cities/configs.mjs && node scripts/cities/city-page.mjs && node scripts/cities/boston-page.mjs \
-//     && node scripts/cities/city-pages.mjs && npm run build:hoodpages
+//     && node scripts/cities/city-pages.mjs && node scripts/cities/city-hoods.mjs && npm run build:hoodpages
 export const PUBLIC = [
   'berkeley', 'chicago', 'denver', 'glendale', 'hoboken', 'la-county', 'lodi', 'los-angeles', 'madison', 'milwaukee',
   'montreal', 'new-york', 'norfolk', 'oakland', 'paterson', 'philadelphia', 'pittsburgh', 'riverside', 'sacramento',

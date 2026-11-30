@@ -164,8 +164,10 @@ function cityPage(id) {
     ['welcome', /<p>You're on San Francisco's map:[\s\S]*?<\/p>/, pub ? `<p>You're on ${esc(name)}'s map. ${esc(rule)} Tap where you parked for the rules.</p>`
       : `<p>You're on ${esc(name)}'s map, <b>a preview</b>. ${esc(rule)} Tap where you parked for the rules.</p>`],
     // folded (owner, 2026-11-30: the welcome card shouldn't list every neighborhood); the menu's Neighborhoods opens it
-    ['neighborhoods', /<!-- hoods:start[\s\S]*?<!-- hoods:end -->/, hoods.length ? `<details class="whoods"><summary>${esc(name)} neighborhoods</summary><ul>`
-      + hoods.map((h) => `<li><a href="/${id}?bbox=${h.bbox}" data-bbox="${h.bbox}">${esc(h.name)}</a></li>`).join('') + '</ul></details>' : ''],
+    // a public city's street pages (scripts/cities/city-hoods.mjs, /<id>/n) are linked from here too
+    ['neighborhoods', /<!-- hoods:start[\s\S]*?<!-- hoods:end -->/, (hoods.length ? `<details class="whoods"><summary>${esc(name)} neighborhoods</summary><ul>`
+      + hoods.map((h) => `<li><a href="/${id}?bbox=${h.bbox}" data-bbox="${h.bbox}">${esc(h.name)}</a></li>`).join('') + '</ul></details>' : '')
+      + (pub ? `<a class="whoodlink" href="/${id}/n">${esc(name)}, street by street →</a>` : '')],
     ['neighborhood links frame the map', "  if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);\n})();\n", `  if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);
 })();
 ${hoods.length ? `document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); const d=document.querySelector('.whoods'); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } };

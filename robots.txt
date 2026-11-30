@@ -17,3 +17,4 @@ Disallow: /api/
 
 Sitemap: https://curb.guide/sitemap.xml
 Sitemap: https://curb.guide/sitemap-blocks.xml
+Sitemap: https://curb.guide/sitemap-cities.xml
