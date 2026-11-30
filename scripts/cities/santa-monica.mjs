@@ -329,13 +329,16 @@ async function getJSON(url, tries = 4) {
 }
 /** Every feature of an ArcGIS layer as GeoJSON in WGS84, paged by object id order. */
 export async function fetchLayer({ url, oid }, fetchJSON = getJSON) {
+  // the next page starts after the rows received, not after 2000: a server that pages at 1000 skipped half its rows
+  // (found 2026-11-30 building West Hollywood; Santa Monica's and Glendale's servers page at 2000, so their builds were whole)
   const out = [];
-  for (let off = 0; ; off += 2000) {
+  for (;;) {
     const q = new URLSearchParams({ where: '1=1', outFields: '*', outSR: '4326', f: 'geojson', orderByFields: oid,
-      resultOffset: off, resultRecordCount: 2000 });
+      resultOffset: out.length, resultRecordCount: 2000 });
     const page = await fetchJSON(`${url}/query?${q}`);
-    out.push(...(page.features || []));
-    if ((page.features || []).length < 2000 && !(page.properties && page.properties.exceededTransferLimit)) return out;
+    const got = page.features || [];
+    out.push(...got);
+    if (!got.length || (got.length < 2000 && !(page.properties && page.properties.exceededTransferLimit))) return out;
   }
 }
 async function cached(name, fetcher, refresh) {

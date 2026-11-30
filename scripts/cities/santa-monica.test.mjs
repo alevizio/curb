@@ -2,7 +2,7 @@
 // streets and the holidays, on real rows of the City's Street Sweeping and Street Centerlines layers (2026-10-18).
 import fs from 'node:fs';
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { parseSchedule, matchCurbs, keepRules, limits, compass, titleCase, addresses, HOLIDAYS } from './santa-monica.mjs';
+import { parseSchedule, matchCurbs, keepRules, limits, compass, titleCase, addresses, HOLIDAYS, fetchLayer } from './santa-monica.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 const rule = (dow, from, to) => [dow, from, to, 31, 0, 0];
@@ -136,5 +136,18 @@ describe('the built data, read by lib/city.js', () => {
     const south = city.rowsOf(pico).filter((r) => r.cnnrightleft === 'R');
     const next = south.map((r) => city.core.nextSweep(r)).sort((a, b) => a.start - b.start)[0];
     expect([next.mo, next.da, next.fromH, next.toH]).toEqual([11, 30, 3, 6]);   // Fri Nov 27 is a holiday
+  });
+});
+
+describe('fetchLayer: pages by the rows it got, so a server that pages at 1000 loses none (2026-11-30)', () => {
+  it('reads all 2,500 rows of a server that sends 1,000 a page', async () => {
+    const rows = Array.from({ length: 2500 }, (_, i) => ({ type: 'Feature', properties: { objectid: i + 1 } }));
+    const fake = async (url) => {
+      const off = +new URL(url, 'https://x.test').searchParams.get('resultOffset');
+      const page = rows.slice(off, off + 1000);
+      return { features: page, properties: { exceededTransferLimit: off + page.length < rows.length } };
+    };
+    const got = await fetchLayer({ url: 'https://x.test/FeatureServer/0', oid: 'objectid' }, fake);
+    expect(got.map((f) => f.properties.objectid)).toEqual(rows.map((f) => f.properties.objectid));
   });
 });
