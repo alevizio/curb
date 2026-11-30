@@ -350,6 +350,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .cpin i{flex:none;width:16px;height:16px;border-radius:50%;corner-shape:round;background:var(--paper);border:3px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
   .cpin b{flex:none;min-width:26px;height:26px;padding:0 6px;border-radius:13px;display:grid;place-items:center;background:var(--ink);color:var(--paper);
     font-family:'Anton',sans-serif;font-weight:400;font-size:14px;line-height:1;border:2px solid var(--paper);box-shadow:2px 2px 0 rgba(23,21,15,.35)}
+  .cpin i.soon{background:transparent;border-style:dashed;box-shadow:none}
   .cpin span{font-size:12px;font-weight:800;color:var(--ink);background:rgba(253,250,242,.92);border-radius:6px;padding:2px 6px;box-shadow:0 0 0 1.5px rgba(23,21,15,.25)}
   .cpin.nolbl span{display:none}
   .cpin:hover span,.cpin:focus-visible span{display:inline;box-shadow:0 0 0 2px var(--ink)}
@@ -3287,6 +3288,14 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"hoboken","name":"Hoboken","region":"New Jersey","path":"/hoboken","center":[40.744,-74.0305],"bounds":[[40.7304,-74.0485],[40.763,-74.0178]]},
 /* cities:end */
 ];
+// The cities in progress: a dashed "soon" pin each on the zoomed out map, a tap opens /cities#next (owner, 2026-11-30: "can we
+// show the ones we're working on too?"). Written by scripts/cities/configs.mjs from public.mjs's IN_PROGRESS: don't edit here.
+const CITY_SOON=[
+/* soon:start */
+{"id":"cambridge","name":"Cambridge","region":"Massachusetts","center":[42.3736,-71.1097]},
+{"id":"san-mateo","name":"San Mateo","region":"California","center":[37.563,-122.3255]},
+/* soon:end */
+];
 // The map whose bounds hold a point, the smallest when two overlap (Hoboken inside New York's box, Santa Monica inside
 // Los Angeles'), or null; `but` leaves one out (this page's own city).
 function mapAt(lat,lng,but){
@@ -3605,7 +3614,8 @@ function drawCityPins(){
   if(pinLayer){map.removeLayer(pinLayer);pinLayer=null;}
   if(EMBED||map.getZoom()>PIN_ZOOM){ if(cityPop)map.closePopup(cityPop); return; }
   const groups=[];
-  for(const m of CITY_MAPS){
+  // the live maps first, so a crowded pin is named after one; then the cities in progress
+  for(const m of [...CITY_MAPS,...CITY_SOON.map(x=>({...x,soon:true,path:'/cities#next'}))]){
     if(m.id===CITY)continue;
     const p=map.latLngToLayerPoint(m.center), g=groups.find(x=>x.p.distanceTo(p)<PIN_GAP);
     if(g)g.list.push(m); else groups.push({p,list:[m]});
@@ -3613,18 +3623,18 @@ function drawCityPins(){
   // names to the right of their pins, left off where they would cover another pin or name
   const boxes=groups.map(g=>[g.p.x-15,g.p.y-15,g.p.x+15,g.p.y+15]), hit=(a,b)=>a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];
   pinLayer=L.layerGroup(groups.map((g,i)=>{
-    const one=g.list.length===1, m=g.list[0], label=one?m.name:m.name+' +'+(g.list.length-1);
+    const one=g.list.length===1, m=g.list[0], label=(one?m.name:m.name+' +'+(g.list.length-1))+(one&&m.soon?' · soon':'');
     const box=[g.p.x+12,g.p.y-11,g.p.x+20+label.length*7.4,g.p.y+11];
     const shown=!boxes.some((b,j)=>j!==i&&hit(box,b)); if(shown)boxes.push(box);
     const at=one?m.center:L.latLngBounds(g.list.map(x=>x.center)).getCenter();
-    const mk=L.marker(at,{keyboard:true,title:one?'Open the '+m.name+' map':g.list.map(x=>x.name).join(', '),
-      icon:L.divIcon({className:'cpin'+(shown?'':' nolbl'),html:(one?'<i></i>':'<b>'+g.list.length+'</b>')+'<span>'+esc(label)+'</span>',iconSize:[one?16:26,one?16:26],iconAnchor:[one?8:13,one?8:13]})});
+    const mk=L.marker(at,{keyboard:true,title:one?(m.soon?m.name+': in progress':'Open the '+m.name+' map'):g.list.map(x=>x.name).join(', '),
+      icon:L.divIcon({className:'cpin'+(shown?'':' nolbl'),html:(one?'<i'+(m.soon?' class="soon"':'')+'></i>':'<b>'+g.list.length+'</b>')+'<span>'+esc(label)+'</span>',iconSize:[one?16:26,one?16:26],iconAnchor:[one?8:13,one?8:13]})});
     return mk.on('click',()=>{
-      if(one){track('city_pin');location.assign(m.path);return;}
+      if(one){track(m.soon?'city_pin_soon':'city_pin');location.assign(m.path);return;}
       const ul=document.createElement('ul');
       g.list.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(x=>{
         const link=ul.appendChild(document.createElement('li')).appendChild(document.createElement('a'));
-        link.href=x.path; link.textContent=x.name; link.onclick=()=>track('city_pin');
+        link.href=x.path; link.textContent=x.name+(x.soon?' · soon':''); link.onclick=()=>track(x.soon?'city_pin_soon':'city_pin');
       });
       cityPop=L.popup({className:'cpop',closeButton:false,offset:[0,-8],autoPanPaddingTopLeft:[16,110],autoPanPaddingBottomRight:[16,120]})
         .setLatLng(at).setContent(ul).openOn(map);

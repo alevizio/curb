@@ -8,7 +8,7 @@
 // Run after a city's build: node scripts/cities/configs.mjs
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { PUBLIC, BOSTON } from './public.mjs';
+import { PUBLIC, BOSTON, IN_PROGRESS } from './public.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const KEEP = ['id', 'name', 'region', 'tz', 'center', 'zoom', 'bounds', 'holidays', 'holidayRule', 'cityHolidays', 'fine', 'tow', 'winter'];
@@ -47,9 +47,18 @@ const lines = maps.sort((a, b) => blocks[b] - blocks[a] || a.localeCompare(b)).m
   const c = id === BOSTON.id ? BOSTON : configs[id];
   return JSON.stringify({ id, name: c.name, region: c.region, path: '/' + id, center: c.center, bounds: c.bounds }) + ',';
 });
-const html = fs.readFileSync(ROOT + 'index.html', 'utf8');
-const marked = /(\/\* cities:start \*\/\n)[\s\S]*?(\/\* cities:end \*\/)/;
-if (!marked.test(html)) throw new Error('index.html has no /* cities:start */ ... /* cities:end */ markers in CITY_MAPS');
-const next = html.replace(marked, (_, a, b) => a + lines.map((l) => l + '\n').join('') + b);
-if (next !== html) fs.writeFileSync(ROOT + 'index.html', next);
+// the lines between index.html's /* <name>:start */ and /* <name>:end */ markers (extracted: CITY_MAPS and CITY_SOON both use it)
+function writeMarked(name, list) {
+  const html = fs.readFileSync(ROOT + 'index.html', 'utf8');
+  const marked = new RegExp(`(\\/\\* ${name}:start \\*\\/\\n)[\\s\\S]*?(\\/\\* ${name}:end \\*\\/)`);
+  if (!marked.test(html)) throw new Error(`index.html has no /* ${name}:start */ ... /* ${name}:end */ markers`);
+  const next = html.replace(marked, (_, a, b) => a + list.map((l) => l + '\n').join('') + b);
+  if (next !== html) fs.writeFileSync(ROOT + 'index.html', next);
+}
+writeMarked('cities', lines);
 console.error(`[configs] index.html CITY_MAPS: ${maps.length} public cities`);
+
+// index.html's CITY_SOON: the cities in progress, a dashed "soon" pin each (a tap opens /cities#next), between its soon markers
+const soon = IN_PROGRESS.filter((x) => !PUBLIC.includes(x.id) && x.center).map((x) => JSON.stringify({ id: x.id, name: x.name, region: x.region, center: x.center }) + ',');
+writeMarked('soon', soon);
+console.error(`[configs] index.html CITY_SOON: ${soon.length} cities in progress`);

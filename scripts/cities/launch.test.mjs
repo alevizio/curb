@@ -123,7 +123,9 @@ describe('a preview (any city built but not public yet)', () => {
       expect(sitemap).not.toContain(`<loc>https://curb.guide/${id}</loc>`);
       expect(sitemap).not.toContain(`https://curb.guide/${id}/`);
       expect(hub).not.toContain(`href="/${id}"`);
-      expect(home).not.toContain(`"id":"${id}"`);
+      // never a live map (CITY_MAPS); a city in progress may have a "soon" pin (CITY_SOON), which opens /cities, never the preview
+      expect(home.match(/\/\* cities:start \*\/\n([\s\S]*?)\/\* cities:end \*\//)[1]).not.toContain(`"id":"${id}"`);
+      expect(home).not.toContain(`"path":"/${id}"`);
     });
   }
 });
@@ -187,6 +189,15 @@ describe('the generated pages are current', () => {
       expect(block).toContain(JSON.stringify({ id, name: c.name, region: c.region, path: '/' + id, center: c.center, bounds: c.bounds }));
     }
     expect(home).toContain('const CITY_MAPS=[{"id":"sf","name":"San Francisco"');
+  });
+  it('index.html\'s CITY_SOON is every city in progress that isn\'t public yet, a "soon" pin each (scripts/cities/configs.mjs)', () => {
+    const block = home.match(/\/\* soon:start \*\/\n([\s\S]*?)\/\* soon:end \*\//)[1];
+    const next = IN_PROGRESS.filter((x) => !PUBLIC.includes(x.id));
+    expect([...block.matchAll(/"id":"([a-z-]+)"/g)].map((m) => m[1])).toEqual(next.map((x) => x.id));
+    for (const x of next) {
+      expect(x.center, `${x.id} needs a center in public.mjs IN_PROGRESS`).toHaveLength(2);
+      expect(block).toContain(JSON.stringify({ id: x.id, name: x.name, region: x.region, center: x.center }));
+    }
   });
   it('the words people search for each city\'s rule', () => {
     expect(ruleTerm(json('data/new-york/city.json'))).toBe('alternate side parking');

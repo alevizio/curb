@@ -15,11 +15,12 @@ export const PUBLIC = [
   'saint-paul', 'san-diego', 'san-jose', 'santa-monica', 'somerville', 'toronto', 'washington-dc',
 ];
 
-// On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself).
+// On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a
+// dashed "soon" pin on the maps zoomed out (index.html CITY_SOON, written by configs.mjs; owner, 2026-11-30).
 export const IN_PROGRESS = [
-  { id: 'toronto', name: 'Toronto', region: 'Ontario', note: 'Being built now.' },
-  { id: 'cambridge', name: 'Cambridge', region: 'Massachusetts', note: 'Built from the City\'s 2026 schedule. Being checked before it opens.' },
-  { id: 'san-mateo', name: 'San Mateo', region: 'California', note: 'Which streets have posted sweeping signs isn\'t known yet.' },
+  { id: 'toronto', name: 'Toronto', region: 'Ontario', center: [43.6532, -79.3832], note: 'Being built now.' },
+  { id: 'cambridge', name: 'Cambridge', region: 'Massachusetts', center: [42.3736, -71.1097], note: 'Built from the City\'s 2026 schedule. Being checked before it opens.' },
+  { id: 'san-mateo', name: 'San Mateo', region: 'California', center: [37.563, -122.3255], note: 'Which streets have posted sweeping signs isn\'t known yet.' },
 ];
 
 export const isPublic = (id) => PUBLIC.includes(id);
