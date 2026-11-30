@@ -101,6 +101,8 @@ const STYLE = `
   .hero{display:flex;flex-wrap:wrap;align-items:center;gap:28px clamp(28px,5vw,64px);
     padding:clamp(40px,8vh,80px) 0 clamp(8px,2vh,16px)}
   .hero-tx{flex:1 1 440px;min-width:0}
+  .crumb{font-size:13px;font-weight:700;color:var(--ink-soft);margin-bottom:14px}
+  .crumb a{color:var(--ink-soft);text-underline-offset:3px}
   .kicker,.sec-k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
   h1{font-family:'Anton',sans-serif;text-transform:uppercase;line-height:.92;letter-spacing:.005em;
     font-size:clamp(46px,7.6vw,92px);margin-top:12px}
@@ -210,9 +212,11 @@ export function renderHolidaysPage() {
   const title = `SF Street Sweeping Holidays ${span} | CURB`;
   const desc = `Every San Francisco street sweeping holiday, ${span}: the date, the holiday and whether blocks with a posted holiday schedule are swept.`;
   const url = 'https://curb.guide/holidays';
+  // under San Francisco's landing page (/san-francisco, scripts/build-sf-page.mjs), as in the nav
   const ld = jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'CURB', item: 'https://curb.guide/' },
-    { '@type': 'ListItem', position: 2, name: 'Street sweeping holidays' }] });
+    { '@type': 'ListItem', position: 2, name: 'San Francisco', item: 'https://curb.guide/san-francisco' },
+    { '@type': 'ListItem', position: 3, name: 'Street sweeping holidays' }] });
 
   const sourceLine = (posted.length ? `The ${andList(posted.map(String))} dates are SFMTA's posted schedule. ` : '') +
     (derived.length ? `Dates in ${andList(derived.map(String))} follow SFMTA's rule and will be re-checked when SFMTA posts them, weekend holidays first. ` : '') +
@@ -277,6 +281,7 @@ ${trs}
 <main class="wrap">
   <div class="hero">
     <div class="hero-tx">
+      <nav class="crumb" aria-label="Breadcrumb"><a href="/san-francisco">San Francisco</a> <span aria-hidden="true">›</span> Street sweeping holidays</nav>
       <div class="kicker">San Francisco · ${span}</div>
       <h1>Street sweeping holidays<span class="dot">.</span></h1>
       <p class="sub">The days San Francisco's <b>regular street sweeping stops</b>, every date through ${esc(last.name)} ${last.y}. From SFMTA's holiday enforcement schedule.</p>

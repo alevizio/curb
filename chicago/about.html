@@ -8,7 +8,7 @@
 <meta name="description" content="Street sweeping in Chicago, block by block: when your side is swept, the $60 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/chicago/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Chicago map","item":"https://curb.guide/chicago"},{"@type":"ListItem","position":4,"name":"How street sweeping works in Chicago","item":"https://curb.guide/chicago/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs on the dates the City lists for each block: in CURB's data, Wednesday, April 1, 2026 to Friday, November 20, 2026. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. Most of it stops on the City's holidays; some overnight rules still run."}},{"@type":"Question","name":"How does street sweeping work in Chicago?","acceptedAnswer":{"@type":"Answer","text":"Residential streets are swept ward section by ward section on two weekdays a month, April to November, between 9 AM and 2 PM; bright orange signs go up two days before."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"One side is swept on each of the two days; the orange signs say which. Both days show on both sides. Season April 1 to November 20, $60 ticket. On the winter overnight ban streets, no parking 3 to 7 AM, December 1 to April 1: cars are towed."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"Most rules stop on these holidays. Rules that run anyway, like some overnight ones, stay on: CURB's colors and alerts already know which. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $60, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Chicago time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Chicago map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Chicago","item":"https://curb.guide/chicago/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs on the dates the City lists for each block: in CURB's data, Wednesday, April 1, 2026 to Friday, November 20, 2026. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. Most of it stops on the City's holidays; some overnight rules still run."}},{"@type":"Question","name":"How does street sweeping work in Chicago?","acceptedAnswer":{"@type":"Answer","text":"Residential streets are swept ward section by ward section on two weekdays a month, April to November, between 9 AM and 2 PM; bright orange signs go up two days before."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"One side is swept on each of the two days; the orange signs say which. Both days show on both sides. Season April 1 to November 20, $60 ticket. On the winter overnight ban streets, no parking 3 to 7 AM, December 1 to April 1: cars are towed."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"Most rules stop on these holidays. Rules that run anyway, like some overnight ones, stay on: CURB's colors and alerts already know which. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $60, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Chicago time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Chicago map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,6 +311,26 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
 <body data-city="chicago" data-city-name="Chicago" data-city-data="https://data.cityofchicago.org/d/2r7q-emq3">
 
@@ -374,10 +394,104 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
+  <section class="wrap sec" id="neighborhoods">
+    <div class="k">77 neighborhoods</div>
+    <h2>Find your street.</h2>
     <p class="lede">Each block with a rule, by neighborhood, with its cross streets and each side's days and hours: <a href="/chicago/n">Chicago street sweeping by neighborhood</a>.</p>
+    <div class="hgrid">
+      <a href="/chicago/n/near-west-side"><b>Near West Side</b><span>1,398 blocks</span></a>
+      <a href="/chicago/n/austin"><b>Austin</b><span>1,305 blocks</span></a>
+      <a href="/chicago/n/west-town"><b>West Town</b><span>1,161 blocks</span></a>
+      <a href="/chicago/n/ashburn"><b>Ashburn</b><span>1,030 blocks</span></a>
+      <a href="/chicago/n/norwood-park"><b>Norwood Park</b><span>929 blocks</span></a>
+      <a href="/chicago/n/roseland"><b>Roseland</b><span>927 blocks</span></a>
+      <a href="/chicago/n/auburn-gresham"><b>Auburn Gresham</b><span>867 blocks</span></a>
+      <a href="/chicago/n/logan-square"><b>Logan Square</b><span>857 blocks</span></a>
+      <a href="/chicago/n/portage-park"><b>Portage Park</b><span>829 blocks</span></a>
+      <a href="/chicago/n/garfield-ridge"><b>Garfield Ridge</b><span>793 blocks</span></a>
+      <a href="/chicago/n/belmont-cragin"><b>Belmont Cragin</b><span>738 blocks</span></a>
+      <a href="/chicago/n/west-pullman"><b>West Pullman</b><span>714 blocks</span></a>
+    </div>
+    <details class="hall"><summary>All 77 neighborhoods, A to Z</summary><ul>
+      <li><a href="/chicago/n/albany-park">Albany Park</a><span>445 blocks</span></li>
+      <li><a href="/chicago/n/archer-heights">Archer Heights</a><span>216 blocks</span></li>
+      <li><a href="/chicago/n/armour-square">Armour Square</a><span>257 blocks</span></li>
+      <li><a href="/chicago/n/ashburn">Ashburn</a><span>1,030 blocks</span></li>
+      <li><a href="/chicago/n/auburn-gresham">Auburn Gresham</a><span>867 blocks</span></li>
+      <li><a href="/chicago/n/austin">Austin</a><span>1,305 blocks</span></li>
+      <li><a href="/chicago/n/avalon-park">Avalon Park</a><span>243 blocks</span></li>
+      <li><a href="/chicago/n/avondale">Avondale</a><span>385 blocks</span></li>
+      <li><a href="/chicago/n/belmont-cragin">Belmont Cragin</a><span>738 blocks</span></li>
+      <li><a href="/chicago/n/beverly">Beverly</a><span>650 blocks</span></li>
+      <li><a href="/chicago/n/bridgeport">Bridgeport</a><span>487 blocks</span></li>
+      <li><a href="/chicago/n/brighton-park">Brighton Park</a><span>489 blocks</span></li>
+      <li><a href="/chicago/n/burnside">Burnside</a><span>95 blocks</span></li>
+      <li><a href="/chicago/n/calumet-heights">Calumet Heights</a><span>378 blocks</span></li>
+      <li><a href="/chicago/n/chatham">Chatham</a><span>547 blocks</span></li>
+      <li><a href="/chicago/n/chicago-lawn">Chicago Lawn</a><span>632 blocks</span></li>
+      <li><a href="/chicago/n/clearing">Clearing</a><span>420 blocks</span></li>
+      <li><a href="/chicago/n/douglas">Douglas</a><span>290 blocks</span></li>
+      <li><a href="/chicago/n/dunning">Dunning</a><span>639 blocks</span></li>
+      <li><a href="/chicago/n/east-garfield-park">East Garfield Park</a><span>365 blocks</span></li>
+      <li><a href="/chicago/n/east-side">East Side</a><span>400 blocks</span></li>
+      <li><a href="/chicago/n/edgewater">Edgewater</a><span>285 blocks</span></li>
+      <li><a href="/chicago/n/edison-park">Edison Park</a><span>263 blocks</span></li>
+      <li><a href="/chicago/n/englewood">Englewood</a><span>713 blocks</span></li>
+      <li><a href="/chicago/n/forest-glen">Forest Glen</a><span>585 blocks</span></li>
+      <li><a href="/chicago/n/fuller-park">Fuller Park</a><span>187 blocks</span></li>
+      <li><a href="/chicago/n/gage-park">Gage Park</a><span>388 blocks</span></li>
+      <li><a href="/chicago/n/garfield-ridge">Garfield Ridge</a><span>793 blocks</span></li>
+      <li><a href="/chicago/n/grand-boulevard">Grand Boulevard</a><span>371 blocks</span></li>
+      <li><a href="/chicago/n/greater-grand-crossing">Greater Grand Crossing</a><span>636 blocks</span></li>
+      <li><a href="/chicago/n/hegewisch">Hegewisch</a><span>253 blocks</span></li>
+      <li><a href="/chicago/n/hermosa">Hermosa</a><span>225 blocks</span></li>
+      <li><a href="/chicago/n/humboldt-park">Humboldt Park</a><span>625 blocks</span></li>
+      <li><a href="/chicago/n/hyde-park">Hyde Park</a><span>288 blocks</span></li>
+      <li><a href="/chicago/n/irving-park">Irving Park</a><span>667 blocks</span></li>
+      <li><a href="/chicago/n/jefferson-park">Jefferson Park</a><span>511 blocks</span></li>
+      <li><a href="/chicago/n/kenwood">Kenwood</a><span>123 blocks</span></li>
+      <li><a href="/chicago/n/lake-view">Lake View</a><span>494 blocks</span></li>
+      <li><a href="/chicago/n/lincoln-park">Lincoln Park</a><span>502 blocks</span></li>
+      <li><a href="/chicago/n/lincoln-square">Lincoln Square</a><span>480 blocks</span></li>
+      <li><a href="/chicago/n/logan-square">Logan Square</a><span>857 blocks</span></li>
+      <li><a href="/chicago/n/loop">Loop</a><span>91 blocks</span></li>
+      <li><a href="/chicago/n/lower-west-side">Lower West Side</a><span>428 blocks</span></li>
+      <li><a href="/chicago/n/mckinley-park">McKinley Park</a><span>234 blocks</span></li>
+      <li><a href="/chicago/n/montclare">Montclare</a><span>197 blocks</span></li>
+      <li><a href="/chicago/n/morgan-park">Morgan Park</a><span>660 blocks</span></li>
+      <li><a href="/chicago/n/mount-greenwood">Mount Greenwood</a><span>420 blocks</span></li>
+      <li><a href="/chicago/n/near-north-side">Near North Side</a><span>676 blocks</span></li>
+      <li><a href="/chicago/n/near-south-side">Near South Side</a><span>187 blocks</span></li>
+      <li><a href="/chicago/n/near-west-side">Near West Side</a><span>1,398 blocks</span></li>
+      <li><a href="/chicago/n/new-city">New City</a><span>681 blocks</span></li>
+      <li><a href="/chicago/n/north-center">North Center</a><span>394 blocks</span></li>
+      <li><a href="/chicago/n/north-lawndale">North Lawndale</a><span>635 blocks</span></li>
+      <li><a href="/chicago/n/north-park">North Park</a><span>261 blocks</span></li>
+      <li><a href="/chicago/n/norwood-park">Norwood Park</a><span>929 blocks</span></li>
+      <li><a href="/chicago/n/o-hare">O'Hare</a><span>127 blocks</span></li>
+      <li><a href="/chicago/n/oakland">Oakland</a><span>99 blocks</span></li>
+      <li><a href="/chicago/n/portage-park">Portage Park</a><span>829 blocks</span></li>
+      <li><a href="/chicago/n/pullman">Pullman</a><span>216 blocks</span></li>
+      <li><a href="/chicago/n/riverdale">Riverdale</a><span>137 blocks</span></li>
+      <li><a href="/chicago/n/rogers-park">Rogers Park</a><span>364 blocks</span></li>
+      <li><a href="/chicago/n/roseland">Roseland</a><span>927 blocks</span></li>
+      <li><a href="/chicago/n/south-chicago">South Chicago</a><span>508 blocks</span></li>
+      <li><a href="/chicago/n/south-deering">South Deering</a><span>365 blocks</span></li>
+      <li><a href="/chicago/n/south-lawndale">South Lawndale</a><span>595 blocks</span></li>
+      <li><a href="/chicago/n/south-shore">South Shore</a><span>638 blocks</span></li>
+      <li><a href="/chicago/n/uptown">Uptown</a><span>245 blocks</span></li>
+      <li><a href="/chicago/n/washington-heights">Washington Heights</a><span>649 blocks</span></li>
+      <li><a href="/chicago/n/washington-park">Washington Park</a><span>191 blocks</span></li>
+      <li><a href="/chicago/n/west-elsdon">West Elsdon</a><span>245 blocks</span></li>
+      <li><a href="/chicago/n/west-englewood">West Englewood</a><span>620 blocks</span></li>
+      <li><a href="/chicago/n/west-garfield-park">West Garfield Park</a><span>281 blocks</span></li>
+      <li><a href="/chicago/n/west-lawn">West Lawn</a><span>441 blocks</span></li>
+      <li><a href="/chicago/n/west-pullman">West Pullman</a><span>714 blocks</span></li>
+      <li><a href="/chicago/n/west-ridge">West Ridge</a><span>678 blocks</span></li>
+      <li><a href="/chicago/n/west-town">West Town</a><span>1,161 blocks</span></li>
+      <li><a href="/chicago/n/woodlawn">Woodlawn</a><span>278 blocks</span></li>
+    </ul></details>
+    <p class="note">And 76 blocks outside these neighborhoods: <a href="/chicago/n/other-streets">other streets</a>.</p>
   </section>
 
   <section class="wrap sec" id="holidays">
@@ -387,32 +501,32 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
-        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January 1, 2026</td></tr>
-        <tr data-iso="2026-01-19"><td><b>Dr. Martin Luther King Jr.'s Birthday</b></td><td>Monday, January 19, 2026</td></tr>
-        <tr data-iso="2026-02-12"><td><b>Lincoln's Birthday</b></td><td>Thursday, February 12, 2026</td></tr>
-        <tr data-iso="2026-02-16"><td><b>Washington's Birthday</b></td><td>Monday, February 16, 2026</td></tr>
-        <tr data-iso="2026-03-02"><td><b>Pulaski Day</b></td><td>Monday, March 2, 2026</td></tr>
-        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May 25, 2026</td></tr>
-        <tr data-iso="2026-06-19"><td><b>Juneteenth Day</b></td><td>Friday, June 19, 2026</td></tr>
-        <tr data-iso="2026-07-03"><td><b>Independence Day</b></td><td>Friday, July 3, 2026</td></tr>
-        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September 7, 2026</td></tr>
-        <tr data-iso="2026-10-12"><td><b>Columbus Day</b></td><td>Monday, October 12, 2026</td></tr>
-        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November 11, 2026</td></tr>
-        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November 26, 2026</td></tr>
-        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December 25, 2026</td></tr>
-        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January 1, 2027</td></tr>
-        <tr data-iso="2027-01-18"><td><b>Dr. Martin Luther King Jr.'s Birthday</b></td><td>Monday, January 18, 2027</td></tr>
-        <tr data-iso="2027-02-12"><td><b>Lincoln's Birthday</b></td><td>Friday, February 12, 2027</td></tr>
-        <tr data-iso="2027-02-15"><td><b>Washington's Birthday</b></td><td>Monday, February 15, 2027</td></tr>
-        <tr data-iso="2027-03-01"><td><b>Pulaski Day</b></td><td>Monday, March 1, 2027</td></tr>
-        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May 31, 2027</td></tr>
-        <tr data-iso="2027-06-18"><td><b>Juneteenth Day</b></td><td>Friday, June 18, 2027</td></tr>
-        <tr data-iso="2027-07-05"><td><b>Independence Day</b></td><td>Monday, July 5, 2027</td></tr>
-        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September 6, 2027</td></tr>
-        <tr data-iso="2027-10-11"><td><b>Columbus Day</b></td><td>Monday, October 11, 2027</td></tr>
-        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November 11, 2027</td></tr>
-        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November 25, 2027</td></tr>
-        <tr data-iso="2027-12-24"><td><b>Christmas Day</b></td><td>Friday, December 24, 2027</td></tr>
+        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-19"><td><b>Dr. Martin Luther King Jr.'s Birthday</b></td><td>Monday, January&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-02-12"><td><b>Lincoln's Birthday</b></td><td>Thursday, February&nbsp;12,&nbsp;2026</td></tr>
+        <tr data-iso="2026-02-16"><td><b>Washington's Birthday</b></td><td>Monday, February&nbsp;16,&nbsp;2026</td></tr>
+        <tr data-iso="2026-03-02"><td><b>Pulaski Day</b></td><td>Monday, March&nbsp;2,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2026-06-19"><td><b>Juneteenth Day</b></td><td>Friday, June&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-03"><td><b>Independence Day</b></td><td>Friday, July&nbsp;3,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September&nbsp;7,&nbsp;2026</td></tr>
+        <tr data-iso="2026-10-12"><td><b>Columbus Day</b></td><td>Monday, October&nbsp;12,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November&nbsp;11,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-18"><td><b>Dr. Martin Luther King Jr.'s Birthday</b></td><td>Monday, January&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-02-12"><td><b>Lincoln's Birthday</b></td><td>Friday, February&nbsp;12,&nbsp;2027</td></tr>
+        <tr data-iso="2027-02-15"><td><b>Washington's Birthday</b></td><td>Monday, February&nbsp;15,&nbsp;2027</td></tr>
+        <tr data-iso="2027-03-01"><td><b>Pulaski Day</b></td><td>Monday, March&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;31,&nbsp;2027</td></tr>
+        <tr data-iso="2027-06-18"><td><b>Juneteenth Day</b></td><td>Friday, June&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-05"><td><b>Independence Day</b></td><td>Monday, July&nbsp;5,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September&nbsp;6,&nbsp;2027</td></tr>
+        <tr data-iso="2027-10-11"><td><b>Columbus Day</b></td><td>Monday, October&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;25,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-24"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;24,&nbsp;2027</td></tr>
       </tbody>
     </table>
     

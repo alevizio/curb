@@ -12,7 +12,8 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 ## Cities
 
 - [San Francisco, California](https://curb.guide/): street sweeping, $105 ticket, plus permit areas, meters, loading zones and the
-  times tickets actually land on each block. Rules and research: https://curb.guide/about. Holidays: https://curb.guide/holidays
+  times tickets actually land on each block. Rules in plain words: https://curb.guide/san-francisco. Holidays: https://curb.guide/holidays.
+  Research: https://curb.guide/about#sf
 - [Boston, Massachusetts](https://curb.guide/boston): street cleaning, plus paid and permit curbs. Rules in plain words: https://curb.guide/boston/about
 - [Berkeley, California](https://curb.guide/berkeley): street sweeping, $73 ticket. Rules in plain words: https://curb.guide/berkeley/about. Rules as JSON: https://curb.guide/data/berkeley/city.json
 - [Calgary, Alberta](https://curb.guide/calgary): snow route parking, $120 ticket, tow on some streets. Rules in plain words: https://curb.guide/calgary/about. Rules as JSON: https://curb.guide/data/calgary/city.json

@@ -8,7 +8,7 @@
 <meta name="description" content="Night parking in Milwaukee, block by block: when your side closes, the $30 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/milwaukee/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Milwaukee map","item":"https://curb.guide/milwaukee"},{"@type":"ListItem","position":4,"name":"How night parking works in Milwaukee","item":"https://curb.guide/milwaukee/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does night parking work in Milwaukee?","acceptedAnswer":{"@type":"Answer","text":"Night parking needs a City permit. With one, park on the side with even house numbers on nights with an even date (the date before midnight) and on the odd side on odd dates, 2 to 6 AM. Most streets alternate all year; from December 1 to March 1 through highways and bus routes have no night parking on either side."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Wrong side: a $30 ticket ($25 with no night permit, $35 on a through highway or bus route in winter). Sunday mornings and the mornings of and after seven holidays are free. In a declared snow emergency the hours are 10 PM to 6 AM, tickets are $50 to $150, and cars can be towed."}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $30, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then turn on alerts: a push around 9 PM on the nights your side closes, on Milwaukee time, or put them in your calendar. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Milwaukee map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Milwaukee","item":"https://curb.guide/milwaukee/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does night parking work in Milwaukee?","acceptedAnswer":{"@type":"Answer","text":"Night parking needs a City permit. With one, park on the side with even house numbers on nights with an even date (the date before midnight) and on the odd side on odd dates, 2 to 6 AM. Most streets alternate all year; from December 1 to March 1 through highways and bus routes have no night parking on either side."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Wrong side: a $30 ticket ($25 with no night permit, $35 on a through highway or bus route in winter). Sunday mornings and the mornings of and after seven holidays are free. In a declared snow emergency the hours are 10 PM to 6 AM, tickets are $50 to $150, and cars can be towed."}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $30, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then turn on alerts: a push around 9 PM on the nights your side closes, on Milwaukee time, or put them in your calendar. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Milwaukee map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,6 +311,26 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
 <body data-city="milwaukee" data-city-name="Milwaukee" data-city-data="https://data.milwaukee.gov/dataset/streets">
 
@@ -366,10 +386,208 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
+  <section class="wrap sec" id="neighborhoods">
+    <div class="k">181 neighborhoods</div>
+    <h2>Find your street.</h2>
     <p class="lede">Each block with a rule, by neighborhood, with its cross streets and each side's days and hours: <a href="/milwaukee/n">Milwaukee night parking by neighborhood</a>.</p>
+    <div class="hgrid">
+      <a href="/milwaukee/n/bay-view"><b>Bay View</b><span>620 blocks</span></a>
+      <a href="/milwaukee/n/old-north-milwaukee"><b>Old North Milwaukee</b><span>413 blocks</span></a>
+      <a href="/milwaukee/n/silver-spring"><b>Silver Spring</b><span>362 blocks</span></a>
+      <a href="/milwaukee/n/harambee"><b>Harambee</b><span>318 blocks</span></a>
+      <a href="/milwaukee/n/jackson-park"><b>Jackson Park</b><span>308 blocks</span></a>
+      <a href="/milwaukee/n/lincoln-creek"><b>Lincoln Creek</b><span>262 blocks</span></a>
+      <a href="/milwaukee/n/north-division"><b>North Division</b><span>256 blocks</span></a>
+      <a href="/milwaukee/n/midtown"><b>Midtown</b><span>242 blocks</span></a>
+      <a href="/milwaukee/n/menomonee-river-hills"><b>Menomonee River Hills</b><span>241 blocks</span></a>
+      <a href="/milwaukee/n/tippecanoe"><b>Tippecanoe</b><span>230 blocks</span></a>
+      <a href="/milwaukee/n/capitol-heights"><b>Capitol Heights</b><span>202 blocks</span></a>
+      <a href="/milwaukee/n/amani"><b>Amani</b><span>200 blocks</span></a>
+    </div>
+    <details class="hall"><summary>All 181 neighborhoods, A to Z</summary><ul>
+      <li><a href="/milwaukee/n/alcott-park">Alcott Park</a><span>32 blocks</span></li>
+      <li><a href="/milwaukee/n/alverno">Alverno</a><span>38 blocks</span></li>
+      <li><a href="/milwaukee/n/amani">Amani</a><span>200 blocks</span></li>
+      <li><a href="/milwaukee/n/arlington-gardens">Arlington Gardens</a><span>95 blocks</span></li>
+      <li><a href="/milwaukee/n/arlington-heights">Arlington Heights</a><span>148 blocks</span></li>
+      <li><a href="/milwaukee/n/avenues-west">Avenues West</a><span>45 blocks</span></li>
+      <li><a href="/milwaukee/n/baran-park">Baran Park</a><span>24 blocks</span></li>
+      <li><a href="/milwaukee/n/bay-view">Bay View</a><span>620 blocks</span></li>
+      <li><a href="/milwaukee/n/bluemound-heights">Bluemound Heights</a><span>153 blocks</span></li>
+      <li><a href="/milwaukee/n/borchert-field">Borchert Field</a><span>69 blocks</span></li>
+      <li><a href="/milwaukee/n/bradley-estates">Bradley Estates</a><span>79 blocks</span></li>
+      <li><a href="/milwaukee/n/brewer-s-hill">Brewer's Hill</a><span>71 blocks</span></li>
+      <li><a href="/milwaukee/n/brynwood">Brynwood</a><span>10 blocks</span></li>
+      <li><a href="/milwaukee/n/burnham-park">Burnham Park</a><span>112 blocks</span></li>
+      <li><a href="/milwaukee/n/calumet-farms">Calumet Farms</a><span>63 blocks</span></li>
+      <li><a href="/milwaukee/n/cannon-park">Cannon Park</a><span>73 blocks</span></li>
+      <li><a href="/milwaukee/n/capitol-heights">Capitol Heights</a><span>202 blocks</span></li>
+      <li><a href="/milwaukee/n/castle-manor">Castle Manor</a><span>94 blocks</span></li>
+      <li><a href="/milwaukee/n/clarke-square">Clarke Square</a><span>41 blocks</span></li>
+      <li><a href="/milwaukee/n/clayton-crest">Clayton Crest</a><span>66 blocks</span></li>
+      <li><a href="/milwaukee/n/clock-tower-acres">Clock Tower Acres</a><span>28 blocks</span></li>
+      <li><a href="/milwaukee/n/cold-spring-park">Cold Spring Park</a><span>10 blocks</span></li>
+      <li><a href="/milwaukee/n/college-heights">College Heights</a><span>30 blocks</span></li>
+      <li><a href="/milwaukee/n/columbus-park">Columbus Park</a><span>112 blocks</span></li>
+      <li><a href="/milwaukee/n/concordia">Concordia</a><span>8 blocks</span></li>
+      <li><a href="/milwaukee/n/cooper-park">Cooper Park</a><span>130 blocks</span></li>
+      <li><a href="/milwaukee/n/copernicus-park">Copernicus Park</a><span>44 blocks</span></li>
+      <li><a href="/milwaukee/n/dineen-park">Dineen Park</a><span>106 blocks</span></li>
+      <li><a href="/milwaukee/n/downer-woods">Downer Woods</a><span>17 blocks</span></li>
+      <li><a href="/milwaukee/n/dretzka-park">Dretzka Park</a><span>15 blocks</span></li>
+      <li><a href="/milwaukee/n/enderis-park">Enderis Park</a><span>109 blocks</span></li>
+      <li><a href="/milwaukee/n/estabrook-park">Estabrook Park</a><span>21 blocks</span></li>
+      <li><a href="/milwaukee/n/euclid-park">Euclid Park</a><span>53 blocks</span></li>
+      <li><a href="/milwaukee/n/fair-park">Fair Park</a><span>76 blocks</span></li>
+      <li><a href="/milwaukee/n/fairfield">Fairfield</a><span>69 blocks</span></li>
+      <li><a href="/milwaukee/n/fairview">Fairview</a><span>147 blocks</span></li>
+      <li><a href="/milwaukee/n/fernwood">Fernwood</a><span>106 blocks</span></li>
+      <li><a href="/milwaukee/n/florist-highlands">Florist Highlands</a><span>55 blocks</span></li>
+      <li><a href="/milwaukee/n/forest-home-hills">Forest Home Hills</a><span>36 blocks</span></li>
+      <li><a href="/milwaukee/n/franklin-heights">Franklin Heights</a><span>194 blocks</span></li>
+      <li><a href="/milwaukee/n/freedom-village">Freedom Village</a><span>6 blocks</span></li>
+      <li><a href="/milwaukee/n/garden-homes">Garden Homes</a><span>73 blocks</span></li>
+      <li><a href="/milwaukee/n/golden-gate">Golden Gate</a><span>41 blocks</span></li>
+      <li><a href="/milwaukee/n/golden-valley">Golden Valley</a><span>116 blocks</span></li>
+      <li><a href="/milwaukee/n/goldman-park">Goldman Park</a><span>58 blocks</span></li>
+      <li><a href="/milwaukee/n/gra-ram">Gra-Ram</a><span>77 blocks</span></li>
+      <li><a href="/milwaukee/n/graceland">Graceland</a><span>87 blocks</span></li>
+      <li><a href="/milwaukee/n/grantosa">Grantosa</a><span>53 blocks</span></li>
+      <li><a href="/milwaukee/n/granville-station">Granville Station</a><span>60 blocks</span></li>
+      <li><a href="/milwaukee/n/granville-woods">Granville Woods</a><span>9 blocks</span></li>
+      <li><a href="/milwaukee/n/grasslyn-manor">Grasslyn Manor</a><span>144 blocks</span></li>
+      <li><a href="/milwaukee/n/green-moor">Green Moor</a><span>29 blocks</span></li>
+      <li><a href="/milwaukee/n/grover-heights">Grover Heights</a><span>22 blocks</span></li>
+      <li><a href="/milwaukee/n/halyard-park">Halyard Park</a><span>47 blocks</span></li>
+      <li><a href="/milwaukee/n/hampton-heights">Hampton Heights</a><span>158 blocks</span></li>
+      <li><a href="/milwaukee/n/harambee">Harambee</a><span>318 blocks</span></li>
+      <li><a href="/milwaukee/n/harbor-view">Harbor View</a><span>17 blocks</span></li>
+      <li><a href="/milwaukee/n/harder-s-oaks">Harder's Oaks</a><span>15 blocks</span></li>
+      <li><a href="/milwaukee/n/havenwoods">Havenwoods</a><span>36 blocks</span></li>
+      <li><a href="/milwaukee/n/hawley-farms">Hawley Farms</a><span>51 blocks</span></li>
+      <li><a href="/milwaukee/n/hawthorne-glen">Hawthorne Glen</a><span>22 blocks</span></li>
+      <li><a href="/milwaukee/n/haymarket">Haymarket</a><span>25 blocks</span></li>
+      <li><a href="/milwaukee/n/heritage-heights">Heritage Heights</a><span>39 blocks</span></li>
+      <li><a href="/milwaukee/n/highwood-estates">Highwood Estates</a><span>50 blocks</span></li>
+      <li><a href="/milwaukee/n/hillside">Hillside</a><span>55 blocks</span></li>
+      <li><a href="/milwaukee/n/historic-mitchell-street">Historic Mitchell Street</a><span>54 blocks</span></li>
+      <li><a href="/milwaukee/n/historic-third-ward">Historic Third Ward</a><span>42 blocks</span></li>
+      <li><a href="/milwaukee/n/holler-park">Holler Park</a><span>22 blocks</span></li>
+      <li><a href="/milwaukee/n/honey-creek-manor">Honey Creek Manor</a><span>119 blocks</span></li>
+      <li><a href="/milwaukee/n/honey-creek-parkway">Honey Creek Parkway</a><span>68 blocks</span></li>
+      <li><a href="/milwaukee/n/jackson-park">Jackson Park</a><span>308 blocks</span></li>
+      <li><a href="/milwaukee/n/johnson-s-woods">Johnson's Woods</a><span>108 blocks</span></li>
+      <li><a href="/milwaukee/n/jones-island">Jones' Island</a><span>14 blocks</span></li>
+      <li><a href="/milwaukee/n/juneau-town">Juneau Town</a><span>113 blocks</span></li>
+      <li><a href="/milwaukee/n/kilbourn-town">Kilbourn Town</a><span>149 blocks</span></li>
+      <li><a href="/milwaukee/n/king-park">King Park</a><span>61 blocks</span></li>
+      <li><a href="/milwaukee/n/kops-park">Kops Park</a><span>102 blocks</span></li>
+      <li><a href="/milwaukee/n/lake-park">Lake Park</a><span>7 blocks</span></li>
+      <li><a href="/milwaukee/n/land-bank">Land Bank</a><span>55 blocks</span></li>
+      <li><a href="/milwaukee/n/layton-park">Layton Park</a><span>153 blocks</span></li>
+      <li><a href="/milwaukee/n/lenox-heights">Lenox Heights</a><span>62 blocks</span></li>
+      <li><a href="/milwaukee/n/lincoln-creek">Lincoln Creek</a><span>262 blocks</span></li>
+      <li><a href="/milwaukee/n/lincoln-park">Lincoln Park</a><span>184 blocks</span></li>
+      <li><a href="/milwaukee/n/lincoln-village">Lincoln Village</a><span>63 blocks</span></li>
+      <li><a href="/milwaukee/n/lindsay-park">Lindsay Park</a><span>126 blocks</span></li>
+      <li><a href="/milwaukee/n/little-menomonee-parkway">Little Menomonee Parkway</a><span>41 blocks</span></li>
+      <li><a href="/milwaukee/n/long-view">Long View</a><span>118 blocks</span></li>
+      <li><a href="/milwaukee/n/lower-east-side">Lower East Side</a><span>25 blocks</span></li>
+      <li><a href="/milwaukee/n/lyons-park">Lyons Park</a><span>56 blocks</span></li>
+      <li><a href="/milwaukee/n/mack-acres">Mack Acres</a><span>13 blocks</span></li>
+      <li><a href="/milwaukee/n/maitland-park">Maitland Park</a><span>42 blocks</span></li>
+      <li><a href="/milwaukee/n/maple-tree">Maple Tree</a><span>38 blocks</span></li>
+      <li><a href="/milwaukee/n/marquette">Marquette</a><span>19 blocks</span></li>
+      <li><a href="/milwaukee/n/martin-drive">Martin Drive</a><span>26 blocks</span></li>
+      <li><a href="/milwaukee/n/mcgovern-park">Mcgovern Park</a><span>90 blocks</span></li>
+      <li><a href="/milwaukee/n/melody-view">Melody View</a><span>30 blocks</span></li>
+      <li><a href="/milwaukee/n/menomonee-river-hills">Menomonee River Hills</a><span>241 blocks</span></li>
+      <li><a href="/milwaukee/n/menomonee-river-hills-east">Menomonee River Hills East</a><span>90 blocks</span></li>
+      <li><a href="/milwaukee/n/menomonee-river-valley">Menomonee River Valley</a><span>134 blocks</span></li>
+      <li><a href="/milwaukee/n/merrill-park">Merrill Park</a><span>119 blocks</span></li>
+      <li><a href="/milwaukee/n/metcalfe-park">Metcalfe Park</a><span>86 blocks</span></li>
+      <li><a href="/milwaukee/n/midtown">Midtown</a><span>242 blocks</span></li>
+      <li><a href="/milwaukee/n/mill-valley">Mill Valley</a><span>20 blocks</span></li>
+      <li><a href="/milwaukee/n/miller-valley">Miller Valley</a><span>51 blocks</span></li>
+      <li><a href="/milwaukee/n/milwaukee-river-parkway">Milwaukee River Parkway</a><span>31 blocks</span></li>
+      <li><a href="/milwaukee/n/mitchell-field">Mitchell Field</a><span>31 blocks</span></li>
+      <li><a href="/milwaukee/n/mitchell-park">Mitchell Park</a><span>14 blocks</span></li>
+      <li><a href="/milwaukee/n/mitchell-west">Mitchell West</a><span>94 blocks</span></li>
+      <li><a href="/milwaukee/n/morgan-heights">Morgan Heights</a><span>57 blocks</span></li>
+      <li><a href="/milwaukee/n/morgandale">Morgandale</a><span>145 blocks</span></li>
+      <li><a href="/milwaukee/n/mount-mary">Mount Mary</a><span>103 blocks</span></li>
+      <li><a href="/milwaukee/n/mount-olivet">Mount Olivet</a><span>15 blocks</span></li>
+      <li><a href="/milwaukee/n/muskego-way">Muskego Way</a><span>92 blocks</span></li>
+      <li><a href="/milwaukee/n/nash-park">Nash Park</a><span>90 blocks</span></li>
+      <li><a href="/milwaukee/n/national-park">National Park</a><span>26 blocks</span></li>
+      <li><a href="/milwaukee/n/new-coeln">New Coeln</a><span>21 blocks</span></li>
+      <li><a href="/milwaukee/n/north-division">North Division</a><span>256 blocks</span></li>
+      <li><a href="/milwaukee/n/north-granville">North Granville</a><span>19 blocks</span></li>
+      <li><a href="/milwaukee/n/northpoint">Northpoint</a><span>8 blocks</span></li>
+      <li><a href="/milwaukee/n/northridge">Northridge</a><span>47 blocks</span></li>
+      <li><a href="/milwaukee/n/northridge-lakes">Northridge Lakes</a><span>30 blocks</span></li>
+      <li><a href="/milwaukee/n/old-north-milwaukee">Old North Milwaukee</a><span>413 blocks</span></li>
+      <li><a href="/milwaukee/n/park-knoll">Park Knoll</a><span>73 blocks</span></li>
+      <li><a href="/milwaukee/n/park-place">Park Place</a><span>47 blocks</span></li>
+      <li><a href="/milwaukee/n/park-view">Park View</a><span>14 blocks</span></li>
+      <li><a href="/milwaukee/n/parkway-hills">Parkway Hills</a><span>25 blocks</span></li>
+      <li><a href="/milwaukee/n/pheasant-run">Pheasant Run</a><span>61 blocks</span></li>
+      <li><a href="/milwaukee/n/pollber-heights">Pollber Heights</a><span>10 blocks</span></li>
+      <li><a href="/milwaukee/n/polonia">Polonia</a><span>93 blocks</span></li>
+      <li><a href="/milwaukee/n/red-oak-heights">Red Oak Heights</a><span>26 blocks</span></li>
+      <li><a href="/milwaukee/n/ridgeview">Ridgeview</a><span>9 blocks</span></li>
+      <li><a href="/milwaukee/n/river-bend">River Bend</a><span>68 blocks</span></li>
+      <li><a href="/milwaukee/n/riverside-park">Riverside Park</a><span>8 blocks</span></li>
+      <li><a href="/milwaukee/n/riverton-heights">Riverton Heights</a><span>26 blocks</span></li>
+      <li><a href="/milwaukee/n/riverwest">Riverwest</a><span>76 blocks</span></li>
+      <li><a href="/milwaukee/n/rolling-green">Rolling Green</a><span>63 blocks</span></li>
+      <li><a href="/milwaukee/n/roosevelt-grove">Roosevelt Grove</a><span>164 blocks</span></li>
+      <li><a href="/milwaukee/n/root-creek">Root Creek</a><span>55 blocks</span></li>
+      <li><a href="/milwaukee/n/rufus-king">Rufus King</a><span>151 blocks</span></li>
+      <li><a href="/milwaukee/n/saint-joseph">Saint Joseph</a><span>145 blocks</span></li>
+      <li><a href="/milwaukee/n/saveland-park">Saveland Park</a><span>78 blocks</span></li>
+      <li><a href="/milwaukee/n/schlitz-park">Schlitz Park</a><span>13 blocks</span></li>
+      <li><a href="/milwaukee/n/servite-woods">Servite Woods</a><span>15 blocks</span></li>
+      <li><a href="/milwaukee/n/sherman-park">Sherman Park</a><span>175 blocks</span></li>
+      <li><a href="/milwaukee/n/silver-city">Silver City</a><span>44 blocks</span></li>
+      <li><a href="/milwaukee/n/silver-spring">Silver Spring</a><span>362 blocks</span></li>
+      <li><a href="/milwaukee/n/silver-swan">Silver Swan</a><span>94 blocks</span></li>
+      <li><a href="/milwaukee/n/southgate">Southgate</a><span>86 blocks</span></li>
+      <li><a href="/milwaukee/n/southpoint">Southpoint</a><span>66 blocks</span></li>
+      <li><a href="/milwaukee/n/st-amelian-s">St. Amelian's</a><span>42 blocks</span></li>
+      <li><a href="/milwaukee/n/story-hill">Story Hill</a><span>98 blocks</span></li>
+      <li><a href="/milwaukee/n/sunset-heights">Sunset Heights</a><span>127 blocks</span></li>
+      <li><a href="/milwaukee/n/the-valley-pigsville">The Valley/Pigsville</a><span>32 blocks</span></li>
+      <li><a href="/milwaukee/n/thurston-woods">Thurston Woods</a><span>92 blocks</span></li>
+      <li><a href="/milwaukee/n/timmerman-airport">Timmerman Airport</a><span>11 blocks</span></li>
+      <li><a href="/milwaukee/n/timmerman-west">Timmerman West</a><span>157 blocks</span></li>
+      <li><a href="/milwaukee/n/tippecanoe">Tippecanoe</a><span>230 blocks</span></li>
+      <li><a href="/milwaukee/n/town-country-manor">Town &amp; Country Manor</a><span>73 blocks</span></li>
+      <li><a href="/milwaukee/n/town-of-lake">Town Of Lake</a><span>180 blocks</span></li>
+      <li><a href="/milwaukee/n/triangle">Triangle</a><span>42 blocks</span></li>
+      <li><a href="/milwaukee/n/triangle-north">Triangle North</a><span>91 blocks</span></li>
+      <li><a href="/milwaukee/n/tripoli-park">Tripoli Park</a><span>39 blocks</span></li>
+      <li><a href="/milwaukee/n/upper-east-side">Upper East Side</a><span>17 blocks</span></li>
+      <li><a href="/milwaukee/n/uptown">Uptown</a><span>175 blocks</span></li>
+      <li><a href="/milwaukee/n/valhalla">Valhalla</a><span>89 blocks</span></li>
+      <li><a href="/milwaukee/n/valley-forge">Valley Forge</a><span>11 blocks</span></li>
+      <li><a href="/milwaukee/n/vogel-park">Vogel Park</a><span>53 blocks</span></li>
+      <li><a href="/milwaukee/n/wahl-park">Wahl Park</a><span>50 blocks</span></li>
+      <li><a href="/milwaukee/n/walker-s-point">Walker's Point</a><span>100 blocks</span></li>
+      <li><a href="/milwaukee/n/walnut-hill">Walnut Hill</a><span>84 blocks</span></li>
+      <li><a href="/milwaukee/n/washington-heights">Washington Heights</a><span>178 blocks</span></li>
+      <li><a href="/milwaukee/n/washington-park">Washington Park</a><span>146 blocks</span></li>
+      <li><a href="/milwaukee/n/wedgewood">Wedgewood</a><span>82 blocks</span></li>
+      <li><a href="/milwaukee/n/west-view">West View</a><span>32 blocks</span></li>
+      <li><a href="/milwaukee/n/white-manor">White Manor</a><span>55 blocks</span></li>
+      <li><a href="/milwaukee/n/wick-field">Wick Field</a><span>37 blocks</span></li>
+      <li><a href="/milwaukee/n/williamsburg">Williamsburg</a><span>121 blocks</span></li>
+      <li><a href="/milwaukee/n/wilson-park">Wilson Park</a><span>100 blocks</span></li>
+      <li><a href="/milwaukee/n/woodland-court">Woodland Court</a><span>17 blocks</span></li>
+      <li><a href="/milwaukee/n/woodlands">Woodlands</a><span>27 blocks</span></li>
+      <li><a href="/milwaukee/n/wyrick-park">Wyrick Park</a><span>34 blocks</span></li>
+    </ul></details>
+    <p class="note">And 110 blocks outside these neighborhoods: <a href="/milwaukee/n/other-streets">other streets</a>.</p>
   </section>
 
   <section class="wrap sec" id="holidays">
@@ -379,34 +597,34 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
-        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January 1, 2026</td></tr>
-        <tr data-iso="2026-01-02"><td><b>New Year's Day, the morning after</b></td><td>Friday, January 2, 2026</td></tr>
-        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 19, 2026</td></tr>
-        <tr data-iso="2026-01-20"><td><b>Martin Luther King Jr. Day, the morning after</b></td><td>Tuesday, January 20, 2026</td></tr>
-        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May 25, 2026</td></tr>
-        <tr data-iso="2026-05-26"><td><b>Memorial Day, the morning after</b></td><td>Tuesday, May 26, 2026</td></tr>
-        <tr data-iso="2026-07-04"><td><b>Independence Day</b></td><td>Saturday, July 4, 2026</td></tr>
-        <tr data-iso="2026-07-05"><td><b>Independence Day, the morning after</b></td><td>Sunday, July 5, 2026</td></tr>
-        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September 7, 2026</td></tr>
-        <tr data-iso="2026-09-08"><td><b>Labor Day, the morning after</b></td><td>Tuesday, September 8, 2026</td></tr>
-        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November 26, 2026</td></tr>
-        <tr data-iso="2026-11-27"><td><b>Thanksgiving Day, the morning after</b></td><td>Friday, November 27, 2026</td></tr>
-        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December 25, 2026</td></tr>
-        <tr data-iso="2026-12-26"><td><b>Christmas Day, the morning after</b></td><td>Saturday, December 26, 2026</td></tr>
-        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January 1, 2027</td></tr>
-        <tr data-iso="2027-01-02"><td><b>New Year's Day, the morning after</b></td><td>Saturday, January 2, 2027</td></tr>
-        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 18, 2027</td></tr>
-        <tr data-iso="2027-01-19"><td><b>Martin Luther King Jr. Day, the morning after</b></td><td>Tuesday, January 19, 2027</td></tr>
-        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May 31, 2027</td></tr>
-        <tr data-iso="2027-06-01"><td><b>Memorial Day, the morning after</b></td><td>Tuesday, June 1, 2027</td></tr>
-        <tr data-iso="2027-07-04"><td><b>Independence Day</b></td><td>Sunday, July 4, 2027</td></tr>
-        <tr data-iso="2027-07-05"><td><b>Independence Day, the morning after</b></td><td>Monday, July 5, 2027</td></tr>
-        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September 6, 2027</td></tr>
-        <tr data-iso="2027-09-07"><td><b>Labor Day, the morning after</b></td><td>Tuesday, September 7, 2027</td></tr>
-        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November 25, 2027</td></tr>
-        <tr data-iso="2027-11-26"><td><b>Thanksgiving Day, the morning after</b></td><td>Friday, November 26, 2027</td></tr>
-        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December 25, 2027</td></tr>
-        <tr data-iso="2027-12-26"><td><b>Christmas Day, the morning after</b></td><td>Sunday, December 26, 2027</td></tr>
+        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-02"><td><b>New Year's Day, the morning after</b></td><td>Friday, January&nbsp;2,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-20"><td><b>Martin Luther King Jr. Day, the morning after</b></td><td>Tuesday, January&nbsp;20,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-26"><td><b>Memorial Day, the morning after</b></td><td>Tuesday, May&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-04"><td><b>Independence Day</b></td><td>Saturday, July&nbsp;4,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-05"><td><b>Independence Day, the morning after</b></td><td>Sunday, July&nbsp;5,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September&nbsp;7,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-08"><td><b>Labor Day, the morning after</b></td><td>Tuesday, September&nbsp;8,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-27"><td><b>Thanksgiving Day, the morning after</b></td><td>Friday, November&nbsp;27,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-26"><td><b>Christmas Day, the morning after</b></td><td>Saturday, December&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-02"><td><b>New Year's Day, the morning after</b></td><td>Saturday, January&nbsp;2,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-19"><td><b>Martin Luther King Jr. Day, the morning after</b></td><td>Tuesday, January&nbsp;19,&nbsp;2027</td></tr>
+        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;31,&nbsp;2027</td></tr>
+        <tr data-iso="2027-06-01"><td><b>Memorial Day, the morning after</b></td><td>Tuesday, June&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-04"><td><b>Independence Day</b></td><td>Sunday, July&nbsp;4,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-05"><td><b>Independence Day, the morning after</b></td><td>Monday, July&nbsp;5,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September&nbsp;6,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-07"><td><b>Labor Day, the morning after</b></td><td>Tuesday, September&nbsp;7,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;25,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-26"><td><b>Thanksgiving Day, the morning after</b></td><td>Friday, November&nbsp;26,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December&nbsp;25,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-26"><td><b>Christmas Day, the morning after</b></td><td>Sunday, December&nbsp;26,&nbsp;2027</td></tr>
       </tbody>
     </table>
     

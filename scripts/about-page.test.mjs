@@ -16,9 +16,8 @@ describe('/about', () => {
     }
   });
 
-  it('links San Francisco to its map and to its section on the page', () => {
-    expect(about).toContain('<a class="cn" href="/">San Francisco</a>');
-    expect(about).toContain('href="#sf"');
+  it('links San Francisco to its map and to its landing page, like every city (its research stays here, at #sf)', () => {
+    expect(about).toContain('<a class="cn" href="/">San Francisco</a><a class="ca" href="/san-francisco" aria-label="How it works in San Francisco">How it works</a>');
     expect(about).toContain('id="sf"');
   });
 

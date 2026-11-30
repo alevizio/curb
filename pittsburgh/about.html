@@ -8,7 +8,7 @@
 <meta name="description" content="Street cleaning in Pittsburgh, block by block: when your side is swept, the $30 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/pittsburgh/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Pittsburgh map","item":"https://curb.guide/pittsburgh"},{"@type":"ListItem","position":4,"name":"How street cleaning works in Pittsburgh","item":"https://curb.guide/pittsburgh/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street cleaning today?","acceptedAnswer":{"@type":"Answer","text":"It runs April to November. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street cleaning work in Pittsburgh?","acceptedAnswer":{"@type":"Answer","text":"Posted street cleaning once a month on each side, April 1 to November 30: no parking on the side's signed day (for example the 2nd Monday), from 8 AM to about 2:30 PM."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"A $30 ticket, mailed after a Parking Authority camera car records the plate. A City holiday cancels that day's cleaning until the next signed day."}},{"@type":"Question","name":"Is there street cleaning on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street cleaning stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $30, with no tow. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Pittsburgh time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Pittsburgh map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Pittsburgh","item":"https://curb.guide/pittsburgh/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street cleaning today?","acceptedAnswer":{"@type":"Answer","text":"It runs April to November. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street cleaning work in Pittsburgh?","acceptedAnswer":{"@type":"Answer","text":"Posted street cleaning once a month on each side, April 1 to November 30: no parking on the side's signed day (for example the 2nd Monday), from 8 AM to about 2:30 PM."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"A $30 ticket, mailed after a Parking Authority camera car records the plate. A City holiday cancels that day's cleaning until the next signed day."}},{"@type":"Question","name":"Is there street cleaning on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street cleaning stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $30, with no tow. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Pittsburgh time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Pittsburgh map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,6 +311,26 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
 <body data-city="pittsburgh" data-city-name="Pittsburgh" data-city-data="https://data.wprdc.org/dataset/pittsburgh-street-centerlines">
 
@@ -374,10 +394,81 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
+  <section class="wrap sec" id="neighborhoods">
+    <div class="k">54 neighborhoods</div>
+    <h2>Find your street.</h2>
     <p class="lede">Each block with a rule, by neighborhood, with its cross streets and each side's days and hours: <a href="/pittsburgh/n">Pittsburgh street cleaning by neighborhood</a>.</p>
+    <div class="hgrid">
+      <a href="/pittsburgh/n/shadyside"><b>Shadyside</b><span>226 blocks</span></a>
+      <a href="/pittsburgh/n/bloomfield"><b>Bloomfield</b><span>212 blocks</span></a>
+      <a href="/pittsburgh/n/central-lawrenceville"><b>Central Lawrenceville</b><span>186 blocks</span></a>
+      <a href="/pittsburgh/n/squirrel-hill-south"><b>Squirrel Hill South</b><span>181 blocks</span></a>
+      <a href="/pittsburgh/n/highland-park"><b>Highland Park</b><span>179 blocks</span></a>
+      <a href="/pittsburgh/n/homewood-south"><b>Homewood South</b><span>151 blocks</span></a>
+      <a href="/pittsburgh/n/manchester"><b>Manchester</b><span>130 blocks</span></a>
+      <a href="/pittsburgh/n/garfield"><b>Garfield</b><span>119 blocks</span></a>
+      <a href="/pittsburgh/n/brookline"><b>Brookline</b><span>116 blocks</span></a>
+      <a href="/pittsburgh/n/beltzhoover"><b>Beltzhoover</b><span>112 blocks</span></a>
+      <a href="/pittsburgh/n/central-northside"><b>Central Northside</b><span>112 blocks</span></a>
+      <a href="/pittsburgh/n/squirrel-hill-north"><b>Squirrel Hill North</b><span>111 blocks</span></a>
+    </div>
+    <details class="hall"><summary>All 54 neighborhoods, A to Z</summary><ul>
+      <li><a href="/pittsburgh/n/allegheny-center">Allegheny Center</a><span>18 blocks</span></li>
+      <li><a href="/pittsburgh/n/allegheny-west">Allegheny West</a><span>22 blocks</span></li>
+      <li><a href="/pittsburgh/n/allentown">Allentown</a><span>6 blocks</span></li>
+      <li><a href="/pittsburgh/n/bedford-dwellings">Bedford Dwellings</a><span>28 blocks</span></li>
+      <li><a href="/pittsburgh/n/beechview">Beechview</a><span>18 blocks</span></li>
+      <li><a href="/pittsburgh/n/beltzhoover">Beltzhoover</a><span>112 blocks</span></li>
+      <li><a href="/pittsburgh/n/bloomfield">Bloomfield</a><span>212 blocks</span></li>
+      <li><a href="/pittsburgh/n/bluff">Bluff</a><span>49 blocks</span></li>
+      <li><a href="/pittsburgh/n/bon-air">Bon Air</a><span>12 blocks</span></li>
+      <li><a href="/pittsburgh/n/brookline">Brookline</a><span>116 blocks</span></li>
+      <li><a href="/pittsburgh/n/california-kirkbride">California-Kirkbride</a><span>5 blocks</span></li>
+      <li><a href="/pittsburgh/n/carrick">Carrick</a><span>98 blocks</span></li>
+      <li><a href="/pittsburgh/n/central-business-district">Central Business District</a><span>6 blocks</span></li>
+      <li><a href="/pittsburgh/n/central-lawrenceville">Central Lawrenceville</a><span>186 blocks</span></li>
+      <li><a href="/pittsburgh/n/central-northside">Central Northside</a><span>112 blocks</span></li>
+      <li><a href="/pittsburgh/n/central-oakland">Central Oakland</a><span>101 blocks</span></li>
+      <li><a href="/pittsburgh/n/chateau">Chateau</a><span>21 blocks</span></li>
+      <li><a href="/pittsburgh/n/crafton-heights">Crafton Heights</a><span>48 blocks</span></li>
+      <li><a href="/pittsburgh/n/crawford-roberts">Crawford-Roberts</a><span>59 blocks</span></li>
+      <li><a href="/pittsburgh/n/east-allegheny">East Allegheny</a><span>79 blocks</span></li>
+      <li><a href="/pittsburgh/n/east-liberty">East Liberty</a><span>64 blocks</span></li>
+      <li><a href="/pittsburgh/n/elliott">Elliott</a><span>25 blocks</span></li>
+      <li><a href="/pittsburgh/n/friendship">Friendship</a><span>39 blocks</span></li>
+      <li><a href="/pittsburgh/n/garfield">Garfield</a><span>119 blocks</span></li>
+      <li><a href="/pittsburgh/n/highland-park">Highland Park</a><span>179 blocks</span></li>
+      <li><a href="/pittsburgh/n/homewood-north">Homewood North</a><span>98 blocks</span></li>
+      <li><a href="/pittsburgh/n/homewood-south">Homewood South</a><span>151 blocks</span></li>
+      <li><a href="/pittsburgh/n/homewood-west">Homewood West</a><span>39 blocks</span></li>
+      <li><a href="/pittsburgh/n/knoxville">Knoxville</a><span>7 blocks</span></li>
+      <li><a href="/pittsburgh/n/lower-lawrenceville">Lower Lawrenceville</a><span>102 blocks</span></li>
+      <li><a href="/pittsburgh/n/manchester">Manchester</a><span>130 blocks</span></li>
+      <li><a href="/pittsburgh/n/middle-hill">Middle Hill</a><span>89 blocks</span></li>
+      <li><a href="/pittsburgh/n/morningside">Morningside</a><span>80 blocks</span></li>
+      <li><a href="/pittsburgh/n/mount-washington">Mount Washington</a><span>83 blocks</span></li>
+      <li><a href="/pittsburgh/n/north-oakland">North Oakland</a><span>70 blocks</span></li>
+      <li><a href="/pittsburgh/n/north-shore">North Shore</a><span>26 blocks</span></li>
+      <li><a href="/pittsburgh/n/overbrook">Overbrook</a><span>13 blocks</span></li>
+      <li><a href="/pittsburgh/n/perry-south">Perry South</a><span>73 blocks</span></li>
+      <li><a href="/pittsburgh/n/point-breeze">Point Breeze</a><span>95 blocks</span></li>
+      <li><a href="/pittsburgh/n/point-breeze-north">Point Breeze North</a><span>54 blocks</span></li>
+      <li><a href="/pittsburgh/n/regent-square">Regent Square</a><span>36 blocks</span></li>
+      <li><a href="/pittsburgh/n/shadyside">Shadyside</a><span>226 blocks</span></li>
+      <li><a href="/pittsburgh/n/sheraden">Sheraden</a><span>25 blocks</span></li>
+      <li><a href="/pittsburgh/n/south-oakland">South Oakland</a><span>52 blocks</span></li>
+      <li><a href="/pittsburgh/n/south-side-flats">South Side Flats</a><span>66 blocks</span></li>
+      <li><a href="/pittsburgh/n/spring-hill-city-view">Spring Hill-City View</a><span>12 blocks</span></li>
+      <li><a href="/pittsburgh/n/squirrel-hill-north">Squirrel Hill North</a><span>111 blocks</span></li>
+      <li><a href="/pittsburgh/n/squirrel-hill-south">Squirrel Hill South</a><span>181 blocks</span></li>
+      <li><a href="/pittsburgh/n/stanton-heights">Stanton Heights</a><span>17 blocks</span></li>
+      <li><a href="/pittsburgh/n/upper-hill">Upper Hill</a><span>57 blocks</span></li>
+      <li><a href="/pittsburgh/n/upper-lawrenceville">Upper Lawrenceville</a><span>85 blocks</span></li>
+      <li><a href="/pittsburgh/n/west-oakland">West Oakland</a><span>22 blocks</span></li>
+      <li><a href="/pittsburgh/n/westwood">Westwood</a><span>6 blocks</span></li>
+      <li><a href="/pittsburgh/n/windgap">Windgap</a><span>6 blocks</span></li>
+    </ul></details>
+    <p class="note">And 12 blocks outside these neighborhoods: <a href="/pittsburgh/n/other-streets">other streets</a>.</p>
   </section>
 
   <section class="wrap sec" id="holidays">
@@ -387,28 +478,28 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
-        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January 1, 2026</td></tr>
-        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 19, 2026</td></tr>
-        <tr data-iso="2026-04-03"><td><b>Good Friday</b></td><td>Friday, April 3, 2026</td></tr>
-        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May 25, 2026</td></tr>
-        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June 19, 2026</td></tr>
-        <tr data-iso="2026-07-03"><td><b>Independence Day (observed)</b></td><td>Friday, July 3, 2026</td></tr>
-        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September 7, 2026</td></tr>
-        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November 11, 2026</td></tr>
-        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November 26, 2026</td></tr>
-        <tr data-iso="2026-11-27"><td><b>Day after Thanksgiving</b></td><td>Friday, November 27, 2026</td></tr>
-        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December 25, 2026</td></tr>
-        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January 1, 2027</td></tr>
-        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 18, 2027</td></tr>
-        <tr data-iso="2027-03-26"><td><b>Good Friday</b></td><td>Friday, March 26, 2027</td></tr>
-        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May 31, 2027</td></tr>
-        <tr data-iso="2027-06-18"><td><b>Juneteenth (observed)</b></td><td>Friday, June 18, 2027</td></tr>
-        <tr data-iso="2027-07-05"><td><b>Independence Day (observed)</b></td><td>Monday, July 5, 2027</td></tr>
-        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September 6, 2027</td></tr>
-        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November 11, 2027</td></tr>
-        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November 25, 2027</td></tr>
-        <tr data-iso="2027-11-26"><td><b>Day after Thanksgiving</b></td><td>Friday, November 26, 2027</td></tr>
-        <tr data-iso="2027-12-24"><td><b>Christmas Day (observed)</b></td><td>Friday, December 24, 2027</td></tr>
+        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-04-03"><td><b>Good Friday</b></td><td>Friday, April&nbsp;3,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-03"><td><b>Independence Day (observed)</b></td><td>Friday, July&nbsp;3,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September&nbsp;7,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November&nbsp;11,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-27"><td><b>Day after Thanksgiving</b></td><td>Friday, November&nbsp;27,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-03-26"><td><b>Good Friday</b></td><td>Friday, March&nbsp;26,&nbsp;2027</td></tr>
+        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;31,&nbsp;2027</td></tr>
+        <tr data-iso="2027-06-18"><td><b>Juneteenth (observed)</b></td><td>Friday, June&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-05"><td><b>Independence Day (observed)</b></td><td>Monday, July&nbsp;5,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September&nbsp;6,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;25,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-26"><td><b>Day after Thanksgiving</b></td><td>Friday, November&nbsp;26,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-24"><td><b>Christmas Day (observed)</b></td><td>Friday, December&nbsp;24,&nbsp;2027</td></tr>
       </tbody>
     </table>
     

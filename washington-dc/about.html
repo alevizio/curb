@@ -8,7 +8,7 @@
 <meta name="description" content="Street cleaning in Washington, DC, block by block: when your side is swept, the $45 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/washington-dc/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Washington, DC map","item":"https://curb.guide/washington-dc"},{"@type":"ListItem","position":4,"name":"How street cleaning works in Washington, DC","item":"https://curb.guide/washington-dc/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street cleaning today?","acceptedAnswer":{"@type":"Answer","text":"It runs March to December. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street cleaning work in Washington, DC?","acceptedAnswer":{"@type":"Answer","text":"Posted street cleaning: each side one weekday a week, 9:30 to 11:30 AM or 12:30 to 2:30 PM (overnight on some main roads), March to October."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Not on DC holidays. A $45 ticket, and the car can be relocated for a $100 fee."}},{"@type":"Question","name":"Is there street cleaning on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street cleaning stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $45, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Washington, DC time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Washington, DC map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Washington, DC","item":"https://curb.guide/washington-dc/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street cleaning today?","acceptedAnswer":{"@type":"Answer","text":"It runs March to December. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street cleaning work in Washington, DC?","acceptedAnswer":{"@type":"Answer","text":"Posted street cleaning: each side one weekday a week, 9:30 to 11:30 AM or 12:30 to 2:30 PM (overnight on some main roads), March to October."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Not on DC holidays. A $45 ticket, and the car can be relocated for a $100 fee."}},{"@type":"Question","name":"Is there street cleaning on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street cleaning stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $45, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Washington, DC time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Washington, DC map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,6 +311,26 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
 <body data-city="washington-dc" data-city-name="Washington, DC" data-city-data="https://opendata.dc.gov/datasets/DCGIS::parking-zones">
 
@@ -374,10 +394,91 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
+  <section class="wrap sec" id="neighborhoods">
+    <div class="k">64 neighborhoods</div>
+    <h2>Find your street.</h2>
     <p class="lede">Each block with a rule, by neighborhood, with its cross streets and each side's days and hours: <a href="/washington-dc/n">Washington, DC street cleaning by neighborhood</a>.</p>
+    <div class="hgrid">
+      <a href="/washington-dc/n/brightwood-park"><b>Brightwood Park</b><span>125 blocks</span></a>
+      <a href="/washington-dc/n/logan-circle-shaw"><b>Logan Circle/<wbr>Shaw</b><span>114 blocks</span></a>
+      <a href="/washington-dc/n/cardozo-shaw"><b>Cardozo/<wbr>Shaw</b><span>102 blocks</span></a>
+      <a href="/washington-dc/n/dupont-circle"><b>Dupont Circle</b><span>99 blocks</span></a>
+      <a href="/washington-dc/n/columbia-heights"><b>Columbia Heights</b><span>82 blocks</span></a>
+      <a href="/washington-dc/n/16th-street-heights"><b>16th Street Heights</b><span>80 blocks</span></a>
+      <a href="/washington-dc/n/carver"><b>Carver</b><span>77 blocks</span></a>
+      <a href="/washington-dc/n/park-view"><b>Park View</b><span>76 blocks</span></a>
+      <a href="/washington-dc/n/petworth"><b>Petworth</b><span>73 blocks</span></a>
+      <a href="/washington-dc/n/trinidad"><b>Trinidad</b><span>72 blocks</span></a>
+      <a href="/washington-dc/n/edgewood"><b>Edgewood</b><span>71 blocks</span></a>
+      <a href="/washington-dc/n/le-droit-park"><b>Le Droit Park</b><span>67 blocks</span></a>
+    </div>
+    <details class="hall"><summary>All 64 neighborhoods, A to Z</summary><ul>
+      <li><a href="/washington-dc/n/16th-street-heights">16th Street Heights</a><span>80 blocks</span></li>
+      <li><a href="/washington-dc/n/adams-morgan">Adams Morgan</a><span>19 blocks</span></li>
+      <li><a href="/washington-dc/n/bellevue">Bellevue</a><span>6 blocks</span></li>
+      <li><a href="/washington-dc/n/bloomingdale">Bloomingdale</a><span>51 blocks</span></li>
+      <li><a href="/washington-dc/n/brentwood">Brentwood</a><span>10 blocks</span></li>
+      <li><a href="/washington-dc/n/brightwood">Brightwood</a><span>17 blocks</span></li>
+      <li><a href="/washington-dc/n/brightwood-park">Brightwood Park</a><span>125 blocks</span></li>
+      <li><a href="/washington-dc/n/capitol-hill">Capitol Hill</a><span>11 blocks</span></li>
+      <li><a href="/washington-dc/n/capitol-view">Capitol View</a><span>54 blocks</span></li>
+      <li><a href="/washington-dc/n/cardozo-shaw">Cardozo/Shaw</a><span>102 blocks</span></li>
+      <li><a href="/washington-dc/n/carver">Carver</a><span>77 blocks</span></li>
+      <li><a href="/washington-dc/n/central-ne">Central NE</a><span>5 blocks</span></li>
+      <li><a href="/washington-dc/n/chevy-chase">Chevy Chase</a><span>8 blocks</span></li>
+      <li><a href="/washington-dc/n/columbia-heights">Columbia Heights</a><span>82 blocks</span></li>
+      <li><a href="/washington-dc/n/connecticut-avenue-k-street">Connecticut Avenue/K Street</a><span>24 blocks</span></li>
+      <li><a href="/washington-dc/n/crestwood">Crestwood</a><span>15 blocks</span></li>
+      <li><a href="/washington-dc/n/downtown">Downtown</a><span>7 blocks</span></li>
+      <li><a href="/washington-dc/n/dupont-circle">Dupont Circle</a><span>99 blocks</span></li>
+      <li><a href="/washington-dc/n/eckington">Eckington</a><span>54 blocks</span></li>
+      <li><a href="/washington-dc/n/edgewood">Edgewood</a><span>71 blocks</span></li>
+      <li><a href="/washington-dc/n/fairfax-village">Fairfax Village</a><span>8 blocks</span></li>
+      <li><a href="/washington-dc/n/fort-davis-park">Fort Davis Park</a><span>39 blocks</span></li>
+      <li><a href="/washington-dc/n/fort-totten">Fort Totten</a><span>13 blocks</span></li>
+      <li><a href="/washington-dc/n/friendship-heights">Friendship Heights</a><span>6 blocks</span></li>
+      <li><a href="/washington-dc/n/george-washington-university">George Washington University</a><span>6 blocks</span></li>
+      <li><a href="/washington-dc/n/glover-park">Glover Park</a><span>6 blocks</span></li>
+      <li><a href="/washington-dc/n/grant-park">Grant Park</a><span>42 blocks</span></li>
+      <li><a href="/washington-dc/n/hill-east">Hill East</a><span>12 blocks</span></li>
+      <li><a href="/washington-dc/n/historic-anacostia">Historic Anacostia</a><span>9 blocks</span></li>
+      <li><a href="/washington-dc/n/howard-university">Howard University</a><span>13 blocks</span></li>
+      <li><a href="/washington-dc/n/ivy-city">Ivy City</a><span>24 blocks</span></li>
+      <li><a href="/washington-dc/n/kalorama-heights">Kalorama Heights</a><span>9 blocks</span></li>
+      <li><a href="/washington-dc/n/kingman-park">Kingman Park</a><span>14 blocks</span></li>
+      <li><a href="/washington-dc/n/knox-hill-buena-vista">Knox Hill/Buena Vista</a><span>6 blocks</span></li>
+      <li><a href="/washington-dc/n/langston">Langston</a><span>19 blocks</span></li>
+      <li><a href="/washington-dc/n/lanier-heights">Lanier Heights</a><span>9 blocks</span></li>
+      <li><a href="/washington-dc/n/le-droit-park">Le Droit Park</a><span>67 blocks</span></li>
+      <li><a href="/washington-dc/n/lincoln-heights">Lincoln Heights</a><span>35 blocks</span></li>
+      <li><a href="/washington-dc/n/lincoln-park">Lincoln Park</a><span>30 blocks</span></li>
+      <li><a href="/washington-dc/n/logan-circle-shaw">Logan Circle/Shaw</a><span>114 blocks</span></li>
+      <li><a href="/washington-dc/n/manor-park">Manor Park</a><span>17 blocks</span></li>
+      <li><a href="/washington-dc/n/mount-pleasant">Mount Pleasant</a><span>14 blocks</span></li>
+      <li><a href="/washington-dc/n/mount-vernon-square">Mount Vernon Square</a><span>25 blocks</span></li>
+      <li><a href="/washington-dc/n/mount-vernon-triangle">Mount Vernon Triangle</a><span>14 blocks</span></li>
+      <li><a href="/washington-dc/n/north-capitol-street">North Capitol Street</a><span>14 blocks</span></li>
+      <li><a href="/washington-dc/n/north-cleveland-park">North Cleveland Park</a><span>7 blocks</span></li>
+      <li><a href="/washington-dc/n/north-michigan-park">North Michigan Park</a><span>13 blocks</span></li>
+      <li><a href="/washington-dc/n/park-view">Park View</a><span>76 blocks</span></li>
+      <li><a href="/washington-dc/n/penn-quarter">Penn Quarter</a><span>5 blocks</span></li>
+      <li><a href="/washington-dc/n/petworth">Petworth</a><span>73 blocks</span></li>
+      <li><a href="/washington-dc/n/pleasant-plains">Pleasant Plains</a><span>55 blocks</span></li>
+      <li><a href="/washington-dc/n/queens-chapel">Queens Chapel</a><span>12 blocks</span></li>
+      <li><a href="/washington-dc/n/river-terrace">River Terrace</a><span>42 blocks</span></li>
+      <li><a href="/washington-dc/n/southwest-employment-area">Southwest Employment Area</a><span>9 blocks</span></li>
+      <li><a href="/washington-dc/n/southwest-waterfront">Southwest/Waterfront</a><span>5 blocks</span></li>
+      <li><a href="/washington-dc/n/stanton-park">Stanton Park</a><span>41 blocks</span></li>
+      <li><a href="/washington-dc/n/stronghold">Stronghold</a><span>10 blocks</span></li>
+      <li><a href="/washington-dc/n/takoma">Takoma</a><span>12 blocks</span></li>
+      <li><a href="/washington-dc/n/tenleytown">Tenleytown</a><span>8 blocks</span></li>
+      <li><a href="/washington-dc/n/trinidad">Trinidad</a><span>72 blocks</span></li>
+      <li><a href="/washington-dc/n/truxton-circle">Truxton Circle</a><span>66 blocks</span></li>
+      <li><a href="/washington-dc/n/van-ness">Van Ness</a><span>5 blocks</span></li>
+      <li><a href="/washington-dc/n/washington-highlands">Washington Highlands</a><span>5 blocks</span></li>
+      <li><a href="/washington-dc/n/west-end">West End</a><span>14 blocks</span></li>
+    </ul></details>
+    <p class="note">And 52 blocks outside these neighborhoods: <a href="/washington-dc/n/other-streets">other streets</a>.</p>
   </section>
 
   <section class="wrap sec" id="holidays">
@@ -387,31 +488,31 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
-        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January 1, 2026</td></tr>
-        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 19, 2026</td></tr>
-        <tr data-iso="2026-02-16"><td><b>Washington's Birthday</b></td><td>Monday, February 16, 2026</td></tr>
-        <tr data-iso="2026-04-16"><td><b>DC Emancipation Day</b></td><td>Thursday, April 16, 2026</td></tr>
-        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May 25, 2026</td></tr>
-        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June 19, 2026</td></tr>
-        <tr data-iso="2026-07-03"><td><b>Independence Day (observed)</b></td><td>Friday, July 3, 2026</td></tr>
-        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September 7, 2026</td></tr>
-        <tr data-iso="2026-10-12"><td><b>Indigenous Peoples' Day</b></td><td>Monday, October 12, 2026</td></tr>
-        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November 11, 2026</td></tr>
-        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November 26, 2026</td></tr>
-        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December 25, 2026</td></tr>
-        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January 1, 2027</td></tr>
-        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 18, 2027</td></tr>
-        <tr data-iso="2027-02-15"><td><b>Washington's Birthday</b></td><td>Monday, February 15, 2027</td></tr>
-        <tr data-iso="2027-04-16"><td><b>DC Emancipation Day</b></td><td>Friday, April 16, 2027</td></tr>
-        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May 31, 2027</td></tr>
-        <tr data-iso="2027-06-18"><td><b>Juneteenth (observed)</b></td><td>Friday, June 18, 2027</td></tr>
-        <tr data-iso="2027-07-05"><td><b>Independence Day (observed)</b></td><td>Monday, July 5, 2027</td></tr>
-        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September 6, 2027</td></tr>
-        <tr data-iso="2027-10-11"><td><b>Indigenous Peoples' Day</b></td><td>Monday, October 11, 2027</td></tr>
-        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November 11, 2027</td></tr>
-        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November 25, 2027</td></tr>
-        <tr data-iso="2027-12-24"><td><b>Christmas Day (observed)</b></td><td>Friday, December 24, 2027</td></tr>
-        <tr data-iso="2027-12-31"><td><b>New Year's Day (observed)</b></td><td>Friday, December 31, 2027</td></tr>
+        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-02-16"><td><b>Washington's Birthday</b></td><td>Monday, February&nbsp;16,&nbsp;2026</td></tr>
+        <tr data-iso="2026-04-16"><td><b>DC Emancipation Day</b></td><td>Thursday, April&nbsp;16,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-03"><td><b>Independence Day (observed)</b></td><td>Friday, July&nbsp;3,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September&nbsp;7,&nbsp;2026</td></tr>
+        <tr data-iso="2026-10-12"><td><b>Indigenous Peoples' Day</b></td><td>Monday, October&nbsp;12,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November&nbsp;11,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-02-15"><td><b>Washington's Birthday</b></td><td>Monday, February&nbsp;15,&nbsp;2027</td></tr>
+        <tr data-iso="2027-04-16"><td><b>DC Emancipation Day</b></td><td>Friday, April&nbsp;16,&nbsp;2027</td></tr>
+        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;31,&nbsp;2027</td></tr>
+        <tr data-iso="2027-06-18"><td><b>Juneteenth (observed)</b></td><td>Friday, June&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-05"><td><b>Independence Day (observed)</b></td><td>Monday, July&nbsp;5,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September&nbsp;6,&nbsp;2027</td></tr>
+        <tr data-iso="2027-10-11"><td><b>Indigenous Peoples' Day</b></td><td>Monday, October&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;25,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-24"><td><b>Christmas Day (observed)</b></td><td>Friday, December&nbsp;24,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-31"><td><b>New Year's Day (observed)</b></td><td>Friday, December&nbsp;31,&nbsp;2027</td></tr>
       </tbody>
     </table>
     

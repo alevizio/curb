@@ -407,10 +407,9 @@ if(CAN_HOVER){
   // a declared rule (Toronto's snow routes): the toast when its alerts turn on says what they do
   if (winter && c.winter.declared) edits.push(['declared: the alerts toast', 'function armedToast(spot){', 'function armedToast(spot){\n  if(window.WINTER){const t=WINTER.armedToast(spot);if(t)return toast(t);}']);
   if (!sweeps || perDay.every((n) => !n)) edits.push(['no day chips without sweeping', '<div class="dayrow" aria-label="Filter by sweep day">', '<div class="dayrow" aria-label="Filter by sweep day" style="display:none">']);
-  // A public city has its own readable page (scripts/cities/city-pages.mjs): the welcome card and the menu's About open it
-  if (pub) edits.push(
-    ['welcome: the city\'s how it works', '<a class="wabout" href="/about">How it works →</a>', `<a class="wabout" href="/${id}/about">How it works →</a>`],
-  );
+  // A public city has its own readable page (scripts/cities/city-pages.mjs): the welcome card and the menu's About open it.
+  // A preview has none: its welcome card opens CURB's About, not San Francisco's landing page (index.html's link).
+  edits.push(['welcome: the city\'s how it works', '<a class="wabout" href="/san-francisco">How it works →</a>', `<a class="wabout" href="${pub ? `/${id}/about` : '/about'}">How it works →</a>`]);
   // ---- winter alternate side parking (lib/winter-ui.js): hooks where the page decides colors, the sheet and alerts ----
   if (winter) edits.push(
     ['winter: map status', 'rows.forEach(r=>{const ns=nextSweep(r);const st=statusFor(ns);', 'rows.forEach(r=>{const ns=nextSweep(r);const st=window.WINTER?WINTER.statusFor(r,ns):statusFor(ns);'],

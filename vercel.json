@@ -64,6 +64,10 @@
       "destination": "/about.html"
     },
     {
+      "source": "/san-francisco",
+      "destination": "/san-francisco.html"
+    },
+    {
       "source": "/boston",
       "destination": "/boston.html"
     },

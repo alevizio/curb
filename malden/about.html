@@ -8,7 +8,7 @@
 <meta name="description" content="Street sweeping in Malden, block by block: when your side is swept, the $25 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/malden/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Malden map","item":"https://curb.guide/malden"},{"@type":"ListItem","position":4,"name":"How street sweeping works in Malden","item":"https://curb.guide/malden/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs May to October. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street sweeping work in Malden?","acceptedAnswer":{"@type":"Answer","text":"On neighborhood streets the odd side is swept on the 1st or 2nd of its weekday each month and the even side on the 3rd or 4th, 7:30 AM to noon; commercial streets are swept 5 to 7:30 AM, daily or weekly."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"May 1 through November 1. $25 ticket; on streets swept daily the car can also be towed. No sweeping on City holidays."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street sweeping stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $25, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Malden time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Malden map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Malden","item":"https://curb.guide/malden/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs May to October. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street sweeping work in Malden?","acceptedAnswer":{"@type":"Answer","text":"On neighborhood streets the odd side is swept on the 1st or 2nd of its weekday each month and the even side on the 3rd or 4th, 7:30 AM to noon; commercial streets are swept 5 to 7:30 AM, daily or weekly."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"May 1 through November 1. $25 ticket; on streets swept daily the car can also be towed. No sweeping on City holidays."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street sweeping stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $25, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Malden time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Malden map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,8 +311,28 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
-<body data-city="malden" data-city-name="Malden" data-city-data="https://www.cityofmalden.org/DocumentCenter/View/12034/Traffic-Regulations-All-Schedules">
+<body data-city="malden" data-city-name="Malden" data-city-data="https://www.cityofmalden.org/DocumentCenter/View/12034/Traffic-Regulations-All-Schedules" data-city-hoods="0">
 
 <!-- nav injected by /site.js -->
 
@@ -374,10 +394,15 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
+  <section class="wrap sec" id="neighborhoods">
     <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
-    <p class="lede">Each block with a rule with its cross streets and each side's days and hours: <a href="/malden/n">Malden street sweeping street by street</a>.</p>
+    <h2>Find your street.</h2>
+    <p class="lede">Each block with a rule, with its cross streets and each side's days and hours: <a href="/malden/n">Malden street sweeping street by street</a>.</p>
+    <div class="hgrid">
+      <a href="/malden/n"><b>Every street</b><span>1,821 blocks</span></a>
+    </div>
+    
+    
   </section>
 
   <section class="wrap sec" id="holidays">
@@ -387,28 +412,28 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
-        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January 1, 2026</td></tr>
-        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 19, 2026</td></tr>
-        <tr data-iso="2026-02-16"><td><b>Presidents' Day</b></td><td>Monday, February 16, 2026</td></tr>
-        <tr data-iso="2026-04-20"><td><b>Patriots' Day</b></td><td>Monday, April 20, 2026</td></tr>
-        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May 25, 2026</td></tr>
-        <tr data-iso="2026-07-04"><td><b>Independence Day</b></td><td>Saturday, July 4, 2026</td></tr>
-        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September 7, 2026</td></tr>
-        <tr data-iso="2026-10-12"><td><b>Columbus Day</b></td><td>Monday, October 12, 2026</td></tr>
-        <tr data-iso="2026-11-11"><td><b>Veterans' Day</b></td><td>Wednesday, November 11, 2026</td></tr>
-        <tr data-iso="2026-11-26"><td><b>Thanksgiving</b></td><td>Thursday, November 26, 2026</td></tr>
-        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December 25, 2026</td></tr>
-        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January 1, 2027</td></tr>
-        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 18, 2027</td></tr>
-        <tr data-iso="2027-02-15"><td><b>Presidents' Day</b></td><td>Monday, February 15, 2027</td></tr>
-        <tr data-iso="2027-04-19"><td><b>Patriots' Day</b></td><td>Monday, April 19, 2027</td></tr>
-        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May 31, 2027</td></tr>
-        <tr data-iso="2027-07-04"><td><b>Independence Day</b></td><td>Sunday, July 4, 2027</td></tr>
-        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September 6, 2027</td></tr>
-        <tr data-iso="2027-10-11"><td><b>Columbus Day</b></td><td>Monday, October 11, 2027</td></tr>
-        <tr data-iso="2027-11-11"><td><b>Veterans' Day</b></td><td>Thursday, November 11, 2027</td></tr>
-        <tr data-iso="2027-11-25"><td><b>Thanksgiving</b></td><td>Thursday, November 25, 2027</td></tr>
-        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December 25, 2027</td></tr>
+        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-02-16"><td><b>Presidents' Day</b></td><td>Monday, February&nbsp;16,&nbsp;2026</td></tr>
+        <tr data-iso="2026-04-20"><td><b>Patriots' Day</b></td><td>Monday, April&nbsp;20,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-04"><td><b>Independence Day</b></td><td>Saturday, July&nbsp;4,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September&nbsp;7,&nbsp;2026</td></tr>
+        <tr data-iso="2026-10-12"><td><b>Columbus Day</b></td><td>Monday, October&nbsp;12,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-11"><td><b>Veterans' Day</b></td><td>Wednesday, November&nbsp;11,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-26"><td><b>Thanksgiving</b></td><td>Thursday, November&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-02-15"><td><b>Presidents' Day</b></td><td>Monday, February&nbsp;15,&nbsp;2027</td></tr>
+        <tr data-iso="2027-04-19"><td><b>Patriots' Day</b></td><td>Monday, April&nbsp;19,&nbsp;2027</td></tr>
+        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;31,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-04"><td><b>Independence Day</b></td><td>Sunday, July&nbsp;4,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September&nbsp;6,&nbsp;2027</td></tr>
+        <tr data-iso="2027-10-11"><td><b>Columbus Day</b></td><td>Monday, October&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-11"><td><b>Veterans' Day</b></td><td>Thursday, November&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-25"><td><b>Thanksgiving</b></td><td>Thursday, November&nbsp;25,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December&nbsp;25,&nbsp;2027</td></tr>
       </tbody>
     </table>
     

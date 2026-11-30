@@ -89,7 +89,7 @@ const edits = [
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 6.3 3 3M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></span>
           <span class="im-tx"><b>Map fixes</b><small>What we corrected in the City's data</small></span>
         </a>`],
-  ['welcome: Boston\'s how it works', '<a class="wabout" href="/about">How it works →</a>', '<a class="wabout" href="/boston/about">How it works →</a>'],
+  ['welcome: Boston\'s how it works', '<a class="wabout" href="/san-francisco">How it works →</a>', '<a class="wabout" href="/boston/about">How it works →</a>'],
   ['menu footer link', '<a href="https://datasf.org" target="_blank" rel="noopener">SF open data</a>', '<a href="https://data.boston.gov" target="_blank" rel="noopener">Boston open data</a>'],
   ['menu footer', 'Built on SF open data (DataSF). The posted sign is always the final word.', 'Built on Boston open data and the City\'s Curb Lab. The posted sign is always the final word.'],
   ['permit tile', '<span class="tl">Permit zones</span>', '<span class="tl">Resident permit</span>'],

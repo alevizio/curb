@@ -10,12 +10,17 @@
 //                                    progress, and the form to request a city (POST /api/city-request).
 // Both take the About page's styles (about.html), as the Boston pages do, and site.js's nav and footer (a city page's
 // body names its city, so site.js shows that city's links). Also writes their rewrites in vercel.json.
+// A city's /<id>/about is its landing page (owner, 2026-11-30: "a landing page per city ... same structure for all cities"):
+// the rule, today, the rules in plain words, its neighborhoods (scripts/cities/city-hoods.mjs hoodLinks), its holidays and
+// its sources, in that order on every city; San Francisco's (/san-francisco, scripts/build-sf-page.mjs) follows it.
 // Run after configs.mjs and city-page.mjs: node scripts/cities/city-pages.mjs
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { PUBLIC, IN_PROGRESS, BOSTON, ruleTerm, sweepsIn, seoWords, jsonLd } from './public.mjs';
 import { project, W as MAP_W, H as MAP_H } from './hub-map.mjs';
+// city-hoods.mjs imports this file's page frame too; neither reads the other's exports until a page is built
+import { hoodLinks } from './city-hoods.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const read = (f) => JSON.parse(fs.readFileSync(ROOT + f, 'utf8'));
@@ -24,6 +29,8 @@ const num = (n) => Number(n).toLocaleString('en-US');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 export const day = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 const longDay = (iso) => new Date(iso + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+// a holiday table's date: "Friday," may wrap, "December 25, 2026" stays on one line
+export const dateCell = (iso) => esc(longDay(iso)).replace(/ (?=\d)/g, '&nbsp;');
 const ver = (f) => createHash('sha1').update(fs.readFileSync(ROOT + f)).digest('hex').slice(0, 8);
 // A source's link a person can open: its page, else its address
 const linkOf = (s) => (typeof s.page === 'string' && /^https:/.test(s.page) ? s.page : typeof s.url === 'string' && /^https?:/.test(s.url) ? s.url : '');
@@ -55,10 +62,8 @@ export function cityFacts(id) {
   }
   const term = ruleTerm(c), sweeps = sweepsIn(c);
   const covers = [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) ? ['Winter rules'] : [])];  // not twice (Toronto's winter parking)
-  // whether its streets page (scripts/cities/city-hoods.mjs) is by neighborhood: the data names them, or data/hoods/ places them
-  const hoods = seg.b.some((x) => x.h) || fs.existsSync(`${ROOT}data/hoods/${id}.geojson`);
   return { id, c, name: c.name, region: c.region || '', blocks: seg.b.length, sides, generated: String(seg._meta.generated).slice(0, 10),
-    term, sweeps, covers, nonWinter, flagged, season, listed: [...listed].sort(), hoods, path: '/' + id, about: `/${id}/about` };
+    term, sweeps, covers, nonWinter, flagged, season, listed: [...listed].sort(), path: '/' + id, about: `/${id}/about` };
 }
 
 // Boston's entry on the hub. Built by hand (boston-page.mjs, boston-pages.mjs), it has no city.json: its place and name come
@@ -70,7 +75,7 @@ function bostonFacts() {
 }
 
 // San Francisco's entry on the hub: its own data (DataSF, live) and pages
-const SF = { id: 'sf', name: 'San Francisco', region: 'California', path: '/', about: '/about', center: [37.7749, -122.4194],
+export const SF = { id: 'sf', name: 'San Francisco', region: 'California', path: '/', about: '/san-francisco', center: [37.7749, -122.4194],
   covers: ['Street sweeping', 'Ticket times', 'Permits, meters and loading zones'], live: true,
   sources: [
     { name: 'Street Sweeping Schedule (DataSF)', url: 'https://data.sf.gov/d/yhqp-riqs', license: 'ODC PDDL' },
@@ -142,7 +147,7 @@ ${jsonLd(ld)}
 <style>${aboutStyle}</style>
 <style>${EXTRA}</style>${style ? `\n<style>${style}</style>` : ''}
 </head>
-<body${city ? ` data-city="${esc(city.id)}" data-city-name="${esc(city.name)}"${city.data ? ` data-city-data="${esc(city.data)}"` : ''}` : ''}>
+<body${city ? ` data-city="${esc(city.id)}" data-city-name="${esc(city.name)}"${city.data ? ` data-city-data="${esc(city.data)}"` : ''}${city.hoods === false ? ' data-city-hoods="0"' : ''}` : ''}>
 
 <!-- nav injected by /site.js -->
 
@@ -203,6 +208,55 @@ const TODAY_SCRIPT = (tz, hol, t) => `<script>
   e.textContent=s; e.hidden=false;
 })();
 </script>`;
+// ---- the landing page's neighborhoods (every city's, and San Francisco's) -----------------------------------------------------
+// The ones with the most blocks as cards, then every one A to Z behind a toggle: a city has up to 258 (Calgary), and a phone
+// shouldn't scroll through all of them to reach the holidays. All of them stay linked from the page.
+export const GRID = 12;
+export const LANDING_CSS = `
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+`;
+const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
+/** The Neighborhoods section: links = { hoods: [{ name, path, blocks }], rest: { name, path, blocks } | null } (city-hoods.mjs
+    hoodLinks, or San Francisco's /n/ pages), lede = the sentence that links the index page. */
+export function hoodSection({ hoods, rest }, lede) {
+  const card = (h) => `<a href="${h.path}"><b>${esc(h.name).replace(/\//g, '/<wbr>')}</b><span>${plural(h.blocks, 'block')}</span></a>`;   // "Oceanview/Merced/Ingleside" breaks at a slash
+  const top = hoods.length ? [...hoods].sort((a, b) => b.blocks - a.blocks || a.name.localeCompare(b.name)).slice(0, GRID) : rest ? [rest] : [];
+  const az = [...hoods].sort((a, b) => a.name.localeCompare(b.name));
+  return `<section class="wrap sec" id="neighborhoods">
+    <div class="k">${hoods.length ? plural(hoods.length, 'neighborhood') : 'Street by street'}</div>
+    <h2>Find your street.</h2>
+    <p class="lede">${lede}</p>
+    <div class="hgrid">
+      ${top.map(card).join('\n      ')}
+    </div>
+    ${hoods.length > GRID ? `<details class="hall"><summary>All ${hoods.length} neighborhoods, A to Z</summary><ul>
+      ${az.map((h) => `<li><a href="${h.path}">${esc(h.name)}</a><span>${plural(h.blocks, 'block')}</span></li>`).join('\n      ')}
+    </ul></details>` : ''}
+    ${hoods.length && rest ? `<p class="note">And ${plural(rest.blocks, 'block')} outside these neighborhoods: <a href="${rest.path}">other streets</a>.</p>` : ''}
+  </section>`;
+}
+
+// the questions people ask, as FAQ structured data (search and AI answers read it): [question, answer html]
+const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s*[↗↓]$/, '').trim();
+export const faqLd = (qas) => ({ '@type': 'FAQPage', mainEntity: qas.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) });
+
 // the City's open data for the footer: city.json's portal, else the first source a person can read
 const readable = (u) => typeof u === 'string' && /^https:/.test(u) && !/\/rest\/services\/|FeatureServer|MapServer|\/resource\/|\/api\/|\.(json|csv|zip|pdf)(\?|$)/i.test(u);
 export const portalOf = (c) => c.portal || (c.sources || []).flatMap((x) => [x.page, x.url]).find(readable) || c.scheduleUrl || '';
@@ -213,7 +267,7 @@ export function aboutPage(f) {
   const fine = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : `CURB doesn't have the amount of a ticket here yet${c.tow === 'yes' ? ', but the car can be towed' : ''}.`;
   const owner = /\bCounty\b/.test(name) ? 'County' : /^Borough of\b/.test(c.agency || '') ? 'Borough' : 'City';
   const holidays = Object.entries(c.holidays || {}).sort(([a], [b]) => a.localeCompare(b));
-  const holidayRows = holidays.map(([iso, n]) => `<tr data-iso="${iso}"><td><b>${esc(n)}</b></td><td>${esc(longDay(iso))}</td></tr>`).join('\n        ');
+  const holidayRows = holidays.map(([iso, n]) => `<tr data-iso="${iso}"><td><b>${esc(n)}</b></td><td>${dateCell(iso)}</td></tr>`).join('\n        ');
   const sources = (c.sources || []).map((s) => {
     const href = linkOf(s);
     const when = [s.fetched ? `fetched ${day(s.fetched)}` : '', s.edited ? `last edited ${day(s.edited)}` : ''].filter(Boolean).join(', ');
@@ -249,16 +303,18 @@ export function aboutPage(f) {
     ['Can CURB remind me?', remind],
     ['Is CURB free?', `Yes. Free, with no account and no ads, and open source on <a href="https://github.com/alevizio/curb" rel="noopener">GitHub</a>. CURB started in San Francisco; the ${esc(name)} map is built on ${words.source ? esc(words.source) : `the ${owner}'s open data`}.`],
   ].filter((q) => q && q[1]);
-  const plain = (h) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s*[↗↓]$/, '').trim();
   const ld = { '@context': 'https://schema.org', '@graph': [
     { '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'CURB', item: 'https://curb.guide/' },
       { '@type': 'ListItem', position: 2, name: 'Cities', item: 'https://curb.guide/cities' },
-      { '@type': 'ListItem', position: 3, name: `${name} map`, item: `https://curb.guide${f.path}` },
-      { '@type': 'ListItem', position: 4, name: `How ${term} works in ${name}`, item: url },
+      { '@type': 'ListItem', position: 3, name, item: url },
     ] },
-    { '@type': 'FAQPage', mainEntity: qas.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) },
+    faqLd(qas),
   ] };
+  const links = hoodLinks(f.id), hoods = links.hoods.length > 0;
+  // a city where a holiday changes nothing, or with no holiday list, says so: every landing page has the section
+  const noTable = holidays.length ? `${cap(term)} rules run on holidays too, so a holiday changes nothing on the map.`
+    : `The ${owner} names no ${term} holidays, so CURB's colors and alerts keep the rules on holidays too. The posted sign has the final word.`;
   const body = `  <section class="wrap hero" style="grid-template-columns:1fr">
     <div>
       <nav class="crumbs rise d1" aria-label="Breadcrumb"><a href="/cities">Cities</a><span aria-hidden="true">›</span><span>${esc(name)}${f.region ? ', ' + esc(f.region) : ''}</span></nav>
@@ -292,16 +348,12 @@ export function aboutPage(f) {
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
-    <p class="lede">Each block with a rule${f.hoods ? ', by neighborhood,' : ''} with its cross streets and each side's days and hours: <a href="/${f.id}/n">${esc(name)} ${esc(term)} ${f.hoods ? 'by neighborhood' : 'street by street'}</a>.</p>
-  </section>
+  ${hoodSection(links, `Each block with a rule${hoods ? ', by neighborhood,' : ','} with its cross streets and each side's days and hours: <a href="/${f.id}/n">${esc(name)} ${esc(term)} ${hoods ? 'by neighborhood' : 'street by street'}</a>.`)}
 
-  ${showHolidays ? `<section class="wrap sec" id="holidays">
+  <section class="wrap sec" id="holidays">
     <div class="k">Holidays</div>
     <h2>The ${owner}'s holidays.</h2>
-    ${line ? `<p class="lede">${esc(line)}</p>` : ''}
+    ${showHolidays ? `${line ? `<p class="lede">${esc(line)}</p>` : ''}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
@@ -309,8 +361,8 @@ export function aboutPage(f) {
       </tbody>
     </table>
     ${c.holidaysMissing ? `<p class="note">The ${owner} hasn't posted next year's days yet.</p>` : ''}
-    ${c.holidaysSource ? `<p class="note">From the ${owner}'s list: <a href="${esc(c.holidaysSource)}" rel="noopener">${esc(c.agency || 'the ' + owner)}&nbsp;↗</a></p>` : ''}
-  </section>` : ''}
+    ${c.holidaysSource ? `<p class="note">From the ${owner}'s list: <a href="${esc(c.holidaysSource)}" rel="noopener">${esc(c.agency || 'the ' + owner)}&nbsp;↗</a></p>` : ''}` : `<p class="lede">${esc(noTable)}</p>`}
+  </section>
 
   <section class="wrap data" id="data">
     <div class="k">The receipts</div>
@@ -332,8 +384,8 @@ export function aboutPage(f) {
   });
 })();
 </script>${today ? '\n' + TODAY_SCRIPT(c.tz, Object.fromEntries(holidays), today.data) : ''}`;
-  return page({ path: f.about, title, description, image: `https://curb.guide/og-${f.id}.png?v=1`, body, ld, script,
-    city: { id: f.id, name, data: portalOf(c) } });
+  return page({ path: f.about, title, description, image: `https://curb.guide/og-${f.id}.png?v=1`, body, ld, script, style: LANDING_CSS,
+    city: { id: f.id, name, data: portalOf(c), hoods } });
 }
 
 // ---- /cities --------------------------------------------------------------------------------------------------------------

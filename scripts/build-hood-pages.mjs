@@ -2,9 +2,9 @@
 // Generate the neighborhood street-cleaning SEO pages from data/stats.json.
 //   n/<slug>.html   — one editorial page per SF neighborhood
 //   n/index.html    — the directory of all neighborhoods
-// Plus refreshed <url> entries in sitemap.xml (the public cities' pages too: scripts/cities/public.mjs), and the home
-// page's neighborhood links (the hoods:start/end block in index.html). Each hood page lists its blocks from
-// data/schedules.json.
+// Plus refreshed <url> entries in sitemap.xml (the public cities' pages too: scripts/cities/public.mjs), the home
+// page's neighborhood links (the hoods:start/end block in index.html) and San Francisco's landing page
+// (san-francisco.html, scripts/build-sf-page.mjs). Each hood page lists its blocks from data/schedules.json.
 //
 // Each page targets "street cleaning in <hood>" long-tail queries with REAL stats
 // (volume, fines, when tickets actually happen, heaviest streets, 5yr surge) — not a
@@ -20,6 +20,7 @@ import { schedShort } from '../api/block.js';         // same schedule wording a
 import { gitDate, today, cityDataDate } from './lastmod.mjs';
 import { HOLIDAY_SCHEDULE_BLOCKS } from './build-holidays-page.mjs'; // the /holidays page's count, so the FAQ agrees
 import { PUBLIC, BOSTON } from './cities/public.mjs';  // the cities in the sitemap
+import { renderSfPage } from './build-sf-page.mjs';     // /san-francisco: its neighborhood grid counts these blocks
 
 const ROOT = new URL('../', import.meta.url);
 const stats = JSON.parse(readFileSync(new URL('data/stats.json', ROOT), 'utf8'));
@@ -514,8 +515,9 @@ function renderHood(h, idx) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'CURB', item: 'https://curb.guide/' },
-          { '@type': 'ListItem', position: 2, name: 'Neighborhoods', item: 'https://curb.guide/n/' },
-          { '@type': 'ListItem', position: 3, name, item: canonical },
+          { '@type': 'ListItem', position: 2, name: 'San Francisco', item: 'https://curb.guide/san-francisco' },
+          { '@type': 'ListItem', position: 3, name: 'Neighborhoods', item: 'https://curb.guide/n/' },
+          { '@type': 'ListItem', position: 4, name, item: canonical },
         ],
       },
     ],
@@ -536,7 +538,7 @@ function renderHood(h, idx) {
 
   const body = `
 <main class="wrap">
-  <nav class="crumb" aria-label="Breadcrumb"><a href="/">CURB</a> <span aria-hidden="true">›</span> <a href="/n/">Neighborhoods</a> <span aria-hidden="true">›</span> ${esc(name)}</nav>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/san-francisco">San Francisco</a> <span aria-hidden="true">›</span> <a href="/n/">Neighborhoods</a> <span aria-hidden="true">›</span> ${esc(name)}</nav>
   <div class="hero">
     <div class="kicker">San Francisco · street cleaning</div>
     <h1>Street cleaning in <b>${esc(name)}</b>, SF</h1>
@@ -619,7 +621,8 @@ function renderIndex() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'CURB', item: 'https://curb.guide/' },
-          { '@type': 'ListItem', position: 2, name: 'Neighborhoods' },
+          { '@type': 'ListItem', position: 2, name: 'San Francisco', item: 'https://curb.guide/san-francisco' },
+          { '@type': 'ListItem', position: 3, name: 'Neighborhoods' },
         ],
       },
     ],
@@ -632,7 +635,7 @@ function renderIndex() {
   const cards = hoods.map(hoodCard).join('\n    ');
   const body = `
 <main class="wrap">
-  <nav class="crumb" aria-label="Breadcrumb"><a href="/">CURB</a> <span aria-hidden="true">›</span> Neighborhoods</nav>
+  <nav class="crumb" aria-label="Breadcrumb"><a href="/san-francisco">San Francisco</a> <span aria-hidden="true">›</span> Neighborhoods</nav>
   <div class="hero">
     <div class="kicker">San Francisco · street cleaning</div>
     <h1>Street cleaning by <b>neighborhood</b></h1>
@@ -689,12 +692,17 @@ const homeNext = homeHtml.replace(/(<!-- hoods:start[^>]*-->)[\s\S]*?(<!-- hoods
 if (homeNext === homeHtml && !homeHtml.includes('<!-- hoods:start')) console.error('[hoodpages] WARN: index.html has no hoods:start/end markers — home neighborhood links not updated');
 if (homeNext !== homeHtml) writeFileSync(new URL('index.html', ROOT), homeNext);
 
+// ---- San Francisco's landing page (/san-francisco) ----
+// Written here too, so the monthly data refresh (which runs this build) keeps its block counts current.
+put('san-francisco.html', renderSfPage());
+
 // ---- refresh sitemap.xml ----
 // <lastmod> = the day each page really changed (scripts/lastmod.mjs): today for pages this run
 // rewrote with different HTML, else the file's last commit.
 const staticUrls = [
   ['https://curb.guide/', 'weekly', '1.0', 'index.html'],
   ['https://curb.guide/about', 'monthly', '0.8', 'about.html'],
+  ['https://curb.guide/san-francisco', 'weekly', '0.8', 'san-francisco.html'],
   ['https://curb.guide/tickets', 'monthly', '0.8', 'tickets.html'],
   ['https://curb.guide/holidays', 'monthly', '0.6', 'holidays.html'],
   ['https://curb.guide/changelog', 'weekly', '0.5', 'changelog.html'],

@@ -8,7 +8,7 @@
 <meta name="description" content="Street sweeping in Madison, block by block: when your side is swept, the $35 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/madison/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Madison map","item":"https://curb.guide/madison"},{"@type":"ListItem","position":4,"name":"How street sweeping works in Madison","item":"https://curb.guide/madison/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It runs on holidays too."}},{"@type":"Question","name":"How does street sweeping work in Madison?","acceptedAnswer":{"@type":"Answer","text":"Posted street sweeping (Clean Streets Clean Lakes), one weekday morning or midday a week per side; and from November 15 to March 15, 1 to 7 AM, park on the odd-numbered side on odd dates and the even side on even dates, outside the Snow Emergency Zone."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Sweeping signs: a $35 ticket. Winter alternate side: $20, $60 in a declared snow emergency, and the car can be towed ($115). Last winter the City enforced it from its first plowing and paused it in dry spells."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"CURB keeps the rules on these days too, to be safe. The posted sign has the final word. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $35, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Madison time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Madison map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Madison","item":"https://curb.guide/madison/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It runs on holidays too."}},{"@type":"Question","name":"How does street sweeping work in Madison?","acceptedAnswer":{"@type":"Answer","text":"Posted street sweeping (Clean Streets Clean Lakes), one weekday morning or midday a week per side; and from November 15 to March 15, 1 to 7 AM, park on the odd-numbered side on odd dates and the even side on even dates, outside the Snow Emergency Zone."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Sweeping signs: a $35 ticket. Winter alternate side: $20, $60 in a declared snow emergency, and the car can be towed ($115). Last winter the City enforced it from its first plowing and paused it in dry spells."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"CURB keeps the rules on these days too, to be safe. The posted sign has the final word. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $35, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Madison time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Madison map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,6 +311,26 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
 <body data-city="madison" data-city-name="Madison" data-city-data="https://data-cityofmadison.opendata.arcgis.com/">
 
@@ -374,10 +394,122 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
+  <section class="wrap sec" id="neighborhoods">
+    <div class="k">95 neighborhoods</div>
+    <h2>Find your street.</h2>
     <p class="lede">Each block with a rule, by neighborhood, with its cross streets and each side's days and hours: <a href="/madison/n">Madison street sweeping by neighborhood</a>.</p>
+    <div class="hgrid">
+      <a href="/madison/n/madison-west"><b>Madison West</b><span>416 blocks</span></a>
+      <a href="/madison/n/north-star"><b>North Star</b><span>250 blocks</span></a>
+      <a href="/madison/n/elderberry"><b>Elderberry</b><span>198 blocks</span></a>
+      <a href="/madison/n/eastmorland-community"><b>Eastmorland Community</b><span>191 blocks</span></a>
+      <a href="/madison/n/midvale-heights-community"><b>Midvale Heights Community</b><span>187 blocks</span></a>
+      <a href="/madison/n/greater-sandburg"><b>Greater Sandburg</b><span>166 blocks</span></a>
+      <a href="/madison/n/birchwood-oaks"><b>Birchwood-Oaks</b><span>163 blocks</span></a>
+      <a href="/madison/n/schenk-atwood-revitalization"><b>Schenk-Atwood Revitalization</b><span>162 blocks</span></a>
+      <a href="/madison/n/lake-edge"><b>Lake Edge</b><span>144 blocks</span></a>
+      <a href="/madison/n/elvehjem"><b>Elvehjem</b><span>143 blocks</span></a>
+      <a href="/madison/n/sherman"><b>Sherman</b><span>134 blocks</span></a>
+      <a href="/madison/n/sprecher-east"><b>Sprecher East</b><span>127 blocks</span></a>
+    </div>
+    <details class="hall"><summary>All 95 neighborhoods, A to Z</summary><ul>
+      <li><a href="/madison/n/allied-dunn-s-marsh">Allied Dunn's Marsh</a><span>92 blocks</span></li>
+      <li><a href="/madison/n/appalachian-ridge">Appalachian Ridge</a><span>8 blocks</span></li>
+      <li><a href="/madison/n/arbor-hills">Arbor Hills</a><span>49 blocks</span></li>
+      <li><a href="/madison/n/arboretum">Arboretum</a><span>17 blocks</span></li>
+      <li><a href="/madison/n/bay-creek">Bay Creek</a><span>111 blocks</span></li>
+      <li><a href="/madison/n/berkley-oaks">Berkley Oaks</a><span>24 blocks</span></li>
+      <li><a href="/madison/n/birchwood-oaks">Birchwood-Oaks</a><span>163 blocks</span></li>
+      <li><a href="/madison/n/blackhawk-homeowners">Blackhawk Homeowners</a><span>66 blocks</span></li>
+      <li><a href="/madison/n/bram-s-addition">Bram's Addition</a><span>32 blocks</span></li>
+      <li><a href="/madison/n/brentwood-village">Brentwood Village</a><span>25 blocks</span></li>
+      <li><a href="/madison/n/bridge-lakepoint">Bridge-Lakepoint</a><span>10 blocks</span></li>
+      <li><a href="/madison/n/burke-heights">Burke Heights</a><span>22 blocks</span></li>
+      <li><a href="/madison/n/burr-oaks">Burr Oaks</a><span>65 blocks</span></li>
+      <li><a href="/madison/n/campus-area">Campus Area</a><span>28 blocks</span></li>
+      <li><a href="/madison/n/capitol-neighborhoods">Capitol Neighborhoods</a><span>75 blocks</span></li>
+      <li><a href="/madison/n/capitol-view">Capitol View</a><span>18 blocks</span></li>
+      <li><a href="/madison/n/cardinal-glenn">Cardinal Glenn</a><span>119 blocks</span></li>
+      <li><a href="/madison/n/carpenter-ridgeway">Carpenter-Ridgeway</a><span>58 blocks</span></li>
+      <li><a href="/madison/n/cherokee-park">Cherokee Park</a><span>34 blocks</span></li>
+      <li><a href="/madison/n/country-grove">Country Grove</a><span>45 blocks</span></li>
+      <li><a href="/madison/n/crawford-marlborough-nakoma">Crawford-Marlborough-Nakoma</a><span>125 blocks</span></li>
+      <li><a href="/madison/n/crestwood">Crestwood</a><span>27 blocks</span></li>
+      <li><a href="/madison/n/dudgeon-monroe">Dudgeon-Monroe</a><span>90 blocks</span></li>
+      <li><a href="/madison/n/east-buckeye">East Buckeye</a><span>97 blocks</span></li>
+      <li><a href="/madison/n/eastmorland-community">Eastmorland Community</a><span>191 blocks</span></li>
+      <li><a href="/madison/n/eken-park">Eken Park</a><span>99 blocks</span></li>
+      <li><a href="/madison/n/elderberry">Elderberry</a><span>198 blocks</span></li>
+      <li><a href="/madison/n/elvehjem">Elvehjem</a><span>143 blocks</span></li>
+      <li><a href="/madison/n/emerson-east">Emerson East</a><span>80 blocks</span></li>
+      <li><a href="/madison/n/faircrest">Faircrest</a><span>41 blocks</span></li>
+      <li><a href="/madison/n/glacier-ridge">Glacier Ridge</a><span>65 blocks</span></li>
+      <li><a href="/madison/n/glen-oak-hills">Glen Oak Hills</a><span>58 blocks</span></li>
+      <li><a href="/madison/n/glendale">Glendale</a><span>109 blocks</span></li>
+      <li><a href="/madison/n/greater-sandburg">Greater Sandburg</a><span>166 blocks</span></li>
+      <li><a href="/madison/n/greenbush">Greenbush</a><span>72 blocks</span></li>
+      <li><a href="/madison/n/greentree">Greentree</a><span>98 blocks</span></li>
+      <li><a href="/madison/n/greystone">Greystone</a><span>7 blocks</span></li>
+      <li><a href="/madison/n/hawthorne">Hawthorne</a><span>64 blocks</span></li>
+      <li><a href="/madison/n/heritage-heights-community">Heritage Heights Community</a><span>94 blocks</span></li>
+      <li><a href="/madison/n/highlands-community-inc-the">Highlands Community Inc., The</a><span>13 blocks</span></li>
+      <li><a href="/madison/n/hill-farms-university">Hill Farms, University</a><span>113 blocks</span></li>
+      <li><a href="/madison/n/indian-springs">Indian Springs</a><span>50 blocks</span></li>
+      <li><a href="/madison/n/junction-ridge">Junction Ridge</a><span>91 blocks</span></li>
+      <li><a href="/madison/n/lake-edge">Lake Edge</a><span>144 blocks</span></li>
+      <li><a href="/madison/n/lake-view-hill">Lake View Hill</a><span>43 blocks</span></li>
+      <li><a href="/madison/n/leopold">Leopold</a><span>19 blocks</span></li>
+      <li><a href="/madison/n/lerdahl-park">Lerdahl Park</a><span>30 blocks</span></li>
+      <li><a href="/madison/n/liberty-place">Liberty Place</a><span>18 blocks</span></li>
+      <li><a href="/madison/n/madison-west">Madison West</a><span>416 blocks</span></li>
+      <li><a href="/madison/n/maple-prairie">Maple-Prairie</a><span>59 blocks</span></li>
+      <li><a href="/madison/n/marbella-condominium">Marbella Condominium</a><span>5 blocks</span></li>
+      <li><a href="/madison/n/marquette">Marquette</a><span>108 blocks</span></li>
+      <li><a href="/madison/n/mayfair-park">Mayfair Park</a><span>30 blocks</span></li>
+      <li><a href="/madison/n/meadowood">Meadowood</a><span>108 blocks</span></li>
+      <li><a href="/madison/n/mendota-hills">Mendota Hills</a><span>15 blocks</span></li>
+      <li><a href="/madison/n/midvale-heights-community">Midvale Heights Community</a><span>187 blocks</span></li>
+      <li><a href="/madison/n/monona-bay">Monona Bay</a><span>18 blocks</span></li>
+      <li><a href="/madison/n/newbery-heights">Newbery Heights</a><span>9 blocks</span></li>
+      <li><a href="/madison/n/north-lake-mendota">North Lake Mendota</a><span>35 blocks</span></li>
+      <li><a href="/madison/n/north-star">North Star</a><span>250 blocks</span></li>
+      <li><a href="/madison/n/oakbridge-community">Oakbridge Community</a><span>13 blocks</span></li>
+      <li><a href="/madison/n/old-middleton-greenway">Old Middleton Greenway</a><span>10 blocks</span></li>
+      <li><a href="/madison/n/orchard-ridge">Orchard Ridge</a><span>116 blocks</span></li>
+      <li><a href="/madison/n/parkwood-hills-community">Parkwood Hills Community</a><span>74 blocks</span></li>
+      <li><a href="/madison/n/prairie-hills">Prairie Hills</a><span>86 blocks</span></li>
+      <li><a href="/madison/n/regent">Regent</a><span>116 blocks</span></li>
+      <li><a href="/madison/n/richmond-hill-homeowners">Richmond Hill Homeowners</a><span>26 blocks</span></li>
+      <li><a href="/madison/n/ridgewood">Ridgewood</a><span>96 blocks</span></li>
+      <li><a href="/madison/n/rocky-bluff">Rocky Bluff</a><span>29 blocks</span></li>
+      <li><a href="/madison/n/rolling-meadows">Rolling Meadows</a><span>103 blocks</span></li>
+      <li><a href="/madison/n/sauk-creek">Sauk Creek</a><span>31 blocks</span></li>
+      <li><a href="/madison/n/schenk-atwood-revitalization">Schenk-Atwood Revitalization</a><span>162 blocks</span></li>
+      <li><a href="/madison/n/schenk-atwood-starkweather-yahara">Schenk-Atwood-Starkweather-Yahara</a><span>64 blocks</span></li>
+      <li><a href="/madison/n/secret-places">Secret Places</a><span>49 blocks</span></li>
+      <li><a href="/madison/n/sheridan-triangle">Sheridan Triangle</a><span>24 blocks</span></li>
+      <li><a href="/madison/n/sherman">Sherman</a><span>134 blocks</span></li>
+      <li><a href="/madison/n/sprecher-east">Sprecher East</a><span>127 blocks</span></li>
+      <li><a href="/madison/n/spring-harbor">Spring Harbor</a><span>109 blocks</span></li>
+      <li><a href="/madison/n/stone-meadows">Stone Meadows</a><span>107 blocks</span></li>
+      <li><a href="/madison/n/summit-woods">Summit Woods</a><span>35 blocks</span></li>
+      <li><a href="/madison/n/sunset-hills">Sunset Hills</a><span>13 blocks</span></li>
+      <li><a href="/madison/n/sunset-village-community">Sunset Village Community</a><span>95 blocks</span></li>
+      <li><a href="/madison/n/tenney-lapham">Tenney-Lapham</a><span>87 blocks</span></li>
+      <li><a href="/madison/n/twin-oaks">Twin Oaks</a><span>11 blocks</span></li>
+      <li><a href="/madison/n/vanchamasshe">VanChaMasShe</a><span>12 blocks</span></li>
+      <li><a href="/madison/n/vilas">Vilas</a><span>70 blocks</span></li>
+      <li><a href="/madison/n/walnut-grove-homeowners">Walnut Grove Homeowners</a><span>42 blocks</span></li>
+      <li><a href="/madison/n/waunona">Waunona</a><span>33 blocks</span></li>
+      <li><a href="/madison/n/westhaven-trails-homeowners-assoc">Westhaven Trails Homeowners Assoc</a><span>45 blocks</span></li>
+      <li><a href="/madison/n/westmorland">Westmorland</a><span>100 blocks</span></li>
+      <li><a href="/madison/n/wexford-village-homeowners">Wexford Village Homeowners</a><span>83 blocks</span></li>
+      <li><a href="/madison/n/whitetail-ridge">Whitetail Ridge</a><span>20 blocks</span></li>
+      <li><a href="/madison/n/woodland-hills">Woodland Hills</a><span>19 blocks</span></li>
+      <li><a href="/madison/n/woodlands-condominium-owners">Woodlands Condominium Owners</a><span>5 blocks</span></li>
+      <li><a href="/madison/n/worthington-park">Worthington Park</a><span>14 blocks</span></li>
+    </ul></details>
+    <p class="note">And 1,612 blocks outside these neighborhoods: <a href="/madison/n/other-streets">other streets</a>.</p>
   </section>
 
   <section class="wrap sec" id="holidays">
@@ -387,22 +519,22 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
-        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January 1, 2026</td></tr>
-        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 19, 2026</td></tr>
-        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May 25, 2026</td></tr>
-        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June 19, 2026</td></tr>
-        <tr data-iso="2026-07-04"><td><b>Independence Day</b></td><td>Saturday, July 4, 2026</td></tr>
-        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September 7, 2026</td></tr>
-        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November 26, 2026</td></tr>
-        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December 25, 2026</td></tr>
-        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January 1, 2027</td></tr>
-        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 18, 2027</td></tr>
-        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May 31, 2027</td></tr>
-        <tr data-iso="2027-06-19"><td><b>Juneteenth</b></td><td>Saturday, June 19, 2027</td></tr>
-        <tr data-iso="2027-07-04"><td><b>Independence Day</b></td><td>Sunday, July 4, 2027</td></tr>
-        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September 6, 2027</td></tr>
-        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November 25, 2027</td></tr>
-        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December 25, 2027</td></tr>
+        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-04"><td><b>Independence Day</b></td><td>Saturday, July&nbsp;4,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September&nbsp;7,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;31,&nbsp;2027</td></tr>
+        <tr data-iso="2027-06-19"><td><b>Juneteenth</b></td><td>Saturday, June&nbsp;19,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-04"><td><b>Independence Day</b></td><td>Sunday, July&nbsp;4,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September&nbsp;6,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;25,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December&nbsp;25,&nbsp;2027</td></tr>
       </tbody>
     </table>
     

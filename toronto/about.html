@@ -8,7 +8,7 @@
 <meta name="description" content="Winter parking in Toronto, block by block: when your side closes, the $50 ticket, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/toronto/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Toronto map","item":"https://curb.guide/toronto"},{"@type":"ListItem","position":4,"name":"How winter parking works in Toronto","item":"https://curb.guide/toronto/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does winter parking work in Toronto?","acceptedAnswer":{"@type":"Answer","text":"Two winter rules: no parking on snow routes while the City declares a Major Snowstorm Condition, and no parking 2 to 6 AM from December 1 to March 31 in the former North York."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Snow routes: fines up to $500 and a tow while a snowstorm is declared. North York ban: a $50 ticket, and the car can be towed. It has no signs."}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $50, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then turn on alerts. Alerts and calendar reminders run on Toronto time: a North York ban night gets one alert around 9 PM the evening before, and a snow route gets one alert when the City declares a Major Snowstorm Condition. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Toronto map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Toronto","item":"https://curb.guide/toronto/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does winter parking work in Toronto?","acceptedAnswer":{"@type":"Answer","text":"Two winter rules: no parking on snow routes while the City declares a Major Snowstorm Condition, and no parking 2 to 6 AM from December 1 to March 31 in the former North York."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Snow routes: fines up to $500 and a tow while a snowstorm is declared. North York ban: a $50 ticket, and the car can be towed. It has no signs."}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $50, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then turn on alerts. Alerts and calendar reminders run on Toronto time: a North York ban night gets one alert around 9 PM the evening before, and a snow route gets one alert when the City declares a Major Snowstorm Condition. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Toronto map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,6 +311,26 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
 <body data-city="toronto" data-city-name="Toronto" data-city-data="https://open.toronto.ca/">
 
@@ -366,13 +386,27 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
+  <section class="wrap sec" id="neighborhoods">
+    <div class="k">6 neighborhoods</div>
+    <h2>Find your street.</h2>
     <p class="lede">Each block with a rule, by neighborhood, with its cross streets and each side's days and hours: <a href="/toronto/n">Toronto winter parking by neighborhood</a>.</p>
+    <div class="hgrid">
+      <a href="/toronto/n/north-york"><b>North York</b><span>8,932 blocks</span></a>
+      <a href="/toronto/n/old-toronto"><b>Old Toronto</b><span>2,635 blocks</span></a>
+      <a href="/toronto/n/york"><b>York</b><span>363 blocks</span></a>
+      <a href="/toronto/n/etobicoke"><b>Etobicoke</b><span>273 blocks</span></a>
+      <a href="/toronto/n/east-york"><b>East York</b><span>254 blocks</span></a>
+      <a href="/toronto/n/scarborough"><b>Scarborough</b><span>83 blocks</span></a>
+    </div>
+    
+    
   </section>
 
-  
+  <section class="wrap sec" id="holidays">
+    <div class="k">Holidays</div>
+    <h2>The City's holidays.</h2>
+    <p class="lede">Winter parking rules run on holidays too, so a holiday changes nothing on the map.</p>
+  </section>
 
   <section class="wrap data" id="data">
     <div class="k">The receipts</div>

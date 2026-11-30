@@ -8,7 +8,7 @@
 <meta name="description" content="Street sweeping in Oakland, block by block: when your side is swept, the $72 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/oakland/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Oakland map","item":"https://curb.guide/oakland"},{"@type":"ListItem","position":4,"name":"How street sweeping works in Oakland","item":"https://curb.guide/oakland/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street sweeping work in Oakland?","acceptedAnswer":{"@type":"Answer","text":"Each side of the street has its own posted sweeping day, one for the odd house numbers and one for the even, most often the 1st and 3rd or the 2nd and 4th time that weekday comes in the month; main streets are swept at night."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"All year. A $72 ticket, no tow. No sweeping on City holidays."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street sweeping stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $72, with no tow. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Oakland time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Oakland map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Oakland","item":"https://curb.guide/oakland/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street sweeping work in Oakland?","acceptedAnswer":{"@type":"Answer","text":"Each side of the street has its own posted sweeping day, one for the odd house numbers and one for the even, most often the 1st and 3rd or the 2nd and 4th time that weekday comes in the month; main streets are swept at night."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"All year. A $72 ticket, no tow. No sweeping on City holidays."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street sweeping stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $72, with no tow. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Oakland time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Oakland map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,6 +311,26 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
 <body data-city="oakland" data-city-name="Oakland" data-city-data="https://www.oaklandca.gov/Public-Safety-Streets/Streets/Street-Sweeping/Map-Your-Streets-Sweeping">
 
@@ -374,10 +394,138 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
+  <section class="wrap sec" id="neighborhoods">
+    <div class="k">111 neighborhoods</div>
+    <h2>Find your street.</h2>
     <p class="lede">Each block with a rule, by neighborhood, with its cross streets and each side's days and hours: <a href="/oakland/n">Oakland street sweeping by neighborhood</a>.</p>
+    <div class="hgrid">
+      <a href="/oakland/n/redwood-heights"><b>Redwood Heights</b><span>258 blocks</span></a>
+      <a href="/oakland/n/east-14th-street-business"><b>East 14th Street Business</b><span>246 blocks</span></a>
+      <a href="/oakland/n/santa-fe"><b>Santa Fe</b><span>237 blocks</span></a>
+      <a href="/oakland/n/maxwell-park"><b>Maxwell Park</b><span>234 blocks</span></a>
+      <a href="/oakland/n/longfellow"><b>Longfellow</b><span>221 blocks</span></a>
+      <a href="/oakland/n/cleveland-heights"><b>Cleveland Heights</b><span>216 blocks</span></a>
+      <a href="/oakland/n/prescott"><b>Prescott</b><span>209 blocks</span></a>
+      <a href="/oakland/n/hoover-foster"><b>Hoover/<wbr>Foster</b><span>200 blocks</span></a>
+      <a href="/oakland/n/oak-center"><b>Oak Center</b><span>198 blocks</span></a>
+      <a href="/oakland/n/produce-and-waterfront"><b>Produce and Waterfront</b><span>196 blocks</span></a>
+      <a href="/oakland/n/piedmont-avenue"><b>Piedmont Avenue</b><span>194 blocks</span></a>
+      <a href="/oakland/n/rancho-san-antonio"><b>Rancho San Antonio</b><span>189 blocks</span></a>
+    </div>
+    <details class="hall"><summary>All 111 neighborhoods, A to Z</summary><ul>
+      <li><a href="/oakland/n/acorn">Acorn</a><span>84 blocks</span></li>
+      <li><a href="/oakland/n/acorn-industrial">Acorn Industrial</a><span>90 blocks</span></li>
+      <li><a href="/oakland/n/adams-point">Adams Point</a><span>94 blocks</span></li>
+      <li><a href="/oakland/n/allendale">Allendale</a><span>117 blocks</span></li>
+      <li><a href="/oakland/n/arroyo-viejo">Arroyo Viejo</a><span>118 blocks</span></li>
+      <li><a href="/oakland/n/bancroft-business">Bancroft Business</a><span>75 blocks</span></li>
+      <li><a href="/oakland/n/bartlett">Bartlett</a><span>36 blocks</span></li>
+      <li><a href="/oakland/n/bella-vista">Bella Vista</a><span>30 blocks</span></li>
+      <li><a href="/oakland/n/brookfield-village">Brookfield Village</a><span>154 blocks</span></li>
+      <li><a href="/oakland/n/bushrod">Bushrod</a><span>152 blocks</span></li>
+      <li><a href="/oakland/n/castlemont">Castlemont</a><span>95 blocks</span></li>
+      <li><a href="/oakland/n/chinatown">Chinatown</a><span>98 blocks</span></li>
+      <li><a href="/oakland/n/civic-center">Civic Center</a><span>28 blocks</span></li>
+      <li><a href="/oakland/n/clawson">Clawson</a><span>101 blocks</span></li>
+      <li><a href="/oakland/n/cleveland-heights">Cleveland Heights</a><span>216 blocks</span></li>
+      <li><a href="/oakland/n/clinton">Clinton</a><span>158 blocks</span></li>
+      <li><a href="/oakland/n/coliseum">Coliseum</a><span>53 blocks</span></li>
+      <li><a href="/oakland/n/coliseum-industrial-complex">Coliseum Industrial Complex</a><span>135 blocks</span></li>
+      <li><a href="/oakland/n/columbia-gardens">Columbia Gardens</a><span>47 blocks</span></li>
+      <li><a href="/oakland/n/cox">Cox</a><span>79 blocks</span></li>
+      <li><a href="/oakland/n/dimond">Dimond</a><span>74 blocks</span></li>
+      <li><a href="/oakland/n/downtown">Downtown</a><span>117 blocks</span></li>
+      <li><a href="/oakland/n/durant-manor">Durant Manor</a><span>46 blocks</span></li>
+      <li><a href="/oakland/n/east-14th-street-business">East 14th Street Business</a><span>246 blocks</span></li>
+      <li><a href="/oakland/n/east-peralta">East Peralta</a><span>101 blocks</span></li>
+      <li><a href="/oakland/n/eastmont">Eastmont</a><span>100 blocks</span></li>
+      <li><a href="/oakland/n/eastmont-hills">Eastmont Hills</a><span>16 blocks</span></li>
+      <li><a href="/oakland/n/elmhurst-park">Elmhurst Park</a><span>43 blocks</span></li>
+      <li><a href="/oakland/n/fairfax">Fairfax</a><span>56 blocks</span></li>
+      <li><a href="/oakland/n/fairfax-business">Fairfax Business</a><span>13 blocks</span></li>
+      <li><a href="/oakland/n/fairview-park">Fairview Park</a><span>116 blocks</span></li>
+      <li><a href="/oakland/n/fitchburg">Fitchburg</a><span>40 blocks</span></li>
+      <li><a href="/oakland/n/foothill-square">Foothill Square</a><span>50 blocks</span></li>
+      <li><a href="/oakland/n/fremont">Fremont</a><span>105 blocks</span></li>
+      <li><a href="/oakland/n/frick">Frick</a><span>119 blocks</span></li>
+      <li><a href="/oakland/n/fruitvale-station">Fruitvale Station</a><span>84 blocks</span></li>
+      <li><a href="/oakland/n/gaskill">Gaskill</a><span>70 blocks</span></li>
+      <li><a href="/oakland/n/glenview">Glenview</a><span>174 blocks</span></li>
+      <li><a href="/oakland/n/golden-gate">Golden Gate</a><span>86 blocks</span></li>
+      <li><a href="/oakland/n/grand-lake">Grand Lake</a><span>77 blocks</span></li>
+      <li><a href="/oakland/n/harrington">Harrington</a><span>51 blocks</span></li>
+      <li><a href="/oakland/n/havenscourt">Havenscourt</a><span>116 blocks</span></li>
+      <li><a href="/oakland/n/hawthorne">Hawthorne</a><span>76 blocks</span></li>
+      <li><a href="/oakland/n/hegenberger">Hegenberger</a><span>23 blocks</span></li>
+      <li><a href="/oakland/n/highland">Highland</a><span>68 blocks</span></li>
+      <li><a href="/oakland/n/highland-park">Highland Park</a><span>16 blocks</span></li>
+      <li><a href="/oakland/n/highland-terrace">Highland Terrace</a><span>66 blocks</span></li>
+      <li><a href="/oakland/n/hoover-foster">Hoover/Foster</a><span>200 blocks</span></li>
+      <li><a href="/oakland/n/iveywood">Iveywood</a><span>84 blocks</span></li>
+      <li><a href="/oakland/n/ivy-hill">Ivy Hill</a><span>59 blocks</span></li>
+      <li><a href="/oakland/n/jefferson">Jefferson</a><span>63 blocks</span></li>
+      <li><a href="/oakland/n/lakeshore">Lakeshore</a><span>7 blocks</span></li>
+      <li><a href="/oakland/n/lakeside">Lakeside</a><span>31 blocks</span></li>
+      <li><a href="/oakland/n/las-palmas">Las Palmas</a><span>91 blocks</span></li>
+      <li><a href="/oakland/n/laurel">Laurel</a><span>31 blocks</span></li>
+      <li><a href="/oakland/n/lincoln-highlands">Lincoln Highlands</a><span>37 blocks</span></li>
+      <li><a href="/oakland/n/lockwood-tevis">Lockwood-Tevis</a><span>44 blocks</span></li>
+      <li><a href="/oakland/n/longfellow">Longfellow</a><span>221 blocks</span></li>
+      <li><a href="/oakland/n/lynn">Lynn</a><span>46 blocks</span></li>
+      <li><a href="/oakland/n/maxwell-park">Maxwell Park</a><span>234 blocks</span></li>
+      <li><a href="/oakland/n/mcclymonds">McClymonds</a><span>134 blocks</span></li>
+      <li><a href="/oakland/n/meadow-brook">Meadow Brook</a><span>84 blocks</span></li>
+      <li><a href="/oakland/n/melrose">Melrose</a><span>85 blocks</span></li>
+      <li><a href="/oakland/n/merritt">Merritt</a><span>79 blocks</span></li>
+      <li><a href="/oakland/n/mills-college">Mills College</a><span>27 blocks</span></li>
+      <li><a href="/oakland/n/millsmont">Millsmont</a><span>109 blocks</span></li>
+      <li><a href="/oakland/n/montclair-business">Montclair Business</a><span>20 blocks</span></li>
+      <li><a href="/oakland/n/mosswood">Mosswood</a><span>108 blocks</span></li>
+      <li><a href="/oakland/n/north-kennedy-tract">North Kennedy Tract</a><span>68 blocks</span></li>
+      <li><a href="/oakland/n/north-stonehurst">North Stonehurst</a><span>86 blocks</span></li>
+      <li><a href="/oakland/n/northgate-waverly">Northgate/Waverly</a><span>105 blocks</span></li>
+      <li><a href="/oakland/n/oak-center">Oak Center</a><span>198 blocks</span></li>
+      <li><a href="/oakland/n/oak-knoll-golf-links">Oak Knoll-Golf Links</a><span>5 blocks</span></li>
+      <li><a href="/oakland/n/oak-tree">Oak Tree</a><span>49 blocks</span></li>
+      <li><a href="/oakland/n/oakland-avenue-harrison-street">Oakland Avenue/Harrison Street</a><span>154 blocks</span></li>
+      <li><a href="/oakland/n/oakmore">Oakmore</a><span>48 blocks</span></li>
+      <li><a href="/oakland/n/old-city">Old City</a><span>67 blocks</span></li>
+      <li><a href="/oakland/n/paradise-park">Paradise Park</a><span>89 blocks</span></li>
+      <li><a href="/oakland/n/patten">Patten</a><span>53 blocks</span></li>
+      <li><a href="/oakland/n/peralta-hacienda">Peralta Hacienda</a><span>45 blocks</span></li>
+      <li><a href="/oakland/n/piedmont-avenue">Piedmont Avenue</a><span>194 blocks</span></li>
+      <li><a href="/oakland/n/pill-hill">Pill Hill</a><span>50 blocks</span></li>
+      <li><a href="/oakland/n/prescott">Prescott</a><span>209 blocks</span></li>
+      <li><a href="/oakland/n/produce-and-waterfront">Produce and Waterfront</a><span>196 blocks</span></li>
+      <li><a href="/oakland/n/ralph-bunche">Ralph Bunche</a><span>112 blocks</span></li>
+      <li><a href="/oakland/n/rancho-san-antonio">Rancho San Antonio</a><span>189 blocks</span></li>
+      <li><a href="/oakland/n/redwood-heights">Redwood Heights</a><span>258 blocks</span></li>
+      <li><a href="/oakland/n/reservoir-hill">Reservoir Hill</a><span>43 blocks</span></li>
+      <li><a href="/oakland/n/rockridge">Rockridge</a><span>177 blocks</span></li>
+      <li><a href="/oakland/n/saint-elizabeth">Saint Elizabeth</a><span>101 blocks</span></li>
+      <li><a href="/oakland/n/san-pablo-gateway">San Pablo Gateway</a><span>59 blocks</span></li>
+      <li><a href="/oakland/n/santa-fe">Santa Fe</a><span>237 blocks</span></li>
+      <li><a href="/oakland/n/sausal-creek">Sausal Creek</a><span>56 blocks</span></li>
+      <li><a href="/oakland/n/school">School</a><span>67 blocks</span></li>
+      <li><a href="/oakland/n/seminary">Seminary</a><span>91 blocks</span></li>
+      <li><a href="/oakland/n/shafter">Shafter</a><span>159 blocks</span></li>
+      <li><a href="/oakland/n/sheffield">Sheffield</a><span>15 blocks</span></li>
+      <li><a href="/oakland/n/sobrante-park">Sobrante Park</a><span>66 blocks</span></li>
+      <li><a href="/oakland/n/south-kennedy">South Kennedy</a><span>46 blocks</span></li>
+      <li><a href="/oakland/n/south-prescott">South Prescott</a><span>35 blocks</span></li>
+      <li><a href="/oakland/n/south-stonehurst">South Stonehurst</a><span>68 blocks</span></li>
+      <li><a href="/oakland/n/temescal">Temescal</a><span>166 blocks</span></li>
+      <li><a href="/oakland/n/toler-heights">Toler Heights</a><span>30 blocks</span></li>
+      <li><a href="/oakland/n/trestle-glen">Trestle Glen</a><span>22 blocks</span></li>
+      <li><a href="/oakland/n/tuxedo">Tuxedo</a><span>48 blocks</span></li>
+      <li><a href="/oakland/n/upper-diamond">Upper Diamond</a><span>153 blocks</span></li>
+      <li><a href="/oakland/n/upper-peralta-creek">Upper Peralta Creek</a><span>48 blocks</span></li>
+      <li><a href="/oakland/n/upper-rockridge">Upper Rockridge</a><span>14 blocks</span></li>
+      <li><a href="/oakland/n/webster">Webster</a><span>98 blocks</span></li>
+      <li><a href="/oakland/n/wentworth-holland">Wentworth Holland</a><span>36 blocks</span></li>
+      <li><a href="/oakland/n/woodland">Woodland</a><span>43 blocks</span></li>
+    </ul></details>
+    <p class="note">And 169 blocks outside these neighborhoods: <a href="/oakland/n/other-streets">other streets</a>.</p>
   </section>
 
   <section class="wrap sec" id="holidays">
@@ -387,36 +535,36 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
-        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January 1, 2026</td></tr>
-        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 19, 2026</td></tr>
-        <tr data-iso="2026-02-16"><td><b>Presidents Day</b></td><td>Monday, February 16, 2026</td></tr>
-        <tr data-iso="2026-03-31"><td><b>Farmworkers Day</b></td><td>Tuesday, March 31, 2026</td></tr>
-        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May 25, 2026</td></tr>
-        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June 19, 2026</td></tr>
-        <tr data-iso="2026-07-03"><td><b>Independence Day (Observed)</b></td><td>Friday, July 3, 2026</td></tr>
-        <tr data-iso="2026-07-04"><td><b>Independence Day</b></td><td>Saturday, July 4, 2026</td></tr>
-        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September 7, 2026</td></tr>
-        <tr data-iso="2026-09-09"><td><b>California Admission Day</b></td><td>Wednesday, September 9, 2026</td></tr>
-        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November 11, 2026</td></tr>
-        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November 26, 2026</td></tr>
-        <tr data-iso="2026-11-27"><td><b>Day After Thanksgiving</b></td><td>Friday, November 27, 2026</td></tr>
-        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December 25, 2026</td></tr>
-        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January 1, 2027</td></tr>
-        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 18, 2027</td></tr>
-        <tr data-iso="2027-02-15"><td><b>Presidents Day</b></td><td>Monday, February 15, 2027</td></tr>
-        <tr data-iso="2027-03-31"><td><b>Farmworkers Day</b></td><td>Wednesday, March 31, 2027</td></tr>
-        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May 31, 2027</td></tr>
-        <tr data-iso="2027-06-18"><td><b>Juneteenth (Observed)</b></td><td>Friday, June 18, 2027</td></tr>
-        <tr data-iso="2027-06-19"><td><b>Juneteenth</b></td><td>Saturday, June 19, 2027</td></tr>
-        <tr data-iso="2027-07-04"><td><b>Independence Day</b></td><td>Sunday, July 4, 2027</td></tr>
-        <tr data-iso="2027-07-05"><td><b>Independence Day (Observed)</b></td><td>Monday, July 5, 2027</td></tr>
-        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September 6, 2027</td></tr>
-        <tr data-iso="2027-09-09"><td><b>California Admission Day</b></td><td>Thursday, September 9, 2027</td></tr>
-        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November 11, 2027</td></tr>
-        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November 25, 2027</td></tr>
-        <tr data-iso="2027-11-26"><td><b>Day After Thanksgiving</b></td><td>Friday, November 26, 2027</td></tr>
-        <tr data-iso="2027-12-24"><td><b>Christmas Day (Observed)</b></td><td>Friday, December 24, 2027</td></tr>
-        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December 25, 2027</td></tr>
+        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-02-16"><td><b>Presidents Day</b></td><td>Monday, February&nbsp;16,&nbsp;2026</td></tr>
+        <tr data-iso="2026-03-31"><td><b>Farmworkers Day</b></td><td>Tuesday, March&nbsp;31,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-03"><td><b>Independence Day (Observed)</b></td><td>Friday, July&nbsp;3,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-04"><td><b>Independence Day</b></td><td>Saturday, July&nbsp;4,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September&nbsp;7,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-09"><td><b>California Admission Day</b></td><td>Wednesday, September&nbsp;9,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November&nbsp;11,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-26"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-27"><td><b>Day After Thanksgiving</b></td><td>Friday, November&nbsp;27,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-02-15"><td><b>Presidents Day</b></td><td>Monday, February&nbsp;15,&nbsp;2027</td></tr>
+        <tr data-iso="2027-03-31"><td><b>Farmworkers Day</b></td><td>Wednesday, March&nbsp;31,&nbsp;2027</td></tr>
+        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;31,&nbsp;2027</td></tr>
+        <tr data-iso="2027-06-18"><td><b>Juneteenth (Observed)</b></td><td>Friday, June&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-06-19"><td><b>Juneteenth</b></td><td>Saturday, June&nbsp;19,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-04"><td><b>Independence Day</b></td><td>Sunday, July&nbsp;4,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-05"><td><b>Independence Day (Observed)</b></td><td>Monday, July&nbsp;5,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September&nbsp;6,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-09"><td><b>California Admission Day</b></td><td>Thursday, September&nbsp;9,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-25"><td><b>Thanksgiving Day</b></td><td>Thursday, November&nbsp;25,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-26"><td><b>Day After Thanksgiving</b></td><td>Friday, November&nbsp;26,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-24"><td><b>Christmas Day (Observed)</b></td><td>Friday, December&nbsp;24,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December&nbsp;25,&nbsp;2027</td></tr>
       </tbody>
     </table>
     

@@ -8,7 +8,7 @@
 <meta name="description" content="Street sweeping in Los Angeles, block by block: when your side is swept, the $73 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/los-angeles/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Los Angeles map","item":"https://curb.guide/los-angeles"},{"@type":"ListItem","position":4,"name":"How street sweeping works in Los Angeles","item":"https://curb.guide/los-angeles/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street sweeping work in Los Angeles?","acceptedAnswer":{"@type":"Answer","text":"Posted streets are swept every other week, on the 1st and 3rd or the 2nd and 4th time that weekday comes in the month: one side of the street on one day, the other side on another, during the hours on the sign."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"All year. No sweeping on City holidays, and no make-up day. $73 ticket, no tow."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street sweeping stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $73, with no tow. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Los Angeles time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Los Angeles map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Los Angeles","item":"https://curb.guide/los-angeles/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there street sweeping today?","acceptedAnswer":{"@type":"Answer","text":"It runs all year. On a day it runs, each side of the street has its own posted day and hours: tap your curb on the map for its next sweep. It stops on the City's holidays."}},{"@type":"Question","name":"How does street sweeping work in Los Angeles?","acceptedAnswer":{"@type":"Answer","text":"Posted streets are swept every other week, on the 1st and 3rd or the 2nd and 4th time that weekday comes in the month: one side of the street on one day, the other side on another, during the hours on the sign."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"All year. No sweeping on City holidays, and no make-up day. $73 ticket, no tow."}},{"@type":"Question","name":"Is there street sweeping on holidays?","acceptedAnswer":{"@type":"Answer","text":"Street sweeping stops on these holidays, and CURB's colors and alerts skip them. The City's holidays"}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $73, with no tow. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then Sweep alerts: a push the evening before and 30 minutes before it starts, on Los Angeles time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Los Angeles map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,6 +311,26 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
 <body data-city="los-angeles" data-city-name="Los Angeles" data-city-data="https://data.lacity.org/Transportation/Parking-Citations/4f5p-udkv">
 
@@ -374,10 +394,157 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
+  <section class="wrap sec" id="neighborhoods">
+    <div class="k">130 neighborhoods</div>
+    <h2>Find your street.</h2>
     <p class="lede">Each block with a rule, by neighborhood, with its cross streets and each side's days and hours: <a href="/los-angeles/n">Los Angeles street sweeping by neighborhood</a>.</p>
+    <div class="hgrid">
+      <a href="/los-angeles/n/boyle-heights"><b>Boyle Heights</b><span>925 blocks</span></a>
+      <a href="/los-angeles/n/melrose"><b>Melrose</b><span>901 blocks</span></a>
+      <a href="/los-angeles/n/north-hollywood"><b>North Hollywood</b><span>874 blocks</span></a>
+      <a href="/los-angeles/n/venice"><b>Venice</b><span>873 blocks</span></a>
+      <a href="/los-angeles/n/sherman-oaks"><b>Sherman Oaks</b><span>701 blocks</span></a>
+      <a href="/los-angeles/n/van-nuys"><b>Van Nuys</b><span>587 blocks</span></a>
+      <a href="/los-angeles/n/granada-hills"><b>Granada Hills</b><span>568 blocks</span></a>
+      <a href="/los-angeles/n/harvard-park"><b>Harvard Park</b><span>540 blocks</span></a>
+      <a href="/los-angeles/n/hyde-park"><b>Hyde Park</b><span>481 blocks</span></a>
+      <a href="/los-angeles/n/hollywood"><b>Hollywood</b><span>457 blocks</span></a>
+      <a href="/los-angeles/n/watts"><b>Watts</b><span>441 blocks</span></a>
+      <a href="/los-angeles/n/vernon-central"><b>Vernon Central</b><span>424 blocks</span></a>
+    </div>
+    <details class="hall"><summary>All 130 neighborhoods, A to Z</summary><ul>
+      <li><a href="/los-angeles/n/adams-normandie">Adams-Normandie</a><span>76 blocks</span></li>
+      <li><a href="/los-angeles/n/alsace">Alsace</a><span>147 blocks</span></li>
+      <li><a href="/los-angeles/n/angelino-heights">Angelino Heights</a><span>33 blocks</span></li>
+      <li><a href="/los-angeles/n/arleta">Arleta</a><span>120 blocks</span></li>
+      <li><a href="/los-angeles/n/atwater-village">Atwater Village</a><span>203 blocks</span></li>
+      <li><a href="/los-angeles/n/baldwin-hills">Baldwin Hills</a><span>221 blocks</span></li>
+      <li><a href="/los-angeles/n/beverlywood">Beverlywood</a><span>169 blocks</span></li>
+      <li><a href="/los-angeles/n/boyle-heights">Boyle Heights</a><span>925 blocks</span></li>
+      <li><a href="/los-angeles/n/brentwood">Brentwood</a><span>130 blocks</span></li>
+      <li><a href="/los-angeles/n/brookside">Brookside</a><span>25 blocks</span></li>
+      <li><a href="/los-angeles/n/cadillac-corning">Cadillac-Corning</a><span>49 blocks</span></li>
+      <li><a href="/los-angeles/n/canoga-park">Canoga Park</a><span>374 blocks</span></li>
+      <li><a href="/los-angeles/n/carthay">Carthay</a><span>221 blocks</span></li>
+      <li><a href="/los-angeles/n/central">Central</a><span>314 blocks</span></li>
+      <li><a href="/los-angeles/n/century-city">Century City</a><span>178 blocks</span></li>
+      <li><a href="/los-angeles/n/century-palms-cove">Century Palms/Cove</a><span>362 blocks</span></li>
+      <li><a href="/los-angeles/n/chatsworth">Chatsworth</a><span>69 blocks</span></li>
+      <li><a href="/los-angeles/n/cheviot-hills">Cheviot Hills</a><span>73 blocks</span></li>
+      <li><a href="/los-angeles/n/chinatown">Chinatown</a><span>57 blocks</span></li>
+      <li><a href="/los-angeles/n/cloverdale-cochran">Cloverdale/Cochran</a><span>178 blocks</span></li>
+      <li><a href="/los-angeles/n/country-club-park">Country Club Park</a><span>177 blocks</span></li>
+      <li><a href="/los-angeles/n/crenshaw-district">Crenshaw District</a><span>235 blocks</span></li>
+      <li><a href="/los-angeles/n/crestview">Crestview</a><span>190 blocks</span></li>
+      <li><a href="/los-angeles/n/del-rey">Del Rey</a><span>100 blocks</span></li>
+      <li><a href="/los-angeles/n/downtown">Downtown</a><span>133 blocks</span></li>
+      <li><a href="/los-angeles/n/eagle-rock">Eagle Rock</a><span>166 blocks</span></li>
+      <li><a href="/los-angeles/n/east-hollywood">East Hollywood</a><span>183 blocks</span></li>
+      <li><a href="/los-angeles/n/echo-park">Echo Park</a><span>157 blocks</span></li>
+      <li><a href="/los-angeles/n/el-sereno">El Sereno</a><span>228 blocks</span></li>
+      <li><a href="/los-angeles/n/elysian-park">Elysian Park</a><span>38 blocks</span></li>
+      <li><a href="/los-angeles/n/elysian-valley">Elysian Valley</a><span>150 blocks</span></li>
+      <li><a href="/los-angeles/n/encino">Encino</a><span>291 blocks</span></li>
+      <li><a href="/los-angeles/n/exposition">Exposition</a><span>44 blocks</span></li>
+      <li><a href="/los-angeles/n/exposition-park">Exposition Park</a><span>384 blocks</span></li>
+      <li><a href="/los-angeles/n/faircrest-heights">Faircrest Heights</a><span>68 blocks</span></li>
+      <li><a href="/los-angeles/n/figueroa-park-square">Figueroa Park Square</a><span>96 blocks</span></li>
+      <li><a href="/los-angeles/n/florence-firestone">Florence-Firestone</a><span>308 blocks</span></li>
+      <li><a href="/los-angeles/n/glassell-park">Glassell Park</a><span>50 blocks</span></li>
+      <li><a href="/los-angeles/n/gramercy-place">Gramercy Place</a><span>291 blocks</span></li>
+      <li><a href="/los-angeles/n/granada-hills">Granada Hills</a><span>568 blocks</span></li>
+      <li><a href="/los-angeles/n/green-meadows">Green Meadows</a><span>240 blocks</span></li>
+      <li><a href="/los-angeles/n/hancock-park">Hancock Park</a><span>345 blocks</span></li>
+      <li><a href="/los-angeles/n/harbor-city">Harbor City</a><span>66 blocks</span></li>
+      <li><a href="/los-angeles/n/harbor-gateway">Harbor Gateway</a><span>393 blocks</span></li>
+      <li><a href="/los-angeles/n/harvard-heights">Harvard Heights</a><span>87 blocks</span></li>
+      <li><a href="/los-angeles/n/harvard-park">Harvard Park</a><span>540 blocks</span></li>
+      <li><a href="/los-angeles/n/highland-park">Highland Park</a><span>313 blocks</span></li>
+      <li><a href="/los-angeles/n/historic-filipinotown">Historic Filipinotown</a><span>147 blocks</span></li>
+      <li><a href="/los-angeles/n/hollywood">Hollywood</a><span>457 blocks</span></li>
+      <li><a href="/los-angeles/n/hollywood-hills">Hollywood Hills</a><span>139 blocks</span></li>
+      <li><a href="/los-angeles/n/hyde-park">Hyde Park</a><span>481 blocks</span></li>
+      <li><a href="/los-angeles/n/jefferson-park">Jefferson Park</a><span>92 blocks</span></li>
+      <li><a href="/los-angeles/n/koreatown">Koreatown</a><span>317 blocks</span></li>
+      <li><a href="/los-angeles/n/lafayette-square">Lafayette Square</a><span>55 blocks</span></li>
+      <li><a href="/los-angeles/n/lake-balboa">Lake Balboa</a><span>174 blocks</span></li>
+      <li><a href="/los-angeles/n/lakeview-terrace">Lakeview Terrace</a><span>68 blocks</span></li>
+      <li><a href="/los-angeles/n/leimert-park">Leimert Park</a><span>330 blocks</span></li>
+      <li><a href="/los-angeles/n/lincoln-heights">Lincoln Heights</a><span>272 blocks</span></li>
+      <li><a href="/los-angeles/n/little-armenia">Little Armenia</a><span>46 blocks</span></li>
+      <li><a href="/los-angeles/n/little-bangladesh">Little Bangladesh</a><span>95 blocks</span></li>
+      <li><a href="/los-angeles/n/little-tokyo">Little Tokyo</a><span>23 blocks</span></li>
+      <li><a href="/los-angeles/n/longwood">Longwood</a><span>51 blocks</span></li>
+      <li><a href="/los-angeles/n/los-feliz">Los Feliz</a><span>160 blocks</span></li>
+      <li><a href="/los-angeles/n/manchester-square">Manchester Square</a><span>177 blocks</span></li>
+      <li><a href="/los-angeles/n/mar-vista">Mar Vista</a><span>326 blocks</span></li>
+      <li><a href="/los-angeles/n/marina-peninsula">Marina Peninsula</a><span>120 blocks</span></li>
+      <li><a href="/los-angeles/n/melrose">Melrose</a><span>901 blocks</span></li>
+      <li><a href="/los-angeles/n/mid-city">Mid-city</a><span>237 blocks</span></li>
+      <li><a href="/los-angeles/n/miracle-mile">Miracle Mile</a><span>261 blocks</span></li>
+      <li><a href="/los-angeles/n/mission-hills">Mission Hills</a><span>237 blocks</span></li>
+      <li><a href="/los-angeles/n/mt-washington">Mt. Washington</a><span>146 blocks</span></li>
+      <li><a href="/los-angeles/n/north-hills">North Hills</a><span>232 blocks</span></li>
+      <li><a href="/los-angeles/n/north-hollywood">North Hollywood</a><span>874 blocks</span></li>
+      <li><a href="/los-angeles/n/northridge">Northridge</a><span>206 blocks</span></li>
+      <li><a href="/los-angeles/n/pacoima">Pacoima</a><span>348 blocks</span></li>
+      <li><a href="/los-angeles/n/palms">Palms</a><span>274 blocks</span></li>
+      <li><a href="/los-angeles/n/panorama-city">Panorama City</a><span>104 blocks</span></li>
+      <li><a href="/los-angeles/n/park-la-brea">Park La Brea</a><span>6 blocks</span></li>
+      <li><a href="/los-angeles/n/pico-union">Pico-Union</a><span>250 blocks</span></li>
+      <li><a href="/los-angeles/n/playa-del-rey">Playa Del Rey</a><span>61 blocks</span></li>
+      <li><a href="/los-angeles/n/playa-vista">Playa Vista</a><span>10 blocks</span></li>
+      <li><a href="/los-angeles/n/porter-ranch">Porter Ranch</a><span>8 blocks</span></li>
+      <li><a href="/los-angeles/n/rancho-park">Rancho Park</a><span>89 blocks</span></li>
+      <li><a href="/los-angeles/n/regent-square">Regent Square</a><span>47 blocks</span></li>
+      <li><a href="/los-angeles/n/reseda">Reseda</a><span>218 blocks</span></li>
+      <li><a href="/los-angeles/n/reynier-village">Reynier Village</a><span>83 blocks</span></li>
+      <li><a href="/los-angeles/n/san-pedro">San Pedro</a><span>211 blocks</span></li>
+      <li><a href="/los-angeles/n/sherman-oaks">Sherman Oaks</a><span>701 blocks</span></li>
+      <li><a href="/los-angeles/n/silverlake">Silverlake</a><span>393 blocks</span></li>
+      <li><a href="/los-angeles/n/south-carthay">South Carthay</a><span>101 blocks</span></li>
+      <li><a href="/los-angeles/n/south-park">South Park</a><span>241 blocks</span></li>
+      <li><a href="/los-angeles/n/st-elmo-village">St Elmo Village</a><span>46 blocks</span></li>
+      <li><a href="/los-angeles/n/studio-city">Studio City</a><span>78 blocks</span></li>
+      <li><a href="/los-angeles/n/sun-valley">Sun Valley</a><span>249 blocks</span></li>
+      <li><a href="/los-angeles/n/sunland">Sunland</a><span>158 blocks</span></li>
+      <li><a href="/los-angeles/n/sycamore-square">Sycamore Square</a><span>16 blocks</span></li>
+      <li><a href="/los-angeles/n/sylmar">Sylmar</a><span>314 blocks</span></li>
+      <li><a href="/los-angeles/n/tarzana">Tarzana</a><span>82 blocks</span></li>
+      <li><a href="/los-angeles/n/temple-beaudry">Temple-Beaudry</a><span>343 blocks</span></li>
+      <li><a href="/los-angeles/n/thai-town">Thai Town</a><span>17 blocks</span></li>
+      <li><a href="/los-angeles/n/toluca-lake">Toluca Lake</a><span>81 blocks</span></li>
+      <li><a href="/los-angeles/n/toluca-terrace">Toluca Terrace</a><span>9 blocks</span></li>
+      <li><a href="/los-angeles/n/toluca-woods">Toluca Woods</a><span>10 blocks</span></li>
+      <li><a href="/los-angeles/n/tujunga">Tujunga</a><span>25 blocks</span></li>
+      <li><a href="/los-angeles/n/university-hills">University Hills</a><span>37 blocks</span></li>
+      <li><a href="/los-angeles/n/university-park">University Park</a><span>201 blocks</span></li>
+      <li><a href="/los-angeles/n/valley-glen">Valley Glen</a><span>111 blocks</span></li>
+      <li><a href="/los-angeles/n/valley-village">Valley Village</a><span>173 blocks</span></li>
+      <li><a href="/los-angeles/n/van-nuys">Van Nuys</a><span>587 blocks</span></li>
+      <li><a href="/los-angeles/n/venice">Venice</a><span>873 blocks</span></li>
+      <li><a href="/los-angeles/n/vermont-knolls">Vermont Knolls</a><span>236 blocks</span></li>
+      <li><a href="/los-angeles/n/vermont-square">Vermont Square</a><span>98 blocks</span></li>
+      <li><a href="/los-angeles/n/vermont-vista">Vermont Vista</a><span>324 blocks</span></li>
+      <li><a href="/los-angeles/n/vernon-central">Vernon Central</a><span>424 blocks</span></li>
+      <li><a href="/los-angeles/n/victoria-park">Victoria Park</a><span>69 blocks</span></li>
+      <li><a href="/los-angeles/n/view-heights">View Heights</a><span>16 blocks</span></li>
+      <li><a href="/los-angeles/n/watts">Watts</a><span>441 blocks</span></li>
+      <li><a href="/los-angeles/n/wellington-square">Wellington Square</a><span>55 blocks</span></li>
+      <li><a href="/los-angeles/n/west-adams">West Adams</a><span>282 blocks</span></li>
+      <li><a href="/los-angeles/n/west-hills">West Hills</a><span>381 blocks</span></li>
+      <li><a href="/los-angeles/n/west-los-angeles">West Los Angeles</a><span>408 blocks</span></li>
+      <li><a href="/los-angeles/n/west-vernon">West Vernon</a><span>374 blocks</span></li>
+      <li><a href="/los-angeles/n/westchester">Westchester</a><span>185 blocks</span></li>
+      <li><a href="/los-angeles/n/westlake">Westlake</a><span>180 blocks</span></li>
+      <li><a href="/los-angeles/n/westwood">Westwood</a><span>338 blocks</span></li>
+      <li><a href="/los-angeles/n/wholesale-district">Wholesale District</a><span>280 blocks</span></li>
+      <li><a href="/los-angeles/n/wilmington">Wilmington</a><span>306 blocks</span></li>
+      <li><a href="/los-angeles/n/wilshire-center">Wilshire Center</a><span>213 blocks</span></li>
+      <li><a href="/los-angeles/n/winnetka">Winnetka</a><span>277 blocks</span></li>
+      <li><a href="/los-angeles/n/woodland-hills">Woodland Hills</a><span>198 blocks</span></li>
+    </ul></details>
+    <p class="note">And 121 blocks outside these neighborhoods: <a href="/los-angeles/n/other-streets">other streets</a>.</p>
   </section>
 
   <section class="wrap sec" id="holidays">
@@ -387,33 +554,33 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
-        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January 1, 2026</td></tr>
-        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 19, 2026</td></tr>
-        <tr data-iso="2026-02-16"><td><b>Presidents' Day</b></td><td>Monday, February 16, 2026</td></tr>
-        <tr data-iso="2026-03-30"><td><b>César Chávez Day</b></td><td>Monday, March 30, 2026</td></tr>
-        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May 25, 2026</td></tr>
-        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June 19, 2026</td></tr>
-        <tr data-iso="2026-07-03"><td><b>Independence Day (observed)</b></td><td>Friday, July 3, 2026</td></tr>
-        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September 7, 2026</td></tr>
-        <tr data-iso="2026-10-12"><td><b>Indigenous Peoples' Day</b></td><td>Monday, October 12, 2026</td></tr>
-        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November 11, 2026</td></tr>
-        <tr data-iso="2026-11-26"><td><b>Thanksgiving</b></td><td>Thursday, November 26, 2026</td></tr>
-        <tr data-iso="2026-11-27"><td><b>Day after Thanksgiving</b></td><td>Friday, November 27, 2026</td></tr>
-        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December 25, 2026</td></tr>
-        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January 1, 2027</td></tr>
-        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January 18, 2027</td></tr>
-        <tr data-iso="2027-02-15"><td><b>Presidents' Day</b></td><td>Monday, February 15, 2027</td></tr>
-        <tr data-iso="2027-03-29"><td><b>César Chávez Day</b></td><td>Monday, March 29, 2027</td></tr>
-        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May 31, 2027</td></tr>
-        <tr data-iso="2027-06-18"><td><b>Juneteenth (observed)</b></td><td>Friday, June 18, 2027</td></tr>
-        <tr data-iso="2027-07-05"><td><b>Independence Day (observed)</b></td><td>Monday, July 5, 2027</td></tr>
-        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September 6, 2027</td></tr>
-        <tr data-iso="2027-10-11"><td><b>Indigenous Peoples' Day</b></td><td>Monday, October 11, 2027</td></tr>
-        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November 11, 2027</td></tr>
-        <tr data-iso="2027-11-25"><td><b>Thanksgiving</b></td><td>Thursday, November 25, 2027</td></tr>
-        <tr data-iso="2027-11-26"><td><b>Day after Thanksgiving</b></td><td>Friday, November 26, 2027</td></tr>
-        <tr data-iso="2027-12-24"><td><b>Christmas Day (observed)</b></td><td>Friday, December 24, 2027</td></tr>
-        <tr data-iso="2027-12-31"><td><b>New Year's Day (observed)</b></td><td>Friday, December 31, 2027</td></tr>
+        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-01-19"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-02-16"><td><b>Presidents' Day</b></td><td>Monday, February&nbsp;16,&nbsp;2026</td></tr>
+        <tr data-iso="2026-03-30"><td><b>César Chávez Day</b></td><td>Monday, March&nbsp;30,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-25"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2026-06-19"><td><b>Juneteenth</b></td><td>Friday, June&nbsp;19,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-03"><td><b>Independence Day (observed)</b></td><td>Friday, July&nbsp;3,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-07"><td><b>Labor Day</b></td><td>Monday, September&nbsp;7,&nbsp;2026</td></tr>
+        <tr data-iso="2026-10-12"><td><b>Indigenous Peoples' Day</b></td><td>Monday, October&nbsp;12,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-11"><td><b>Veterans Day</b></td><td>Wednesday, November&nbsp;11,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-26"><td><b>Thanksgiving</b></td><td>Thursday, November&nbsp;26,&nbsp;2026</td></tr>
+        <tr data-iso="2026-11-27"><td><b>Day after Thanksgiving</b></td><td>Friday, November&nbsp;27,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-01-18"><td><b>Martin Luther King Jr. Day</b></td><td>Monday, January&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-02-15"><td><b>Presidents' Day</b></td><td>Monday, February&nbsp;15,&nbsp;2027</td></tr>
+        <tr data-iso="2027-03-29"><td><b>César Chávez Day</b></td><td>Monday, March&nbsp;29,&nbsp;2027</td></tr>
+        <tr data-iso="2027-05-31"><td><b>Memorial Day</b></td><td>Monday, May&nbsp;31,&nbsp;2027</td></tr>
+        <tr data-iso="2027-06-18"><td><b>Juneteenth (observed)</b></td><td>Friday, June&nbsp;18,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-05"><td><b>Independence Day (observed)</b></td><td>Monday, July&nbsp;5,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-06"><td><b>Labor Day</b></td><td>Monday, September&nbsp;6,&nbsp;2027</td></tr>
+        <tr data-iso="2027-10-11"><td><b>Indigenous Peoples' Day</b></td><td>Monday, October&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-11"><td><b>Veterans Day</b></td><td>Thursday, November&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-25"><td><b>Thanksgiving</b></td><td>Thursday, November&nbsp;25,&nbsp;2027</td></tr>
+        <tr data-iso="2027-11-26"><td><b>Day after Thanksgiving</b></td><td>Friday, November&nbsp;26,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-24"><td><b>Christmas Day (observed)</b></td><td>Friday, December&nbsp;24,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-31"><td><b>New Year's Day (observed)</b></td><td>Friday, December&nbsp;31,&nbsp;2027</td></tr>
       </tbody>
     </table>
     

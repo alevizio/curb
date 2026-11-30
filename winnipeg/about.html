@@ -8,7 +8,7 @@
 <meta name="description" content="Winter parking in Winnipeg, block by block: when your side closes, the $100 ticket, the 2026 and 2027 holidays, and free alerts before it starts.">
 <link rel="canonical" href="https://curb.guide/winnipeg/about">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Winnipeg map","item":"https://curb.guide/winnipeg"},{"@type":"ListItem","position":4,"name":"How winter parking works in Winnipeg","item":"https://curb.guide/winnipeg/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does winter parking work in Winnipeg?","acceptedAnswer":{"@type":"Answer","text":"No parking on winter routes from 2 to 7 AM every night while the City's winter route parking ban is on, usually from December to March. During a residential parking ban, each snow zone's streets close for one 12 hour shift, and the winter route ban is suspended."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Winter route ban: a $100 ticket, $75 if paid early, and the car can be towed. Residential ban: a $200 ticket, $150 if paid early."}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $100, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then turn on alerts. Alerts run on Winnipeg time: a winter route gets one alert when the City turns its winter route parking ban on. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Winnipeg map is built on the City's open data."}}]}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CURB","item":"https://curb.guide/"},{"@type":"ListItem","position":2,"name":"Cities","item":"https://curb.guide/cities"},{"@type":"ListItem","position":3,"name":"Winnipeg","item":"https://curb.guide/winnipeg/about"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does winter parking work in Winnipeg?","acceptedAnswer":{"@type":"Answer","text":"No parking on winter routes from 2 to 7 AM every night while the City's winter route parking ban is on, usually from December to March. During a residential parking ban, each snow zone's streets close for one 12 hour shift, and the winter route ban is suspended."}},{"@type":"Question","name":"When does it apply?","acceptedAnswer":{"@type":"Answer","text":"Winter route ban: a $100 ticket, $75 if paid early, and the car can be towed. Residential ban: a $200 ticket, $150 if paid early."}},{"@type":"Question","name":"What does a ticket cost?","acceptedAnswer":{"@type":"Answer","text":"A ticket is $100, and on some streets the car can be towed. The City's page"}},{"@type":"Question","name":"Can CURB remind me?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb on the map, then turn on alerts. Alerts run on Winnipeg time: a winter route gets one alert when the City turns its winter route parking ban on. On iPhone, add the map to your Home Screen first."}},{"@type":"Question","name":"Is CURB free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Free, with no account and no ads, and open source on GitHub. CURB started in San Francisco; the Winnipeg map is built on the City's open data."}}]}]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -25,8 +25,8 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/site.css?v=3e9aecbc">
-<script src="/site.js?v=e2b3986e" defer></script>
+<link rel="stylesheet" href="/site.css?v=cb943dba">
+<script src="/site.js?v=07ea27ad" defer></script>
 <style>
   :root{
     --paper:#F2ECDF; --ink:#17150F; --ink-soft:#4A4536;
@@ -311,6 +311,26 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   .attrib{margin-top:26px;font-size:12px;font-weight:600;color:var(--ink-soft)}
   .today{margin:16px 0 10px;max-width:40em;display:inline-block;font-size:15px;font-weight:800;line-height:1.4;background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);padding:9px 14px;text-wrap:pretty}
 </style>
+<style>
+  .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+  @media (min-width:640px){.hgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+  .hgrid a{display:flex;flex-direction:column;gap:3px;border:2.5px solid var(--ink);border-radius:13px;background:var(--sign);box-shadow:3px 3px 0 var(--ink);padding:11px 14px;text-decoration:none;color:var(--ink);min-width:0}
+  .hgrid a:hover{transform:translateY(-1px)}
+  .hgrid a:active{transform:translate(2px,2px);box-shadow:none}
+  .hgrid a b{font-weight:800;font-size:16px;line-height:1.2;overflow-wrap:break-word;text-wrap:balance}
+  .hgrid a span{font-size:13px;font-weight:700;color:var(--ink-soft)}
+  .hall{margin-top:16px}
+  .hall summary{display:inline-flex;align-items:center;min-height:44px;padding:9px 15px;border:2.5px solid var(--ink);border-radius:12px;font-weight:800;font-size:14.5px;cursor:pointer;list-style:none;background:transparent}
+  .hall summary::-webkit-details-marker{display:none}
+  .hall summary::after{content:'';width:8px;height:8px;margin-left:10px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+  .hall[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+  .hall summary:hover{background:rgba(23,21,15,.06)}
+  .hall ul{list-style:none;margin:16px 0 0;padding:0;columns:3 220px;column-gap:28px}
+  .hall li{break-inside:avoid;display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:2px solid rgba(23,21,15,.14);font-size:14.5px}
+  .hall li a{font-weight:800;color:var(--ink);text-underline-offset:3px;min-width:0;overflow-wrap:anywhere}
+  .hall li span{flex:none;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+  .sub,.lede,.note,.dlede,.qa p,.today,.tbl td{text-wrap:pretty}   /* no one-word last lines */
+</style>
 </head>
 <body data-city="winnipeg" data-city-name="Winnipeg" data-city-data="https://data.winnipeg.ca/">
 
@@ -366,10 +386,256 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap sec" id="streets">
-    <div class="k">Street by street</div>
-    <h2>Every block, every side.</h2>
+  <section class="wrap sec" id="neighborhoods">
+    <div class="k">229 neighborhoods</div>
+    <h2>Find your street.</h2>
     <p class="lede">Each block with a rule, by neighborhood, with its cross streets and each side's days and hours: <a href="/winnipeg/n">Winnipeg winter parking by neighborhood</a>.</p>
+    <div class="hgrid">
+      <a href="/winnipeg/n/sage-creek"><b>Sage Creek</b><span>223 blocks</span></a>
+      <a href="/winnipeg/n/st-james-industrial"><b>St. James Industrial</b><span>209 blocks</span></a>
+      <a href="/winnipeg/n/river-park-south"><b>River Park South</b><span>203 blocks</span></a>
+      <a href="/winnipeg/n/dakota-crossing"><b>Dakota Crossing</b><span>174 blocks</span></a>
+      <a href="/winnipeg/n/windsor-park"><b>Windsor Park</b><span>170 blocks</span></a>
+      <a href="/winnipeg/n/king-edward"><b>King Edward</b><span>153 blocks</span></a>
+      <a href="/winnipeg/n/linden-woods"><b>Linden Woods</b><span>153 blocks</span></a>
+      <a href="/winnipeg/n/polo-park"><b>Polo Park</b><span>142 blocks</span></a>
+      <a href="/winnipeg/n/tyndall-park"><b>Tyndall Park</b><span>139 blocks</span></a>
+      <a href="/winnipeg/n/the-maples"><b>The Maples</b><span>138 blocks</span></a>
+      <a href="/winnipeg/n/west-alexander"><b>West Alexander</b><span>137 blocks</span></a>
+      <a href="/winnipeg/n/chalmers"><b>Chalmers</b><span>132 blocks</span></a>
+    </div>
+    <details class="hall"><summary>All 229 neighborhoods, A to Z</summary><ul>
+      <li><a href="/winnipeg/n/agassiz">Agassiz</a><span>11 blocks</span></li>
+      <li><a href="/winnipeg/n/airport">Airport</a><span>22 blocks</span></li>
+      <li><a href="/winnipeg/n/alpine-place">Alpine Place</a><span>21 blocks</span></li>
+      <li><a href="/winnipeg/n/amber-trails">Amber Trails</a><span>37 blocks</span></li>
+      <li><a href="/winnipeg/n/archwood">Archwood</a><span>9 blocks</span></li>
+      <li><a href="/winnipeg/n/assiniboine-park">Assiniboine Park</a><span>34 blocks</span></li>
+      <li><a href="/winnipeg/n/beaumont">Beaumont</a><span>44 blocks</span></li>
+      <li><a href="/winnipeg/n/betsworth">Betsworth</a><span>47 blocks</span></li>
+      <li><a href="/winnipeg/n/birchwood">Birchwood</a><span>58 blocks</span></li>
+      <li><a href="/winnipeg/n/booth">Booth</a><span>91 blocks</span></li>
+      <li><a href="/winnipeg/n/bridgwater-centre">Bridgwater Centre</a><span>68 blocks</span></li>
+      <li><a href="/winnipeg/n/bridgwater-forest">Bridgwater Forest</a><span>117 blocks</span></li>
+      <li><a href="/winnipeg/n/bridgwater-lakes">Bridgwater Lakes</a><span>45 blocks</span></li>
+      <li><a href="/winnipeg/n/bridgwater-trails">Bridgwater Trails</a><span>62 blocks</span></li>
+      <li><a href="/winnipeg/n/broadway-assiniboine">Broadway-Assiniboine</a><span>32 blocks</span></li>
+      <li><a href="/winnipeg/n/brockville">Brockville</a><span>32 blocks</span></li>
+      <li><a href="/winnipeg/n/brooklands">Brooklands</a><span>41 blocks</span></li>
+      <li><a href="/winnipeg/n/bruce-park">Bruce Park</a><span>34 blocks</span></li>
+      <li><a href="/winnipeg/n/buchanan">Buchanan</a><span>41 blocks</span></li>
+      <li><a href="/winnipeg/n/buffalo">Buffalo</a><span>51 blocks</span></li>
+      <li><a href="/winnipeg/n/burrows-central">Burrows Central</a><span>57 blocks</span></li>
+      <li><a href="/winnipeg/n/burrows-keewatin">Burrows-Keewatin</a><span>28 blocks</span></li>
+      <li><a href="/winnipeg/n/canterbury-park">Canterbury Park</a><span>106 blocks</span></li>
+      <li><a href="/winnipeg/n/centennial">Centennial</a><span>38 blocks</span></li>
+      <li><a href="/winnipeg/n/central-park">Central Park</a><span>48 blocks</span></li>
+      <li><a href="/winnipeg/n/central-river-heights">Central River Heights</a><span>50 blocks</span></li>
+      <li><a href="/winnipeg/n/central-st-boniface">Central St. Boniface</a><span>89 blocks</span></li>
+      <li><a href="/winnipeg/n/chalmers">Chalmers</a><span>132 blocks</span></li>
+      <li><a href="/winnipeg/n/chevrier">Chevrier</a><span>76 blocks</span></li>
+      <li><a href="/winnipeg/n/china-town">China Town</a><span>24 blocks</span></li>
+      <li><a href="/winnipeg/n/civic-centre">Civic Centre</a><span>42 blocks</span></li>
+      <li><a href="/winnipeg/n/cloutier-drive">Cloutier Drive</a><span>8 blocks</span></li>
+      <li><a href="/winnipeg/n/colony">Colony</a><span>31 blocks</span></li>
+      <li><a href="/winnipeg/n/crescent-park">Crescent Park</a><span>56 blocks</span></li>
+      <li><a href="/winnipeg/n/crescentwood">Crescentwood</a><span>45 blocks</span></li>
+      <li><a href="/winnipeg/n/crestview">Crestview</a><span>125 blocks</span></li>
+      <li><a href="/winnipeg/n/dakota-crossing">Dakota Crossing</a><span>174 blocks</span></li>
+      <li><a href="/winnipeg/n/daniel-mcintyre">Daniel McIntyre</a><span>75 blocks</span></li>
+      <li><a href="/winnipeg/n/deer-lodge">Deer Lodge</a><span>93 blocks</span></li>
+      <li><a href="/winnipeg/n/dufferin">Dufferin</a><span>20 blocks</span></li>
+      <li><a href="/winnipeg/n/dufferin-industrial">Dufferin Industrial</a><span>15 blocks</span></li>
+      <li><a href="/winnipeg/n/dufresne">Dufresne</a><span>7 blocks</span></li>
+      <li><a href="/winnipeg/n/dugald">Dugald</a><span>37 blocks</span></li>
+      <li><a href="/winnipeg/n/eaglemere">Eaglemere</a><span>46 blocks</span></li>
+      <li><a href="/winnipeg/n/earl-grey">Earl Grey</a><span>81 blocks</span></li>
+      <li><a href="/winnipeg/n/east-elmwood">East Elmwood</a><span>30 blocks</span></li>
+      <li><a href="/winnipeg/n/ebby-wentworth">Ebby-Wentworth</a><span>50 blocks</span></li>
+      <li><a href="/winnipeg/n/edgeland">Edgeland</a><span>24 blocks</span></li>
+      <li><a href="/winnipeg/n/elm-park">Elm Park</a><span>45 blocks</span></li>
+      <li><a href="/winnipeg/n/elmhurst">Elmhurst</a><span>52 blocks</span></li>
+      <li><a href="/winnipeg/n/eric-coy">Eric Coy</a><span>26 blocks</span></li>
+      <li><a href="/winnipeg/n/exchange-district">Exchange District</a><span>50 blocks</span></li>
+      <li><a href="/winnipeg/n/fairfield-park">Fairfield Park</a><span>26 blocks</span></li>
+      <li><a href="/winnipeg/n/fort-richmond">Fort Richmond</a><span>106 blocks</span></li>
+      <li><a href="/winnipeg/n/fraipont">Fraipont</a><span>45 blocks</span></li>
+      <li><a href="/winnipeg/n/garden-city">Garden City</a><span>108 blocks</span></li>
+      <li><a href="/winnipeg/n/glendale">Glendale</a><span>19 blocks</span></li>
+      <li><a href="/winnipeg/n/glenelm">Glenelm</a><span>27 blocks</span></li>
+      <li><a href="/winnipeg/n/glenwood">Glenwood</a><span>80 blocks</span></li>
+      <li><a href="/winnipeg/n/grant-park">Grant Park</a><span>59 blocks</span></li>
+      <li><a href="/winnipeg/n/grassie">Grassie</a><span>40 blocks</span></li>
+      <li><a href="/winnipeg/n/heritage-park">Heritage Park</a><span>65 blocks</span></li>
+      <li><a href="/winnipeg/n/holden">Holden</a><span>5 blocks</span></li>
+      <li><a href="/winnipeg/n/inkster-gardens">Inkster Gardens</a><span>70 blocks</span></li>
+      <li><a href="/winnipeg/n/inkster-industrial-park">Inkster Industrial Park</a><span>91 blocks</span></li>
+      <li><a href="/winnipeg/n/inkster-faraday">Inkster-Faraday</a><span>31 blocks</span></li>
+      <li><a href="/winnipeg/n/island-lakes">Island Lakes</a><span>107 blocks</span></li>
+      <li><a href="/winnipeg/n/j-b-mitchell">J. B. Mitchell</a><span>27 blocks</span></li>
+      <li><a href="/winnipeg/n/jameswood">Jameswood</a><span>27 blocks</span></li>
+      <li><a href="/winnipeg/n/jefferson">Jefferson</a><span>108 blocks</span></li>
+      <li><a href="/winnipeg/n/kensington">Kensington</a><span>9 blocks</span></li>
+      <li><a href="/winnipeg/n/kern-park">Kern Park</a><span>21 blocks</span></li>
+      <li><a href="/winnipeg/n/kil-cona-park">Kil-Cona Park</a><span>23 blocks</span></li>
+      <li><a href="/winnipeg/n/kildare-redonda">Kildare-Redonda</a><span>59 blocks</span></li>
+      <li><a href="/winnipeg/n/kildonan-crossing">Kildonan Crossing</a><span>51 blocks</span></li>
+      <li><a href="/winnipeg/n/kildonan-drive">Kildonan Drive</a><span>73 blocks</span></li>
+      <li><a href="/winnipeg/n/kildonan-park">Kildonan Park</a><span>14 blocks</span></li>
+      <li><a href="/winnipeg/n/king-edward">King Edward</a><span>153 blocks</span></li>
+      <li><a href="/winnipeg/n/kingston-crescent">Kingston Crescent</a><span>7 blocks</span></li>
+      <li><a href="/winnipeg/n/kirkfield">Kirkfield</a><span>57 blocks</span></li>
+      <li><a href="/winnipeg/n/lavalee">Lavalee</a><span>21 blocks</span></li>
+      <li><a href="/winnipeg/n/legislature">Legislature</a><span>37 blocks</span></li>
+      <li><a href="/winnipeg/n/leila-north">Leila North</a><span>63 blocks</span></li>
+      <li><a href="/winnipeg/n/leila-mcphillips-triangle">Leila-McPhillips Triangle</a><span>58 blocks</span></li>
+      <li><a href="/winnipeg/n/linden-ridge">Linden Ridge</a><span>27 blocks</span></li>
+      <li><a href="/winnipeg/n/linden-woods">Linden Woods</a><span>153 blocks</span></li>
+      <li><a href="/winnipeg/n/logan-c-p-r">Logan-C.P.R.</a><span>55 blocks</span></li>
+      <li><a href="/winnipeg/n/lord-roberts">Lord Roberts</a><span>51 blocks</span></li>
+      <li><a href="/winnipeg/n/lord-selkirk-park">Lord Selkirk Park</a><span>45 blocks</span></li>
+      <li><a href="/winnipeg/n/luxton">Luxton</a><span>35 blocks</span></li>
+      <li><a href="/winnipeg/n/maginot">Maginot</a><span>23 blocks</span></li>
+      <li><a href="/winnipeg/n/mandalay-west">Mandalay West</a><span>50 blocks</span></li>
+      <li><a href="/winnipeg/n/margaret-park">Margaret Park</a><span>28 blocks</span></li>
+      <li><a href="/winnipeg/n/marlton">Marlton</a><span>36 blocks</span></li>
+      <li><a href="/winnipeg/n/mathers">Mathers</a><span>46 blocks</span></li>
+      <li><a href="/winnipeg/n/maybank">Maybank</a><span>38 blocks</span></li>
+      <li><a href="/winnipeg/n/mcleod-industrial">McLeod Industrial</a><span>9 blocks</span></li>
+      <li><a href="/winnipeg/n/mcmillan">McMillan</a><span>28 blocks</span></li>
+      <li><a href="/winnipeg/n/meadowood">Meadowood</a><span>103 blocks</span></li>
+      <li><a href="/winnipeg/n/meadows">Meadows</a><span>88 blocks</span></li>
+      <li><a href="/winnipeg/n/melrose">Melrose</a><span>40 blocks</span></li>
+      <li><a href="/winnipeg/n/minnetonka">Minnetonka</a><span>92 blocks</span></li>
+      <li><a href="/winnipeg/n/minto">Minto</a><span>58 blocks</span></li>
+      <li><a href="/winnipeg/n/mission-gardens">Mission Gardens</a><span>44 blocks</span></li>
+      <li><a href="/winnipeg/n/mission-industrial">Mission Industrial</a><span>60 blocks</span></li>
+      <li><a href="/winnipeg/n/montcalm">Montcalm</a><span>72 blocks</span></li>
+      <li><a href="/winnipeg/n/munroe-east">Munroe East</a><span>75 blocks</span></li>
+      <li><a href="/winnipeg/n/munroe-west">Munroe West</a><span>50 blocks</span></li>
+      <li><a href="/winnipeg/n/murray-industrial-park">Murray Industrial Park</a><span>38 blocks</span></li>
+      <li><a href="/winnipeg/n/mynarski">Mynarski</a><span>22 blocks</span></li>
+      <li><a href="/winnipeg/n/niakwa-park">Niakwa Park</a><span>30 blocks</span></li>
+      <li><a href="/winnipeg/n/niakwa-place">Niakwa Place</a><span>36 blocks</span></li>
+      <li><a href="/winnipeg/n/norberry">Norberry</a><span>60 blocks</span></li>
+      <li><a href="/winnipeg/n/normand-park">Normand Park</a><span>28 blocks</span></li>
+      <li><a href="/winnipeg/n/north-inkster-industrial">North Inkster Industrial</a><span>79 blocks</span></li>
+      <li><a href="/winnipeg/n/north-point-douglas">North Point Douglas</a><span>76 blocks</span></li>
+      <li><a href="/winnipeg/n/north-river-heights">North River Heights</a><span>51 blocks</span></li>
+      <li><a href="/winnipeg/n/north-st-boniface">North St. Boniface</a><span>34 blocks</span></li>
+      <li><a href="/winnipeg/n/norwood-east">Norwood East</a><span>52 blocks</span></li>
+      <li><a href="/winnipeg/n/norwood-west">Norwood West</a><span>67 blocks</span></li>
+      <li><a href="/winnipeg/n/oak-point-highway">Oak Point Highway</a><span>45 blocks</span></li>
+      <li><a href="/winnipeg/n/old-tuxedo">Old Tuxedo</a><span>39 blocks</span></li>
+      <li><a href="/winnipeg/n/omand-s-creek-industrial">Omand's Creek Industrial</a><span>44 blocks</span></li>
+      <li><a href="/winnipeg/n/pacific-industrial">Pacific Industrial</a><span>34 blocks</span></li>
+      <li><a href="/winnipeg/n/parc-la-salle">Parc La Salle</a><span>8 blocks</span></li>
+      <li><a href="/winnipeg/n/parker">Parker</a><span>22 blocks</span></li>
+      <li><a href="/winnipeg/n/peguis">Peguis</a><span>105 blocks</span></li>
+      <li><a href="/winnipeg/n/pembina-strip">Pembina Strip</a><span>26 blocks</span></li>
+      <li><a href="/winnipeg/n/perrault">Perrault</a><span>5 blocks</span></li>
+      <li><a href="/winnipeg/n/point-road">Point Road</a><span>51 blocks</span></li>
+      <li><a href="/winnipeg/n/polo-park">Polo Park</a><span>142 blocks</span></li>
+      <li><a href="/winnipeg/n/portage-main">Portage &amp; Main</a><span>43 blocks</span></li>
+      <li><a href="/winnipeg/n/portage-ellice">Portage-Ellice</a><span>32 blocks</span></li>
+      <li><a href="/winnipeg/n/prairie-pointe">Prairie Pointe</a><span>129 blocks</span></li>
+      <li><a href="/winnipeg/n/pulberry">Pulberry</a><span>79 blocks</span></li>
+      <li><a href="/winnipeg/n/radisson">Radisson</a><span>42 blocks</span></li>
+      <li><a href="/winnipeg/n/regent">Regent</a><span>124 blocks</span></li>
+      <li><a href="/winnipeg/n/richmond-lakes">Richmond Lakes</a><span>21 blocks</span></li>
+      <li><a href="/winnipeg/n/richmond-west">Richmond West</a><span>89 blocks</span></li>
+      <li><a href="/winnipeg/n/ridgedale">Ridgedale</a><span>29 blocks</span></li>
+      <li><a href="/winnipeg/n/ridgewood-south">Ridgewood South</a><span>55 blocks</span></li>
+      <li><a href="/winnipeg/n/river-east">River East</a><span>126 blocks</span></li>
+      <li><a href="/winnipeg/n/river-park-south">River Park South</a><span>203 blocks</span></li>
+      <li><a href="/winnipeg/n/river-west-park">River West Park</a><span>23 blocks</span></li>
+      <li><a href="/winnipeg/n/river-osborne">River-Osborne</a><span>60 blocks</span></li>
+      <li><a href="/winnipeg/n/riverbend">Riverbend</a><span>55 blocks</span></li>
+      <li><a href="/winnipeg/n/rivergrove">Rivergrove</a><span>53 blocks</span></li>
+      <li><a href="/winnipeg/n/riverview">Riverview</a><span>48 blocks</span></li>
+      <li><a href="/winnipeg/n/robertson">Robertson</a><span>90 blocks</span></li>
+      <li><a href="/winnipeg/n/roblin-park">Roblin Park</a><span>8 blocks</span></li>
+      <li><a href="/winnipeg/n/rockwood">Rockwood</a><span>62 blocks</span></li>
+      <li><a href="/winnipeg/n/roslyn">Roslyn</a><span>17 blocks</span></li>
+      <li><a href="/winnipeg/n/rosser-old-kildonan">Rosser-Old Kildonan</a><span>103 blocks</span></li>
+      <li><a href="/winnipeg/n/rossmere-a">Rossmere-A</a><span>112 blocks</span></li>
+      <li><a href="/winnipeg/n/rossmere-b">Rossmere-B</a><span>54 blocks</span></li>
+      <li><a href="/winnipeg/n/royalwood">Royalwood</a><span>81 blocks</span></li>
+      <li><a href="/winnipeg/n/sage-creek">Sage Creek</a><span>223 blocks</span></li>
+      <li><a href="/winnipeg/n/sargent-park">Sargent Park</a><span>71 blocks</span></li>
+      <li><a href="/winnipeg/n/saskatchewan-north">Saskatchewan North</a><span>24 blocks</span></li>
+      <li><a href="/winnipeg/n/seven-oaks">Seven Oaks</a><span>64 blocks</span></li>
+      <li><a href="/winnipeg/n/shaughnessy-park">Shaughnessy Park</a><span>42 blocks</span></li>
+      <li><a href="/winnipeg/n/silver-heights">Silver Heights</a><span>80 blocks</span></li>
+      <li><a href="/winnipeg/n/sir-john-franklin">Sir John Franklin</a><span>50 blocks</span></li>
+      <li><a href="/winnipeg/n/south-point-douglas">South Point Douglas</a><span>46 blocks</span></li>
+      <li><a href="/winnipeg/n/south-pointe">South Pointe</a><span>91 blocks</span></li>
+      <li><a href="/winnipeg/n/south-portage">South Portage</a><span>103 blocks</span></li>
+      <li><a href="/winnipeg/n/south-river-heights">South River Heights</a><span>101 blocks</span></li>
+      <li><a href="/winnipeg/n/south-tuxedo">South Tuxedo</a><span>56 blocks</span></li>
+      <li><a href="/winnipeg/n/southboine">Southboine</a><span>13 blocks</span></li>
+      <li><a href="/winnipeg/n/southdale">Southdale</a><span>129 blocks</span></li>
+      <li><a href="/winnipeg/n/southland-park">Southland Park</a><span>82 blocks</span></li>
+      <li><a href="/winnipeg/n/spence">Spence</a><span>34 blocks</span></li>
+      <li><a href="/winnipeg/n/springfield-north">Springfield North</a><span>91 blocks</span></li>
+      <li><a href="/winnipeg/n/springfield-south">Springfield South</a><span>14 blocks</span></li>
+      <li><a href="/winnipeg/n/st-boniface-industrial-park">St. Boniface Industrial Park</a><span>87 blocks</span></li>
+      <li><a href="/winnipeg/n/st-george">St. George</a><span>39 blocks</span></li>
+      <li><a href="/winnipeg/n/st-james-industrial">St. James Industrial</a><span>209 blocks</span></li>
+      <li><a href="/winnipeg/n/st-john-s">St. John's</a><span>76 blocks</span></li>
+      <li><a href="/winnipeg/n/st-john-s-park">St. John's Park</a><span>10 blocks</span></li>
+      <li><a href="/winnipeg/n/st-matthews">St. Matthews</a><span>40 blocks</span></li>
+      <li><a href="/winnipeg/n/st-norbert">St. Norbert</a><span>42 blocks</span></li>
+      <li><a href="/winnipeg/n/st-vital-centre">St. Vital Centre</a><span>43 blocks</span></li>
+      <li><a href="/winnipeg/n/st-vital-perimeter-south">St. Vital Perimeter South</a><span>35 blocks</span></li>
+      <li><a href="/winnipeg/n/stock-yards">Stock Yards</a><span>44 blocks</span></li>
+      <li><a href="/winnipeg/n/sturgeon-creek">Sturgeon Creek</a><span>50 blocks</span></li>
+      <li><a href="/winnipeg/n/symington-yards">Symington Yards</a><span>21 blocks</span></li>
+      <li><a href="/winnipeg/n/talbot-grey">Talbot-Grey</a><span>31 blocks</span></li>
+      <li><a href="/winnipeg/n/templeton-sinclair">Templeton-Sinclair</a><span>74 blocks</span></li>
+      <li><a href="/winnipeg/n/the-forks">The Forks</a><span>34 blocks</span></li>
+      <li><a href="/winnipeg/n/the-maples">The Maples</a><span>138 blocks</span></li>
+      <li><a href="/winnipeg/n/the-mint">The Mint</a><span>6 blocks</span></li>
+      <li><a href="/winnipeg/n/tissot">Tissot</a><span>5 blocks</span></li>
+      <li><a href="/winnipeg/n/transcona-north">Transcona North</a><span>38 blocks</span></li>
+      <li><a href="/winnipeg/n/transcona-south">Transcona South</a><span>26 blocks</span></li>
+      <li><a href="/winnipeg/n/transcona-yards">Transcona Yards</a><span>42 blocks</span></li>
+      <li><a href="/winnipeg/n/turnbull-drive">Turnbull Drive</a><span>9 blocks</span></li>
+      <li><a href="/winnipeg/n/tuxedo">Tuxedo</a><span>63 blocks</span></li>
+      <li><a href="/winnipeg/n/tuxedo-industrial">Tuxedo Industrial</a><span>87 blocks</span></li>
+      <li><a href="/winnipeg/n/tyndall-park">Tyndall Park</a><span>139 blocks</span></li>
+      <li><a href="/winnipeg/n/tyne-tees">Tyne-Tees</a><span>38 blocks</span></li>
+      <li><a href="/winnipeg/n/university">University</a><span>35 blocks</span></li>
+      <li><a href="/winnipeg/n/valhalla">Valhalla</a><span>12 blocks</span></li>
+      <li><a href="/winnipeg/n/valley-gardens">Valley Gardens</a><span>89 blocks</span></li>
+      <li><a href="/winnipeg/n/varennes">Varennes</a><span>55 blocks</span></li>
+      <li><a href="/winnipeg/n/varsity-view">Varsity View</a><span>50 blocks</span></li>
+      <li><a href="/winnipeg/n/vialoux">Vialoux</a><span>16 blocks</span></li>
+      <li><a href="/winnipeg/n/victoria-crescent">Victoria Crescent</a><span>18 blocks</span></li>
+      <li><a href="/winnipeg/n/victoria-west">Victoria West</a><span>47 blocks</span></li>
+      <li><a href="/winnipeg/n/vista">Vista</a><span>30 blocks</span></li>
+      <li><a href="/winnipeg/n/waverley-heights">Waverley Heights</a><span>54 blocks</span></li>
+      <li><a href="/winnipeg/n/waverley-west-b">Waverley West B</a><span>104 blocks</span></li>
+      <li><a href="/winnipeg/n/wellington-crescent">Wellington Crescent</a><span>74 blocks</span></li>
+      <li><a href="/winnipeg/n/west-alexander">West Alexander</a><span>137 blocks</span></li>
+      <li><a href="/winnipeg/n/west-broadway">West Broadway</a><span>40 blocks</span></li>
+      <li><a href="/winnipeg/n/west-fort-garry-industrial">West Fort Garry Industrial</a><span>48 blocks</span></li>
+      <li><a href="/winnipeg/n/west-kildonan-industrial">West Kildonan Industrial</a><span>53 blocks</span></li>
+      <li><a href="/winnipeg/n/west-wolseley">West Wolseley</a><span>21 blocks</span></li>
+      <li><a href="/winnipeg/n/westdale">Westdale</a><span>52 blocks</span></li>
+      <li><a href="/winnipeg/n/weston">Weston</a><span>85 blocks</span></li>
+      <li><a href="/winnipeg/n/weston-shops">Weston Shops</a><span>25 blocks</span></li>
+      <li><a href="/winnipeg/n/westwood">Westwood</a><span>103 blocks</span></li>
+      <li><a href="/winnipeg/n/whyte-ridge">Whyte Ridge</a><span>112 blocks</span></li>
+      <li><a href="/winnipeg/n/wildwood">Wildwood</a><span>28 blocks</span></li>
+      <li><a href="/winnipeg/n/wilkes-south">Wilkes South</a><span>32 blocks</span></li>
+      <li><a href="/winnipeg/n/william-whyte">William Whyte</a><span>57 blocks</span></li>
+      <li><a href="/winnipeg/n/windsor-park">Windsor Park</a><span>170 blocks</span></li>
+      <li><a href="/winnipeg/n/wolseley">Wolseley</a><span>109 blocks</span></li>
+      <li><a href="/winnipeg/n/woodhaven">Woodhaven</a><span>17 blocks</span></li>
+      <li><a href="/winnipeg/n/worthington">Worthington</a><span>56 blocks</span></li>
+    </ul></details>
+    <p class="note">And 7 blocks outside these neighborhoods: <a href="/winnipeg/n/other-streets">other streets</a>.</p>
   </section>
 
   <section class="wrap sec" id="holidays">
@@ -379,24 +645,24 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <table class="tbl" id="holtbl">
       <thead><tr><th>Holiday</th><th>Date</th></tr></thead>
       <tbody>
-        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January 1, 2026</td></tr>
-        <tr data-iso="2026-02-16"><td><b>Louis Riel Day</b></td><td>Monday, February 16, 2026</td></tr>
-        <tr data-iso="2026-04-03"><td><b>Good Friday</b></td><td>Friday, April 3, 2026</td></tr>
-        <tr data-iso="2026-05-18"><td><b>Victoria Day</b></td><td>Monday, May 18, 2026</td></tr>
-        <tr data-iso="2026-07-01"><td><b>Canada Day</b></td><td>Wednesday, July 1, 2026</td></tr>
-        <tr data-iso="2026-09-07"><td><b>Labour Day</b></td><td>Monday, September 7, 2026</td></tr>
-        <tr data-iso="2026-09-30"><td><b>National Day for Truth and Reconciliation</b></td><td>Wednesday, September 30, 2026</td></tr>
-        <tr data-iso="2026-10-12"><td><b>Thanksgiving Day</b></td><td>Monday, October 12, 2026</td></tr>
-        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December 25, 2026</td></tr>
-        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January 1, 2027</td></tr>
-        <tr data-iso="2027-02-15"><td><b>Louis Riel Day</b></td><td>Monday, February 15, 2027</td></tr>
-        <tr data-iso="2027-03-26"><td><b>Good Friday</b></td><td>Friday, March 26, 2027</td></tr>
-        <tr data-iso="2027-05-24"><td><b>Victoria Day</b></td><td>Monday, May 24, 2027</td></tr>
-        <tr data-iso="2027-07-01"><td><b>Canada Day</b></td><td>Thursday, July 1, 2027</td></tr>
-        <tr data-iso="2027-09-06"><td><b>Labour Day</b></td><td>Monday, September 6, 2027</td></tr>
-        <tr data-iso="2027-09-30"><td><b>National Day for Truth and Reconciliation</b></td><td>Thursday, September 30, 2027</td></tr>
-        <tr data-iso="2027-10-11"><td><b>Thanksgiving Day</b></td><td>Monday, October 11, 2027</td></tr>
-        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December 25, 2027</td></tr>
+        <tr data-iso="2026-01-01"><td><b>New Year's Day</b></td><td>Thursday, January&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-02-16"><td><b>Louis Riel Day</b></td><td>Monday, February&nbsp;16,&nbsp;2026</td></tr>
+        <tr data-iso="2026-04-03"><td><b>Good Friday</b></td><td>Friday, April&nbsp;3,&nbsp;2026</td></tr>
+        <tr data-iso="2026-05-18"><td><b>Victoria Day</b></td><td>Monday, May&nbsp;18,&nbsp;2026</td></tr>
+        <tr data-iso="2026-07-01"><td><b>Canada Day</b></td><td>Wednesday, July&nbsp;1,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-07"><td><b>Labour Day</b></td><td>Monday, September&nbsp;7,&nbsp;2026</td></tr>
+        <tr data-iso="2026-09-30"><td><b>National Day for Truth and Reconciliation</b></td><td>Wednesday, September&nbsp;30,&nbsp;2026</td></tr>
+        <tr data-iso="2026-10-12"><td><b>Thanksgiving Day</b></td><td>Monday, October&nbsp;12,&nbsp;2026</td></tr>
+        <tr data-iso="2026-12-25"><td><b>Christmas Day</b></td><td>Friday, December&nbsp;25,&nbsp;2026</td></tr>
+        <tr data-iso="2027-01-01"><td><b>New Year's Day</b></td><td>Friday, January&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-02-15"><td><b>Louis Riel Day</b></td><td>Monday, February&nbsp;15,&nbsp;2027</td></tr>
+        <tr data-iso="2027-03-26"><td><b>Good Friday</b></td><td>Friday, March&nbsp;26,&nbsp;2027</td></tr>
+        <tr data-iso="2027-05-24"><td><b>Victoria Day</b></td><td>Monday, May&nbsp;24,&nbsp;2027</td></tr>
+        <tr data-iso="2027-07-01"><td><b>Canada Day</b></td><td>Thursday, July&nbsp;1,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-06"><td><b>Labour Day</b></td><td>Monday, September&nbsp;6,&nbsp;2027</td></tr>
+        <tr data-iso="2027-09-30"><td><b>National Day for Truth and Reconciliation</b></td><td>Thursday, September&nbsp;30,&nbsp;2027</td></tr>
+        <tr data-iso="2027-10-11"><td><b>Thanksgiving Day</b></td><td>Monday, October&nbsp;11,&nbsp;2027</td></tr>
+        <tr data-iso="2027-12-25"><td><b>Christmas Day</b></td><td>Saturday, December&nbsp;25,&nbsp;2027</td></tr>
       </tbody>
     </table>
     

@@ -182,13 +182,20 @@ describe('holidays page script', () => {
 });
 
 describe('links to /holidays', () => {
-  it('is routed, in the sitemap and its generator, the site menu and footer, and the map\'s info menu', () => {
+  it('is routed, in the sitemap and its generator, San Francisco\'s menu (nav, phone menu and footer), its landing page and the map\'s info menu', () => {
     expect(JSON.parse(read('vercel.json')).rewrites).toContainEqual({ source: '/holidays', destination: '/holidays.html' });
     expect(read('sitemap.xml')).toContain('<loc>https://curb.guide/holidays</loc>');
     expect(read('scripts/build-hood-pages.mjs')).toContain("['https://curb.guide/holidays', 'monthly', '0.6', 'holidays.html']");
-    const site = read('site.js');
-    expect(site).toContain("['/holidays', 'Sweeping holidays']");
-    expect(site).toContain('<a href="/holidays">Sweeping holidays</a>');
+    // site.js builds the nav's city menu, the phone menu and the footer's city column from one list (scripts/site-nav.test.mjs)
+    expect(read('site.js')).toContain("['/holidays', 'Holidays']");
+    expect(read('san-francisco.html')).toContain('<a href="/holidays">San Francisco street sweeping holidays</a>');
     expect(read('index.html')).toMatch(/<div class="infomenu" id="infoMenu"[\s\S]*<a class="im-item" href="\/holidays" role="menuitem">[\s\S]*<\/div>/);
+  });
+
+  it('starts its breadcrumb at San Francisco\'s landing page', () => {
+    expect(page).toContain('<nav class="crumb" aria-label="Breadcrumb"><a href="/san-francisco">San Francisco</a> <span aria-hidden="true">›</span> Street sweeping holidays</nav>');
+    const ld = JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
+    expect(ld.itemListElement.map((x) => x.name)).toEqual(['CURB', 'San Francisco', 'Street sweeping holidays']);
+    expect(ld.itemListElement[1].item).toBe('https://curb.guide/san-francisco');
   });
 });

@@ -1,0 +1,38 @@
+// Every public city's landing page (/<id>/about, scripts/cities/city-pages.mjs; owner, 2026-11-30: "a landing page per city
+// with the neighborhoods ... same structure for all cities"): the same sections in the same order on every city, and a
+// neighborhood grid that links every neighborhood page of the city (scripts/cities/city-hoods.mjs) and only pages that exist.
+import { describe, it, expect } from 'vitest';
+import { readFileSync, existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { PUBLIC } from './public.mjs';
+import { hoodLinks } from './city-hoods.mjs';
+import { GRID } from './city-pages.mjs';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+const read = (f) => readFileSync(ROOT + f, 'utf8');
+const fileOf = (href) => { const m = /^\/([a-z-]+)\/n(?:\/([a-z0-9-]+))?$/.exec(href); return m && `${m[1]}/n/${m[2] || 'index'}.html`; };
+
+describe('a city\'s landing page', () => {
+  for (const id of PUBLIC) {
+    const page = read(`${id}/about.html`), links = hoodLinks(id);
+    it(`${id}: the rules, its neighborhoods, its holidays and its sources, in that order`, () => {
+      expect([...page.matchAll(/<section class="wrap[^"]*" id="([a-z]+)">/g)].map((m) => m[1])).toEqual(['rules', 'neighborhoods', 'holidays', 'data']);
+    });
+    it(`${id}: the neighborhood grid links every neighborhood page and only pages that exist`, () => {
+      const sec = page.match(/<section class="wrap sec" id="neighborhoods">([\s\S]*?)<\/section>/)[1];
+      const hrefs = [...sec.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+      for (const h of hrefs) {
+        expect(fileOf(h), `${id}: ${h} is not a /${id}/n page`).toBeTruthy();
+        expect(existsSync(ROOT + fileOf(h)), `${id}: ${h} has no page`).toBe(true);
+      }
+      const want = [...links.hoods.map((h) => h.path), ...(links.rest ? [links.rest.path] : [])];
+      expect([...new Set(hrefs.filter((h) => h !== `/${id}/n`))].sort(), id).toEqual(want.filter((h) => h !== `/${id}/n`).sort());
+      expect(hrefs, id).toContain(`/${id}/n`);
+      // the cards: the ones with the most blocks (all of them up to GRID), the rest A to Z under them
+      const cards = [...sec.matchAll(/<a href="([^"]+)"><b>(?:[^<]|<wbr>)*<\/b><span>([\d,]+) blocks?<\/span><\/a>/g)];
+      expect(cards.length, id).toBe(links.hoods.length ? Math.min(GRID, links.hoods.length) : 1);
+      expect(sec.includes('<details class="hall">'), id).toBe(links.hoods.length > GRID);
+      expect(page.includes(' data-city-hoods="0"'), id).toBe(!links.hoods.length);
+    });
+  }
+});

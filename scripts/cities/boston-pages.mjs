@@ -9,8 +9,8 @@
 //                                       only one kept out of search (noindex) and unlinked. Its
 //                                       pictures are fixed (boston/img/), its numbers come from the data.
 // All take the About page's styles (about.html) so they look like the rest of the site, and the shared nav and footer
-// (site.js, which switches to Boston's links under /boston; ?v=3 so a copy the service worker kept from before the
-// footer dropped "A preview" isn't what a returning visitor gets first). Run after scripts/cities/boston.mjs:
+// (site.js, which switches to Boston's links under /boston; ?v=4 so a copy the service worker kept from before the
+// nav gave every city its own menu, 2026-11-30, isn't what a returning visitor gets first). Run after scripts/cities/boston.mjs:
 //   node scripts/cities/boston-pages.mjs
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -98,7 +98,7 @@ function page({ path, title, description, body, extraHead = '', script = '', sty
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
-<script src="/site.js?v=3" defer></script>${extraHead}
+<script src="/site.js?v=4" defer></script>${extraHead}
 <style>${aboutStyle}</style>
 <style>${EXTRA}</style>${style ? `\n<style>${style}</style>` : ''}
 </head>

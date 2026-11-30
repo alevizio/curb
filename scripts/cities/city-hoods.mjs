@@ -259,22 +259,15 @@ function pickTitle(tries, taken) {
 }
 const pickDesc = (tries) => tries.find((x) => x.length <= 160) || tries[tries.length - 1];
 
-/** Every page of one public city: { files: Map(<id>/n/<file> → html), urls: [path], stats }. */
-export function buildCity(id) {
-  const c = readJSON(`data/${id}/city.json`), seg = readJSON(`data/${id}/segments.json`);
-  const name = c.name, term = ruleTerm(c), Term = term.replace(/\b\w/g, (ch) => ch.toUpperCase());
-  const lists = seg.dates || {}, bounds = boundaries(id), src = hoodSource(c, bounds), generated = cityDataDate(id);
+// A city's blocks, each in its neighborhood (the data's own, or the boundary file's), and the neighborhoods that get a page:
+// each with MIN_BLOCKS or more, A to Z, with its page's slug. The rest go to "Other streets", or, when no neighborhood has a
+// page, every street is on /<id>/n. Shared by the pages below and the landing page's grid (hoodLinks).
+function areasOf(id, c, seg) {
+  const lists = seg.dates || {}, bounds = boundaries(id);
   const all = seg.b.map((b) => ({ ...b, d: b.d.map(([lr, label, rules]) => [lr, label, rules.map((r) => (typeof r[6] === 'string' ? [...r.slice(0, 6), lists[r[6]] || []] : r))]),
     mid: midpoint(b.g) }));
   for (const b of all) b.hood = bounds ? bounds.of(b) : b.h || '';
-  const flags = all.flatMap((b) => b.d.flatMap(([, , rules]) => rules.map((r) => r[5] || 0)));
-  const ctx = { cache: new Map(), evening: !!(c.winter && c.winter.night === 'evening'), declared: !!(c.winter && c.winter.declared),
-    markTow: flags.some((f) => f & 2) && flags.some((f) => !(f & 2)), markHol: flags.some((f) => f & 1) && flags.some((f) => !(f & 1)) };
-  const city = { id, name, data: portalOf(c) }, image = `https://curb.guide/og-${id}.png?v=1`, home = `/${id}`, index = `/${id}/n`;
-  const ticket = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : '';
   const known = new Map((c.neighborhoods || []).map((h) => [h.name, h.bbox]));
-
-  // the areas: each neighborhood with MIN_BLOCKS or more, then the rest ("Other streets"), or every street when none has
   const byHood = new Map();
   for (const b of all) if (b.hood) (byHood.get(b.hood) || byHood.set(b.hood, []).get(b.hood)).push(b);
   const used = new Set(['other-streets', 'streets']);
@@ -287,6 +280,34 @@ export function buildCity(id) {
   });
   const paged = new Set(hoods.map((h) => h.name));
   const rest = all.filter((b) => !paged.has(b.hood)), small = [...new Set(rest.map((b) => b.hood).filter(Boolean))].sort();
+  return { all, bounds, hoods, rest, small };
+}
+
+/** The neighborhood pages of a public city, for its landing page (scripts/cities/city-pages.mjs): each neighborhood's
+    first page with its blocks and streets, A to Z, and the page for the rest ("Other streets"), or, in a city with no
+    neighborhood pages, its one page of every street. */
+export function hoodLinks(id) {
+  const c = readJSON(`data/${id}/city.json`), seg = readJSON(`data/${id}/segments.json`);
+  const { hoods, rest } = areasOf(id, c, seg), index = `/${id}/n`;
+  const count = (blocks) => ({ blocks: blocks.length, streets: new Set(blocks.map((b) => b.s)).size });
+  return {
+    hoods: hoods.map((h) => ({ name: h.name, path: `${index}/${h.slug}`, ...count(h.blocks) })),
+    rest: !rest.length ? null : hoods.length ? { name: 'Other streets', path: `${index}/other-streets`, ...count(rest) } : { name: 'Every street', path: index, ...count(rest) },
+  };
+}
+
+/** Every page of one public city: { files: Map(<id>/n/<file> → html), urls: [path], stats }. */
+export function buildCity(id) {
+  const c = readJSON(`data/${id}/city.json`), seg = readJSON(`data/${id}/segments.json`);
+  const name = c.name, term = ruleTerm(c), Term = term.replace(/\b\w/g, (ch) => ch.toUpperCase());
+  const generated = cityDataDate(id);
+  // the areas: each neighborhood with MIN_BLOCKS or more, then the rest ("Other streets"), or every street when none has
+  const { all, bounds, hoods, rest, small } = areasOf(id, c, seg), src = hoodSource(c, bounds);
+  const flags = all.flatMap((b) => b.d.flatMap(([, , rules]) => rules.map((r) => r[5] || 0)));
+  const ctx = { cache: new Map(), evening: !!(c.winter && c.winter.night === 'evening'), declared: !!(c.winter && c.winter.declared),
+    markTow: flags.some((f) => f & 2) && flags.some((f) => !(f & 2)), markHol: flags.some((f) => f & 1) && flags.some((f) => !(f & 1)) };
+  const city = { id, name, data: portalOf(c), hoods: hoods.length > 0 }, image = `https://curb.guide/og-${id}.png?v=1`, home = `/${id}`, index = `/${id}/n`;
+  const ticket = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : '';
   const areas = hoods.length ? [...hoods, ...(rest.length ? [{ kind: 'other', name: 'Other streets', slug: 'other-streets', blocks: rest, small }] : [])]
     : [{ kind: 'every', name: 'Every street', slug: '', blocks: all }];
   const near = nearbyOf(hoods);
@@ -340,11 +361,11 @@ export function buildCity(id) {
       `${lead}, block by block, with each side's days and hours. Free map with alerts.`,
       `${lead}, with each side's days and hours.`]);
     const h1 = area.kind === 'hood' ? `${place} ${term}` : every ? `${name} ${term}, every street` : `${name} ${term}: other streets`;
-    // the way here: Cities › <City> › Neighborhoods › <area> (› Streets D to K)
+    // the way here: Cities › <City> (its landing page) › Neighborhoods › <area> (› Streets D to K)
     const areaCrumb = every ? 'Every street' : area.name, up = every ? [] : [['Neighborhoods', index]], more = p > 0 ? [[`Streets ${range}`, path]] : [];
-    const trail = [['Cities', '/cities'], [name, home], ...up, [areaCrumb, parts[0].path], ...more];
+    const trail = [['Cities', '/cities'], [name, `${home}/about`], ...up, [areaCrumb, parts[0].path], ...more];
     const visible = trail.map(([n, h], i) => [n, i === trail.length - 1 ? null : h]);
-    const ld = breadcrumbLd([['CURB', '/'], ['Cities', '/cities'], [`${name} map`, home], ...up,
+    const ld = breadcrumbLd([['CURB', '/'], ['Cities', '/cities'], [name, `${home}/about`], ...up,
       [every ? `${name} ${term}, every street` : area.name, parts[0].path], ...(p > 0 ? [[`${areaCrumb}, streets ${range}`, path]] : [])]);
 
     const sub = other
@@ -477,7 +498,7 @@ ${nearby.length ? `
     const otherArea = done.find((x) => x.area.kind === 'other');
     const body = `  <section class="wrap hero" style="grid-template-columns:1fr">
     <div>
-      ${crumbs([['Cities', '/cities'], [name, home], ['Neighborhoods', null]])}
+      ${crumbs([['Cities', '/cities'], [name, `${home}/about`], ['Neighborhoods', null]])}
       <h1 class="rise d1" style="margin-top:12px">${esc(name)} ${esc(term)} by neighborhood<span class="dot">.</span></h1>
       <p class="sub rise d2" style="max-width:42em">${num(nBlocks)} blocks in ${esc(name)} have a ${esc(term)} rule. Pick a neighborhood for every street in it, block by block, with each side's days and hours. ${esc(ticket)}</p>
       <div class="ctas rise d3">
@@ -503,7 +524,7 @@ ${nearby.length ? `
     ${howBox}
   </section>`;
     const ld = { '@context': 'https://schema.org', '@graph': [
-      breadcrumbLd([['CURB', '/'], ['Cities', '/cities'], [`${name} map`, home], ['Neighborhoods', index]]),
+      breadcrumbLd([['CURB', '/'], ['Cities', '/cities'], [name, `${home}/about`], ['Neighborhoods', index]]),
       { '@type': 'ItemList', name: title.replace(/ \| CURB$/, ''), itemListElement: done.filter((x) => x.area.kind === 'hood').map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.area.name, url: `https://curb.guide${x.parts[0].path}` })) },
     ] };
     put(index, page({ path: index, title, description, image, body, ld, city, style: STYLE, generator: GENERATOR }));

@@ -7,6 +7,7 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PUBLIC, BOSTON, IN_PROGRESS, seoWords, ruleTerm } from './public.mjs';
 import { cityFacts, aboutPage, hubPage } from './city-pages.mjs';
+import { hoodLinks } from './city-hoods.mjs';
 import { project, W, H } from './hub-map.mjs';
 import { LIVE } from '../../api/_live-cities.js';
 
@@ -233,8 +234,8 @@ describe('the Android beta (owner, 2026-10-20)', () => {
     expect(home).toContain('Get the free iPhone app</a><a class="ios-play" href="/android">Android beta: join on Google Play</a></div>');
     expect(site).toContain("var ANDROID = '/android', BETA = 'Android beta: join on Google Play';");
     expect(site).toContain('+ links([[ANDROID, BETA]], 1)');   // the More and phone menus
-    // the nav: its own tertiary button next to the iOS app's (owner, 2026-11-30); the footer: under the App Store link
-    expect(site).toContain(`'<a class="sn-cta sn-tert" href="' + ANDROID + '">Android beta</a>'`);
+    // the nav: its own tertiary button after the iOS app's, with the menu's play icon (owner, 2026-11-30); the footer: under the App Store link
+    expect(site).toContain(`'<a class="sn-cta sn-tert" href="' + ANDROID + '">' + BTN_PLAY + 'Android beta</a>'`);
     expect(site.match(/'<a class="sn-fplay" href="' \+ ANDROID \+ '"/g)).toHaveLength(1);
     expect(press.match(/App Store<\/a>\.(?:<\/li>)?\s*(?:<li>)?<a href="\/android">Android beta: join on Google Play<\/a>/g)).toHaveLength(2);
     for (const [f, t] of [['index.html', home], ['site.js', site], ['press.html', press]]) expect(t, f).not.toMatch(/coming soon/i);
@@ -245,7 +246,8 @@ describe('words a person reads', () => {
   it('no dash used as punctuation and no italics in what the launch wrote (the cities\' own words and source names aside)', () => {
     const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const theirs = PUBLIC.flatMap((id) => { const c = json(`data/${id}/city.json`);
-      return [...Object.values(c.words || {}), ...(c.sources || []).flatMap((x) => [x.name, x.license]), c.agency, c.fineNote, ...Object.values(c.holidays || {})]; })
+      return [...Object.values(c.words || {}), ...(c.sources || []).flatMap((x) => [x.name, x.license]), c.agency, c.fineNote, ...Object.values(c.holidays || {}),
+        ...hoodLinks(id).hoods.map((h) => h.name)]; })   // the landing page's neighborhoods: "Cory - Merrill" is Denver's name
       .filter(Boolean).map(esc).sort((a, b) => b.length - a.length);
     const texts = [hub, ...PUBLIC.map((id) => read(`${id}/about.html`))].map((h) => {
       let t = h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '');

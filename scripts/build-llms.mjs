@@ -42,7 +42,8 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 ## Cities
 
 - [San Francisco, California](${SITE}/): street sweeping, $105 ticket, plus permit areas, meters, loading zones and the
-  times tickets actually land on each block. Rules and research: ${SITE}/about. Holidays: ${SITE}/holidays
+  times tickets actually land on each block. Rules in plain words: ${SITE}/san-francisco. Holidays: ${SITE}/holidays.
+  Research: ${SITE}/about#sf
 - [Boston, Massachusetts](${SITE}/boston): street cleaning, plus paid and permit curbs. Rules in plain words: ${SITE}/boston/about
 ${lines.join('\n')}
 
@@ -95,7 +96,7 @@ export function llmsFull(list = cities()) {
 
 ## San Francisco, California
 
-Map: ${SITE}/. Rules and research: ${SITE}/about. Holidays: ${SITE}/holidays
+Map: ${SITE}/. Rules page: ${SITE}/san-francisco. Holidays: ${SITE}/holidays. Research: ${SITE}/about#sf
 
 Street sweeping on a posted schedule per block side (a weekday, some or every week of the month, a 1 to 2 hour window).
 A $105 ticket. Regular sweeping stops on City holidays; about 590 blocks have a posted holiday schedule. The real ticket

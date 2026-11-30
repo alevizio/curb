@@ -31,6 +31,11 @@ html.curb-ios-app a[href*="play.google.com"],html.curb-ios-app a[href="/android"
 .sn-more{position:relative}
 .sn-morebtn svg{width:11px;height:11px;transition:transform .15s}
 .sn-morebtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+/* the city's menu (its landing page, Neighborhoods, Holidays, Map), first in the row; its name underlined on its pages */
+.sn-morebtn.sn-on>span{text-decoration:underline;text-decoration-color:var(--_red);text-decoration-thickness:3px;text-underline-offset:6px}
+.sn-city .sn-morebtn>span{max-width:13em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:9px;margin-bottom:-9px}
+.sn-city .sn-pop{left:0;right:auto}
+@media (max-width:900px){.sn-city .sn-morebtn>span{max-width:8.5em}}
 .sn-pop{position:absolute;right:0;top:calc(100% + 9px);width:210px;background:var(--_sign);
   border:2px solid var(--_ink);border-radius:16px;box-shadow:4px 4px 0 var(--_ink);padding:7px}
 .sn-pop a{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:9px;
@@ -44,6 +49,8 @@ html.curb-ios-app a[href*="play.google.com"],html.curb-ios-app a[href="/android"
   text-decoration:none;border:2.5px solid var(--_ink);border-radius:12px;background:var(--_ink);color:var(--_paper);
   box-shadow:3px 3px 0 rgba(23,21,15,.22)}
 .sn-cta:active{transform:translate(2px,2px);box-shadow:none}
+.sn-cta{gap:7px}
+.sn-cta svg{flex:none;width:16px;height:16px}
 /* the header's three buttons: primary .sn-cta (filled), secondary .sn-ghost (outlined), tertiary .sn-tert (text) */
 .sn-cta.sn-ghost{background:transparent;color:var(--_ink);box-shadow:none}
 .sn-cta.sn-ghost:hover{background:rgba(23,21,15,.06)}
@@ -61,6 +68,7 @@ html.curb-ios-app a[href*="play.google.com"],html.curb-ios-app a[href="/android"
 .sn-menu a:hover{background:rgba(23,21,15,.07)}
 .sn-menu a.sn-on{background:var(--_ink);color:var(--_paper)}
 .sn-menu hr{border:0;border-top:2px solid rgba(23,21,15,.14);margin:6px 5px}
+.sn-menu .sn-mlbl{padding:8px 13px 3px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--_soft)}
 .sn-menu .sn-ext{opacity:.5;font-size:12px;margin-left:auto}
 [hidden]{display:none!important}
 @media (max-width:720px){ .sn-links,.sn-cta{display:none} .sn-burger{display:flex} .sn-nav{width:auto;margin:12px;max-width:none} }
@@ -93,5 +101,6 @@ html.curb-ios-app a[href*="play.google.com"],html.curb-ios-app a[href="/android"
 .sn-foot .sn-fine{display:block;max-width:1080px;margin:0 auto;padding:18px clamp(16px,4.5vw,48px) 32px;
   font-weight:600;font-size:12.5px;line-height:1.55;color:rgba(23,21,15,.5)}
 .sn-foot .sn-fine b{color:var(--_ink);font-weight:700}
+@media (min-width:721px){.sn-foot .sn-finner.sn-f4{grid-template-columns:1.5fr 1fr 1fr 1fr 1fr}}   /* the city's column too */
 @media (max-width:720px){.sn-foot .sn-finner{grid-template-columns:1fr 1fr;gap:28px 20px}.sn-foot .sn-fbrand{grid-column:1/-1}}
 @media (max-width:430px){.sn-foot .sn-finner{grid-template-columns:1fr}}
