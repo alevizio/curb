@@ -162,7 +162,7 @@ describe('data/milwaukee/segments.json', () => {
     }
     expect(alternate).toBeGreaterThan(25000);
     expect(ban).toBeGreaterThan(5000);
-  });
+  }, 30000);   // walks all 15,000 blocks: over 5 s on a busy machine (timed out once in a full run, 2026-11-30)
   const city = JSON.parse(fs.readFileSync(new URL('../../data/milwaukee/city.json', import.meta.url), 'utf8'));
   it.skipIf(!data)('city.json carries the frame the page and the alert server read, and the switch is on', () => {
     expect(city.winter).toEqual({ ...YEAR, ...HOURS, night: 'evening', permit: true });
