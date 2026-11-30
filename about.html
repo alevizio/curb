@@ -3,45 +3,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>About CURB — SF Street Sweeping & Real Ticket Times</title>
-<meta name="description" content="How CURB works: SF street sweeping schedules block by block, permit areas, and ticket times rebuilt from over a million real citations. Free — open the live map.">
+<title>About CURB: Street Sweeping Maps and Alerts in 28 Cities</title>
+<meta name="description" content="How CURB works in 28 cities: every curb side colored by its next sweep or the city's own rule, with free alerts. Open source. Plus the SF ticket research.">
 <link rel="canonical" href="https://curb.guide/about">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"CURB",
  "url":"https://curb.guide/","applicationCategory":"UtilitiesApplication",
  "operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
- "description":"San Francisco street sweeping schedules block by block, residential permit areas, and real-world parking-ticket times reconstructed from public SFMTA citation data.",
+ "description":"Street sweeping and parking maps for 28 cities in the US and Canada: every curb side colored by its next street sweep or the city's own towable or ticketed rule, with free alerts the evening before and 30 minutes before. Built from what each city publishes. In San Francisco, also permit areas, meters, loading zones and real ticket times rebuilt from SFMTA citation records.",
+ "areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],
  "image":"https://curb.guide/og.png?v=3"}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
- {"@type":"Question","name":"When does street sweeping happen in San Francisco?",
-  "acceptedAnswer":{"@type":"Answer","text":"Most residential blocks are swept weekly or twice a month in a fixed weekday window (for example, Tuesday 9–11am); many commercial corridors are swept overnight. Every block has its own schedule — CURB shows the exact rule for any curb when you tap it on the map."}},
- {"@type":"Question","name":"When do street-cleaning parking tickets actually get written?",
-  "acceptedAnswer":{"@type":"Answer","text":"Usually in the first 30–40 minutes of the posted window, not spread across it. CURB reconstructs each block's real ticket times from about 1.35 million GPS-located street-cleaning citations (a public records request, 2024 to mid 2026). On a typical 9–11am block, the median ticket lands around 9:30am. The posted sign is always the source of truth."}},
- {"@type":"Question","name":"Can I park after the street sweeper passes?",
-  "acceptedAnswer":{"@type":"Answer","text":"Yes — it's SFMTA's own rule: once the street sweeper has physically swept the curbside, you may park there, even if the posted sweeping hours haven't expired. The flip side: during the posted hours you may not park until the street has actually been swept — so if you're parked before the sweeper arrives, you can still be ticketed. The posted sign is always the source of truth."}},
- {"@type":"Question","name":"What are the dashed truck routes on the map?",
-  "acceptedAnswer":{"@type":"Answer","text":"An experimental Beta layer. San Francisco doesn't publish the sweeper routes openly, so CURB obtained the trucks' actual GPS via a public-records request: where it covers a block, the sweeper-pass time is the city's real data, not an estimate. The dashed path order is still inferred from two years of street-cleaning citations (DataSF) where GPS coverage is thin. Never live tracking — the posted sign always wins."}},
+ {"@type":"Question","name":"Which cities does CURB cover?",
+  "acceptedAnswer":{"@type":"Answer","text":"28 cities in the US and Canada, from San Francisco, Los Angeles and Oakland to Chicago, New York City, Boston, Washington, DC, Toronto and Montréal. Each has its own map and its own page with the rule, the fine and the holidays: they're all listed on this page and pinned on the map at curb.guide/cities."}},
  {"@type":"Question","name":"Is CURB free?",
-  "acceptedAnswer":{"@type":"Answer","text":"Yes. CURB is free, with no account, no ads, and no tracking — and open source under the MIT license (github.com/alevizio/curb). It runs entirely on public San Francisco open data (DataSF)."}},
- {"@type":"Question","name":"What are San Francisco's residential permit parking areas?",
-  "acceptedAnswer":{"@type":"Answer","text":"About 30 lettered RPP areas limit non-permit parking — typically to 2 hours, Monday–Friday 8am–6pm; permit holders are exempt. CURB maps every area's boundary and typical rule from the Layers panel."}},
- {"@type":"Question","name":"Is CURB allowed to use this ticket data?",
-  "acceptedAnswer":{"@type":"Answer","text":"Yes — it's public record the city itself publishes. CURB aggregates two years of SFMTA citations from DataSF (the city's open-data portal) into block-level statistics. It never tracks enforcement officers or live activity, and the posted sign is always the source of truth. The goal is moving your car before sweeping — exactly what the program wants."}},
+  "acceptedAnswer":{"@type":"Answer","text":"Yes, in every city. CURB is free, with no account, no ads, and no tracking, and open source under the MIT license: the whole app is on GitHub (github.com/alevizio/curb). Each map runs on public data from its own city."}},
  {"@type":"Question","name":"Can CURB remind me before street sweeping?",
-  "acceptedAnswer":{"@type":"Answer","text":"Yes. One tap arms two pushes: a heads-up the evening before (about 8pm) and an urgent alert about 30 minutes before your block is swept — or add the sweep to your calendar. On iPhone, install CURB to your Home Screen to receive push alerts."}}
+  "acceptedAnswer":{"@type":"Answer","text":"Yes. Tap your curb, then Sweep alerts: one tap arms a heads-up the evening before (about 8 PM) and an alert about 30 minutes before your side is swept, on your city's time, or add the sweep to your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, install CURB to your Home Screen to receive push alerts."}},
+ {"@type":"Question","name":"My city isn't on CURB. Can I ask for it?",
+  "acceptedAnswer":{"@type":"Answer","text":"Yes. Name it on the cities page (curb.guide/cities#request): every request is filed in public, one per city, and the cities being built now are listed there too."}},
+ {"@type":"Question","name":"When does street sweeping happen in San Francisco?",
+  "acceptedAnswer":{"@type":"Answer","text":"Most residential blocks are swept weekly or twice a month in a fixed weekday window (for example, Tuesday 9 to 11am); many commercial corridors are swept overnight. Every block has its own schedule: CURB shows the exact rule for any curb when you tap it on the map. A missed sweep is a $105 ticket."}},
+ {"@type":"Question","name":"When do street-cleaning tickets actually get written in San Francisco?",
+  "acceptedAnswer":{"@type":"Answer","text":"Usually in the first 30 to 40 minutes of the posted window, not spread across it. CURB rebuilds each block's real ticket times from about 1.35 million GPS-located street-cleaning citations (a public records request, 2024 to mid 2026). On a typical 9 to 11am block, the median ticket lands around 9:30am. The posted sign is always the source of truth."}},
+ {"@type":"Question","name":"Can I park after the street sweeper passes in San Francisco?",
+  "acceptedAnswer":{"@type":"Answer","text":"Yes, it's SFMTA's own rule: once the street sweeper has physically swept the curbside, you may park there, even if the posted sweeping hours haven't expired. The flip side: during the posted hours you may not park until the street has actually been swept, so if you're parked before the sweeper arrives, you can still be ticketed. Other cities set their own rules. The posted sign is always the source of truth."}},
+ {"@type":"Question","name":"What are the dashed truck routes on the San Francisco map?",
+  "acceptedAnswer":{"@type":"Answer","text":"An experiment, which is why the layer is marked Beta. San Francisco doesn't publish the sweeper routes openly, so CURB obtained the trucks' actual GPS through a public-records request: where it covers a block, the sweeper-pass time is the city's real telematics, not a guess. The dashed path order is still reconstructed from two years of street-cleaning citation timing (DataSF) where GPS coverage is thin. Never live tracking, and the posted sign always wins."}},
+ {"@type":"Question","name":"What are San Francisco's residential permit parking areas?",
+  "acceptedAnswer":{"@type":"Answer","text":"About 30 lettered RPP areas limit non-permit parking, typically to 2 hours, Monday to Friday 8am to 6pm; permit holders are exempt. CURB maps every area's boundary and typical rule from the Layers panel."}},
+ {"@type":"Question","name":"Is CURB allowed to use San Francisco's ticket data?",
+  "acceptedAnswer":{"@type":"Answer","text":"Yes. It's public record the city itself publishes. CURB aggregates two years of SFMTA citations from DataSF (the city's open-data portal) into block-level statistics. It never tracks enforcement officers or live activity, and the posted sign is always the source of truth. The goal is moving your car before sweeping, exactly what the program wants."}}
 ]}
 </script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
-<meta property="og:title" content="About CURB — how the SF sweep & ticket data works">
-<meta property="og:description" content="Street sweeping rules block by block — including when tickets actually land. From SF open data.">
+<meta property="og:title" content="About CURB: street sweeping maps and alerts in 28 cities">
+<meta property="og:description" content="Every curb side colored by its next sweep or the city's own rule, with free alerts before it starts. Plus the San Francisco research on when tickets land.">
 <meta property="og:url" content="https://curb.guide/about">
 <meta property="og:image" content="https://curb.guide/og.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="CURB — SF street parking map with green, amber and red curb lines showing sweeping status">
+<meta property="og:image:alt" content="CURB's San Francisco map with green, amber and red curb lines showing sweeping status">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://curb.guide/og.png?v=3">
 <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
@@ -309,6 +314,43 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     .bar .med::after{top:-26px;left:-4px}
   }
 </style>
+<style>
+  /* every city: the kicker, the lead, the list (grouped by state and province, like /cities) */
+  .cities h2,.sf h2{font-family:'Anton',sans-serif;font-size:clamp(34px,5vw,52px);text-transform:uppercase;line-height:.95;margin:6px 0 0}
+  .k{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+  main{text-wrap:pretty}
+  .nw{white-space:nowrap}
+  .hero.solo{grid-template-columns:1fr}
+  .hero.solo .k{margin-bottom:12px}
+  .hero.solo .sub{max-width:36em}
+  .cities{padding-top:clamp(8px,2vh,20px)}
+  .clede{margin-top:12px;color:var(--ink-soft);font-weight:600;max-width:44em}
+  .cidx{columns:3 280px;column-gap:clamp(24px,3.6vw,44px);margin-top:28px}
+  .cgrp{break-inside:avoid;margin-bottom:26px}
+  .cgrp h3{font-family:'Anton',sans-serif;font-weight:400;font-size:19px;text-transform:uppercase;letter-spacing:.02em;line-height:1;
+    padding-bottom:8px;border-bottom:2.5px solid var(--ink)}
+  .cgrp ul{list-style:none}
+  .cgrp li{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:baseline;
+    padding:5px 0 9px;border-bottom:2px solid rgba(23,21,15,.16)}
+  .cgrp .cn{display:inline-block;padding:5px 0 1px;font-weight:800;font-size:16.5px;color:var(--ink);text-decoration:none}
+  .cgrp .cn:hover{text-decoration:underline;text-underline-offset:3px}
+  .cgrp .ca{display:inline-block;padding:5px 0 1px;font-size:13px;font-weight:800;color:var(--ink);text-underline-offset:3px;white-space:nowrap}
+  .cgrp .ca:hover{color:var(--red-text)}
+  .cgrp .cr{grid-column:1/-1;font-size:13.5px;font-weight:600;color:var(--ink-soft);line-height:1.4}
+  .cities .ctas{margin-top:22px}
+
+  /* where it started: San Francisco, the research */
+  .hero.sf{padding-top:clamp(36px,6vh,72px);padding-bottom:clamp(28px,5vh,48px)}
+  .sf .sub{max-width:32em}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:10px}
+  .stat{border:3px solid var(--ink);border-radius:14px;background:var(--sign);box-shadow:5px 5px 0 var(--ink);padding:14px 16px}
+  .stat b{display:block;font-family:'Anton',sans-serif;font-weight:400;font-size:clamp(26px,4vw,38px);line-height:1}
+  .stat span{display:block;margin-top:6px;font-size:13.5px;font-weight:700;color:var(--ink-soft);line-height:1.35}
+  .sfstats{padding-top:clamp(28px,4vh,40px)}
+  .dlede a{color:var(--ink);font-weight:800;text-underline-offset:3px}
+  .more{margin-top:clamp(32px,5vh,48px)}
+  .qk{margin-top:clamp(30px,5vh,44px)}
+</style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -316,18 +358,134 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
 <!-- nav injected by /site.js -->
 
 <main>
-  <section class="wrap hero">
+  <section class="wrap hero solo">
     <div>
+      <div class="k rise d1">About CURB</div>
       <h1 class="rise d1">Know where<br>to park<span class="dot">.</span></h1>
-      <p class="sub rise d2">San Francisco street sweeping, block by block — including the part no sign
-        tells you: <b>when tickets actually land</b>. Free, open source, no accounts — from SF open data.</p>
+      <p class="sub rise d2">Every curb side in <b>28 cities</b> across the US and Canada, colored by its next street sweep
+        or the city's own towable or ticketed rule, with alerts the evening before and 30 minutes before. Free, no account,
+        no ads, open source, built from what each city publishes. <b>The posted sign always wins.</b></p>
       <div class="ctas rise d3">
-        <a class="btn" href="/">Open the map →</a>
-        <a class="btn ghost" href="#how">How it works</a>
+        <a class="btn" href="/cities">Pick your city →</a>
+        <a class="btn ghost" href="/">San Francisco map</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap cities" id="cities">
+    <div class="k">Every city</div>
+    <h2>Same map, 28 cities<span class="dot">.</span></h2>
+    <p class="clede">Each map is built from the schedule its city publishes, with the same colors and the same alerts. Each city
+      has its own page with the rule in plain words, the fine and the holidays.</p>
+    <div class="cidx">
+      <div class="cgrp"><h3>California</h3><ul>
+        <li><a class="cn" href="/">San Francisco</a><a class="ca" href="#sf" aria-label="How it works in San Francisco">How it works</a><span class="cr">Street sweeping, $105 ticket, plus permit areas, meters, loading zones and when tickets land</span></li>
+        <li><a class="cn" href="/berkeley">Berkeley</a><a class="ca" href="/berkeley/about" aria-label="How it works in Berkeley">How it works</a><span class="cr">Street sweeping, $73 ticket</span></li>
+        <li><a class="cn" href="/glendale">Glendale</a><a class="ca" href="/glendale/about" aria-label="How it works in Glendale">How it works</a><span class="cr">Street sweeping</span></li>
+        <li><a class="cn" href="/los-angeles">Los Angeles</a><a class="ca" href="/los-angeles/about" aria-label="How it works in Los Angeles">How it works</a><span class="cr">Street sweeping, $73 ticket</span></li>
+        <li><a class="cn" href="/oakland">Oakland</a><a class="ca" href="/oakland/about" aria-label="How it works in Oakland">How it works</a><span class="cr">Street sweeping, $72 ticket</span></li>
+        <li><a class="cn" href="/riverside">Riverside</a><a class="ca" href="/riverside/about" aria-label="How it works in Riverside">How it works</a><span class="cr">Street sweeping, $46 ticket</span></li>
+        <li><a class="cn" href="/sacramento">Sacramento</a><a class="ca" href="/sacramento/about" aria-label="How it works in Sacramento">How it works</a><span class="cr">Street sweeping, $72.50 ticket, tow</span></li>
+        <li><a class="cn" href="/san-diego">San Diego</a><a class="ca" href="/san-diego/about" aria-label="How it works in San Diego">How it works</a><span class="cr">Street sweeping, $83.50 ticket</span></li>
+        <li><a class="cn" href="/san-jose">San Jose</a><a class="ca" href="/san-jose/about" aria-label="How it works in San Jose">How it works</a><span class="cr">Street sweeping, $65 ticket</span></li>
+        <li><a class="cn" href="/santa-monica">Santa Monica</a><a class="ca" href="/santa-monica/about" aria-label="How it works in Santa Monica">How it works</a><span class="cr">Street sweeping, $73 ticket</span></li>
+        <li><a class="cn" href="/la-county">Unincorporated LA&nbsp;County</a><a class="ca" href="/la-county/about" aria-label="How it works in Unincorporated LA County">How it works</a><span class="cr">Street sweeping, $60 ticket</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>Colorado</h3><ul>
+        <li><a class="cn" href="/denver">Denver</a><a class="ca" href="/denver/about" aria-label="How it works in Denver">How it works</a><span class="cr">Street sweeping, $50 ticket, tow on some streets</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>District of Columbia</h3><ul>
+        <li><a class="cn" href="/washington-dc">Washington, DC</a><a class="ca" href="/washington-dc/about" aria-label="How it works in Washington, DC">How it works</a><span class="cr">Street cleaning, $45 ticket, tow on some streets</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>Illinois</h3><ul>
+        <li><a class="cn" href="/chicago">Chicago</a><a class="ca" href="/chicago/about" aria-label="How it works in Chicago">How it works</a><span class="cr">Street sweeping, $60 ticket, tow on some streets</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>Massachusetts</h3><ul>
+        <li><a class="cn" href="/boston">Boston</a><a class="ca" href="/boston/about" aria-label="How it works in Boston">How it works</a><span class="cr">Street cleaning, plus paid and permit curbs</span></li>
+        <li><a class="cn" href="/somerville">Somerville</a><a class="ca" href="/somerville/about" aria-label="How it works in Somerville">How it works</a><span class="cr">Street sweeping, $50 ticket, tow</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>Minnesota</h3><ul>
+        <li><a class="cn" href="/saint-paul">Saint Paul</a><a class="ca" href="/saint-paul/about" aria-label="How it works in Saint Paul">How it works</a><span class="cr">Street sweeping, tow</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>New Jersey</h3><ul>
+        <li><a class="cn" href="/hoboken">Hoboken</a><a class="ca" href="/hoboken/about" aria-label="How it works in Hoboken">How it works</a><span class="cr">Alternate side parking, $50 ticket, tow on some streets</span></li>
+        <li><a class="cn" href="/lodi">Lodi</a><a class="ca" href="/lodi/about" aria-label="How it works in Lodi">How it works</a><span class="cr">Street sweeping, up to $50 ticket</span></li>
+        <li><a class="cn" href="/paterson">Paterson</a><a class="ca" href="/paterson/about" aria-label="How it works in Paterson">How it works</a><span class="cr">Street cleaning, $50 ticket, tow</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>New York</h3><ul>
+        <li><a class="cn" href="/new-york">New York City</a><a class="ca" href="/new-york/about" aria-label="How it works in New York City">How it works</a><span class="cr">Alternate side parking, $65 ticket</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>Ontario</h3><ul>
+        <li><a class="cn" href="/toronto">Toronto</a><a class="ca" href="/toronto/about" aria-label="How it works in Toronto">How it works</a><span class="cr">Winter parking, $50 ticket, tow on some streets</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>Pennsylvania</h3><ul>
+        <li><a class="cn" href="/philadelphia">Philadelphia</a><a class="ca" href="/philadelphia/about" aria-label="How it works in Philadelphia">How it works</a><span class="cr">Street cleaning, $31 ticket</span></li>
+        <li><a class="cn" href="/pittsburgh">Pittsburgh</a><a class="ca" href="/pittsburgh/about" aria-label="How it works in Pittsburgh">How it works</a><span class="cr">Street cleaning, $30 ticket</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>Quebec</h3><ul>
+        <li><a class="cn" href="/montreal">Montréal</a><a class="ca" href="/montreal/about" aria-label="How it works in Montréal">How it works</a><span class="cr">Street cleaning, tow on some streets</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>Virginia</h3><ul>
+        <li><a class="cn" href="/norfolk">Norfolk</a><a class="ca" href="/norfolk/about" aria-label="How it works in Norfolk">How it works</a><span class="cr">Street sweeping, $60 ticket, tow on some streets</span></li>
+      </ul></div>
+      <div class="cgrp"><h3>Wisconsin</h3><ul>
+        <li><a class="cn" href="/madison">Madison</a><a class="ca" href="/madison/about" aria-label="How it works in Madison">How it works</a><span class="cr">Street sweeping, $35 ticket, tow on some streets</span></li>
+        <li><a class="cn" href="/milwaukee">Milwaukee</a><a class="ca" href="/milwaukee/about" aria-label="How it works in Milwaukee">How it works</a><span class="cr">Night parking, $30 ticket, tow on some streets</span></li>
+      </ul></div>
+    </div>
+    <div class="ctas"><a class="btn" href="/cities">See them on the map →</a><a class="btn ghost" href="/cities#request">Request yours</a></div>
+  </section>
+
+  <section class="wrap how" id="how">
+    <div class="k">How it works</div>
+    <h2>Three moves. No tickets.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <div>
+          <h3>Open your city's map</h3>
+          <p>Every curb side with a rule, colored by what's coming:
+            <span class="swatches" aria-hidden="true"><i style="background:var(--green)"></i><i style="background:var(--amber)"></i><i style="background:var(--red)"></i></span>
+            <b>green</b> is clear, <b>amber</b> sweeps within a day, <b>red</b> means move it.
+            Where the rule is something else, like alternate side or winter night parking, the colors follow that rule.
+            In San Francisco, permit zones and loading zones are one toggle away.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <div>
+          <h3>Tap where you parked</h3>
+          <p>Get the verdict for that exact curb side: its next sweep, how long until it starts, the other side and
+            the city's fine. In San Francisco, also the permit rules and the
+            <b><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><g><path fill="var(--pop-red)" fill-rule="evenodd" d="M7 0c3.866 0 7 3.13401 7 7 0 3.866 -3.134 7 -7 7 -3.86599 0 -7 -3.134 -7 -7 0 -3.86599 3.13401 -7 7 -7Z" clip-rule="evenodd" stroke-width="1"></path><path fill="currentColor" fill-rule="evenodd" d="M11.1335 0.0181543c0.1736 0.0480843 0.3079 0.1858317 0.3516 0.3605897l0.4272 1.708956 1.709 0.42724c0.1747 0.04369 0.3125 0.17801 0.3606 0.3516 0.0481 0.1736 -0.001 0.35965 -0.1283 0.48702l-2 2.00001c-0.1242 0.12419 -0.3045 0.17411 -0.4749 0.13151l-1.58391 -0.39599 -2.35285 2.35285c-0.24408 0.24408 -0.6398 0.24408 -0.88388 0 -0.24408 -0.24408 -0.24408 -0.6398 0 -0.88388L8.91092 4.2052l-0.39598 -1.58392c-0.0426 -0.17039 0.00733 -0.35063 0.13152 -0.47482L10.6465 0.146458c0.1273 -0.127375 0.3134 -0.1763881 0.487 -0.1283037ZM7 0c0.34518 0 0.625 0.279822 0.625 0.625S7.34518 1.25 7 1.25C3.82436 1.25 1.25 3.82436 1.25 7c0 3.1756 2.57436 5.75 5.75 5.75 3.1756 0 5.75 -2.5744 5.75 -5.75 0 -0.34518 0.2798 -0.625 0.625 -0.625S14 6.65482 14 7c0 3.866 -3.134 7 -7 7 -3.86599 0 -7 -3.134 -7 -7 0 -3.86599 3.13401 -7 7 -7Zm-0.49213 4.04816c0.12583 0.32142 -0.03273 0.684 -0.35415 0.80983 -0.35659 0.1396 -0.67275 0.36588 -0.9199 0.65837 -0.24715 0.2925 -0.41749 0.64199 -0.49563 1.01686 -0.07813 0.37488 -0.06159 0.76332 0.04813 1.1302 0.10973 0.36687 0.30916 0.70061 0.58029 0.97104 0.27112 0.27042 0.60537 0.469 0.97253 0.57778 0.36716 0.10878 0.75564 0.12432 1.13031 0.04522 0.37468 -0.0791 0.72373 -0.25034 1.01559 -0.49824 0.29185 -0.24791 0.51732 -0.56465 0.656 -0.92159 0.125 -0.32175 0.48717 -0.48124 0.80891 -0.35623 0.32175 0.125 0.48125 0.48717 0.35625 0.80892 -0.2139 0.5506 -0.56173 1.0392 -1.01194 1.42161 -0.45021 0.38237 -0.98865 0.64657 -1.56661 0.76857s-1.17722 0.098 -1.74359 -0.0698c-0.56636 -0.1677 -1.08197 -0.47407 -1.5002 -0.89122 -0.41822 -0.41715 -0.72587 -0.93197 -0.89513 -1.4979 -0.16925 -0.56594 -0.19476 -1.16513 -0.07424 -1.74341 0.12053 -0.57827 0.3833 -1.11738 0.76454 -1.56858 0.38125 -0.45119 0.86895 -0.80024 1.419 -1.01558 0.32143 -0.12583 0.684 0.03273 0.80984 0.35415Z" clip-rule="evenodd" stroke-width="1"></path></g></svg> real ticket time</b>,
+            rebuilt from two years of SFMTA citations on that block.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <div>
+          <h3>Get pinged first</h3>
+          <p>One tap sets a heads-up the evening before and a <span class="pushpill"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><g><path fill="var(--pop-green)" d="M11 6.125c0 -1.06087 -0.4214 -2.07828 -1.17157 -2.82843C9.07828 2.54643 8.06087 2.125 7 2.125s-2.07828 0.42143 -2.82843 1.17157C3.42143 4.04672 3 5.06413 3 6.125v3.25c0 0.39782 -0.15804 0.7794 -0.43934 1.0607s-0.66284 0.4393 -1.06066 0.4393h11c-0.3978 0 -0.7794 -0.158 -1.0607 -0.4393S11 9.77282 11 9.375v-3.25Z" stroke-width="1"></path><path fill="currentColor" fill-rule="evenodd" d="M3.63265 0.260417c0.20135 0.280365 0.1373 0.670875 -0.14307 0.872233 -0.69259 0.49741 -1.25691 1.15246 -1.64633 1.91105 -0.38942 0.75859 -0.59277 1.59895 -0.59325 2.45165 -0.0002 0.34518 -0.280176 0.62485 -0.625354 0.62465C0.279468 6.1198 -0.000195384 5.83982 0 5.49465c0.000595272 -1.05101 0.251236 -2.0868 0.731219 -3.02181C1.2112 1.53784 1.90675 0.730443 2.76042 0.117354c0.28036 -0.2013534 0.67087 -0.1373022 0.87223 0.143063ZM7 1.5c-1.22663 0 -2.40301 0.48728 -3.27037 1.35463C2.86228 3.72199 2.375 4.89837 2.375 6.125v3.25c0 0.23206 -0.09219 0.45462 -0.25628 0.61872 -0.1641 0.16408 -0.38666 0.25628 -0.61872 0.25628 -0.34518 0 -0.625 0.2798 -0.625 0.625s0.27982 0.625 0.625 0.625h11c0.3452 0 0.625 -0.2798 0.625 -0.625s-0.2798 -0.625 -0.625 -0.625c-0.2321 0 -0.4546 -0.0922 -0.6187 -0.25628 -0.1641 -0.1641 -0.2563 -0.38665 -0.2563 -0.61872v-3.25c0 -1.22663 -0.4873 -2.40301 -1.3546 -3.27037C9.40301 1.98728 8.22663 1.5 7 1.5Zm3.375 7.875c0 0.30467 0.0654 0.6026 0.1885 0.875H3.43649c0.12308 -0.2724 0.18851 -0.57033 0.18851 -0.875v-3.25c0 -0.89511 0.35558 -1.75355 0.98851 -2.38649C5.24645 3.10558 6.10489 2.75 7 2.75c0.89511 0 1.75355 0.35558 2.38649 0.98851 0.63291 0.63294 0.98851 1.49138 0.98851 2.38649v3.25ZM6 12.5c-0.41421 0 -0.75 0.3358 -0.75 0.75s0.33579 0.75 0.75 0.75h2c0.41421 0 0.75 -0.3358 0.75 -0.75s-0.33579 -0.75 -0.75 -0.75H6ZM11.2396 0.117354c-0.2804 -0.2013534 -0.6709 -0.1373022 -0.8722 0.143063 -0.2014 0.280365 -0.1373 0.670875 0.143 0.872233 0.6926 0.49741 1.2569 1.15246 1.6463 1.91105 0.3895 0.75859 0.5928 1.59895 0.5933 2.45165 0.0002 0.34518 0.2802 0.62485 0.6254 0.62465 0.3451 -0.0002 0.6248 -0.28018 0.6246 -0.62535 -0.0006 -1.05101 -0.2512 -2.0868 -0.7312 -3.02181 -0.48 -0.935 -1.1756 -1.742397 -2.0292 -2.355486Z" clip-rule="evenodd" stroke-width="1"></path></g></svg> push alert ~30 min before</span> your side is swept,
+            on your city's time, or drop it into your calendar. Works as an app from your home screen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap hero sf" id="sf">
+    <div>
+      <div class="k">The research</div>
+      <h2>Where it started: San&nbsp;Francisco<span class="dot">.</span></h2>
+      <p class="sub">San Francisco street sweeping, block by block, including the part no sign tells you:
+        <b>when tickets actually land</b>. CURB started here, and the SF map also shows permit areas, meters and loading
+        zones, from SF open data and the City's own records.</p>
+      <div class="ctas">
+        <a class="btn" href="/">Open the San Francisco map →</a>
+        <a class="btn ghost" href="#method">How the times are built</a>
       </div>
     </div>
 
-    <div class="post rise d2" role="img" aria-label="A real SF sign pole: a red street-cleaning sign reading No Parking, 9 to 11 AM, Tuesday, Street Cleaning; below it a green sign reading 2 Hour Parking, 8 AM to 6 PM, Monday through Friday, except vehicles with Area K and M permits; and a CURB plate reading: tickets land around 9:12 AM">
+    <div class="post" role="img" aria-label="A real SF sign pole: a red street-cleaning sign reading No Parking, 9 to 11 AM, Tuesday, Street Cleaning; below it a green sign reading 2 Hour Parking, 8 AM to 6 PM, Monday through Friday, except vehicles with Area K and M permits; and a CURB plate reading: tickets land around 9:12 AM">
       <div class="rail r1"></div><div class="rail r2"></div>
       <div class="sign red">
         <div class="s-no">NO PARKING</div>
@@ -352,10 +510,10 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   </section>
 
   <section class="wrap">
-    <div class="proof rise d4">
+    <div class="proof">
       <div class="k">A real block: the 200 block of Steiner St</div>
-      <h2>The sign says 9–11. <b>The tickets say 9:12.</b></h2>
-      <p class="src">278 street-cleaning citations on this block, 2024–2026: the earliest at 9:00am sharp,
+      <h2>The sign says 9 to 11. <b>The&nbsp;tickets say 9:12.</b></h2>
+      <p class="src">278 street-cleaning citations on this block, 2024 to 2026: the earliest at 9:00am sharp,
         90% written by 9:21am. The posted two-hour window is real. The risk is not evenly spread inside it.
         Counted from the city's open ticket feed by the address on each ticket, both sides of the street, Jan 2024 to Jun 2026.</p>
       <div class="bar" role="img" aria-label="Timeline of the 9 to 11 AM window. Tickets cluster between 9:00 and 9:21, with the median at 9:12 AM.">
@@ -375,37 +533,13 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     </div>
   </section>
 
-  <section class="wrap how" id="how">
-    <div class="k">How it works</div>
-    <h2>Three moves. No tickets.</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="n">01</div>
-        <div>
-          <h3>Open the map</h3>
-          <p>Every curb in SF, colored by what's coming:
-            <span class="swatches" aria-hidden="true"><i style="background:var(--green)"></i><i style="background:var(--amber)"></i><i style="background:var(--red)"></i></span>
-            <b>green</b> is clear, <b>amber</b> sweeps within a day, <b>red</b> means move it.
-            Permit zones and loading zones are one toggle away.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="n">02</div>
-        <div>
-          <h3>Tap where you parked</h3>
-          <p>Get the verdict for that exact curb side: the next sweep, the permit rules — and the
-            <b><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><g><path fill="var(--pop-red)" fill-rule="evenodd" d="M7 0c3.866 0 7 3.13401 7 7 0 3.866 -3.134 7 -7 7 -3.86599 0 -7 -3.134 -7 -7 0 -3.86599 3.13401 -7 7 -7Z" clip-rule="evenodd" stroke-width="1"></path><path fill="currentColor" fill-rule="evenodd" d="M11.1335 0.0181543c0.1736 0.0480843 0.3079 0.1858317 0.3516 0.3605897l0.4272 1.708956 1.709 0.42724c0.1747 0.04369 0.3125 0.17801 0.3606 0.3516 0.0481 0.1736 -0.001 0.35965 -0.1283 0.48702l-2 2.00001c-0.1242 0.12419 -0.3045 0.17411 -0.4749 0.13151l-1.58391 -0.39599 -2.35285 2.35285c-0.24408 0.24408 -0.6398 0.24408 -0.88388 0 -0.24408 -0.24408 -0.24408 -0.6398 0 -0.88388L8.91092 4.2052l-0.39598 -1.58392c-0.0426 -0.17039 0.00733 -0.35063 0.13152 -0.47482L10.6465 0.146458c0.1273 -0.127375 0.3134 -0.1763881 0.487 -0.1283037ZM7 0c0.34518 0 0.625 0.279822 0.625 0.625S7.34518 1.25 7 1.25C3.82436 1.25 1.25 3.82436 1.25 7c0 3.1756 2.57436 5.75 5.75 5.75 3.1756 0 5.75 -2.5744 5.75 -5.75 0 -0.34518 0.2798 -0.625 0.625 -0.625S14 6.65482 14 7c0 3.866 -3.134 7 -7 7 -3.86599 0 -7 -3.134 -7 -7 0 -3.86599 3.13401 -7 7 -7Zm-0.49213 4.04816c0.12583 0.32142 -0.03273 0.684 -0.35415 0.80983 -0.35659 0.1396 -0.67275 0.36588 -0.9199 0.65837 -0.24715 0.2925 -0.41749 0.64199 -0.49563 1.01686 -0.07813 0.37488 -0.06159 0.76332 0.04813 1.1302 0.10973 0.36687 0.30916 0.70061 0.58029 0.97104 0.27112 0.27042 0.60537 0.469 0.97253 0.57778 0.36716 0.10878 0.75564 0.12432 1.13031 0.04522 0.37468 -0.0791 0.72373 -0.25034 1.01559 -0.49824 0.29185 -0.24791 0.51732 -0.56465 0.656 -0.92159 0.125 -0.32175 0.48717 -0.48124 0.80891 -0.35623 0.32175 0.125 0.48125 0.48717 0.35625 0.80892 -0.2139 0.5506 -0.56173 1.0392 -1.01194 1.42161 -0.45021 0.38237 -0.98865 0.64657 -1.56661 0.76857s-1.17722 0.098 -1.74359 -0.0698c-0.56636 -0.1677 -1.08197 -0.47407 -1.5002 -0.89122 -0.41822 -0.41715 -0.72587 -0.93197 -0.89513 -1.4979 -0.16925 -0.56594 -0.19476 -1.16513 -0.07424 -1.74341 0.12053 -0.57827 0.3833 -1.11738 0.76454 -1.56858 0.38125 -0.45119 0.86895 -0.80024 1.419 -1.01558 0.32143 -0.12583 0.684 0.03273 0.80984 0.35415Z" clip-rule="evenodd" stroke-width="1"></path></g></svg> real ticket time</b>,
-            reconstructed from two years of SFMTA citations on that block.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="n">03</div>
-        <div>
-          <h3>Get pinged first</h3>
-          <p>One tap sets a <span class="pushpill"><svg class="ic" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><g><path fill="var(--pop-green)" d="M11 6.125c0 -1.06087 -0.4214 -2.07828 -1.17157 -2.82843C9.07828 2.54643 8.06087 2.125 7 2.125s-2.07828 0.42143 -2.82843 1.17157C3.42143 4.04672 3 5.06413 3 6.125v3.25c0 0.39782 -0.15804 0.7794 -0.43934 1.0607s-0.66284 0.4393 -1.06066 0.4393h11c-0.3978 0 -0.7794 -0.158 -1.0607 -0.4393S11 9.77282 11 9.375v-3.25Z" stroke-width="1"></path><path fill="currentColor" fill-rule="evenodd" d="M3.63265 0.260417c0.20135 0.280365 0.1373 0.670875 -0.14307 0.872233 -0.69259 0.49741 -1.25691 1.15246 -1.64633 1.91105 -0.38942 0.75859 -0.59277 1.59895 -0.59325 2.45165 -0.0002 0.34518 -0.280176 0.62485 -0.625354 0.62465C0.279468 6.1198 -0.000195384 5.83982 0 5.49465c0.000595272 -1.05101 0.251236 -2.0868 0.731219 -3.02181C1.2112 1.53784 1.90675 0.730443 2.76042 0.117354c0.28036 -0.2013534 0.67087 -0.1373022 0.87223 0.143063ZM7 1.5c-1.22663 0 -2.40301 0.48728 -3.27037 1.35463C2.86228 3.72199 2.375 4.89837 2.375 6.125v3.25c0 0.23206 -0.09219 0.45462 -0.25628 0.61872 -0.1641 0.16408 -0.38666 0.25628 -0.61872 0.25628 -0.34518 0 -0.625 0.2798 -0.625 0.625s0.27982 0.625 0.625 0.625h11c0.3452 0 0.625 -0.2798 0.625 -0.625s-0.2798 -0.625 -0.625 -0.625c-0.2321 0 -0.4546 -0.0922 -0.6187 -0.25628 -0.1641 -0.1641 -0.2563 -0.38665 -0.2563 -0.61872v-3.25c0 -1.22663 -0.4873 -2.40301 -1.3546 -3.27037C9.40301 1.98728 8.22663 1.5 7 1.5Zm3.375 7.875c0 0.30467 0.0654 0.6026 0.1885 0.875H3.43649c0.12308 -0.2724 0.18851 -0.57033 0.18851 -0.875v-3.25c0 -0.89511 0.35558 -1.75355 0.98851 -2.38649C5.24645 3.10558 6.10489 2.75 7 2.75c0.89511 0 1.75355 0.35558 2.38649 0.98851 0.63291 0.63294 0.98851 1.49138 0.98851 2.38649v3.25ZM6 12.5c-0.41421 0 -0.75 0.3358 -0.75 0.75s0.33579 0.75 0.75 0.75h2c0.41421 0 0.75 -0.3358 0.75 -0.75s-0.33579 -0.75 -0.75 -0.75H6ZM11.2396 0.117354c-0.2804 -0.2013534 -0.6709 -0.1373022 -0.8722 0.143063 -0.2014 0.280365 -0.1373 0.670875 0.143 0.872233 0.6926 0.49741 1.2569 1.15246 1.6463 1.91105 0.3895 0.75859 0.5928 1.59895 0.5933 2.45165 0.0002 0.34518 0.2802 0.62485 0.6254 0.62465 0.3451 -0.0002 0.6248 -0.28018 0.6246 -0.62535 -0.0006 -1.05101 -0.2512 -2.0868 -0.7312 -3.02181 -0.48 -0.935 -1.1756 -1.742397 -2.0292 -2.355486Z" clip-rule="evenodd" stroke-width="1"></path></g></svg> push alert ~30 min before</span> your block is swept —
-            or drop it into your calendar. Works as an app from your home screen.</p>
-        </div>
-      </div>
+  <section class="wrap sfstats">
+    <div class="k">Across the city</div>
+    <div class="stats">
+      <div class="stat"><b>2 hours</b><span>the window on a typical SF sweeping sign</span></div>
+      <div class="stat"><b>~20 min</b><span>when most of a block's tickets land</span></div>
+      <div class="stat"><b>~19 min</b><span>from the sweeper passing to the median ticket</span></div>
+      <div class="stat"><b>1.35M</b><span>GPS-located tickets read, 2024 to mid 2026</span></div>
     </div>
   </section>
 
@@ -413,17 +547,62 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <div class="k">Why this exists</div>
     <h2>I park on the street.<br>The street kept winning<span class="dot">.</span></h2>
     <p>CURB began with one orange envelope too many. I park on the street like half this city, and I was
-      done donating to the SFMTA one windshield at a time — so I pulled the city's own data and built
+      done donating to the SFMTA one windshield at a time, so I pulled the city's own data and built
       <b>the map I wished existed</b>. Now the curb talks first.</p>
-    <div class="sig">— Alejandro · parked on the Tuesday side</div>
+    <div class="sig">Alejandro · parked on the Tuesday side</div>
   </section>
 
-  <section class="wrap maker" id="cities">
-    <div class="k">More cities</div>
-    <h2>Not in San Francisco?<br>Same map, more cities<span class="dot">.</span></h2>
-    <p>CURB also maps street sweeping and parking rules in other cities, from Los Angeles and Oakland to Chicago, New York
-      and Montréal, each built on its own city's open data. <b>Same colors, same alerts</b>, and the posted sign always wins.</p>
-    <div class="ctas" style="margin-top:20px"><a class="btn" href="/cities">See every city →</a><a class="btn ghost" href="/cities#request">Request yours</a></div>
+  <section class="wrap data" id="sf-data">
+    <div class="k">San Francisco's receipts</div>
+    <h2>What the SF map runs on<span class="dot">.</span></h2>
+    <p class="dlede">San Francisco's own <b>public open data</b>, plus two public records requests: the street-cleaning
+      tickets with their GPS, and the sweepers' own GPS. Here's exactly what it runs on, and how the ticket times are rebuilt.</p>
+
+    <div class="srcs">
+      <div class="src"><div class="sh">Sweep schedule</div><p>The posted day &amp; window for every block. <a href="https://data.sf.gov/d/yhqp-riqs" rel="noopener">DataSF&nbsp;·&nbsp;<code>yhqp-riqs</code></a></p></div>
+      <div class="src"><div class="sh">Parking citations</div><p>~1.35M street-cleaning tickets (2024 to mid 2026), stamped to the minute and <b>GPS-located</b>, from SF public-records request <span class="nw">#26-5453</span>. The open feed places tickets only by the typed address. <a href="https://data.sf.gov/d/ab4h-6ztd" rel="noopener">DataSF&nbsp;·&nbsp;<code>ab4h-6ztd</code></a></p></div>
+      <div class="src"><div class="sh">Address index</div><p>The city's addressing system (EAS): pins older, address-only citations to a block (the 2024+ pull is GPS-located). <a href="https://data.sf.gov/d/3mea-di5p" rel="noopener">DataSF&nbsp;·&nbsp;<code>3mea-di5p</code></a></p></div>
+      <div class="src"><div class="sh">Permit areas</div><p>The ~30 lettered residential permit (RPP) zones. <a href="https://data.sf.gov/d/hi6h-neyh" rel="noopener">DataSF&nbsp;·&nbsp;<code>hi6h-neyh</code></a> <span>(2017 set)</span></p></div>
+      <div class="src"><div class="sh">Meters &amp; color curb</div><p>Metered streets and their commercial / passenger / red loading rules. <a href="https://data.sf.gov/d/6cqg-dxku" rel="noopener">DataSF&nbsp;·&nbsp;<code>6cqg-dxku</code></a></p></div>
+      <div class="src"><div class="sh">White school zones</div><p>The ~1,975 unmetered passenger-loading zones (627 by schools) DataSF leaves out, pulled from the city's own ArcGIS curb layer. <a href="https://sfgov.maps.arcgis.com/" rel="noopener">SFMTA Digital Curb</a></p></div>
+      <div class="src"><div class="sh">Neighborhoods</div><p>Boundaries for the per-neighborhood ticket stats. <a href="https://data.sf.gov/d/j2bu-swwd" rel="noopener">DataSF&nbsp;·&nbsp;<code>j2bu-swwd</code></a></p></div>
+    </div>
+
+    <div class="method" id="method">
+      <div class="mk">How the ticket times are built</div>
+      <h3>From a million tickets to one minute</h3>
+      <p>SFMTA logs every citation with a timestamp, but the public feed <b>places it only by the officer-typed
+        address</b>, a string like <code>0121 STEINER ST</code>. So I filed a
+        public-records request (<span class="nw">#26-5453</span>) and got <b>about 1.35 million tickets back with GPS</b>:
+        street-cleaning tickets, 2024 to mid 2026, each one located. From there it's direct:</p>
+      <ol>
+        <li>Snap each ticket's GPS to the <b>nearest street segment</b> (within ~40m), then
+          <b>check it against that block's posted schedule</b> to drop bad matches.</li>
+        <li>For every block side, take all of its street-cleaning tickets and measure
+          <b>when they actually fall</b> inside the posted window.</li>
+        <li>Across ~22,000 block-sides, the typical block's tickets land in a <b>~15-minute burst</b>, a
+          median of about <b>25 minutes</b> into the two-hour window. Citywide, ~77% are written in the first
+          45 minutes and ~90% within the first hour.</li>
+      </ol>
+      <p class="lim"><b>Said plainly:</b> the map's per-block ticket times come from GPS-located tickets, so each is matched to its
+        block directly, not guessed from a text string, and the posted sign is still the real answer. The
+        pattern shows when tickets land, not whether your block gets swept (you only see blocks that were
+        ticketed). It's rebuilt from the city's own record and predictive from history: there's no live
+        sweeper feed in SF, so nothing here is real-time. The full pipeline and the math are <a href="https://github.com/alevizio/curb" rel="noopener">open source on GitHub</a>.</p>
+      <p class="lim"><b>The sweeper's own GPS:</b> I also obtained San Francisco's actual street-sweeper
+        telematics (public-records request <span class="nw">#26-5451</span>). Where the truck's GPS lands on a block I track, it
+        confirms the story directly: the sweeper passes first, and the ticket follows a median of
+        <b>~19 minutes later</b>. The truck is ahead of the citation on about 75% of those blocks. Coverage is
+        partial and growing as the city releases more; blocks that have it show a <b>"Sweeper ~9:04a"</b> line
+        beneath the ticket time.</p>
+    </div>
+
+    <div class="k more">More on San Francisco</div>
+    <div class="srcs">
+      <div class="src"><div class="sh">Every neighborhood</div><p>Street cleaning by neighborhood, every block. <a href="/n/">SF neighborhoods</a></p></div>
+      <div class="src"><div class="sh">The ticket economy</div><p>24 million SF citations since 2008, by year, violation, hour and neighborhood. <a href="/tickets">Parking tickets</a></p></div>
+      <div class="src"><div class="sh">Sweeping holidays</div><p>Regular sweeping stops on City holidays; about 590 blocks have a posted holiday schedule. <a href="/holidays">The holiday calendar</a></p></div>
+    </div>
   </section>
 
   <section class="wrap faq" id="faq">
@@ -431,58 +610,74 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <h2>The fine print, in plain words.</h2>
     <div class="steps" style="margin-top:26px">
       <div class="qa">
-        <h3>When does street sweeping happen in San Francisco?</h3>
-        <p>Most residential blocks are swept <b>weekly or twice a month</b> in a fixed weekday window (for
-          example, Tuesday 9–11am); many commercial corridors are swept overnight. Every block has its own
-          schedule — CURB shows the exact rule for any curb when you tap it on the map.</p>
-      </div>
-      <div class="qa">
-        <h3>When do street-cleaning parking tickets actually get written?</h3>
-        <p>Usually in the <b>first 30–40 minutes</b> of the posted window, not spread across it. CURB
-          reconstructs each block's real ticket times from about 1.35 million GPS-located street-cleaning citations
-          (a public records request, 2024 to mid 2026). On a typical 9–11am block, the median ticket lands around 9:30am. The posted sign is always the source of truth.</p>
-      </div>
-      <div class="qa">
-        <h3>Can I park after the street sweeper passes?</h3>
-        <p>Yes — it's SFMTA's own rule: <b>once the street sweeper has physically swept the curbside, you
-          may park there, even if the posted sweeping hours haven't expired.</b> The flip side: during the
-          posted hours you may <b>not</b> park until the street has actually been swept — so if you're parked
-          before the sweeper arrives, you can still be ticketed. The posted sign is always the source of
-          truth. (<a href="https://www.sfmta.com/getting-around/drive-park/how-avoid-parking-tickets" rel="noopener">SFMTA: Parking is allowed after sweeping</a>.)</p>
-      </div>
-      <div class="qa">
-        <h3>What are the dashed truck routes on the map?</h3>
-        <p>An experiment — that's why the layer is marked <b>Beta</b>. San Francisco doesn't publish the
-          sweeper routes openly, so I obtained the trucks' <b>actual GPS</b> through a public-records request.
-          Where that data covers a block, the <b>"when the sweeper passes" time is the city's real telematics</b>
-          — not a guess. The dashed path order is still reconstructed from <b>two years of street-cleaning
-          citation timing</b> (DataSF) where GPS coverage is thin — START marks the end of the run ticketed
-          earliest. Never live tracking, and the posted sign on your block always wins.</p>
+        <h3>Which cities does CURB cover?</h3>
+        <p><b>28 cities</b> in the US and Canada, from San Francisco, Los Angeles and Oakland to Chicago, New York City,
+          Boston, Washington, DC, Toronto and Montréal. Each has its own map and its own page with the rule, the fine and
+          the holidays: they're all <a href="#cities">listed above</a> and pinned on <a href="/cities">the cities map</a>.</p>
       </div>
       <div class="qa">
         <h3>Is CURB free?</h3>
-        <p>Yes. CURB is <b>free, with no account, no ads, and no tracking</b> — and
+        <p>Yes, in every city. CURB is <b>free, with no account, no ads, and no tracking</b>, and
           <b>open source</b> under the MIT license: the whole app is on
-          <a href="https://github.com/alevizio/curb" rel="noopener">GitHub</a>. It runs entirely on public
-          San Francisco open data (DataSF).</p>
-      </div>
-      <div class="qa">
-        <h3>What are San Francisco's residential permit parking areas?</h3>
-        <p>About <b>30 lettered RPP areas</b> limit non-permit parking — typically to 2 hours, Monday–Friday
-          8am–6pm; permit holders are exempt. CURB maps every area's boundary and typical rule from the
-          Layers panel.</p>
-      </div>
-      <div class="qa">
-        <h3>Is CURB allowed to use this ticket data?</h3>
-        <p>Yes — it's <b>public record the city itself publishes</b>. CURB aggregates two years of SFMTA
-          citations from DataSF (the city's open-data portal) into block-level statistics. It never tracks
-          enforcement officers or live activity, and the posted sign is always the source of truth. The
-          goal is moving your car <b>before</b> sweeping — exactly what the program wants.</p>
+          <a href="https://github.com/alevizio/curb" rel="noopener">GitHub</a>. Each map runs on public data from its own city.</p>
       </div>
       <div class="qa">
         <h3>Can CURB remind me before street sweeping?</h3>
-        <p>Yes. One tap arms two pushes: a heads-up <b>the evening before</b> (~8pm) and an urgent alert <b>~30 minutes before</b> your block is swept — or add the
-          sweep to your calendar. On iPhone, install CURB to your Home Screen to receive push alerts.</p>
+        <p>Yes. Tap your curb, then <b>Sweep alerts</b>: one tap arms a heads-up <b>the evening before</b> (about 8 PM)
+          and an alert <b>about 30 minutes before</b> your side is swept, on your city's time, or add the sweep to your
+          calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, install CURB to your
+          Home Screen to receive push alerts.</p>
+      </div>
+      <div class="qa">
+        <h3>My city isn't on CURB. Can I ask for it?</h3>
+        <p>Yes. <a href="/cities#request">Name it on the cities page</a>: every request is filed in public, one per city,
+          and the cities being built now are listed there too.</p>
+      </div>
+    </div>
+
+    <div class="k qk">In San Francisco</div>
+    <div class="steps" style="margin-top:14px">
+      <div class="qa">
+        <h3>When does street sweeping happen in San Francisco?</h3>
+        <p>Most residential blocks are swept <b>weekly or twice a month</b> in a fixed weekday window (for
+          example, Tuesday 9 to 11am); many commercial corridors are swept overnight. Every block has its own
+          schedule: CURB shows the exact rule for any curb when you tap it on the map. A missed sweep is a $105 ticket.</p>
+      </div>
+      <div class="qa">
+        <h3>When do street-cleaning tickets actually get written in San Francisco?</h3>
+        <p>Usually in the <b>first 30 to 40 minutes</b> of the posted window, not spread across it. CURB
+          rebuilds each block's real ticket times from about 1.35 million GPS-located street-cleaning citations
+          (a public records request, 2024 to mid 2026). On a typical 9 to 11am block, the median ticket lands around 9:30am. The posted sign is always the source of truth.</p>
+      </div>
+      <div class="qa">
+        <h3>Can I park after the street sweeper passes in San Francisco?</h3>
+        <p>Yes, it's SFMTA's own rule: <b>once the street sweeper has physically swept the curbside, you
+          may park there, even if the posted sweeping hours haven't expired.</b> The flip side: during the
+          posted hours you may <b>not</b> park until the street has actually been swept, so if you're parked
+          before the sweeper arrives, you can still be ticketed. Other cities set their own rules. The posted sign is always the source of
+          truth. (<a href="https://www.sfmta.com/getting-around/drive-park/how-avoid-parking-tickets" rel="noopener">SFMTA: Parking is allowed after sweeping</a>.)</p>
+      </div>
+      <div class="qa">
+        <h3>What are the dashed truck routes on the San Francisco map?</h3>
+        <p>An experiment, which is why the layer is marked <b>Beta</b>. San Francisco doesn't publish the
+          sweeper routes openly, so I obtained the trucks' <b>actual GPS</b> through a public-records request.
+          Where that data covers a block, the <b>"when the sweeper passes" time is the city's real telematics</b>,
+          not a guess. The dashed path order is still reconstructed from <b>two years of street-cleaning
+          citation timing</b> (DataSF) where GPS coverage is thin: START marks the end of the run ticketed
+          earliest. Never live tracking, and the posted sign on your block always wins.</p>
+      </div>
+      <div class="qa">
+        <h3>What are San Francisco's residential permit parking areas?</h3>
+        <p>About <b>30 lettered RPP areas</b> limit non-permit parking, typically to 2 hours, Monday to Friday
+          8am to 6pm; permit holders are exempt. CURB maps every area's boundary and typical rule from the
+          Layers panel.</p>
+      </div>
+      <div class="qa">
+        <h3>Is CURB allowed to use San Francisco's ticket data?</h3>
+        <p>Yes. It's <b>public record the city itself publishes</b>. CURB aggregates two years of SFMTA
+          citations from DataSF (the city's open-data portal) into block-level statistics. It never tracks
+          enforcement officers or live activity, and the posted sign is always the source of truth. The
+          goal is moving your car <b>before</b> sweeping, exactly what the program wants.</p>
       </div>
     </div>
   </section>
@@ -490,62 +685,33 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
   <section class="wrap data" id="data">
     <div class="k">The receipts</div>
     <h2>No black box<span class="dot">.</span></h2>
-    <p class="dlede">CURB invents nothing. Every line, time and color is computed from San Francisco's own
-      <b>public open data</b> — mostly precomputed into static files the map reads instantly, none of it
-      live tracking. Here's exactly what it runs on, and how the ticket times are rebuilt.</p>
-
-    <div class="srcs">
-      <div class="src"><div class="sh">Sweep schedule</div><p>The posted day &amp; window for every block. <a href="https://data.sf.gov/d/yhqp-riqs" rel="noopener">DataSF · <code>yhqp-riqs</code></a></p></div>
-      <div class="src"><div class="sh">Parking citations</div><p>~1.35M street-cleaning tickets (2024–mid-2026), stamped to the minute and <b>GPS-located</b>, from SF public-records request #26-5453. The open feed places tickets only by the typed address. <a href="https://data.sf.gov/d/ab4h-6ztd" rel="noopener">DataSF · <code>ab4h-6ztd</code></a></p></div>
-      <div class="src"><div class="sh">Address index</div><p>The city's addressing system (EAS) — pins older, address-only citations to a block (the 2024+ pull is GPS-located). <a href="https://data.sf.gov/d/3mea-di5p" rel="noopener">DataSF · <code>3mea-di5p</code></a></p></div>
-      <div class="src"><div class="sh">Permit areas</div><p>The ~30 lettered residential permit (RPP) zones. <a href="https://data.sf.gov/d/hi6h-neyh" rel="noopener">DataSF · <code>hi6h-neyh</code></a> <span>(2017 set)</span></p></div>
-      <div class="src"><div class="sh">Meters &amp; color curb</div><p>Metered streets and their commercial / passenger / red loading rules. <a href="https://data.sf.gov/d/6cqg-dxku" rel="noopener">DataSF · <code>6cqg-dxku</code></a></p></div>
-      <div class="src"><div class="sh">White school zones</div><p>The ~1,975 unmetered passenger-loading zones (627 by schools) DataSF leaves out — pulled from the city's own ArcGIS curb layer. <a href="https://sfgov.maps.arcgis.com/" rel="noopener">SFMTA Digital Curb</a></p></div>
-      <div class="src"><div class="sh">Neighborhoods</div><p>Boundaries for the per-neighborhood ticket stats. <a href="https://data.sf.gov/d/j2bu-swwd" rel="noopener">DataSF · <code>j2bu-swwd</code></a></p></div>
-    </div>
-
-    <div class="method">
-      <div class="mk">How the ticket times are built</div>
-      <h3>From a million tickets to one minute</h3>
-      <p>SFMTA logs every citation with a timestamp, but the public feed <b>places it only by the officer-typed
-        address</b>, a string like <code>0121 STEINER ST</code>. So I filed a
-        public-records request (#26-5453) and got <b>about 1.35 million tickets back with GPS</b>:
-        street-cleaning tickets, 2024 to mid-2026, each one located. From there it's direct:</p>
-      <ol>
-        <li>Snap each ticket's GPS to the <b>nearest street segment</b> (within ~40m), then
-          <b>check it against that block's posted schedule</b> to drop bad matches.</li>
-        <li>For every block side, take all of its street-cleaning tickets and measure
-          <b>when they actually fall</b> inside the posted window.</li>
-        <li>Across ~22,000 block-sides, the typical block's tickets land in a <b>~15-minute burst</b> — a
-          median of about <b>25 minutes</b> into the two-hour window. Citywide, ~77% are written in the first
-          45 minutes and ~90% within the first hour.</li>
-      </ol>
-      <p class="lim"><b>Said plainly:</b> the map's per-block ticket times come from GPS-located tickets, so each is matched to its
-        block directly, not guessed from a text string — and the posted sign is still the real answer. The
-        pattern shows when tickets land, not whether your block gets swept (you only see blocks that were
-        ticketed). It's rebuilt from the city's own record and predictive from history — there's no live
-        sweeper feed in SF, so nothing here is real-time. The full pipeline and the math are <a href="https://github.com/alevizio/curb" rel="noopener">open source on GitHub</a>.</p>
-      <p class="lim"><b>New — the sweeper's own GPS:</b> I also obtained San Francisco's actual street-sweeper
-        telematics (public-records request #26-5451). Where the truck's GPS lands on a block I track, it
-        confirms the story directly: the sweeper passes first, and the ticket follows a median of
-        <b>~19 minutes later</b> — the truck is ahead of the citation on about 75% of those blocks. Coverage is
-        partial and growing as the city releases more; blocks that have it show a <b>"Sweeper ~9:04a"</b> line
-        beneath the ticket time.</p>
+    <p class="dlede">CURB invents nothing. Every line, time and color is computed from what each city publishes:
+      <b>its schedule, sign inventory or parking code, and its street map</b>, and in some cities its own tickets, to check
+      which side is which. Mostly precomputed into static files the map reads instantly, none of it live tracking. Every
+      city's sources and licenses are listed under it on <a href="/cities#list">the cities page</a> and at the end of its
+      own page; San Francisco's are <a href="#sf-data">above</a>, with how its ticket times are rebuilt.</p>
+    <div class="oscard" id="opensource">
+      <span class="who">Open source</span>
+      <p>CURB is <b>free and MIT-licensed</b>: the whole app is on GitHub, built on each city's public data. Spot a wrong sweep time or a bug? Open an issue and I'll fix it.</p>
+      <div class="os-cta">
+        <a class="btn" href="https://github.com/alevizio/curb" rel="noopener">View on GitHub →</a>
+        <a class="btn ghost" href="https://github.com/alevizio/curb/issues" rel="noopener">Report a bug</a>
+      </div>
     </div>
   </section>
 
   <section class="wrap press" id="press">
     <div class="k">In the news</div>
     <h2>The paper trail<span class="dot">.</span></h2>
-    <p class="lede">Coverage of CURB — and the broader thread reporters keep pulling, <b>SFMTA's own
-      citation records</b>:</p>
+    <p class="lede">Coverage of CURB so far comes from San Francisco, where it started, along with the thread reporters
+      there keep pulling: <b>SFMTA's own citation records</b>.</p>
     <div class="presslist">
       <a class="pressrow" href="https://www.sfgate.com/local/article/sf-street-sweeping-app-22317534.php" rel="noopener">
         <img class="plogo" src="/icons/press/sfgate.png" alt="" width="46" height="46" loading="lazy">
         <div class="pbody">
           <span class="o">SFGate · June 24, 2026 <span class="ptag">Features CURB</span></span>
           <b>The SF app that maps when street-sweeping tickets actually land</b>
-          <p>A feature on CURB and the records-based finding behind it — SFMTA confirmed it hasn't objected to the app's use of public data.</p>
+          <p>A feature on CURB and the records-based finding behind it. SFMTA confirmed it hasn't objected to the app's use of public data.</p>
         </div>
       </a>
       <a class="pressrow" href="https://thedissentsf.com/article/after-2-000-in-sweeping-tickets-a-haight-developer-read-the-city-s-own-data" rel="noopener">
@@ -553,7 +719,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
         <div class="pbody">
           <span class="o">The Dissent SF · June 24, 2026 · Casey Wong <span class="ptag">Features CURB</span></span>
           <b>After $2,000 in sweeping tickets, a Haight developer read the city's own data</b>
-          <p>How CURB started — one too many tickets, then a deep read of SF's public citation records.</p>
+          <p>How CURB started: one too many tickets, then a deep read of SF's public citation records.</p>
         </div>
       </a>
       <a class="pressrow" href="https://sfstandard.com/2026/06/11/mapped-sf-parking-tickets-have-surged-since-pandemic/" rel="noopener">
@@ -561,7 +727,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
         <div class="pbody">
           <span class="o">The SF Standard · June 11, 2026</span>
           <b>Mapped: Where SF parking tickets have surged most since the pandemic</b>
-          <p>Neighborhood by neighborhood, the post-pandemic enforcement comeback — Mission Bay leads, the Ingleside is the rare place tickets fell.</p>
+          <p>Neighborhood by neighborhood, the post-pandemic enforcement comeback: Mission Bay leads, the Ingleside is the rare place tickets fell.</p>
         </div>
       </a>
       <a class="pressrow" href="https://sfstandard.com/2026/06/10/san-francisco-parking-tickets/" rel="noopener">
@@ -569,7 +735,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
         <div class="pbody">
           <span class="o">The SF Standard · June 10, 2026</span>
           <b>SF parking tickets are back with a vengeance</b>
-          <p>Citations are back at pre-pandemic levels — and enforcement is shifting into nights and Saturdays.</p>
+          <p>Citations are back at pre-pandemic levels, and enforcement is shifting into nights and Saturdays.</p>
         </div>
       </a>
       <a class="pressrow" href="https://www.sfexaminer.com/news/the-city/heres-san-francisco-californias-most-given-parking-ticket/article_686ed228-b877-11ed-9fa5-f743086e695c.html" rel="noopener">
@@ -577,7 +743,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
         <div class="pbody">
           <span class="o">SF Examiner · 2023</span>
           <b>California's most issued parking ticket is right at home in SF</b>
-          <p>Street sweeping is the city's number-one ticket — half a million a year, more than Los Angeles writes.</p>
+          <p>Street sweeping is the city's number-one ticket: half a million a year, more than Los Angeles writes.</p>
         </div>
       </a>
       <a class="pressrow" href="https://sfstandard.com/2025/05/14/parking-crackdown-enraging-to-some-too-soft-for-others/" rel="noopener">
@@ -585,7 +751,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
         <div class="pbody">
           <span class="o">The SF Standard · May 14, 2025</span>
           <b>SF's parking battles heat up</b>
-          <p>A fully staffed enforcement push, district by district — and the old "no ticket once the sweeper has passed" grace quietly eroding.</p>
+          <p>A fully staffed enforcement push, district by district, and the old "no ticket once the sweeper has passed" grace quietly eroding.</p>
         </div>
       </a>
       <a class="pressrow" href="https://missionlocal.org/2025/09/want-to-avoid-s-f-parking-cops-a-23-year-olds-app-can-help/" rel="noopener">
@@ -593,7 +759,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
         <div class="pbody">
           <span class="o">Mission Local · September 2025</span>
           <b>SF pulls the plug on an app tracking parking cops</b>
-          <p>A live citation tracker drew 50,000 visitors in a day before the city cut its data feed — the appetite for this information is real.</p>
+          <p>A live citation tracker drew 50,000 visitors in a day before the city cut its data feed. The appetite for this information is real.</p>
         </div>
       </a>
     </div>
@@ -606,23 +772,13 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
         <span class="who">The human behind it</span>
         <b class="nm">Alejandro</b>
         <p>Product designer who codes. By day he builds design systems and interfaces; by night he turns
-          whatever annoys him into small tools — this one started at a windshield on Valencia. CURB is
+          whatever annoys him into small tools. This one started at a windshield on Valencia. CURB is
           designed, built and street-parked in San Francisco.
           Find him on <a href="https://github.com/alevizio" rel="noopener">GitHub</a>.</p>
       </div>
     </div>
   </section>
 
-  <section class="wrap" id="opensource">
-    <div class="oscard">
-      <span class="who">Open source</span>
-      <p>CURB is <b>free and MIT-licensed</b> — the whole app is on GitHub, built on public DataSF data. Spot a wrong sweep time or a bug? Open an issue and I'll fix it.</p>
-      <div class="os-cta">
-        <a class="btn" href="https://github.com/alevizio/curb" rel="noopener">View on GitHub →</a>
-        <a class="btn ghost" href="https://github.com/alevizio/curb/issues" rel="noopener">Report a bug</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <!-- footer injected by /site.js -->
