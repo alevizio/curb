@@ -735,6 +735,13 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .loadpop .lp-h{font-family:'Anton',sans-serif;font-size:15px;text-transform:uppercase;line-height:1;margin-bottom:4px}
   .loadpop .lp-m{font-size:12.5px;font-weight:700}
   .loadpop .lp-s{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-top:2px}
+  /* a numbered city pin's list (drawCityPins), like the /cities page's */
+  .leaflet-popup.cpop .leaflet-popup-content-wrapper{background:var(--paper);border:2.5px solid var(--ink);border-radius:13px;box-shadow:4px 4px 0 var(--ink);color:var(--ink);padding:0}
+  .leaflet-popup.cpop .leaflet-popup-tip{background:var(--paper);border:2.5px solid var(--ink)}
+  .leaflet-popup.cpop .leaflet-popup-content{margin:6px;min-width:190px;font-family:'Hanken Grotesk',sans-serif}
+  .cpop ul{list-style:none;margin:0;padding:0}
+  .cpop a{display:flex;align-items:center;min-height:44px;padding:6px 10px;border-radius:8px;font-weight:800;font-size:15px;color:var(--ink);text-decoration:none}
+  .cpop a:hover,.cpop a:focus-visible{background:rgba(23,21,15,.08)}
 
   /* ---- Desktop: dock the sheet as a floating card, constrain the search cluster ---- */
   @media (min-width:768px){
@@ -3328,6 +3335,9 @@ function placeFix(p,quiet){
     // inside another map's bounds (a public city, or San Francisco from a city's page): offer that map
     const there=acc>CITY_FIX_MAX?null:mapAt(c.latitude,c.longitude,CITY);
     if(there)toastLink("You're outside "+CITY_NAME[CITY]+", in "+there.name+".",there.path,'Open the '+there.name+' map');
+    // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
+    // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
+    else if(!mapAt(c.latitude,c.longitude))toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it");
     else toast("You're outside San Jose, and this map only covers San Jose. Search a street or tap a curb.");
     return;
   }
@@ -3512,11 +3522,11 @@ if(CAN_HOVER){
 
 /* ---------- the other maps, zoomed out (owner, 2026-10-20) ---------- */
 // Zoomed out past the city (the maps aren't bounded), a pin for every other map in CITY_MAPS; a tap opens it, and pins
-// closer than a thumb merge into a numbered one that zooms in on them. Under them, from zoom 7 out, Natural Earth's
-// outlines (basemap/north-america.json, scripts/cities/hub-map.mjs, loaded the first time), so the pins sit on a map: a
-// city's own basemap only covers its streets.
-const PIN_ZOOM=9, OUTLINE_ZOOM=7, PIN_GAP=34;
-let pinLayer=null, outlines=null, outlinesP=null;
+// closer than a thumb merge into a numbered one that lists them (a tap zoomed in on them, past the outlines, onto an empty
+// map: owner, 2026-11-30). Under them, at every zoom with pins, Natural Earth's outlines (basemap/north-america.json,
+// scripts/cities/hub-map.mjs, loaded the first time), so the pins sit on a map: a city's own basemap only covers its streets.
+const PIN_ZOOM=9, OUTLINE_ZOOM=PIN_ZOOM, PIN_GAP=34;
+let pinLayer=null, outlines=null, outlinesP=null, cityPop=null;
 map.createPane('outlines').style.zIndex=250;  // over the basemap (200), under the curbs (400)
 map.getPane('outlines').style.pointerEvents='none';
 function drawOutlines(){
@@ -3535,7 +3545,7 @@ function drawOutlines(){
 }
 function drawCityPins(){
   if(pinLayer){map.removeLayer(pinLayer);pinLayer=null;}
-  if(EMBED||map.getZoom()>PIN_ZOOM)return;
+  if(EMBED||map.getZoom()>PIN_ZOOM){ if(cityPop)map.closePopup(cityPop); return; }
   const groups=[];
   for(const m of CITY_MAPS){
     if(m.id===CITY)continue;
@@ -3551,8 +3561,16 @@ function drawCityPins(){
     const at=one?m.center:L.latLngBounds(g.list.map(x=>x.center)).getCenter();
     const mk=L.marker(at,{keyboard:true,title:one?'Open the '+m.name+' map':g.list.map(x=>x.name).join(', '),
       icon:L.divIcon({className:'cpin'+(shown?'':' nolbl'),html:(one?'<i></i>':'<b>'+g.list.length+'</b>')+'<span>'+esc(label)+'</span>',iconSize:[one?16:26,one?16:26],iconAnchor:[one?8:13,one?8:13]})});
-    return mk.on('click',()=>{ if(one){track('city_pin');location.assign(m.path);}
-      else map.flyToBounds(L.latLngBounds(g.list.map(x=>x.center)).pad(.5),{maxZoom:PIN_ZOOM,duration:.6}); });
+    return mk.on('click',()=>{
+      if(one){track('city_pin');location.assign(m.path);return;}
+      const ul=document.createElement('ul');
+      g.list.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(x=>{
+        const link=ul.appendChild(document.createElement('li')).appendChild(document.createElement('a'));
+        link.href=x.path; link.textContent=x.name; link.onclick=()=>track('city_pin');
+      });
+      cityPop=L.popup({className:'cpop',closeButton:false,offset:[0,-8],autoPanPaddingTopLeft:[16,110],autoPanPaddingBottomRight:[16,120]})
+        .setLatLng(at).setContent(ul).openOn(map);
+    });
   })).addTo(map);
 }
 map.on('zoomend',()=>{drawOutlines();drawCityPins();});

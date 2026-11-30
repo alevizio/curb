@@ -135,6 +135,15 @@ try {
   check(/You're outside San Francisco, in Oakland\./.test(loc.t) && loc.a === '/oakland' && loc.path === '/', `locate in Oakland offers its map ("${loc.t}" → ${loc.a})`);
   await v.ctx.close();
 
+  // the locate button where CURB has no map (Miami): the toast asks for the city, never "search a street"
+  v = await visit({ at: 'miami', seen: true });
+  await v.p.evaluate(() => { localStorage.setItem('curbCityAsk', '1'); });
+  await v.p.click('#locate');
+  await v.p.waitForFunction(() => /your city yet/.test(document.getElementById('toast')?.textContent || ''), { timeout: 20000, polling: 250 }).catch(() => {});
+  const away = await v.p.evaluate(() => ({ t: document.getElementById('toast').textContent, a: document.querySelector('#toast a')?.getAttribute('href') }));
+  check(/^CURB isn't in your city yet\./.test(away.t) && away.a === '/cities#request', `locate outside every map asks for the city ("${away.t}" → ${away.a})`);
+  await v.ctx.close();
+
   // the zoomed out view: a pin per other map, and a tap on one opens it
   v = await visit({ at: 'sf', seen: true });
   await v.p.evaluate(() => map.setView([40.2, -95], 4, { animate: false }));
