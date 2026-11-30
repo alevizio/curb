@@ -1,6 +1,6 @@
 # CURB, curb.guide
 
-> Free, open source (MIT) street sweeping and parking maps for 28 cities in the US and Canada. Every curb side is
+> Free, open source (MIT) street sweeping and parking maps for 33 cities in the US and Canada. Every curb side is
 > colored by its next street sweep (or the city's other towable or ticketed rule, like alternate side or winter night
 > parking), with free alerts the evening before and 30 minutes before. No account, no ads. Each map is built from the
 > schedule its city publishes. The posted street sign always has the final word.
@@ -17,11 +17,14 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Berkeley, California](https://curb.guide/berkeley): street sweeping, $73 ticket. Rules in plain words: https://curb.guide/berkeley/about. Rules as JSON: https://curb.guide/data/berkeley/city.json
 - [Chicago, Illinois](https://curb.guide/chicago): street sweeping, $60 ticket, tow on some streets. Rules in plain words: https://curb.guide/chicago/about. Rules as JSON: https://curb.guide/data/chicago/city.json
 - [Denver, Colorado](https://curb.guide/denver): street sweeping, $50 ticket, tow on some streets. Rules in plain words: https://curb.guide/denver/about. Rules as JSON: https://curb.guide/data/denver/city.json
+- [Everett, Massachusetts](https://curb.guide/everett): street sweeping, $25 ticket, tow. Rules in plain words: https://curb.guide/everett/about. Rules as JSON: https://curb.guide/data/everett/city.json
 - [Glendale, California](https://curb.guide/glendale): street sweeping. Rules in plain words: https://curb.guide/glendale/about. Rules as JSON: https://curb.guide/data/glendale/city.json
+- [Grand Rapids, Michigan](https://curb.guide/grand-rapids): odd/even parking, $20 ticket, tow on some streets. Rules in plain words: https://curb.guide/grand-rapids/about. Rules as JSON: https://curb.guide/data/grand-rapids/city.json
 - [Hoboken, New Jersey](https://curb.guide/hoboken): alternate side parking, $50 ticket, tow on some streets. Rules in plain words: https://curb.guide/hoboken/about. Rules as JSON: https://curb.guide/data/hoboken/city.json
 - [Lodi, New Jersey](https://curb.guide/lodi): street sweeping, up to $50 ticket. Rules in plain words: https://curb.guide/lodi/about. Rules as JSON: https://curb.guide/data/lodi/city.json
 - [Los Angeles, California](https://curb.guide/los-angeles): street sweeping, $73 ticket. Rules in plain words: https://curb.guide/los-angeles/about. Rules as JSON: https://curb.guide/data/los-angeles/city.json
 - [Madison, Wisconsin](https://curb.guide/madison): street sweeping, $35 ticket, tow on some streets. Rules in plain words: https://curb.guide/madison/about. Rules as JSON: https://curb.guide/data/madison/city.json
+- [Malden, Massachusetts](https://curb.guide/malden): street sweeping, $25 ticket, tow on some streets. Rules in plain words: https://curb.guide/malden/about. Rules as JSON: https://curb.guide/data/malden/city.json
 - [Milwaukee, Wisconsin](https://curb.guide/milwaukee): night parking, $30 ticket, tow on some streets. Rules in plain words: https://curb.guide/milwaukee/about. Rules as JSON: https://curb.guide/data/milwaukee/city.json
 - [Montréal, Quebec](https://curb.guide/montreal): street cleaning, tow on some streets. Rules in plain words: https://curb.guide/montreal/about. Rules as JSON: https://curb.guide/data/montreal/city.json
 - [New York City, New York](https://curb.guide/new-york): alternate side parking, $65 ticket. Rules in plain words: https://curb.guide/new-york/about. Rules as JSON: https://curb.guide/data/new-york/city.json
@@ -35,6 +38,8 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Saint Paul, Minnesota](https://curb.guide/saint-paul): street sweeping, tow. Rules in plain words: https://curb.guide/saint-paul/about. Rules as JSON: https://curb.guide/data/saint-paul/city.json
 - [San Diego, California](https://curb.guide/san-diego): street sweeping, $83.50 ticket. Rules in plain words: https://curb.guide/san-diego/about. Rules as JSON: https://curb.guide/data/san-diego/city.json
 - [San Jose, California](https://curb.guide/san-jose): street sweeping, $65 ticket. Rules in plain words: https://curb.guide/san-jose/about. Rules as JSON: https://curb.guide/data/san-jose/city.json
+- [Santa Ana, California](https://curb.guide/santa-ana): street sweeping. Rules in plain words: https://curb.guide/santa-ana/about. Rules as JSON: https://curb.guide/data/santa-ana/city.json
+- [Santa Barbara, California](https://curb.guide/santa-barbara): street sweeping. Rules in plain words: https://curb.guide/santa-barbara/about. Rules as JSON: https://curb.guide/data/santa-barbara/city.json
 - [Santa Monica, California](https://curb.guide/santa-monica): street sweeping, $73 ticket. Rules in plain words: https://curb.guide/santa-monica/about. Rules as JSON: https://curb.guide/data/santa-monica/city.json
 - [Somerville, Massachusetts](https://curb.guide/somerville): street sweeping, $50 ticket, tow. Rules in plain words: https://curb.guide/somerville/about. Rules as JSON: https://curb.guide/data/somerville/city.json
 - [Toronto, Ontario](https://curb.guide/toronto): winter parking, $50 ticket, tow on some streets. Rules in plain words: https://curb.guide/toronto/about. Rules as JSON: https://curb.guide/data/toronto/city.json

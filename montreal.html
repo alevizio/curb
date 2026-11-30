@@ -946,7 +946,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>28 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>33 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1041,7 +1041,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">28 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">33 cities</b>.</p>
   <p>You're on Montréal's map. Each side of the street has its own street cleaning time on the signs: no parking for a few hours, usually one day a week, from April 1 to December 1 in most boroughs. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1112,7 +1112,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=8"></script>
 <script>window.CURB_CITY="montreal";</script>
-<script src="/lib/city-configs.js?v=f919f07d"></script>
+<script src="/lib/city-configs.js?v=aa85bcaa"></script>
 <script src="/lib/city.js?v=e7874488"></script>
 <script src="/lib/i18n-fr.js?v=c60a3d93"></script>
 <script>window.CURB_FR&&CURB_FR.startI18n([["Each side of the street has its own street cleaning time on the signs: no parking for a few hours, usually one day a week, from April 1 to December 1 in most boroughs.","Chaque côté de la rue a son heure de nettoyage sur les panneaux : quelques heures sans stationnement, souvent un jour par semaine, du 1er avril au 1er décembre dans la plupart des arrondissements."],[" Tap where you parked for the rules."," Touchez la bordure où vous êtes stationné pour voir les règles."],["You're on Montréal's map.","Vous êtes sur la carte de Montréal."],["Montréal neighborhoods","Les arrondissements de Montréal"],[" Built on the City's open data."," Fait avec les données ouvertes de la Ville."],["Signs give exact dates, April 1 to December 1 in most boroughs; the map moves each date to the nearest first of a month (December 1 is left out, March 15 starts March 1, November 15 ends October 31). Also on holidays. A ticket, sometimes a tow.","Les panneaux donnent les dates exactes, du 1er avril au 1er décembre dans la plupart des arrondissements; la carte ramène chaque date au premier du mois le plus proche (le 1er décembre est omis, le 15 mars commence le 1er mars, le 15 novembre finit le 31 octobre). Aussi les jours fériés. Une contravention, parfois le remorquage."],["Read sign by sign from the City of Montréal's parking sign inventory (Signalisation, updated daily, CC BY 4.0): each street cleaning sign goes on the nearest street side of the City's Géobase within 15 m, and a side shows every rule its signs post. The inventory is thin in Lachine, Saint-Laurent, Montréal-Nord and Saint-Léonard and nearly empty in LaSalle and Verdun; Pierrefonds-Roxboro and L'Île-Bizard–Sainte-Geneviève have no street cleaning. The sign on the street wins.","Lu panneau par panneau dans l'inventaire de la signalisation de stationnement de la Ville de Montréal (Signalisation, mis à jour chaque jour, CC BY 4.0) : chaque panneau de nettoyage est placé sur le côté de rue le plus proche de la Géobase, à moins de 15 m, et un côté montre toutes les règles de ses panneaux. L'inventaire est mince à Lachine, Saint-Laurent, Montréal-Nord et Saint-Léonard, et presque vide à LaSalle et à Verdun; Pierrefonds-Roxboro et L'Île-Bizard–Sainte-Geneviève n'ont pas de nettoyage. Le panneau sur la rue a toujours raison."]]);</script>
@@ -3237,15 +3237,20 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"riverside","name":"Riverside","region":"California","path":"/riverside","center":[33.961,-117.3915],"bounds":[[33.8676,-117.5284],[34.0237,-117.2738]]},
 {"id":"boston","name":"Boston","region":"Massachusetts","path":"/boston","center":[42.355,-71.0656],"bounds":[[42.24,-71.18],[42.4,-70.99]]},
 {"id":"saint-paul","name":"Saint Paul","region":"Minnesota","path":"/saint-paul","center":[44.9395,-93.146],"bounds":[[44.8858,-93.2128],[44.997,-92.9994]]},
+{"id":"santa-ana","name":"Santa Ana","region":"California","path":"/santa-ana","center":[33.7395,-117.8605],"bounds":[[33.6922,-117.946],[33.7806,-117.829]]},
 {"id":"pittsburgh","name":"Pittsburgh","region":"Pennsylvania","path":"/pittsburgh","center":[40.462,-79.948],"bounds":[[40.3717,-80.0794],[40.4983,-79.8741]]},
 {"id":"san-diego","name":"San Diego","region":"California","path":"/san-diego","center":[32.7172,-117.16],"bounds":[[32.5438,-117.2815],[33.0529,-116.9278]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},
 {"id":"san-jose","name":"San Jose","region":"California","path":"/san-jose","center":[37.3455,-121.8332],"bounds":[[37.2414,-122.0174],[37.4358,-121.7889]]},
+{"id":"santa-barbara","name":"Santa Barbara","region":"California","path":"/santa-barbara","center":[34.4279,-119.6849],"bounds":[[34.394,-119.7651],[34.4573,-119.6379]]},
 {"id":"washington-dc","name":"Washington, DC","region":"District of Columbia","path":"/washington-dc","center":[38.918,-77.025],"bounds":[[38.7932,-77.1166],[38.9953,-76.9095]]},
 {"id":"somerville","name":"Somerville","region":"Massachusetts","path":"/somerville","center":[42.3876,-71.0995],"bounds":[[42.3733,-71.1346],[42.4174,-71.0776]]},
+{"id":"malden","name":"Malden","region":"Massachusetts","path":"/malden","center":[42.4265,-71.066],"bounds":[[42.4131,-71.0894],[42.4444,-71.0215]]},
 {"id":"santa-monica","name":"Santa Monica","region":"California","path":"/santa-monica","center":[34.011,-118.4654],"bounds":[[33.9958,-118.5172],[34.0519,-118.4468]]},
 {"id":"glendale","name":"Glendale","region":"California","path":"/glendale","center":[34.1469,-118.2469],"bounds":[[34.1173,-118.3065],[34.2234,-118.2261]]},
+{"id":"grand-rapids","name":"Grand Rapids","region":"Michigan","path":"/grand-rapids","center":[42.974,-85.688],"bounds":[[42.8837,-85.7517],[43.029,-85.5687]]},
 {"id":"berkeley","name":"Berkeley","region":"California","path":"/berkeley","center":[37.8765,-122.29],"bounds":[[37.8463,-122.3198],[37.9049,-122.2346]]},
+{"id":"everett","name":"Everett","region":"Massachusetts","path":"/everett","center":[42.4084,-71.0537],"bounds":[[42.3942,-71.071],[42.4236,-71.0291]]},
 {"id":"norfolk","name":"Norfolk","region":"Virginia","path":"/norfolk","center":[36.8802,-76.2884],"bounds":[[36.8209,-76.3294],[36.9692,-76.1771]]},
 {"id":"sacramento","name":"Sacramento","region":"California","path":"/sacramento","center":[38.5785,-121.4688],"bounds":[[38.438,-121.5608],[38.6856,-121.3629]]},
 {"id":"lodi","name":"Lodi","region":"New Jersey","path":"/lodi","center":[40.8779,-74.0834],"bounds":[[40.8584,-74.1026],[40.8974,-74.0641]]},

@@ -1,7 +1,7 @@
 {
-  "name": "CURB Grand Rapids (preview)",
+  "name": "CURB Grand Rapids",
   "short_name": "CURB Grand R",
-  "description": "Grand Rapids odd/even parking, block by block. A preview on the City's open data.",
+  "description": "Grand Rapids odd/even parking, block by block, from the City's open data.",
   "start_url": "/grand-rapids",
   "scope": "/",
   "display": "standalone",

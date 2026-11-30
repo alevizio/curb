@@ -1,7 +1,7 @@
 {
-  "name": "CURB Santa Ana (preview)",
+  "name": "CURB Santa Ana",
   "short_name": "CURB Santa A",
-  "description": "Santa Ana street sweeping, block by block. A preview on the City's open data.",
+  "description": "Santa Ana street sweeping, block by block, from the City's open data.",
   "start_url": "/santa-ana",
   "scope": "/",
   "display": "standalone",

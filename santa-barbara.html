@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Santa Barbara Street Cleaning Map (preview) | CURB</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Santa Barbara street sweeping, block by block: every swept curb colored by its next sweep, from the City's open data. A CURB preview.">
+<title>Santa Barbara Street Sweeping Map: Schedules by Block | CURB</title>
+<meta name="description" content="Santa Barbara street sweeping, block by block: every curb colored by its next sweep. Free, with alerts, from the City's open data.">
 <link rel="canonical" href="https://curb.guide/santa-barbara">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Santa Barbara","url":"https://curb.guide/santa-barbara","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"description":"Santa Barbara street sweeping, block by block: every curb colored by its next sweep. Free, with alerts, from the City's open data.","image":"https://curb.guide/og-santa-barbara.png?v=1","areaServed":{"@type":"City","name":"Santa Barbara, California"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+</script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -900,7 +902,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<h1 class="srh">Santa Barbara street cleaning map: sweeping schedules by block (a CURB preview)</h1>
+<h1 class="srh">Santa Barbara street sweeping map: the next sweep on every block, with alerts</h1>
 <main id="map" aria-label="Santa Barbara parking map"></main>
 
 <div class="top">
@@ -940,13 +942,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>28 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>33 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
           <span class="im-tx"><b>About CURB</b><small>What it does &amp; data sources</small></span>
         </a>
         <div class="im-sec" role="presentation">Santa Barbara</div>
+        <a class="im-item" href="/santa-barbara/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How street sweeping works in Santa Barbara</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Street cleaning by Santa Barbara neighborhood</small></span>
@@ -1031,17 +1037,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">28 cities</b>.</p>
-  <p>You're on Santa Barbara's map, <b>a preview</b>. Street sweeping by posted signs: no parking on the days and hours on the sign, weekly or on set weeks of the month; on many streets the two sides have different days. Tap where you parked for the rules.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">33 cities</b>.</p>
+  <p>You're on Santa Barbara's map. Street sweeping by posted signs: no parking on the days and hours on the sign, weekly or on set weeks of the month; on many streets the two sides have different days. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
-  <a class="wabout" href="/about">How it works →</a>
+  <a class="wabout" href="/santa-barbara/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Santa Barbara neighborhoods</summary><ul><li><a href="/santa-barbara?bbox=-119.7322,34.4029,-119.7015,34.4121" data-bbox="-119.7322,34.4029,-119.7015,34.4121">Alta Mesa</a></li><li><a href="/santa-barbara?bbox=-119.7412,34.4049,-119.7256,34.4238" data-bbox="-119.7412,34.4049,-119.7256,34.4238">Bel Air</a></li><li><a href="/santa-barbara?bbox=-119.7561,34.4049,-119.7393,34.4181" data-bbox="-119.7561,34.4049,-119.7393,34.4181">Campanil</a></li><li><a href="/santa-barbara?bbox=-119.7093,34.4165,-119.6958,34.4264" data-bbox="-119.7093,34.4165,-119.6958,34.4264">Downtown</a></li><li><a href="/santa-barbara?bbox=-119.6894,34.4143,-119.6547,34.4226" data-bbox="-119.6894,34.4143,-119.6547,34.4226">East Beach</a></li><li><a href="/santa-barbara?bbox=-119.7227,34.3960,-119.7021,34.4049" data-bbox="-119.7227,34.3960,-119.7021,34.4049">East Mesa</a></li><li><a href="/santa-barbara?bbox=-119.7342,34.4396,-119.7196,34.4493" data-bbox="-119.7342,34.4396,-119.7196,34.4493">East San Roque</a></li><li><a href="/santa-barbara?bbox=-119.6899,34.4201,-119.6613,34.4334" data-bbox="-119.6899,34.4201,-119.6613,34.4334">Eastside</a></li><li><a href="/santa-barbara?bbox=-119.7555,34.4181,-119.7351,34.4327" data-bbox="-119.7555,34.4181,-119.7351,34.4327">Hidden Valley</a></li><li><a href="/santa-barbara?bbox=-119.7422,34.4362,-119.7366,34.4398" data-bbox="-119.7422,34.4362,-119.7366,34.4398">Hitchcock</a></li><li><a href="/santa-barbara?bbox=-119.7631,34.4417,-119.7443,34.4553" data-bbox="-119.7631,34.4417,-119.7443,34.4553">Hope</a></li><li><a href="/santa-barbara?bbox=-119.7036,34.4199,-119.6866,34.4319" data-bbox="-119.7036,34.4199,-119.6866,34.4319">Laguna</a></li><li><a href="/santa-barbara?bbox=-119.6934,34.4177,-119.6800,34.4268" data-bbox="-119.6934,34.4177,-119.6800,34.4268">Lower East</a></li><li><a href="/santa-barbara?bbox=-119.7108,34.4300,-119.6887,34.4360" data-bbox="-119.7108,34.4300,-119.6887,34.4360">Lower Riviera</a></li><li><a href="/santa-barbara?bbox=-119.6981,34.4122,-119.6868,34.4199" data-bbox="-119.6981,34.4122,-119.6868,34.4199">Lower State</a></li><li><a href="/santa-barbara?bbox=-119.7129,34.4076,-119.6975,34.4161" data-bbox="-119.7129,34.4076,-119.6975,34.4161">Lower West</a></li><li><a href="/santa-barbara?bbox=-119.6909,34.4204,-119.6772,34.4306" data-bbox="-119.6909,34.4204,-119.6772,34.4306">Milpas</a></li><li><a href="/santa-barbara?bbox=-119.7277,34.4203,-119.7082,34.4386" data-bbox="-119.7277,34.4203,-119.7082,34.4386">Oak Park</a></li><li><a href="/santa-barbara?bbox=-119.7337,34.4275,-119.7264,34.4393" data-bbox="-119.7337,34.4275,-119.7264,34.4393">Samarkand</a></li><li><a href="/santa-barbara?bbox=-119.7467,34.4409,-119.7336,34.4540" data-bbox="-119.7467,34.4409,-119.7336,34.4540">San Roque</a></li><li><a href="/santa-barbara?bbox=-119.7223,34.4252,-119.7014,34.4388" data-bbox="-119.7223,34.4252,-119.7014,34.4388">Upper East</a></li><li><a href="/santa-barbara?bbox=-119.7585,34.4356,-119.7248,34.4442" data-bbox="-119.7585,34.4356,-119.7248,34.4442">Upper State</a></li><li><a href="/santa-barbara?bbox=-119.7013,34.4066,-119.6904,34.4139" data-bbox="-119.7013,34.4066,-119.6904,34.4139">West Beach</a></li><li><a href="/santa-barbara?bbox=-119.7123,34.4124,-119.6954,34.4222" data-bbox="-119.7123,34.4124,-119.6954,34.4222">West Downtown</a></li><li><a href="/santa-barbara?bbox=-119.7367,34.3965,-119.7214,34.4049" data-bbox="-119.7367,34.3965,-119.7214,34.4049">West Mesa</a></li><li><a href="/santa-barbara?bbox=-119.7346,34.4120,-119.7093,34.4261" data-bbox="-119.7346,34.4120,-119.7093,34.4261">Westside</a></li></ul></details>
+  <details class="whoods"><summary>Santa Barbara neighborhoods</summary><ul><li><a href="/santa-barbara?bbox=-119.7322,34.4029,-119.7015,34.4121" data-bbox="-119.7322,34.4029,-119.7015,34.4121">Alta Mesa</a></li><li><a href="/santa-barbara?bbox=-119.7412,34.4049,-119.7256,34.4238" data-bbox="-119.7412,34.4049,-119.7256,34.4238">Bel Air</a></li><li><a href="/santa-barbara?bbox=-119.7561,34.4049,-119.7393,34.4181" data-bbox="-119.7561,34.4049,-119.7393,34.4181">Campanil</a></li><li><a href="/santa-barbara?bbox=-119.7093,34.4165,-119.6958,34.4264" data-bbox="-119.7093,34.4165,-119.6958,34.4264">Downtown</a></li><li><a href="/santa-barbara?bbox=-119.6894,34.4143,-119.6547,34.4226" data-bbox="-119.6894,34.4143,-119.6547,34.4226">East Beach</a></li><li><a href="/santa-barbara?bbox=-119.7227,34.3960,-119.7021,34.4049" data-bbox="-119.7227,34.3960,-119.7021,34.4049">East Mesa</a></li><li><a href="/santa-barbara?bbox=-119.7342,34.4396,-119.7196,34.4493" data-bbox="-119.7342,34.4396,-119.7196,34.4493">East San Roque</a></li><li><a href="/santa-barbara?bbox=-119.6899,34.4201,-119.6613,34.4334" data-bbox="-119.6899,34.4201,-119.6613,34.4334">Eastside</a></li><li><a href="/santa-barbara?bbox=-119.7555,34.4181,-119.7351,34.4327" data-bbox="-119.7555,34.4181,-119.7351,34.4327">Hidden Valley</a></li><li><a href="/santa-barbara?bbox=-119.7422,34.4362,-119.7366,34.4398" data-bbox="-119.7422,34.4362,-119.7366,34.4398">Hitchcock</a></li><li><a href="/santa-barbara?bbox=-119.7631,34.4417,-119.7443,34.4553" data-bbox="-119.7631,34.4417,-119.7443,34.4553">Hope</a></li><li><a href="/santa-barbara?bbox=-119.7036,34.4199,-119.6866,34.4319" data-bbox="-119.7036,34.4199,-119.6866,34.4319">Laguna</a></li><li><a href="/santa-barbara?bbox=-119.6934,34.4177,-119.6800,34.4268" data-bbox="-119.6934,34.4177,-119.6800,34.4268">Lower East</a></li><li><a href="/santa-barbara?bbox=-119.7108,34.4300,-119.6887,34.4360" data-bbox="-119.7108,34.4300,-119.6887,34.4360">Lower Riviera</a></li><li><a href="/santa-barbara?bbox=-119.6981,34.4122,-119.6868,34.4199" data-bbox="-119.6981,34.4122,-119.6868,34.4199">Lower State</a></li><li><a href="/santa-barbara?bbox=-119.7129,34.4076,-119.6975,34.4161" data-bbox="-119.7129,34.4076,-119.6975,34.4161">Lower West</a></li><li><a href="/santa-barbara?bbox=-119.6909,34.4204,-119.6772,34.4306" data-bbox="-119.6909,34.4204,-119.6772,34.4306">Milpas</a></li><li><a href="/santa-barbara?bbox=-119.7277,34.4203,-119.7082,34.4386" data-bbox="-119.7277,34.4203,-119.7082,34.4386">Oak Park</a></li><li><a href="/santa-barbara?bbox=-119.7337,34.4275,-119.7264,34.4393" data-bbox="-119.7337,34.4275,-119.7264,34.4393">Samarkand</a></li><li><a href="/santa-barbara?bbox=-119.7467,34.4409,-119.7336,34.4540" data-bbox="-119.7467,34.4409,-119.7336,34.4540">San Roque</a></li><li><a href="/santa-barbara?bbox=-119.7223,34.4252,-119.7014,34.4388" data-bbox="-119.7223,34.4252,-119.7014,34.4388">Upper East</a></li><li><a href="/santa-barbara?bbox=-119.7585,34.4356,-119.7248,34.4442" data-bbox="-119.7585,34.4356,-119.7248,34.4442">Upper State</a></li><li><a href="/santa-barbara?bbox=-119.7013,34.4066,-119.6904,34.4139" data-bbox="-119.7013,34.4066,-119.6904,34.4139">West Beach</a></li><li><a href="/santa-barbara?bbox=-119.7123,34.4124,-119.6954,34.4222" data-bbox="-119.7123,34.4124,-119.6954,34.4222">West Downtown</a></li><li><a href="/santa-barbara?bbox=-119.7367,34.3965,-119.7214,34.4049" data-bbox="-119.7367,34.3965,-119.7214,34.4049">West Mesa</a></li><li><a href="/santa-barbara?bbox=-119.7346,34.4120,-119.7093,34.4261" data-bbox="-119.7346,34.4120,-119.7093,34.4261">Westside</a></li></ul></details><a class="whoodlink" href="/santa-barbara/n">Santa Barbara, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://santabarbaraca.gov/streetsweepingmap" target="_blank" rel="noopener">Sustainability &amp; Resilience and Transportation Department, City of Santa Barbara</a>. The posted sign always wins.</p>
 </div>
 
@@ -1102,7 +1108,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=8"></script>
 <script>window.CURB_CITY="santa-barbara";</script>
-<script src="/lib/city-configs.js?v=f919f07d"></script>
+<script src="/lib/city-configs.js?v=aa85bcaa"></script>
 <script src="/lib/city.js?v=e7874488"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -1507,7 +1513,7 @@ async function loadViewport(){
   if(map.hasLayer(overviewLayer)){ovrDrawTok++;map.removeLayer(overviewLayer);}
   hint.style.opacity='0';hint.style.visibility='hidden';
   lastRows=data; segBounds=b;
-  if(!data.length&&!noCovToasted){noCovToasted=true; toast("No street-sweeping schedule here. This preview covers Santa Barbara.");}
+  if(!data.length&&!noCovToasted){noCovToasted=true; toast("No street-sweeping schedule here. This map covers Santa Barbara.");}
   drawSegments(data);
   tryPendingOpen();
 }
@@ -3225,15 +3231,20 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"riverside","name":"Riverside","region":"California","path":"/riverside","center":[33.961,-117.3915],"bounds":[[33.8676,-117.5284],[34.0237,-117.2738]]},
 {"id":"boston","name":"Boston","region":"Massachusetts","path":"/boston","center":[42.355,-71.0656],"bounds":[[42.24,-71.18],[42.4,-70.99]]},
 {"id":"saint-paul","name":"Saint Paul","region":"Minnesota","path":"/saint-paul","center":[44.9395,-93.146],"bounds":[[44.8858,-93.2128],[44.997,-92.9994]]},
+{"id":"santa-ana","name":"Santa Ana","region":"California","path":"/santa-ana","center":[33.7395,-117.8605],"bounds":[[33.6922,-117.946],[33.7806,-117.829]]},
 {"id":"pittsburgh","name":"Pittsburgh","region":"Pennsylvania","path":"/pittsburgh","center":[40.462,-79.948],"bounds":[[40.3717,-80.0794],[40.4983,-79.8741]]},
 {"id":"san-diego","name":"San Diego","region":"California","path":"/san-diego","center":[32.7172,-117.16],"bounds":[[32.5438,-117.2815],[33.0529,-116.9278]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},
 {"id":"san-jose","name":"San Jose","region":"California","path":"/san-jose","center":[37.3455,-121.8332],"bounds":[[37.2414,-122.0174],[37.4358,-121.7889]]},
+{"id":"santa-barbara","name":"Santa Barbara","region":"California","path":"/santa-barbara","center":[34.4279,-119.6849],"bounds":[[34.394,-119.7651],[34.4573,-119.6379]]},
 {"id":"washington-dc","name":"Washington, DC","region":"District of Columbia","path":"/washington-dc","center":[38.918,-77.025],"bounds":[[38.7932,-77.1166],[38.9953,-76.9095]]},
 {"id":"somerville","name":"Somerville","region":"Massachusetts","path":"/somerville","center":[42.3876,-71.0995],"bounds":[[42.3733,-71.1346],[42.4174,-71.0776]]},
+{"id":"malden","name":"Malden","region":"Massachusetts","path":"/malden","center":[42.4265,-71.066],"bounds":[[42.4131,-71.0894],[42.4444,-71.0215]]},
 {"id":"santa-monica","name":"Santa Monica","region":"California","path":"/santa-monica","center":[34.011,-118.4654],"bounds":[[33.9958,-118.5172],[34.0519,-118.4468]]},
 {"id":"glendale","name":"Glendale","region":"California","path":"/glendale","center":[34.1469,-118.2469],"bounds":[[34.1173,-118.3065],[34.2234,-118.2261]]},
+{"id":"grand-rapids","name":"Grand Rapids","region":"Michigan","path":"/grand-rapids","center":[42.974,-85.688],"bounds":[[42.8837,-85.7517],[43.029,-85.5687]]},
 {"id":"berkeley","name":"Berkeley","region":"California","path":"/berkeley","center":[37.8765,-122.29],"bounds":[[37.8463,-122.3198],[37.9049,-122.2346]]},
+{"id":"everett","name":"Everett","region":"Massachusetts","path":"/everett","center":[42.4084,-71.0537],"bounds":[[42.3942,-71.071],[42.4236,-71.0291]]},
 {"id":"norfolk","name":"Norfolk","region":"Virginia","path":"/norfolk","center":[36.8802,-76.2884],"bounds":[[36.8209,-76.3294],[36.9692,-76.1771]]},
 {"id":"sacramento","name":"Sacramento","region":"California","path":"/sacramento","center":[38.5785,-121.4688],"bounds":[[38.438,-121.5608],[38.6856,-121.3629]]},
 {"id":"lodi","name":"Lodi","region":"New Jersey","path":"/lodi","center":[40.8779,-74.0834],"bounds":[[40.8584,-74.1026],[40.8974,-74.0641]]},
@@ -3365,7 +3376,7 @@ function placeFix(p,quiet){
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
     else if(!mapAt(c.latitude,c.longitude))toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it");
-    else toast("You're outside Santa Barbara, and this preview only covers Santa Barbara. Search a street or tap a curb.");
+    else toast("You're outside Santa Barbara, and this map only covers Santa Barbara. Search a street or tap a curb.");
     return;
   }
   if(!(acc>ACC_MAX)){  // unknown (null/0/NaN) is trusted, as before
@@ -3510,7 +3521,7 @@ function tryPendingOpen(){
   const n=nearestSeg(po.lat,po.lng);
   // A search/link cnn fallback skips the cap: big parcels' address points sit >80 m from their block.
   if(n&&(po.cnnHint||n.d<=NEAR_M))return openPending(n);
-  endPendingOpen(lastRows.length?'No swept curb within 80 m. Tap your block on the map.':"No street-sweeping schedule here. This preview covers Santa Barbara.");
+  endPendingOpen(lastRows.length?'No swept curb within 80 m. Tap your block on the map.':"No street-sweeping schedule here. This map covers Santa Barbara.");
 }
 function openPending(n){endPendingOpen();openSheet(n.group,n.side.key);}
 function endPendingOpen(msg){const po=pendingOpen; if(!po)return; pendingOpen=null; if(po.loc)locBusy(false); if(msg)toast(msg);}

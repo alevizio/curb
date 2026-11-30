@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Grand Rapids Odd/Even Parking Map (preview) | CURB</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Grand Rapids odd/even parking, block by block: tonight's side of every curb, from the City's open data. A CURB preview.">
+<title>Grand Rapids Odd/Even Parking Map | CURB</title>
+<meta name="description" content="Grand Rapids odd/even parking, block by block: tonight's side of every street. The wrong side is a $20 ticket. Free, with alerts, from the City's open data.">
 <link rel="canonical" href="https://curb.guide/grand-rapids">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Grand Rapids","url":"https://curb.guide/grand-rapids","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"description":"Grand Rapids odd/even parking, block by block: tonight's side of every street. The wrong side is a $20 ticket. Free, with alerts, from the City's open data.","image":"https://curb.guide/og-grand-rapids.png?v=1","areaServed":{"@type":"City","name":"Grand Rapids, Michigan"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+</script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -900,7 +902,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<h1 class="srh">Grand Rapids odd/even parking map: tonight's side by block (a CURB preview)</h1>
+<h1 class="srh">Grand Rapids odd/even parking map: tonight's side on every block, with alerts</h1>
 <main id="map" aria-label="Grand Rapids parking map"></main>
 
 <div class="top">
@@ -940,13 +942,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>28 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>33 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
           <span class="im-tx"><b>About CURB</b><small>What it does &amp; data sources</small></span>
         </a>
         <div class="im-sec" role="presentation">Grand Rapids</div>
+        <a class="im-item" href="/grand-rapids/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How odd/even parking works in Grand Rapids</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Odd/even parking by Grand Rapids neighborhood</small></span>
@@ -1032,17 +1038,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">28 cities</b>.</p>
-  <p>You're on Grand Rapids's map, <b>a preview</b>. From November 1 to April 1, on streets signed for odd/even parking: on odd dates, 1 AM to 6 PM, park on the side with odd house numbers; on even dates, the even side. From 6 PM to 1 AM either side is fine. Tap where you parked for the rules.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">33 cities</b>.</p>
+  <p>You're on Grand Rapids's map. From November 1 to April 1, on streets signed for odd/even parking: on odd dates, 1 AM to 6 PM, park on the side with odd house numbers; on even dates, the even side. From 6 PM to 1 AM either side is fine. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
-  <a class="wabout" href="/about">How it works →</a>
+  <a class="wabout" href="/grand-rapids/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Grand Rapids neighborhoods</summary><ul><li><a href="/grand-rapids?bbox=-85.6479,42.9236,-85.6329,42.9264" data-bbox="-85.6479,42.9236,-85.6329,42.9264">Alger Heights</a></li><li><a href="/grand-rapids?bbox=-85.6667,42.9721,-85.6570,42.9818" data-bbox="-85.6667,42.9721,-85.6570,42.9818">Belknap Lookout</a></li><li><a href="/grand-rapids?bbox=-85.6689,42.9854,-85.6410,43.0057" data-bbox="-85.6689,42.9854,-85.6410,43.0057">Creston</a></li><li><a href="/grand-rapids?bbox=-85.6531,42.9556,-85.6409,42.9627" data-bbox="-85.6531,42.9556,-85.6409,42.9627">East Hills</a></li><li><a href="/grand-rapids?bbox=-85.6506,42.9281,-85.6415,42.9323" data-bbox="-85.6506,42.9281,-85.6415,42.9323">Eastern-Burton</a></li><li><a href="/grand-rapids?bbox=-85.6397,42.9501,-85.6310,42.9610" data-bbox="-85.6397,42.9501,-85.6310,42.9610">Eastown</a></li><li><a href="/grand-rapids?bbox=-85.6422,42.9627,-85.6262,42.9700" data-bbox="-85.6422,42.9627,-85.6262,42.9700">Fulton Heights</a></li><li><a href="/grand-rapids?bbox=-85.6797,42.9185,-85.6496,42.9346" data-bbox="-85.6797,42.9185,-85.6496,42.9346">Garfield Park</a></li><li><a href="/grand-rapids?bbox=-85.6806,42.9427,-85.6774,42.9529" data-bbox="-85.6806,42.9427,-85.6774,42.9529">Grandville</a></li><li><a href="/grand-rapids?bbox=-85.6619,42.9515,-85.6554,42.9689" data-bbox="-85.6619,42.9515,-85.6554,42.9689">Heritage Hill</a></li><li><a href="/grand-rapids?bbox=-85.6571,42.9739,-85.6414,42.9836" data-bbox="-85.6571,42.9739,-85.6414,42.9836">Highland Park</a></li><li><a href="/grand-rapids?bbox=-85.7041,42.9581,-85.6838,42.9713" data-bbox="-85.7041,42.9581,-85.6838,42.9713">John Ball Park</a></li><li><a href="/grand-rapids?bbox=-85.6332,42.8864,-85.6289,42.8907" data-bbox="-85.6332,42.8864,-85.6289,42.8907">Ken-O-Sha Park</a></li><li><a href="/grand-rapids?bbox=-85.6545,42.9642,-85.6430,42.9728" data-bbox="-85.6545,42.9642,-85.6430,42.9728">Midtown</a></li><li><a href="/grand-rapids?bbox=-85.6554,42.9990,-85.6399,43.0084" data-bbox="-85.6554,42.9990,-85.6399,43.0084">North End</a></li><li><a href="/grand-rapids?bbox=-85.6862,42.9206,-85.6801,42.9416" data-bbox="-85.6862,42.9206,-85.6801,42.9416">Roosevelt Park</a></li><li><a href="/grand-rapids?bbox=-85.7162,42.9740,-85.6984,42.9844" data-bbox="-85.7162,42.9740,-85.6984,42.9844">Shawmut Hills</a></li><li><a href="/grand-rapids?bbox=-85.6667,42.9375,-85.6505,42.9538" data-bbox="-85.6667,42.9375,-85.6505,42.9538">Southeast Community</a></li><li><a href="/grand-rapids?bbox=-85.6492,42.9293,-85.6342,42.9474" data-bbox="-85.6492,42.9293,-85.6342,42.9474">Southeast End</a></li><li><a href="/grand-rapids?bbox=-85.7004,42.9736,-85.6789,42.9925" data-bbox="-85.7004,42.9736,-85.6789,42.9925">West Grand</a></li></ul></details>
+  <details class="whoods"><summary>Grand Rapids neighborhoods</summary><ul><li><a href="/grand-rapids?bbox=-85.6479,42.9236,-85.6329,42.9264" data-bbox="-85.6479,42.9236,-85.6329,42.9264">Alger Heights</a></li><li><a href="/grand-rapids?bbox=-85.6667,42.9721,-85.6570,42.9818" data-bbox="-85.6667,42.9721,-85.6570,42.9818">Belknap Lookout</a></li><li><a href="/grand-rapids?bbox=-85.6689,42.9854,-85.6410,43.0057" data-bbox="-85.6689,42.9854,-85.6410,43.0057">Creston</a></li><li><a href="/grand-rapids?bbox=-85.6531,42.9556,-85.6409,42.9627" data-bbox="-85.6531,42.9556,-85.6409,42.9627">East Hills</a></li><li><a href="/grand-rapids?bbox=-85.6506,42.9281,-85.6415,42.9323" data-bbox="-85.6506,42.9281,-85.6415,42.9323">Eastern-Burton</a></li><li><a href="/grand-rapids?bbox=-85.6397,42.9501,-85.6310,42.9610" data-bbox="-85.6397,42.9501,-85.6310,42.9610">Eastown</a></li><li><a href="/grand-rapids?bbox=-85.6422,42.9627,-85.6262,42.9700" data-bbox="-85.6422,42.9627,-85.6262,42.9700">Fulton Heights</a></li><li><a href="/grand-rapids?bbox=-85.6797,42.9185,-85.6496,42.9346" data-bbox="-85.6797,42.9185,-85.6496,42.9346">Garfield Park</a></li><li><a href="/grand-rapids?bbox=-85.6806,42.9427,-85.6774,42.9529" data-bbox="-85.6806,42.9427,-85.6774,42.9529">Grandville</a></li><li><a href="/grand-rapids?bbox=-85.6619,42.9515,-85.6554,42.9689" data-bbox="-85.6619,42.9515,-85.6554,42.9689">Heritage Hill</a></li><li><a href="/grand-rapids?bbox=-85.6571,42.9739,-85.6414,42.9836" data-bbox="-85.6571,42.9739,-85.6414,42.9836">Highland Park</a></li><li><a href="/grand-rapids?bbox=-85.7041,42.9581,-85.6838,42.9713" data-bbox="-85.7041,42.9581,-85.6838,42.9713">John Ball Park</a></li><li><a href="/grand-rapids?bbox=-85.6332,42.8864,-85.6289,42.8907" data-bbox="-85.6332,42.8864,-85.6289,42.8907">Ken-O-Sha Park</a></li><li><a href="/grand-rapids?bbox=-85.6545,42.9642,-85.6430,42.9728" data-bbox="-85.6545,42.9642,-85.6430,42.9728">Midtown</a></li><li><a href="/grand-rapids?bbox=-85.6554,42.9990,-85.6399,43.0084" data-bbox="-85.6554,42.9990,-85.6399,43.0084">North End</a></li><li><a href="/grand-rapids?bbox=-85.6862,42.9206,-85.6801,42.9416" data-bbox="-85.6862,42.9206,-85.6801,42.9416">Roosevelt Park</a></li><li><a href="/grand-rapids?bbox=-85.7162,42.9740,-85.6984,42.9844" data-bbox="-85.7162,42.9740,-85.6984,42.9844">Shawmut Hills</a></li><li><a href="/grand-rapids?bbox=-85.6667,42.9375,-85.6505,42.9538" data-bbox="-85.6667,42.9375,-85.6505,42.9538">Southeast Community</a></li><li><a href="/grand-rapids?bbox=-85.6492,42.9293,-85.6342,42.9474" data-bbox="-85.6492,42.9293,-85.6342,42.9474">Southeast End</a></li><li><a href="/grand-rapids?bbox=-85.7004,42.9736,-85.6789,42.9925" data-bbox="-85.7004,42.9736,-85.6789,42.9925">West Grand</a></li></ul></details><a class="whoodlink" href="/grand-rapids/n">Grand Rapids, street by street →</a>
   <p class="wfoot">Free, no account. Built on <a href="https://grandrapids.maps.arcgis.com/apps/mapviewer/index.html?webmap=38ef3f0c4c604e5f94b9720ad519f794" target="_blank" rel="noopener">Grand Rapids's open data</a>. The posted sign always wins.</p>
 </div>
 
@@ -1103,9 +1109,9 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=8"></script>
 <script>window.CURB_CITY="grand-rapids";</script>
-<script src="/lib/city-configs.js?v=f919f07d"></script>
+<script src="/lib/city-configs.js?v=aa85bcaa"></script>
 <script src="/lib/city.js?v=e7874488"></script>
-<script src="/lib/winter-ui.js?v=7c8fd89b"></script>
+<script src="/lib/winter-ui.js?v=6bdc4790"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
      retry URL is the tag's own plus retry=1: Safari reuses a failed load for the same URL instead of asking
@@ -1509,7 +1515,7 @@ async function loadViewport(){
   if(map.hasLayer(overviewLayer)){ovrDrawTok++;map.removeLayer(overviewLayer);}
   hint.style.opacity='0';hint.style.visibility='hidden';
   lastRows=data; segBounds=b;
-  if(!data.length&&!noCovToasted){noCovToasted=true; toast("No odd/even parking rule here. This preview covers Grand Rapids.");}
+  if(!data.length&&!noCovToasted){noCovToasted=true; toast("No odd/even parking rule here. This map covers Grand Rapids.");}
   drawSegments(data);
   tryPendingOpen();
 }
@@ -3233,15 +3239,20 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"riverside","name":"Riverside","region":"California","path":"/riverside","center":[33.961,-117.3915],"bounds":[[33.8676,-117.5284],[34.0237,-117.2738]]},
 {"id":"boston","name":"Boston","region":"Massachusetts","path":"/boston","center":[42.355,-71.0656],"bounds":[[42.24,-71.18],[42.4,-70.99]]},
 {"id":"saint-paul","name":"Saint Paul","region":"Minnesota","path":"/saint-paul","center":[44.9395,-93.146],"bounds":[[44.8858,-93.2128],[44.997,-92.9994]]},
+{"id":"santa-ana","name":"Santa Ana","region":"California","path":"/santa-ana","center":[33.7395,-117.8605],"bounds":[[33.6922,-117.946],[33.7806,-117.829]]},
 {"id":"pittsburgh","name":"Pittsburgh","region":"Pennsylvania","path":"/pittsburgh","center":[40.462,-79.948],"bounds":[[40.3717,-80.0794],[40.4983,-79.8741]]},
 {"id":"san-diego","name":"San Diego","region":"California","path":"/san-diego","center":[32.7172,-117.16],"bounds":[[32.5438,-117.2815],[33.0529,-116.9278]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},
 {"id":"san-jose","name":"San Jose","region":"California","path":"/san-jose","center":[37.3455,-121.8332],"bounds":[[37.2414,-122.0174],[37.4358,-121.7889]]},
+{"id":"santa-barbara","name":"Santa Barbara","region":"California","path":"/santa-barbara","center":[34.4279,-119.6849],"bounds":[[34.394,-119.7651],[34.4573,-119.6379]]},
 {"id":"washington-dc","name":"Washington, DC","region":"District of Columbia","path":"/washington-dc","center":[38.918,-77.025],"bounds":[[38.7932,-77.1166],[38.9953,-76.9095]]},
 {"id":"somerville","name":"Somerville","region":"Massachusetts","path":"/somerville","center":[42.3876,-71.0995],"bounds":[[42.3733,-71.1346],[42.4174,-71.0776]]},
+{"id":"malden","name":"Malden","region":"Massachusetts","path":"/malden","center":[42.4265,-71.066],"bounds":[[42.4131,-71.0894],[42.4444,-71.0215]]},
 {"id":"santa-monica","name":"Santa Monica","region":"California","path":"/santa-monica","center":[34.011,-118.4654],"bounds":[[33.9958,-118.5172],[34.0519,-118.4468]]},
 {"id":"glendale","name":"Glendale","region":"California","path":"/glendale","center":[34.1469,-118.2469],"bounds":[[34.1173,-118.3065],[34.2234,-118.2261]]},
+{"id":"grand-rapids","name":"Grand Rapids","region":"Michigan","path":"/grand-rapids","center":[42.974,-85.688],"bounds":[[42.8837,-85.7517],[43.029,-85.5687]]},
 {"id":"berkeley","name":"Berkeley","region":"California","path":"/berkeley","center":[37.8765,-122.29],"bounds":[[37.8463,-122.3198],[37.9049,-122.2346]]},
+{"id":"everett","name":"Everett","region":"Massachusetts","path":"/everett","center":[42.4084,-71.0537],"bounds":[[42.3942,-71.071],[42.4236,-71.0291]]},
 {"id":"norfolk","name":"Norfolk","region":"Virginia","path":"/norfolk","center":[36.8802,-76.2884],"bounds":[[36.8209,-76.3294],[36.9692,-76.1771]]},
 {"id":"sacramento","name":"Sacramento","region":"California","path":"/sacramento","center":[38.5785,-121.4688],"bounds":[[38.438,-121.5608],[38.6856,-121.3629]]},
 {"id":"lodi","name":"Lodi","region":"New Jersey","path":"/lodi","center":[40.8779,-74.0834],"bounds":[[40.8584,-74.1026],[40.8974,-74.0641]]},
@@ -3373,7 +3384,7 @@ function placeFix(p,quiet){
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
     else if(!mapAt(c.latitude,c.longitude))toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it");
-    else toast("You're outside Grand Rapids, and this preview only covers Grand Rapids. Search a street or tap a curb.");
+    else toast("You're outside Grand Rapids, and this map only covers Grand Rapids. Search a street or tap a curb.");
     return;
   }
   if(!(acc>ACC_MAX)){  // unknown (null/0/NaN) is trusted, as before
@@ -3518,7 +3529,7 @@ function tryPendingOpen(){
   const n=nearestSeg(po.lat,po.lng);
   // A search/link cnn fallback skips the cap: big parcels' address points sit >80 m from their block.
   if(n&&(po.cnnHint||n.d<=NEAR_M))return openPending(n);
-  endPendingOpen(lastRows.length?'No swept curb within 80 m. Tap your block on the map.':"No odd/even parking rule here. This preview covers Grand Rapids.");
+  endPendingOpen(lastRows.length?'No swept curb within 80 m. Tap your block on the map.':"No odd/even parking rule here. This map covers Grand Rapids.");
 }
 function openPending(n){endPendingOpen();openSheet(n.group,n.side.key);}
 function endPendingOpen(msg){const po=pendingOpen; if(!po)return; pendingOpen=null; if(po.loc)locBusy(false); if(msg)toast(msg);}

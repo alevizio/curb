@@ -77,6 +77,24 @@ Sources:
 - Sign inventory, December 2025 export (Signs_12022025) (license: not stated): https://opendata-geospatialdenver.hub.arcgis.com/
 - Statistical Neighborhoods (ODC_ADMN_NEIGHBORHOOD_A) (license: CC BY 3.0 (City of Denver Open Data Catalog)): https://opendata-geospatialdenver.hub.arcgis.com/
 
+## Everett, Massachusetts
+
+Map: https://curb.guide/everett. Rules page: https://curb.guide/everett/about. JSON: https://curb.guide/data/everett/city.json
+
+Street sweeping. The odd side is swept on the 1st and 3rd of its weekday each month and the even side on the 2nd and 4th, 8 AM to noon; main streets have no parking 4 to 7 AM for sweeping.
+
+April 1 through November 30. $25 ticket, and the car is towed. The City names no sweeping holidays, so a sweep on a holiday still shows.
+
+Fine: $25. Tow: yes.
+
+The City's own page: https://cityofeverett.com/resident-services/parking/street-sweeping/
+
+Sources:
+- Street Sweeping Schedule (City of Everett, Google Sheet linked from the Street Sweeping page) (license: City of Everett public sheet (no license stated)): https://docs.google.com/spreadsheets/d/1pzWMCQe76RaSlMu3ibVlERNN7N2wgY7zNmSdO6rR2ss/edit?gid=0
+- Revised General Ordinances 18-131(n), street cleaning (City of Everett, on ecode360) (license: City of Everett ordinance (public law)): https://ecode360.com/39554819
+- MassGIS Roads (NG911 road centerlines) (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer
+- MassGIS Master Address Points (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer
+
 ## Glendale, California
 
 Map: https://curb.guide/glendale. Rules page: https://curb.guide/glendale/about. JSON: https://curb.guide/data/glendale/city.json
@@ -95,6 +113,27 @@ Sources:
 - Street Sweeping routes (Public Works) (license: not stated): https://gismap.glendaleca.gov/arcgis/rest/services/PW/StreetSweeping/MapServer/0
 - Streets (from LA County CAMS, edited by the City) (license: not stated): https://gismap.glendaleca.gov/arcgis/rest/services/Common/Streets/FeatureServer/0
 - Neighborhood Zones (license: not stated): https://gismap.glendaleca.gov/arcgis/rest/services/Common/NeighborhoodZones/FeatureServer/1
+
+## Grand Rapids, Michigan
+
+Map: https://curb.guide/grand-rapids. Rules page: https://curb.guide/grand-rapids/about. JSON: https://curb.guide/data/grand-rapids/city.json
+
+Odd/even parking. From November 1 to April 1, on streets signed for odd/even parking: on odd dates, 1 AM to 6 PM, park on the side with odd house numbers; on even dates, the even side. From 6 PM to 1 AM either side is fine.
+
+A $20 ticket ($40 after 10 days, $60 after 90), snow or not, and the City Code allows a tow. Streets signed for one side parking all winter are not on this map yet.
+
+Fine: $20. Tow: sometimes.
+
+City of Grand Rapids Mobile GR and Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Eve (Thu, Dec 24, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (Sat, Jun 19, 2027); Independence Day (Sun, Jul 4, 2027); Labor Day (Mon, Sep 6, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Eve (Fri, Dec 24, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.grandrapidsmi.gov/departments/mobile-gr/parking/street-parking/oddeven-parking/
+
+Sources:
+- Parking Restrictions (Mobile GR and Parking Services), the Odd and Even Season Parking Restrictions map (license: No license stated. Published by the City on its public map server (also as MobileGR_OpenData, tagged Open Data); the City's GIS use constraints elsewhere provide data "as is"): https://grandrapids.maps.arcgis.com/apps/mapviewer/index.html?webmap=38ef3f0c4c604e5f94b9720ad519f794
+- Street centerlines, General Street View (City Engineering) (license: No license stated. Published by the City on its public map server; the City's GIS use constraints elsewhere provide data "as is"): https://maps.grcity.us/arcgis/rest/services/ArcGIS_Online/Engineering_Map_View/MapServer
+- Neighborhoods (Planning) (license: No license stated. Published by the City on its public map server; the City's GIS use constraints elsewhere provide data "as is"): https://maps.grcity.us/arcgis/rest/services/ArcGIS_Online/Planning_Atlas/MapServer
+- City Code Sec. 10.70, Seasonal Parking (license: facts): https://library.municode.com/mi/grand_rapids/codes/code_of_ordinances?nodeId=TITX--TRAFFIC_CH181GETRRE_ART4PARE
+- Odd/Even and One-Side Seasonal Parking (Mobile GR) (license: facts): https://www.grandrapidsmi.gov/departments/mobile-gr/parking/street-parking/oddeven-parking/
 
 ## Hoboken, New Jersey
 
@@ -172,6 +211,25 @@ Sources:
 - Neighborhood Associations (license: City of Madison Data Policy (MGO 3.72: no use restrictions)): https://data-cityofmadison.opendata.arcgis.com/
 - Snow Emergency Zone map (City of Madison) (license: City page): https://www.cityofmadison.com/live-work/winter/parking/declared-snow-emergencies
 - Winter parking rules, MGO 12.1335 (license: facts): https://www.cityofmadison.com/live-work/winter/parking
+
+## Malden, Massachusetts
+
+Map: https://curb.guide/malden. Rules page: https://curb.guide/malden/about. JSON: https://curb.guide/data/malden/city.json
+
+Street sweeping. On neighborhood streets the odd side is swept on the 1st or 2nd of its weekday each month and the even side on the 3rd or 4th, 7:30 AM to noon; commercial streets are swept 5 to 7:30 AM, daily or weekly.
+
+May 1 through November 1. $25 ticket; on streets swept daily the car can also be towed. No sweeping on City holidays.
+
+Fine: $25. Tow: sometimes.
+
+Malden Department of Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Patriots' Day (Mon, Apr 20, 2026); Memorial Day (Mon, May 25, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); Columbus Day (Mon, Oct 12, 2026); Veterans' Day (Wed, Nov 11, 2026); Thanksgiving (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Patriots' Day (Mon, Apr 19, 2027); Memorial Day (Mon, May 31, 2027); Independence Day (Sun, Jul 4, 2027); Labor Day (Mon, Sep 6, 2027); Columbus Day (Mon, Oct 11, 2027); Veterans' Day (Thu, Nov 11, 2027); Thanksgiving (Thu, Nov 25, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.cityofmalden.org/262/Street-Sweeping
+
+Sources:
+- Traffic Regulations, Schedule A: Street Sweeping (City of Malden Traffic Commission) (license: City of Malden public regulation (no license stated)): https://www.cityofmalden.org/DocumentCenter/View/12034/Traffic-Regulations-All-Schedules
+- MassGIS Roads (NG911 road centerlines) (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer
+- MassGIS Master Address Points (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer
 
 ## Milwaukee, Wisconsin
 
@@ -430,6 +488,47 @@ Sources:
 - Major Road Street Sweeping Routes (Department of Transportation) (license: CC BY): https://data.sanjoseca.gov/dataset/major-road-street-sweeping-routes
 - Streets (license: CC BY): https://geo.sanjoseca.gov/server/rest/services/OPN/OPN_OpenDataService/MapServer/60
 - Neighborhoods (license: CC BY): https://geo.sanjoseca.gov/server/rest/services/OPN/OPN_OpenDataService/MapServer/549
+
+## Santa Ana, California
+
+Map: https://curb.guide/santa-ana. Rules page: https://curb.guide/santa-ana/about. JSON: https://curb.guide/data/santa-ana/city.json
+
+Street sweeping. Weekly street sweeping by posted signs: no parking on the sweeping day in the morning (8 AM to noon) or the afternoon (11:30 AM to 4 PM), as the sign says; both sides of a street are swept the same day.
+
+All year · not on City holidays, or when the City cancels for rain · a ticket, no tow
+
+Fine: not published. Tow: no.
+
+City of Santa Ana Public Works Agency holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King, Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Cesar Chavez Day (Tue, Mar 31, 2026); Memorial Day (Mon, May 25, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Veterans' Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Friday after Thanksgiving Day (Fri, Nov 27, 2026); Christmas Eve (Thu, Dec 24, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King, Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Cesar Chavez Day (Wed, Mar 31, 2027); Memorial Day (Mon, May 31, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Veterans' Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Friday after Thanksgiving Day (Fri, Nov 26, 2027); Last working day before Christmas (Thu, Dec 23, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://santa-ana.gov/street-sweeping/
+
+Sources:
+- Residential Street Sweeping (Public Works Agency, PWA_SweepTrash layer 0) (license: Public layer of the City's GIS server; no license on the layer. The City's open data hub publishes its street sweeping map from the same routes under ODC PDDL): https://gis.santa-ana.org/server/rest/services/Public/PWA_SweepTrash/FeatureServer/0
+- Street sweeping map (route hours, from its popup) (license: City of Santa Ana web map): https://gis.santa-ana.org/portal/apps/webappviewer/index.html?id=927a41e6acf34387a3d4c7a13f0b08fa
+- Centerlines (PWA_ROWCenterlines) (license: ODC PDDL (City of Santa Ana open data hub)): https://gis.santa-ana.org/server/rest/services/Public/PWA_ROWCenterlines/FeatureServer/0
+- Neighborhoods Associations (license: ODC PDDL (City of Santa Ana open data hub)): https://gis.santa-ana.org/server/rest/services/Public/Neighborhoods/FeatureServer/0
+- Residential Street Sweeping search polygons (PWA_SweepTrash layer 2), for the cross-check (license: Public layer of the City's GIS server): https://gis.santa-ana.org/server/rest/services/Public/PWA_SweepTrash/FeatureServer/2
+
+## Santa Barbara, California
+
+Map: https://curb.guide/santa-barbara. Rules page: https://curb.guide/santa-barbara/about. JSON: https://curb.guide/data/santa-barbara/city.json
+
+Street sweeping. Street sweeping by posted signs: no parking on the days and hours on the sign, weekly or on set weeks of the month; on many streets the two sides have different days.
+
+All year · not on City holidays, or when the City cancels for rain · a ticket where signs are posted, no tow
+
+Fine: not published. Tow: no.
+
+City of Santa Barbara (residential sweeping: Sustainability & Resilience, Creeks Division; commercial sweeping: Public Works, Streets Division) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); Cesar Chavez Day (Tue, Mar 31, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); Cesar Chavez Day (Wed, Mar 31, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
+
+The City's own page: https://santabarbaraca.gov/StreetSweeping
+
+Sources:
+- Street Sweeping Routes 2026 (City of Santa Barbara, Sustainability & Resilience and Transportation Department) (license: no license stated; public layer behind the City's street sweeping map, credit as the City asks): https://services3.arcgis.com/hMpg7vsYb74pEKjX/arcgis/rest/services/StreetSweepingRoutes2026_WFL1/FeatureServer/2
+- SBC Centerlines (Santa Barbara County street centerline) (license: no license stated; public, reference use, no warranty): https://services.arcgis.com/KkJhFbLnXVqahKz2/arcgis/rest/services/SBC_Centerlines_20210908/FeatureServer/0
+- Address Points (Santa Barbara County) (license: no license stated; public): https://services.arcgis.com/KkJhFbLnXVqahKz2/arcgis/rest/services/Address_Points/FeatureServer/0
+- Neighborhoods (City of Santa Barbara) (license: no license stated; public): https://services3.arcgis.com/hMpg7vsYb74pEKjX/arcgis/rest/services/Neighborhoods_Clean_Community_Version/FeatureServer/0
 
 ## Santa Monica, California
 

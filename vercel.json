@@ -540,6 +540,66 @@
       "destination": "/everett.html"
     },
     {
+      "source": "/everett/about",
+      "destination": "/everett/about.html"
+    },
+    {
+      "source": "/grand-rapids/about",
+      "destination": "/grand-rapids/about.html"
+    },
+    {
+      "source": "/malden/about",
+      "destination": "/malden/about.html"
+    },
+    {
+      "source": "/santa-ana/about",
+      "destination": "/santa-ana/about.html"
+    },
+    {
+      "source": "/santa-barbara/about",
+      "destination": "/santa-barbara/about.html"
+    },
+    {
+      "source": "/everett/n",
+      "destination": "/everett/n/index.html"
+    },
+    {
+      "source": "/everett/n/:slug",
+      "destination": "/everett/n/:slug.html"
+    },
+    {
+      "source": "/grand-rapids/n",
+      "destination": "/grand-rapids/n/index.html"
+    },
+    {
+      "source": "/grand-rapids/n/:slug",
+      "destination": "/grand-rapids/n/:slug.html"
+    },
+    {
+      "source": "/malden/n",
+      "destination": "/malden/n/index.html"
+    },
+    {
+      "source": "/malden/n/:slug",
+      "destination": "/malden/n/:slug.html"
+    },
+    {
+      "source": "/santa-ana/n",
+      "destination": "/santa-ana/n/index.html"
+    },
+    {
+      "source": "/santa-ana/n/:slug",
+      "destination": "/santa-ana/n/:slug.html"
+    },
+    {
+      "source": "/santa-barbara/n",
+      "destination": "/santa-barbara/n/index.html"
+    },
+    {
+      "source": "/santa-barbara/n/:slug",
+      "destination": "/santa-barbara/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

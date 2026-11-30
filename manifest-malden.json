@@ -1,7 +1,7 @@
 {
-  "name": "CURB Malden (preview)",
+  "name": "CURB Malden",
   "short_name": "CURB Malden",
-  "description": "Malden street sweeping, block by block. A preview on the City's open data.",
+  "description": "Malden street sweeping, block by block, from the City's open data.",
   "start_url": "/malden",
   "scope": "/",
   "display": "standalone",

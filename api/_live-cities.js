@@ -21,7 +21,7 @@ const cityKey = (s) => plain(s).split(' ').map((w) => ({ st: 'saint', ste: 'sain
 
 // the live cities' states and provinces → their postal codes
 const CODES = {
-  California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Massachusetts: 'MA', Minnesota: 'MN',
+  California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Virginia: 'VA', Wisconsin: 'WI',
 };
 const CANADA = new Set(['ON', 'QC']);

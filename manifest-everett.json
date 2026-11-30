@@ -1,7 +1,7 @@
 {
-  "name": "CURB Everett (preview)",
+  "name": "CURB Everett",
   "short_name": "CURB Everett",
-  "description": "Everett street sweeping, block by block. A preview on the City's open data.",
+  "description": "Everett street sweeping, block by block, from the City's open data.",
   "start_url": "/everett",
   "scope": "/",
   "display": "standalone",

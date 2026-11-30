@@ -13,6 +13,8 @@ export const PUBLIC = [
   'berkeley', 'chicago', 'denver', 'glendale', 'hoboken', 'la-county', 'lodi', 'los-angeles', 'madison', 'milwaukee',
   'montreal', 'new-york', 'norfolk', 'oakland', 'paterson', 'philadelphia', 'pittsburgh', 'riverside', 'sacramento',
   'saint-paul', 'san-diego', 'san-jose', 'santa-monica', 'somerville', 'toronto', 'washington-dc',
+  // owner, 2026-11-30: "lets make them public if we have the data" (Revere waits on its hours, West Hollywood on its terms)
+  'everett', 'grand-rapids', 'malden', 'santa-ana', 'santa-barbara',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

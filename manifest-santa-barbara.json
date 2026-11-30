@@ -1,7 +1,7 @@
 {
-  "name": "CURB Santa Barbara (preview)",
+  "name": "CURB Santa Barbara",
   "short_name": "CURB Santa B",
-  "description": "Santa Barbara street sweeping, block by block. A preview on the City's open data.",
+  "description": "Santa Barbara street sweeping, block by block, from the City's open data.",
   "start_url": "/santa-barbara",
   "scope": "/",
   "display": "standalone",
