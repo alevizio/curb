@@ -1,0 +1,731 @@
+{
+ "generated": "2026-11-30T21:47:23.678Z",
+ "season": "All year, weekly. No sweeping on the City's holidays (13 in 2026), and none in steady rain when the City cancels; no make-up day.",
+ "hours": {
+  "morning": "8 AM to noon",
+  "afternoon": "11:30 AM to 3:30 PM",
+  "source": "https://gis.santa-ana.org/portal/apps/webappviewer/index.html?id=927a41e6acf34387a3d4c7a13f0b08fa",
+  "note": "Not in the data. The City's street sweeping map popup (visible layer) gives \"8:00 AM - 12:00 PM\" and \"11:30 AM - 3:30 PM\"; a hidden layer of the same map gives \"12:00 PM - 4:00 PM\" for the afternoon. A posted sign on W 3rd St west of N Baker St (an afternoon Tuesday segment; Street View, May 2025) reads \"11:30 A.M. - 3:...\" (the end is hidden by a pole)."
+ },
+ "input": {
+  "segments": 5954,
+  "unreadable": 2,
+  "segmentsDrawnTwice": 21,
+  "segmentLengthQuartilesM": [
+   38,
+   77,
+   109
+  ],
+  "centerlines": 10406,
+  "namedCenterlines": 8401
+ },
+ "placement": {
+  "method": "The sweeping segments are street centerlines split anywhere (a quarter under 40 m), so the blocks are the City's named ROW centerlines. Each segment is sampled every 5 m; a sample goes to the nearest named centerline within 8 m running the same way (code shared with santa-monica.mjs). A block keeps a segment covering at least 15% of it and 15 m (60% of a block under 25 m), on both sides, or on the one side the City names.",
+  "sampledKm": 528.4,
+  "placedKm": 520.8,
+  "placedShare": 0.9856,
+  "segmentsNotPlaced": 99,
+  "segmentsNotPlacedKm": 4.75,
+  "notPlacedExamples": [
+   {
+    "id": 4073,
+    "route": "AF",
+    "m": 322,
+    "at": [
+     -117.914159,
+     33.747048
+    ]
+   },
+   {
+    "id": 5051,
+    "route": "AF",
+    "m": 322,
+    "at": [
+     -117.915244,
+     33.747041
+    ]
+   },
+   {
+    "id": 8005,
+    "route": "PH",
+    "m": 270,
+    "at": [
+     -117.906645,
+     33.724531
+    ]
+   },
+   {
+    "id": 8241,
+    "route": "PH",
+    "m": 264,
+    "at": [
+     -117.907463,
+     33.722224
+    ]
+   },
+   {
+    "id": 1398,
+    "route": "PT",
+    "m": 254,
+    "at": [
+     -117.864598,
+     33.763569
+    ]
+   },
+   {
+    "id": 7151,
+    "route": "PW",
+    "m": 177,
+    "at": [
+     -117.888576,
+     33.733678
+    ]
+   },
+   {
+    "id": 7973,
+    "route": "PW",
+    "m": 147,
+    "at": [
+     -117.888568,
+     33.732218
+    ]
+   },
+   {
+    "id": 2313,
+    "route": "PH",
+    "m": 122,
+    "at": [
+     -117.913862,
+     33.726588
+    ]
+   },
+   {
+    "id": 2161,
+    "route": "PH",
+    "m": 120,
+    "at": [
+     -117.909484,
+     33.727151
+    ]
+   },
+   {
+    "id": 2205,
+    "route": "PH",
+    "m": 119,
+    "at": [
+     -117.908099,
+     33.724168
+    ]
+   },
+   {
+    "id": 2194,
+    "route": "PH",
+    "m": 109,
+    "at": [
+     -117.907996,
+     33.725191
+    ]
+   },
+   {
+    "id": 4684,
+    "route": "AF",
+    "m": 101,
+    "at": [
+     -117.917432,
+     33.748389
+    ]
+   },
+   {
+    "id": 4733,
+    "route": "AF",
+    "m": 101,
+    "at": [
+     -117.916346,
+     33.748396
+    ]
+   },
+   {
+    "id": 4813,
+    "route": "AF",
+    "m": 101,
+    "at": [
+     -117.916315,
+     33.745679
+    ]
+   },
+   {
+    "id": 4992,
+    "route": "AF",
+    "m": 100,
+    "at": [
+     -117.918518,
+     33.748381
+    ]
+   }
+  ],
+  "piecesBelowThreshold": 880,
+  "piecesBelowThresholdKm": 11.89,
+  "sidesWithSeveralRules": 1,
+  "severalRulesExamples": [
+   {
+    "c": "8690",
+    "s": "S Flower St",
+    "sides": [
+     "East: Thu 8-12, Thu 11:30-15:30",
+     "West: Thu 8-12, Thu 11:30-15:30"
+    ]
+   }
+  ]
+ },
+ "sides": {
+  "linesOnBothSides": 5035,
+  "linesOnOneSide": 126,
+  "oneSideNotPlaceable": {
+   "count": 0,
+   "examples": [],
+   "note": "A line marked for one side (N, S, E, W) on a street running that way: shown on both sides (the safe reading)."
+  },
+  "sideConflicts": {
+   "count": 4,
+   "examples": [
+    {
+     "id": 3216,
+     "ss": "W",
+     "note": "ARTERIAL - EAST SIDE FRIDAY"
+    },
+    {
+     "id": 3256,
+     "ss": "W",
+     "note": "ARTERIAL - EAST SIDE FRIDAY"
+    },
+    {
+     "id": 3266,
+     "ss": "W",
+     "note": "ARTERIAL - EAST SIDE FRIDAY"
+    },
+    {
+     "id": 5046,
+     "ss": "W",
+     "note": "EAST SIDE OF ENGLISH - FIRST SIX HOUSES ONLY"
+    }
+   ],
+   "note": "SS_LS and the note name different sides: shown on both sides (the safe reading)."
+  },
+  "notes": [
+   {
+    "id": 653,
+    "route": "AW",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 663,
+    "route": "AW",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 673,
+    "route": "AW",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 1485,
+    "route": "AW",
+    "ss": null,
+    "note": "ARTERIAL; Route 855 - Wed"
+   },
+   {
+    "id": 1791,
+    "route": "AM",
+    "ss": "S",
+    "note": "SOUTH SIDE OF SANTA CLARA ONLY"
+   },
+   {
+    "id": 2716,
+    "route": "AF",
+    "ss": "W",
+    "note": "WEST SIDE ONLY"
+   },
+   {
+    "id": 3216,
+    "route": "AM",
+    "ss": "W",
+    "note": "ARTERIAL - EAST SIDE FRIDAY"
+   },
+   {
+    "id": 3256,
+    "route": "AM",
+    "ss": "W",
+    "note": "ARTERIAL - EAST SIDE FRIDAY"
+   },
+   {
+    "id": 3266,
+    "route": "AM",
+    "ss": "W",
+    "note": "ARTERIAL - EAST SIDE FRIDAY"
+   },
+   {
+    "id": 3286,
+    "route": "PM",
+    "ss": "N",
+    "note": "NORTH SIDE OF SANTA CLARA ONLY"
+   },
+   {
+    "id": 3981,
+    "route": "AT",
+    "ss": null,
+    "note": "WEST SIDE ONLY"
+   },
+   {
+    "id": 4617,
+    "route": "AW",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 4667,
+    "route": "AW",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 4736,
+    "route": "AW",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 4746,
+    "route": "AW",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 5046,
+    "route": "AT",
+    "ss": "W",
+    "note": "EAST SIDE OF ENGLISH - FIRST SIX HOUSES ONLY"
+   },
+   {
+    "id": 5596,
+    "route": "AF",
+    "ss": null,
+    "note": "Z"
+   },
+   {
+    "id": 6288,
+    "route": "AH",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 6308,
+    "route": "AH",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 6328,
+    "route": "AH",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 6347,
+    "route": "AF",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 6406,
+    "route": "AH",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 6788,
+    "route": "AF",
+    "ss": "E",
+    "note": "EAST SIDE ONLY"
+   },
+   {
+    "id": 7193,
+    "route": "AH",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 7360,
+    "route": "AF",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 7509,
+    "route": "AW",
+    "ss": null,
+    "note": "ARTERIAL; Route 855 - Wed"
+   },
+   {
+    "id": 7946,
+    "route": "AF",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 8984,
+    "route": "AH",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9065,
+    "route": "AH",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9073,
+    "route": "AH",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9080,
+    "route": "AH",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9084,
+    "route": "AH",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9096,
+    "route": "AH",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9164,
+    "route": "AH",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9689,
+    "route": "AF",
+    "ss": "W",
+    "note": "WEST SIDE ONLY"
+   },
+   {
+    "id": 9711,
+    "route": "PF",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9712,
+    "route": "PF",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9714,
+    "route": "AH",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9715,
+    "route": "AH",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9716,
+    "route": "AF",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9717,
+    "route": "AF",
+    "ss": "S",
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9718,
+    "route": "AH",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   },
+   {
+    "id": 9719,
+    "route": "AH",
+    "ss": null,
+    "note": "FRONTAGE ROAD"
+   }
+  ]
+ },
+ "output": {
+  "blocks": 4447,
+  "sides": 8789,
+  "rules": 8791,
+  "rulesByDayAndHours": {
+   "Tue 8-12": 1014,
+   "Mon 11:30-15:30": 731,
+   "Fri 8-12": 946,
+   "Fri 11:30-15:30": 765,
+   "Mon 8-12": 859,
+   "Wed 8-12": 1061,
+   "Tue 11:30-15:30": 728,
+   "Thu 8-12": 1080,
+   "Wed 11:30-15:30": 833,
+   "Thu 11:30-15:30": 774
+  },
+  "oddSideKnown": 4422,
+  "withNeighborhood": 4021,
+  "blocksByNeighborhood": {
+   "Morrison / Eldridge Park": 52,
+   "Fairbridge Square": 15,
+   "Mabury Park": 59,
+   "Riverview West": 460,
+   "Young Square": 28,
+   "Park Santiago": 117,
+   "Concord": 16,
+   "Artesia Pilar": 187,
+   "Willard": 57,
+   "Logan": 14,
+   "French Park": 47,
+   "Lacy": 58,
+   "Fairhaven": 45,
+   "Fisher Park": 17,
+   "Casa De Santiago": 19,
+   "Floral Park": 53,
+   "West Floral Park": 68,
+   "Riverview": 80,
+   "Meredith Parkwood": 37,
+   "Edna Park": 30,
+   "Portola Park": 49,
+   "Santa Ana Triangle": 10,
+   "Washington Square": 54,
+   "French Court": 32,
+   "Santa Anita": 116,
+   "Grand Sunrise": 10,
+   "Pico-Lowell": 95,
+   "Central City": 107,
+   "Saddleback View": 41,
+   "Flower Park": 38,
+   "Casa Bonita": 37,
+   "Downtown": 2,
+   "Pacific Park": 228,
+   "Heninger Park": 142,
+   "Windsor Village North": 43,
+   "Madison Park": 156,
+   "Mid-City": 143,
+   "West Grove Valley": 41,
+   "Bella Vista": 62,
+   "New Horizons": 101,
+   "Cornerstone Village": 17,
+   "Lyon Street": 12,
+   "Windsor Village": 44,
+   "Wilshire Square": 58,
+   "Delhi": 88,
+   "Laurelhurst": 40,
+   "Santa Ana Memorial Park": 191,
+   "Bristol / Warner": 37,
+   "Centennial Park": 73,
+   "Valley Adams": 68,
+   "Sunwood Central": 33,
+   "Thornton Park": 75,
+   "Cedar Evergreen Co-Op": 8,
+   "Shadow Run": 27,
+   "Morning Sunwood": 62,
+   "South Coast": 65,
+   "Sandpointe": 102,
+   "Rosewood Baker": 10,
+   "Metro Classic": 25,
+   "Republic Homes": 18,
+   "Zoo District": 2
+  }
+ },
+ "skipped": {
+  "unreadable": [
+   {
+    "id": 1251,
+    "why": "no geometry"
+   },
+   {
+    "id": 3862,
+    "why": "no geometry"
+   }
+  ]
+ },
+ "ticketCheck": "Santa Ana publishes no parking citations with time and place, so no ticket cross-check.",
+ "searchCheck": {
+  "blocksChecked": 4447,
+  "agree": 4391,
+  "otherRoute": 31,
+  "outsideAll": 21,
+  "inOutsideArea": 4,
+  "examples": [
+   {
+    "c": "839",
+    "s": "N Newhope St",
+    "routes": [
+     "PF"
+    ],
+    "search": [
+     "AF"
+    ]
+   },
+   {
+    "c": "872",
+    "s": "N Newhope St",
+    "routes": [
+     "PF"
+    ],
+    "search": [
+     "AF"
+    ]
+   },
+   {
+    "c": "2560",
+    "s": "W Washington Ave",
+    "routes": [
+     "AT"
+    ],
+    "search": [
+     "PT"
+    ]
+   },
+   {
+    "c": "3082",
+    "s": "W Washington Ave",
+    "routes": [
+     "AT"
+    ],
+    "search": [
+     "PT"
+    ]
+   },
+   {
+    "c": "3879",
+    "s": "N Newhope St",
+    "routes": [
+     "PF"
+    ],
+    "search": [
+     "AF"
+    ]
+   },
+   {
+    "c": "4176",
+    "s": "N Newhope St",
+    "routes": [
+     "PF"
+    ],
+    "search": [
+     "AF"
+    ]
+   },
+   {
+    "c": "4539",
+    "s": "W Camile St",
+    "routes": [
+     "PH"
+    ],
+    "search": [
+     "AF"
+    ]
+   },
+   {
+    "c": "4633",
+    "s": "S Flower St",
+    "routes": [
+     "AH"
+    ],
+    "search": [
+     "PH"
+    ]
+   },
+   {
+    "c": "4796",
+    "s": "E Chestnut Ave",
+    "routes": [
+     "AM"
+    ],
+    "search": [
+     "N/A"
+    ]
+   },
+   {
+    "c": "4841",
+    "s": "S Raitt St",
+    "routes": [
+     "AW"
+    ],
+    "search": [
+     "PW"
+    ]
+   },
+   {
+    "c": "5381",
+    "s": "W Russell Ave",
+    "routes": [
+     "PH"
+    ],
+    "search": [
+     "AF"
+    ]
+   },
+   {
+    "c": "5457",
+    "s": "W Russell Ave",
+    "routes": [
+     "PH"
+    ],
+    "search": [
+     "AF"
+    ]
+   },
+   {
+    "c": "5886",
+    "s": "W Warner Ave",
+    "routes": [
+     "AH"
+    ],
+    "search": [
+     "PH"
+    ]
+   },
+   {
+    "c": "5888",
+    "s": "W Warner Ave",
+    "routes": [
+     "AH"
+    ],
+    "search": [
+     "PH"
+    ]
+   },
+   {
+    "c": "5891",
+    "s": "W Warner Ave",
+    "routes": [
+     "AH"
+    ],
+    "search": [
+     "PH"
+    ]
+   }
+  ],
+  "source": "https://gis.santa-ana.org/server/rest/services/Public/PWA_SweepTrash/FeatureServer/2",
+  "note": "The City's street sweeping map finds an address's schedule in polygons, one per route (AM Monday ... PM Friday) and one \"Address Outside of Residental Sweeping Area\". Each block's middle is tested: agree = it lies in a polygon of one of its routes."
+ }
+}

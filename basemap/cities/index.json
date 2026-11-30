@@ -120,6 +120,16 @@
     "maxzoom": 13,
     "bytes": 7464510
   },
+  "santa-ana": {
+    "build": "20261130",
+    "maxzoom": 13,
+    "bytes": 5418795
+  },
+  "santa-barbara": {
+    "build": "20261130",
+    "maxzoom": 13,
+    "bytes": 1564516
+  },
   "santa-monica": {
     "build": "20261018",
     "maxzoom": 13,
@@ -139,5 +149,10 @@
     "build": "20261018",
     "maxzoom": 13,
     "bytes": 9135388
+  },
+  "west-hollywood": {
+    "build": "20261130",
+    "maxzoom": 13,
+    "bytes": 6211361
   }
 }

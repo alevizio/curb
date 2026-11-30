@@ -1,0 +1,243 @@
+{
+ "id": "santa-ana",
+ "name": "Santa Ana",
+ "region": "California",
+ "tz": "America/Los_Angeles",
+ "center": [
+  33.7395,
+  -117.8605
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   33.6922,
+   -117.946
+  ],
+  [
+   33.7806,
+   -117.829
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-19": "Martin Luther King, Jr. Day",
+  "2026-02-16": "Presidents' Day",
+  "2026-03-31": "Cesar Chavez Day",
+  "2026-05-25": "Memorial Day",
+  "2026-07-03": "Independence Day (observed)",
+  "2026-09-07": "Labor Day",
+  "2026-11-11": "Veterans' Day",
+  "2026-11-26": "Thanksgiving Day",
+  "2026-11-27": "Friday after Thanksgiving Day",
+  "2026-12-24": "Christmas Eve",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-01-18": "Martin Luther King, Jr. Day",
+  "2027-02-15": "Presidents' Day",
+  "2027-03-31": "Cesar Chavez Day",
+  "2027-05-31": "Memorial Day",
+  "2027-07-05": "Independence Day (observed)",
+  "2027-09-06": "Labor Day",
+  "2027-11-11": "Veterans' Day",
+  "2027-11-25": "Thanksgiving Day",
+  "2027-11-26": "Friday after Thanksgiving Day",
+  "2027-12-23": "Last working day before Christmas",
+  "2027-12-24": "Christmas Day (observed)",
+  "2027-12-31": "New Year's Day (observed)"
+ },
+ "holidaysSource": "https://santa-ana.gov/holiday-street-sweeping-schedule/",
+ "holidaysNote": "2026 from the City's holiday street sweeping schedule; 2027 is not posted yet and is derived from the City holiday rule in the Public Works FAQ (a Saturday holiday kept the Friday before, a Sunday one the Monday after)",
+ "holidayRule": "all",
+ "fine": null,
+ "tow": "no",
+ "fineSource": null,
+ "agency": "City of Santa Ana Public Works Agency",
+ "scheduleUrl": "https://santa-ana.gov/street-sweeping/",
+ "sources": [
+  {
+   "name": "Residential Street Sweeping (Public Works Agency, PWA_SweepTrash layer 0)",
+   "url": "https://gis.santa-ana.org/server/rest/services/Public/PWA_SweepTrash/FeatureServer/0",
+   "license": "Public layer of the City's GIS server; no license on the layer. The City's open data hub publishes its street sweeping map from the same routes under ODC PDDL",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Street sweeping map (route hours, from its popup)",
+   "url": "https://gis.santa-ana.org/portal/apps/webappviewer/index.html?id=927a41e6acf34387a3d4c7a13f0b08fa",
+   "license": "City of Santa Ana web map",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Centerlines (PWA_ROWCenterlines)",
+   "url": "https://gis.santa-ana.org/server/rest/services/Public/PWA_ROWCenterlines/FeatureServer/0",
+   "license": "ODC PDDL (City of Santa Ana open data hub)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Neighborhoods Associations",
+   "url": "https://gis.santa-ana.org/server/rest/services/Public/Neighborhoods/FeatureServer/0",
+   "license": "ODC PDDL (City of Santa Ana open data hub)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Residential Street Sweeping search polygons (PWA_SweepTrash layer 2), for the cross-check",
+   "url": "https://gis.santa-ana.org/server/rest/services/Public/PWA_SweepTrash/FeatureServer/2",
+   "license": "Public layer of the City's GIS server",
+   "fetched": "2026-11-30"
+  }
+ ],
+ "words": {
+  "rule": "Weekly street sweeping by posted signs: no parking on the sweeping day in the morning (8 AM to noon) or the afternoon (11:30 AM to 3:30 PM), as the sign says; both sides of a street are swept the same day.",
+  "afterpass": "All year · not on City holidays, or when the City cancels for rain · a ticket, no tow",
+  "dataNotes": "The City's residential street sweeping map data gives each street segment its weekday and a morning or afternoon route; the hours are the ones the City's street sweeping map gives for each route. Both sides are swept the same day unless the City marks one side only. The City cancels sweeping in steady rain and announces it on santa-ana.gov and the mySantaAna app."
+ },
+ "neighborhoods": [
+  {
+   "name": "Artesia Pilar",
+   "bbox": "-117.9032,33.7454,-117.8850,33.7600"
+  },
+  {
+   "name": "Bella Vista",
+   "bbox": "-117.9026,33.7345,-117.8938,33.7400"
+  },
+  {
+   "name": "Centennial Park",
+   "bbox": "-117.9085,33.7153,-117.9001,33.7272"
+  },
+  {
+   "name": "Central City",
+   "bbox": "-117.8940,33.7345,-117.8851,33.7454"
+  },
+  {
+   "name": "Delhi",
+   "bbox": "-117.8680,33.7101,-117.8565,33.7224"
+  },
+  {
+   "name": "Fairhaven",
+   "bbox": "-117.8560,33.7633,-117.8515,33.7733"
+  },
+  {
+   "name": "Floral Park",
+   "bbox": "-117.8774,33.7600,-117.8695,33.7707"
+  },
+  {
+   "name": "French Park",
+   "bbox": "-117.8666,33.7507,-117.8592,33.7556"
+  },
+  {
+   "name": "Heninger Park",
+   "bbox": "-117.8765,33.7345,-117.8677,33.7455"
+  },
+  {
+   "name": "Lacy",
+   "bbox": "-117.8646,33.7455,-117.8584,33.7526"
+  },
+  {
+   "name": "Laurelhurst",
+   "bbox": "-117.8961,33.7160,-117.8907,33.7231"
+  },
+  {
+   "name": "Mabury Park",
+   "bbox": "-117.8519,33.7498,-117.8406,33.7599"
+  },
+  {
+   "name": "Madison Park",
+   "bbox": "-117.8679,33.7224,-117.8564,33.7341"
+  },
+  {
+   "name": "Mid-City",
+   "bbox": "-117.8934,33.7272,-117.8765,33.7345"
+  },
+  {
+   "name": "Morning Sunwood",
+   "bbox": "-117.9042,33.7074,-117.8962,33.7155"
+  },
+  {
+   "name": "Morrison / Eldridge Park",
+   "bbox": "-117.8848,33.7719,-117.8754,33.7786"
+  },
+  {
+   "name": "New Horizons",
+   "bbox": "-117.9064,33.7272,-117.8940,33.7345"
+  },
+  {
+   "name": "Pacific Park",
+   "bbox": "-117.8677,33.7335,-117.8564,33.7455"
+  },
+  {
+   "name": "Park Santiago",
+   "bbox": "-117.8663,33.7600,-117.8560,33.7745"
+  },
+  {
+   "name": "Pico-Lowell",
+   "bbox": "-117.8852,33.7345,-117.8764,33.7455"
+  },
+  {
+   "name": "Portola Park",
+   "bbox": "-117.8507,33.7599,-117.8438,33.7672"
+  },
+  {
+   "name": "Riverview",
+   "bbox": "-117.8967,33.7599,-117.8849,33.7692"
+  },
+  {
+   "name": "Riverview West",
+   "bbox": "-117.9440,33.7309,-117.9138,33.7597"
+  },
+  {
+   "name": "Saddleback View",
+   "bbox": "-117.8519,33.7455,-117.8438,33.7523"
+  },
+  {
+   "name": "Sandpointe",
+   "bbox": "-117.8765,33.6942,-117.8682,33.7053"
+  },
+  {
+   "name": "Santa Ana Memorial Park",
+   "bbox": "-117.8853,33.7161,-117.8679,33.7273"
+  },
+  {
+   "name": "Santa Anita",
+   "bbox": "-117.9202,33.7383,-117.9096,33.7590"
+  },
+  {
+   "name": "South Coast",
+   "bbox": "-117.8855,33.6967,-117.8769,33.7097"
+  },
+  {
+   "name": "Thornton Park",
+   "bbox": "-117.8975,33.7074,-117.8854,33.7162"
+  },
+  {
+   "name": "Valley Adams",
+   "bbox": "-117.9037,33.7154,-117.8941,33.7272"
+  },
+  {
+   "name": "Washington Square",
+   "bbox": "-117.8839,33.7515,-117.8764,33.7601"
+  },
+  {
+   "name": "West Floral Park",
+   "bbox": "-117.8850,33.7600,-117.8761,33.7704"
+  },
+  {
+   "name": "West Grove Valley",
+   "bbox": "-117.9439,33.7330,-117.9374,33.7388"
+  },
+  {
+   "name": "Willard",
+   "bbox": "-117.8765,33.7515,-117.8697,33.7600"
+  },
+  {
+   "name": "Wilshire Square",
+   "bbox": "-117.8765,33.7270,-117.8678,33.7345"
+  },
+  {
+   "name": "Windsor Village",
+   "bbox": "-117.9140,33.7275,-117.9064,33.7359"
+  },
+  {
+   "name": "Windsor Village North",
+   "bbox": "-117.9116,33.7350,-117.9067,33.7413"
+  }
+ ]
+}

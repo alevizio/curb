@@ -1,0 +1,195 @@
+{
+ "id": "santa-barbara",
+ "name": "Santa Barbara",
+ "region": "California",
+ "tz": "America/Los_Angeles",
+ "center": [
+  34.4279,
+  -119.6849
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   34.394,
+   -119.7651
+  ],
+  [
+   34.4573,
+   -119.6379
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-19": "Martin Luther King Jr. Day",
+  "2026-02-16": "Presidents' Day",
+  "2026-03-31": "Cesar Chavez Day",
+  "2026-05-25": "Memorial Day",
+  "2026-06-19": "Juneteenth",
+  "2026-07-03": "Independence Day",
+  "2026-09-07": "Labor Day",
+  "2026-11-11": "Veterans Day",
+  "2026-11-26": "Thanksgiving Day",
+  "2026-11-27": "Day after Thanksgiving",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-01-18": "Martin Luther King Jr. Day",
+  "2027-02-15": "Presidents' Day",
+  "2027-03-31": "Cesar Chavez Day",
+  "2027-05-31": "Memorial Day",
+  "2027-06-18": "Juneteenth (observed)",
+  "2027-07-05": "Independence Day (observed)",
+  "2027-09-06": "Labor Day",
+  "2027-11-11": "Veterans Day",
+  "2027-11-25": "Thanksgiving Day",
+  "2027-11-26": "Day after Thanksgiving",
+  "2027-12-24": "Christmas Day (observed)",
+  "2027-12-31": "New Year's Day (observed)"
+ },
+ "holidaysSource": "https://santabarbaraca.gov/StreetSweeping",
+ "holidaysNote": "2026 and January 1, 2027 from the City's list; the rest of 2027 is not posted yet and is derived from the same holidays (a Saturday holiday kept the Friday before, a Sunday one the Monday after)",
+ "holidayRule": "all",
+ "fine": null,
+ "tow": "no",
+ "fineSource": null,
+ "agency": "City of Santa Barbara (residential sweeping: Sustainability & Resilience, Creeks Division; commercial sweeping: Public Works, Streets Division)",
+ "scheduleUrl": "https://santabarbaraca.gov/StreetSweeping",
+ "sources": [
+  {
+   "name": "Street Sweeping Routes 2026 (City of Santa Barbara, Sustainability & Resilience and Transportation Department)",
+   "url": "https://services3.arcgis.com/hMpg7vsYb74pEKjX/arcgis/rest/services/StreetSweepingRoutes2026_WFL1/FeatureServer/2",
+   "license": "no license stated; public layer behind the City's street sweeping map, credit as the City asks",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "SBC Centerlines (Santa Barbara County street centerline)",
+   "url": "https://services.arcgis.com/KkJhFbLnXVqahKz2/arcgis/rest/services/SBC_Centerlines_20210908/FeatureServer/0",
+   "license": "no license stated; public, reference use, no warranty",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Address Points (Santa Barbara County)",
+   "url": "https://services.arcgis.com/KkJhFbLnXVqahKz2/arcgis/rest/services/Address_Points/FeatureServer/0",
+   "license": "no license stated; public",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Neighborhoods (City of Santa Barbara)",
+   "url": "https://services3.arcgis.com/hMpg7vsYb74pEKjX/arcgis/rest/services/Neighborhoods_Clean_Community_Version/FeatureServer/0",
+   "license": "no license stated; public",
+   "fetched": "2026-11-30"
+  }
+ ],
+ "credit": "Sustainability & Resilience and Transportation Department, City of Santa Barbara",
+ "creditUrl": "https://santabarbaraca.gov/streetsweepingmap",
+ "words": {
+  "rule": "Street sweeping by posted signs: no parking on the days and hours on the sign, weekly or on set weeks of the month; on many streets the two sides have different days.",
+  "afterpass": "All year · not on City holidays, or when the City cancels for rain · a ticket where signs are posted, no tow",
+  "dataNotes": "The City's 2026 street sweeping routes (the data behind its street sweeping map) give each curb its own line with the schedule as the sign says it. Each line was put on the side of the County's street centerline it runs along. The City cancels sweeping and its tickets on holidays and in steady rain: check santabarbaraca.gov/StreetSweeping or the hotline, (805) 897-1903."
+ },
+ "neighborhoods": [
+  {
+   "name": "Alta Mesa",
+   "bbox": "-119.7322,34.4029,-119.7015,34.4121"
+  },
+  {
+   "name": "Bel Air",
+   "bbox": "-119.7412,34.4049,-119.7256,34.4238"
+  },
+  {
+   "name": "Campanil",
+   "bbox": "-119.7561,34.4049,-119.7393,34.4181"
+  },
+  {
+   "name": "Downtown",
+   "bbox": "-119.7093,34.4165,-119.6958,34.4264"
+  },
+  {
+   "name": "East Beach",
+   "bbox": "-119.6894,34.4143,-119.6547,34.4226"
+  },
+  {
+   "name": "East Mesa",
+   "bbox": "-119.7227,34.3960,-119.7021,34.4049"
+  },
+  {
+   "name": "East San Roque",
+   "bbox": "-119.7342,34.4396,-119.7196,34.4493"
+  },
+  {
+   "name": "Eastside",
+   "bbox": "-119.6899,34.4201,-119.6613,34.4334"
+  },
+  {
+   "name": "Hidden Valley",
+   "bbox": "-119.7555,34.4181,-119.7351,34.4327"
+  },
+  {
+   "name": "Hitchcock",
+   "bbox": "-119.7422,34.4362,-119.7366,34.4398"
+  },
+  {
+   "name": "Hope",
+   "bbox": "-119.7631,34.4417,-119.7443,34.4553"
+  },
+  {
+   "name": "Laguna",
+   "bbox": "-119.7036,34.4199,-119.6866,34.4319"
+  },
+  {
+   "name": "Lower East",
+   "bbox": "-119.6934,34.4177,-119.6800,34.4268"
+  },
+  {
+   "name": "Lower Riviera",
+   "bbox": "-119.7108,34.4300,-119.6887,34.4360"
+  },
+  {
+   "name": "Lower State",
+   "bbox": "-119.6981,34.4122,-119.6868,34.4199"
+  },
+  {
+   "name": "Lower West",
+   "bbox": "-119.7129,34.4076,-119.6975,34.4161"
+  },
+  {
+   "name": "Milpas",
+   "bbox": "-119.6909,34.4204,-119.6772,34.4306"
+  },
+  {
+   "name": "Oak Park",
+   "bbox": "-119.7277,34.4203,-119.7082,34.4386"
+  },
+  {
+   "name": "Samarkand",
+   "bbox": "-119.7337,34.4275,-119.7264,34.4393"
+  },
+  {
+   "name": "San Roque",
+   "bbox": "-119.7467,34.4409,-119.7336,34.4540"
+  },
+  {
+   "name": "Upper East",
+   "bbox": "-119.7223,34.4252,-119.7014,34.4388"
+  },
+  {
+   "name": "Upper State",
+   "bbox": "-119.7585,34.4356,-119.7248,34.4442"
+  },
+  {
+   "name": "West Beach",
+   "bbox": "-119.7013,34.4066,-119.6904,34.4139"
+  },
+  {
+   "name": "West Downtown",
+   "bbox": "-119.7123,34.4124,-119.6954,34.4222"
+  },
+  {
+   "name": "West Mesa",
+   "bbox": "-119.7367,34.3965,-119.7214,34.4049"
+  },
+  {
+   "name": "Westside",
+   "bbox": "-119.7346,34.4120,-119.7093,34.4261"
+  }
+ ]
+}

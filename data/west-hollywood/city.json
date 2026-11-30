@@ -1,0 +1,91 @@
+{
+ "id": "west-hollywood",
+ "name": "West Hollywood",
+ "region": "California",
+ "tz": "America/Los_Angeles",
+ "center": [
+  34.0859,
+  -118.3847
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   34.0744,
+   -118.3986
+  ],
+  [
+   34.0998,
+   -118.3414
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-19": "Martin Luther King's Birthday",
+  "2026-02-16": "Presidents' Day",
+  "2026-03-31": "March 31 holiday",
+  "2026-05-25": "Memorial Day",
+  "2026-06-19": "Juneteenth",
+  "2026-07-03": "Independence Day (observed)",
+  "2026-07-04": "Independence Day",
+  "2026-09-07": "Labor Day",
+  "2026-10-12": "Indigenous Peoples' Day",
+  "2026-11-11": "Veterans Day",
+  "2026-11-26": "Thanksgiving Day",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-01-18": "Martin Luther King's Birthday",
+  "2027-02-15": "Presidents' Day",
+  "2027-03-31": "March 31 holiday",
+  "2027-05-31": "Memorial Day",
+  "2027-06-18": "Juneteenth (observed)",
+  "2027-06-19": "Juneteenth",
+  "2027-07-04": "Independence Day",
+  "2027-07-05": "Independence Day (observed)",
+  "2027-09-06": "Labor Day",
+  "2027-10-11": "Indigenous Peoples' Day",
+  "2027-11-11": "Veterans Day",
+  "2027-11-25": "Thanksgiving Day",
+  "2027-12-24": "Christmas Day (observed)",
+  "2027-12-25": "Christmas Day",
+  "2027-12-31": "New Year's Day (observed)"
+ },
+ "holidaysSource": "https://www.weho.org/city-government/city-departments/public-works/parking-services/parking-enforcement",
+ "holidaysNote": "The City's table of holidays when street cleaning is not enforced, with its rule: a Saturday holiday also observed on the Friday, a Sunday one on the Monday, restrictions lifted on both days. Harvey Milk Day (May 22) is enforced.",
+ "holidayRule": "all",
+ "fine": null,
+ "tow": "no",
+ "fineSource": null,
+ "agency": "City of West Hollywood Public Works (Facilities and Field Services; Parking Services)",
+ "scheduleUrl": "https://www.weho.org/city-government/city-departments/public-works/parking-services/parking-enforcement/street-sweeping-schedules",
+ "sources": [
+  {
+   "name": "Street Sweeping (Public Works, DPW/Street_Sweeping MapServer: early morning and Monday to Friday layers)",
+   "url": "https://gis.weho.org/arcgis/rest/services/DPW/Street_Sweeping/MapServer",
+   "license": "no license stated on the GIS server; weho.org's terms reserve copying and distribution of its content to written permission (see docs/multi-city/west-hollywood.md)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Centerlines (OnlineLookups)",
+   "url": "https://gis.weho.org/arcgis/rest/services/OnlineLookups/MapServer/2",
+   "license": "no license stated on the GIS server; weho.org's terms reserve copying and distribution of its content to written permission (see docs/multi-city/west-hollywood.md)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Site Address Points (OnlineLookups)",
+   "url": "https://gis.weho.org/arcgis/rest/services/OnlineLookups/MapServer/1",
+   "license": "no license stated on the GIS server; weho.org's terms reserve copying and distribution of its content to written permission (see docs/multi-city/west-hollywood.md)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Street Sweeping lookup polygons (OnlineLookups), for the cross-check",
+   "url": "https://gis.weho.org/arcgis/rest/services/OnlineLookups/MapServer/3",
+   "license": "no license stated on the GIS server; weho.org's terms reserve copying and distribution of its content to written permission (see docs/multi-city/west-hollywood.md)",
+   "fetched": "2026-11-30"
+  }
+ ],
+ "words": {
+  "rule": "Weekly street sweeping by posted signs: no parking for the hour or two on the sign, one weekday a week, each side of a street on its own day; the main boulevards are also swept early in the morning.",
+  "afterpass": "All year · not on the City's parking holidays · a ticket, no tow",
+  "dataNotes": "The City's street sweeping map data (Public Works) gives each curb its own line with its day and hours, for the five weekdays and the early morning routes on the boulevards. Each line was put on the side of the City's street centerline it runs along."
+ }
+}

@@ -1,0 +1,772 @@
+{
+ "generated": "2026-11-30T21:41:26.546Z",
+ "season": "All year, weekly. Street cleaning is not enforced on the 12 holidays of the City's Holiday Parking Enforcement table (and on the observed Friday or Monday of a weekend holiday); it is enforced on Harvey Milk Day. No make-up day is mentioned.",
+ "input": {
+  "lines": {
+   "Early Morning (commercial)": 182,
+   "Monday": 101,
+   "Tuesday": 163,
+   "Wednesday": 74,
+   "Thursday": 115,
+   "Friday": 83
+  },
+  "withSchedule": 718,
+  "unreadable": 0,
+  "schedules": {
+   "Residential: Wednesday 10am-12pm": {
+    "lines": 47,
+    "km": 9.1
+   },
+   "Early morning: Monday-Friday 4am-7am (zone C)": {
+    "lines": 73,
+    "km": 8.8
+   },
+   "Residential: Tuesday 10am-12pm": {
+    "lines": 48,
+    "km": 8.2
+   },
+   "Residential: Tuesday 9am-11am": {
+    "lines": 57,
+    "km": 8
+   },
+   "Residential: Monday 9am-11am (zone B)": {
+    "lines": 57,
+    "km": 7.9
+   },
+   "Early morning: Tuesday-Thursday 5am-7am (zone D)": {
+    "lines": 62,
+    "km": 7.6
+   },
+   "Early morning: Daily 4am-7am (zone A)": {
+    "lines": 43,
+    "km": 6.6
+   },
+   "Residential: Thursday 8am-9am": {
+    "lines": 32,
+    "km": 6.4
+   },
+   "Residential: Friday 8am-9am": {
+    "lines": 27,
+    "km": 5.5
+   },
+   "Residential: Friday 8am-10am": {
+    "lines": 32,
+    "km": 5.4
+   },
+   "Residential: Wednesday 9am-11am": {
+    "lines": 27,
+    "km": 5.2
+   },
+   "Residential: Thursday 8am-10am": {
+    "lines": 36,
+    "km": 5.2
+   },
+   "Residential: Tuesday 8am-10am": {
+    "lines": 56,
+    "km": 4.9
+   },
+   "Residential: Thursday 9am-11am": {
+    "lines": 24,
+    "km": 4.6
+   },
+   "Residential: Thursday 12pm-2pm": {
+    "lines": 14,
+    "km": 4.1
+   },
+   "Residential: Friday 9am-11am": {
+    "lines": 16,
+    "km": 4
+   },
+   "Residential: Monday 8am-10am (zone A)": {
+    "lines": 42,
+    "km": 3.7
+   },
+   "Residential: Friday 10am-12pm": {
+    "lines": 8,
+    "km": 2.7
+   },
+   "Residential: Thursday 10am-12-pm": {
+    "lines": 8,
+    "km": 2.2
+   },
+   "Early morning: Monday-Friday 4am-6am (zone B)": {
+    "lines": 4,
+    "km": 0.7
+   },
+   "Residential: Monday 9:30am-11am (zone D)": {
+    "lines": 1,
+    "km": 0.2
+   },
+   "Residential: Thursday 10am-12pm": {
+    "lines": 1,
+    "km": 0.2
+   },
+   "Residential: Tuesday 9:30am-11am": {
+    "lines": 2,
+    "km": 0.1
+   },
+   "Residential: Monday 8am-9am (zone C)": {
+    "lines": 1,
+    "km": 0.1
+   }
+  },
+  "centerlines": 737,
+  "blockCenterlines": 684,
+  "intersectionPiecesLeftOut": 56,
+  "addressPoints": 30417,
+  "lookupPolygons": 439
+ },
+ "placement": {
+  "method": "Each curb line sampled every 5 m; a sample goes to the nearest Highway, Primary, Secondary or Minor centerline within 30 m whose direction is within about 37 degrees of the line, on the side where it lies (code shared with santa-monica.mjs). A side keeps a schedule carried by at least 15% of the block length and 15 m of curb (60% of a block shorter than 25 m).",
+  "sampledKm": 111.5,
+  "placedKm": 110.3,
+  "placedShare": 0.9899,
+  "metersBySideMeanDistance": {
+   "2": 208,
+   "3": 302,
+   "4": 2508,
+   "5": 7156,
+   "6": 11023,
+   "7": 12917,
+   "8": 16111,
+   "9": 18051,
+   "10": 15015,
+   "11": 7615,
+   "12": 5839,
+   "13": 4824,
+   "14": 2231,
+   "15": 2429,
+   "16": 1521,
+   "17": 928,
+   "18": 494,
+   "19": 487,
+   "20": 91,
+   "21": 106,
+   "22": 137,
+   "23": 149,
+   "24": 76,
+   "25": 118
+  },
+  "linesMostlyUnplaced": 5,
+  "linesMostlyUnplacedKm": 0.27,
+  "unplacedExamples": [
+   {
+    "id": "5:33",
+    "label": "Friday 8am-10am",
+    "m": 70,
+    "at": [
+     -118.373064,
+     34.080252
+    ]
+   },
+   {
+    "id": "5:35",
+    "label": "Friday 8am-10am",
+    "m": 68,
+    "at": [
+     -118.371149,
+     34.080256
+    ]
+   },
+   {
+    "id": "4:60",
+    "label": "Thursday 8am-10am",
+    "m": 51,
+    "at": [
+     -118.375932,
+     34.080243
+    ]
+   },
+   {
+    "id": "2:91",
+    "label": "Tuesday 8am-10am",
+    "m": 40,
+    "at": [
+     -118.366879,
+     34.087194
+    ]
+   },
+   {
+    "id": "4:59",
+    "label": "Thursday 8am-10am",
+    "m": 38,
+    "at": [
+     -118.376395,
+     34.080243
+    ]
+   }
+  ],
+  "sidesBelowThreshold": 31,
+  "sidesBelowThresholdKm": 0.27,
+  "sidesWithSeveralSchedules": 15,
+  "severalSchedulesExamples": [
+   {
+    "c": "SEG000413",
+    "s": "Doheny Rd",
+    "side": "South",
+    "rules": [
+     "Tue 10-12",
+     "Thu 10-12"
+    ]
+   },
+   {
+    "c": "SEG000512",
+    "s": "Alta Loma Rd",
+    "side": "West",
+    "rules": [
+     "Sun 4-7",
+     "Mon 4-7",
+     "Tue 4-7",
+     "Wed 4-7",
+     "Wed 9-11",
+     "Thu 4-7",
+     "Fri 4-7",
+     "Sat 4-7"
+    ]
+   },
+   {
+    "c": "SEG000260",
+    "s": "Romaine St",
+    "side": "North",
+    "rules": [
+     "Mon 8-10",
+     "Tue 5-7",
+     "Thu 5-7"
+    ]
+   },
+   {
+    "c": "SEG000050",
+    "s": "Beverly Blvd",
+    "side": "North",
+    "rules": [
+     "Tue 5-7",
+     "Thu 5-7",
+     "Thu 8-9"
+    ]
+   },
+   {
+    "c": "SEG000523",
+    "s": "Beverly Blvd",
+    "side": "North",
+    "rules": [
+     "Tue 5-7",
+     "Thu 5-7",
+     "Thu 8-9"
+    ]
+   },
+   {
+    "c": "SEG000504",
+    "s": "N Formosa Ave",
+    "side": "East",
+    "rules": [
+     "Mon 9-11",
+     "Tue 9-11"
+    ]
+   },
+   {
+    "c": "SEG000020",
+    "s": "N Vista St",
+    "side": "East",
+    "rules": [
+     "Mon 9-11",
+     "Tue 9-11"
+    ]
+   },
+   {
+    "c": "SEG000354",
+    "s": "Fountain Ave",
+    "side": "South",
+    "rules": [
+     "Mon 8-10",
+     "Thu 12-14"
+    ]
+   },
+   {
+    "c": "SEG000362",
+    "s": "N Formosa Ave",
+    "side": "East",
+    "rules": [
+     "Mon 9-11",
+     "Tue 9-11"
+    ]
+   },
+   {
+    "c": "SEG000492",
+    "s": "N Vista St",
+    "side": "East",
+    "rules": [
+     "Mon 9-11",
+     "Tue 9-11"
+    ]
+   },
+   {
+    "c": "SEG000169",
+    "s": "Doheny Rd",
+    "side": "South",
+    "rules": [
+     "Tue 10-12",
+     "Thu 10-12"
+    ]
+   },
+   {
+    "c": "SEG000409",
+    "s": "Nellas St",
+    "side": "North",
+    "rules": [
+     "Tue 10-12",
+     "Wed 10-12"
+    ]
+   },
+   {
+    "c": "SEG000429",
+    "s": "N Fairfax Ave",
+    "side": "West",
+    "rules": [
+     "Tue 10-12",
+     "Thu 12-14"
+    ]
+   },
+   {
+    "c": "SEG000527",
+    "s": "Rosewood Ave",
+    "side": "South",
+    "rules": [
+     "Thu 8-9",
+     "Fri 8-9"
+    ]
+   },
+   {
+    "c": "SEG000457",
+    "s": "Clinton St",
+    "side": "North",
+    "rules": [
+     "Thu 8-10",
+     "Fri 8-10"
+    ]
+   }
+  ]
+ },
+ "sides": {
+  "blocksWithTwoSides": 444,
+  "sameRulesBothSides": 130,
+  "differentRulesBothSides": 314,
+  "oneSideOnly": 133,
+  "sidesWithOnlyEarlyMorningRules": 312
+ },
+ "oddSide": {
+  "agree": 429,
+  "fixed": 4,
+  "pointsOnly": 0,
+  "rangesOnly": 139,
+  "unclear": 1,
+  "none": 5,
+  "fixedExamples": [
+   {
+    "c": "SEG000313",
+    "s": "Melrose Ave",
+    "ranges": "8622 8632 8623 8633",
+    "points": 8
+   },
+   {
+    "c": "SEG000559",
+    "s": "Palm Ave",
+    "ranges": "801 899 800 898",
+    "points": 52
+   },
+   {
+    "c": "SEG000340",
+    "s": "Westmount Dr",
+    "ranges": "901 999 900 998",
+    "points": 28
+   },
+   {
+    "c": "SEG000262",
+    "s": "W West Knoll Dr",
+    "ranges": "8500 8598 8501 8599",
+    "points": 65
+   }
+  ],
+  "note": "Which side holds the odd numbers: the City's address points of the block's street where 4 or more decide with 80% agreement, else the centerline's address ranges."
+ },
+ "output": {
+  "blocks": 577,
+  "sides": 1021,
+  "rules": 2197,
+  "rulesByDayAndHours": {
+   "Tue 5-7": 93,
+   "Thu 5-7": 93,
+   "Mon 4-6": 6,
+   "Tue 4-6": 6,
+   "Wed 4-6": 6,
+   "Thu 4-6": 6,
+   "Fri 4-6": 6,
+   "Sun 4-7": 88,
+   "Mon 4-7": 217,
+   "Tue 4-7": 217,
+   "Wed 4-7": 217,
+   "Thu 4-7": 217,
+   "Fri 4-7": 217,
+   "Sat 4-7": 88,
+   "Wed 10-12": 80,
+   "Tue 10-12": 74,
+   "Thu 8-10": 41,
+   "Fri 8-10": 41,
+   "Mon 9-11": 68,
+   "Tue 9-11": 71,
+   "Tue 8-10": 63,
+   "Mon 8-10": 49,
+   "Wed 9-11": 40,
+   "Fri 9-11": 21,
+   "Thu 12-14": 21,
+   "Thu 9-11": 35,
+   "Mon 8-9": 2,
+   "Thu 8-9": 48,
+   "Fri 8-9": 38,
+   "Thu 10-12": 11,
+   "Fri 10-12": 13,
+   "Tue 9:30-11": 2,
+   "Mon 9:30-11": 2
+  },
+  "oddSideKnown": 572
+ },
+ "skipped": {
+  "unreadable": []
+ },
+ "ticketCheck": "West Hollywood publishes no parking citations with time and place (data.weho.org has none), so no ticket cross-check.",
+ "lookupCheck": {
+  "sidesChecked": 1021,
+  "agree": 975,
+  "sameDayOtherHours": 14,
+  "disagree": 24,
+  "noPolygon": 8,
+  "earlyMorningRules": {
+   "checked": 1473,
+   "agree": 1442
+  },
+  "daytimeRules": {
+   "checked": 712,
+   "agree": 679
+  },
+  "examples": [
+   {
+    "c": "SEG000413",
+    "s": "Doheny Rd",
+    "side": "South",
+    "rules": [
+     "Tue 10-12",
+     "Thu 10-12"
+    ],
+    "lookup": [
+     "DAILY 4-7"
+    ]
+   },
+   {
+    "c": "SEG000413",
+    "s": "Doheny Rd",
+    "side": "North",
+    "rules": [
+     "Sun 4-7",
+     "Mon 4-7",
+     "Tue 4-7",
+     "Wed 4-7",
+     "Thu 4-7",
+     "Fri 4-7",
+     "Sat 4-7"
+    ],
+    "lookup": [
+     "WEDNESDAY 10-12"
+    ]
+   },
+   {
+    "c": "SEG000512",
+    "s": "Alta Loma Rd",
+    "side": "West",
+    "rules": [
+     "Sun 4-7",
+     "Mon 4-7",
+     "Tue 4-7",
+     "Wed 4-7",
+     "Wed 9-11",
+     "Thu 4-7",
+     "Fri 4-7",
+     "Sat 4-7"
+    ],
+    "lookup": [
+     "WEDNESDAY 9-11"
+    ]
+   },
+   {
+    "c": "SEG000231",
+    "s": "Santa Monica Blvd",
+    "side": "Southeast",
+    "rules": [
+     "Sun 4-7",
+     "Mon 4-7",
+     "Tue 4-7",
+     "Wed 4-7",
+     "Thu 4-7",
+     "Fri 4-7",
+     "Sat 4-7"
+    ],
+    "lookup": [
+     "MONDAY THROUGH FRIDAY 4-7"
+    ]
+   },
+   {
+    "c": "SEG000416",
+    "s": "Santa Monica Blvd",
+    "side": "North",
+    "rules": [
+     "Fri 9-11"
+    ],
+    "lookup": [
+     "MONDAY THROUGH FRIDAY 4-7"
+    ]
+   },
+   {
+    "c": "SEG000179",
+    "s": "Santa Monica Blvd",
+    "side": "North",
+    "rules": [
+     "Thu 12-14"
+    ],
+    "lookup": [
+     "MONDAY THROUGH FRIDAY 4-7"
+    ]
+   },
+   {
+    "c": "SEG000607",
+    "s": "Greenacre Ave",
+    "side": "East",
+    "rules": [
+     "Mon 9-11"
+    ],
+    "lookup": [
+     "MONDAY THROUGH FRIDAY 4-7"
+    ]
+   },
+   {
+    "c": "SEG000112",
+    "s": "Fountain Ave",
+    "side": "South",
+    "rules": [
+     "Mon 4-7",
+     "Tue 4-7",
+     "Wed 4-7",
+     "Thu 4-7",
+     "Fri 4-7"
+    ],
+    "lookup": [
+     "MONDAY 8-10"
+    ]
+   },
+   {
+    "c": "SEG000027",
+    "s": "Lexington Ave",
+    "side": "South",
+    "rules": [
+     "Mon 4-7",
+     "Tue 4-7",
+     "Wed 4-7",
+     "Thu 4-7",
+     "Fri 4-7"
+    ],
+    "lookup": [
+     "TUESDAY 8-10"
+    ]
+   },
+   {
+    "c": "SEG000027",
+    "s": "Lexington Ave",
+    "side": "North",
+    "rules": [
+     "Mon 4-7",
+     "Tue 4-7",
+     "Wed 4-7",
+     "Thu 4-7",
+     "Fri 4-7"
+    ],
+    "lookup": [
+     "MONDAY 8-10"
+    ]
+   },
+   {
+    "c": "SEG000050",
+    "s": "Beverly Blvd",
+    "side": "North",
+    "rules": [
+     "Tue 5-7",
+     "Thu 5-7",
+     "Thu 8-9"
+    ],
+    "lookup": [
+     "TUESDAY AND THURSDAY 5-7"
+    ]
+   },
+   {
+    "c": "SEG000523",
+    "s": "Beverly Blvd",
+    "side": "North",
+    "rules": [
+     "Tue 5-7",
+     "Thu 5-7",
+     "Thu 8-9"
+    ],
+    "lookup": [
+     "TUESDAY AND THURSDAY 5-7"
+    ]
+   },
+   {
+    "c": "SEG000703",
+    "s": "Beverly Blvd",
+    "side": "North",
+    "rules": [
+     "Thu 8-9"
+    ],
+    "lookup": [
+     "TUESDAY AND THURSDAY 5-7"
+    ]
+   },
+   {
+    "c": "SEG000677",
+    "s": "Romaine St",
+    "side": "South",
+    "rules": [
+     "Tue 8-10"
+    ],
+    "lookup": [
+     "MONDAY 9-11"
+    ]
+   },
+   {
+    "c": "SEG000552",
+    "s": "Poinsettia Dr",
+    "side": "East",
+    "rules": [
+     "Tue 9-11"
+    ],
+    "lookup": [
+     "MONDAY THROUGH FRIDAY 4-7"
+    ]
+   },
+   {
+    "c": "SEG000504",
+    "s": "N Formosa Ave",
+    "side": "East",
+    "rules": [
+     "Mon 9-11",
+     "Tue 9-11"
+    ],
+    "lookup": [
+     "TUESDAY 9-11"
+    ]
+   },
+   {
+    "c": "SEG000020",
+    "s": "N Vista St",
+    "side": "East",
+    "rules": [
+     "Mon 9-11",
+     "Tue 9-11"
+    ],
+    "lookup": [
+     "MONDAY 9-11"
+    ]
+   },
+   {
+    "c": "SEG000354",
+    "s": "Fountain Ave",
+    "side": "South",
+    "rules": [
+     "Mon 8-10",
+     "Thu 12-14"
+    ],
+    "lookup": [
+     "MONDAY 8-10"
+    ]
+   },
+   {
+    "c": "SEG000568",
+    "s": "Romaine St",
+    "side": "South",
+    "rules": [
+     "Tue 8-10"
+    ],
+    "lookup": [
+     "FRIDAY 8-10"
+    ]
+   },
+   {
+    "c": "SEG000570",
+    "s": "Romaine St",
+    "side": "South",
+    "rules": [
+     "Tue 8-10"
+    ],
+    "lookup": [
+     "MONDAY 9-11"
+    ]
+   },
+   {
+    "c": "SEG000484",
+    "s": "Romaine St",
+    "side": "South",
+    "rules": [
+     "Tue 8-10"
+    ],
+    "lookup": [
+     "TUESDAY 9-11"
+    ]
+   },
+   {
+    "c": "SEG000362",
+    "s": "N Formosa Ave",
+    "side": "East",
+    "rules": [
+     "Mon 9-11",
+     "Tue 9-11"
+    ],
+    "lookup": [
+     "TUESDAY 9-11"
+    ]
+   },
+   {
+    "c": "SEG000492",
+    "s": "N Vista St",
+    "side": "East",
+    "rules": [
+     "Mon 9-11",
+     "Tue 9-11"
+    ],
+    "lookup": [
+     "MONDAY 9-11"
+    ]
+   },
+   {
+    "c": "SEG000169",
+    "s": "Doheny Rd",
+    "side": "South",
+    "rules": [
+     "Tue 10-12",
+     "Thu 10-12"
+    ],
+    "lookup": [
+     "TUESDAY 10-12"
+    ]
+   },
+   {
+    "c": "SEG000267",
+    "s": "Cory Ave",
+    "side": "West",
+    "rules": [
+     "Tue 10-12"
+    ],
+    "lookup": [
+     "DAILY 4-7"
+    ]
+   }
+  ],
+  "source": "https://gis.weho.org/arcgis/rest/services/OnlineLookups/MapServer/3",
+  "note": "The City's own street sweeping lookup (OnlineLookups/MapServer/3) draws polygons with a day and hours. For each side with daytime rules, a point 6 m to that side of the block's middle is tested: agree = a polygon there has the same day and hours."
+ }
+}

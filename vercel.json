@@ -508,6 +508,18 @@
       "destination": "/grand-rapids.html"
     },
     {
+      "source": "/santa-barbara",
+      "destination": "/santa-barbara.html"
+    },
+    {
+      "source": "/west-hollywood",
+      "destination": "/west-hollywood.html"
+    },
+    {
+      "source": "/santa-ana",
+      "destination": "/santa-ana.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

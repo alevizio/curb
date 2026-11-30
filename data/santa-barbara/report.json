@@ -1,0 +1,1157 @@
+{
+ "generated": "2026-11-30T21:49:04.757Z",
+ "season": "All year. Weekly, twice a month (1st & 3rd or 2nd & 4th weekday), once a month, or three nights a week, as each line says. No sweeping and no sweeping tickets on the City's holidays or when the City cancels for rain; no make-up day.",
+ "input": {
+  "routeLines": 3471,
+  "withSchedule": 3412,
+  "notSwept": 41,
+  "notSweptKm": 5.9,
+  "unreadable": 18,
+  "schedules": {
+   "Residential: 2nd & 4th Fridays 8am – 12pm": {
+    "lines": 440,
+    "km": 68.3
+   },
+   "Residential: 1st & 3rd Fridays 8am – 12pm": {
+    "lines": 388,
+    "km": 61.9
+   },
+   "Residential: 2nd & 4th Tuesdays 8am – 12pm": {
+    "lines": 211,
+    "km": 39.7
+   },
+   "Residential: Wednesdays 9am – 12pm": {
+    "lines": 201,
+    "km": 25.8
+   },
+   "Commercial: Mondays/Wednesdays/Fridays 1am – 4am": {
+    "lines": 193,
+    "km": 25.2
+   },
+   "Residential: Thursdays 9am – 12pm": {
+    "lines": 211,
+    "km": 25.1
+   },
+   "Residential: Thursdays 1pm – 4pm": {
+    "lines": 185,
+    "km": 22.4
+   },
+   "Commercial: Mondays 1am – 4am": {
+    "lines": 89,
+    "km": 22.4
+   },
+   "Residential: Wednesdays 1pm – 4pm": {
+    "lines": 174,
+    "km": 20.5
+   },
+   "Residential: 2nd & 4th Mondays 8am – 12pm": {
+    "lines": 155,
+    "km": 17.7
+   },
+   "Residential: 1st & 3rd Mondays 8am – 12pm": {
+    "lines": 108,
+    "km": 16.2
+   },
+   "Commercial: Thursdays 1am – 4am": {
+    "lines": 119,
+    "km": 15.5
+   },
+   "Residential: 1st & 3rd Mondays 9am – 12pm": {
+    "lines": 97,
+    "km": 15.1
+   },
+   "Residential: Mondays 1pm – 3pm": {
+    "lines": 92,
+    "km": 13.7
+   },
+   "Residential: Mondays 8am – 10am": {
+    "lines": 80,
+    "km": 11.2
+   },
+   "Residential: Mondays 10am – 12pm": {
+    "lines": 84,
+    "km": 11.1
+   },
+   "Residential: Tuesdays 1pm – 3pm": {
+    "lines": 77,
+    "km": 10.7
+   },
+   "Residential: Tuesdays 8am – 10am": {
+    "lines": 81,
+    "km": 10.4
+   },
+   "Residential: Tuesdays 10am – 12pm": {
+    "lines": 78,
+    "km": 9.6
+   },
+   "Residential: 1st & 3rd Tuesdays 10am – 12pm": {
+    "lines": 55,
+    "km": 8
+   },
+   "Residential: 1st & 3rd Tuesday 8am – 12pm": {
+    "lines": 43,
+    "km": 7.3
+   },
+   "Residential: 1st & 3rd Tuesdays 8am – 10am": {
+    "lines": 49,
+    "km": 7.3
+   },
+   "Commercial: Fridays 1am – 4am": {
+    "lines": 49,
+    "km": 6.2
+   },
+   "Commercial: Wednesdays 1am – 4am": {
+    "lines": 47,
+    "km": 4.8
+   },
+   "Residential: 1st & 3rd Mondays 6:30am – 7:30am": {
+    "lines": 9,
+    "km": 4.8
+   },
+   "Residential: 2nd & 4th Fridays 8am - 9am": {
+    "lines": 21,
+    "km": 4.7
+   },
+   "Residential: 2nd & 4th Tuesdays 8am – 9am": {
+    "lines": 10,
+    "km": 3
+   },
+   "Residential: Mondays 9am – 12pm": {
+    "lines": 21,
+    "km": 2.8
+   },
+   "Residential: 1st Wednesday 1pm – 2pm": {
+    "lines": 13,
+    "km": 2.4
+   },
+   "Residential: 1st Thursdays 1pm – 2pm": {
+    "lines": 17,
+    "km": 2.2
+   },
+   "Residential: 2nd & 4th Mondays 8am – 9am": {
+    "lines": 3,
+    "km": 1.3
+   },
+   "Commercial: Tuesdays 8am – 10am": {
+    "lines": 4,
+    "km": 0.7
+   },
+   "Residential: Mondays 1am – 4am": {
+    "lines": 4,
+    "km": 0.5
+   },
+   "Commercial: Mondays 8am – 10am": {
+    "lines": 3,
+    "km": 0.4
+   },
+   "Residential: 1st Thursday 1pm – 2pm": {
+    "lines": 1,
+    "km": 0.1
+   }
+  },
+  "centerlinesInBox": 4157,
+  "blockCenterlines": 3960,
+  "duplicateCenterlineIds": 0,
+  "intersectionPiecesLeftOut": 87,
+  "addressPoints": 43531
+ },
+ "placement": {
+  "method": "Each route line sampled every 5 m; a sample goes to the nearest County centerline of class Street or Highway within 30 m whose direction is within about 37 degrees of the line, on the side where it lies (code shared with santa-monica.mjs). A side keeps a schedule carried by at least 15% of the block length and 15 m of curb (60% of a block shorter than 25 m).",
+  "sampledKm": 499.1,
+  "placedKm": 494.7,
+  "placedShare": 0.9912,
+  "linesMostlyUnplaced": 21,
+  "linesMostlyUnplacedKm": 2.54,
+  "unplacedExamples": [
+   {
+    "id": 3153,
+    "label": "2nd & 4th Fridays 8am – 12pm",
+    "m": 235,
+    "at": [
+     -119.723094,
+     34.40262
+    ]
+   },
+   {
+    "id": 3131,
+    "label": "2nd & 4th Fridays 8am – 12pm",
+    "m": 232,
+    "at": [
+     -119.723101,
+     34.402574
+    ]
+   },
+   {
+    "id": 3109,
+    "label": "2nd & 4th Fridays 8am – 12pm",
+    "m": 215,
+    "at": [
+     -119.726133,
+     34.41094
+    ]
+   },
+   {
+    "id": 3108,
+    "label": "2nd & 4th Fridays 8am – 12pm",
+    "m": 214,
+    "at": [
+     -119.726128,
+     34.411013
+    ]
+   },
+   {
+    "id": 2999,
+    "label": "2nd & 4th Tuesdays 8am – 12pm",
+    "m": 176,
+    "at": [
+     -119.750173,
+     34.44367
+    ]
+   },
+   {
+    "id": 2125,
+    "label": "1st & 3rd Fridays 8am – 12pm",
+    "m": 174,
+    "at": [
+     -119.731558,
+     34.398233
+    ]
+   },
+   {
+    "id": 1939,
+    "label": "2nd & 4th Fridays 8am – 12pm",
+    "m": 169,
+    "at": [
+     -119.748033,
+     34.408298
+    ]
+   },
+   {
+    "id": 1938,
+    "label": "2nd & 4th Fridays 8am – 12pm",
+    "m": 167,
+    "at": [
+     -119.748084,
+     34.4083
+    ]
+   },
+   {
+    "id": 524,
+    "label": "Thursdays 1pm – 4pm",
+    "m": 159,
+    "at": [
+     -119.720319,
+     34.426627
+    ]
+   },
+   {
+    "id": 173,
+    "label": "Thursdays 1pm – 4pm",
+    "m": 140,
+    "at": [
+     -119.705099,
+     34.413106
+    ]
+   },
+   {
+    "id": 170,
+    "label": "Wednesdays 1pm – 4pm",
+    "m": 139,
+    "at": [
+     -119.705064,
+     34.413135
+    ]
+   },
+   {
+    "id": 2406,
+    "label": "1st & 3rd Fridays 8am – 12pm",
+    "m": 135,
+    "at": [
+     -119.730775,
+     34.397782
+    ]
+   },
+   {
+    "id": 3002,
+    "label": "2nd & 4th Tuesdays 8am – 12pm",
+    "m": 124,
+    "at": [
+     -119.74744,
+     34.441996
+    ]
+   },
+   {
+    "id": 226,
+    "label": "Thursdays 1pm – 4pm",
+    "m": 76,
+    "at": [
+     -119.70409,
+     34.412364
+    ]
+   },
+   {
+    "id": 227,
+    "label": "Wednesdays 1pm – 4pm",
+    "m": 76,
+    "at": [
+     -119.704056,
+     34.412396
+    ]
+   }
+  ],
+  "sidesBelowThreshold": 71,
+  "sidesBelowThresholdKm": 0.52,
+  "sidesWithSeveralSchedules": 53,
+  "severalSchedulesExamples": [
+   {
+    "c": "05628",
+    "s": "W Micheltorena St",
+    "side": "Northwest",
+    "rules": [
+     "Wed 13-16",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "04431",
+    "s": "Coronel St",
+    "side": "West",
+    "rules": [
+     "Wed 13-16",
+     "Fri 8-12 w5"
+    ]
+   },
+   {
+    "c": "04431",
+    "s": "Coronel St",
+    "side": "East",
+    "rules": [
+     "Thu 13-16",
+     "Fri 8-12 w5"
+    ]
+   },
+   {
+    "c": "13381",
+    "s": "Castillo St",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "06283",
+    "s": "Brinkerhoff Ave",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "06168",
+    "s": "Bradbury Ave",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "13389",
+    "s": "Castillo St",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "06232",
+    "s": "Chapala St",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "06239",
+    "s": "Chapala St",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "06245",
+    "s": "Bath St",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "06250",
+    "s": "Bath St",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "05434",
+    "s": "W Junipero St",
+    "side": "Northwest",
+    "rules": [
+     "Mon 8-12 w5",
+     "Thu 13-16"
+    ]
+   },
+   {
+    "c": "06248",
+    "s": "Chapala St",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "06244",
+    "s": "Chapala St",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   },
+   {
+    "c": "06262",
+    "s": "Bath St",
+    "side": "Northeast",
+    "rules": [
+     "Wed 9-12",
+     "Thu 9-12"
+    ]
+   }
+  ],
+  "sidesCloseToTheCenterline": {
+   "count": 86,
+   "note": "Sides whose line runs within 2.5 m of the centerline on average (a route drawn down the middle, not along a curb): its side is a guess.",
+   "examples": [
+    {
+     "c": "05873",
+     "s": "Dutton Ave",
+     "side": "L",
+     "meanM": 2.3,
+     "m": 141
+    },
+    {
+     "c": "06546",
+     "s": "W Micheltorena St",
+     "side": "R",
+     "meanM": 2.3,
+     "m": 134
+    },
+    {
+     "c": "13555",
+     "s": "Castillo St",
+     "side": "R",
+     "meanM": 2.1,
+     "m": 136
+    },
+    {
+     "c": "04221",
+     "s": "W Victoria St",
+     "side": "L",
+     "meanM": 0.4,
+     "m": 81
+    },
+    {
+     "c": "04234",
+     "s": "Curley Ave",
+     "side": "L",
+     "meanM": 1.5,
+     "m": 49
+    },
+    {
+     "c": "06042",
+     "s": "Curley Ave",
+     "side": "L",
+     "meanM": 1.8,
+     "m": 45
+    },
+    {
+     "c": "06043",
+     "s": "Curley Ave",
+     "side": "L",
+     "meanM": 1.9,
+     "m": 45
+    },
+    {
+     "c": "04234",
+     "s": "Curley Ave",
+     "side": "R",
+     "meanM": 1.8,
+     "m": 50
+    },
+    {
+     "c": "06042",
+     "s": "Curley Ave",
+     "side": "R",
+     "meanM": 1.7,
+     "m": 45
+    },
+    {
+     "c": "06043",
+     "s": "Curley Ave",
+     "side": "R",
+     "meanM": 1.7,
+     "m": 45
+    },
+    {
+     "c": "04106",
+     "s": "Transfer Ave",
+     "side": "L",
+     "meanM": 2.4,
+     "m": 72
+    },
+    {
+     "c": "13446",
+     "s": "Castillo St",
+     "side": "L",
+     "meanM": 2.3,
+     "m": 68
+    },
+    {
+     "c": "06168",
+     "s": "Bradbury Ave",
+     "side": "L",
+     "meanM": 0.7,
+     "m": 116
+    },
+    {
+     "c": "06206",
+     "s": "W Gutierrez St",
+     "side": "L",
+     "meanM": 1.6,
+     "m": 135
+    },
+    {
+     "c": "13553",
+     "s": "De La Vina St",
+     "side": "R",
+     "meanM": 2.5,
+     "m": 140
+    }
+   ]
+  }
+ },
+ "sides": {
+  "blocksWithTwoSides": 1993,
+  "sameRulesBothSides": 1237,
+  "differentRulesBothSides": 756,
+  "oneSideOnly": 179,
+  "note": "The data has no side field, but its lines are curbs, one per side: the two sides are told apart by where each line lies."
+ },
+ "oddSide": {
+  "agree": 1533,
+  "fixed": 12,
+  "pointsOnly": 6,
+  "rangesOnly": 570,
+  "unclear": 13,
+  "none": 51,
+  "fixedExamples": [
+   {
+    "c": "13387",
+    "s": "De La Vina St",
+    "ranges": "1098 1000 1099 1001",
+    "points": 11
+   },
+   {
+    "c": "05809",
+    "s": "Chiquita Rd",
+    "ranges": "799 701 798 700",
+    "points": 7
+   },
+   {
+    "c": "05550",
+    "s": "E Yanonali St",
+    "ranges": "201 299 200 298",
+    "points": 18
+   },
+   {
+    "c": "06870",
+    "s": "Senda Verde",
+    "ranges": "1101 1119 1100 1138",
+    "points": 24
+   },
+   {
+    "c": "05969",
+    "s": "Los Alamos Pl",
+    "ranges": "1315 1333 1312 1334",
+    "points": 4
+   },
+   {
+    "c": "04065",
+    "s": "Manitou Ln",
+    "ranges": "1200 1230 1201 1229",
+    "points": 8
+   },
+   {
+    "c": "04582",
+    "s": "Calle Canon",
+    "ranges": "1600 1640 1601 1639",
+    "points": 15
+   },
+   {
+    "c": "06001",
+    "s": "Reef Ct",
+    "ranges": "201 299 200 298",
+    "points": 30
+   },
+   {
+    "c": "20773",
+    "s": "Cedar Vista",
+    "ranges": "3701 3799 3700 3798",
+    "points": 9
+   },
+   {
+    "c": "05793",
+    "s": "La Cumbre Hills Ln",
+    "ranges": "3802 3830 3801 3839",
+    "points": 21
+   },
+   {
+    "c": "05683",
+    "s": "Pemm Pl",
+    "ranges": "3801 3899 3800 3898",
+    "points": 7
+   },
+   {
+    "c": "04643",
+    "s": "Red Rose Way",
+    "ranges": "2301 2399 2300 2398",
+    "points": 4
+   }
+  ],
+  "note": "Which side holds the odd numbers: the County address points of the block's street where 4 or more decide with 80% agreement, else the centerline's address ranges."
+ },
+ "output": {
+  "blocks": 2172,
+  "sides": 4165,
+  "rules": 4654,
+  "rulesByDayAndHours": {
+   "Mon 13-15": 115,
+   "Mon 1-4": 349,
+   "Tue 13-15": 94,
+   "Wed 1-4": 268,
+   "Fri 1-4": 267,
+   "Mon 10-12": 117,
+   "Tue 10-12": 106,
+   "Fri 8-12 w10": 483,
+   "Mon 6:30-7:30 w5": 16,
+   "Wed 9-12": 246,
+   "Thu 9-12": 242,
+   "Fri 8-12 w5": 476,
+   "Tue 8-10": 111,
+   "Fri 8-9 w10": 31,
+   "Wed 13-16": 214,
+   "Thu 13-16": 227,
+   "Mon 8-10": 109,
+   "Thu 1-4": 146,
+   "Mon 8-12 w10": 178,
+   "Mon 8-12 w5": 145,
+   "Tue 8-12 w10": 318,
+   "Mon 9-12 w5": 115,
+   "Tue 10-12 w5": 66,
+   "Tue 8-10 w5": 61,
+   "Tue 8-12 w5": 58,
+   "Mon 8-9 w10": 5,
+   "Tue 8-9 w10": 11,
+   "Thu 13-14 w1": 27,
+   "Mon 9-12": 27,
+   "Wed 13-14 w1": 26
+  },
+  "oddSideKnown": 2121,
+  "withNeighborhood": 2164,
+  "blocksByNeighborhood": {
+   "Eastside": 190,
+   "East Beach": 38,
+   "Eucalyptus Hill": 5,
+   "Coast Village": 4,
+   "Waterfront": 6,
+   "Bel Air": 34,
+   "Campanil": 36,
+   "Westside": 198,
+   "Alta Mesa": 131,
+   "Upper State": 43,
+   "Hidden Valley": 81,
+   "Oak Park": 170,
+   "Laguna": 96,
+   "West Downtown": 89,
+   "Lower West": 53,
+   "East Mesa": 126,
+   "West Mesa": 96,
+   "East San Roque": 118,
+   "Hope": 114,
+   "San Roque": 94,
+   "Lower East": 69,
+   "Lower State": 58,
+   "West Beach": 34,
+   "Samarkand": 51,
+   "Upper East": 108,
+   "Hitchcock": 17,
+   "Downtown": 58,
+   "Lower Riviera": 15,
+   "Milpas": 32
+  }
+ },
+ "skipped": {
+  "notSwept": "41 lines (5.9 km) say \"Not Swept\"",
+  "unreadable": [
+   {
+    "id": 1257,
+    "type": "Residential",
+    "schedule": "2nd & 4th Mondays",
+    "why": "schedule \"2nd & 4th Mondays\"",
+    "m": 236,
+    "at": [
+     -119.666621,
+     34.423137
+    ]
+   },
+   {
+    "id": 1266,
+    "type": "Residential",
+    "schedule": "2nd & 4th Tuesdays",
+    "why": "schedule \"2nd & 4th Tuesdays\"",
+    "m": 200,
+    "at": [
+     -119.66603,
+     34.423263
+    ]
+   },
+   {
+    "id": 1279,
+    "type": "Residential",
+    "schedule": "2nd & 4th Tuesdays",
+    "why": "schedule \"2nd & 4th Tuesdays\"",
+    "m": 71,
+    "at": [
+     -119.667704,
+     34.423184
+    ]
+   },
+   {
+    "id": 3338,
+    "type": "Residential",
+    "schedule": "2nd & 4th Mondays",
+    "why": "schedule \"2nd & 4th Mondays\"",
+    "m": 1169,
+    "at": [
+     -119.658849,
+     34.423398
+    ]
+   },
+   {
+    "id": 3339,
+    "type": "Residential",
+    "schedule": "2nd & 4th Tuesdays",
+    "why": "schedule \"2nd & 4th Tuesdays\"",
+    "m": 1135,
+    "at": [
+     -119.658654,
+     34.423495
+    ]
+   },
+   {
+    "id": 3408,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 140,
+    "at": [
+     -119.734647,
+     34.428612
+    ]
+   },
+   {
+    "id": 3409,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 55,
+    "at": [
+     -119.743386,
+     34.431007
+    ]
+   },
+   {
+    "id": 3410,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 30,
+    "at": [
+     -119.743949,
+     34.431354
+    ]
+   },
+   {
+    "id": 3411,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 157,
+    "at": [
+     -119.746947,
+     34.433429
+    ]
+   },
+   {
+    "id": 3412,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 264,
+    "at": [
+     -119.750076,
+     34.436201
+    ]
+   },
+   {
+    "id": 3413,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 234,
+    "at": [
+     -119.74526,
+     34.432238
+    ]
+   },
+   {
+    "id": 3414,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 346,
+    "at": [
+     -119.740097,
+     34.429419
+    ]
+   },
+   {
+    "id": 3415,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 206,
+    "at": [
+     -119.736877,
+     34.428653
+    ]
+   },
+   {
+    "id": 3416,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 61,
+    "at": [
+     -119.742206,
+     34.430352
+    ]
+   },
+   {
+    "id": 3417,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 37,
+    "at": [
+     -119.742794,
+     34.430667
+    ]
+   },
+   {
+    "id": 3418,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 137,
+    "at": [
+     -119.748453,
+     34.434671
+    ]
+   },
+   {
+    "id": 3419,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 411,
+    "at": [
+     -119.749578,
+     34.435433
+    ]
+   },
+   {
+    "id": 3420,
+    "type": "Commercial",
+    "schedule": "Wednesdays 2x A Month",
+    "why": "schedule \"Wednesdays 2x A Month\"",
+    "m": 1260,
+    "at": [
+     -119.742285,
+     34.430268
+    ]
+   }
+  ]
+ },
+ "ticketCheck": "Santa Barbara publishes no parking citations with time and place, so no ticket cross-check. The City's own street sweeping map reads this same routes layer.",
+ "areaCheck": {
+  "sidesChecked": 3200,
+  "agree": 3008,
+  "disagree": 192,
+  "outsideAnyArea": 376,
+  "areaWithoutWeeks": 0,
+  "disagreeExamples": [
+   {
+    "c": "04066",
+    "s": "Hillside Rd",
+    "side": "Southwest",
+    "rules": [
+     "Wed 9-12",
+     "Fri 8-12 w10"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04098",
+    "s": "Modoc Rd",
+    "side": "Southwest",
+    "rules": [
+     "Fri 8-9 w10"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04098",
+    "s": "Modoc Rd",
+    "side": "Northeast",
+    "rules": [
+     "Fri 8-9 w10"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04124",
+    "s": "Oceano Ave",
+    "side": "Northeast",
+    "rules": [
+     "Fri 8-12 w10",
+     "Fri 8-12 w5"
+    ],
+    "area": "1st & 3rd Fridays"
+   },
+   {
+    "c": "04127",
+    "s": "Barranca Ave",
+    "side": "Northeast",
+    "rules": [
+     "Fri 8-12 w10"
+    ],
+    "area": "1st & 3rd Fridays"
+   },
+   {
+    "c": "04151",
+    "s": "Modoc Rd",
+    "side": "Southwest",
+    "rules": [
+     "Fri 8-9 w10"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04151",
+    "s": "Modoc Rd",
+    "side": "Northeast",
+    "rules": [
+     "Fri 8-9 w10"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04246",
+    "s": "Manitou Rd",
+    "side": "West",
+    "rules": [
+     "Wed 9-12",
+     "Fri 8-12 w10"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04249",
+    "s": "Manitou Rd",
+    "side": "Northwest",
+    "rules": [
+     "Wed 9-12",
+     "Fri 8-12 w10"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04373",
+    "s": "Santa Barbara St",
+    "side": "Southwest",
+    "rules": [
+     "Tue 10-12 w5"
+    ],
+    "area": "Mondays & Tuesdays"
+   },
+   {
+    "c": "04373",
+    "s": "Santa Barbara St",
+    "side": "Northeast",
+    "rules": [
+     "Tue 8-10 w5"
+    ],
+    "area": "Mondays & Tuesdays"
+   },
+   {
+    "c": "04431",
+    "s": "Coronel St",
+    "side": "West",
+    "rules": [
+     "Wed 13-16",
+     "Fri 8-12 w5"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04431",
+    "s": "Coronel St",
+    "side": "East",
+    "rules": [
+     "Thu 13-16",
+     "Fri 8-12 w5"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04442",
+    "s": "Weldon Pl",
+    "side": "Southeast",
+    "rules": [
+     "Fri 8-12 w5"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04442",
+    "s": "Weldon Pl",
+    "side": "Northwest",
+    "rules": [
+     "Fri 8-12 w5"
+    ],
+    "area": "Wednesdays & Thursdays"
+   },
+   {
+    "c": "04499",
+    "s": "Oceano Ave",
+    "side": "Northeast",
+    "rules": [
+     "Fri 8-12 w10",
+     "Fri 8-12 w5"
+    ],
+    "area": "1st & 3rd Fridays"
+   },
+   {
+    "c": "04507",
+    "s": "Barranca Ave",
+    "side": "Northeast",
+    "rules": [
+     "Fri 8-12 w10",
+     "Fri 8-12 w5"
+    ],
+    "area": "1st & 3rd Fridays"
+   },
+   {
+    "c": "04515",
+    "s": "Barranca Ave",
+    "side": "Northeast",
+    "rules": [
+     "Fri 8-12 w10",
+     "Fri 8-12 w5"
+    ],
+    "area": "1st & 3rd Fridays"
+   },
+   {
+    "c": "04524",
+    "s": "Oceano Ave",
+    "side": "Northeast",
+    "rules": [
+     "Fri 8-12 w10",
+     "Fri 8-12 w5"
+    ],
+    "area": "1st & 3rd Fridays"
+   },
+   {
+    "c": "04526",
+    "s": "Barranca Ave",
+    "side": "Northeast",
+    "rules": [
+     "Fri 8-12 w10"
+    ],
+    "area": "1st & 3rd Fridays"
+   }
+  ],
+  "byArea": {
+   "Mondays & Tuesdays": {
+    "agree": 509,
+    "disagree": 99
+   },
+   "2nd & 4th Fridays": {
+    "agree": 456,
+    "disagree": 0
+   },
+   "1st & 3rd Mondays": {
+    "agree": 242,
+    "disagree": 0
+   },
+   "Wednesdays & Thursdays": {
+    "agree": 857,
+    "disagree": 69
+   },
+   "1st & 3rd Fridays": {
+    "agree": 417,
+    "disagree": 10
+   },
+   "2nd & 4th Mondays": {
+    "agree": 170,
+    "disagree": 11
+   },
+   "2nd & 4th Tuesdays": {
+    "agree": 310,
+    "disagree": 3
+   },
+   "1st & 3rd Tuesday": {
+    "agree": 45,
+    "disagree": 0
+   },
+   "2nd & 4th Mondays & Tuesdays": {
+    "agree": 2,
+    "disagree": 0
+   }
+  },
+  "source": "https://services3.arcgis.com/hMpg7vsYb74pEKjX/arcgis/rest/services/Street_Sweeping_Areas_2023/FeatureServer/0",
+  "note": "The City's street sweeping map also draws sweeping areas with a schedule (\"2nd & 4th Tuesdays\", \"Wednesdays & Thursdays\"). Each side's daytime rules are checked against the area holding its block's midpoint: the weekday among the area's days and the same weeks of the month (\"Wednesdays 2x A Month\" says no weeks: day only)."
+ }
+}
