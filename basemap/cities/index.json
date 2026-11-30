@@ -24,6 +24,11 @@
     "maxzoom": 13,
     "bytes": 7918146
   },
+  "everett": {
+    "build": "20261130",
+    "maxzoom": 13,
+    "bytes": 5202992
+  },
   "glendale": {
     "build": "20261018",
     "maxzoom": 13,
@@ -59,6 +64,11 @@
     "maxzoom": 13,
     "bytes": 5299445,
     "rev": 2
+  },
+  "malden": {
+    "build": "20261130",
+    "maxzoom": 13,
+    "bytes": 5202992
   },
   "milwaukee": {
     "build": "20261018",
@@ -99,6 +109,11 @@
     "build": "20261018",
     "maxzoom": 13,
     "bytes": 6223733
+  },
+  "revere": {
+    "build": "20261130",
+    "maxzoom": 13,
+    "bytes": 5376315
   },
   "riverside": {
     "build": "20261018",

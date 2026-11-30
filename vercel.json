@@ -528,6 +528,18 @@
       "destination": "/winnipeg.html"
     },
     {
+      "source": "/revere",
+      "destination": "/revere.html"
+    },
+    {
+      "source": "/malden",
+      "destination": "/malden.html"
+    },
+    {
+      "source": "/everett",
+      "destination": "/everett.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

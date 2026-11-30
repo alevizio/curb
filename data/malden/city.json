@@ -1,0 +1,77 @@
+{
+ "id": "malden",
+ "name": "Malden",
+ "region": "Massachusetts",
+ "tz": "America/New_York",
+ "center": [
+  42.4265,
+  -71.066
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   42.4131,
+   -71.0894
+  ],
+  [
+   42.4444,
+   -71.0215
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-19": "Martin Luther King Jr. Day",
+  "2026-02-16": "Presidents' Day",
+  "2026-04-20": "Patriots' Day",
+  "2026-05-25": "Memorial Day",
+  "2026-07-04": "Independence Day",
+  "2026-09-07": "Labor Day",
+  "2026-10-12": "Columbus Day",
+  "2026-11-11": "Veterans' Day",
+  "2026-11-26": "Thanksgiving",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-01-18": "Martin Luther King Jr. Day",
+  "2027-02-15": "Presidents' Day",
+  "2027-04-19": "Patriots' Day",
+  "2027-05-31": "Memorial Day",
+  "2027-07-04": "Independence Day",
+  "2027-09-06": "Labor Day",
+  "2027-10-11": "Columbus Day",
+  "2027-11-11": "Veterans' Day",
+  "2027-11-25": "Thanksgiving",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.cityofmalden.org/DocumentCenter/View/9411/TRAFFIC-REGULATIONS",
+ "holidayRule": "all",
+ "fine": "$25",
+ "tow": "sometimes",
+ "fineSource": "https://www.cityofmalden.org/DocumentCenter/View/9411/TRAFFIC-REGULATIONS",
+ "agency": "Malden Department of Public Works",
+ "scheduleUrl": "https://www.cityofmalden.org/262/Street-Sweeping",
+ "sources": [
+  {
+   "name": "Traffic Regulations, Schedule A: Street Sweeping (City of Malden Traffic Commission)",
+   "url": "https://www.cityofmalden.org/DocumentCenter/View/12034/Traffic-Regulations-All-Schedules",
+   "license": "City of Malden public regulation (no license stated)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "MassGIS Roads (NG911 road centerlines)",
+   "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer",
+   "license": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: \"a public resource and may be used by anyone for their purposes\", credit requested",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "MassGIS Master Address Points",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer",
+   "license": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: \"a public resource and may be used by anyone for their purposes\", credit requested",
+   "fetched": "2026-11-30"
+  }
+ ],
+ "words": {
+  "rule": "On neighborhood streets the odd side is swept on the 1st or 2nd of its weekday each month and the even side on the 3rd or 4th, 7:30 AM to noon; commercial streets are swept 5 to 7:30 AM, daily or weekly.",
+  "afterpass": "May 1 through November 1. $25 ticket; on streets swept daily the car can also be towed. No sweeping on City holidays.",
+  "dataNotes": "Days, sides and hours come from Schedule A of the City's Traffic Regulations (updated through September 2026), placed on MassGIS street centerlines; MassGIS address points tell which side of each block is odd. Where Schedule A puts both sides of the 2nd and 4th Friday route on the 2nd Friday, the map follows the City's sweeping page, its 2022 map and its reminder tool: the even side on the 4th."
+ }
+}

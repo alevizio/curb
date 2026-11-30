@@ -1,0 +1,60 @@
+{
+ "id": "revere",
+ "name": "Revere",
+ "region": "Massachusetts",
+ "tz": "America/New_York",
+ "center": [
+  42.4085,
+  -71.012
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   42.392,
+   -71.033
+  ],
+  [
+   42.4474,
+   -70.9608
+  ]
+ ],
+ "holidays": {},
+ "holidaysSource": null,
+ "holidayRule": "all",
+ "fine": "$50",
+ "tow": "yes",
+ "fineSource": "https://ecode360.com/45388021",
+ "agency": "Revere Department of Public Works",
+ "scheduleUrl": "https://www.revere.org/street-sweeping",
+ "sources": [
+  {
+   "name": "Street Cleaning (Revere GIS, Street_Sweeping map)",
+   "url": "https://gis.revere.org/arcgis/rest/services/Street_Sweeping/MapServer/1",
+   "license": "City of Revere public map service (no license stated)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Street sweeping schedule, Office of the Parking Clerk (Revised Ordinances 10.99.210, Schedule XXI)",
+   "url": "https://www.revere.org/departments/parking-clerk",
+   "license": "City of Revere public web page and ordinance (no license stated)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "MassGIS Roads (NG911 road centerlines)",
+   "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer",
+   "license": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: \"a public resource and may be used by anyone for their purposes\", credit requested",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "MassGIS Master Address Points",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer",
+   "license": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: \"a public resource and may be used by anyone for their purposes\", credit requested",
+   "fetched": "2026-11-30"
+  }
+ ],
+ "words": {
+  "rule": "Most streets are swept on two days a month, the even side on the first and the odd side on the second; main streets are swept every week, some early in the morning.",
+  "afterpass": "April 1 to December 31. $50 ticket, and the car can be towed. The City names no sweeping holidays, so a sweep on a holiday still shows.",
+  "dataNotes": "Days come from the City's street sweeping map, placed on MassGIS street centerlines; MassGIS address points tell which side of each block is even. Sides and the main streets' hours follow the City's ordinance (Schedule XXI). Most streets have no hours in any City source: they show 8 AM to 2 PM, the hours on a posted sign, so check the sign on your block."
+ }
+}

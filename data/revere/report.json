@@ -1,0 +1,396 @@
+{
+ "generated": "2026-11-30T22:06:32.390Z",
+ "inputs": {
+  "layerLines": 1836,
+  "ordinanceRows": 470,
+  "massgisRoadSegments": 2487,
+  "addressPoints": 30049,
+  "uniqueAddressPlaces": 12314,
+  "layerSchedules": {
+   "none": 414,
+   "Friday / 1st & 2nd": 138,
+   "Monday / 1st & 2nd": 124,
+   "Wednesday / 1st & 2nd": 123,
+   "Friday / 3rd & 4th": 118,
+   "Tuesday / 1st & 2nd": 117,
+   "Thursday / 1st & 2nd": 116,
+   "Tuesday / 3rd & 4th": 112,
+   "Thursday / Every": 98,
+   "Wednesday / 3rd & 4th": 97,
+   "Monday / 3rd & 4th": 88,
+   "Thursday / 3rd & 4th": 64,
+   "Friday / Every": 54,
+   "Monday/Tuesday/Wednesday/Thursday / Every": 45,
+   "Tuesday / Every": 37,
+   "Tuesday / 2nd & 4th": 23,
+   "Monday/Friday / Every": 21,
+   "Monday / Every": 20,
+   "Wednesday/Thursday / Every": 16,
+   "Monday/Tuesday/Wednesday/Thursday/Friday / Every": 11
+  }
+ },
+ "output": {
+  "blocks": 1416,
+  "sides": 2832,
+  "rules": 2969,
+  "rulesByKind": {
+   "monthly 8-14": 2182,
+   "weekly 8-14": 394,
+   "weekly 7-8": 50,
+   "weekly 5-6:30": 208,
+   "weekly 5-8": 135
+  },
+  "sizeBytes": 365489,
+  "blocksMatchedToTheMap": 1847,
+  "blocksWhereTheMapSplits": 0,
+  "blocksTheMapGivesNoSchedule": 442,
+  "blocksWithNoOddSideGivenEverySweepOnBothSides": 49,
+  "sidesOutsideRevere": 0,
+  "hoursFrom": {
+   "table": 399,
+   "layer": 0,
+   "unposted": 2570
+  }
+ },
+ "left": {
+  "what": "Lines the City's map gives no schedule (not swept by the City, or unknown), by its note",
+  "byNote": {
+   "no schedule": 293,
+   "DCR": 40,
+   "Unknown Schedule": 26,
+   "State Road - MassDot sweeps": 24,
+   "Gravel street - no street sweeping": 11,
+   "DCR?": 9,
+   "STREET TOO NARROW FOR SWEEPER": 6,
+   "Malden Line - Malden sweeps": 4,
+   "Private Road": 1
+  },
+  "unreadRows": [],
+  "streetsNotOnTheMap": [
+   "Belcher St",
+   "Bennet St",
+   "Boudrot Rd",
+   "Donnelly Sq",
+   "Frank Bennett Hwy",
+   "Fuller St",
+   "Gibson Way",
+   "Lawrence St",
+   "Monroe St",
+   "Orr Sq",
+   "Overlook Ridge Ter",
+   "Previte Way",
+   "Ramp Broadway To Revere Beach Pkwy Eb",
+   "Ramp Revere Beach Pkwy Eb To Broadway",
+   "Ramp Revere Beach Pkwy Eb To Rt 1 Nb",
+   "Ramp Revere Beach Pkwy To Rt 1a Sb",
+   "Ramp Revere Beach Pkwy Wb To Rt 1 Sb",
+   "Ramp Rt 1 Nb To Revere Beach Pkwy Eb",
+   "Ramp Rt 1 Sb To Revere Beach Pkwy Wb",
+   "Ramp Rt 1a Nb To Revere Beach Pkwy",
+   "Robert St",
+   "Robins Rd",
+   "Route 1",
+   "Route 107",
+   "Route 145",
+   "Route 16",
+   "Route 1a",
+   "Route 60",
+   "Sales Creek Dr",
+   "Salt St",
+   "Samuel R Cutler Hwy",
+   "Stewart St",
+   "Suffolk Downs Blvd",
+   "Timothy J Mahoney Cir",
+   "Walley Way",
+   "Whitmore Rd"
+  ],
+  "blocksWithNoMapLineNear": 20,
+  "mapLinesWithAScheduleOnNoBlock": {
+   "Hichborn St": 3,
+   "Orchard St": 2,
+   "Oakwood Ave": 1,
+   "Rand St": 1,
+   "Prince St": 1,
+   "Vane St": 1,
+   "Haith St": 1,
+   "Revere St": 2,
+   "Rice Ave": 2,
+   "Beach St": 1,
+   "Broadsound Ave": 1,
+   "Winthrop Ave": 3,
+   "Fenley St": 1,
+   "Sargent St": 1,
+   "North Marshall St": 1,
+   "Roland Rd": 1,
+   "Dunn Rd": 1,
+   "Bradstreet Ave": 1,
+   "School St": 2,
+   "Albert Ave": 1,
+   "Glendale St": 1,
+   "Charger St": 2,
+   "Columbia St": 2,
+   "Washington Ave": 1,
+   "Park St": 1,
+   "Waterview Ave": 1,
+   "Ravena St": 1,
+   "State Rd": 3,
+   "Walnut Ave": 1,
+   "Blaney Ct": 1,
+   "Shawmut St": 1,
+   "Hutchinson St": 1,
+   "Summer St": 1,
+   "Constitution Ave": 1,
+   "Friend St": 1,
+   "Garfield Ave": 1,
+   "Pomona St": 1,
+   "Gordon Rd": 1,
+   "Spring St": 1,
+   "Shurtleff St": 1,
+   "Jefferson Dr": 1,
+   "Pratt St": 1,
+   "Linehurst Rd": 1,
+   "Salem St": 1
+  }
+ },
+ "renamed": {
+  "what": "Blocks no map line of their own name covers, placed from the map line under them (the map's names are MassDOT's of 2013; MassGIS has renamed some streets since).",
+  "blocks": [
+   {
+    "block": "Walnut St",
+    "map": "Walnut Street Ext"
+   },
+   {
+    "block": "Overlook Ridge Ter",
+    "map": "Overlook Ridge Dr"
+   },
+   {
+    "block": "Robins Rd",
+    "map": "Morris St"
+   },
+   {
+    "block": "Overlook Ridge Ter",
+    "map": "Overlook Ridge Dr"
+   },
+   {
+    "block": "Previte Way",
+    "map": "Unity Ave"
+   },
+   {
+    "block": "Fenno St",
+    "map": "Spring Ave"
+   },
+   {
+    "block": "Gibson Way",
+    "map": "Whitin Ave"
+   },
+   {
+    "block": "Walnut St",
+    "map": "Walnut Street Ext"
+   }
+  ]
+ },
+ "fromTheOrdinanceOnly": {
+  "what": "Streets the City's map lacks but the ordinance lists for the whole street: placed from the ordinance's row.",
+  "streets": [
+   "Maple St",
+   "Michael Della Russo Way"
+  ]
+ },
+ "season": "April 1 to December 31 (months mask 4088): the Parking Clerk's page (\"Street sweeping in effect from April 1st to December 31st\") and the sign on Agawam St (\"Apr 1st - Dec 31st\").",
+ "sides": {
+  "rule": "Ordinance 10.99.210 (Schedule XXI): \"Unless otherwise noted, even side of street is done during first assigned week. Odd side of street is done during second assigned week.\" Weekly streets: the map's note names the side for each day (Broadway, Shirley Ave, Bennington St, State Rd, Winthrop Ave, Adams St, Constitution Ave, Cooledge St, Raymond Rd); otherwise both sides. A street the ordinance marks \"Both\" (Park Ave) has both sides on both of its days.",
+  "reminderTool": "The City's reminder tool (ReCollect) lists a street's two days with no side (\"Your neighborhood is scheduled for sweeping\"); the map follows the ordinance, which a posted sign confirms (Agawam St, odd side: \"4th Wednesday\").",
+  "oddSide": {
+   "fromPoints": 1267,
+   "fromRanges": 242,
+   "fromNeighbors": 256,
+   "unknown": 647,
+   "pointsAgreeWithRanges": 1118,
+   "pointsDisagreeWithRanges": 16,
+   "disagreeExamples": [
+    {
+     "id": "7B4A7C06-D791-4701-BB6E-A2D567C7B4F4",
+     "street": "East Mountain Ave",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 8
+     }
+    },
+    {
+     "id": "731DF129-29E2-4549-A448-0A747B0C530A",
+     "street": "East Mountain Ave",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 3
+     }
+    },
+    {
+     "id": "595B43A8-D9C1-4C11-A456-343C8DC98A71",
+     "street": "Ocean Ave",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 4
+     }
+    },
+    {
+     "id": "ECCEB2BD-752F-413C-996A-F58520D26391",
+     "street": "Assunta Rd",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 14
+     }
+    },
+    {
+     "id": "B6641803-ED39-4914-98CB-690961EF8AAF",
+     "street": "East Mountain Ave",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 10
+     }
+    }
+   ],
+   "method": "Address points of the same street within 45 m of a block, by side: odd decided when at least 2 points and 3 to 1 agree; else MassGIS PARITY_L/PARITY_R; else the next block of the same street."
+  }
+ },
+ "hours": {
+  "posted": "From the ordinance for Broadway (5 to 6:30 AM), Shirley Ave and Revere St (5 to 8 AM), Bennington St, State Rd and Winthrop Ave (Monday and Friday 7 to 8 AM) and Nahant Ave (8 AM to 2 PM). Revere St: the map's note says 6 to 8 AM, the ordinance 5 to 8 AM (the map uses 5).",
+  "unposted": "Every other street: 8 to 14 (8 AM to 2 PM), an assumption: no City page, the map or the ordinance gives their hours. The posted sign on Agawam St (Street View, June 2025) reads \"Street cleaning, 4th Wednesday of each month, 8 AM - 2 PM, Apr 1st - Dec 31st\", the same window the ordinance gives Nahant Ave."
+ },
+ "tow": "Ordinance 10.32.240: parking on a street on its Schedule XXI day is unlawful and the car \"shall be removed or towed away\". Hichborn St from the Parkway to Lee Burbank Hwy is \"(no tow)\": its rules have no tow flag.",
+ "fine": "Ordinance 10.99.010 Schedule I, group D, $50: \"Parking to obstruct street sweeping or catch basin cleaning\".",
+ "holidays": {
+  "rule": "none",
+  "note": "No City page or ordinance names a holiday without sweeping, and the City's reminder tool lists sweeps on Patriots' Day, Memorial Day, Labor Day, Indigenous Peoples' Day, Veterans Day and Thanksgiving 2026 (addresses on Broadway, Allston St and Arnold St). So the map shows sweeps on holidays (the safe reading)."
+ },
+ "crossCheck": {
+  "what": "The City's map against its ordinance (the Parking Clerk's table), street by street, for streets with one schedule and no stretch: the same days and weeks.",
+  "streets": 434,
+  "agree": 428,
+  "differ": [
+   {
+    "street": "Centennial Ave",
+    "ordinance": [
+     "3 & 4 Thu"
+    ],
+    "map": [
+     "1 & 2 Tue"
+    ]
+   },
+   {
+    "street": "Charger St",
+    "ordinance": [
+     "3 & 4 Fri"
+    ],
+    "map": [
+     "3 & 4 Fri",
+     "1 & 2 Fri"
+    ]
+   },
+   {
+    "street": "Dehon St",
+    "ordinance": [
+     "3 & 4 Thu"
+    ],
+    "map": [
+     "3 & 4 Thu",
+     "1 & 2 Tue"
+    ]
+   },
+   {
+    "street": "Lantern Rd",
+    "ordinance": [
+     "3 & 4 Fri"
+    ],
+    "map": [
+     "3 & 4 Fri",
+     "1 & 2 Fri"
+    ]
+   },
+   {
+    "street": "Park Ave",
+    "ordinance": [
+     "every Tue"
+    ],
+    "map": [
+     "2 & 4 Tue"
+    ]
+   },
+   {
+    "street": "Venditto Rd",
+    "ordinance": [
+     "1 & 2 Fri"
+    ],
+    "map": [
+     "1 & 2 Mon"
+    ]
+   }
+  ],
+  "tableOnly": [
+   "Carleton Ave",
+   "Maple St",
+   "Michael Della Russo Way",
+   "View Street North Revere",
+   "View Street Oak Island"
+  ],
+  "layerOnly": [
+   "Hywood St",
+   "Grand View Ave",
+   "View St",
+   "Marshview Ter",
+   "Prospect Pl",
+   "Park St",
+   "Overlook Ridge Dr",
+   "Walnut Street Ext",
+   "Concord St",
+   "Paul St",
+   "Franklin St",
+   "John Avenue Ext"
+  ],
+  "parkAve": "Park Ave: the ordinance (2019) says both sides every Tuesday; the map and the DPW schedule of October 2024 say 2nd and 4th Tuesday, both sides. The map wins (newer)."
+ },
+ "signCheck": {
+  "what": "By hand, Google Street View, not part of the build.",
+  "agawamSt": "Odd (north) side at the corner of Agawam St, June 2025: \"No Parking, Tow Zone. Street cleaning, 4th Wednesday of each month, 8 AM - 2 PM, Apr 1st - Dec 31st.\" The map: Agawam St is \"3rd & 4th Wednesday\", so the odd side is the 4th (the ordinance's second assigned week)."
+ },
+ "spotCheck": {
+  "what": "The City's reminder tool (ReCollect, the app on revere.org/street-sweeping) at a few addresses, April to December 2026; answers cached, asked again only with --spot-check. House numbers are left out here.",
+  "results": [
+   {
+    "address": "Bradstreet Ave",
+    "block": "9BC04623-94AC-4B51-A5EB-0CB8B7D30E41",
+    "agree": true,
+    "toolDates": 18,
+    "mapDates": 18
+   },
+   {
+    "address": "Agawam St",
+    "block": "F081B4EB-F867-480B-8AB9-D35F44EA8F51",
+    "agree": true,
+    "toolDates": 18,
+    "mapDates": 18
+   },
+   {
+    "address": "Allston St",
+    "block": "5CEC4763-A3A8-4D8E-BA7D-01AB92F34148",
+    "agree": true,
+    "toolDates": 18,
+    "mapDates": 18
+   },
+   {
+    "address": "Arnold St",
+    "block": "D25FF43C-C648-477A-A3D4-25E4F5E2F037",
+    "agree": true,
+    "toolDates": 18,
+    "mapDates": 18
+   },
+   {
+    "address": "Broadway",
+    "block": "615C399E-0754-44C6-A6D2-34A645E55F0C",
+    "agree": true,
+    "toolDates": 157,
+    "mapDates": 157
+   }
+  ]
+ },
+ "ticketCheck": "none: Revere publishes no parking tickets."
+}

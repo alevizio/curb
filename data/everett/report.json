@@ -1,0 +1,146 @@
+{
+ "generated": "2026-11-30T22:06:20.841Z",
+ "inputs": {
+  "sheetEntries": 299,
+  "sheetDays": {
+   "MONDAY": 47,
+   "TUESDAY": 61,
+   "WEDNESDAY": 60,
+   "THURSDAY": 78,
+   "FRIDAY": 53
+  },
+  "massgisRoadSegments": 1450,
+  "addressPoints": 21481,
+  "uniqueAddressPlaces": 10678
+ },
+ "output": {
+  "entriesPlaced": 298,
+  "entriesSkipped": 2,
+  "blocks": 1007,
+  "sides": 2014,
+  "rules": 4394,
+  "rulesByKind": {
+   "even weeks 8-12": 832,
+   "odd weeks 8-12": 832,
+   "daily 4-7": 2730
+  },
+  "blocksWithNoOddSideGivenBothWeeksOnBothSides": 10,
+  "sidesOutsideEverett": 0,
+  "stretchesAcrossABreak": 0,
+  "sizeBytes": 293925
+ },
+ "skipped": [
+  {
+   "why": "cross street \"SILVER RD\" not found on the street",
+   "count": 1,
+   "entries": [
+    "HOYT ST (SILVER RD TO DEAD END)"
+   ]
+  },
+  {
+   "why": "cross street \"NORWOOD\" not found on the street",
+   "count": 1,
+   "entries": [
+    "SCHOOL ST (NORWOOD to COREY), main street"
+   ]
+  }
+ ],
+ "season": "April 1 through November 30 (months mask 2040): the City's page (\"STREET SWEEPING SEASON: APRIL 1ST THROUGH NOVEMBER 30TH\") and ordinance 18-131(n)(1). The 2026 season began Wednesday, April 1 (the City's news of March 12, 2026).",
+ "sides": {
+  "rule": "The sheet: \"odd side of the street: 1st and 3rd week of the month, even side of the street: 2nd and 4th week of the month\". Read as the 1st and 3rd (2nd and 4th) time the column's weekday falls in the month, as the other cities' signs say; a 5th weekday has no sweep.",
+  "oddSide": {
+   "fromPoints": 971,
+   "fromRanges": 131,
+   "fromNeighbors": 156,
+   "unknown": 169,
+   "pointsAgreeWithRanges": 883,
+   "pointsDisagreeWithRanges": 31,
+   "disagreeExamples": [
+    {
+     "id": "E89D61F6-6435-4835-B9DD-5676C312A438",
+     "street": "Sammet St",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 13
+     }
+    },
+    {
+     "id": "6550DF93-28BE-4005-B74D-F333BAED2EA9",
+     "street": "Evelyn Ct",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 2
+     }
+    },
+    {
+     "id": "16BBBDDC-7602-4F6D-A9BD-D15D080E19FE",
+     "street": "Yarmouth St",
+     "points": {
+      "oddLeft": 4,
+      "oddRight": 0
+     }
+    },
+    {
+     "id": "BE0433A8-6212-4096-BCA3-F7516EF74402",
+     "street": "Lewis St",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 15
+     }
+    },
+    {
+     "id": "1B130E70-D29B-4675-9EAC-752ACAEDFADD",
+     "street": "Lewis St",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 3
+     }
+    }
+   ],
+   "method": "Address points of the same street within 45 m of a block, by side: odd decided when at least 2 points and 3 to 1 agree; else MassGIS PARITY_L/PARITY_R; else the next block of the same street. A block whose odd side is still unknown gets both weeks on both sides."
+  }
+ },
+ "hours": "Ordinance 18-131(n)(2): 8 AM to noon \"on the side of the street scheduled and posted\". The sheet has no hours.",
+ "mainStreets": {
+  "what": "Ordinance 18-131(n)(1): \"Parking shall be prohibited from April 1 through November 30, between the hours of 4:00 A.M. and 7:00 A.M. for the purpose of cleaning the roadway on the following main streets\". It names no days, so the map shows every day, both sides (the safe reading). Unsure: the posted signs may name days.",
+  "placed": [
+   {
+    "street": "Broadway",
+    "stretch": "entire",
+    "blocks": 65
+   },
+   {
+    "street": "Main St",
+    "stretch": "entire",
+    "blocks": 36
+   },
+   {
+    "street": "Elm St",
+    "stretch": "entire",
+    "blocks": 24
+   },
+   {
+    "street": "Ferry St",
+    "stretch": "entire",
+    "blocks": 44
+   },
+   {
+    "street": "Chelsea St",
+    "stretch": "entire",
+    "blocks": 22
+   },
+   {
+    "street": "Norwood St",
+    "stretch": "Liberty to Broadway",
+    "blocks": 4
+   }
+  ]
+ },
+ "tow": "Ordinance 18-131(n)(3): \"Vehicles found in violation pay twenty-five dollars ($25.00) and will be towed at the expense of the owner.\" The City's page: \"ticketed and towed\".",
+ "holidays": {
+  "rule": "none",
+  "note": "No City page or ordinance names a holiday without sweeping, and Everett has no reminder tool to check. The map shows sweeps on holidays (the safe reading)."
+ },
+ "crossCheck": "none: Everett publishes no parking tickets and no sweeping map. The Tufts student curb inventory (Curb_Data, 2026) marks street cleaning signs without days, so it cannot check the days.",
+ "ticketCheck": "none: Everett publishes no parking tickets."
+}

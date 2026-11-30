@@ -1,0 +1,60 @@
+{
+ "id": "everett",
+ "name": "Everett",
+ "region": "Massachusetts",
+ "tz": "America/New_York",
+ "center": [
+  42.4084,
+  -71.0537
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   42.3942,
+   -71.071
+  ],
+  [
+   42.4236,
+   -71.0291
+  ]
+ ],
+ "holidays": {},
+ "holidaysSource": null,
+ "holidayRule": "all",
+ "fine": "$25",
+ "tow": "yes",
+ "fineSource": "https://ecode360.com/39554819",
+ "agency": "Everett Department of Public Works",
+ "scheduleUrl": "https://cityofeverett.com/resident-services/parking/street-sweeping/",
+ "sources": [
+  {
+   "name": "Street Sweeping Schedule (City of Everett, Google Sheet linked from the Street Sweeping page)",
+   "url": "https://docs.google.com/spreadsheets/d/1pzWMCQe76RaSlMu3ibVlERNN7N2wgY7zNmSdO6rR2ss/edit?gid=0",
+   "license": "City of Everett public sheet (no license stated)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Revised General Ordinances 18-131(n), street cleaning (City of Everett, on ecode360)",
+   "url": "https://ecode360.com/39554819",
+   "license": "City of Everett ordinance (public law)",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "MassGIS Roads (NG911 road centerlines)",
+   "url": "https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer",
+   "license": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: \"a public resource and may be used by anyone for their purposes\", credit requested",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "MassGIS Master Address Points",
+   "url": "https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer",
+   "license": "MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: \"a public resource and may be used by anyone for their purposes\", credit requested",
+   "fetched": "2026-11-30"
+  }
+ ],
+ "words": {
+  "rule": "The odd side is swept on the 1st and 3rd of its weekday each month and the even side on the 2nd and 4th, 8 AM to noon; main streets have no parking 4 to 7 AM for sweeping.",
+  "afterpass": "April 1 through November 30. $25 ticket, and the car is towed. The City names no sweeping holidays, so a sweep on a holiday still shows.",
+  "dataNotes": "Days come from the City's street sweeping sheet, placed on MassGIS street centerlines; MassGIS address points tell which side of each block is odd. Hours and the main streets come from the City's ordinance (18-131), which gives the main streets no days, so they show every day."
+ }
+}

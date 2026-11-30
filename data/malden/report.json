@@ -1,0 +1,514 @@
+{
+ "generated": "2026-11-30T22:06:40.573Z",
+ "inputs": {
+  "scheduleARows": 595,
+  "map2022Lines": 765,
+  "massgisRoadSegments": 2410,
+  "addressPoints": 30836,
+  "uniqueAddressPlaces": 15043
+ },
+ "output": {
+  "rowsPlaced": 584,
+  "rowsSkipped": 11,
+  "blocks": 1821,
+  "sides": 3642,
+  "rules": 5031,
+  "rulesByKind": {
+   "November 1": 481,
+   "weekly 5-7:30": 1737,
+   "monthly 7:30-12": 2813
+  },
+  "blockRowsWithNoOddSide": 11,
+  "sidesOutsideMalden": 0,
+  "sizeBytes": 521561
+ },
+ "skipped": [
+  {
+   "why": "street not in MassGIS roads",
+   "count": 7,
+   "rows": [
+    "EDUCATION WAY | ODD SIDE - 2nd Thursday of Month; EVEN SIDE - 4th Thursday of Month | 7:30 A.M.-NOON",
+    "ERIC STREET | ODD SIDE- 2nd Wednesday of Month; EVEN SIDE- 4th Wednesday of Month | 7:30 A.M.- NOON",
+    "FENWICK STREET | ODD SIDE - 2nd Thursday of Month; EVEN SIDE - 4th Thursday of Month | 7:30 A.M.-NOON",
+    "MAPLEWOOD SQUARE INTERSECTION | Thursday - Every Week of the Month | 5:00-7:30 A.M.",
+    "MARK DRIVE | ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month | 7:30 A.M.-NOON",
+    "MURRAY STREET | ODD SIDE - 1st Monday of Month; EVEN SIDE - 3rd Monday of Month | 7:30 A.M.- NOON",
+    "TRUMAN DRIVE | ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month | 7:30 A.M.-NOON"
+   ]
+  },
+  {
+   "why": "no walk from \"EASTERN AVE\" to \"MAIN ST\"",
+   "count": 2,
+   "rows": [
+    "CROSS STREET (EASTERN AVE. TO MAIN ST) | EVEN SIDE - Thursday - Every Week of the Month | 5:00-7:30 A.M.",
+    "CROSS STREET (EASTERN AVE. TO MAIN ST) | ODD SIDE - Friday - Every Week of the Month | 5:00-7:30 A.M."
+   ]
+  },
+  {
+   "why": "cross street \"LYME\" not found on the street",
+   "count": 1,
+   "rows": [
+    "FAULKNER STREET (EASTERN TO LYME) | ODD SIDE- 1st Wednesday of Month; EVEN SIDE- 3rd Wednesday of Month | 7:30 A.M.- NOON"
+   ]
+  },
+  {
+   "why": "cross street \"EXCHANGE ST\" not found on the street",
+   "count": 1,
+   "rows": [
+    "WASHINGTON STREET (EXCHANGE ST. TO FLORENCE ST. | BOTH SIDES - Monday-Friday - Every week of Month | 5:00-7:30 A.M."
+   ]
+  }
+ ],
+ "season": "May 1 through November 1 (the City's page: \"Malden's street sweeping program runs from May 1st through November 1st\"): months May to October (mask 1008), plus November 1 as a listed date on the rules whose weekday and week it is (Monday November 1, 2027).",
+ "sides": {
+  "rule": "Schedule A names the side of every neighborhood row (\"ODD SIDE- 1st Monday of Month; EVEN SIDE- 3rd Monday of Month\"). Rows with no side (\"BOTH SIDES\", or none named) cover both sides.",
+  "sameWeekFixes": {
+   "what": "Schedule A rows that put both sides on the same day (\"ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month\"): the even side is moved two weeks later, as the City's page lists the route (\"Even side of streets listed swept on 4th Friday of month\"), its 2022 map has it, and its reminder tool shows it at Como St and Lake St.",
+   "count": 36,
+   "rows": [
+    {
+     "street": "BAYRD STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "BLUE HILL AVENUE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "CENTRAL AVENUE (BROADWAY TO GLENMERE)",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "COMO STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "CRESCENT LANE @ LEBANON",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "DENNIS ROAD",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "DOWNEY STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "ELWELL STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "FIRST STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "GLENMERE AVENUE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "GREENWOOD STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "HIGH ROCK ROAD",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "JENNIFER LANE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "JONATHAN LANE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "KNOLL STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "LAKE STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "LEONARDO DRIVE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "LOOMIS STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "MARK DRIVE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "MARSHALL AVENUE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "MAURIELLO DRIVE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "MT. PLEASANT AVENUE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "NICHOLS ROAD",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "NORTHERN ROAD",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "PINE TREE AVENUE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "RIDGE HILL AVENUE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "ROCKINGHAM AVENUE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "RUDOLF STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "SAWYER COURT",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "SECOND STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "SKYLINE DRIVE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "SWAINS POND AVENUE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "SWAN STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "TEA PARTY WAY",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "TRUMAN DRIVE",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    },
+    {
+     "street": "WILLIAMS STREET",
+     "scheduleA": "ODD SIDE - 2nd Friday of Month; EVEN SIDE - 2nd Friday of Month",
+     "used": "even side moved to the 4th Fri"
+    }
+   ]
+  },
+  "oddSide": {
+   "fromPoints": 1637,
+   "fromRanges": 272,
+   "fromNeighbors": 212,
+   "unknown": 246,
+   "pointsAgreeWithRanges": 1491,
+   "pointsDisagreeWithRanges": 54,
+   "disagreeExamples": [
+    {
+     "id": "ADCCC5C2-4F2F-4A33-9AAE-B5840352B3A4",
+     "street": "Marion St",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 2
+     }
+    },
+    {
+     "id": "1E0F306B-5284-4E85-8B58-7F6C0FB806A5",
+     "street": "Beltran St",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 4
+     }
+    },
+    {
+     "id": "A10ACBA8-0787-440A-8119-8A46690BB0AF",
+     "street": "Starbird St",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 9
+     }
+    },
+    {
+     "id": "8DA2CFC2-2A49-43C1-BECA-2C36F3850F6E",
+     "street": "Wigglesworth St",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 11
+     }
+    },
+    {
+     "id": "40F53B0A-EC41-4013-ACAF-297555C4F710",
+     "street": "Shawmut Ter",
+     "points": {
+      "oddLeft": 0,
+      "oddRight": 6
+     }
+    }
+   ],
+   "method": "Address points of the same street within 45 m of a block, by side: odd decided when at least 2 points and 3 to 1 agree; else MassGIS PARITY_L/PARITY_R; else the next block of the same street. A block whose odd side is still unknown gets both sides' sweeps on both sides."
+  }
+ },
+ "stretches": "Stretches (\"ADAMS STREET (FELLSWAY TO HIGHLAND)\") walk MassGIS Roads between the two cross streets (a corner drawn up to 35 m off the cross street counts, and a walk may cross a 150 m break in its street). \"MEDFORD LINE\" and \"MELROSE LINE\" walk to where the street leaves town (the same street's segments in the next town, else an end within 90 m of the Census town boundary); \"DEAD END\", \"END\" and \"CUL-DE-SAC\" to the nearest dead end that is not a town line; \"GOVERNMENT CENTER\" is 215 Pleasant St; \"#142\" is the street's corner nearest that house. A stretch replaces the whole street's rules on its blocks.",
+ "tow": "The Traffic Regulations list street cleaning at $25 (B20, Sec. 5.1(p)) and no sweeping tow zones (Schedule B). The City's page, under the commercial daily sweeps: \"All violators subject to fines and/or towing\". So the daily (Monday to Friday) 5 to 7:30 AM rules are towable (flag 2); the weekly commercial and the neighborhood rules are not (a ticket).",
+ "holidays": {
+  "rule": "all",
+  "source": "https://www.cityofmalden.org/DocumentCenter/View/9411/TRAFFIC-REGULATIONS",
+  "note": "The Traffic Regulations' holidays (Section 1.1 G: New Year's Day, Martin Luther King Jr. Day, Presidents' Day, Patriots' Day, Memorial Day, Independence Day (July 4), Labor Day, Columbus Day, Veterans' Day, Thanksgiving, Christmas). The definition is written for resident parking and meters; the City's reminder tool drops the sweeps on Memorial Day and Columbus Day 2026 at the addresses checked, and keeps those on Juneteenth and Friday July 3, which are not on the list. Labor Day 2026: the tool shows a sweep that day on one street (a 2nd Monday street, on the 1st Monday), so unsure."
+ },
+ "fromThePageOnly": {
+  "what": "Streets the City's sweeping page lists that Schedule A does not name: placed whole, with the page's group and hours.",
+  "streets": [
+   "Wyllis Avenue"
+  ]
+ },
+ "pageCheck": {
+  "what": "The City's sweeping page lists the neighborhood streets by group (\"1st & 3rd Monday Sweeping\": odd 1st, even 3rd): the same side and weeks in Schedule A? notInScheduleA: page entries with no Schedule A row of the same name and stretch (another spelling, another stretch, or not in Schedule A).",
+  "streets": 516,
+  "agree": 516,
+  "differ": [],
+  "notInScheduleA": [
+   "Chatham Street Exit",
+   "Medford Street (Commercial to Main)",
+   "Wyllis Avenue",
+   "Cherry Street (Eric to Lebanon)",
+   "Olive Avenue Exit",
+   "Holden Street (Even side swept 3rd Friday 7:30 am- Noon & High School side swept Mon- Fri 5:00 am- 7:30 am)",
+   "Clifton Street (Washington to Highland)",
+   "Erickson Avenue",
+   "Fermont Street",
+   "Medford Street (Medford Line to Commerical)",
+   "Oakland Street (Highland to Commercial)",
+   "Bainbridge Street (Mt. Vernon to Baker)",
+   "Cherry Street (Echo to Eric)",
+   "Clapp Street Exit",
+   "Fairfield Avenue",
+   "Crescent Lane at Lebanon"
+  ]
+ },
+ "mapCheck": {
+  "what": "The City's 2022 street sweeping map (CleanOn, whole streets): the same odd and even weeks in Schedule A (any stretch of the street)?",
+  "lines": 765,
+  "streets": 477,
+  "agree": 476,
+  "differ": [
+   {
+    "street": "Charles St",
+    "map2022": "odd 1 Mon, even 3 Mon, odd 2 Wed, even 4 Wed",
+    "scheduleA": "odd 1 Mon, even 3 Mon, odd 2 Tue, even 4 Tue"
+   }
+  ],
+  "noSchedule": 105
+ },
+ "spotCheck": {
+  "what": "The City's reminder tool (ReCollect, the sign-up on the sweeping page) at a few addresses, by side, April to December 2026, against the map's dates for that block (City holidays left out). Answers cached, asked again only with --spot-check. House numbers left out.",
+  "results": [
+   {
+    "address": "Alpine St",
+    "block": "3B90558F-E4A2-4E06-9AAC-0FD1B810879A",
+    "addressOnOddSide": true,
+    "oddAgree": false,
+    "evenAgree": true,
+    "tool": {
+     "odd": 5,
+     "even": 5
+    },
+    "map": {
+     "odd": 5,
+     "even": 5
+    },
+    "onlyTool": [
+     "2026-09-07"
+    ],
+    "onlyMap": [
+     "2026-09-14"
+    ]
+   },
+   {
+    "address": "Albion St",
+    "block": "EB2D2A14-8D87-4876-9AC2-5D2FB0EA0D32",
+    "addressOnOddSide": true,
+    "oddAgree": false,
+    "evenAgree": true,
+    "tool": {
+     "odd": 5,
+     "even": 6
+    },
+    "map": {
+     "odd": 6,
+     "even": 6
+    },
+    "onlyTool": [],
+    "onlyMap": [
+     "2026-08-07"
+    ]
+   },
+   {
+    "address": "Acorn St",
+    "block": "766C9167-0025-49DA-90BF-A0806A392D07",
+    "addressOnOddSide": true,
+    "oddAgree": false,
+    "evenAgree": true,
+    "tool": {
+     "odd": 5,
+     "even": 6
+    },
+    "map": {
+     "odd": 6,
+     "even": 6
+    },
+    "onlyTool": [],
+    "onlyMap": [
+     "2026-09-01"
+    ]
+   },
+   {
+    "address": "Bartlett St",
+    "block": "466A492B-6C6C-4D64-980F-F688CC7F8608",
+    "addressOnOddSide": true,
+    "oddAgree": false,
+    "evenAgree": true,
+    "tool": {
+     "odd": 5,
+     "even": 5
+    },
+    "map": {
+     "odd": 5,
+     "even": 5
+    },
+    "onlyTool": [
+     "2026-09-07"
+    ],
+    "onlyMap": [
+     "2026-09-14"
+    ]
+   },
+   {
+    "address": "Barnes Ave",
+    "block": "EE6AFE22-59FF-43A4-9C29-A68D44DF0A6E",
+    "addressOnOddSide": true,
+    "oddAgree": false,
+    "evenAgree": true,
+    "tool": {
+     "odd": 5,
+     "even": 5
+    },
+    "map": {
+     "odd": 5,
+     "even": 5
+    },
+    "onlyTool": [
+     "2026-09-07"
+    ],
+    "onlyMap": [
+     "2026-09-14"
+    ]
+   },
+   {
+    "address": "Appleton St",
+    "block": "56B949B7-7AD9-42D3-9E0F-5C5DB3952B1B",
+    "addressOnOddSide": true,
+    "oddAgree": false,
+    "evenAgree": true,
+    "tool": {
+     "odd": 5,
+     "even": 6
+    },
+    "map": {
+     "odd": 6,
+     "even": 6
+    },
+    "onlyTool": [],
+    "onlyMap": [
+     "2026-09-01"
+    ]
+   },
+   {
+    "address": "Como St",
+    "block": "D39D846B-9FE4-4D1C-94D5-D60013CBB780",
+    "addressOnOddSide": true,
+    "oddAgree": true,
+    "evenAgree": true,
+    "tool": {
+     "odd": 6,
+     "even": 6
+    },
+    "map": {
+     "odd": 6,
+     "even": 6
+    },
+    "onlyTool": [],
+    "onlyMap": []
+   },
+   {
+    "address": "Lake St",
+    "block": "DDB813F4-0092-4B1D-9844-42C3C978B16A",
+    "addressOnOddSide": true,
+    "oddAgree": true,
+    "evenAgree": true,
+    "tool": {
+     "odd": 6,
+     "even": 6
+    },
+    "map": {
+     "odd": 6,
+     "even": 6
+    },
+    "onlyTool": [],
+    "onlyMap": []
+   }
+  ]
+ },
+ "ticketCheck": "none: Malden publishes no parking tickets."
+}
