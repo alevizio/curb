@@ -13,18 +13,18 @@ const rule = (dow, from, to) => [dow, from, to, 31, 0, 0];
 // (OBJECTID 2121, MSLINK 19159, "PT": Tuesday afternoon), drawn the other way.
 const THIRD = { id: 4020, coords: [[-117.881022, 33.747087], [-117.882791, 33.747081]],
   props: { ST_DIR_PREFIX: 'W', ST_NAME: '3RD', ST_SUFFIX: 'ST', FROMLEFT: 1100, TOLEFT: 1198, FROMRIGHT: 1101, TORIGHT: 1199 } };
-const THIRD_SWEEP = { id: 2121, coords: [[[-117.882791, 33.747081], [-117.881022, 33.747087]]], rules: [rule(2, '11:30', '15:30')], label: '2121' };
+const THIRD_SWEEP = { id: 2121, coords: [[[-117.882791, 33.747081], [-117.881022, 33.747087]]], rules: [rule(2, '11:30', 16)], label: '2121' };
 // E Santa Clara Ave between N Grand Ave and N Old Grand St (OBJECTID 1555): the south side Monday morning, the north side
 // Monday afternoon, one line each ("SOUTH SIDE OF SANTA CLARA ONLY", "NORTH SIDE OF SANTA CLARA ONLY").
 const SANTA_CLARA = [[-117.851522, 33.767197], [-117.850177, 33.767193]];
 
 describe('parseRoute: weekday and morning or afternoon route', () => {
   it('reads the routes with the hours of the City\'s street sweeping map', () => {
-    expect(WINDOWS).toEqual({ A: [8, 12], P: ['11:30', '15:30'] });
+    expect(WINDOWS).toEqual({ A: [8, 12], P: ['11:30', 16] });
     expect(parseRoute('A', 'M').rule).toEqual(rule(1, 8, 12));
-    expect(parseRoute('P', 'T').rule).toEqual(rule(2, '11:30', '15:30'));
+    expect(parseRoute('P', 'T').rule).toEqual(rule(2, '11:30', 16));
     expect(parseRoute('A', 'H').rule).toEqual(rule(4, 8, 12));   // H is Thursday
-    expect(parseRoute('P', 'F').rule).toEqual(rule(5, '11:30', '15:30'));
+    expect(parseRoute('P', 'F').rule).toEqual(rule(5, '11:30', 16));
   });
   it('says why a row cannot be read', () => {
     expect(parseRoute('X', 'M').why).toMatch(/route/);
@@ -89,7 +89,7 @@ describe('the built data, read by lib/city.js', () => {
   beforeAll(async () => { await import('../../lib/sweep-core.js'); await import('../../lib/city.js'); });
   afterEach(() => { vi.useRealTimers(); });
   const read = (f) => JSON.parse(fs.readFileSync(new URL(`data/santa-ana/${f}`, ROOT), 'utf8'));
-  it('sweeps W 3rd St on Tuesday afternoon, 11:30 AM to 3:30 PM, both sides', () => {
+  it('sweeps W 3rd St on Tuesday afternoon, 11:30 AM to 4 PM (the wider reading), both sides', () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-07T20:00:00Z'));   // Monday noon in Santa Ana
     const city = globalThis.makeCity(read('city.json'));
     const third = read('segments.json').b.find((b) => b.c === '4020');
@@ -101,6 +101,6 @@ describe('the built data, read by lib/city.js', () => {
   });
   it('splits E Santa Clara Ave: north side Monday afternoon, south side Monday morning', () => {
     const sc = read('segments.json').b.find((b) => b.c === '1555');
-    expect(sc.d).toEqual([['L', 'North', [rule(1, '11:30', '15:30')]], ['R', 'South', [rule(1, 8, 12)]]]);
+    expect(sc.d).toEqual([['L', 'North', [rule(1, '11:30', 16)]], ['R', 'South', [rule(1, 8, 12)]]]);
   });
 });

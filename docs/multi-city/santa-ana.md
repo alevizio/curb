@@ -16,7 +16,7 @@ Built 2026-11-30 as a preview. Data build: `scripts/cities/santa-ana.mjs` → `d
   day/time is" link) shows them in its popup: **AM "8:00 AM - 12:00 PM", PM "11:30 AM - 3:30 PM"**. A second, hidden
   layer of the same map says "12:00 PM - 4:00 PM" for PM. A posted sign on W 3rd St just west of N Baker St (a Tuesday
   PM segment; Street View, May 2025) reads "NO PARKING THIS BLOCK 11:30 A.M. - 3..." with the end hidden behind a pole.
-  So the build uses 8 AM to noon and 11:30 AM to 3:30 PM (`WINDOWS`), and the first question for the City is to confirm
+  So the build uses 8 AM to noon and, since 2026-11-30 (going public), 11:30 AM to 4 PM for PM, the wider of the two readings (`WINDOWS`), and the first question for the City is to confirm
   them.
 - **Holidays**: "There is no street sweeping on the following dates due to City observed holiday": 12 dates in 2026
   (New Year's Day, MLK Day, Presidents' Day, Cesar Chavez Day on March 31, Memorial Day, Independence Day on Friday July

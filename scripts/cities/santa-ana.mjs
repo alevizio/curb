@@ -63,9 +63,10 @@ export function midpoint(c) {
 // ---------- schedule ------------------------------------------------------------------------------
 
 export const DOW = { M: 1, T: 2, W: 3, H: 4, F: 5 };
-// The two routes' hours, from the City's street sweeping map (top of this file): morning 8 AM to noon, afternoon 11:30 AM
-// to 3:30 PM.
-export const WINDOWS = { A: [8, 12], P: ['11:30', '15:30'] };
+// The two routes' hours, from the City's street sweeping map (top of this file): morning 8 AM to noon; afternoon 11:30 AM to
+// 4 PM, the wider of the map's two readings (11:30 to 3:30 visible, noon to 4 hidden), so a car parked 3:30 to 4 is never
+// shown as safe while that's unconfirmed (owner, 2026-11-30: make it public).
+export const WINDOWS = { A: [8, 12], P: ['11:30', 16] };
 
 /** One segment's route (TOD_LS "A"|"P") and day (DOW_LS "M","T","W","H","F") → a rule tuple, or { why }. */
 export function parseRoute(tod, dow) {
@@ -303,7 +304,7 @@ async function main() {
     agency: 'City of Santa Ana Public Works Agency', scheduleUrl: 'https://santa-ana.gov/street-sweeping/',
     sources,
     words: {
-      rule: 'Weekly street sweeping by posted signs: no parking on the sweeping day in the morning (8 AM to noon) or the afternoon (11:30 AM to 3:30 PM), as the sign says; both sides of a street are swept the same day.',
+      rule: 'Weekly street sweeping by posted signs: no parking on the sweeping day in the morning (8 AM to noon) or the afternoon (11:30 AM to 4 PM), as the sign says; both sides of a street are swept the same day.',
       afterpass: 'All year · not on City holidays, or when the City cancels for rain · a ticket, no tow',
       dataNotes: 'The City\'s residential street sweeping map data gives each street segment its weekday and a morning or afternoon route; the hours are the ones the City\'s street sweeping map gives for each route. Both sides are swept the same day unless the City marks one side only. The City cancels sweeping in steady rain and announces it on santa-ana.gov and the mySantaAna app.',
     },
@@ -315,7 +316,7 @@ async function main() {
   const report = {
     generated: new Date().toISOString(),
     season: 'All year, weekly. No sweeping on the City\'s holidays (13 in 2026), and none in steady rain when the City cancels; no make-up day.',
-    hours: { morning: '8 AM to noon', afternoon: '11:30 AM to 3:30 PM', source: MAP_URL,
+    hours: { morning: '8 AM to noon', afternoon: '11:30 AM to 4 PM (the wider of the two readings)', source: MAP_URL,
       note: 'Not in the data. The City\'s street sweeping map popup (visible layer) gives "8:00 AM - 12:00 PM" and "11:30 AM - 3:30 PM"; a hidden layer of the same map gives "12:00 PM - 4:00 PM" for the afternoon. A posted sign on W 3rd St west of N Baker St (an afternoon Tuesday segment; Street View, May 2025) reads "11:30 A.M. - 3:..." (the end is hidden by a pole).' },
     input: { segments: sweeping.length, unreadable: unreadable.length, segmentsDrawnTwice: [...drawn.values()].filter((n) => n > 1).length,
       segmentLengthQuartilesM: (() => { const a = lines.map((l) => lineLen(l.coords[0])).sort((x, y) => x - y); return [0.25, 0.5, 0.75].map((q) => Math.round(a[Math.floor(q * (a.length - 1))])); })(),

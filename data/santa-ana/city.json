@@ -86,7 +86,7 @@
   }
  ],
  "words": {
-  "rule": "Weekly street sweeping by posted signs: no parking on the sweeping day in the morning (8 AM to noon) or the afternoon (11:30 AM to 3:30 PM), as the sign says; both sides of a street are swept the same day.",
+  "rule": "Weekly street sweeping by posted signs: no parking on the sweeping day in the morning (8 AM to noon) or the afternoon (11:30 AM to 4 PM), as the sign says; both sides of a street are swept the same day.",
   "afterpass": "All year · not on City holidays, or when the City cancels for rain · a ticket, no tow",
   "dataNotes": "The City's residential street sweeping map data gives each street segment its weekday and a morning or afternoon route; the hours are the ones the City's street sweeping map gives for each route. Both sides are swept the same day unless the City marks one side only. The City cancels sweeping in steady rain and announces it on santa-ana.gov and the mySantaAna app."
  },
