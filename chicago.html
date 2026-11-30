@@ -441,6 +441,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .verdict .kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-soft)}
   .verdict .head{font-family:'Anton',sans-serif;font-size:34px;line-height:.95;text-transform:uppercase}
   .verdict .headrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .verdict .vnext{font-size:15px;font-weight:800;margin-top:3px;color:var(--green-text)}  /* off season: "next Mon 4/5" under "April" */
+  .smeta .nx.sn,.curbtip .tip-head.sn{text-wrap:pretty}  /* off season lines wrap without a widow */
   .hmeter{display:none;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.03em;
     text-transform:uppercase;color:var(--meter);background:rgba(47,91,208,.1);border:1.5px solid rgba(47,91,208,.4);
     border-radius:7px;padding:4px 9px;white-space:nowrap}
@@ -826,6 +828,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .cp-main>svg{width:11px;height:21px;flex:none}
   .cp-k{font-family:'Anton',sans-serif;font-size:15px;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
   .cp-t{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cp-t.sn{white-space:normal;text-wrap:balance;line-height:1.2;padding:5px 0}  /* off season: a long month or night wraps, never cut */
   .cp-c{flex:none;height:28px;padding:0 10px;border-radius:14px;font-family:'Anton',sans-serif;font-size:14px;letter-spacing:.02em;
     display:flex;align-items:center;text-transform:uppercase;background:var(--amber);color:var(--ink)}
   .cp-c.red{background:var(--red);color:#fff} .cp-c.green{background:var(--pop-green);color:var(--ink)}
@@ -1109,7 +1112,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script src="/lib/sweep-core.js?v=8"></script>
 <script>window.CURB_CITY="chicago";</script>
 <script src="/lib/city-configs.js?v=aea80f4c"></script>
-<script src="/lib/city.js?v=e7874488"></script>
+<script src="/lib/city.js?v=62bf6e97"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
      retry URL is the tag's own plus retry=1: Safari reuses a failed load for the same URL instead of asking
@@ -1435,6 +1438,14 @@ function relPhrase(ns){
   const cls = hrs<3?'red':hrs<24?'amber':'green';
   // short = date + countdown only (the sign badge beside it already shows day + window)
   return {txt:w.when+' · '+w.rel,short:w.day+' · '+w.rel,rel:w.rel,cls,when:ns.start};
+}
+// Off season (owner, 2026-11-30, after Everett's "IN 126 days" on its season's last day): a side whose next sweep is past
+// a month its rules don't sweep says the season instead of a countdown, "No sweeping until April · next Mon 4/5", in the
+// verdict, the facts, the schedule line, the other sides, the hover card and the car pill (lib/sweep-core.js offSeason).
+// Never on a winter page: lib/winter-ui.js words those sides. Alerts and the calendar keep the sweep itself.
+function seasonFor(rows,ns){
+  const o=!window.WINTER&&ns&&typeof offSeason==='function'?offSeason(rows||[],ns):null;
+  return o&&{month:o.month,next:'next '+o.next,line:'No sweeping until '+o.month+' · next '+o.next};
 }
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
@@ -1904,17 +1915,17 @@ function verdictClass(ns){
   return hrs<3?'now':hrs<24?'soon':'ok';
 }
 function previewHtml(group, side){
-  const ns=side.ns, now=new Date();
-  const head=!ns?'Posted sign':(now>=ns.start&&now<ns.end)?'Sweeping now':sweepWords(ns,now).head;
+  const ns=side.ns, now=new Date(), so=seasonFor(side.rows,ns);
+  const head=!ns?'Posted sign':(now>=ns.start&&now<ns.end)?'Sweeping now':so?'No sweeping until '+so.month:sweepWords(ns,now).head;
   const rp=relPhrase(ns);
   const r=side.row||side.rows[0];  // the rule that produced ns — rows[0] can be a different weekday
   const day=dayTag(r);
   const rpp=nearestRpp(side.mid);
   const e=enfFor(group.cnn, normDay(r.weekday));
-  return `<div class="tip-head">${head}</div>
+  return `<div class="tip-head${so?' sn':''}">${head}</div>
     <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
     <div class="tip-side">${side.blockside||'Curbside'} · sweeps ${day} ${fmtHour(r.fromhour)} to ${fmtHour(r.tohour)}</div>
-    <div class="tip-next ${rp.cls}">${rp.txt}</div>
+    <div class="tip-next ${rp.cls}">${so?so.next:rp.txt}</div>
     ${e?`<div class="tip-enf">${ICONS.target} Ticketed ~${fmtMin(e.avg)} · earliest ${fmtMin(e.lo)}</div>`:''}
     ${rpp?`<div class="tip-rpp">Permit Zone ${rpp.area}${rpp.hrlimit?' · '+rpp.hrlimit+'hr limit':''} · holders exempt</div>`:''}
     <div class="tip-cta">Click for details &amp; alerts</div>`;
@@ -1991,11 +2002,13 @@ function openSheet(group, activeKey){
   if(!ns){kicker='Schedule';head='Posted sign';}
   else if(now>=ns.start&&now<ns.end){kicker='Restricted';head='Sweeping now';}
   else{head=sweepWords(ns,now).head;}  // "Tue 9AM", or "Mon night" for a sweep starting before 6 AM
+  // past its season's break: "No sweeping until" / "April" / "next Mon 4/5"
+  const _season=seasonFor(active.rows,ns); if(_season){kicker='No sweeping until';head=_season.month;}
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
   const sidesHtml=others.map(s=>{
-    const r=s.row||s.rows[0]; const rp=relPhrase(s.ns);
+    const r=s.row||s.rows[0]; const rp=relPhrase(s.ns), so=seasonFor(s.rows,s.ns);
     const weeks=[r.week1,r.week2,r.week3,r.week4,r.week5].map(x=>String(x)==="1");
     const allW=weeks.every(Boolean);
     const wkHtml=weeks.map((on,i)=>`<span class="wk ${on?'on':'off'}">${i+1}</span>`).join('');
@@ -2007,7 +2020,7 @@ function openSheet(group, activeKey){
       <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">STREET CLEANING</div></div>
       <div class="smeta">
         <div class="nm">${s.blockside||'Curbside'}${hol?' · holiday schedule':allW?' · every week':''}</div>
-        <div class="nx ${rp.cls}">${rp.short||rp.txt}</div>
+        <div class="nx ${rp.cls}${so?' sn':''}">${so?so.line:rp.short||rp.txt}</div>
         ${hr?holSign(hr):''}
         ${e?`<div class="enfline">${ICONS.target} Ticketed ~${fmtMin(e.avg)} <span>· ${e.n} tickets</span></div>`:''}
         ${sw?`<div class="swpline"><svg class="ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 5-7 7"/><path d="M13 11 6 18a2 2 0 0 1-3-3l7-7"/><path d="m9 9 4 4"/></svg>Sweeper ~${fmtMin(sw.avg)} <span>· real, from city GPS</span></div>`:''}
@@ -2048,7 +2061,7 @@ function openSheet(group, activeKey){
   const _arp=relPhrase(ns);
   // the window: "9AM to 11AM" under a "Tue 9AM" head; "Tue 12 to 2 AM" under a "Mon night" one
   // a sweep by the side's holiday schedule says so where the weekly frequency would be
-  const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_arp.rel?' · '+_arp.rel:''}</div>`:'';
+  const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · no sweeping until '+_season.month:_arp.rel?' · '+_arp.rel:''}</div>`:'';
   // The "park after the sweeper passes" rule — most useful when a sweep is active now or imminent (within 24h).
   const _soon=ns&&((now>=ns.start&&now<ns.end)||(ns.start-now)<864e5);
   // City holiday heads-up (lib/sweep-core.js holidayNote): regular sweeps stop on every holiday, and a side with a
@@ -2078,13 +2091,15 @@ function openSheet(group, activeKey){
   if(ns){
     _facts.push(['Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
     if(_sweeping){const m=Math.max(1,Math.round((ns.end-now)/6e4));_facts.push(['Ends in',m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':''),'red']);}
+    else if(_season)_facts.push(['In',_season.month,_arp.cls]);
     else if(_arp.rel)_facts.push([/^in /.test(_arp.rel)?'In':'When',_arp.rel.replace(/^in /,''),_arp.cls]);
   }
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
   else if(_cfg&&_cfg.fine)_facts.push(['Fine',_cfg.fine,'']);
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0];
-  if(_other)_facts.push([others.length>1?'Other sides':'Other side',sweepWords(_other.ns,now).head,'']);
+  const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
+  if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.month:sweepWords(_other.ns,now).head,'']);
   const factsHtml=_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'';
   const calPref=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
   // Crowdsourced "Correct a Sign": opens the repo's existing wrong-data issue FORM with this block's
@@ -2096,7 +2111,7 @@ function openSheet(group, activeKey){
   document.getElementById('sheetBody').innerHTML=`
     <div class="peek" id="peekBox">
     <div class="verdict ${vClass}"><span class="kicker">${kicker}</span>
-      <div class="headrow"><span class="head">${head}</span></div></div>
+      <div class="headrow"><span class="head">${head}</span></div>${_season?`<span class="vnext">${_season.next}</span>`:''}</div>
     <div class="where"><span class="wtxt"><span id="rangeSlot">${fmtRange(group.cnn)}</span>${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></span><span class="hmeter" id="headMeter" style="display:none" title="Metered curb: pay at the meter; it shows the hours &amp; rates">${METER_ICON}Metered</span></div>
     <div class="chips"><span class="chip rpp" id="rppSlot" style="display:none"></span></div>
     ${_holNote}
@@ -3119,10 +3134,10 @@ function updateCarPill(){
   btn.hidden=!on;
   let ns=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start))ns=n;});
   if(!on||!ns){pill.hidden=true;return;}
-  const sw=now>=ns.start&&now<ns.end, rp=relPhrase(ns), own=!CAR.link, by=sweepWords(ns,now).head;
+  const sw=now>=ns.start&&now<ns.end, rp=relPhrase(ns), own=!CAR.link, by=sweepWords(ns,now).head, so=seasonFor(CARINFO.rows,ns);
   const h=hillFor(CARINFO.cnn,CARINFO.lr);
-  pill.setAttribute('aria-label',(own?'Your car':'The car')+': '+(sw?'sweeping now':'move by '+by+', '+rp.rel)+(h?'. '+h.strip.replace(/\u00a0/g,' '):'')+'. Open its side');
-  pill.innerHTML=`<span class="cp-main">${carTop(0,carStyle())}<span class="cp-k">${own?'Your car':'The car'}</span><span class="cp-t">${sw?'Sweeping now':'Move by '+by}</span><span class="cp-c ${rp.cls}">${sw?'now':rp.rel.replace(/^in /,'')}</span></span>`
+  pill.setAttribute('aria-label',(own?'Your car':'The car')+': '+(sw?'sweeping now':so?'no sweeping until '+so.month+', '+so.next:'move by '+by+', '+rp.rel)+(h?'. '+h.strip.replace(/\u00a0/g,' '):'')+'. Open its side');
+  pill.innerHTML=`<span class="cp-main">${carTop(0,carStyle())}<span class="cp-k">${own?'Your car':'The car'}</span><span class="cp-t${so?' sn':''}">${sw?'Sweeping now':so?'No sweeping until '+so.month:'Move by '+by}</span><span class="cp-c ${rp.cls}">${sw?'now':so?so.next:rp.rel.replace(/^in /,'')}</span></span>`
     +(h?`<span class="cp-hill">${hillPic(h)}<span>${h.strip}</span></span>`:'');
   pill.hidden=false;
 }

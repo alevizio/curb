@@ -129,6 +129,14 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   rows + tooltip + alert toast + /b/ "next sweeps" ("Mon night, Oct 5") all come from it. Sign badges, the share
   text, the report-a-fix prefill and the /b/ schedule sentence keep the sign's own words. Cutoff 6, not the
   push rule's 7: the reason is in the sweep-core comment.
+- Off season (owner, 2026-11-30, after Everett's sheet said "PARK UNTIL MON 8AM ... IN 126 days" on Nov 30, its season's
+  last day: "say the season"; `offSeason` in lib/sweep-core.js, `seasonFor` in index.html): a side whose next sweep comes
+  after a month none of its rules sweep in (their `months`, or listed dates more than 120 days apart), counting from this
+  month, and is a week or more away reads "No sweeping until" / "April" / "next Mon 4/5" in the verdict, "IN April" and
+  "OTHER SIDE April" in the facts, "· no sweeping until April" on the schedule line, and "No sweeping until April · next
+  Mon 4/5" on the other side's row, the hover card and the car pill. Never for a side with a rule that sweeps all year (San
+  Francisco, most cities) nor on a winter page (lib/winter-ui.js words those). Alerts, the calendar and the alerts panel
+  keep the sweep and its countdown. French in lib/i18n-fr.js ("Pas de nettoyage avant avril", the fact "En avril").
 - Geolocation: navigator.geolocation is attempted but is often BLOCKED inside
   sandboxed preview iframes. Fallbacks: tap-the-map to drop "parked here", or search
   a street. Real GPS works once deployed / opened in a normal browser tab.

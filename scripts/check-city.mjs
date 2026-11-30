@@ -62,6 +62,34 @@ try {
   check(sheet.length > 40 && !/undefined|NaN|null/.test(sheet), `the sheet opens with a schedule (${sheet.slice(0, 110)})`);
   check(!/SFMTA|DataSF|San Francisco/.test(sheet), 'the sheet never mentions San Francisco or its data');
 
+  // off season (owner, 2026-11-30): a side whose next sweep is past a month its rules don't sweep says the season, not a
+  // countdown ("No sweeping until" / "April" / "next Mon 4/5"); never on a winter page, whose view words its sides itself
+  const off = await p.evaluate(async () => {
+    let n = 0, first = null;
+    for (const b of await PLACE.load()) {
+      const by = {}; PLACE.rowsOf(b).forEach((r) => { (by[sideKeyOf(r)] = by[sideKeyOf(r)] || []).push(r); });
+      for (const k in by) {
+        let ns = null; by[k].forEach((r) => { const x = nextSweep(r); if (x && (!ns || +x.start < +ns.start)) ns = x; });
+        if (ns && seasonFor(by[k], ns)) { n++; if (!first) first = { c: String(b.c), k, m: PLACE.midpoint(b.g) }; }
+      }
+    }
+    return { n, first };
+  });
+  if (city.winter) check(off.n === 0, `a winter page never reads off season (${off.n} sides)`);
+  else if (!off.first) console.log('no side is off season today');
+  else {
+    await p.evaluate((q) => map.setView([q.m[1], q.m[0]], 17, { animate: false }), off.first);
+    await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c && x.side.key === q.k), { timeout: 30000, polling: 250 }, off.first).catch(() => {});
+    const v = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.key === q.k); if (!o) return null;
+      openSheet(o.group, o.side.key); const s = seasonFor(o.side.rows, o.side.ns), el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
+      return { month: s && s.month, kicker: el('.verdict .kicker'), head: el('.verdict .head'), next: el('.verdict .vnext'), facts: el('.facts'), sched: el('.asched'), peek: el('.peek'),
+        tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, off.first);
+    check(!!v && /^No sweeping until$/i.test(v.kicker) && v.head.toLowerCase() === String(v.month).toLowerCase() && /^next (Sun|Mon|Tue|Wed|Thu|Fri|Sat)/i.test(v.next)
+      && new RegExp(`\\bIn ${v.month}\\b`, 'i').test(v.facts) && new RegExp(`no sweeping until ${v.month}$`, 'i').test(v.sched) && !/\bin \d+ days\b/.test(v.peek)
+      && new RegExp(`^No sweeping until ${v.month} `, 'i').test(v.tip),
+      `off season (${off.n} sides): the sheet and hover card say the season (${v && [v.kicker, v.head, v.next].join(' ')} · ${v && v.sched})`);
+  }
+
   // calendar time zone and a saved alert: on a curb with a coming rule. A city whose every rule follows the City's
   // declaration (Calgary's and Winnipeg's snow routes) has none while it waits; its declared checks below cover both.
   const coming = await p.evaluate(() => segCache.some((x) => x.side.ns));
@@ -105,7 +133,7 @@ try {
     await new Promise((r) => setTimeout(r, 900));
     const fr = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
       sheet: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim() }));
-    check(fr.lang === 'fr' && fr.item === 'English' && /Stationnez|Nettoyage en cours|voir le panneau/i.test(fr.sheet) && !/Park until|every week|\bin \d+ days\b/i.test(fr.sheet),
+    check(fr.lang === 'fr' && fr.item === 'English' && /Stationnez|Nettoyage en cours|voir le panneau|Pas de nettoyage avant/i.test(fr.sheet) && !/Park until|No sweeping until|every week|\bin \d+ days\b|\bnext (Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/i.test(fr.sheet),
       `in French the page reads French (${fr.sheet.slice(0, 80)})`);
     await f.close();
   }
