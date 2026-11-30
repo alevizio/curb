@@ -1,0 +1,102 @@
+{
+ "id": "grand-rapids",
+ "name": "Grand Rapids",
+ "region": "Michigan",
+ "tz": "America/Detroit",
+ "center": [
+  42.974,
+  -85.688
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   42.8837,
+   -85.7517
+  ],
+  [
+   43.029,
+   -85.5687
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-19": "Martin Luther King Jr. Day",
+  "2026-02-16": "Presidents' Day",
+  "2026-05-25": "Memorial Day",
+  "2026-06-19": "Juneteenth",
+  "2026-07-04": "Independence Day",
+  "2026-09-07": "Labor Day",
+  "2026-11-11": "Veterans Day",
+  "2026-11-26": "Thanksgiving Day",
+  "2026-11-27": "Day after Thanksgiving",
+  "2026-12-24": "Christmas Eve",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-01-18": "Martin Luther King Jr. Day",
+  "2027-02-15": "Presidents' Day",
+  "2027-05-31": "Memorial Day",
+  "2027-06-19": "Juneteenth",
+  "2027-07-04": "Independence Day",
+  "2027-09-06": "Labor Day",
+  "2027-11-11": "Veterans Day",
+  "2027-11-25": "Thanksgiving Day",
+  "2027-11-26": "Day after Thanksgiving",
+  "2027-12-24": "Christmas Eve",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.grandrapidsmi.gov/departments/mobile-gr/parking/street-parking/",
+ "holidayRule": "all",
+ "fine": "$20",
+ "tow": "sometimes",
+ "fineSource": "https://www.grandrapidsmi.gov/media/yzacoprw/parking-ticket-schedule-of-finesupdated_05_08_24.pdf",
+ "agency": "City of Grand Rapids Mobile GR and Public Works",
+ "scheduleUrl": "https://www.grandrapidsmi.gov/departments/mobile-gr/parking/street-parking/oddeven-parking/",
+ "words": {
+  "what": "odd/even parking",
+  "rule": "From November 1 to April 1, on streets signed for odd/even parking: on odd dates, 1 AM to 6 PM, park on the side with odd house numbers; on even dates, the even side. From 6 PM to 1 AM either side is fine.",
+  "afterpass": "A $20 ticket ($40 after 10 days, $60 after 90), snow or not, and the City Code allows a tow. Streets signed for one side parking all winter are not on this map yet.",
+  "dataNotes": "Odd/even curbs come from the City's Parking Restrictions layer (Mobile GR), which draws each signed curb with the dates it closes; they are placed on the City's street centerlines by the side they are drawn on. Season, hours and fine follow City Code Sec. 10.70 and the City's schedule of fines. Where a curb's sign and its house numbers disagree, the side shows both dates.",
+  "alerts": "Alerts and calendar reminders run on Grand Rapids time: a day your side closes at 1 AM gets one alert around 9 PM the evening before."
+ },
+ "winter": {
+  "from": "2026-11-01",
+  "to": "2027-04-01",
+  "start": 1,
+  "end": 18
+ },
+ "sources": [
+  {
+   "name": "Parking Restrictions (Mobile GR and Parking Services), the Odd and Even Season Parking Restrictions map",
+   "url": "https://grandrapids.maps.arcgis.com/apps/mapviewer/index.html?webmap=38ef3f0c4c604e5f94b9720ad519f794",
+   "api": "https://maps.grcity.us/arcgis/rest/services/ArcGIS_Online/MobileGR_Data_Inventory/FeatureServer/6",
+   "license": "No license stated. Published by the City on its public map server (also as MobileGR_OpenData, tagged Open Data); the City's GIS use constraints elsewhere provide data \"as is\"",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Street centerlines, General Street View (City Engineering)",
+   "url": "https://maps.grcity.us/arcgis/rest/services/ArcGIS_Online/Engineering_Map_View/MapServer",
+   "api": "https://maps.grcity.us/arcgis/rest/services/ArcGIS_Online/Engineering_Map_View/MapServer/29",
+   "license": "No license stated. Published by the City on its public map server; the City's GIS use constraints elsewhere provide data \"as is\"",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Neighborhoods (Planning)",
+   "url": "https://maps.grcity.us/arcgis/rest/services/ArcGIS_Online/Planning_Atlas/MapServer",
+   "api": "https://maps.grcity.us/arcgis/rest/services/ArcGIS_Online/Planning_Atlas/MapServer/6",
+   "license": "No license stated. Published by the City on its public map server; the City's GIS use constraints elsewhere provide data \"as is\"",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "City Code Sec. 10.70, Seasonal Parking",
+   "url": "https://library.municode.com/mi/grand_rapids/codes/code_of_ordinances?nodeId=TITX--TRAFFIC_CH181GETRRE_ART4PARE",
+   "license": "facts",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Odd/Even and One-Side Seasonal Parking (Mobile GR)",
+   "url": "https://www.grandrapidsmi.gov/departments/mobile-gr/parking/street-parking/oddeven-parking/",
+   "license": "facts",
+   "fetched": "2026-11-30"
+  }
+ ]
+}

@@ -24,6 +24,11 @@
     "maxzoom": 13,
     "bytes": 7313799
   },
+  "grand-rapids": {
+    "build": "20261130",
+    "maxzoom": 13,
+    "bytes": 3141691
+  },
   "hoboken": {
     "build": "20261018",
     "maxzoom": 13,

@@ -504,6 +504,10 @@
       "destination": "/washington-dc/n/:slug.html"
     },
     {
+      "source": "/grand-rapids",
+      "destination": "/grand-rapids.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

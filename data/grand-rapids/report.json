@@ -1,0 +1,2961 @@
+{
+ "generated": "2026-11-30T21:36:16.409Z",
+ "season": "2026-11-01 to 2027-04-01, 1 AM to 6 PM",
+ "dates": {
+  "odd": 78,
+  "even": 74
+ },
+ "input": {
+  "restrictionLines": 19980,
+  "oddEvenLines": 2526,
+  "byRule": {
+   "closes on odd dates": 1193,
+   "closes on even dates": 1333
+  },
+  "lastEdited": "2026-08-03",
+  "centerlines": 10859,
+  "centerlineIdsRepeated": 0,
+  "centerlinesInPieces": 7
+ },
+ "placing": {
+  "used": 2524,
+  "unmatched": [
+   {
+    "id": 51601,
+    "street": "Swensberg Avenue Northeast",
+    "why": "along no centerline within 20 m"
+   },
+   {
+    "id": 55169,
+    "street": "Eastern Place Northeast",
+    "why": "along no centerline within 20 m"
+   }
+  ],
+  "alongAnotherStreetsCenterline": [
+   {
+    "id": 2695,
+    "street": "Melburne Street Northeast",
+    "on": [
+     "MELBOURNE ST NE"
+    ]
+   },
+   {
+    "id": 2696,
+    "street": "Melburne Street Northeast",
+    "on": [
+     "MELBOURNE ST NE"
+    ]
+   },
+   {
+    "id": 2710,
+    "street": "Prospect Avenye Northeast",
+    "on": [
+     "PROSPECT AVE NE"
+    ]
+   },
+   {
+    "id": 2711,
+    "street": "Prospect Avenye Northeast",
+    "on": [
+     "PROSPECT AVE NE"
+    ]
+   },
+   {
+    "id": 2713,
+    "street": "Prospect Avenye Northeast",
+    "on": [
+     "PROSPECT AVE NE"
+    ]
+   },
+   {
+    "id": 2716,
+    "street": "Prospect Avenye Northeast",
+    "on": [
+     "PROSPECT AVE NE"
+    ]
+   },
+   {
+    "id": 2752,
+    "street": "Evelyn Street Northeas",
+    "on": [
+     "EVELYN ST NE"
+    ]
+   },
+   {
+    "id": 2753,
+    "street": "Evelyn Street Northeas",
+    "on": [
+     "EVELYN ST NE"
+    ]
+   },
+   {
+    "id": 2944,
+    "street": "Webster Street Northwest",
+    "on": [
+     "CROSBY ST NW"
+    ]
+   },
+   {
+    "id": 3668,
+    "street": "Sibley Street Northwest",
+    "on": [
+     "JOHN BALL PARK DR NW"
+    ]
+   },
+   {
+    "id": 3876,
+    "street": "Braford Street Northeast",
+    "on": [
+     "BRADFORD ST NE"
+    ]
+   },
+   {
+    "id": 3877,
+    "street": "Braford Street Northeast",
+    "on": [
+     "BRADFORD ST NE"
+    ]
+   },
+   {
+    "id": 4517,
+    "street": "Eureka Avenue Sotheast",
+    "on": [
+     "EUREKA AVE SE"
+    ]
+   },
+   {
+    "id": 6404,
+    "street": "Oak Park Drive Southeast",
+    "on": [
+     "CURWOOD AVE SE"
+    ]
+   },
+   {
+    "id": 6407,
+    "street": "Oak Park Drive Southeast",
+    "on": [
+     "CURWOOD AVE SE"
+    ]
+   },
+   {
+    "id": 6411,
+    "street": "Oak Park Drive Southeast",
+    "on": [
+     "CURWOOD AVE SE"
+    ]
+   },
+   {
+    "id": 23267,
+    "street": "Kenwood Street Northeast",
+    "on": [
+     "OAKWOOD AVE NE"
+    ]
+   },
+   {
+    "id": 23268,
+    "street": "Kenwood Street Northeast",
+    "on": [
+     "OAKWOOD AVE NE"
+    ]
+   },
+   {
+    "id": 32061,
+    "street": "Braford Street Northeast",
+    "on": [
+     "BRADFORD ST NE"
+    ]
+   },
+   {
+    "id": 32063,
+    "street": "Braford Street Northeast",
+    "on": [
+     "BRADFORD ST NE"
+    ]
+   },
+   {
+    "id": 32065,
+    "street": "Braford Street Northeast",
+    "on": [
+     "BRADFORD ST NE"
+    ]
+   },
+   {
+    "id": 32073,
+    "street": "North Avenue Northeast",
+    "on": [
+     "MORE ST NE"
+    ]
+   },
+   {
+    "id": 32074,
+    "street": "North Avenue Northeast",
+    "on": [
+     "MORE ST NE"
+    ]
+   },
+   {
+    "id": 34915,
+    "street": "Eureka Avenue Sotheast",
+    "on": [
+     "EUREKA AVE SE"
+    ]
+   },
+   {
+    "id": 34916,
+    "street": "Eureka Avenue Sotheast",
+    "on": [
+     "EUREKA AVE SE"
+    ]
+   },
+   {
+    "id": 51531,
+    "street": "Prospect Avenye Northeast",
+    "on": [
+     "PROSPECT AVE NE"
+    ]
+   },
+   {
+    "id": 51615,
+    "street": "Prospect Avenye Northeast",
+    "on": [
+     "PROSPECT AVE NE"
+    ]
+   },
+   {
+    "id": 52752,
+    "street": "Evelyn Street Northeas",
+    "on": [
+     "EVELYN ST NE"
+    ]
+   },
+   {
+    "id": 53235,
+    "street": "Melburne Street Northeast",
+    "on": [
+     "MELBOURNE ST NE"
+    ]
+   },
+   {
+    "id": 56098,
+    "street": "Braford Street Northeast",
+    "on": [
+     "BRADFORD ST NE"
+    ]
+   },
+   {
+    "id": 56102,
+    "street": "Braford Street Northeast",
+    "on": [
+     "BRADFORD ST NE"
+    ]
+   },
+   {
+    "id": 65717,
+    "street": "Caulifield Ave SW",
+    "on": [
+     "CAULFIELD AVE SW"
+    ]
+   },
+   {
+    "id": 65772,
+    "street": null,
+    "on": [
+     "QUIMBY ST NE"
+    ]
+   }
+  ],
+  "centerlinesPerLine": {
+   "1": 2221,
+   "2": 258,
+   "3": 29,
+   "4": 13,
+   "5": 3
+  },
+  "curbOffsetMeters": {
+   "p10": 8.12,
+   "median": 9.53,
+   "p90": 10.95,
+   "max": 19.99
+  },
+  "sideAmbiguous": [],
+  "sideWordAgainstDrawnSide": {
+   "agree": 2697,
+   "off90": 17,
+   "opposite": 1,
+   "none": 176,
+   "examples": [
+    {
+     "id": 2944,
+     "street": "Webster Street Northwest",
+     "direction": "North",
+     "drawn": "South"
+    }
+   ]
+  }
+ },
+ "text": {
+  "values": {
+   "1 am - 6 pm / Nov 1 - Apr 1": 2434,
+   "1AM - 6PM / Nov 1 - Apr 1": 40,
+   "1AM - 6PM / Nov 1 - Apr 1 / Double": 21,
+   "(none)": 20,
+   "1AM - 6 PM / Nov 1 - Apr 1": 3,
+   "1AM-6PM / Nov 1 - Apr 1 / Left": 3,
+   "1 AM - 6 PM/ Nov 1 - Apr 1": 1,
+   "1 AM - 6 PM / Nov 1 - Apr 1": 1,
+   "1AM - 6PM / Nov 1 - Apr 1 / Left": 1,
+   "1 am - 6 pm / Nov 1 - Apr 1 / No Parking Sunday": 1,
+   "1AM - 6PM / Nov 1 - Apr 1 / Right": 1
+  },
+  "notTheOrdinance": [],
+  "extraWords": {
+   "Double": 21,
+   "Left": 4,
+   "No Parking Sunday": 1,
+   "Right": 1
+  },
+  "note": "every odd/even row follows the ordinance (1 AM to 6 PM, November 1 to April 1); rows with no text get the ordinance's hours"
+ },
+ "blocks": {
+  "blocks": 1392,
+  "blockSides": 2669,
+  "twoSides": 1277,
+  "oneSideOnly": 115,
+  "bothListsOnASide": [],
+  "sameListBothSides": [
+   {
+    "block": "16287",
+    "street": "NORTH AVE NE",
+    "list": "odd"
+   }
+  ],
+  "oneSideList": [
+   {
+    "block": "6201",
+    "street": "LYON ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.58,
+    "meters": 76
+   },
+   {
+    "block": "5544",
+    "street": "SYLVIA ST NW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.76,
+    "meters": 84
+   },
+   {
+    "block": "9149",
+    "street": "MYRTLE ST NW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.96,
+    "meters": 46
+   },
+   {
+    "block": "9156",
+    "street": "JENNETTE AVE NW",
+    "side": "L",
+    "list": "even",
+    "coverage": 1,
+    "meters": 49
+   },
+   {
+    "block": "9157",
+    "street": "JENNETTE AVE NW",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.73,
+    "meters": 49
+   },
+   {
+    "block": "9139",
+    "street": "TAMARACK AVE NW",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.24,
+    "meters": 51
+   },
+   {
+    "block": "7191",
+    "street": "MYRTLE ST NW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.53,
+    "meters": 165
+   },
+   {
+    "block": "3403",
+    "street": "CROSBY ST NW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.77,
+    "meters": 10
+   },
+   {
+    "block": "4938",
+    "street": "HAMILTON AVE NW",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.5,
+    "meters": 16
+   },
+   {
+    "block": "3567",
+    "street": "SWEET ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.14,
+    "meters": 57
+   },
+   {
+    "block": "4644",
+    "street": "COLFAX ST NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.79,
+    "meters": 51
+   },
+   {
+    "block": "9276",
+    "street": "COLFAX ST NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.9,
+    "meters": 89
+   },
+   {
+    "block": "7327",
+    "street": "COIT AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.68,
+    "meters": 101
+   },
+   {
+    "block": "8865",
+    "street": "COIT AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.89,
+    "meters": 68
+   },
+   {
+    "block": "7919",
+    "street": "CARRIER ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.7,
+    "meters": 201
+   },
+   {
+    "block": "3865",
+    "street": "CARMAN AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.78,
+    "meters": 41
+   },
+   {
+    "block": "5772",
+    "street": "CARMAN AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.94,
+    "meters": 17
+   },
+   {
+    "block": "4658",
+    "street": "BUFFALO AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.55,
+    "meters": 43
+   },
+   {
+    "block": "8414",
+    "street": "DICK AVE NW",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.93,
+    "meters": 133
+   },
+   {
+    "block": "8201",
+    "street": "4TH ST NW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.85,
+    "meters": 85
+   },
+   {
+    "block": "3635",
+    "street": "4TH ST NW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.53,
+    "meters": 129
+   },
+   {
+    "block": "5509",
+    "street": "11TH ST NW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.69,
+    "meters": 40
+   },
+   {
+    "block": "3046",
+    "street": "FREMONT AVE NW",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.48,
+    "meters": 50
+   },
+   {
+    "block": "3645",
+    "street": "4TH ST NW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.17,
+    "meters": 70
+   },
+   {
+    "block": "3647",
+    "street": "4TH ST NW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.65,
+    "meters": 31
+   },
+   {
+    "block": "6356",
+    "street": "FREMONT AVE NW",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.64,
+    "meters": 57
+   },
+   {
+    "block": "5742",
+    "street": "6TH ST NW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.81,
+    "meters": 89
+   },
+   {
+    "block": "7221",
+    "street": "6TH ST NW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.78,
+    "meters": 92
+   },
+   {
+    "block": "4947",
+    "street": "LINCOLN AVE NW",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.72,
+    "meters": 56
+   },
+   {
+    "block": "13784",
+    "street": "JOHN BALL PARK DR NW",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.1,
+    "meters": 82
+   },
+   {
+    "block": "5909",
+    "street": "RICHARDS AVE NW",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.53,
+    "meters": 53
+   },
+   {
+    "block": "5477",
+    "street": "COLLEGE AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.77,
+    "meters": 93
+   },
+   {
+    "block": "5244",
+    "street": "COLLEGE AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.88,
+    "meters": 100
+   },
+   {
+    "block": "8671",
+    "street": "COLLEGE AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.62,
+    "meters": 90
+   },
+   {
+    "block": "3839",
+    "street": "LIVINGSTON AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.34,
+    "meters": 58
+   },
+   {
+    "block": "5441",
+    "street": "NORTH AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.61,
+    "meters": 130
+   },
+   {
+    "block": "4449",
+    "street": "BRADFORD ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.71,
+    "meters": 50
+   },
+   {
+    "block": "5990",
+    "street": "EASTERN AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.47,
+    "meters": 17
+   },
+   {
+    "block": "5483",
+    "street": "SPRING AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.81,
+    "meters": 144
+   },
+   {
+    "block": "8672",
+    "street": "SPRING AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.77,
+    "meters": 135
+   },
+   {
+    "block": "8669",
+    "street": "BURKE AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.71,
+    "meters": 96
+   },
+   {
+    "block": "4881",
+    "street": "CRESCENT ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.93,
+    "meters": 202
+   },
+   {
+    "block": "7860",
+    "street": "LYON ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.56,
+    "meters": 200
+   },
+   {
+    "block": "7864",
+    "street": "LYON ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.68,
+    "meters": 59
+   },
+   {
+    "block": "7861",
+    "street": "LYON ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 1,
+    "meters": 75
+   },
+   {
+    "block": "6230",
+    "street": "LYON ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.84,
+    "meters": 67
+   },
+   {
+    "block": "7256",
+    "street": "GRAND AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.68,
+    "meters": 41
+   },
+   {
+    "block": "5572",
+    "street": "GRAND AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.59,
+    "meters": 14
+   },
+   {
+    "block": "7569",
+    "street": "EMPEROR ST SW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.99,
+    "meters": 49
+   },
+   {
+    "block": "5940",
+    "street": "NATIONAL AVE SW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.47,
+    "meters": 86
+   },
+   {
+    "block": "4190",
+    "street": "PARK ST SW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.73,
+    "meters": 44
+   },
+   {
+    "block": "7435",
+    "street": "PARK ST SW",
+    "side": "R",
+    "list": "even",
+    "coverage": 1,
+    "meters": 41
+   },
+   {
+    "block": "8169",
+    "street": "INDIANA AVE SW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.57,
+    "meters": 42
+   },
+   {
+    "block": "3793",
+    "street": "WASHINGTON ST SE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.69,
+    "meters": 70
+   },
+   {
+    "block": "4080",
+    "street": "CHESTER ST SE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.58,
+    "meters": 132
+   },
+   {
+    "block": "3887",
+    "street": "FITZHUGH AVE SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.66,
+    "meters": 30
+   },
+   {
+    "block": "2992",
+    "street": "HOPE ST SE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.72,
+    "meters": 22
+   },
+   {
+    "block": "18063",
+    "street": "CAULFIELD AVE SW",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.84,
+    "meters": 201
+   },
+   {
+    "block": "4073",
+    "street": "THOMAS ST SE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.72,
+    "meters": 50
+   },
+   {
+    "block": "8596",
+    "street": "PROSPECT AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.84,
+    "meters": 163
+   },
+   {
+    "block": "3683",
+    "street": "PROSPECT AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.85,
+    "meters": 160
+   },
+   {
+    "block": "8587",
+    "street": "PROSPECT AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.89,
+    "meters": 278
+   },
+   {
+    "block": "3476",
+    "street": "PROSPECT AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.9,
+    "meters": 201
+   },
+   {
+    "block": "3455",
+    "street": "PARIS AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.85,
+    "meters": 136
+   },
+   {
+    "block": "6843",
+    "street": "EUREKA AVE SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.77,
+    "meters": 104
+   },
+   {
+    "block": "8263",
+    "street": "NELAND AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.8,
+    "meters": 109
+   },
+   {
+    "block": "8595",
+    "street": "BENJAMIN AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.72,
+    "meters": 50
+   },
+   {
+    "block": "12593",
+    "street": "LAFAYETTE AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.81,
+    "meters": 252
+   },
+   {
+    "block": "15148",
+    "street": "LAFAYETTE AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.9,
+    "meters": 151
+   },
+   {
+    "block": "8485",
+    "street": "LAFAYETTE AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.63,
+    "meters": 152
+   },
+   {
+    "block": "12595",
+    "street": "CROMWELL AVE SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.84,
+    "meters": 142
+   },
+   {
+    "block": "6203",
+    "street": "ALEXANDER ST SE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.39,
+    "meters": 20
+   },
+   {
+    "block": "17873",
+    "street": "ALEXANDER ST SE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.89,
+    "meters": 126
+   },
+   {
+    "block": "5367",
+    "street": "WATKINS ST SE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.86,
+    "meters": 168
+   },
+   {
+    "block": "15851",
+    "street": "QUIGLEY BLVD SW",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.33,
+    "meters": 49
+   },
+   {
+    "block": "15865",
+    "street": "FEAKIN AVE SW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.78,
+    "meters": 77
+   },
+   {
+    "block": "2580",
+    "street": "ELLIOTT ST SE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 1,
+    "meters": 76
+   },
+   {
+    "block": "2581",
+    "street": "ELLIOTT ST SE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.51,
+    "meters": 16
+   },
+   {
+    "block": "10386",
+    "street": "MARSHALL AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.25,
+    "meters": 95
+   },
+   {
+    "block": "12982",
+    "street": "NEWARK AVE SE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.8,
+    "meters": 100
+   },
+   {
+    "block": "15680",
+    "street": "CUTLER ST SW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.76,
+    "meters": 126
+   },
+   {
+    "block": "13522",
+    "street": "MCKEE AVE SW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.92,
+    "meters": 100
+   },
+   {
+    "block": "13938",
+    "street": "PALACE AVE SW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.71,
+    "meters": 51
+   },
+   {
+    "block": "1986",
+    "street": "RADCLIFF AVE SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.97,
+    "meters": 50
+   },
+   {
+    "block": "386",
+    "street": "RADCLIFF AVE SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 1,
+    "meters": 102
+   },
+   {
+    "block": "13612",
+    "street": "OAK PARK DR SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 1,
+    "meters": 56
+   },
+   {
+    "block": "12512",
+    "street": "OAK PARK DR SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.98,
+    "meters": 130
+   },
+   {
+    "block": "12312",
+    "street": "OAK PARK DR SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 1,
+    "meters": 154
+   },
+   {
+    "block": "10274",
+    "street": "OAK PARK DR SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 1,
+    "meters": 33
+   },
+   {
+    "block": "9275",
+    "street": "DALE ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.38,
+    "meters": 52
+   },
+   {
+    "block": "5471",
+    "street": "COLLEGE AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.75,
+    "meters": 27
+   },
+   {
+    "block": "8426",
+    "street": "COLLEGE AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.54,
+    "meters": 400
+   },
+   {
+    "block": "7132",
+    "street": "FLAT ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.76,
+    "meters": 16
+   },
+   {
+    "block": "8427",
+    "street": "COLLEGE AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.73,
+    "meters": 44
+   },
+   {
+    "block": "7124",
+    "street": "FAIRBANKS ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.71,
+    "meters": 51
+   },
+   {
+    "block": "7248",
+    "street": "HOUSEMAN AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.71,
+    "meters": 51
+   },
+   {
+    "block": "6846",
+    "street": "GRAND AVE NE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.47,
+    "meters": 25
+   },
+   {
+    "block": "9416",
+    "street": "GRAND AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.65,
+    "meters": 43
+   },
+   {
+    "block": "3710",
+    "street": "BENJAMIN AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.72,
+    "meters": 50
+   },
+   {
+    "block": "9186",
+    "street": "THOMAS ST SE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.72,
+    "meters": 50
+   },
+   {
+    "block": "12407",
+    "street": "BALLARD ST SE",
+    "side": "R",
+    "list": "odd",
+    "coverage": 0.63,
+    "meters": 51
+   },
+   {
+    "block": "12761",
+    "street": "SILVER AVE SE",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.7,
+    "meters": 46
+   },
+   {
+    "block": "13891",
+    "street": "PALACE AVE SW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.8,
+    "meters": 119
+   },
+   {
+    "block": "6393",
+    "street": "MYRTLE ST NW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.67,
+    "meters": 48
+   },
+   {
+    "block": "8021",
+    "street": "POWERS AVE NW",
+    "side": "L",
+    "list": "even",
+    "coverage": 1,
+    "meters": 11
+   },
+   {
+    "block": "3442",
+    "street": "4TH ST NW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.67,
+    "meters": 18
+   },
+   {
+    "block": "6600",
+    "street": "EMPEROR ST SW",
+    "side": "R",
+    "list": "even",
+    "coverage": 0.95,
+    "meters": 106
+   },
+   {
+    "block": "7570",
+    "street": "EMPEROR ST SW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.72,
+    "meters": 50
+   },
+   {
+    "block": "5713",
+    "street": "KRAKOW PL SW",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.6,
+    "meters": 148
+   },
+   {
+    "block": "5278",
+    "street": "LIVINGSTON AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.3,
+    "meters": 172
+   },
+   {
+    "block": "186",
+    "street": "BEECHWOOD ST NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.24,
+    "meters": 51
+   },
+   {
+    "block": "5485",
+    "street": "EASTERN AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.75,
+    "meters": 53
+   },
+   {
+    "block": "3497",
+    "street": "GRAND AVE NE",
+    "side": "L",
+    "list": "even",
+    "coverage": 0.72,
+    "meters": 11
+   },
+   {
+    "block": "19010",
+    "street": "CURWOOD AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.73,
+    "meters": 33
+   },
+   {
+    "block": "19011",
+    "street": "CURWOOD AVE SE",
+    "side": "L",
+    "list": "odd",
+    "coverage": 0.63,
+    "meters": 45
+   }
+  ],
+  "sideCoverage": {
+   "p10": 0.62,
+   "median": 0.79,
+   "p90": 0.93,
+   "max": 1
+  },
+  "note": "one side only: the layer has a signed curb on one side of the block; the other side gets no rule here"
+ },
+ "parity": {
+  "signsAgainstAddressRanges": {
+   "agree": 1352,
+   "disagree": 39,
+   "noRanges": 1,
+   "examples": [
+    {
+     "block": "50",
+     "street": "PALMER ST NW",
+     "ranges": [
+      1,
+      23,
+      2,
+      22
+     ],
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     }
+    },
+    {
+     "block": "47",
+     "street": "TRAVIS ST NW",
+     "ranges": [
+      1,
+      23,
+      2,
+      22
+     ],
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     }
+    },
+    {
+     "block": "13783",
+     "street": "JOHN BALL PARK DR NW",
+     "ranges": [
+      130,
+      198,
+      129,
+      199
+     ],
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     }
+    },
+    {
+     "block": "13784",
+     "street": "JOHN BALL PARK DR NW",
+     "ranges": [
+      1300,
+      1320,
+      1301,
+      1321
+     ],
+     "signs": {
+      "R": "odd"
+     }
+    },
+    {
+     "block": "16287",
+     "street": "NORTH AVE NE",
+     "ranges": [
+      701,
+      829,
+      700,
+      820
+     ],
+     "signs": {
+      "R": "odd",
+      "L": "odd"
+     }
+    },
+    {
+     "block": "4580",
+     "street": "HOLMDENE BLVD NE",
+     "ranges": [
+      201,
+      399,
+      200,
+      398
+     ],
+     "signs": {
+      "L": "odd",
+      "R": "even"
+     }
+    },
+    {
+     "block": "16641",
+     "street": "COLLEGE AVE SE",
+     "ranges": [
+      200,
+      398,
+      201,
+      399
+     ],
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     }
+    },
+    {
+     "block": "20576",
+     "street": "EUREKA AVE SE",
+     "ranges": [
+      332,
+      398,
+      333,
+      399
+     ],
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     }
+    },
+    {
+     "block": "20516",
+     "street": "EUREKA AVE SE",
+     "ranges": [
+      300,
+      330,
+      301,
+      331
+     ],
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     }
+    },
+    {
+     "block": "17866",
+     "street": "WOODMERE AVE SE",
+     "ranges": [
+      300,
+      398,
+      301,
+      399
+     ],
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     }
+    },
+    {
+     "block": "3889",
+     "street": "BENJAMIN AVE SE",
+     "ranges": [
+      120,
+      140,
+      121,
+      141
+     ],
+     "signs": {
+      "R": "odd",
+      "L": "even"
+     }
+    },
+    {
+     "block": "6620",
+     "street": "LAUREL ST SW",
+     "ranges": [
+      458,
+      498,
+      459,
+      499
+     ],
+     "signs": {
+      "R": "odd",
+      "L": "even"
+     }
+    },
+    {
+     "block": "18061",
+     "street": "CAULFIELD AVE SW",
+     "ranges": [
+      1100,
+      1198,
+      1101,
+      1199
+     ],
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     }
+    },
+    {
+     "block": "18049",
+     "street": "CAULFIELD AVE SW",
+     "ranges": [
+      1000,
+      1098,
+      1001,
+      1099
+     ],
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     }
+    },
+    {
+     "block": "18062",
+     "street": "CAULFIELD AVE SW",
+     "ranges": [
+      900,
+      998,
+      901,
+      999
+     ],
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     }
+    }
+   ]
+  },
+  "signsAgainstHouses": {
+   "verdicts": {
+    "houses agree with the signs: the address ranges are swapped": 23,
+    "no houses to tell": 11,
+    "houses agree with the ranges: the sign data has the other parity": 5
+   },
+   "blocks": [
+    {
+     "block": "50",
+     "street": "Palmer St NW",
+     "limits": "Palmer St NE - Cusick Pl NW",
+     "ranges": {
+      "L": [
+       1,
+       23
+      ],
+      "R": [
+       2,
+       22
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 6
+      },
+      "even": {
+       "L": 5,
+       "R": 0
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "47",
+     "street": "Travis St NW",
+     "limits": "Travis St NE - Cusick Pl NW",
+     "ranges": {
+      "L": [
+       1,
+       23
+      ],
+      "R": [
+       2,
+       22
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 5
+      },
+      "even": {
+       "L": 5,
+       "R": 0
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "13783",
+     "street": "John Ball Park Dr NW",
+     "limits": "Lake Michigan Dr NW - Richards Ave NW",
+     "ranges": {
+      "L": [
+       130,
+       198
+      ],
+      "R": [
+       129,
+       199
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "13784",
+     "street": "John Ball Park Dr NW",
+     "limits": "Lake Michigan Dr NW - Richards Ave NW",
+     "ranges": {
+      "L": [
+       1300,
+       1320
+      ],
+      "R": [
+       1301,
+       1321
+      ]
+     },
+     "signs": {
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "16287",
+     "street": "North Ave NE",
+     "limits": "More St NE - Bradford St NE",
+     "ranges": {
+      "L": [
+       701,
+       829
+      ],
+      "R": [
+       700,
+       820
+      ]
+     },
+     "signs": {
+      "R": "odd",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 5,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 6
+      }
+     },
+     "verdict": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "4580",
+     "street": "Holmdene Blvd NE",
+     "limits": "Michigan St NE - Lyon St NE",
+     "ranges": {
+      "L": [
+       201,
+       399
+      ],
+      "R": [
+       200,
+       398
+      ]
+     },
+     "signs": {
+      "L": "odd",
+      "R": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 20
+      },
+      "even": {
+       "L": 18,
+       "R": 0
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "16641",
+     "street": "College Ave SE",
+     "limits": "Wealthy St SE - Cherry St SE",
+     "ranges": {
+      "L": [
+       200,
+       398
+      ],
+      "R": [
+       201,
+       399
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 15,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 20
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "20576",
+     "street": "Eureka Ave SE",
+     "limits": "Wealthy St SE - Virginia St SE",
+     "ranges": {
+      "L": [
+       332,
+       398
+      ],
+      "R": [
+       333,
+       399
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 5,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 5
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "20516",
+     "street": "Eureka Ave SE",
+     "limits": "Virginia St SE - Fairmount St SE",
+     "ranges": {
+      "L": [
+       300,
+       330
+      ],
+      "R": [
+       301,
+       331
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 7,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 6
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "17866",
+     "street": "Woodmere Ave SE",
+     "limits": "Wealthy St SE - Robinson Rd SE",
+     "ranges": {
+      "L": [
+       300,
+       398
+      ],
+      "R": [
+       301,
+       399
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 14,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 12
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "3889",
+     "street": "Benjamin Ave SE",
+     "limits": "Hope St SE - Fulton St E",
+     "ranges": {
+      "L": [
+       120,
+       140
+      ],
+      "R": [
+       121,
+       141
+      ]
+     },
+     "signs": {
+      "R": "odd",
+      "L": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 1,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 1
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "6620",
+     "street": "Laurel St SW",
+     "limits": "Oakland Ave SW - Grandville Ave SW",
+     "ranges": {
+      "L": [
+       458,
+       498
+      ],
+      "R": [
+       459,
+       499
+      ]
+     },
+     "signs": {
+      "R": "odd",
+      "L": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 1,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "18061",
+     "street": "Caulfield Ave SW",
+     "limits": "Hall St SW - Hughart St SW",
+     "ranges": {
+      "L": [
+       1100,
+       1198
+      ],
+      "R": [
+       1101,
+       1199
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 7,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 8
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "18049",
+     "street": "Caulfield Ave SW",
+     "limits": "Hughart St SW - Beacon St SW",
+     "ranges": {
+      "L": [
+       1000,
+       1098
+      ],
+      "R": [
+       1001,
+       1099
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 18,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 19
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "18062",
+     "street": "Caulfield Ave SW",
+     "limits": "Beacon St SW - B St SW",
+     "ranges": {
+      "L": [
+       900,
+       998
+      ],
+      "R": [
+       901,
+       999
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 9,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 10
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "18063",
+     "street": "Caulfield Ave SW",
+     "limits": "B St SW - Stone St SW",
+     "ranges": {
+      "L": [
+       830,
+       898
+      ],
+      "R": [
+       831,
+       899
+      ]
+     },
+     "signs": {
+      "L": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 13,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 12
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "18060",
+     "street": "Caulfield Ave SW",
+     "limits": "Stone St SW - Franklin St SW",
+     "ranges": {
+      "L": [
+       800,
+       828
+      ],
+      "R": [
+       801,
+       829
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 1,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 7
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "5343",
+     "street": "Sycamore St SE",
+     "limits": "Cornwall Ave SE - Sheldon Ave SE",
+     "ranges": {
+      "L": [
+       41,
+       99
+      ],
+      "R": [
+       42,
+       98
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 2,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 2
+      }
+     },
+     "verdict": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "5344",
+     "street": "Sycamore St SE",
+     "limits": "Sheldon Ave SE - Thompson Ct SE",
+     "ranges": {
+      "L": [
+       101,
+       149
+      ],
+      "R": [
+       100,
+       148
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 1,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "9227",
+     "street": "Sycamore St SE",
+     "limits": "Thompson Ct SE - Jefferson Ave SE",
+     "ranges": {
+      "L": [
+       151,
+       199
+      ],
+      "R": [
+       150,
+       198
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 1,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "9228",
+     "street": "Sycamore St SE",
+     "limits": "Jefferson Ave SE - Cass Ave SE",
+     "ranges": {
+      "L": [
+       201,
+       219
+      ],
+      "R": [
+       200,
+       218
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "4272",
+     "street": "Sycamore St SE",
+     "limits": "Cass Ave SE - Lafayette Ave SE",
+     "ranges": {
+      "L": [
+       231,
+       267
+      ],
+      "R": [
+       232,
+       266
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 1,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 1
+      }
+     },
+     "verdict": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "9189",
+     "street": "Sycamore St SE",
+     "limits": "Division Ave S - Cornwall Ave SE",
+     "ranges": {
+      "L": [
+       1,
+       39
+      ],
+      "R": [
+       2,
+       40
+      ]
+     },
+     "signs": {
+      "L": "odd",
+      "R": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "9221",
+     "street": "Thomas St SE",
+     "limits": "Henry Ave SE - Union Ave SE",
+     "ranges": {
+      "L": [
+       601,
+       699
+      ],
+      "R": [
+       600,
+       698
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 10
+      },
+      "even": {
+       "L": 11,
+       "R": 0
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "16643",
+     "street": "College Ave SE",
+     "limits": "Logan St SE - Wealthy St SE",
+     "ranges": {
+      "L": [
+       400,
+       498
+      ],
+      "R": [
+       401,
+       499
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 6,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 10
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "16644",
+     "street": "College Ave SE",
+     "limits": "Pleasant St SE - Logan St SE",
+     "ranges": {
+      "L": [
+       500,
+       598
+      ],
+      "R": [
+       501,
+       599
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 13,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 12
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "16645",
+     "street": "College Ave SE",
+     "limits": "Thomas St SE - Pleasant St SE",
+     "ranges": {
+      "L": [
+       600,
+       698
+      ],
+      "R": [
+       601,
+       699
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 7,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 7
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "16646",
+     "street": "College Ave SE",
+     "limits": "Franklin St SE - Thomas St SE",
+     "ranges": {
+      "L": [
+       700,
+       798
+      ],
+      "R": [
+       701,
+       799
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 11,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 13
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "7038",
+     "street": "Charles Ave SE",
+     "limits": "Thomas St SE - Sherman St SE",
+     "ranges": {
+      "L": [
+       600,
+       698
+      ],
+      "R": [
+       601,
+       699
+      ]
+     },
+     "signs": {
+      "L": "even",
+      "R": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 11,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 2
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "15851",
+     "street": "Quigley Blvd SW",
+     "limits": "Buchanan Ave SW - Division Ave S",
+     "ranges": {
+      "L": [
+       2,
+       22
+      ],
+      "R": [
+       1,
+       23
+      ]
+     },
+     "signs": {
+      "L": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "12982",
+     "street": "Newark Ave SE",
+     "limits": "Griggs St SE - Johnston St SE",
+     "ranges": {
+      "L": [
+       1800,
+       1828
+      ],
+      "R": [
+       1801,
+       1829
+      ]
+     },
+     "signs": {
+      "L": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 7
+      },
+      "even": {
+       "L": 2,
+       "R": 0
+      }
+     },
+     "verdict": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "13612",
+     "street": "Oak Park Dr SE",
+     "limits": "Curwood Ave SE - Kendall St SE",
+     "ranges": {
+      "L": [
+       4005,
+       4099
+      ],
+      "R": [
+       4006,
+       4098
+      ]
+     },
+     "signs": {
+      "R": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "12512",
+     "street": "Oak Park Dr SE",
+     "limits": "Kendall St SE - 42nd St SE",
+     "ranges": {
+      "L": [
+       4101,
+       4135
+      ],
+      "R": [
+       4100,
+       4134
+      ]
+     },
+     "signs": {
+      "R": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 2
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "53",
+     "street": "Dean St NW",
+     "limits": "Dean St NE - Cusick Pl NW",
+     "ranges": {
+      "L": [
+       1,
+       22
+      ],
+      "R": [
+       2,
+       23
+      ]
+     },
+     "signs": {
+      "L": "odd",
+      "R": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 5
+      },
+      "even": {
+       "L": 4,
+       "R": 0
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "421",
+     "street": "Elmwood St NW",
+     "limits": "Elmwood St NE - Cusick Pl NW",
+     "ranges": {
+      "L": [
+       1,
+       23
+      ],
+      "R": [
+       2,
+       22
+      ]
+     },
+     "signs": {
+      "L": "odd",
+      "R": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 5
+      },
+      "even": {
+       "L": 5,
+       "R": 0
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "4274",
+     "street": "Sycamore St SE",
+     "limits": "Cass Ave SE - Lafayette Ave SE",
+     "ranges": {
+      "L": [
+       269,
+       299
+      ],
+      "R": [
+       268,
+       298
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 2,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "4271",
+     "street": "Sycamore St SE",
+     "limits": "Jefferson Ave SE - Cass Ave SE",
+     "ranges": {
+      "L": [
+       221,
+       229
+      ],
+      "R": [
+       220,
+       230
+      ]
+     },
+     "signs": {
+      "R": "even",
+      "L": "odd"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 0
+      }
+     },
+     "verdict": "no houses to tell"
+    },
+    {
+     "block": "6621",
+     "street": "Laurel St SW",
+     "limits": "Oakland Ave SW - Grandville Ave SW",
+     "ranges": {
+      "L": [
+       414,
+       430
+      ],
+      "R": [
+       415,
+       431
+      ]
+     },
+     "signs": {
+      "R": "odd",
+      "L": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 3,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 2
+      }
+     },
+     "verdict": "houses agree with the signs: the address ranges are swapped"
+    },
+    {
+     "block": "6622",
+     "street": "Laurel St SW",
+     "limits": "Oakland Ave SW - Grandville Ave SW",
+     "ranges": {
+      "L": [
+       400,
+       412
+      ],
+      "R": [
+       401,
+       413
+      ]
+     },
+     "signs": {
+      "R": "odd",
+      "L": "even"
+     },
+     "houses": {
+      "odd": {
+       "L": 0,
+       "R": 0
+      },
+      "even": {
+       "L": 0,
+       "R": 1
+      }
+     },
+     "verdict": "no houses to tell"
+    }
+   ],
+   "note": "the blocks whose signs disagree with their address ranges, against the property addresses of the parcels along each (within 40 m); `o` comes from the signs where the ranges are swapped, and is left out otherwise"
+  },
+  "bothDatesShown": {
+   "sides": 27,
+   "list": [
+    {
+     "block": "13783",
+     "street": "John Ball Park Dr NW",
+     "limits": "Lake Michigan Dr NW - Richards Ave NW",
+     "side": "West",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "13783",
+     "street": "John Ball Park Dr NW",
+     "limits": "Lake Michigan Dr NW - Richards Ave NW",
+     "side": "East",
+     "sign": "odd",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "13784",
+     "street": "John Ball Park Dr NW",
+     "limits": "Lake Michigan Dr NW - Richards Ave NW",
+     "side": "South",
+     "sign": "odd",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "16287",
+     "street": "North Ave NE",
+     "limits": "More St NE - Bradford St NE",
+     "side": "West",
+     "sign": "odd",
+     "why": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "6620",
+     "street": "Laurel St SW",
+     "limits": "Oakland Ave SW - Grandville Ave SW",
+     "side": "North",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "6620",
+     "street": "Laurel St SW",
+     "limits": "Oakland Ave SW - Grandville Ave SW",
+     "side": "South",
+     "sign": "odd",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "5343",
+     "street": "Sycamore St SE",
+     "limits": "Cornwall Ave SE - Sheldon Ave SE",
+     "side": "North",
+     "sign": "odd",
+     "why": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "5343",
+     "street": "Sycamore St SE",
+     "limits": "Cornwall Ave SE - Sheldon Ave SE",
+     "side": "South",
+     "sign": "even",
+     "why": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "5344",
+     "street": "Sycamore St SE",
+     "limits": "Sheldon Ave SE - Thompson Ct SE",
+     "side": "North",
+     "sign": "odd",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "5344",
+     "street": "Sycamore St SE",
+     "limits": "Sheldon Ave SE - Thompson Ct SE",
+     "side": "South",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "9227",
+     "street": "Sycamore St SE",
+     "limits": "Thompson Ct SE - Jefferson Ave SE",
+     "side": "North",
+     "sign": "odd",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "9227",
+     "street": "Sycamore St SE",
+     "limits": "Thompson Ct SE - Jefferson Ave SE",
+     "side": "South",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "9228",
+     "street": "Sycamore St SE",
+     "limits": "Jefferson Ave SE - Cass Ave SE",
+     "side": "North",
+     "sign": "odd",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "9228",
+     "street": "Sycamore St SE",
+     "limits": "Jefferson Ave SE - Cass Ave SE",
+     "side": "South",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "4272",
+     "street": "Sycamore St SE",
+     "limits": "Cass Ave SE - Lafayette Ave SE",
+     "side": "North",
+     "sign": "odd",
+     "why": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "4272",
+     "street": "Sycamore St SE",
+     "limits": "Cass Ave SE - Lafayette Ave SE",
+     "side": "South",
+     "sign": "even",
+     "why": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "9189",
+     "street": "Sycamore St SE",
+     "limits": "Division Ave S - Cornwall Ave SE",
+     "side": "North",
+     "sign": "odd",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "9189",
+     "street": "Sycamore St SE",
+     "limits": "Division Ave S - Cornwall Ave SE",
+     "side": "South",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "15851",
+     "street": "Quigley Blvd SW",
+     "limits": "Buchanan Ave SW - Division Ave S",
+     "side": "North",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "12982",
+     "street": "Newark Ave SE",
+     "limits": "Griggs St SE - Johnston St SE",
+     "side": "East",
+     "sign": "even",
+     "why": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "13612",
+     "street": "Oak Park Dr SE",
+     "limits": "Curwood Ave SE - Kendall St SE",
+     "side": "Southwest",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "4274",
+     "street": "Sycamore St SE",
+     "limits": "Cass Ave SE - Lafayette Ave SE",
+     "side": "North",
+     "sign": "odd",
+     "why": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "4274",
+     "street": "Sycamore St SE",
+     "limits": "Cass Ave SE - Lafayette Ave SE",
+     "side": "South",
+     "sign": "even",
+     "why": "houses agree with the ranges: the sign data has the other parity"
+    },
+    {
+     "block": "4271",
+     "street": "Sycamore St SE",
+     "limits": "Jefferson Ave SE - Cass Ave SE",
+     "side": "North",
+     "sign": "odd",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "4271",
+     "street": "Sycamore St SE",
+     "limits": "Jefferson Ave SE - Cass Ave SE",
+     "side": "South",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "6622",
+     "street": "Laurel St SW",
+     "limits": "Oakland Ave SW - Grandville Ave SW",
+     "side": "North",
+     "sign": "even",
+     "why": "no houses to tell"
+    },
+    {
+     "block": "6622",
+     "street": "Laurel St SW",
+     "limits": "Oakland Ave SW - Grandville Ave SW",
+     "side": "South",
+     "sign": "odd",
+     "why": "no houses to tell"
+    }
+   ],
+   "note": "sides whose sign names the dates of the other parity than its houses (or, with no houses to tell, its address ranges): which dates close them is unsure, so they show both, no parking 1 AM to 6 PM every day of the season"
+  },
+  "addressRangesAgainstParcels": {
+   "parcels": 7060,
+   "placed": 6838,
+   "agree": 6441,
+   "disagree": 397,
+   "noRange": 0,
+   "noStreet": 222,
+   "onOddEvenBlocks": {
+    "agree": 2334,
+    "disagree": 97
+   },
+   "areas": [
+    [
+     -85.66,
+     42.952,
+     -85.638,
+     42.97
+    ],
+    [
+     -85.7,
+     42.955,
+     -85.68,
+     42.97
+    ]
+   ],
+   "note": "sample parcels' property address number on the side the centerline ranges give its parity, within 60 m of its own street"
+  }
+ },
+ "crossCheck": {
+  "cityStreetLayer": {
+   "source": "https://maps.grcity.us/arcgis/rest/services/ArcGIS_Online/SeasonalParkingRestrictions/FeatureServer/0",
+   "lines": 392,
+   "kinds": {
+    "OE": 367,
+    "OS": 25
+   },
+   "blocks": 1392,
+   "blocksAlongAnOddEvenLine": 1370,
+   "blocksAlongAOneSideLine": 0,
+   "blocksAlongNeither": 22,
+   "blocksAlongNeitherList": [
+    "Atwood St NE (Grand Ave NE - Eastern Ave NE)",
+    "Campbell Pl NE (Lyon St NE)",
+    "Crescent St NE (Alfred Ave NE - Fuller Ave NE)",
+    "Dale St NE (Lafayette Ave NE - Plainfield Ave NE)",
+    "Davis Ave NW (Myrtle St NW)",
+    "Dickinson St SE (College Ave SE - Paris Ave SE)",
+    "Dickinson St SE (Paris Ave SE - Union Ave SE)",
+    "Eastern Ave NE (Bethany Christian Services Dr NE - Carrier Creek Blvd NE)",
+    "Emperor St SW (Gelock Pl SW - Olive Ave SW)",
+    "Fairmount St SE (Carroll Ave SE - Calkins Ave SE)",
+    "Indiana Ave SW (Park St SW - Butterworth St SW)",
+    "Jackson St NW (Chatham St NW - Lane Ave NW)",
+    "Livingston Ave NE (Newberry St NE)",
+    "Logan St SE (Fuller Ave SE - Benjamin Ave SE)",
+    "McReynolds Ave NW (12th St NW - Leonard St NW)",
+    "Morris Ave SE (Thomas St SE - Franklin St SE)",
+    "Myrtle St NW (Elizabeth Ave NW - Muskegon Ave NW)",
+    "Newark Ave SE (Griggs St SE - Johnston St SE)",
+    "North Ave NE (Trowbridge St NE)",
+    "Oak Park Dr SE (Langley St SE)",
+    "Quigley Blvd SW (Buchanan Ave SW - Division Ave S)",
+    "Silver Ave SE (Dickinson St SE - Orville St SE)"
+   ],
+   "oddEvenLines": 367,
+   "oddEvenLinesWithNoBlockHere": 2,
+   "examples": [
+    "Garfield Ave NW",
+    "Okeefe Pl SW"
+   ],
+   "note": "the City's other seasonal parking layer, one line per street stretch, OE = odd/even, OS = one side; a block counts as along a line when half its points are within 15 m of one"
+  },
+  "tickets": "The City publishes no parking ticket data."
+ },
+ "leftOut": {
+  "oneSideSeasonal": {
+   "curbLines": 74,
+   "why": "No Parking Seasonal (one side parking, no parking at all times November 1 to April 1 on the posted side): a rule of every hour of the season has no form on the page yet"
+  }
+ },
+ "output": {
+  "blocks": 1392,
+  "blockSides": 2669,
+  "bytes": 358851,
+  "gzipBytes": 51790
+ }
+}

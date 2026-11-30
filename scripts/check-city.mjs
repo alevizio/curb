@@ -142,9 +142,10 @@ try {
       check(/Winter rule/i.test(s1.text) && s1.alert && !s1.cal && s1.spot && s1.spot.winter === 1, `winter (${sw.state}): the sheet says so, alerts can be on, no calendar (${s1.text.slice(0, 70)})`);
       await w.close();
     }
-    // Tue Dec 1 of the season at 4 PM (no Sunday or holiday morning ahead), switched on from that night; which side tonight
-    // is the page's own answer (the morning's date in Madison, the evening's in Milwaukee)
-    const y = city.winter.from.slice(0, 4), clock = Date.parse(`${y}-12-01T22:00:00Z`);
+    // Dec 1 of the season at 8 PM Central (9 PM Eastern; no Sunday or holiday morning ahead), switched on from that night: a
+    // time outside every winter window (Madison 1 to 7 AM, Milwaukee 2 to 6 AM, Grand Rapids 1 AM to 6 PM, where 4 PM was
+    // inside the ban); which side tonight is the page's own answer (the morning's date in Madison, the evening's in Milwaukee)
+    const y = city.winter.from.slice(0, 4), clock = Date.parse(`${y}-12-02T02:00:00Z`);
     const { w, q } = await winterPage(clock, { state: 'on', from: `${y}-12-01`, at: `${y}-11-30T22:00:00Z` });
     const colors = await w.evaluate((c) => segCache.filter((x) => String(x.group.cnn) === c).map((x) => x.side.color), q);
     const red = await w.evaluate(() => getCSS('--red')), green = await w.evaluate(() => getCSS('--green'));
