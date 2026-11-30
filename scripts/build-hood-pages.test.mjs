@@ -31,10 +31,9 @@ describe('neighborhood pages', () => {
     }
   });
 
-  it('the home page links every neighborhood page, once, from its static HTML', () => {
+  it('the home page\'s welcome card links the neighborhood index once (it no longer lists every neighborhood)', () => {
     const block = read('index.html').match(/<!-- hoods:start[^>]*-->([\s\S]*?)<!-- hoods:end -->/)[1];
-    const hrefs = [...block.matchAll(/href="\/n\/([a-z0-9-]+)"/g)].map((m) => `${m[1]}.html`);
-    expect(hrefs.sort()).toEqual(pages.sort());
+    expect([...block.matchAll(/href="([^"]+)"/g)].map((m) => m[1])).toEqual(['/n/']);
   });
 
   it('say San Francisco (or SF) in the title, description and H1, with unique titles under 60 characters', () => {

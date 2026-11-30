@@ -269,6 +269,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .im-ic svg{width:18px;height:18px}
   .im-ic .d{width:6px;height:6px;border-radius:50%}
   .im-tx{display:flex;flex-direction:column;min-width:0}
+  .im-sec{margin:4px 0 0;padding:9px 10px 3px;border-top:1.5px solid rgba(23,21,15,.15);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
   .im-tx b{font-size:13.5px;font-weight:800;line-height:1.15}
   .im-tx small{font-size:11px;font-weight:600;color:var(--ink-soft);line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .im-div{height:0;border-top:1.5px solid rgba(23,21,15,.14);margin:7px 6px}
@@ -387,8 +388,14 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .welcome .wabout{display:block;width:100%;margin-top:9px;text-align:center;font-size:14px;font-weight:800;
     text-decoration:none;color:var(--ink);border:2.5px solid var(--ink);border-radius:15px;padding:11px;background:transparent}
   .welcome .wabout:hover{background:rgba(23,21,15,.05)}
-  .welcome .wcities{margin-top:11px;font-size:13px;text-align:center}
-  .welcome .wcities a{color:var(--ink);font-weight:800;text-underline-offset:3px;white-space:nowrap}
+  .welcome .wlead{margin:0 0 6px;font-family:'Anton',sans-serif;font-size:22px;line-height:1.05;text-transform:uppercase;text-wrap:balance}
+  .welcome .wlead b{font-weight:400;color:var(--red)}
+  .welcome .wcities{margin-top:14px;padding-top:10px;border-top:2px solid var(--ink)}
+  .welcome .wcities p{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .welcome .wcities ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 10px;margin:0;padding:0;font-size:13.5px}
+  .welcome .wcities a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);font-weight:800;text-underline-offset:3px;white-space:nowrap}
+  .welcome .wcities a.wall{color:var(--ink-soft)}
+  .welcome .whoodlink{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--ink);text-underline-offset:3px}
   .welcome .wfoot{margin-top:14px;font-size:11.5px;font-weight:600;color:var(--ink-soft);line-height:1.4;text-align:center}
   .welcome .wfoot a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}
   /* neighborhood links: the home page's crawlable path to every /n/ page. The card keeps its old
@@ -397,6 +404,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .welcome .whoods{margin-top:14px;padding-top:10px;border-top:2px solid var(--ink)}
   .welcome .whoods p{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
   .welcome .whoods ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 9px;margin:0;padding:0}
+  .welcome details.whoods summary{display:flex;align-items:center;min-height:36px;cursor:pointer;font-size:13.5px;font-weight:800}
   .welcome .whoods a{font-size:11.5px;font-weight:700;line-height:1.65;color:var(--ink-soft);text-underline-offset:2px}
   @media (prefers-reduced-motion:no-preference){
     .welcome.open{animation:wpop .35s cubic-bezier(.16,1,.3,1)}
@@ -932,18 +940,23 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-ic" aria-hidden="true" style="display:flex;gap:3px"><i class="d" style="background:var(--green)"></i><i class="d" style="background:var(--amber)"></i><i class="d" style="background:var(--red)"></i></span>
           <span class="im-tx"><b>How CURB works</b><small>Curb colors, sweeping &amp; alerts</small></span>
         </button>
+        <a class="im-item" href="/cities" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
+          <span class="im-tx"><b>Cities</b><small>28 cities, or ask for yours</small></span>
+        </a>
+        <a class="im-item" href="/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>About CURB</b><small>What it does &amp; data sources</small></span>
+        </a>
+        <div class="im-sec" role="presentation">San Jose</div>
+        <a class="im-item" href="/san-jose/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How street sweeping works in San Jose</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Street cleaning by San Jose neighborhood</small></span>
         </button>
-        <a class="im-item" href="/cities" role="menuitem">
-          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>CURB in more cities, or ask for yours</small></span>
-        </a>
-        <a class="im-item" href="/san-jose/about" role="menuitem">
-          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-          <span class="im-tx"><b>About CURB</b><small>San Jose's rules &amp; data sources</small></span>
-        </a>
         <div class="im-mini" role="group" aria-label="More actions">
           <button class="im-m" id="imShare" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg><span>Share</span></button>
           <a class="im-m" href="https://github.com/alevizio/curb/issues/new/choose" target="_blank" rel="noopener" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg><span>Feedback</span></a>
@@ -1024,7 +1037,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p>Residential streets with no parking signs: once a month, on the weekday and hours on the sign, both sides the same day. Downtown and major streets with signs: the night or morning on the sign, often a different day for each side. Tap where you parked for the rules. Built on the City's open data.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">28 cities</b>.</p>
+  <p>You're on San Jose's map. Residential streets with no parking signs: once a month, on the weekday and hours on the sign, both sides the same day. Downtown and major streets with signs: the night or morning on the sign, often a different day for each side. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
@@ -1032,8 +1046,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
   <a class="wabout" href="/san-jose/about">How it works →</a>
-  <p class="wcities">CURB also maps other cities. <a href="/cities">See them all →</a></p>
-  <nav class="whoods" aria-label="Street cleaning by neighborhood"><p>Street cleaning by neighborhood</p><ul><li><a href="/san-jose?bbox=-121.8238,37.3065,-121.8158,37.3139" data-bbox="-121.8238,37.3065,-121.8158,37.3139">Aborn and Silver Creek</a></li><li><a href="/san-jose?bbox=-121.9748,37.4252,-121.9646,37.4328" data-bbox="-121.9748,37.4252,-121.9646,37.4328">Alviso</a></li><li><a href="/san-jose?bbox=-121.8969,37.3257,-121.8860,37.3399" data-bbox="-121.8969,37.3257,-121.8860,37.3399">Ballbach and SOFA</a></li><li><a href="/san-jose?bbox=-121.8632,37.3378,-121.8545,37.3459" data-bbox="-121.8632,37.3378,-121.8545,37.3459">Bonita Park</a></li><li><a href="/san-jose?bbox=-121.8349,37.3367,-121.8210,37.3495" data-bbox="-121.8349,37.3367,-121.8210,37.3495">Cassell and Foxdale</a></li><li><a href="/san-jose?bbox=-121.8622,37.3569,-121.8468,37.3650" data-bbox="-121.8622,37.3569,-121.8468,37.3650">Checkers</a></li><li><a href="/san-jose?bbox=-121.8375,37.3482,-121.8284,37.3555" data-bbox="-121.8375,37.3482,-121.8284,37.3555">Dobern and Capitol Park</a></li><li><a href="/san-jose?bbox=-121.9318,37.3058,-121.9160,37.3164" data-bbox="-121.9318,37.3058,-121.9160,37.3164">Fruitdale and Sherman Oaks</a></li><li><a href="/san-jose?bbox=-121.8866,37.3110,-121.8750,37.3204" data-bbox="-121.8866,37.3110,-121.8750,37.3204">Goodyear Mastic</a></li><li><a href="/san-jose?bbox=-121.8895,37.3151,-121.8795,37.3252" data-bbox="-121.8895,37.3151,-121.8795,37.3252">Guadalupe Washington</a></li><li><a href="/san-jose?bbox=-121.8404,37.3310,-121.8269,37.3448" data-bbox="-121.8404,37.3310,-121.8269,37.3448">Hillview</a></li><li><a href="/san-jose?bbox=-121.8901,37.3338,-121.8775,37.3467" data-bbox="-121.8901,37.3338,-121.8775,37.3467">Horace Mann and SJSU</a></li><li><a href="/san-jose?bbox=-121.8649,37.3472,-121.8534,37.3574" data-bbox="-121.8649,37.3472,-121.8534,37.3574">Little Portugal</a></li><li><a href="/san-jose?bbox=-121.8340,37.2824,-121.8235,37.2911" data-bbox="-121.8340,37.2824,-121.8235,37.2911">Los Arboles</a></li><li><a href="/san-jose?bbox=-121.8341,37.3526,-121.8200,37.3645" data-bbox="-121.8341,37.3526,-121.8200,37.3645">Lyndale</a></li><li><a href="/san-jose?bbox=-121.8523,37.3514,-121.8385,37.3591" data-bbox="-121.8523,37.3514,-121.8385,37.3591">Mayfair</a></li><li><a href="/san-jose?bbox=-121.8238,37.3149,-121.8136,37.3248" data-bbox="-121.8238,37.3149,-121.8136,37.3248">Meadow Fair</a></li><li><a href="/san-jose?bbox=-121.8136,37.3466,-121.7970,37.3557" data-bbox="-121.8136,37.3466,-121.7970,37.3557">Mount Pleasant</a></li><li><a href="/san-jose?bbox=-121.8338,37.3258,-121.8229,37.3351" data-bbox="-121.8338,37.3258,-121.8229,37.3351">Overfelt High</a></li><li><a href="/san-jose?bbox=-121.8329,37.2781,-121.8234,37.2837" data-bbox="-121.8329,37.2781,-121.8234,37.2837">Seven Trees and Lairon</a></li><li><a href="/san-jose?bbox=-121.8395,37.3557,-121.8315,37.3611" data-bbox="-121.8395,37.3557,-121.8315,37.3611">Sierra Vista</a></li><li><a href="/san-jose?bbox=-121.8839,37.3266,-121.8732,37.3346" data-bbox="-121.8839,37.3266,-121.8732,37.3346">South University</a></li><li><a href="/san-jose?bbox=-121.8402,37.2945,-121.8292,37.3024" data-bbox="-121.8402,37.2945,-121.8292,37.3024">Spanish Cove</a></li><li><a href="/san-jose?bbox=-121.9759,37.3011,-121.9651,37.3086" data-bbox="-121.9759,37.3011,-121.9651,37.3086">Starbird</a></li><li><a href="/san-jose?bbox=-121.8044,37.3159,-121.7938,37.3222" data-bbox="-121.8044,37.3159,-121.7938,37.3222">Thompson Creek</a></li><li><a href="/san-jose?bbox=-121.8465,37.3269,-121.8325,37.3383" data-bbox="-121.8465,37.3269,-121.8325,37.3383">Tropicana and Lanai</a></li><li><a href="/san-jose?bbox=-121.8395,37.3203,-121.8274,37.3292" data-bbox="-121.8395,37.3203,-121.8274,37.3292">Valley Palms</a></li><li><a href="/san-jose?bbox=-121.8827,37.3207,-121.8667,37.3287" data-bbox="-121.8827,37.3207,-121.8667,37.3287">Virginia and Martha</a></li><li><a href="/san-jose?bbox=-121.8285,37.3236,-121.8203,37.3355" data-bbox="-121.8285,37.3236,-121.8203,37.3355">Welch Park</a></li><li><a href="/san-jose?bbox=-121.8281,37.3111,-121.8182,37.3185" data-bbox="-121.8281,37.3111,-121.8182,37.3185">West Evergreen</a></li></ul></nav>
+  <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
+  <details class="whoods"><summary>San Jose neighborhoods</summary><ul><li><a href="/san-jose?bbox=-121.8238,37.3065,-121.8158,37.3139" data-bbox="-121.8238,37.3065,-121.8158,37.3139">Aborn and Silver Creek</a></li><li><a href="/san-jose?bbox=-121.9748,37.4252,-121.9646,37.4328" data-bbox="-121.9748,37.4252,-121.9646,37.4328">Alviso</a></li><li><a href="/san-jose?bbox=-121.8969,37.3257,-121.8860,37.3399" data-bbox="-121.8969,37.3257,-121.8860,37.3399">Ballbach and SOFA</a></li><li><a href="/san-jose?bbox=-121.8632,37.3378,-121.8545,37.3459" data-bbox="-121.8632,37.3378,-121.8545,37.3459">Bonita Park</a></li><li><a href="/san-jose?bbox=-121.8349,37.3367,-121.8210,37.3495" data-bbox="-121.8349,37.3367,-121.8210,37.3495">Cassell and Foxdale</a></li><li><a href="/san-jose?bbox=-121.8622,37.3569,-121.8468,37.3650" data-bbox="-121.8622,37.3569,-121.8468,37.3650">Checkers</a></li><li><a href="/san-jose?bbox=-121.8375,37.3482,-121.8284,37.3555" data-bbox="-121.8375,37.3482,-121.8284,37.3555">Dobern and Capitol Park</a></li><li><a href="/san-jose?bbox=-121.9318,37.3058,-121.9160,37.3164" data-bbox="-121.9318,37.3058,-121.9160,37.3164">Fruitdale and Sherman Oaks</a></li><li><a href="/san-jose?bbox=-121.8866,37.3110,-121.8750,37.3204" data-bbox="-121.8866,37.3110,-121.8750,37.3204">Goodyear Mastic</a></li><li><a href="/san-jose?bbox=-121.8895,37.3151,-121.8795,37.3252" data-bbox="-121.8895,37.3151,-121.8795,37.3252">Guadalupe Washington</a></li><li><a href="/san-jose?bbox=-121.8404,37.3310,-121.8269,37.3448" data-bbox="-121.8404,37.3310,-121.8269,37.3448">Hillview</a></li><li><a href="/san-jose?bbox=-121.8901,37.3338,-121.8775,37.3467" data-bbox="-121.8901,37.3338,-121.8775,37.3467">Horace Mann and SJSU</a></li><li><a href="/san-jose?bbox=-121.8649,37.3472,-121.8534,37.3574" data-bbox="-121.8649,37.3472,-121.8534,37.3574">Little Portugal</a></li><li><a href="/san-jose?bbox=-121.8340,37.2824,-121.8235,37.2911" data-bbox="-121.8340,37.2824,-121.8235,37.2911">Los Arboles</a></li><li><a href="/san-jose?bbox=-121.8341,37.3526,-121.8200,37.3645" data-bbox="-121.8341,37.3526,-121.8200,37.3645">Lyndale</a></li><li><a href="/san-jose?bbox=-121.8523,37.3514,-121.8385,37.3591" data-bbox="-121.8523,37.3514,-121.8385,37.3591">Mayfair</a></li><li><a href="/san-jose?bbox=-121.8238,37.3149,-121.8136,37.3248" data-bbox="-121.8238,37.3149,-121.8136,37.3248">Meadow Fair</a></li><li><a href="/san-jose?bbox=-121.8136,37.3466,-121.7970,37.3557" data-bbox="-121.8136,37.3466,-121.7970,37.3557">Mount Pleasant</a></li><li><a href="/san-jose?bbox=-121.8338,37.3258,-121.8229,37.3351" data-bbox="-121.8338,37.3258,-121.8229,37.3351">Overfelt High</a></li><li><a href="/san-jose?bbox=-121.8329,37.2781,-121.8234,37.2837" data-bbox="-121.8329,37.2781,-121.8234,37.2837">Seven Trees and Lairon</a></li><li><a href="/san-jose?bbox=-121.8395,37.3557,-121.8315,37.3611" data-bbox="-121.8395,37.3557,-121.8315,37.3611">Sierra Vista</a></li><li><a href="/san-jose?bbox=-121.8839,37.3266,-121.8732,37.3346" data-bbox="-121.8839,37.3266,-121.8732,37.3346">South University</a></li><li><a href="/san-jose?bbox=-121.8402,37.2945,-121.8292,37.3024" data-bbox="-121.8402,37.2945,-121.8292,37.3024">Spanish Cove</a></li><li><a href="/san-jose?bbox=-121.9759,37.3011,-121.9651,37.3086" data-bbox="-121.9759,37.3011,-121.9651,37.3086">Starbird</a></li><li><a href="/san-jose?bbox=-121.8044,37.3159,-121.7938,37.3222" data-bbox="-121.8044,37.3159,-121.7938,37.3222">Thompson Creek</a></li><li><a href="/san-jose?bbox=-121.8465,37.3269,-121.8325,37.3383" data-bbox="-121.8465,37.3269,-121.8325,37.3383">Tropicana and Lanai</a></li><li><a href="/san-jose?bbox=-121.8395,37.3203,-121.8274,37.3292" data-bbox="-121.8395,37.3203,-121.8274,37.3292">Valley Palms</a></li><li><a href="/san-jose?bbox=-121.8827,37.3207,-121.8667,37.3287" data-bbox="-121.8827,37.3207,-121.8667,37.3287">Virginia and Martha</a></li><li><a href="/san-jose?bbox=-121.8285,37.3236,-121.8203,37.3355" data-bbox="-121.8285,37.3236,-121.8203,37.3355">Welch Park</a></li><li><a href="/san-jose?bbox=-121.8281,37.3111,-121.8182,37.3185" data-bbox="-121.8281,37.3111,-121.8182,37.3185">West Evergreen</a></li></ul></details>
   <p class="wfoot">Free, no account. Built on <a href="https://data.sanjoseca.gov/dataset/residential-street-sweeping-routes" target="_blank" rel="noopener">San Jose's open data</a>. The posted sign always wins.</p>
 </div>
 
@@ -3254,6 +3268,16 @@ function mapAt(lat,lng,but){
 }
 // A fix this coarse (an IP guess, a phone with Precise Location off) can't pick a city.
 const CITY_FIX_MAX=20000;
+// The welcome card's other cities (owner, 2026-11-30, "Cities first"): the five biggest maps, then the way to all of them
+(function welcomeCities(){
+  const ul=document.getElementById('wcityList'); if(!ul)return;
+  const others=CITY_MAPS.filter(m=>m.id!==CITY), top=others.slice(0,5), li=(href,text,cls)=>{
+    const a=ul.appendChild(document.createElement('li')).appendChild(document.createElement('a'));
+    a.href=href; a.textContent=text; if(cls)a.className=cls; };
+  ul.textContent='';
+  top.forEach(m=>li(m.path,m.name));
+  li('/cities',(others.length>top.length?'+'+(others.length-top.length)+' more, ':'')+'see all →','wall');
+})();
 
 /* ---------- locate / tap ---------- */
 // Live geolocation permission ('granted'|'prompt'|'denied'; '' until the Permissions API answers, or
@@ -4112,7 +4136,7 @@ function showWelcome(){
   // a first visit opens on the map; it is remembered after this script, so the iPhone hint below still waits a visit
   if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);
 })();
-document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); document.querySelector('.whoods')?.scrollIntoView({block:'nearest'}); };
+document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); const d=document.querySelector('.whoods'); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } };
 document.querySelector('.whoods')?.addEventListener('click',e=>{
   const a=e.target.closest('a[data-bbox]'); if(!a)return;
   e.preventDefault(); markOnboarded(); userPicked();

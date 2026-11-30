@@ -58,6 +58,7 @@ function cityPage(id) {
   // switches language. The city's own sentences go in as phrases, the way the page composes them.
   const french = (c.languages || []).includes('fr') && c.words_fr;
   const frWords = french ? [[words.rule, c.words_fr.rule], [' Tap where you parked for the rules.', ' Touchez la bordure où vous êtes stationné pour voir les règles.'],
+    [`You're on ${c.name}'s map.`, `Vous êtes sur la carte de ${c.name}.`], [`${c.name} neighborhoods`, `Les arrondissements de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Fait avec les données ouvertes de la Ville.']] : []),
     [words.afterpass, c.words_fr.afterpass], [words.dataNotes, c.words_fr.dataNotes]].filter(([en, f]) => en && f) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
@@ -137,12 +138,17 @@ function cityPage(id) {
     ['h1', /<h1 class="srh">[^<]*<\/h1>/, pub ? `<h1 class="srh">${esc(name)} ${esc(seo.term)} map: ${sweeps ? 'the next sweep' : esc(showsShort)} on every block, with alerts</h1>`
       : `<h1 class="srh">${esc(name)} ${sweeps ? 'street cleaning map: sweeping schedules' : `${esc(what)} map: ${esc(showsShort)}`} by block (a CURB preview)</h1>`],
     ['map label', '<main id="map" aria-label="San Francisco parking map">', `<main id="map" aria-label="${esc(name)} parking map">`],
-    // SF's three pages: here the neighborhood list (in the welcome card), when the city has one
-    ['SF pages → neighborhoods', /<a class="im-item" href="\/n\/" role="menuitem">[\s\S]*?<a class="im-item" href="\/tickets" role="menuitem">[\s\S]*?<\/a>/,
-      hoods.length ? `<button class="im-item" id="imHoods" role="menuitem">
+    // SF's group (owner, 2026-11-30, "Cities up, SF grouped"): here the city's own, its rules page and its neighborhood list
+    ['SF pages → the city\'s', /<div class="im-sec" role="presentation">San Francisco<\/div>[\s\S]*?<a class="im-item" href="\/tickets" role="menuitem">[\s\S]*?<\/a>/,
+      `<div class="im-sec" role="presentation">${esc(name)}</div>` + (pub ? `
+        <a class="im-item" href="/${id}/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How ${esc(seo.term)} works in ${esc(name)}</small></span>
+        </a>` : '') + (hoods.length ? `
+        <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>${sweeps ? 'Street cleaning' : esc(Cap)} by ${esc(name)} neighborhood</small></span>
-        </button>` : ''],
+        </button>` : '')],
     ['menu footer link', '<a href="https://datasf.org" target="_blank" rel="noopener">SF open data</a>', `<a href="${esc(portal)}" target="_blank" rel="noopener">${source ? source.charAt(0).toUpperCase() + source.slice(1) : `${esc(name)} open data`}</a>`],
     ['menu footer', 'Built on SF open data (DataSF). The posted sign is always the final word.',
       `${credit ? esc(credit) : `Built on ${source || `${esc(name)} open data`}.`} The posted sign is always the final word.`],
@@ -155,13 +161,14 @@ function cityPage(id) {
     ['no truck routes', '<button class="ltile" id="routeToggle" aria-pressed="false">', '<button class="ltile" id="routeToggle" aria-pressed="false" style="display:none">'],
     ['no layer tiles heading', '<div class="lp-sec">Map details</div>', '<div class="lp-sec" style="display:none">Map details</div>'],
     ['no permit areas', '<div class="lp-sec">Permit areas</div>\n    <div class="arearow">', '<div class="lp-sec" style="display:none">Permit areas</div>\n    <div class="arearow" style="display:none">'],
-    ['welcome', /<p>Every curb in SF, colored by[\s\S]*?<\/p>/, pub ? `<p>${esc(rule)} Tap where you parked for the rules. Built on ${source || "the City's open data"}.</p>`
-      : `<p>${esc(rule)} Tap where you parked for the rules. <b>A preview</b>, built on ${source || "the City's open data"}.</p>`],
-    ['neighborhoods', /<!-- hoods:start[\s\S]*?<!-- hoods:end -->/, hoods.length ? `<nav class="whoods" aria-label="${sweeps ? 'Street cleaning' : esc(Cap)} by neighborhood"><p>${sweeps ? 'Street cleaning' : esc(Cap)} by neighborhood</p><ul>`
-      + hoods.map((h) => `<li><a href="/${id}?bbox=${h.bbox}" data-bbox="${h.bbox}">${esc(h.name)}</a></li>`).join('') + '</ul></nav>' : ''],
+    ['welcome', /<p>You're on San Francisco's map:[\s\S]*?<\/p>/, pub ? `<p>You're on ${esc(name)}'s map. ${esc(rule)} Tap where you parked for the rules.</p>`
+      : `<p>You're on ${esc(name)}'s map, <b>a preview</b>. ${esc(rule)} Tap where you parked for the rules.</p>`],
+    // folded (owner, 2026-11-30: the welcome card shouldn't list every neighborhood); the menu's Neighborhoods opens it
+    ['neighborhoods', /<!-- hoods:start[\s\S]*?<!-- hoods:end -->/, hoods.length ? `<details class="whoods"><summary>${esc(name)} neighborhoods</summary><ul>`
+      + hoods.map((h) => `<li><a href="/${id}?bbox=${h.bbox}" data-bbox="${h.bbox}">${esc(h.name)}</a></li>`).join('') + '</ul></details>' : ''],
     ['neighborhood links frame the map', "  if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);\n})();\n", `  if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);
 })();
-${hoods.length ? `document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); document.querySelector('.whoods')?.scrollIntoView({block:'nearest'}); };
+${hoods.length ? `document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); const d=document.querySelector('.whoods'); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } };
 document.querySelector('.whoods')?.addEventListener('click',e=>{
   const a=e.target.closest('a[data-bbox]'); if(!a)return;
   e.preventDefault(); markOnboarded(); userPicked();
@@ -401,8 +408,6 @@ if(CAN_HOVER){
   // A public city has its own readable page (scripts/cities/city-pages.mjs): the welcome card and the menu's About open it
   if (pub) edits.push(
     ['welcome: the city\'s how it works', '<a class="wabout" href="/about">How it works →</a>', `<a class="wabout" href="/${id}/about">How it works →</a>`],
-    ['About: the city\'s page', '<a class="im-item" href="/about" role="menuitem">', `<a class="im-item" href="/${id}/about" role="menuitem">`],
-    ['About: the city\'s words', '<b>About CURB</b><small>What it does &amp; data sources</small>', `<b>About CURB</b><small>${esc(name)}'s rules &amp; data sources</small>`],
   );
   // ---- winter alternate side parking (lib/winter-ui.js): hooks where the page decides colors, the sheet and alerts ----
   if (winter) edits.push(

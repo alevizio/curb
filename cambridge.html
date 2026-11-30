@@ -267,6 +267,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .im-ic svg{width:18px;height:18px}
   .im-ic .d{width:6px;height:6px;border-radius:50%}
   .im-tx{display:flex;flex-direction:column;min-width:0}
+  .im-sec{margin:4px 0 0;padding:9px 10px 3px;border-top:1.5px solid rgba(23,21,15,.15);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
   .im-tx b{font-size:13.5px;font-weight:800;line-height:1.15}
   .im-tx small{font-size:11px;font-weight:600;color:var(--ink-soft);line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .im-div{height:0;border-top:1.5px solid rgba(23,21,15,.14);margin:7px 6px}
@@ -385,8 +386,14 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .welcome .wabout{display:block;width:100%;margin-top:9px;text-align:center;font-size:14px;font-weight:800;
     text-decoration:none;color:var(--ink);border:2.5px solid var(--ink);border-radius:15px;padding:11px;background:transparent}
   .welcome .wabout:hover{background:rgba(23,21,15,.05)}
-  .welcome .wcities{margin-top:11px;font-size:13px;text-align:center}
-  .welcome .wcities a{color:var(--ink);font-weight:800;text-underline-offset:3px;white-space:nowrap}
+  .welcome .wlead{margin:0 0 6px;font-family:'Anton',sans-serif;font-size:22px;line-height:1.05;text-transform:uppercase;text-wrap:balance}
+  .welcome .wlead b{font-weight:400;color:var(--red)}
+  .welcome .wcities{margin-top:14px;padding-top:10px;border-top:2px solid var(--ink)}
+  .welcome .wcities p{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .welcome .wcities ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 10px;margin:0;padding:0;font-size:13.5px}
+  .welcome .wcities a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);font-weight:800;text-underline-offset:3px;white-space:nowrap}
+  .welcome .wcities a.wall{color:var(--ink-soft)}
+  .welcome .whoodlink{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--ink);text-underline-offset:3px}
   .welcome .wfoot{margin-top:14px;font-size:11.5px;font-weight:600;color:var(--ink-soft);line-height:1.4;text-align:center}
   .welcome .wfoot a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}
   /* neighborhood links: the home page's crawlable path to every /n/ page. The card keeps its old
@@ -395,6 +402,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .welcome .whoods{margin-top:14px;padding-top:10px;border-top:2px solid var(--ink)}
   .welcome .whoods p{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
   .welcome .whoods ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 9px;margin:0;padding:0}
+  .welcome details.whoods summary{display:flex;align-items:center;min-height:36px;cursor:pointer;font-size:13.5px;font-weight:800}
   .welcome .whoods a{font-size:11.5px;font-weight:700;line-height:1.65;color:var(--ink-soft);text-underline-offset:2px}
   @media (prefers-reduced-motion:no-preference){
     .welcome.open{animation:wpop .35s cubic-bezier(.16,1,.3,1)}
@@ -930,18 +938,19 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-ic" aria-hidden="true" style="display:flex;gap:3px"><i class="d" style="background:var(--green)"></i><i class="d" style="background:var(--amber)"></i><i class="d" style="background:var(--red)"></i></span>
           <span class="im-tx"><b>How CURB works</b><small>Curb colors, sweeping &amp; alerts</small></span>
         </button>
-        <button class="im-item" id="imHoods" role="menuitem">
-          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-          <span class="im-tx"><b>Neighborhoods</b><small>Street cleaning by Cambridge neighborhood</small></span>
-        </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>CURB in more cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>28 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
           <span class="im-tx"><b>About CURB</b><small>What it does &amp; data sources</small></span>
         </a>
+        <div class="im-sec" role="presentation">Cambridge</div>
+        <button class="im-item" id="imHoods" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+          <span class="im-tx"><b>Neighborhoods</b><small>Street cleaning by Cambridge neighborhood</small></span>
+        </button>
         <div class="im-mini" role="group" aria-label="More actions">
           <button class="im-m" id="imShare" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg><span>Share</span></button>
           <a class="im-m" href="https://github.com/alevizio/curb/issues/new/choose" target="_blank" rel="noopener" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg><span>Feedback</span></a>
@@ -1022,7 +1031,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p>Each side of a residential street is swept once a month, April to December, on the day on its signs (like &quot;2nd Thursday&quot;), 8 AM to noon on most streets. Tap where you parked for the rules. <b>A preview</b>, built on the City's open data.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">28 cities</b>.</p>
+  <p>You're on Cambridge's map, <b>a preview</b>. Each side of a residential street is swept once a month, April to December, on the day on its signs (like &quot;2nd Thursday&quot;), 8 AM to noon on most streets. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
@@ -1030,8 +1040,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
   <a class="wabout" href="/about">How it works →</a>
-  <p class="wcities">CURB also maps other cities. <a href="/cities">See them all →</a></p>
-  <nav class="whoods" aria-label="Street cleaning by neighborhood"><p>Street cleaning by neighborhood</p><ul><li><a href="/cambridge?bbox=-71.0951,42.3582,-71.0837,42.3639" data-bbox="-71.0951,42.3582,-71.0837,42.3639">Area 2/MIT</a></li><li><a href="/cambridge?bbox=-71.1199,42.3763,-71.1084,42.3868" data-bbox="-71.1199,42.3763,-71.1084,42.3868">Baldwin</a></li><li><a href="/cambridge?bbox=-71.1581,42.3886,-71.1441,42.3943" data-bbox="-71.1581,42.3886,-71.1441,42.3943">Cambridge Highlands</a></li><li><a href="/cambridge?bbox=-71.1151,42.3557,-71.1012,42.3646" data-bbox="-71.1151,42.3557,-71.1012,42.3646">Cambridgeport</a></li><li><a href="/cambridge?bbox=-71.0875,42.3627,-71.0708,42.3730" data-bbox="-71.0875,42.3627,-71.0708,42.3730">East Cambridge</a></li><li><a href="/cambridge?bbox=-71.1141,42.3668,-71.1010,42.3776" data-bbox="-71.1141,42.3668,-71.1010,42.3776">Mid-Cambridge</a></li><li><a href="/cambridge?bbox=-71.1396,42.3782,-71.1194,42.3896" data-bbox="-71.1396,42.3782,-71.1194,42.3896">Neighborhood Nine</a></li><li><a href="/cambridge?bbox=-71.1388,42.3891,-71.1188,42.4022" data-bbox="-71.1388,42.3891,-71.1188,42.4022">North Cambridge</a></li><li><a href="/cambridge?bbox=-71.1205,42.3624,-71.1046,42.3732" data-bbox="-71.1205,42.3624,-71.1046,42.3732">Riverside</a></li><li><a href="/cambridge?bbox=-71.1556,42.3749,-71.1484,42.3812" data-bbox="-71.1556,42.3749,-71.1484,42.3812">Strawberry Hill</a></li><li><a href="/cambridge?bbox=-71.1031,42.3619,-71.0926,42.3710" data-bbox="-71.1031,42.3619,-71.0926,42.3710">The Port</a></li><li><a href="/cambridge?bbox=-71.0997,42.3667,-71.0879,42.3747" data-bbox="-71.0997,42.3667,-71.0879,42.3747">Wellington-Harrington</a></li><li><a href="/cambridge?bbox=-71.1446,42.3713,-71.1202,42.3841" data-bbox="-71.1446,42.3713,-71.1202,42.3841">West Cambridge</a></li></ul></nav>
+  <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
+  <details class="whoods"><summary>Cambridge neighborhoods</summary><ul><li><a href="/cambridge?bbox=-71.0951,42.3582,-71.0837,42.3639" data-bbox="-71.0951,42.3582,-71.0837,42.3639">Area 2/MIT</a></li><li><a href="/cambridge?bbox=-71.1199,42.3763,-71.1084,42.3868" data-bbox="-71.1199,42.3763,-71.1084,42.3868">Baldwin</a></li><li><a href="/cambridge?bbox=-71.1581,42.3886,-71.1441,42.3943" data-bbox="-71.1581,42.3886,-71.1441,42.3943">Cambridge Highlands</a></li><li><a href="/cambridge?bbox=-71.1151,42.3557,-71.1012,42.3646" data-bbox="-71.1151,42.3557,-71.1012,42.3646">Cambridgeport</a></li><li><a href="/cambridge?bbox=-71.0875,42.3627,-71.0708,42.3730" data-bbox="-71.0875,42.3627,-71.0708,42.3730">East Cambridge</a></li><li><a href="/cambridge?bbox=-71.1141,42.3668,-71.1010,42.3776" data-bbox="-71.1141,42.3668,-71.1010,42.3776">Mid-Cambridge</a></li><li><a href="/cambridge?bbox=-71.1396,42.3782,-71.1194,42.3896" data-bbox="-71.1396,42.3782,-71.1194,42.3896">Neighborhood Nine</a></li><li><a href="/cambridge?bbox=-71.1388,42.3891,-71.1188,42.4022" data-bbox="-71.1388,42.3891,-71.1188,42.4022">North Cambridge</a></li><li><a href="/cambridge?bbox=-71.1205,42.3624,-71.1046,42.3732" data-bbox="-71.1205,42.3624,-71.1046,42.3732">Riverside</a></li><li><a href="/cambridge?bbox=-71.1556,42.3749,-71.1484,42.3812" data-bbox="-71.1556,42.3749,-71.1484,42.3812">Strawberry Hill</a></li><li><a href="/cambridge?bbox=-71.1031,42.3619,-71.0926,42.3710" data-bbox="-71.1031,42.3619,-71.0926,42.3710">The Port</a></li><li><a href="/cambridge?bbox=-71.0997,42.3667,-71.0879,42.3747" data-bbox="-71.0997,42.3667,-71.0879,42.3747">Wellington-Harrington</a></li><li><a href="/cambridge?bbox=-71.1446,42.3713,-71.1202,42.3841" data-bbox="-71.1446,42.3713,-71.1202,42.3841">West Cambridge</a></li></ul></details>
   <p class="wfoot">Free, no account. Built on <a href="https://data.cambridgema.gov/Public-Works/Street-Sweeping-Schedule/uvf3-2xt3" target="_blank" rel="noopener">Cambridge's open data</a>. The posted sign always wins.</p>
 </div>
 
@@ -3252,6 +3262,16 @@ function mapAt(lat,lng,but){
 }
 // A fix this coarse (an IP guess, a phone with Precise Location off) can't pick a city.
 const CITY_FIX_MAX=20000;
+// The welcome card's other cities (owner, 2026-11-30, "Cities first"): the five biggest maps, then the way to all of them
+(function welcomeCities(){
+  const ul=document.getElementById('wcityList'); if(!ul)return;
+  const others=CITY_MAPS.filter(m=>m.id!==CITY), top=others.slice(0,5), li=(href,text,cls)=>{
+    const a=ul.appendChild(document.createElement('li')).appendChild(document.createElement('a'));
+    a.href=href; a.textContent=text; if(cls)a.className=cls; };
+  ul.textContent='';
+  top.forEach(m=>li(m.path,m.name));
+  li('/cities',(others.length>top.length?'+'+(others.length-top.length)+' more, ':'')+'see all →','wall');
+})();
 
 /* ---------- locate / tap ---------- */
 // Live geolocation permission ('granted'|'prompt'|'denied'; '' until the Permissions API answers, or
@@ -4110,7 +4130,7 @@ function showWelcome(){
   // a first visit opens on the map; it is remembered after this script, so the iPhone hint below still waits a visit
   if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);
 })();
-document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); document.querySelector('.whoods')?.scrollIntoView({block:'nearest'}); };
+document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); const d=document.querySelector('.whoods'); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } };
 document.querySelector('.whoods')?.addEventListener('click',e=>{
   const a=e.target.closest('a[data-bbox]'); if(!a)return;
   e.preventDefault(); markOnboarded(); userPicked();

@@ -69,10 +69,15 @@ const edits = [
   // ---- body: words and menus ---------------------------------------------------------------------
   ['h1', /<h1 class="srh">[^<]*<\/h1>/, '<h1 class="srh">Boston street cleaning map: sweeping schedules by block</h1>'],
   ['map label', '<main id="map" aria-label="San Francisco parking map">', '<main id="map" aria-label="Boston parking map">'],
-  ['SF pages → Boston data sources', /<a class="im-item" href="\/n\/" role="menuitem">[\s\S]*?<a class="im-item" href="\/tickets" role="menuitem">[\s\S]*?<\/a>/,
-    // SF's three pages, Boston's way: the neighborhood list (in the welcome card), the holidays and the map fixes
-    // (boston/about.html, boston/fixes.html: scripts/cities/boston-pages.mjs)
-    `<button class="im-item" id="imHoods" role="menuitem">
+  ['SF pages → Boston data sources', /<div class="im-sec" role="presentation">San Francisco<\/div>[\s\S]*?<a class="im-item" href="\/tickets" role="menuitem">[\s\S]*?<\/a>/,
+    // SF's group, Boston's way (owner, 2026-11-30, "Cities up, SF grouped"): its rules page, the neighborhood list (in the
+    // welcome card), the holidays and the map fixes (boston/about.html, boston/fixes.html: scripts/cities/boston-pages.mjs)
+    `<div class="im-sec" role="presentation">Boston</div>
+        <a class="im-item" href="/boston/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; data</b><small>How street cleaning works in Boston</small></span>
+        </a>
+        <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Street cleaning by Boston neighborhood</small></span>
         </button>
@@ -84,8 +89,6 @@ const edits = [
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 6.3 3 3M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></span>
           <span class="im-tx"><b>Map fixes</b><small>What we corrected in the City's data</small></span>
         </a>`],
-  ['About: Boston\'s page', '<a class="im-item" href="/about" role="menuitem">', '<a class="im-item" href="/boston/about" role="menuitem">'],
-  ['About: Boston\'s words', '<b>About CURB</b><small>What it does &amp; data sources</small>', '<b>About CURB</b><small>Boston\'s rules &amp; data sources</small>'],
   ['welcome: Boston\'s how it works', '<a class="wabout" href="/about">How it works →</a>', '<a class="wabout" href="/boston/about">How it works →</a>'],
   ['menu footer link', '<a href="https://datasf.org" target="_blank" rel="noopener">SF open data</a>', '<a href="https://data.boston.gov" target="_blank" rel="noopener">Boston open data</a>'],
   ['menu footer', 'Built on SF open data (DataSF). The posted sign is always the final word.', 'Built on Boston open data and the City\'s Curb Lab. The posted sign is always the final word.'],
@@ -134,15 +137,16 @@ map.createPane('curbs').style.zIndex=450;
   ['the overview clears them too', 'segLayer.clearLayers();rppLayer.clearLayers();loadLayer.clearLayers();meterLayer.clearLayers();routeLayer.clearLayers();',
     'segLayer.clearLayers();rppLayer.clearLayers();loadLayer.clearLayers();meterLayer.clearLayers();routeLayer.clearLayers();limitLayer.clearLayers();snowLayer.clearLayers();stopLayer.clearLayers();'],
   ['no permit areas', '<div class="lp-sec">Permit areas</div>\n    <div class="arearow">', '<div class="lp-sec" style="display:none">Permit areas</div>\n    <div class="arearow" style="display:none">'],
-  ['welcome', /<p>Every curb in SF, colored by[\s\S]*?<\/p>/,
-    '<p>Every swept curb in Boston, colored by its <b>next street sweep</b>. Tap where you parked for the rules. Built on the City\'s open data.</p>'],
-  ['Boston neighborhoods', /<!-- hoods:start[\s\S]*?<!-- hoods:end -->/, '<nav class="whoods" aria-label="Street cleaning by neighborhood"><p>Street cleaning by neighborhood</p><ul>'
-    + hoods.map((h) => `<li><a href="/boston?bbox=${h.bbox}" data-bbox="${h.bbox}">${esc(h.name)}</a></li>`).join('') + '</ul></nav>'],
+  ['welcome', /<p>You're on San Francisco's map:[\s\S]*?<\/p>/,
+    '<p>You\'re on Boston\'s map: every swept curb colored by its <b>next street sweep</b>. Tap where you parked for the rules.</p>'],
+  // folded (owner, 2026-11-30: the welcome card shouldn't list every neighborhood); the menu's Neighborhoods opens it
+  ['Boston neighborhoods', /<!-- hoods:start[\s\S]*?<!-- hoods:end -->/, '<details class="whoods"><summary>Boston neighborhoods</summary><ul>'
+    + hoods.map((h) => `<li><a href="/boston?bbox=${h.bbox}" data-bbox="${h.bbox}">${esc(h.name)}</a></li>`).join('') + '</ul></details>'],
   // SF's neighborhood links open /n/ pages; Boston's frame the map in place (the href is the fallback)
   ['neighborhood links frame the map', "  if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);\n})();\n", `  if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);
 })();
 // the menu's Neighborhoods opens the welcome card at its neighborhood list
-document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); document.querySelector('.whoods')?.scrollIntoView({block:'nearest'}); };
+document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); const d=document.querySelector('.whoods'); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } };
 document.querySelector('.whoods')?.addEventListener('click',e=>{
   const a=e.target.closest('a[data-bbox]'); if(!a)return;
   e.preventDefault(); markOnboarded(); userPicked();

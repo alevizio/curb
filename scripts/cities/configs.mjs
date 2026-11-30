@@ -61,4 +61,8 @@ console.error(`[configs] index.html CITY_MAPS: ${maps.length} public cities`);
 // index.html's CITY_SOON: the cities in progress, a dashed "soon" pin each (a tap opens /cities#next), between its soon markers
 const soon = IN_PROGRESS.filter((x) => !PUBLIC.includes(x.id) && x.center).map((x) => JSON.stringify({ id: x.id, name: x.name, region: x.region, center: x.center }) + ',');
 writeMarked('soon', soon);
+// the city count in the welcome card and the menu's Cities: San Francisco, then every map above
+const n = maps.length + 1, home = fs.readFileSync(ROOT + 'index.html', 'utf8');
+const counted = home.replace(/(<b class="ncities">)\d+( cities<\/b>)/, `$1${n}$2`).replace(/(<small>)\d+( cities, or ask for yours<\/small>)/, `$1${n}$2`);
+if (counted !== home) fs.writeFileSync(ROOT + 'index.html', counted);
 console.error(`[configs] index.html CITY_SOON: ${soon.length} cities in progress`);

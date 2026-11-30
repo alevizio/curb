@@ -269,6 +269,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .im-ic svg{width:18px;height:18px}
   .im-ic .d{width:6px;height:6px;border-radius:50%}
   .im-tx{display:flex;flex-direction:column;min-width:0}
+  .im-sec{margin:4px 0 0;padding:9px 10px 3px;border-top:1.5px solid rgba(23,21,15,.15);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
   .im-tx b{font-size:13.5px;font-weight:800;line-height:1.15}
   .im-tx small{font-size:11px;font-weight:600;color:var(--ink-soft);line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .im-div{height:0;border-top:1.5px solid rgba(23,21,15,.14);margin:7px 6px}
@@ -387,8 +388,14 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .welcome .wabout{display:block;width:100%;margin-top:9px;text-align:center;font-size:14px;font-weight:800;
     text-decoration:none;color:var(--ink);border:2.5px solid var(--ink);border-radius:15px;padding:11px;background:transparent}
   .welcome .wabout:hover{background:rgba(23,21,15,.05)}
-  .welcome .wcities{margin-top:11px;font-size:13px;text-align:center}
-  .welcome .wcities a{color:var(--ink);font-weight:800;text-underline-offset:3px;white-space:nowrap}
+  .welcome .wlead{margin:0 0 6px;font-family:'Anton',sans-serif;font-size:22px;line-height:1.05;text-transform:uppercase;text-wrap:balance}
+  .welcome .wlead b{font-weight:400;color:var(--red)}
+  .welcome .wcities{margin-top:14px;padding-top:10px;border-top:2px solid var(--ink)}
+  .welcome .wcities p{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .welcome .wcities ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 10px;margin:0;padding:0;font-size:13.5px}
+  .welcome .wcities a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);font-weight:800;text-underline-offset:3px;white-space:nowrap}
+  .welcome .wcities a.wall{color:var(--ink-soft)}
+  .welcome .whoodlink{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--ink);text-underline-offset:3px}
   .welcome .wfoot{margin-top:14px;font-size:11.5px;font-weight:600;color:var(--ink-soft);line-height:1.4;text-align:center}
   .welcome .wfoot a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}
   /* neighborhood links: the home page's crawlable path to every /n/ page. The card keeps its old
@@ -397,6 +404,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .welcome .whoods{margin-top:14px;padding-top:10px;border-top:2px solid var(--ink)}
   .welcome .whoods p{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
   .welcome .whoods ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 9px;margin:0;padding:0}
+  .welcome details.whoods summary{display:flex;align-items:center;min-height:36px;cursor:pointer;font-size:13.5px;font-weight:800}
   .welcome .whoods a{font-size:11.5px;font-weight:700;line-height:1.65;color:var(--ink-soft);text-underline-offset:2px}
   @media (prefers-reduced-motion:no-preference){
     .welcome.open{animation:wpop .35s cubic-bezier(.16,1,.3,1)}
@@ -955,6 +963,19 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-ic" aria-hidden="true" style="display:flex;gap:3px"><i class="d" style="background:var(--green)"></i><i class="d" style="background:var(--amber)"></i><i class="d" style="background:var(--red)"></i></span>
           <span class="im-tx"><b>How CURB works</b><small>Curb colors, sweeping &amp; alerts</small></span>
         </button>
+        <a class="im-item" href="/cities" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
+          <span class="im-tx"><b>Cities</b><small>28 cities, or ask for yours</small></span>
+        </a>
+        <a class="im-item" href="/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>About CURB</b><small>What it does &amp; data sources</small></span>
+        </a>
+        <div class="im-sec" role="presentation">Boston</div>
+        <a class="im-item" href="/boston/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; data</b><small>How street cleaning works in Boston</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Street cleaning by Boston neighborhood</small></span>
@@ -966,14 +987,6 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         <a class="im-item" href="/boston/fixes" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 6.3 3 3M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg></span>
           <span class="im-tx"><b>Map fixes</b><small>What we corrected in the City's data</small></span>
-        </a>
-        <a class="im-item" href="/cities" role="menuitem">
-          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>CURB in more cities, or ask for yours</small></span>
-        </a>
-        <a class="im-item" href="/boston/about" role="menuitem">
-          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-          <span class="im-tx"><b>About CURB</b><small>Boston's rules &amp; data sources</small></span>
         </a>
         <div class="im-mini" role="group" aria-label="More actions">
           <button class="im-m" id="imShare" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg><span>Share</span></button>
@@ -1058,7 +1071,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p>Every swept curb in Boston, colored by its <b>next street sweep</b>. Tap where you parked for the rules. Built on the City's open data.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">28 cities</b>.</p>
+  <p>You're on Boston's map: every swept curb colored by its <b>next street sweep</b>. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
@@ -1066,8 +1080,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
   <a class="wabout" href="/boston/about">How it works →</a>
-  <p class="wcities">CURB also maps other cities. <a href="/cities">See them all →</a></p>
-  <nav class="whoods" aria-label="Street cleaning by neighborhood"><p>Street cleaning by neighborhood</p><ul><li><a href="/boston?bbox=-71.1681,42.3339,-71.0902,42.3559" data-bbox="-71.1681,42.3339,-71.0902,42.3559">Allston/Brighton</a></li><li><a href="/boston?bbox=-71.0916,42.3432,-71.0659,42.3550" data-bbox="-71.0916,42.3432,-71.0659,42.3550">Back Bay</a></li><li><a href="/boston?bbox=-71.0723,42.3557,-71.0615,42.3624" data-bbox="-71.0723,42.3557,-71.0615,42.3624">Beacon Hill</a></li><li><a href="/boston?bbox=-71.0786,42.3655,-71.0535,42.3842" data-bbox="-71.0786,42.3655,-71.0535,42.3842">Charlestown</a></li><li><a href="/boston?bbox=-71.1205,42.2536,-71.0513,42.3620" data-bbox="-71.1205,42.2536,-71.0513,42.3620">Chinatown</a></li><li><a href="/boston?bbox=-71.0679,42.3523,-71.0515,42.3623" data-bbox="-71.0679,42.3523,-71.0515,42.3623">Downtown</a></li><li><a href="/boston?bbox=-71.0418,42.3648,-71.0004,42.3887" data-bbox="-71.0418,42.3648,-71.0004,42.3887">East Boston</a></li><li><a href="/boston?bbox=-71.1060,42.3402,-71.0866,42.3500" data-bbox="-71.1060,42.3402,-71.0866,42.3500">Fenway/Kenmore</a></li><li><a href="/boston?bbox=-71.1433,42.2431,-71.0943,42.2675" data-bbox="-71.1433,42.2431,-71.0943,42.2675">Hyde Park</a></li><li><a href="/boston?bbox=-71.1256,42.2864,-71.0978,42.3252" data-bbox="-71.1256,42.2864,-71.0978,42.3252">Jamaica Plain</a></li><li><a href="/boston?bbox=-71.1102,42.3261,-71.0806,42.3462" data-bbox="-71.1102,42.3261,-71.0806,42.3462">Mission Hill</a></li><li><a href="/boston?bbox=-71.0845,42.2940,-71.0513,42.3281" data-bbox="-71.0845,42.2940,-71.0513,42.3281">North Dorchester</a></li><li><a href="/boston?bbox=-71.0578,42.3620,-71.0512,42.3682" data-bbox="-71.0578,42.3620,-71.0512,42.3682">North End</a></li><li><a href="/boston?bbox=-71.1158,42.2770,-71.0752,42.3363" data-bbox="-71.1158,42.2770,-71.0752,42.3363">Roxbury</a></li><li><a href="/boston?bbox=-71.0568,42.3293,-71.0260,42.3496" data-bbox="-71.0568,42.3293,-71.0260,42.3496">South Boston</a></li><li><a href="/boston?bbox=-71.0973,42.2703,-71.0489,42.3003" data-bbox="-71.0973,42.2703,-71.0489,42.3003">South Dorchester</a></li><li><a href="/boston?bbox=-71.0820,42.3306,-71.0626,42.3467" data-bbox="-71.0820,42.3306,-71.0626,42.3467">South End</a></li><li><a href="/boston?bbox=-71.0686,42.3613,-71.0589,42.3676" data-bbox="-71.0686,42.3613,-71.0589,42.3676">West End</a></li><li><a href="/boston?bbox=-71.1538,42.2694,-71.1287,42.3492" data-bbox="-71.1538,42.2694,-71.1287,42.3492">West Roxbury</a></li></ul></nav>
+  <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
+  <details class="whoods"><summary>Boston neighborhoods</summary><ul><li><a href="/boston?bbox=-71.1681,42.3339,-71.0902,42.3559" data-bbox="-71.1681,42.3339,-71.0902,42.3559">Allston/Brighton</a></li><li><a href="/boston?bbox=-71.0916,42.3432,-71.0659,42.3550" data-bbox="-71.0916,42.3432,-71.0659,42.3550">Back Bay</a></li><li><a href="/boston?bbox=-71.0723,42.3557,-71.0615,42.3624" data-bbox="-71.0723,42.3557,-71.0615,42.3624">Beacon Hill</a></li><li><a href="/boston?bbox=-71.0786,42.3655,-71.0535,42.3842" data-bbox="-71.0786,42.3655,-71.0535,42.3842">Charlestown</a></li><li><a href="/boston?bbox=-71.1205,42.2536,-71.0513,42.3620" data-bbox="-71.1205,42.2536,-71.0513,42.3620">Chinatown</a></li><li><a href="/boston?bbox=-71.0679,42.3523,-71.0515,42.3623" data-bbox="-71.0679,42.3523,-71.0515,42.3623">Downtown</a></li><li><a href="/boston?bbox=-71.0418,42.3648,-71.0004,42.3887" data-bbox="-71.0418,42.3648,-71.0004,42.3887">East Boston</a></li><li><a href="/boston?bbox=-71.1060,42.3402,-71.0866,42.3500" data-bbox="-71.1060,42.3402,-71.0866,42.3500">Fenway/Kenmore</a></li><li><a href="/boston?bbox=-71.1433,42.2431,-71.0943,42.2675" data-bbox="-71.1433,42.2431,-71.0943,42.2675">Hyde Park</a></li><li><a href="/boston?bbox=-71.1256,42.2864,-71.0978,42.3252" data-bbox="-71.1256,42.2864,-71.0978,42.3252">Jamaica Plain</a></li><li><a href="/boston?bbox=-71.1102,42.3261,-71.0806,42.3462" data-bbox="-71.1102,42.3261,-71.0806,42.3462">Mission Hill</a></li><li><a href="/boston?bbox=-71.0845,42.2940,-71.0513,42.3281" data-bbox="-71.0845,42.2940,-71.0513,42.3281">North Dorchester</a></li><li><a href="/boston?bbox=-71.0578,42.3620,-71.0512,42.3682" data-bbox="-71.0578,42.3620,-71.0512,42.3682">North End</a></li><li><a href="/boston?bbox=-71.1158,42.2770,-71.0752,42.3363" data-bbox="-71.1158,42.2770,-71.0752,42.3363">Roxbury</a></li><li><a href="/boston?bbox=-71.0568,42.3293,-71.0260,42.3496" data-bbox="-71.0568,42.3293,-71.0260,42.3496">South Boston</a></li><li><a href="/boston?bbox=-71.0973,42.2703,-71.0489,42.3003" data-bbox="-71.0973,42.2703,-71.0489,42.3003">South Dorchester</a></li><li><a href="/boston?bbox=-71.0820,42.3306,-71.0626,42.3467" data-bbox="-71.0820,42.3306,-71.0626,42.3467">South End</a></li><li><a href="/boston?bbox=-71.0686,42.3613,-71.0589,42.3676" data-bbox="-71.0686,42.3613,-71.0589,42.3676">West End</a></li><li><a href="/boston?bbox=-71.1538,42.2694,-71.1287,42.3492" data-bbox="-71.1538,42.2694,-71.1287,42.3492">West Roxbury</a></li></ul></details>
   <p class="wfoot">Free, no account. Built on <a href="https://data.boston.gov" target="_blank" rel="noopener">Boston's open data</a>. The posted sign always wins.</p>
 </div>
 
@@ -3310,6 +3324,16 @@ function mapAt(lat,lng,but){
 }
 // A fix this coarse (an IP guess, a phone with Precise Location off) can't pick a city.
 const CITY_FIX_MAX=20000;
+// The welcome card's other cities (owner, 2026-11-30, "Cities first"): the five biggest maps, then the way to all of them
+(function welcomeCities(){
+  const ul=document.getElementById('wcityList'); if(!ul)return;
+  const others=CITY_MAPS.filter(m=>m.id!==CITY), top=others.slice(0,5), li=(href,text,cls)=>{
+    const a=ul.appendChild(document.createElement('li')).appendChild(document.createElement('a'));
+    a.href=href; a.textContent=text; if(cls)a.className=cls; };
+  ul.textContent='';
+  top.forEach(m=>li(m.path,m.name));
+  li('/cities',(others.length>top.length?'+'+(others.length-top.length)+' more, ':'')+'see all →','wall');
+})();
 
 /* ---------- locate / tap ---------- */
 // Live geolocation permission ('granted'|'prompt'|'denied'; '' until the Permissions API answers, or
@@ -4173,7 +4197,7 @@ function showWelcome(){
   if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);
 })();
 // the menu's Neighborhoods opens the welcome card at its neighborhood list
-document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); document.querySelector('.whoods')?.scrollIntoView({block:'nearest'}); };
+document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); const d=document.querySelector('.whoods'); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } };
 document.querySelector('.whoods')?.addEventListener('click',e=>{
   const a=e.target.closest('a[data-bbox]'); if(!a)return;
   e.preventDefault(); markOnboarded(); userPicked();

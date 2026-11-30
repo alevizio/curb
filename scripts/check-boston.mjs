@@ -72,7 +72,7 @@ try {
   const links = await p.evaluate(() => ({ about: document.querySelector('.wabout')?.getAttribute('href'),
     menu: [...document.querySelectorAll('#infoMenu a.im-item')].map((a) => a.getAttribute('href')).filter(Boolean), card: document.querySelector('meta[property="og:image"]')?.content }));
   check(links.about === '/boston/about' && ['/boston/about#holidays', '/boston/fixes', '/boston/about'].every((h) => links.menu.includes(h))
-    && !links.menu.some((h) => /^\/(about|holidays|tickets|n\/)$/.test(h)), `the welcome and the menu open Boston's pages (${links.menu.join(', ')})`);
+    && !links.menu.some((h) => /^\/(holidays|tickets|n\/)$/.test(h)), `the welcome and the menu open Boston's pages, About CURB stays CURB's (${links.menu.join(', ')})`);
   check(/og-boston\.png/.test(links.card || ''), 'shared links show the Boston card');
   await p.evaluate(() => { document.getElementById('infoBtn').click(); document.getElementById('imHoods').click(); });
   check(await p.evaluate(() => document.getElementById('welcome').classList.contains('open') && !!document.querySelector('.whoods a[data-bbox]')),

@@ -269,6 +269,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .im-ic svg{width:18px;height:18px}
   .im-ic .d{width:6px;height:6px;border-radius:50%}
   .im-tx{display:flex;flex-direction:column;min-width:0}
+  .im-sec{margin:4px 0 0;padding:9px 10px 3px;border-top:1.5px solid rgba(23,21,15,.15);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
   .im-tx b{font-size:13.5px;font-weight:800;line-height:1.15}
   .im-tx small{font-size:11px;font-weight:600;color:var(--ink-soft);line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .im-div{height:0;border-top:1.5px solid rgba(23,21,15,.14);margin:7px 6px}
@@ -387,8 +388,14 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .welcome .wabout{display:block;width:100%;margin-top:9px;text-align:center;font-size:14px;font-weight:800;
     text-decoration:none;color:var(--ink);border:2.5px solid var(--ink);border-radius:15px;padding:11px;background:transparent}
   .welcome .wabout:hover{background:rgba(23,21,15,.05)}
-  .welcome .wcities{margin-top:11px;font-size:13px;text-align:center}
-  .welcome .wcities a{color:var(--ink);font-weight:800;text-underline-offset:3px;white-space:nowrap}
+  .welcome .wlead{margin:0 0 6px;font-family:'Anton',sans-serif;font-size:22px;line-height:1.05;text-transform:uppercase;text-wrap:balance}
+  .welcome .wlead b{font-weight:400;color:var(--red)}
+  .welcome .wcities{margin-top:14px;padding-top:10px;border-top:2px solid var(--ink)}
+  .welcome .wcities p{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .welcome .wcities ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 10px;margin:0;padding:0;font-size:13.5px}
+  .welcome .wcities a{display:inline-flex;align-items:center;min-height:32px;color:var(--ink);font-weight:800;text-underline-offset:3px;white-space:nowrap}
+  .welcome .wcities a.wall{color:var(--ink-soft)}
+  .welcome .whoodlink{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;font-size:13.5px;font-weight:800;color:var(--ink);text-underline-offset:3px}
   .welcome .wfoot{margin-top:14px;font-size:11.5px;font-weight:600;color:var(--ink-soft);line-height:1.4;text-align:center}
   .welcome .wfoot a{color:var(--ink-soft);text-decoration:underline;text-underline-offset:2px}
   /* neighborhood links: the home page's crawlable path to every /n/ page. The card keeps its old
@@ -397,6 +404,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .welcome .whoods{margin-top:14px;padding-top:10px;border-top:2px solid var(--ink)}
   .welcome .whoods p{margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
   .welcome .whoods ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 9px;margin:0;padding:0}
+  .welcome details.whoods summary{display:flex;align-items:center;min-height:36px;cursor:pointer;font-size:13.5px;font-weight:800}
   .welcome .whoods a{font-size:11.5px;font-weight:700;line-height:1.65;color:var(--ink-soft);text-underline-offset:2px}
   @media (prefers-reduced-motion:no-preference){
     .welcome.open{animation:wpop .35s cubic-bezier(.16,1,.3,1)}
@@ -932,18 +940,23 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-ic" aria-hidden="true" style="display:flex;gap:3px"><i class="d" style="background:var(--green)"></i><i class="d" style="background:var(--amber)"></i><i class="d" style="background:var(--red)"></i></span>
           <span class="im-tx"><b>How CURB works</b><small>Curb colors, sweeping &amp; alerts</small></span>
         </button>
+        <a class="im-item" href="/cities" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
+          <span class="im-tx"><b>Cities</b><small>28 cities, or ask for yours</small></span>
+        </a>
+        <a class="im-item" href="/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>About CURB</b><small>What it does &amp; data sources</small></span>
+        </a>
+        <div class="im-sec" role="presentation">Saint Paul</div>
+        <a class="im-item" href="/saint-paul/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How street sweeping works in Saint Paul</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Street cleaning by Saint Paul neighborhood</small></span>
         </button>
-        <a class="im-item" href="/cities" role="menuitem">
-          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>CURB in more cities, or ask for yours</small></span>
-        </a>
-        <a class="im-item" href="/saint-paul/about" role="menuitem">
-          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-          <span class="im-tx"><b>About CURB</b><small>Saint Paul's rules &amp; data sources</small></span>
-        </a>
         <div class="im-mini" role="group" aria-label="More actions">
           <button class="im-m" id="imShare" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg><span>Share</span></button>
           <a class="im-m" href="https://github.com/alevizio/curb/issues/new/choose" target="_blank" rel="noopener" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg><span>Feedback</span></a>
@@ -1024,7 +1037,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p>During the fall sweep, temporary No Parking signs go up 24 to 48 hours ahead: no parking 8 AM to 6 PM on the block's sweep date. Tap where you parked for the rules. Built on the City's open data.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">28 cities</b>.</p>
+  <p>You're on Saint Paul's map. During the fall sweep, temporary No Parking signs go up 24 to 48 hours ahead: no parking 8 AM to 6 PM on the block's sweep date. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
@@ -1032,8 +1046,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
   <a class="wabout" href="/saint-paul/about">How it works →</a>
-  <p class="wcities">CURB also maps other cities. <a href="/cities">See them all →</a></p>
-  <nav class="whoods" aria-label="Street cleaning by neighborhood"><p>Street cleaning by neighborhood</p><ul><li><a href="/saint-paul?bbox=-93.0569,44.8907,-93.0043,44.9631" data-bbox="-93.0569,44.8907,-93.0043,44.9631">Battle Creek-Conway-Eastview-Highwood Hills</a></li><li><a href="/saint-paul?bbox=-93.0460,44.9630,-93.0051,44.9920" data-bbox="-93.0460,44.9630,-93.0051,44.9920">Greater East Side</a></li><li><a href="/saint-paul?bbox=-93.1286,44.9195,-93.0495,44.9476" data-bbox="-93.1286,44.9195,-93.0495,44.9476">West Side</a></li><li><a href="/saint-paul?bbox=-93.0914,44.9426,-93.0363,44.9750" data-bbox="-93.0914,44.9426,-93.0363,44.9750">Dayton's Bluff</a></li><li><a href="/saint-paul?bbox=-93.0914,44.9558,-93.0449,44.9920" data-bbox="-93.0914,44.9558,-93.0449,44.9920">Payne-Phalen</a></li><li><a href="/saint-paul?bbox=-93.1263,44.9631,-93.0887,44.9919" data-bbox="-93.1263,44.9631,-93.0887,44.9919">North End</a></li><li><a href="/saint-paul?bbox=-93.1466,44.9549,-93.0909,44.9675" data-bbox="-93.1466,44.9549,-93.0909,44.9675">Frogtown</a></li><li><a href="/saint-paul?bbox=-93.1466,44.9413,-93.1057,44.9558" data-bbox="-93.1466,44.9413,-93.1057,44.9558">Summit-University</a></li><li><a href="/saint-paul?bbox=-93.1557,44.9039,-93.0943,44.9468" data-bbox="-93.1557,44.9039,-93.0943,44.9468">West Seventh-Fort Road</a></li><li><a href="/saint-paul?bbox=-93.1721,44.9658,-93.1261,44.9920" data-bbox="-93.1721,44.9658,-93.1261,44.9920">Como Park</a></li><li><a href="/saint-paul?bbox=-93.1874,44.9556,-93.1466,44.9724" data-bbox="-93.1874,44.9556,-93.1466,44.9724">Hamline-Midway</a></li><li><a href="/saint-paul?bbox=-93.2078,44.9544,-93.1670,44.9881" data-bbox="-93.2078,44.9544,-93.1670,44.9881">Saint Anthony Park</a></li><li><a href="/saint-paul?bbox=-93.2078,44.9414,-93.1466,44.9600" data-bbox="-93.2078,44.9414,-93.1466,44.9600">Union Park</a></li><li><a href="/saint-paul?bbox=-93.2008,44.9269,-93.1439,44.9415" data-bbox="-93.2008,44.9269,-93.1439,44.9415">Macalester-Groveland</a></li><li><a href="/saint-paul?bbox=-93.2016,44.8874,-93.1386,44.9270" data-bbox="-93.2016,44.8874,-93.1386,44.9270">Highland Park</a></li><li><a href="/saint-paul?bbox=-93.1529,44.9287,-93.1122,44.9415" data-bbox="-93.1529,44.9287,-93.1122,44.9415">Summit Hill</a></li><li><a href="/saint-paul?bbox=-93.1101,44.9406,-93.0793,44.9579" data-bbox="-93.1101,44.9406,-93.0793,44.9579">Downtown</a></li></ul></nav>
+  <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
+  <details class="whoods"><summary>Saint Paul neighborhoods</summary><ul><li><a href="/saint-paul?bbox=-93.0569,44.8907,-93.0043,44.9631" data-bbox="-93.0569,44.8907,-93.0043,44.9631">Battle Creek-Conway-Eastview-Highwood Hills</a></li><li><a href="/saint-paul?bbox=-93.0460,44.9630,-93.0051,44.9920" data-bbox="-93.0460,44.9630,-93.0051,44.9920">Greater East Side</a></li><li><a href="/saint-paul?bbox=-93.1286,44.9195,-93.0495,44.9476" data-bbox="-93.1286,44.9195,-93.0495,44.9476">West Side</a></li><li><a href="/saint-paul?bbox=-93.0914,44.9426,-93.0363,44.9750" data-bbox="-93.0914,44.9426,-93.0363,44.9750">Dayton's Bluff</a></li><li><a href="/saint-paul?bbox=-93.0914,44.9558,-93.0449,44.9920" data-bbox="-93.0914,44.9558,-93.0449,44.9920">Payne-Phalen</a></li><li><a href="/saint-paul?bbox=-93.1263,44.9631,-93.0887,44.9919" data-bbox="-93.1263,44.9631,-93.0887,44.9919">North End</a></li><li><a href="/saint-paul?bbox=-93.1466,44.9549,-93.0909,44.9675" data-bbox="-93.1466,44.9549,-93.0909,44.9675">Frogtown</a></li><li><a href="/saint-paul?bbox=-93.1466,44.9413,-93.1057,44.9558" data-bbox="-93.1466,44.9413,-93.1057,44.9558">Summit-University</a></li><li><a href="/saint-paul?bbox=-93.1557,44.9039,-93.0943,44.9468" data-bbox="-93.1557,44.9039,-93.0943,44.9468">West Seventh-Fort Road</a></li><li><a href="/saint-paul?bbox=-93.1721,44.9658,-93.1261,44.9920" data-bbox="-93.1721,44.9658,-93.1261,44.9920">Como Park</a></li><li><a href="/saint-paul?bbox=-93.1874,44.9556,-93.1466,44.9724" data-bbox="-93.1874,44.9556,-93.1466,44.9724">Hamline-Midway</a></li><li><a href="/saint-paul?bbox=-93.2078,44.9544,-93.1670,44.9881" data-bbox="-93.2078,44.9544,-93.1670,44.9881">Saint Anthony Park</a></li><li><a href="/saint-paul?bbox=-93.2078,44.9414,-93.1466,44.9600" data-bbox="-93.2078,44.9414,-93.1466,44.9600">Union Park</a></li><li><a href="/saint-paul?bbox=-93.2008,44.9269,-93.1439,44.9415" data-bbox="-93.2008,44.9269,-93.1439,44.9415">Macalester-Groveland</a></li><li><a href="/saint-paul?bbox=-93.2016,44.8874,-93.1386,44.9270" data-bbox="-93.2016,44.8874,-93.1386,44.9270">Highland Park</a></li><li><a href="/saint-paul?bbox=-93.1529,44.9287,-93.1122,44.9415" data-bbox="-93.1529,44.9287,-93.1122,44.9415">Summit Hill</a></li><li><a href="/saint-paul?bbox=-93.1101,44.9406,-93.0793,44.9579" data-bbox="-93.1101,44.9406,-93.0793,44.9579">Downtown</a></li></ul></details>
   <p class="wfoot">Free, no account. Built on <a href="https://www.stpaul.gov/departments/public-works/street-maintenance/street-sweeping-operations" target="_blank" rel="noopener">Saint Paul's open data</a>. The posted sign always wins.</p>
 </div>
 
@@ -3254,6 +3268,16 @@ function mapAt(lat,lng,but){
 }
 // A fix this coarse (an IP guess, a phone with Precise Location off) can't pick a city.
 const CITY_FIX_MAX=20000;
+// The welcome card's other cities (owner, 2026-11-30, "Cities first"): the five biggest maps, then the way to all of them
+(function welcomeCities(){
+  const ul=document.getElementById('wcityList'); if(!ul)return;
+  const others=CITY_MAPS.filter(m=>m.id!==CITY), top=others.slice(0,5), li=(href,text,cls)=>{
+    const a=ul.appendChild(document.createElement('li')).appendChild(document.createElement('a'));
+    a.href=href; a.textContent=text; if(cls)a.className=cls; };
+  ul.textContent='';
+  top.forEach(m=>li(m.path,m.name));
+  li('/cities',(others.length>top.length?'+'+(others.length-top.length)+' more, ':'')+'see all →','wall');
+})();
 
 /* ---------- locate / tap ---------- */
 // Live geolocation permission ('granted'|'prompt'|'denied'; '' until the Permissions API answers, or
@@ -4112,7 +4136,7 @@ function showWelcome(){
   // a first visit opens on the map; it is remembered after this script, so the iPhone hint below still waits a visit
   if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);
 })();
-document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); document.querySelector('.whoods')?.scrollIntoView({block:'nearest'}); };
+document.getElementById('imHoods').onclick=()=>{ closeInfoMenu(); showWelcome(); const d=document.querySelector('.whoods'); if(d){ d.open=true; d.scrollIntoView({block:'nearest'}); } };
 document.querySelector('.whoods')?.addEventListener('click',e=>{
   const a=e.target.closest('a[data-bbox]'); if(!a)return;
   e.preventDefault(); markOnboarded(); userPicked();
