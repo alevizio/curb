@@ -113,14 +113,15 @@
       'Free &amp; open source (MIT), no accounts, no ads, no cookies. Built on public data from the City of Boston: ' +
       '<b>Public Works</b>\' sweeping schedules, the City\'s street centerlines and the <b>Curb Lab</b>\'s curb signs.'
   } : {
-    tag: 'Know where to park in San Francisco — block by block, including the part no sign tells you.',
+    // CURB's own pages (owner, 2026-11-30: frame CURB as many cities; SF's research is where it started)
+    tag: 'Know where to park, block by block, in every city CURB maps. It started in San Francisco, with the part no sign tells you.',
     app: '<a class="sn-fapp" href="' + APP + '" rel="noopener">Download the iOS app' + ext + '</a>'
       + '<a class="sn-fplay" href="' + ANDROID + '">' + BETA + '</a>',
     explore: '<a href="/">Map</a><a href="/n/">Neighborhoods</a><a href="/holidays">Sweeping holidays</a><a href="/tickets">The ticket economy</a><a href="/cities">Cities</a><a href="/about">About</a>',
     more: '<a href="/support">Support CURB</a><a href="/press">Press kit</a><a href="/changelog">Changelog</a><a href="/privacy">Privacy</a>',
     data: '<a href="https://datasf.org" rel="noopener">Data: DataSF</a>',
-    fine: 'The posted street sign is always the source of truth — temporary signs &amp; holidays override everything here. ' +
-      'Free &amp; open source (MIT), no accounts, no ads, no cookies. Made in San Francisco, on public data — ' +
+    fine: 'The posted street sign is always the source of truth: temporary signs &amp; holidays override everything here. ' +
+      'Free &amp; open source (MIT), no accounts, no ads, no cookies. Made in San Francisco, on public data, ' +
       'with thanks to <b>SF Public Works</b> &amp; <b>SFMTA</b> for the records behind it.'
   };
   var foot =
