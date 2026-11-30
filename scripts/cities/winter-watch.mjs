@@ -1,20 +1,23 @@
 #!/usr/bin/env node
 // Watches a city's news for the announcement that turns its winter rule on (Madison: a declared snow emergency or its
-// first general plowing; Toronto: a Major Snowstorm Condition declared, and the release that ends it), and emails the owner
+// first general plowing; Toronto: a Major Snowstorm Condition declared, and the release that ends it; Calgary: a snow route
+// parking ban declared or lifted, on the status card on calgary.ca/snow or in a newsroom release), and emails the owner
 // so the switch (data/<id>/winter.json, scripts/cities/winter.mjs) flips the same day. Run by
-// .github/workflows/winter-watch.yml in season (Madison every two hours, Toronto every 30 minutes); it never flips the switch.
+// .github/workflows/winter-watch.yml in season (Madison every two hours, Toronto and Calgary every 30 minutes); it never
+// flips the switch.
 //
-//   node scripts/cities/winter-watch.mjs madison|toronto --seen .winter-watch/seen.json [--dry-run] [--test]
+//   node scripts/cities/winter-watch.mjs madison|toronto|calgary --seen .winter-watch/seen.json [--dry-run] [--test]
 //
 // --seen: the announcements already emailed (kept between runs in the Actions cache), so each is emailed once.
 // --dry-run: print the email, send nothing, remember nothing. --test: email a sample notice now (to check delivery).
 // --listing <file> --today YYYY-MM-DD: read a saved news page as of that day (with --dry-run: a past storm, offline but for
-// the releases' leads).
+// the releases' leads). Calgary: --listing is a saved snow page (or the City's card alone), --feed a saved newsroom feed.
 // Sending needs GMAIL_USER, GMAIL_APP_PASSWORD and WATCH_TO (comma separated), like the weekly report.
 import fs from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildEml, sendEml } from '../weekly/send.mjs';
+import { statusCard, banNews, SNOW_PAGE, NEWS_RSS } from './calgary.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 // Per city: its news listing and the words of an announcement worth a look. Over-matching costs an email; missing one
@@ -30,6 +33,12 @@ export const WATCH = {
     words: /snow ?storm|snow route|major snow|snow event|winter storm/i,
     reason: 'Toronto declared a Major Snowstorm Condition.',
     items: tableItems, classify: (item) => snowstormKind(item.title, item.lead), mail: torontoEmail },
+  // calgary.ca/snow shows one of two status cards ("Parking ban not declared" / "Parking ban declared": statusCard() in
+  // calgary.mjs), emailed when it changes; the newsroom's RSS releases about a ban (banNews()) are emailed as they appear.
+  // Whether the card turns at the announcement (a day or two ahead) or when the ban starts is not known yet.
+  calgary: { name: 'Calgary', site: 'https://www.calgary.ca', news: SNOW_PAGE, feed: NEWS_RSS,
+    words: /snow route|parking ban/i,
+    reason: 'Calgary declared a snow route parking ban.', mail: calgaryEmail },
 };
 const DAYS_BACK = 3;   // a notice older than this is not news any more (and a lost cache can't resend old ones)
 const KEEP = 200;      // announcements remembered
@@ -127,6 +136,63 @@ export function torontoEmail(city, items, { state }) {
   return { subject, text, html };
 }
 
+/** A newsroom RSS feed's items (Calgary's): { href, date (the city's date of its pubDate), title, lead (the description's
+ *  first sentence) }, as listed. */
+export function rssItems(xml, tz) {
+  const out = [], seen = new Set();
+  for (const m of String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)) {
+    const tag = (t) => { const x = new RegExp(`<${t}>([\\s\\S]*?)</${t}>`).exec(m[1]); return x ? x[1].trim().replace(/^<!\[CDATA\[([\s\S]*)\]\]>$/, '$1') : ''; };
+    const href = plain(tag('link')), title = plain(tag('title')), at = Date.parse(plain(tag('pubDate')));
+    if (!href || !title || !Number.isFinite(at) || seen.has(href)) continue;
+    seen.add(href);
+    // the first sentence: a stop before a capital or the end ("at 10 a.m. on Wednesday" goes on)
+    const text = plain(tag('description')), first = /^.{20,300}?[.!?](?=\s+["“A-Z]|$)/.exec(text);
+    out.push({ href, date: cityToday(tz, new Date(at)), title, lead: first ? first[0] : text.slice(0, 300) });
+  }
+  return out;
+}
+
+/** Calgary's notices this run: the status card when it says something new (declared; not declared after declared, which
+ *  lifts it), then the newsroom's recent ban releases not emailed yet. memory: { card: the card's last reading, 'declared' or
+ *  'not declared', seen }. The first reading emails only a declared ban. An unreadable card (declared null) keeps the last
+ *  reading. → { items, card } */
+export function calgaryNotices({ card, news, today, memory = {} }) {
+  const was = memory.card, now = card.declared === true ? 'declared' : card.declared === false ? 'not declared' : null;
+  const items = [];
+  if (now === 'declared' && was !== 'declared') items.push({ href: SNOW_PAGE, date: today, title: card.title, lead: card.status, kind: 'declared', card: true });
+  if (now === 'not declared' && was === 'declared') items.push({ href: SNOW_PAGE, date: today, title: card.title, lead: card.status, kind: 'lifted', card: true });
+  for (const i of toEmail(news, { words: WATCH.calgary.words, today, seen: memory.seen || [] })) {
+    const kind = banNews(i.title);
+    if (kind) items.push({ ...i, kind });
+  }
+  return { items, card: now || was };
+}
+
+/** Calgary's email: what the card or each release says (declared, lifted, or a mention), in the City's words, and the command
+ *  for the switch. */
+export function calgaryEmail(city, items, { state }) {
+  const kinds = new Set(items.map((i) => i.kind));
+  const on = `node scripts/cities/winter.mjs ${city.id} on --reason "${city.reason}"`, off = `node scripts/cities/winter.mjs ${city.id} waiting`;
+  const head = kinds.has('declared') ? 'Calgary declared a snow route parking ban' : kinds.has('lifted') ? 'Calgary lifted its snow route parking ban'
+    : 'Calgary mentions its snow route parking ban';
+  const subject = items.length === 1 ? `${head}: ${items[0].title}` : `${head} (${items.length} notices)`;
+  const said = { declared: 'Declares a snow route parking ban.', lifted: 'Lifts the snow route parking ban.',
+    mentions: 'Mentions a snow route parking ban; declares and lifts nothing, as CURB reads it.' };
+  const where = (i) => (i.card ? `The status card on calgary.ca/snow now says: ${i.title}. ${i.lead}` : `${i.title} (${i.date})`);
+  const lines = items.map((i) => `${where(i)}\n${i.href}${i.card ? '' : `\n${said[i.kind] || said.mentions}${i.lead ? `\n"${i.lead}"` : ''}`}`);
+  const what = kinds.has('declared')
+    ? `To turn the snow route ban on, tell Claude "Calgary winter on", or run\n${on}\n(add --from YYYY-MM-DD when it starts on a later day: the City announces a ban a day or two ahead, and its release says when it begins)`
+    : kinds.has('lifted') ? `To turn the snow route ban off, tell Claude "Calgary winter off", or run\n${off}` : '';
+  const then = `then commit and push data/${city.id}/winter.json: the page and the alerts follow the deploy.`;
+  const text = `The City of Calgary posted:\n\n${lines.join('\n\n')}\n\nCURB's switch says "${state}".${what ? ` ${what}\n${then}` : ' Nothing to switch unless the card or a release declares or lifts a ban.'}\n\nCURB winter watch, curb.guide/${city.id}`;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const html = `<p>The City of Calgary posted:</p><ul>${items.map((i) => `<li>${i.card ? `The status card on <a href="${esc(i.href)}">calgary.ca/snow</a> now says: <b>${esc(i.title)}</b>. ${esc(i.lead)}`
+    : `<a href="${esc(i.href)}">${esc(i.title)}</a> (${esc(i.date)})<br><b>${esc(said[i.kind] || said.mentions)}</b>${i.lead ? `<br>${esc(i.lead)}` : ''}`}</li>`).join('')}</ul>`
+    + `<p>CURB's switch says <b>${esc(state)}</b>.</p>${what ? `<pre>${esc(what)}</pre><p>${esc(then)}</p>` : '<p>Nothing to switch unless the card or a release declares or lifts a ban.</p>'}`
+    + `<p style="color:#4A4536">CURB winter watch, <a href="https://curb.guide/${esc(city.id)}">curb.guide/${esc(city.id)}</a></p>`;
+  return { subject, text, html };
+}
+
 // The city's date today, "YYYY-MM-DD".
 const cityToday = (tz, now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 const readJSON = (f, fallback) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fallback; } };
@@ -154,8 +220,29 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     fs.mkdirSync(dirname(seenFile), { recursive: true });
     fs.writeFileSync(seenFile, JSON.stringify(memory));
   };
-  let items;
-  if (test) items = [{ href: watch.items ? watch.news : '/news', date: today, title: 'Test: the CURB winter watch can reach you', kind: 'mentions' }];
+  let items, cardFailed = false;
+  if (test) items = [{ href: watch.items || watch.feed ? watch.news : '/news', date: today, title: 'Test: the CURB winter watch can reach you', kind: 'mentions' }];
+  else if (watch.feed) {
+    // Calgary: the status card on its snow page, and the newsroom's feed (--listing, --feed: saved copies)
+    const get = async (file, url) => {
+      try {
+        if (file) return fs.readFileSync(file, 'utf8');
+        const r = await fetch(url, { headers: { 'user-agent': 'CURB winter watch (curb.guide)' }, signal: AbortSignal.timeout(20000) });
+        if (r.ok) return await r.text();
+        console.log(`${id}: ${url} answered HTTP ${r.status}`);
+      } catch (e) { console.log(`${id}: ${url} unreachable (${(e && e.message) || e})`); }
+      return '';
+    };
+    const card = statusCard(await get(listing, watch.news)), news = rssItems(await get(opt('--feed'), watch.feed), cfg.tz);
+    // an unreadable card (the page down or redesigned) is said after 1.5 hours (3 runs), then every 6 hours; the feed still counts
+    cardFailed = card.declared === null;
+    memory.fails = cardFailed ? (memory.fails || 0) + 1 : 0;
+    const got = calgaryNotices({ card, news, today, memory });
+    items = got.items;
+    if (got.card) memory.card = got.card;
+    console.log(`${id}: card ${cardFailed ? `unreadable (${memory.fails} runs in a row)` : `"${card.status}" (${card.fragment})`}, ${news.length} newsroom items, `
+      + `${items.length} to email${items.map((i) => ` [${i.kind}] ${i.title}`).join('')}`);
+  }
   else {
     let found = [];
     const read = watch.items || newsItems;
@@ -196,6 +283,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
       console.log(`${id}: emailed ${items.length} notice(s)`);
     }
   }
-  memory.seen = [...items.map((i) => i.href), ...memory.seen].slice(0, KEEP);
+  // Calgary's card is remembered by its reading (memory.card), not in the seen list
+  memory.seen = [...items.filter((i) => !i.card).map((i) => i.href), ...memory.seen].slice(0, KEEP);
   remember();
+  if (cardFailed) process.exit(memory.fails % 12 === 3 ? 1 : 0);
 }

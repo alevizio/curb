@@ -1,0 +1,60 @@
+name: winter-switch
+run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run && 'winnipeg dry run' || 'winnipeg manual switch') || 'winnipeg switch' }}
+
+# Winnipeg's winter route parking ban follows CURB's switch (data/winnipeg/winter.json), and the City publishes every ban as
+# dated data (Snow Parking Bans, data.winnipeg.ca mfzv-893p, refreshed daily). So this job flips the switch itself
+# (scripts/cities/winter-switch.mjs): it reads the bans, asks switchFromBans() what the switch should be (on from the annual
+# ban's first morning, paused while a residential ban suspends it, waiting otherwise), and when that differs from the file,
+# writes it, commits it and pushes it to main (Vercel deploys main, and the alert sender reads the file), then emails the owner.
+# A residential or extended ban, whose shifts the map shows only after a rebuild, is emailed once and changes nothing.
+# Never force pushes: a push that races another commit is rebased once and retried, else the owner gets an email and the run
+# fails. What was emailed is kept in the Actions cache. Every 30 minutes, November to April. To hold the switch by hand,
+# disable this workflow first, or the next run sets it back to what the City's data says.
+on:
+  schedule:
+    - cron: '12,42 * * 11,12,1,2,3,4 *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: read the bans and print what it would write, commit and email; change and send nothing'
+        type: boolean
+        default: true
+
+# the push to main
+permissions:
+  contents: write
+
+concurrency:
+  group: winter-switch
+  cancel-in-progress: false
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/cache/restore@v6
+        with:
+          path: .winter-switch
+          key: winter-switch-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: winter-switch-
+      - name: Follow Winnipeg's bans
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          WATCH_TO: ${{ secrets.WEEKLY_TO }}
+          FLAGS: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          node scripts/cities/winter-switch.mjs winnipeg --seen .winter-switch/seen-winnipeg.json $FLAGS
+      # a real run keeps what it emailed; a dry run reads that memory but never replaces it
+      - uses: actions/cache/save@v6
+        if: always() && hashFiles('.winter-switch/*.json') != '' && (github.event_name == 'schedule' || !inputs.dry_run)
+        with:
+          path: .winter-switch
+          key: winter-switch-${{ github.run_id }}-${{ github.run_attempt }}

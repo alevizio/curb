@@ -1,6 +1,8 @@
 // scripts/cities/winter-watch.mjs: reading a city's news for the notice that turns its winter rule on.
 import { describe, it, expect } from 'vitest';
-import { newsItems, toEmail, email, WATCH, tableItems, isoDate, releaseLead, snowstormKind, torontoEmail } from './winter-watch.mjs';
+import { newsItems, toEmail, email, WATCH, tableItems, isoDate, releaseLead, snowstormKind, torontoEmail, rssItems, calgaryNotices,
+  calgaryEmail } from './winter-watch.mjs';
+import { statusCard } from './calgary.mjs';
 
 // Madison's news listing, trimmed to two summaries as the page writes them (fetched 2026-10-18), plus the notice that
 // turned the rule on last winter
@@ -132,6 +134,103 @@ describe('the winter watch: Toronto', () => {
     const both = torontoEmail(city, [{ href: 'a', date: '2026-01-19', title: 'A', kind: 'ended' }, { href: 'b', date: '2026-01-19', title: 'B', kind: 'mentions' }], { state: 'on' });
     expect(both.subject).toBe('Toronto ended its Major Snowstorm Condition (2 releases)');
     for (const m of [on, off, both]) {
+      expect(m.html).not.toMatch(/<script/);
+      // the watch's own words: no dashes as punctuation, no "~" before numbers
+      expect(m.text.replace(/https?:\S+/g, '').replace(/ --\w+/g, '')).not.toMatch(/[—–~]| - /);
+    }
+  });
+});
+
+// ---- Calgary: the status card on calgary.ca/snow (statusCard() in calgary.mjs) and the newsroom's RSS feed ----
+
+// The card as served on 2026-11-30 (fragment no-snow-ban), trimmed, and the City's other fragment, snow-ban-in-effect
+const CARD_OFF = `<div class="background-image" style=" background-image: url('/content/experience-fragments/www/snow/snow-route-parking-ban-alert/no-snow-ban/_jcr_content/root/maincontentpar/card_set_copy/cards/card_item_copy_copy_/image.img.85.640.jpg');"></div>
+  <div class="card-body"><div class="card-header-wrapper"><h3 class="card-title">
+      Parking is allowed on Snow Routes
+  </h3><span class="card-context-title">Current status: Parking ban not declared</span></div>`;
+const CARD_ON = CARD_OFF.replace('no-snow-ban', 'snow-ban-in-effect').replace('Parking is allowed', 'Parking is not allowed')
+  .replace('Parking ban not declared', 'Parking ban declared');
+// The newsroom feed as served on 2026-11-30 (newsroom.calgary.ca/tagfeed/en/tags/transportation,city__news), trimmed to its
+// first item (description cut to its first sentence), plus two ban releases as the feed would carry them: the titles are the
+// City's (2018), the dates are for the test
+const FEED = `<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:pp="http://www.presspage.com/rss/" version="2.0">
+  <channel><title><![CDATA[City of Calgary Newsroom]]></title><link>https://newsroom.calgary.ca/</link>
+    <pubDate>Mon, 30 Nov 2026 16:48:26 +0000</pubDate><item>
+      <title>Calgary water restrictions expected to remain in place until next week</title>
+      <link>https://newsroom.calgary.ca/calgary-water-restrictions-expected-to-remain-in-place-until-next-week/</link>
+      <guid>https://newsroom.calgary.ca/calgary-water-restrictions-expected-to-remain-in-place-until-next-week/</guid><pp:caseid>826207</pp:caseid><description><![CDATA[<p><span>The City of Calgary now expects to lift water restrictions next week after the discovery of a potential worker safety issue prompted a change in plans.</span></p>]]></description><category><![CDATA[city news,banner]]></category>
+      <pubDate>Mon, 30 Nov 2026 10:48:26 -0600</pubDate>
+    </item><item>
+      <title>Snow route parking ban to come into effect at 10 a.m. on Wednesday, Oct 3</title>
+      <link>https://newsroom.calgary.ca/snow-route-parking-ban-to-come-into-effect/</link>
+      <description><![CDATA[<p>The City of Calgary is declaring a snow route parking ban, beginning at 10 a.m. on Wednesday.</p><p>More.</p>]]></description>
+      <pubDate>Tue, 01 Dec 2026 05:30:00 +0000</pubDate>
+    </item><item>
+      <title>Snow route parking ban to be lifted at 6 a.m. on Friday, October 5</title>
+      <link>https://newsroom.calgary.ca/snow-route-parking-ban-to-be-lifted/</link>
+      <description><![CDATA[<p>The snow route parking ban will be lifted at 6 a.m. on Friday.</p>]]></description>
+      <pubDate>Thu, 03 Dec 2026 18:00:00 +0000</pubDate>
+    </item>
+  </channel></rss>`;
+
+describe('the winter watch: Calgary', () => {
+  it('reads the feed: link, the City\'s date, title and first sentence, each once', () => {
+    const items = rssItems(FEED, 'America/Edmonton');
+    expect(items).toHaveLength(3);
+    expect(items[0]).toEqual({ href: 'https://newsroom.calgary.ca/calgary-water-restrictions-expected-to-remain-in-place-until-next-week/', date: '2026-11-30',
+      title: 'Calgary water restrictions expected to remain in place until next week',
+      lead: 'The City of Calgary now expects to lift water restrictions next week after the discovery of a potential worker safety issue prompted a change in plans.' });
+    expect(items[1].date).toBe('2026-11-30');   // 05:30 UTC on Dec 1 is the evening of Nov 30 in Calgary
+    expect(items[1].lead).toBe('The City of Calgary is declaring a snow route parking ban, beginning at 10 a.m. on Wednesday.');
+    expect(rssItems('<rss><channel><title>empty</title></channel></rss>', 'America/Edmonton')).toEqual([]);
+  });
+  it('emails the card when it turns declared, and when it turns back (the ban lifted), once each', () => {
+    const news = [], today = '2026-12-01';
+    // the first reading of a quiet card says nothing; a declared one is news
+    expect(calgaryNotices({ card: statusCard(CARD_OFF), news, today })).toEqual({ items: [], card: 'not declared' });
+    const on = calgaryNotices({ card: statusCard(CARD_ON), news, today, memory: { card: 'not declared' } });
+    expect(on.card).toBe('declared');
+    expect(on.items).toEqual([{ href: 'https://www.calgary.ca/roads/conditions/snow-route-parking-bans.html', date: today,
+      title: 'Parking is not allowed on Snow Routes', lead: 'Current status: Parking ban declared', kind: 'declared', card: true }]);
+    expect(calgaryNotices({ card: statusCard(CARD_ON), news, today }).items.map((i) => i.kind)).toEqual(['declared']);
+    // while it stays declared, nothing more; then lifted
+    expect(calgaryNotices({ card: statusCard(CARD_ON), news, today, memory: { card: 'declared' } }).items).toEqual([]);
+    const off = calgaryNotices({ card: statusCard(CARD_OFF), news, today, memory: { card: 'declared' } });
+    expect(off).toMatchObject({ card: 'not declared', items: [{ kind: 'lifted', card: true, title: 'Parking is allowed on Snow Routes' }] });
+    expect(calgaryNotices({ card: statusCard(CARD_OFF), news, today, memory: { card: 'not declared' } }).items).toEqual([]);
+    // an unreadable card (the page down or redesigned) keeps the last reading and emails nothing
+    expect(calgaryNotices({ card: statusCard('<html>no card</html>'), news, today, memory: { card: 'declared' } })).toEqual({ items: [], card: 'declared' });
+  });
+  it('emails a recent ban release, not the water news, once', () => {
+    const news = rssItems(FEED, 'America/Edmonton'), card = statusCard(CARD_OFF), memory = { card: 'not declared' };
+    // the feed as it stood on December 1 (the lifting came later)
+    expect(calgaryNotices({ card, news: news.filter((i) => i.date <= '2026-12-01'), today: '2026-12-01', memory }).items.map((i) => [i.kind, i.title])).toEqual([
+      ['declared', 'Snow route parking ban to come into effect at 10 a.m. on Wednesday, Oct 3']]);
+    expect(calgaryNotices({ card, news, today: '2026-12-03', memory }).items.map((i) => i.kind)).toEqual(['declared', 'lifted']);
+    expect(calgaryNotices({ card, news, today: '2026-12-03', memory: { ...memory, seen: [news[1].href, news[2].href] } }).items).toEqual([]);
+    expect(calgaryNotices({ card, news, today: '2026-12-10', memory }).items).toEqual([]);   // a week later it is old news
+  });
+  it('says what the City posted and which command flips the switch', () => {
+    const city = { id: 'calgary', ...WATCH.calgary };
+    const on = calgaryEmail(city, calgaryNotices({ card: statusCard(CARD_ON), news: [], today: '2026-12-01' }).items, { state: 'waiting' });
+    expect(on.subject).toBe('Calgary declared a snow route parking ban: Parking is not allowed on Snow Routes');
+    expect(on.text).toContain('The status card on calgary.ca/snow now says: Parking is not allowed on Snow Routes. Current status: Parking ban declared');
+    expect(on.text).toContain('https://www.calgary.ca/roads/conditions/snow-route-parking-bans.html');
+    expect(on.text).toContain('tell Claude "Calgary winter on"');
+    expect(on.text).toContain('node scripts/cities/winter.mjs calgary on --reason "Calgary declared a snow route parking ban."');
+    expect(on.text).toContain('CURB\'s switch says "waiting"');
+    const off = calgaryEmail(city, [{ href: 'https://newsroom.calgary.ca/x/', date: '2026-12-03', title: 'Snow route parking ban to be lifted at 6 a.m. on Friday, October 5', kind: 'lifted',
+      lead: 'The snow route parking ban will be lifted at 6 a.m. on Friday.' }], { state: 'on' });
+    expect(off.subject).toBe('Calgary lifted its snow route parking ban: Snow route parking ban to be lifted at 6 a.m. on Friday, October 5');
+    expect(off.text).toContain('node scripts/cities/winter.mjs calgary waiting');
+    expect(off.text).toContain('"The snow route parking ban will be lifted at 6 a.m. on Friday."');
+    expect(off.text).not.toContain('calgary on');
+    const mention = calgaryEmail(city, [{ href: 'https://newsroom.calgary.ca/y/', date: '2026-12-02', title: 'Snow Route Parking Ban: Update', kind: 'mentions' }], { state: 'on' });
+    expect(mention.subject).toBe('Calgary mentions its snow route parking ban: Snow Route Parking Ban: Update');
+    expect(mention.text).toContain('Nothing to switch');
+    expect(mention.text).not.toContain('winter.mjs');
+    for (const m of [on, off, mention]) {
       expect(m.html).not.toMatch(/<script/);
       // the watch's own words: no dashes as punctuation, no "~" before numbers
       expect(m.text.replace(/https?:\S+/g, '').replace(/ --\w+/g, '')).not.toMatch(/[—–~]| - /);

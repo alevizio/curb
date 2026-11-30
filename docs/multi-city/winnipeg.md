@@ -19,8 +19,8 @@ written once as `waiting`). A preview: not in `scripts/cities/public.mjs`. Every
   **9,102 residential blocks in 23 zones**, on the map only while a residential ban is on or scheduled (none on 2026-11-30;
   `--at 2026-02-25T12:00` writes last February's shifts on 8,799 of them).
 - The bans are **dated in data** (Snow Parking Bans, refreshed daily, every ban since 2015 with start and end; Plow Zone
-  Schedule, each zone's shift). `switchFromBans()` in `winnipeg.mjs` says what CURB's switch should be at any moment; proposed
-  below as an automatic switch. Nothing in `winter-watch.yml` or `lib/` was changed.
+  Schedule, each zone's shift). `switchFromBans()` in `winnipeg.mjs` says what CURB's switch should be at any moment, and
+  `.github/workflows/winter-switch.yml` follows it by itself (see the automatic switch below).
 - Cross check, the City's tickets: 97.8% to 99.7% of each winter's winter route tickets (2021-22 to 2025-26) land on a mapped
   winter route block; 92% to 97% of residential ban tickets land on a residential block, and 97% to 100% of those (99.8% last
   winter) are dated on their block's zone shift. Last winter: 11,052 winter route and 12,381 residential ban tickets.
@@ -129,25 +129,31 @@ one push when it turns on. With the City's two ban types it says some things wro
    released November 25, 2025; "Residential Parking Ban starts Sunday, December 21 at 7 a.m.", December 18), email
    notifications (communications.winnipeg.ca), the Know Your Zone app, 311.
 
-**Proposed: an automatic switch** (for the owner; `winter-watch.yml`, `winter-watch.mjs` and `lib/` not edited). The bans file is
-the City's own record, published as data, with exact local start and end times, refreshed daily, and it agrees with five winters
-of tickets. That is reliable enough for the switch to follow it without a person:
+**The automatic switch** (built 2026-11-30). The bans file is the City's own record, published as data, with exact local start
+and end times, refreshed daily, and it agrees with five winters of tickets, so the switch follows it without a person:
 
-- A job (a step in `winter-watch.yml` or its own workflow), every 30 minutes from November to April: fetch `mfzv-893p.json`, run
-  `switchFromBans(bans, localNow())` (exported by `winnipeg.mjs`, tested on last winter's rows):
-  - an annual ban on or announced: `on` from its first morning (`node scripts/cities/winter.mjs winnipeg on --from <date>
-    --reason "<reason>"`); while a residential ban is on: `paused` (the City suspends the winter route ban); otherwise
-    `waiting`.
-  - When the result differs from `data/winnipeg/winter.json`, write it, commit and push (the deploy follows), and email the
-    owner what changed. The first winter, the owner may prefer an email with the exact command instead of the commit.
-- When a residential or extended ban appears (on or ahead, `switchFromBans().residential` / `.extended`), run
-  `node scripts/cities/winnipeg.mjs --refresh` and commit `data/winnipeg/` so the shifts are on the map (see gap 1), and email.
-- Workflow details, if added to `winter-watch.yml`: a schedule `'12,42 * * 11,12,1,2,3,4 *'`, a step "Follow Winnipeg's bans" on
-  that schedule or a dispatch with `city == 'winnipeg'`, `winnipeg` in the dispatch options, and `permissions: contents: write`
-  for that job only (the watch's job is read only today).
+- `.github/workflows/winter-switch.yml`, its own workflow with `permissions: contents: write`, every 30 minutes from November to
+  April (`'12,42 * * 11,12,1,2,3,4 *'`), runs `node scripts/cities/winter-switch.mjs winnipeg --seen
+  .winter-switch/seen-winnipeg.json`: it fetches `mfzv-893p.json` and `decide()` asks `switchFromBans(bans, localNow())`:
+  - an annual ban on or announced: `on` from its first morning; while a residential ban is on: `paused` (the City suspends the
+    winter route ban); otherwise `waiting`.
+  - When that differs from `data/winnipeg/winter.json` (the state, or an `on` from another morning; a reason alone is no
+    change), it writes the file with `switchTo()` (as `scripts/cities/winter.mjs` does, the reason from the City's ban),
+    commits "chore(winnipeg): winter route ban on from <date>" (paused, off), pushes to main (the deploy, and the alert sender
+    reads the file) and emails the owner what it did. Never forced: a push that races another commit is rebased once and
+    retried; a rebase conflict (the file changed meanwhile) or a second refusal emails the owner and fails the run.
+  - A hand flip is undone on the next run. To hold the switch by hand, disable the workflow first.
+- A residential or extended ban (on or ahead) is emailed once, with the rebuild that puts its shifts on the map (see gap 1); it
+  never changes the switch or the map by itself. A ban type CURB doesn't know, and an annual ban starting outside city.json's
+  season (rebuild first), are emailed once too. What was emailed and failed reads are kept in the Actions cache; a bans file
+  that can't be read leaves the switch as it is and fails the run after three reads in a row, then every six hours.
+- Dry run (dispatch input `dry_run`, the default): prints what it would write, commit and email. Locally:
+  `node scripts/cities/winter-switch.mjs winnipeg --dry-run [--bans <saved file>] [--at YYYY-MM-DDTHH:MM]`. Tests:
+  `scripts/cities/winter-switch.test.mjs` (last winter's bans: on from December 3, paused December 21 to 23, off after April 2).
 - Unknown until this winter: whether the annual ban's row appears when it is announced (seven days ahead) or when it starts,
-  and whether `ban_end` is empty until it is lifted. Either way the switch is right from the start; with an early row, the
-  page says "From Wed" ahead of it.
+  and whether `ban_end` is empty until it is lifted, and how soon after a change the daily refresh carries it. Either way the
+  switch is right from the start; with an early row, the page says "From Wed" ahead of it. With a row that appears only when the
+  ban starts (2 AM), the switch turns on and its one push goes out at that hour.
 
 ## Rebuild
 

@@ -17,7 +17,8 @@ dropped), `city.json`, `report.json`, and `winter.json` (the switch, written onc
   routes' length and 99.6% of the night routes' lies along a block on the map; most of the rest is the ring road.
 - The ban follows CURB's switch (`data/calgary/winter.json`), flipped by hand, as Toronto's. The City says whether a ban is on
   in a status card on calgary.ca/snow that a server can read (two fixed fragments: "not declared" and "declared"), and in its
-  newsroom RSS. Proposed watch below; nothing in `winter-watch.yml` or `lib/` was changed.
+  newsroom RSS. `winter-watch.yml` reads both every 30 minutes, October to May, and emails the owner when a ban is declared or
+  lifted (see the watch below).
 - Cross check: the open data is the City's own snow route map, line for line (14,321 of 14,323 lines, the same type, a uniform
   1.25 m shift). Calgary publishes no parking tickets, so there is no ticket check.
 - The spring street sweep (SweepRoutes, 155,471 segments) is not built: its 2027 schedule appears about April.
@@ -132,21 +133,23 @@ push when the switch turns on. See the gaps for the words it would show.
 3. Email and text alerts (https://roadsnotifications.calgary.ca/), X (@yyctransport), 311, a site banner. No JSON and no open
    data feed.
 
-**Proposed watch** (for the owner; `.github/workflows/winter-watch.yml` and `scripts/cities/winter-watch.mjs` not edited):
+**The watch** (built 2026-11-30, email only, like Toronto's):
 
-- `winter-watch.mjs`: a `calgary` entry in `WATCH` whose items are the status card (one item keyed by `fragment + status`, so a
-  change is a new item) plus the newsroom RSS items; classify with `statusCard().declared` (true: "declared", false after a
-  declared one: "ended") and `banNews()`; reason "Calgary declared a snow route parking ban.". Move the two parsers from
-  `calgary.mjs` into it with their tests.
-- `winter-watch.yml`: a third schedule, `'22,52 * * 10,11,12,1,2,3,4,5 *'` (every 30 minutes, October to May, Calgary's
-  season), a step "Read Calgary's status" running `node scripts/cities/winter-watch.mjs calgary --seen
-  .winter-watch/seen-calgary.json $FLAGS` on that schedule or a dispatch with `city == 'calgary'`, `calgary` in the dispatch
-  `city` options, and the `run-name` mapping.
+- `scripts/cities/winter-watch.mjs calgary` reads the status card (`statusCard()`) and the newsroom RSS (`rssItems()`, sorted by
+  `banNews()`) and emails the owner (`calgaryEmail()`): the card when it changes (declared, or not declared after declared:
+  lifted), remembered by its reading (`memory.card` in `.winter-watch/seen-calgary.json`, so each change goes once; the first
+  reading of a quiet card says nothing), and each recent ban release once (the `seen` list, three days back). The email quotes
+  the City's words and link and gives the command: `node scripts/cities/winter.mjs calgary on --reason "Calgary declared a snow
+  route parking ban."` (or "Calgary winter on"; `waiting` when lifted). An unreadable card (the page down or redesigned) fails
+  the run after three reads in a row, then every six hours; the feed is still read.
+- `.github/workflows/winter-watch.yml`: schedule `'22,52 * * 10,11,12,1,2,3,4,5 *'` (every 30 minutes, October to May), step
+  "Read Calgary's status", and `calgary` in the dispatch options (test email, dry run). Dry run against saved pages:
+  `node scripts/cities/winter-watch.mjs calgary --dry-run --listing <page or card fragment> [--feed <rss>] [--today YYYY-MM-DD]`.
 - Email only this winter. The card is a clean two state signal from the City's own page and could drive the switch by itself
   (on when it shows `snow-ban-in-effect`, waiting when it returns to `no-snow-ban`), but it has never been seen declared in
   production, it is not known whether it changes at the announcement (one to two days ahead) or when the ban starts, and a page
-  redesign would break it silently. After one observed ban, an automatic switch from the card, with the 72 hour limit as a
-  backstop, is reasonable.
+  redesign would break it silently. The watch's emails will show which (the card and the release each email when they
+  appear). After one observed ban, an automatic switch from the card, with the 72 hour limit as a backstop, is reasonable.
 
 Switching by hand, as Toronto: `node scripts/cities/winter.mjs calgary on --reason "Calgary declared a snow route parking ban."
 [--from YYYY-MM-DD]`, commit, push; `node scripts/cities/winter.mjs calgary waiting` when it is lifted.

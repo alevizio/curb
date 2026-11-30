@@ -310,6 +310,14 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   2 to 6 AM ban (December to March) is seven weekly rules flagged 32 (a no parking rule, not a sweep: the night push and the
   sheet say "no parking"). winter-watch.yml also reads toronto.ca/news every 30 minutes, November to April, and emails when a
   release declares or ends a Major Snowstorm Condition. See docs/multi-city/toronto.md.
+  Calgary and Winnipeg (previews, 2026-11-30) use the same declared view. Calgary emails, like Toronto: winter-watch.yml reads
+  the status card on calgary.ca/snow and the newsroom RSS every 30 minutes, October to May, and emails when a snow route
+  parking ban is declared or lifted (the card once per change, memory.card in the cache); the switch is flipped by hand.
+  Winnipeg switches itself: .github/workflows/winter-switch.yml (scripts/cities/winter-switch.mjs, `contents: write`) reads
+  the City's Snow Parking Bans (mfzv-893p) every 30 minutes, November to April, and when `switchFromBans()` differs from
+  data/winnipeg/winter.json, writes it, commits and pushes to main (never forced; one rebase on a race, else an email), and
+  emails the owner. A hand flip is undone on its next run: disable the workflow to hold it. Residential and extended bans are
+  only emailed (their shifts need a rebuild). See docs/multi-city/calgary.md and winnipeg.md.
 - README.md — human-facing run/deploy notes.
 
 ## Run / deploy
