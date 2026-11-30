@@ -1,7 +1,7 @@
 {
-  "name": "CURB Winnipeg (preview)",
+  "name": "CURB Winnipeg",
   "short_name": "CURB Winnipe",
-  "description": "Winnipeg winter parking, block by block. A preview on the City's open data.",
+  "description": "Winnipeg winter parking, block by block, from the City's open data.",
   "start_url": "/winnipeg",
   "scope": "/",
   "display": "standalone",

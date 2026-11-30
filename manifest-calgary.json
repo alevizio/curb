@@ -1,7 +1,7 @@
 {
-  "name": "CURB Calgary (preview)",
+  "name": "CURB Calgary",
   "short_name": "CURB Calgary",
-  "description": "Calgary snow route parking, block by block. A preview on the City's open data.",
+  "description": "Calgary snow route parking, block by block, from the City's open data.",
   "start_url": "/calgary",
   "scope": "/",
   "display": "standalone",

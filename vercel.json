@@ -600,6 +600,30 @@
       "destination": "/santa-barbara/n/:slug.html"
     },
     {
+      "source": "/calgary/about",
+      "destination": "/calgary/about.html"
+    },
+    {
+      "source": "/winnipeg/about",
+      "destination": "/winnipeg/about.html"
+    },
+    {
+      "source": "/calgary/n",
+      "destination": "/calgary/n/index.html"
+    },
+    {
+      "source": "/calgary/n/:slug",
+      "destination": "/calgary/n/:slug.html"
+    },
+    {
+      "source": "/winnipeg/n",
+      "destination": "/winnipeg/n/index.html"
+    },
+    {
+      "source": "/winnipeg/n/:slug",
+      "destination": "/winnipeg/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

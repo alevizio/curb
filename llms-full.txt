@@ -36,6 +36,29 @@ Sources:
 - Street Sweep Status (Public Works GIS): street centerline with house number ranges (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/PublicWorks/PubWorks/MapServer/28
 - Addresses (City GIS portal), house number and street only, to tell the odd side (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/Public/GISportal/MapServer/0
 
+## Calgary, Alberta
+
+Map: https://curb.guide/calgary. Rules page: https://curb.guide/calgary/about. JSON: https://curb.guide/data/calgary/city.json
+
+Snow route parking. No parking on snow routes while the City declares a snow route parking ban, for up to 72 hours or until the City lifts it. Downtown and Business Improvement Area snow routes close only from 9 PM to 6 AM.
+
+During a ban: a ticket of $80 if paid within 10 days, up to $120, and the car can be towed. Snow routes have blue signs with a white snowflake.
+
+Fine: $120. Tow: sometimes.
+
+The City of Calgary Mobility holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Alberta Family Day (Mon, Feb 16, 2026); Good Friday (Fri, Apr 3, 2026); Victoria Day (Mon, May 18, 2026); Canada Day (Wed, Jul 1, 2026); Labour Day (Mon, Sep 7, 2026); Thanksgiving Day (Mon, Oct 12, 2026); Remembrance Day (Wed, Nov 11, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Alberta Family Day (Mon, Feb 15, 2027); Good Friday (Fri, Mar 26, 2027); Victoria Day (Mon, May 24, 2027); Canada Day (Thu, Jul 1, 2027); Labour Day (Mon, Sep 6, 2027); Thanksgiving Day (Mon, Oct 11, 2027); Remembrance Day (Thu, Nov 11, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.calgary.ca/roads/conditions/snow-route-parking-bans.html
+
+Sources:
+- Snow Route Parking Bans (license: Open Government Licence - City of Calgary): https://data.calgary.ca/d/a84c-t6j3
+- Street Centreline (license: Open Government Licence - City of Calgary): https://data.calgary.ca/d/4dx8-rtm5
+- Parcel Address (house numbers on each block) (license: Open Government Licence - City of Calgary): https://data.calgary.ca/d/9zvu-p8uz
+- Community District Boundaries (license: Open Government Licence - City of Calgary): https://data.calgary.ca/d/surr-xmvs
+- Snow route map, its two layers (the cross check in report.json) (license: Open Government Licence - City of Calgary): https://maps.calgary.ca/SnowRouteParkingBans/
+- Snow route parking bans (the rule, the status card) (license: City page): https://www.calgary.ca/roads/conditions/snow-route-parking-bans.html
+- Calgary Parking, bylaws and fines (snow route: $80, $90, $120) (license: City page): https://www.calgaryparking.com/parking-enforcement/bylaws-fines.html
+
 ## Chicago, Illinois
 
 Map: https://curb.guide/chicago. Rules page: https://curb.guide/chicago/about. JSON: https://curb.guide/data/chicago/city.json
@@ -629,3 +652,28 @@ Sources:
 - Roadway Block (DDOT) (license: CC BY 4.0): https://opendata.dc.gov/datasets/DCGIS::roadway-block
 - Parking Violations Issued, 2026 (DPW, DDOT) (license: CC BY 4.0): https://opendata.dc.gov/
 - Neighborhood Names (Office of Planning) (license: CC BY 4.0): https://opendata.dc.gov/
+
+## Winnipeg, Manitoba
+
+Map: https://curb.guide/winnipeg. Rules page: https://curb.guide/winnipeg/about. JSON: https://curb.guide/data/winnipeg/city.json
+
+Winter parking. No parking on winter routes from 2 to 7 AM every night while the City's winter route parking ban is on, usually from December to March. During a residential parking ban, each snow zone's streets close for one 12 hour shift, and the winter route ban is suspended.
+
+Winter route ban: a $100 ticket, $75 if paid early, and the car can be towed. Residential ban: a $200 ticket, $150 if paid early.
+
+Fine: $100. Tow: sometimes.
+
+City of Winnipeg Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Louis Riel Day (Mon, Feb 16, 2026); Good Friday (Fri, Apr 3, 2026); Victoria Day (Mon, May 18, 2026); Canada Day (Wed, Jul 1, 2026); Labour Day (Mon, Sep 7, 2026); National Day for Truth and Reconciliation (Wed, Sep 30, 2026); Thanksgiving Day (Mon, Oct 12, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Louis Riel Day (Mon, Feb 15, 2027); Good Friday (Fri, Mar 26, 2027); Victoria Day (Mon, May 24, 2027); Canada Day (Thu, Jul 1, 2027); Labour Day (Mon, Sep 6, 2027); National Day for Truth and Reconciliation (Thu, Sep 30, 2027); Thanksgiving Day (Mon, Oct 11, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://legacy.winnipeg.ca/publicworks/snow/winter-parking-bans.stm
+
+Sources:
+- Snow Parking Bans (license: Open Government Licence - Winnipeg): https://data.winnipeg.ca/d/mfzv-893p
+- Plow Zone Schedule (license: Open Government Licence - Winnipeg): https://data.winnipeg.ca/d/tix9-r5tc
+- LRS Block Segments (license: Open Government Licence - Winnipeg): https://data.winnipeg.ca/d/sr8r-ehr3
+- Snow Clearing Status and Winter Parking Bans (Address-Level) (each block's priority, snow zone and house numbers) (license: Open Government Licence - Winnipeg): https://data.winnipeg.ca/d/g3p4-h83y
+- Neighbourhoods (license: Open Government Licence - Winnipeg): https://data.winnipeg.ca/d/8k6x-xxsy
+- Parking Contravention (the cross check in report.json) (license: Open Government Licence - Winnipeg): https://data.winnipeg.ca/d/bhrt-29rb
+- Winter parking bans (the rules) (license: City page): https://legacy.winnipeg.ca/publicworks/snow/winter-parking-bans.stm
+- Winter parking ban ticket fines (license: City page): https://legacy.winnipeg.ca/publicworks/snow/winter-parking-ban-tickets.stm
+- Street priorities and definitions (P1, P2, P3) (license: City page): https://legacy.winnipeg.ca/publicworks/snow/pdf/Street-Priorities-and-Definitions.pdf
