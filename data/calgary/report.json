@@ -1,0 +1,1131 @@
+{
+ "generated": "2026-11-30T21:38:24.939Z",
+ "snowRoutes": {
+  "rule": "Snow route parking ban (Calgary Traffic Bylaw 26M96, s. 37): no parking on a designated snow route while the City declares a ban, for up to 72 hours or until lifted; both sides. Downtown and Business Improvement Area routes (the open data's \"Night\" lines, ParkPlus zones on snow routes): no parking 9 PM to 6 AM during a ban, parking allowed 6 AM to 9 PM. Switch: data/calgary/winter.json.",
+  "season": "2026-10-01 to 2027-05-31 (the dates a ban can switch on; 3 lists, 81, 81, 81 dates)",
+  "input": {
+   "rows": 15129,
+   "lines": 14323,
+   "duplicateLines": 811,
+   "linesWithBothTypes": 0,
+   "lines72hr": 14002,
+   "linesNight": 321,
+   "km72hr": 2128.7,
+   "kmNight": 49.3
+  },
+  "howPlaced": "A centreline segment is on a snow route when 50% or more of its length lies within 10 m of a route line running the same way (within 25 degrees), sampled every 5 m; its type is the one it lies along most. Lanes and pedestrian bridges left out. Segments of the same street and type are then joined where only lanes meet them (the centreline breaks a street at every lane): a block runs between cross streets, its id the first segment's.",
+  "segments": 23183,
+  "blocks": 18945,
+  "blockSides": 37890,
+  "blocksNight": 473,
+  "blocks72hr": 18472,
+  "nightOnlyBlocks": {
+   "note": "Downtown and Business Improvement Area routes close only 9 PM to 6 AM during a ban. The declared rule has one window per city (city.json winter.start/end, here all day), so these are drawn closed all day while a ban is on: the safe reading. Their ids, for a later per-rule window.",
+   "ids": [
+    "18484",
+    "17304",
+    "17818",
+    "17408",
+    "31245",
+    "121028",
+    "226411",
+    "21226",
+    "95078",
+    "95081",
+    "82709",
+    "901410",
+    "32009",
+    "124083",
+    "831267",
+    "912745",
+    "901409",
+    "853363",
+    "916558",
+    "226415",
+    "37066",
+    "44127",
+    "44250",
+    "17823",
+    "18506",
+    "17407",
+    "32790",
+    "43210",
+    "82129",
+    "853391",
+    "851119",
+    "853435",
+    "18471",
+    "225208",
+    "124085",
+    "247482",
+    "247472",
+    "93252",
+    "81516",
+    "81530",
+    "226409",
+    "17301",
+    "93300",
+    "44473",
+    "18469",
+    "17424",
+    "138938",
+    "95085",
+    "853385",
+    "226416",
+    "89188",
+    "91782",
+    "310996",
+    "237639",
+    "17539",
+    "18480",
+    "18532",
+    "18558",
+    "18476",
+    "33531",
+    "92623",
+    "18780",
+    "63175",
+    "103259",
+    "32876",
+    "32789",
+    "228395",
+    "216003",
+    "72946",
+    "218632",
+    "874686",
+    "176746",
+    "243355",
+    "875015",
+    "853474",
+    "121971",
+    "853396",
+    "31981",
+    "18523",
+    "82623",
+    "228166",
+    "226417",
+    "89209",
+    "17358",
+    "93274",
+    "93299",
+    "93141",
+    "128015",
+    "20082",
+    "18473",
+    "17820",
+    "44742",
+    "37074",
+    "18472",
+    "215832",
+    "805046",
+    "92212",
+    "128399",
+    "124079",
+    "228161",
+    "228160",
+    "18483",
+    "676265",
+    "676266",
+    "899415",
+    "853321",
+    "91713",
+    "95280",
+    "32604",
+    "32616",
+    "17421",
+    "33451",
+    "245379",
+    "853343",
+    "82120",
+    "853369",
+    "91847",
+    "89120",
+    "50796",
+    "36405",
+    "230158",
+    "176728",
+    "853469",
+    "95706",
+    "289674",
+    "897654",
+    "18526",
+    "893621",
+    "124080",
+    "17283",
+    "17299",
+    "18516",
+    "32624",
+    "32225",
+    "31952",
+    "128008",
+    "89196",
+    "89199",
+    "95079",
+    "253786",
+    "17679",
+    "93202",
+    "93200",
+    "44150",
+    "18488",
+    "138939",
+    "112451",
+    "82329",
+    "17816",
+    "44134",
+    "853416",
+    "31972",
+    "228162",
+    "145438",
+    "228165",
+    "228396",
+    "32909",
+    "18521",
+    "17312",
+    "93132",
+    "93199",
+    "17465",
+    "18477",
+    "91714",
+    "20208",
+    "17721",
+    "17817",
+    "92631",
+    "31919",
+    "80407",
+    "218634",
+    "308694",
+    "874680",
+    "847712",
+    "853427",
+    "853365",
+    "17815",
+    "128398",
+    "21204",
+    "59655",
+    "44193",
+    "912077",
+    "17819",
+    "17409",
+    "17413",
+    "31950",
+    "82463",
+    "89132",
+    "91712",
+    "17316",
+    "17325",
+    "17540",
+    "18508",
+    "17463",
+    "32677",
+    "18779",
+    "18618",
+    "32791",
+    "44194",
+    "89206",
+    "128005",
+    "18778",
+    "229751",
+    "17097",
+    "44128",
+    "44696",
+    "91711",
+    "674031",
+    "17672",
+    "18615",
+    "93302",
+    "92751",
+    "32700",
+    "32716",
+    "32718",
+    "18474",
+    "853410",
+    "17722",
+    "853395",
+    "37069",
+    "897660",
+    "91767",
+    "229752",
+    "853411",
+    "914342",
+    "19056",
+    "18525",
+    "82178",
+    "17251",
+    "88798",
+    "17324",
+    "916559",
+    "872014",
+    "805122",
+    "18233",
+    "317811",
+    "869732",
+    "853475",
+    "853394",
+    "44122",
+    "92766",
+    "17246",
+    "93389",
+    "93146",
+    "18510",
+    "32600",
+    "115427",
+    "17543",
+    "17545",
+    "17726",
+    "19675",
+    "853400",
+    "115426",
+    "82618",
+    "82171",
+    "89121",
+    "89131",
+    "92258",
+    "95051",
+    "95076",
+    "230156",
+    "625432",
+    "115786",
+    "93268",
+    "897655",
+    "897661",
+    "17468",
+    "18909",
+    "93201",
+    "212671",
+    "17821",
+    "17464",
+    "32614",
+    "32671",
+    "18489",
+    "121807",
+    "226353",
+    "91771",
+    "32218",
+    "31247",
+    "91848",
+    "872003",
+    "82617",
+    "17425",
+    "17427",
+    "874681",
+    "853323",
+    "17306",
+    "32663",
+    "17669",
+    "875636",
+    "140285",
+    "32217",
+    "18781",
+    "17313",
+    "217228",
+    "226355",
+    "229760",
+    "17250",
+    "93306",
+    "37070",
+    "18482",
+    "872013",
+    "176732",
+    "18599",
+    "226369",
+    "237640",
+    "17858",
+    "225200",
+    "18470",
+    "21324",
+    "88300",
+    "897662",
+    "874688",
+    "886417",
+    "625433",
+    "305938",
+    "35906",
+    "128013",
+    "20126",
+    "17302",
+    "95084",
+    "128004",
+    "226571",
+    "305937",
+    "128007",
+    "230157",
+    "17724",
+    "229750",
+    "226572",
+    "901408",
+    "93303",
+    "17327",
+    "127746",
+    "17300",
+    "140286",
+    "853370",
+    "20081",
+    "93206",
+    "82246",
+    "17426",
+    "31951",
+    "124082",
+    "18481",
+    "128011",
+    "17297",
+    "92059",
+    "226370",
+    "226410",
+    "44151",
+    "17248",
+    "853358",
+    "853371",
+    "315705",
+    "290870",
+    "306662",
+    "217230",
+    "44339",
+    "17671",
+    "37073",
+    "18475",
+    "17406",
+    "107532",
+    "51333",
+    "217225",
+    "51106",
+    "121806",
+    "92788",
+    "17824",
+    "18485",
+    "20127",
+    "18509",
+    "88966",
+    "92265",
+    "17404",
+    "124099",
+    "17318",
+    "115795",
+    "98441",
+    "874687",
+    "853361",
+    "17473",
+    "875647",
+    "82179",
+    "82328",
+    "127902",
+    "872036",
+    "809946",
+    "81813",
+    "107340",
+    "916560",
+    "916557",
+    "32619",
+    "18617",
+    "20125",
+    "219421",
+    "93245",
+    "96070",
+    "17249",
+    "875012",
+    "17469",
+    "17471",
+    "17405",
+    "287354",
+    "145437",
+    "17317",
+    "17670",
+    "17723",
+    "59761",
+    "17411",
+    "17472",
+    "18507",
+    "18777",
+    "88804",
+    "230159",
+    "44694",
+    "245380",
+    "17280",
+    "17298",
+    "18518",
+    "17541",
+    "43209",
+    "17725",
+    "17420",
+    "18601",
+    "18621",
+    "19674",
+    "93308",
+    "44192",
+    "128397",
+    "18478",
+    "18513",
+    "17320",
+    "897656",
+    "82358",
+    "17470",
+    "95279",
+    "17281",
+    "89183",
+    "18512",
+    "18479",
+    "17822",
+    "17422",
+    "31924",
+    "852537",
+    "82278",
+    "128014",
+    "44133",
+    "44219",
+    "17857",
+    "17419",
+    "122333",
+    "18910",
+    "31925",
+    "237641",
+    "853417",
+    "853322",
+    "31920",
+    "880720",
+    "91852",
+    "32610",
+    "31949",
+    "18600",
+    "17418",
+    "914343",
+    "872011",
+    "44753",
+    "82616",
+    "18514",
+    "17282",
+    "115797",
+    "17279",
+    "17314"
+   ]
+  },
+  "byClass": {
+   "Arterial Street": 6360,
+   "Collector": 7413,
+   "Residential Street": 682,
+   "Industrial Arterial": 784,
+   "Urban Boulevard": 903,
+   "Neighbourhood Boulevard": 355,
+   "Parkway": 451,
+   "Skeletal Road": 1374,
+   "Industrial Street": 92,
+   "Primary Collector": 489,
+   "Local Arterial": 39,
+   "Access Route": 2,
+   "Activity Center Street": 1
+  },
+  "routeLengthOnBlocks": {
+   "72 hr": 97.3,
+   "night": 99.6,
+   "note": "Of the routes' own length, how much lies along a block on the map (within the same distance and angle)."
+  },
+  "gapsOver30m": {
+   "count": 264,
+   "km": 54.2,
+   "kmByNearestStreetClass": {
+    "Skeletal Road": 36.3,
+    "Arterial Street": 11.6,
+    "no street within 60 m": 4.1,
+    "Industrial Arterial": 1,
+    "Collector": 0.5,
+    "Urban Boulevard": 0.4,
+    "Residential Street": 0.3,
+    "Parkway": 0.1
+   },
+   "note": "Stretches of a route line over 30 m with no block along them, by the class of the nearest street. Most are the ring road (Stoney Trail, Tsuut'ina Trail), a freeway rebuilt since the lines were drawn, where no one parks.",
+   "largest": [
+    {
+     "type": "72 hr",
+     "metres": 2301,
+     "at": [
+      -114.218533,
+      51.021605
+     ],
+     "nearest": {
+      "name": "Stoney Trail SW",
+      "cls": "Skeletal Road",
+      "d": 26
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 1629,
+     "at": [
+      -114.128654,
+      50.892893
+     ],
+     "nearest": null
+    },
+    {
+     "type": "72 hr",
+     "metres": 1613,
+     "at": [
+      -114.128707,
+      50.89216
+     ],
+     "nearest": {
+      "name": "Stoney Trail SW",
+      "cls": "Skeletal Road",
+      "d": 33
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 1421,
+     "at": [
+      -114.179261,
+      51.00982
+     ],
+     "nearest": {
+      "name": "Stoney Trail SW",
+      "cls": "Skeletal Road",
+      "d": 5
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 1414,
+     "at": [
+      -114.083502,
+      50.893598
+     ],
+     "nearest": {
+      "name": "6 St SW",
+      "cls": "Arterial Street",
+      "d": 16
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 1390,
+     "at": [
+      -114.083534,
+      50.892168
+     ],
+     "nearest": null
+    },
+    {
+     "type": "72 hr",
+     "metres": 1284,
+     "at": [
+      -114.105557,
+      50.89428
+     ],
+     "nearest": {
+      "name": "Stoney Trail SW",
+      "cls": "Skeletal Road",
+      "d": 13
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 1184,
+     "at": [
+      -114.141073,
+      50.942159
+     ],
+     "nearest": {
+      "name": "Tsuut'ina Trail SW",
+      "cls": "Skeletal Road",
+      "d": 20
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 1050,
+     "at": [
+      -114.105546,
+      50.892157
+     ],
+     "nearest": {
+      "name": "Spruce Meadows Green SW",
+      "cls": "Arterial Street",
+      "d": 7
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 808,
+     "at": [
+      -113.940875,
+      51.13984
+     ],
+     "nearest": {
+      "name": "96 Ave NE",
+      "cls": "Skeletal Road",
+      "d": 21
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 736,
+     "at": [
+      -114.056052,
+      50.896149
+     ],
+     "nearest": {
+      "name": "Stoney Trail SE",
+      "cls": "Skeletal Road",
+      "d": 10
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 709,
+     "at": [
+      -114.174987,
+      50.892225
+     ],
+     "nearest": {
+      "name": "Spruce Meadows Green SW",
+      "cls": "Arterial Street",
+      "d": 1
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 684,
+     "at": [
+      -114.137338,
+      50.924785
+     ],
+     "nearest": {
+      "name": "Fish Creek Blvd SW",
+      "cls": "Skeletal Road",
+      "d": 34
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 650,
+     "at": [
+      -114.135675,
+      51.006702
+     ],
+     "nearest": {
+      "name": "Glenmore Trail SW",
+      "cls": "Skeletal Road",
+      "d": 7
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 640,
+     "at": [
+      -114.140639,
+      50.942119
+     ],
+     "nearest": {
+      "name": "Tsuut'ina Trail SW",
+      "cls": "Skeletal Road",
+      "d": 10
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 631,
+     "at": [
+      -114.255668,
+      51.088051
+     ],
+     "nearest": {
+      "name": "Crestmont Blvd SW",
+      "cls": "Arterial Street",
+      "d": 14
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 629,
+     "at": [
+      -114.199801,
+      51.015861
+     ],
+     "nearest": {
+      "name": "Stoney Trail SW",
+      "cls": "Skeletal Road",
+      "d": 17
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 626,
+     "at": [
+      -114.066229,
+      50.892648
+     ],
+     "nearest": {
+      "name": "Stoney Trail SW",
+      "cls": "Skeletal Road",
+      "d": 18
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 612,
+     "at": [
+      -114.006859,
+      50.979592
+     ],
+     "nearest": {
+      "name": "Glenmore Trail SE",
+      "cls": "Skeletal Road",
+      "d": 28
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 574,
+     "at": [
+      -114.052572,
+      50.894502
+     ],
+     "nearest": {
+      "name": "Macleod Trail SE",
+      "cls": "Skeletal Road",
+      "d": 39
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 521,
+     "at": [
+      -113.986127,
+      50.978834
+     ],
+     "nearest": {
+      "name": "Glenmore Trail SE",
+      "cls": "Skeletal Road",
+      "d": 4
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 494,
+     "at": [
+      -114.069998,
+      51.176311
+     ],
+     "nearest": {
+      "name": "1 St NE",
+      "cls": "Arterial Street",
+      "d": 3
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 458,
+     "at": [
+      -114.051016,
+      50.891063
+     ],
+     "nearest": {
+      "name": "Stoney Trail SW",
+      "cls": "Skeletal Road",
+      "d": 34
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 441,
+     "at": [
+      -114.101887,
+      50.950514
+     ],
+     "nearest": {
+      "name": "Anderson Rd SW",
+      "cls": "Skeletal Road",
+      "d": 10
+     }
+    },
+    {
+     "type": "72 hr",
+     "metres": 438,
+     "at": [
+      -114.006449,
+      50.979352
+     ],
+     "nearest": {
+      "name": "Glenmore Trail SE",
+      "cls": "Skeletal Road",
+      "d": 2
+     }
+    }
+   ]
+  },
+  "partlyAlongNotPlaced": {
+   "count": 456,
+   "examples": [
+    {
+     "id": "106742",
+     "name": "Spruce Meadows Green SW",
+     "frac": 0.49,
+     "metres": 458
+    },
+    {
+     "id": "880424",
+     "name": "Stoney Trail SW",
+     "frac": 0.47,
+     "metres": 425
+    },
+    {
+     "id": "877347",
+     "name": "Tsuut'ina Trail SW",
+     "frac": 0.5,
+     "metres": 333
+    },
+    {
+     "id": "148523",
+     "name": "Macleod Trail SE",
+     "frac": 0.37,
+     "metres": 293
+    },
+    {
+     "id": "877874",
+     "name": "Macleod Trail SE",
+     "frac": 0.38,
+     "metres": 287
+    },
+    {
+     "id": "882881",
+     "name": "96 Ave NE",
+     "frac": 0.32,
+     "metres": 278
+    },
+    {
+     "id": "880066",
+     "name": "Glenmore Trail SW",
+     "frac": 0.47,
+     "metres": 243
+    },
+    {
+     "id": "746003",
+     "name": "Stoney Trail SE",
+     "frac": 0.34,
+     "metres": 237
+    },
+    {
+     "id": "882188",
+     "name": "Stoney Trail SW",
+     "frac": 0.4,
+     "metres": 237
+    },
+    {
+     "id": "707224",
+     "name": "Stoney Trail SE",
+     "frac": 0.23,
+     "metres": 235
+    },
+    {
+     "id": "893871",
+     "name": "Glenmore Trail SW",
+     "frac": 0.38,
+     "metres": 229
+    },
+    {
+     "id": "880188",
+     "name": "Sarcee Trail SW",
+     "frac": 0.33,
+     "metres": 216
+    },
+    {
+     "id": "881425",
+     "name": "Spruce Meadows Trail SW",
+     "frac": 0.13,
+     "metres": 215
+    },
+    {
+     "id": "839282",
+     "name": "Trans Canada Hwy W",
+     "frac": 0.48,
+     "metres": 208
+    },
+    {
+     "id": "910167",
+     "name": "Trans Canada Hwy W",
+     "frac": 0.47,
+     "metres": 206
+    },
+    {
+     "id": "831360",
+     "name": "Trans Canada Hwy W",
+     "frac": 0.4,
+     "metres": 199
+    },
+    {
+     "id": "893774",
+     "name": "Tsuut'ina Trail SW",
+     "frac": 0.29,
+     "metres": 195
+    },
+    {
+     "id": "912299",
+     "name": "McKenzie Towne Blvd SE",
+     "frac": 0.42,
+     "metres": 192
+    },
+    {
+     "id": "145165",
+     "name": "16 Ave NE",
+     "frac": 0.44,
+     "metres": 188
+    },
+    {
+     "id": "746039",
+     "name": "Sun Valley Blvd SE",
+     "frac": 0.36,
+     "metres": 183
+    },
+    {
+     "id": "317871",
+     "name": "Shaganappi Trail NW",
+     "frac": 0.14,
+     "metres": 174
+    },
+    {
+     "id": "912296",
+     "name": "McKenzie Towne Blvd SE",
+     "frac": 0.42,
+     "metres": 174
+    },
+    {
+     "id": "892414",
+     "name": "Stoney Trail SE",
+     "frac": 0.34,
+     "metres": 170
+    },
+    {
+     "id": "835511",
+     "name": "Glenmore Trail SE",
+     "frac": 0.5,
+     "metres": 169
+    },
+    {
+     "id": "751668",
+     "name": "Nose Hill Dr NW",
+     "frac": 0.47,
+     "metres": 168
+    }
+   ]
+  },
+  "leftOut": {
+   "lanesAndBridges": 17042,
+   "unnamed": 25,
+   "noLine": 0,
+   "unnamedExamples": [
+    {
+     "id": "856557",
+     "class": "Residential Street",
+     "ownership": "Private"
+    },
+    {
+     "id": "292394",
+     "class": "Residential Street",
+     "ownership": "Private"
+    },
+    {
+     "id": "805571",
+     "class": "Residential Street",
+     "ownership": "Private"
+    },
+    {
+     "id": "887001",
+     "class": "Residential Street",
+     "ownership": "Private"
+    },
+    {
+     "id": "292374",
+     "class": "Residential Street",
+     "ownership": "Private"
+    },
+    {
+     "id": "808540",
+     "class": "Residential Street",
+     "ownership": "Private"
+    },
+    {
+     "id": "124768",
+     "class": "Residential Street",
+     "ownership": "Private"
+    },
+    {
+     "id": "808582",
+     "class": "Access Route",
+     "ownership": "Corporate"
+    },
+    {
+     "id": "92581",
+     "class": "Residential Street",
+     "ownership": "Private"
+    },
+    {
+     "id": "291649",
+     "class": "Residential Street",
+     "ownership": "Private"
+    }
+   ]
+  }
+ },
+ "houseNumbers": {
+  "addressPointsUsed": 49095,
+  "blocksWithNumbers": 7607,
+  "oddSideKnown": 7569,
+  "bothSidesClean": 2702,
+  "bothSidesMixed": 32,
+  "oneSideOnly": 4873,
+  "note": "Parcel address points of the block's street, within 50 m and beside it. A ban closes both sides, so the odd side only helps the address search."
+ },
+ "cityMapCheck": {
+  "summary": {
+   "openDataLines": 14323,
+   "mapLines": 14323,
+   "matched": 14321,
+   "sameType": 14321,
+   "typeDiffers": 0,
+   "openDataOnly": 2,
+   "mapOnly": 6
+  },
+  "mapFeatures": {
+   "72 hr": 14487,
+   "night": 321
+  },
+  "shiftMetres": {
+   "median": 1.25,
+   "max": 1.26
+  },
+  "openDataOnlyExamples": [
+   {
+    "type": "72 hr",
+    "at": [
+     -114.072456,
+     51.052499
+    ],
+    "metres": 131
+   },
+   {
+    "type": "72 hr",
+    "at": [
+     -114.074617,
+     51.05256
+    ],
+    "metres": 171
+   }
+  ],
+  "note": "The City's snow route map and its address look-up on calgary.ca/snow read two ArcGIS layers (Snow_Route_72_Hour, PERMANENT; Snow_Route_Night, TEMPORARY). Matched line for line: same points within 3 m (a uniform shift of about 1.25 m, a datum difference) and the same type."
+ },
+ "tickets": "Calgary publishes no parking tickets as open data, so there is no ticket check. The City called no snow route ban that the newsroom reports since 2019.",
+ "status": {
+  "page": "https://www.calgary.ca/roads/conditions/snow-route-parking-bans.html",
+  "fetched": "2026-11-30",
+  "fragment": "no-snow-ban",
+  "title": "Parking is allowed on Snow Routes",
+  "status": "Current status: Parking ban not declared",
+  "declared": false
+ },
+ "springSweep": "Not built: the spring street sweeping schedule (gis.calgary.ca SweepRoutes MapServer layer 0, 155,471 segments with SCHEDULED_DT, PARK_BAN_YN, DAY_NIGHT) held 2026 dates from April 20 to July 16 and returns about April 2027. See docs/multi-city/calgary.md.",
+ "output": {
+  "blocks": 18945,
+  "blockSides": 37890,
+  "bytes": 7101410,
+  "gzipBytes": 726465,
+  "note": "Over the 6 MB guide (docs/multi-city/city-build.md): every snow route block, both sides, three date lists a side (October to May). Nothing dropped to fit; it gzips to under 1 MB."
+ }
+}

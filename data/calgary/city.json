@@ -1,0 +1,113 @@
+{
+ "id": "calgary",
+ "name": "Calgary",
+ "region": "Alberta",
+ "tz": "America/Edmonton",
+ "center": [
+  51.0453,
+  -114.0705
+ ],
+ "zoom": 14,
+ "bounds": [
+  [
+   50.7977,
+   -114.3054
+  ],
+  [
+   51.2125,
+   -113.8598
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-02-16": "Alberta Family Day",
+  "2026-04-03": "Good Friday",
+  "2026-05-18": "Victoria Day",
+  "2026-07-01": "Canada Day",
+  "2026-09-07": "Labour Day",
+  "2026-10-12": "Thanksgiving Day",
+  "2026-11-11": "Remembrance Day",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-02-15": "Alberta Family Day",
+  "2027-03-26": "Good Friday",
+  "2027-05-24": "Victoria Day",
+  "2027-07-01": "Canada Day",
+  "2027-09-06": "Labour Day",
+  "2027-10-11": "Thanksgiving Day",
+  "2027-11-11": "Remembrance Day",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.alberta.ca/alberta-general-holidays",
+ "holidayRule": "all",
+ "fine": "$120",
+ "tow": "sometimes",
+ "fineSource": "https://www.calgaryparking.com/parking-enforcement/bylaws-fines.html",
+ "agency": "The City of Calgary Mobility",
+ "scheduleUrl": "https://www.calgary.ca/roads/conditions/snow-route-parking-bans.html",
+ "portal": "https://data.calgary.ca/",
+ "credit": "Contains information licensed under the Open Government Licence - City of Calgary.",
+ "creditUrl": "https://data.calgary.ca/stories/s/u45n-7awa/",
+ "winter": {
+  "from": "2026-10-01",
+  "to": "2027-05-31",
+  "start": 0,
+  "end": 24,
+  "declared": true,
+  "name": "Snow Route Parking Ban",
+  "ends": "the parking ban",
+  "while": "a snow route parking ban is on"
+ },
+ "words": {
+  "what": "snow route parking",
+  "tagline": "snow routes and their parking bans",
+  "alerts": "Alerts run on Calgary time: a snow route gets one alert when the City declares a snow route parking ban.",
+  "rule": "No parking on snow routes while the City declares a snow route parking ban, for up to 72 hours or until the City lifts it. Downtown and Business Improvement Area snow routes close only from 9 PM to 6 AM.",
+  "afterpass": "During a ban: a ticket of $80 if paid within 10 days, up to $120, and the car can be towed. Snow routes have blue signs with a white snowflake.",
+  "dataNotes": "Snow routes come from the City's Snow Route Parking Bans open data, the same lines as its snow route map, placed on the City's street centreline. Both sides of a snow route close during a ban."
+ },
+ "sources": [
+  {
+   "name": "Snow Route Parking Bans",
+   "url": "https://data.calgary.ca/d/a84c-t6j3",
+   "license": "Open Government Licence - City of Calgary",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Street Centreline",
+   "url": "https://data.calgary.ca/d/4dx8-rtm5",
+   "license": "Open Government Licence - City of Calgary",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Parcel Address (house numbers on each block)",
+   "url": "https://data.calgary.ca/d/9zvu-p8uz",
+   "license": "Open Government Licence - City of Calgary",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Community District Boundaries",
+   "url": "https://data.calgary.ca/d/surr-xmvs",
+   "license": "Open Government Licence - City of Calgary",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Snow route map, its two layers (the cross check in report.json)",
+   "url": "https://maps.calgary.ca/SnowRouteParkingBans/",
+   "license": "Open Government Licence - City of Calgary",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Snow route parking bans (the rule, the status card)",
+   "url": "https://www.calgary.ca/roads/conditions/snow-route-parking-bans.html",
+   "license": "City page",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Calgary Parking, bylaws and fines (snow route: $80, $90, $120)",
+   "url": "https://www.calgaryparking.com/parking-enforcement/bylaws-fines.html",
+   "license": "City page",
+   "fetched": "2026-11-30"
+  }
+ ]
+}

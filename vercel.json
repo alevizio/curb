@@ -520,6 +520,14 @@
       "destination": "/santa-ana.html"
     },
     {
+      "source": "/calgary",
+      "destination": "/calgary.html"
+    },
+    {
+      "source": "/winnipeg",
+      "destination": "/winnipeg.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

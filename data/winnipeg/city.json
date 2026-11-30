@@ -1,0 +1,125 @@
+{
+ "id": "winnipeg",
+ "name": "Winnipeg",
+ "region": "Manitoba",
+ "tz": "America/Winnipeg",
+ "center": [
+  49.8899,
+  -97.1453
+ ],
+ "zoom": 14,
+ "bounds": [
+  [
+   49.7135,
+   -97.3388
+  ],
+  [
+   49.9894,
+   -96.959
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-02-16": "Louis Riel Day",
+  "2026-04-03": "Good Friday",
+  "2026-05-18": "Victoria Day",
+  "2026-07-01": "Canada Day",
+  "2026-09-07": "Labour Day",
+  "2026-09-30": "National Day for Truth and Reconciliation",
+  "2026-10-12": "Thanksgiving Day",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-02-15": "Louis Riel Day",
+  "2027-03-26": "Good Friday",
+  "2027-05-24": "Victoria Day",
+  "2027-07-01": "Canada Day",
+  "2027-09-06": "Labour Day",
+  "2027-09-30": "National Day for Truth and Reconciliation",
+  "2027-10-11": "Thanksgiving Day",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.gov.mb.ca/labour/standards/doc,gen-holidays-after-april-30-07,factsheet.html",
+ "holidayRule": "all",
+ "fine": "$100",
+ "tow": "sometimes",
+ "fineSource": "https://legacy.winnipeg.ca/publicworks/snow/winter-parking-ban-tickets.stm",
+ "agency": "City of Winnipeg Public Works",
+ "scheduleUrl": "https://legacy.winnipeg.ca/publicworks/snow/winter-parking-bans.stm",
+ "portal": "https://data.winnipeg.ca/",
+ "credit": "Contains information licensed under the Open Government Licence - Winnipeg.",
+ "creditUrl": "https://data.winnipeg.ca/stories/s/rwzh-4ijx",
+ "winter": {
+  "from": "2026-11-01",
+  "to": "2027-04-30",
+  "start": 2,
+  "end": 7,
+  "declared": true,
+  "name": "Winter Route Parking Ban",
+  "ends": "the parking ban",
+  "while": "a winter route parking ban is on"
+ },
+ "words": {
+  "what": "winter parking",
+  "tagline": "winter routes and residential parking bans",
+  "alerts": "Alerts run on Winnipeg time: a winter route gets one alert when the City turns its winter route parking ban on.",
+  "rule": "No parking on winter routes from 2 to 7 AM every night while the City's winter route parking ban is on, usually from December to March. During a residential parking ban, each snow zone's streets close for one 12 hour shift, and the winter route ban is suspended.",
+  "afterpass": "Winter route ban: a $100 ticket, $75 if paid early, and the car can be towed. Residential ban: a $200 ticket, $150 if paid early.",
+  "dataNotes": "Winter routes are the City's arterial and collector streets from its block segments open data: the City says all of its main (P1) streets and many of its collector (P2) streets are winter routes, so a collector shown here may not be signed. Residential streets show their snow zone's shift when the City schedules a residential ban, from its Plow Zone Schedule."
+ },
+ "sources": [
+  {
+   "name": "Snow Parking Bans",
+   "url": "https://data.winnipeg.ca/d/mfzv-893p",
+   "license": "Open Government Licence - Winnipeg",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Plow Zone Schedule",
+   "url": "https://data.winnipeg.ca/d/tix9-r5tc",
+   "license": "Open Government Licence - Winnipeg",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "LRS Block Segments",
+   "url": "https://data.winnipeg.ca/d/sr8r-ehr3",
+   "license": "Open Government Licence - Winnipeg",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Snow Clearing Status and Winter Parking Bans (Address-Level) (each block's priority, snow zone and house numbers)",
+   "url": "https://data.winnipeg.ca/d/g3p4-h83y",
+   "license": "Open Government Licence - Winnipeg",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Neighbourhoods",
+   "url": "https://data.winnipeg.ca/d/8k6x-xxsy",
+   "license": "Open Government Licence - Winnipeg",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Parking Contravention (the cross check in report.json)",
+   "url": "https://data.winnipeg.ca/d/bhrt-29rb",
+   "license": "Open Government Licence - Winnipeg",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Winter parking bans (the rules)",
+   "url": "https://legacy.winnipeg.ca/publicworks/snow/winter-parking-bans.stm",
+   "license": "City page",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Winter parking ban ticket fines",
+   "url": "https://legacy.winnipeg.ca/publicworks/snow/winter-parking-ban-tickets.stm",
+   "license": "City page",
+   "fetched": "2026-11-30"
+  },
+  {
+   "name": "Street priorities and definitions (P1, P2, P3)",
+   "url": "https://legacy.winnipeg.ca/publicworks/snow/pdf/Street-Priorities-and-Definitions.pdf",
+   "license": "City page",
+   "fetched": "2026-11-30"
+  }
+ ]
+}

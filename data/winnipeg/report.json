@@ -1,0 +1,335 @@
+{
+ "generated": "2026-11-30T21:53:41.064Z",
+ "asOf": "2026-11-30T15:53",
+ "winterRoutes": {
+  "rule": "Annual winter route parking ban: no parking on designated winter routes (\"WINTER ROUTE\" or \"SNOW ROUTE\" signs) from 2 to 7 AM daily, from the start the City announces seven days ahead (any time from November 1 to the end of April) until it lifts it in spring; suspended while a residential parking ban is on. Extended: from midnight instead, on the nights the City says. Both sides. $100 ($75 early), tow. Switch: data/winnipeg/winter.json.",
+  "season": "2026-11-01 to 2027-04-30 (the mornings the switch can turn on; 2 lists, 91 and 90 dates)",
+  "howMapped": "Every LRS block of class Arterial or Collector that the address data does not mark P3 (residential), both sides. The City: \"P1 streets are designated winter routes\", \"Many P2 streets are designated winter routes\". Bridges, overpasses, railway crossings and BRT segments left out.",
+  "blocks": 12978,
+  "byClass": {
+   "Arterial": {
+    "blocks": 6455,
+    "withRouteTickets": 645
+   },
+   "Collector": {
+    "blocks": 6523,
+    "withRouteTickets": 2040
+   }
+  },
+  "note": "withRouteTickets: blocks with an annual winter route ticket (P69 or P39) since the 2021-22 winter. A collector without one may not be signed as a winter route (the City publishes no list of winter routes)."
+ },
+ "residential": {
+  "rule": "Residential parking ban (Know Your Zone): every residential street has a snow zone letter; when the City calls a ban, each zone's streets close for one 12 hour shift (7 AM to 7 PM or 7 PM to 7 AM) on the schedule it publishes. Both sides. $200 ($150 early).",
+  "howMapped": "Blocks whose addresses the City marks P3, with their most common snow zone letter. Their shifts are written as rules on listed dates for a ban that is on or upcoming when the build runs; otherwise they are not on the map.",
+  "blocks": 9102,
+  "onTheMap": 0,
+  "byZone": {
+   "A": 914,
+   "B": 757,
+   "C": 808,
+   "D": 757,
+   "E": 813,
+   "F": 142,
+   "G": 288,
+   "H": 776,
+   "I": 723,
+   "J": 429,
+   "K": 102,
+   "L": 371,
+   "M": 51,
+   "N": 201,
+   "O": 314,
+   "P": 163,
+   "Q": 56,
+   "R": 118,
+   "S": 189,
+   "T": 94,
+   "U": 107,
+   "V": 626,
+   "X": 303
+  },
+  "shiftsWritten": {}
+ },
+ "switch": {
+  "asOf": "2026-11-30T15:53",
+  "state": "waiting",
+  "annual": null,
+  "residential": [],
+  "extended": [],
+  "note": "What data/winnipeg/winter.json should say now, from the bans file alone (switchFromBans)."
+ },
+ "bans": {
+  "rows": 49,
+  "byType": {
+   "annual": 11,
+   "extended": 19,
+   "residential": 19
+  },
+  "annual": [
+   "2015-12-01T02:00 to 2016-02-29T07:00",
+   "2016-12-01T02:00 to 2017-02-28T07:00",
+   "2017-12-01T02:00 to 2018-02-28T07:00",
+   "2018-12-01T02:00 to 2019-02-28T07:00",
+   "2019-12-01T02:00 to 2020-02-29T07:00",
+   "2020-12-01T02:00 to 2021-02-28T07:00",
+   "2021-12-01T02:00 to 2022-02-28T07:00",
+   "2022-11-26T02:00 to 2023-03-17T07:00",
+   "2024-01-18T02:00 to 2024-03-20T07:00",
+   "2024-12-06T02:00 to 2025-03-05T07:00",
+   "2025-12-03T02:00 to 2026-04-02T07:00"
+  ],
+  "last": [
+   {
+    "id": "34986335",
+    "type": "residential",
+    "start": "2024-12-18T19:00",
+    "end": "2024-12-21T07:00"
+   },
+   {
+    "id": "37277097",
+    "type": "annual",
+    "start": "2025-12-03T02:00",
+    "end": "2026-04-02T07:00"
+   },
+   {
+    "id": "37458073",
+    "type": "residential",
+    "start": "2025-12-21T07:00",
+    "end": "2025-12-23T19:00"
+   },
+   {
+    "id": "37817514",
+    "type": "residential",
+    "start": "2026-02-26T07:00",
+    "end": "2026-02-28T19:00"
+   }
+  ]
+ },
+ "status": {
+  "page": "https://legacy.winnipeg.ca/publicworks/snow/parkingBans/parkingBansInclude.asp?lang=EN",
+  "fetched": "2026-11-30",
+  "banInEffect": false,
+  "text": "There are currently no winter parking bans in effect."
+ },
+ "houseNumbers": {
+  "blocksWithNumbers": 6410,
+  "oddSideKnown": 5929,
+  "bothSidesClean": 8033,
+  "bothSidesMixed": 218,
+  "cityStreetSideAgrees": 98.4,
+  "note": "From the address level snow data: each address placed beside its block (the City's street_side Left/Right agrees with the side the map draws, cityStreetSideAgrees %)."
+ },
+ "tickets": {
+  "note": "Parking Contravention since October 2021, date only (no time) since 2022. Placed on the nearest block of the ticket's street within 30 m of its point. inBanDates: dated within an annual ban. zoneShiftDate: a residential ticket dated on its block's zone shift.",
+  "route": {
+   "2021-22": {
+    "tickets": 4252,
+    "withPoint": 4099,
+    "placed": 3346,
+    "onRoute": 3296,
+    "onResidential": 50,
+    "elsewhere": 0,
+    "inBanDates": 4251,
+    "zoneShiftDate": 0,
+    "onRoutePct": 98.5,
+    "onResidentialPct": 1.5
+   },
+   "2023-24": {
+    "tickets": 7818,
+    "withPoint": 6252,
+    "placed": 5262,
+    "onRoute": 5188,
+    "onResidential": 72,
+    "elsewhere": 2,
+    "inBanDates": 7795,
+    "zoneShiftDate": 0,
+    "onRoutePct": 98.6,
+    "onResidentialPct": 1.4
+   },
+   "2025-26": {
+    "tickets": 11052,
+    "withPoint": 10275,
+    "placed": 9242,
+    "onRoute": 9210,
+    "onResidential": 27,
+    "elsewhere": 5,
+    "inBanDates": 11051,
+    "zoneShiftDate": 0,
+    "onRoutePct": 99.7,
+    "onResidentialPct": 0.3
+   },
+   "2024-25": {
+    "tickets": 9272,
+    "withPoint": 8538,
+    "placed": 7016,
+    "onRoute": 6894,
+    "onResidential": 115,
+    "elsewhere": 7,
+    "inBanDates": 9272,
+    "zoneShiftDate": 0,
+    "onRoutePct": 98.3,
+    "onResidentialPct": 1.6
+   },
+   "2022-23": {
+    "tickets": 11548,
+    "withPoint": 7109,
+    "placed": 5679,
+    "onRoute": 5552,
+    "onResidential": 127,
+    "elsewhere": 0,
+    "inBanDates": 11548,
+    "zoneShiftDate": 0,
+    "onRoutePct": 97.8,
+    "onResidentialPct": 2.2
+   }
+  },
+  "extended": {
+   "2021-22": {
+    "tickets": 821,
+    "withPoint": 619,
+    "placed": 500,
+    "onRoute": 487,
+    "onResidential": 13,
+    "elsewhere": 0,
+    "inBanDates": 0,
+    "zoneShiftDate": 0,
+    "onRoutePct": 97.4,
+    "onResidentialPct": 2.6
+   },
+   "2023-24": {
+    "tickets": 485,
+    "withPoint": 316,
+    "placed": 268,
+    "onRoute": 268,
+    "onResidential": 0,
+    "elsewhere": 0,
+    "inBanDates": 0,
+    "zoneShiftDate": 0,
+    "onRoutePct": 100,
+    "onResidentialPct": 0
+   },
+   "2024-25": {
+    "tickets": 6,
+    "withPoint": 4,
+    "placed": 3,
+    "onRoute": 3,
+    "onResidential": 0,
+    "elsewhere": 0,
+    "inBanDates": 0,
+    "zoneShiftDate": 0,
+    "onRoutePct": 100,
+    "onResidentialPct": 0
+   },
+   "2025-26": {
+    "tickets": 1,
+    "withPoint": 1,
+    "placed": 1,
+    "onRoute": 1,
+    "onResidential": 0,
+    "elsewhere": 0,
+    "inBanDates": 0,
+    "zoneShiftDate": 0,
+    "onRoutePct": 100,
+    "onResidentialPct": 0
+   },
+   "2022-23": {
+    "tickets": 688,
+    "withPoint": 496,
+    "placed": 356,
+    "onRoute": 355,
+    "onResidential": 1,
+    "elsewhere": 0,
+    "inBanDates": 0,
+    "zoneShiftDate": 0,
+    "onRoutePct": 99.7,
+    "onResidentialPct": 0.3
+   }
+  },
+  "residential": {
+   "2021-22": {
+    "tickets": 13420,
+    "withPoint": 3777,
+    "placed": 2655,
+    "onRoute": 8,
+    "onResidential": 2533,
+    "elsewhere": 114,
+    "inBanDates": 0,
+    "zoneShiftDate": 2459,
+    "onRoutePct": 0.3,
+    "onResidentialPct": 95.4
+   },
+   "2023-24": {
+    "tickets": 4342,
+    "withPoint": 682,
+    "placed": 560,
+    "onRoute": 3,
+    "onResidential": 542,
+    "elsewhere": 15,
+    "inBanDates": 0,
+    "zoneShiftDate": 541,
+    "onRoutePct": 0.5,
+    "onResidentialPct": 96.8
+   },
+   "2025-26": {
+    "tickets": 12381,
+    "withPoint": 3973,
+    "placed": 3297,
+    "onRoute": 9,
+    "onResidential": 3146,
+    "elsewhere": 142,
+    "inBanDates": 0,
+    "zoneShiftDate": 3139,
+    "onRoutePct": 0.3,
+    "onResidentialPct": 95.4
+   },
+   "2024-25": {
+    "tickets": 3852,
+    "withPoint": 2465,
+    "placed": 1978,
+    "onRoute": 4,
+    "onResidential": 1872,
+    "elsewhere": 102,
+    "inBanDates": 0,
+    "zoneShiftDate": 1872,
+    "onRoutePct": 0.2,
+    "onResidentialPct": 94.6
+   },
+   "2022-23": {
+    "tickets": 8077,
+    "withPoint": 595,
+    "placed": 446,
+    "onRoute": 5,
+    "onResidential": 412,
+    "elsewhere": 29,
+    "inBanDates": 0,
+    "zoneShiftDate": 412,
+    "onRoutePct": 1.1,
+    "onResidentialPct": 92.4
+   }
+  }
+ },
+ "leftOut": {
+  "noLine": 26,
+  "otherClass": {
+   "Enhanced Lanes": 49,
+   "Parks Access": 59,
+   "Country": 15,
+   "Private": 25,
+   "Bus Rapid Transit": 2,
+   "Access Road": 5,
+   "Access": 2,
+   "Provincial Road": 2,
+   "Transit Loop": 1,
+   "(none)": 4
+  },
+  "localNotResidential": 1982,
+  "residentialNoZone": 0,
+  "bridgesAndBrt": 102
+ },
+ "output": {
+  "blocks": 12978,
+  "blockSides": 25956,
+  "bytes": 3970688,
+  "gzipBytes": 547282
+ }
+}

@@ -4,6 +4,11 @@
     "maxzoom": 13,
     "bytes": 6613373
   },
+  "calgary": {
+    "build": "20261130",
+    "maxzoom": 13,
+    "bytes": 7143598
+  },
   "cambridge": {
     "build": "20261120",
     "maxzoom": 13,
@@ -154,5 +159,10 @@
     "build": "20261130",
     "maxzoom": 13,
     "bytes": 6211361
+  },
+  "winnipeg": {
+    "build": "20261130",
+    "maxzoom": 13,
+    "bytes": 4223207
   }
 }

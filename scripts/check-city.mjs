@@ -62,7 +62,11 @@ try {
   check(sheet.length > 40 && !/undefined|NaN|null/.test(sheet), `the sheet opens with a schedule (${sheet.slice(0, 110)})`);
   check(!/SFMTA|DataSF|San Francisco/.test(sheet), 'the sheet never mentions San Francisco or its data');
 
-  // calendar time zone
+  // calendar time zone and a saved alert: on a curb with a coming rule. A city whose every rule follows the City's
+  // declaration (Calgary's and Winnipeg's snow routes) has none while it waits; its declared checks below cover both.
+  const coming = await p.evaluate(() => segCache.some((x) => x.side.ns));
+  if (!coming && city.winter && city.winter.declared) console.log('skip the calendar and alert checks: every rule waits on the City\'s declaration (checked below)');
+  else {
   const gcal = await p.evaluate(() => { let u = ''; const o = window.open; window.open = (x) => { u = x; }; try { const s = segCache.find((x) => x.side.ns); if (s) openGoogleCal('Test St', 'A to B', s.side.ns); } finally { window.open = o; } return u; });
   check(gcal.includes('ctz=' + encodeURIComponent(city.tz)) || gcal.includes('ctz=' + city.tz), `the calendar link uses ${city.tz}`);
 
@@ -70,6 +74,7 @@ try {
   const spot = await p.evaluate(() => { const o = segCache.find((x) => x.side.ns); if (!o) return null;
     const s = alertSpotFor(o.group, o.side, o.side.ns, o.side.row); return s && { city: CITY, rules: (s.rules || []).length, sideRules: o.side.rows.length, dates: (s.rules || []).some((r) => r.dates) }; });
   check(!!spot && spot.rules >= 1 && spot.rules <= Math.max(1, spot.sideRules), `an alert carries its side's rules (${JSON.stringify(spot)})`);
+  }
 
   // address search
   const addr = await p.evaluate(async () => { const b = (await PLACE.load()).find((x) => x.n && x.o); return b ? { q: (b.n[0] % 2 ? b.n[0] : b.n[0] + 1) + ' ' + b.s, s: b.s } : null; });
