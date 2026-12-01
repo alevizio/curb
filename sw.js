@@ -2,6 +2,8 @@
 // v4: activate purges the /b/ block pages (and retired /n/ slugs, now 301s) that v3 cached and kept serving.
 // v5: pages and /data/*.json go network first (see NETWORK_FIRST), so a returning visitor's first load after a
 //     deploy or a data refresh is the new one; stale-while-revalidate served the previous build until a 2nd visit.
+//     The site's nav and footer (/site.js, /site.css: most pages load them unversioned) too, since 2026-11-30: the new
+//     nav reached a returning visitor's /holidays only on their second visit.
 const CACHE = 'curb-v5';
 const NET_TIMEOUT_MS = 3000;  // a slow network falls back to the cached copy after this, and still refreshes it
 // The time core rides with the shell: it loads before this worker controls the first visit, so without it a
@@ -26,7 +28,7 @@ self.addEventListener('activate', e => {
 // the cached copy answers when offline or when the network takes longer than NET_TIMEOUT_MS (and the
 // network answer still refreshes the cache). Everything else same-origin (icons, lib, manifest):
 // stale-while-revalidate. API routes, /b/ block pages + cross-origin (map tiles / DataSF) always hit the network.
-const NETWORK_FIRST = (req, u) => req.mode === 'navigate' || u.pathname.startsWith('/data/');
+const NETWORK_FIRST = (req, u) => req.mode === 'navigate' || u.pathname.startsWith('/data/') || u.pathname === '/site.js' || u.pathname === '/site.css';
 async function networkFirst(e) {
   const req = e.request, cache = await caches.open(CACHE);
   const fresh = fetch(req).then(resp => {

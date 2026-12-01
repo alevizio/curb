@@ -92,6 +92,14 @@ describe('sw.js', () => {
     expect((await w.request('/data/overview.json', 'GET', 'cors')).body).toBe('net /data/overview.json');
   });
 
+  it('the site nav (site.js, site.css) is network first: a new nav shows on the first load after a deploy (2026-11-30)', async () => {
+    const w = worker({ stores: { 'curb-v5': new Map([['/site.js', res('old nav')], ['/site.css', res('old styles')]]) } });
+    expect((await w.request('/site.js', 'GET', 'no-cors')).body).toBe('net /site.js');
+    expect((await w.request('/site.css', 'GET', 'no-cors')).body).toBe('net /site.css');
+    w.online = false;
+    expect((await w.request('/site.js', 'GET', 'no-cors')).body).toBe('net /site.js');   // offline: the copy just refreshed
+  });
+
   it('a slow network falls back to the cached page after 3 s instead of hanging', async () => {
     vi.useFakeTimers();
     const w = worker({ net: () => new Promise(() => {}), stores: { 'curb-v5': new Map([['/', res('cached /')]]) } });
