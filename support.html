@@ -30,7 +30,6 @@
   .donate{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;text-decoration:none;
     border:2.5px solid var(--ink);border-radius:14px;padding:14px 26px;background:var(--ink);color:var(--paper);box-shadow:4px 4px 0 var(--ink)}
   .donate:active{transform:translate(2px,2px);box-shadow:none}
-  .soon{font-weight:700;color:var(--ink);background:var(--sign);border:2.5px solid var(--ink);border-radius:14px;padding:15px 18px;max-width:40em}
   .note{font-size:13.5px;color:var(--soft);font-weight:600;margin-top:10px;max-width:42em}
   .ways{margin:clamp(38px,7vh,64px) 0 0;border-top:3px solid var(--ink);padding-top:26px}
   .ways h2{font-family:'Anton',sans-serif;font-size:clamp(24px,4vw,32px);text-transform:uppercase;margin-bottom:16px}
@@ -50,10 +49,9 @@
   <p class="lede">CURB is <b>free, open-source, and ad-free</b> — no accounts, no tracking, built solo on San Francisco's public data. The domain and servers come out of my own pocket. If CURB saved you a ticket, a few dollars helps keep it online and free for the whole city.</p>
 
   <div class="cta-row">
-    <a class="donate" id="donateBtn" href="">♥ Support CURB</a>
+    <a class="donate" href="https://ko-fi.com/alevizio" target="_blank" rel="noopener">♥ Support CURB on Ko-fi</a>
   </div>
-  <p class="soon" id="soon" hidden>💛 One-tap support isn't live yet. In the meantime, the best free ways to help are right below — thank you!</p>
-  <p class="note" id="dnote">One-time or monthly, any amount, secured by Stripe. It's a personal thank-you — not a tax-deductible donation (CURB isn't a nonprofit).</p>
+  <p class="note">Any amount, through Ko-fi. It's a personal thank-you, not a tax-deductible donation (CURB isn't a nonprofit).</p>
 
   <section class="ways">
     <h2>Other ways to help<span class="d">.</span></h2>
@@ -69,11 +67,6 @@
 <!-- footer injected by /site.js -->
 <script>
   (function () {
-    // Donate button activates only once a real Stripe link is in its href; until then, show "other ways".
-    var b = document.getElementById('donateBtn'), url = b.getAttribute('href');
-    if (!url || url.indexOf('stripe.com') === -1) {
-      b.hidden = true; document.getElementById('dnote').hidden = true; document.getElementById('soon').hidden = false;
-    } else { b.target = '_blank'; b.rel = 'noopener'; }
     // Share: native share sheet where supported, else copy the link.
     var sh = document.getElementById('shareLink');
     sh.addEventListener('click', function (e) {
