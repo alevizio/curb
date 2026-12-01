@@ -891,7 +891,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .towdet .tsrc a{color:var(--meter);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
   .towdet .tsign{margin-top:6px;font-weight:800}
   /* the parking timer (lib/curb-timer.js; owner pick 2026-12-01, Option B): on the car's side (or the timer's) in the peek, under
-     the buttons; on any other side behind "Parking timer" below. San Francisco's curb rule on top, its ⓘ the week and source. */
+     the buttons; on any other side behind "Parking timer" below. San Francisco's curb rule on top (no hours), its ⓘ the source. */
   .tmr{margin-top:12px;border:2px solid var(--ink);border-radius:15px;background:var(--sign-white);padding:10px 11px 11px;text-wrap:pretty}
   .tmrlow .tmr{margin-top:10px}
   .tmrrule{margin:-2px -3px 9px}
@@ -901,7 +901,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .tmrline .towi{flex:none;width:32px;height:32px;display:grid;place-items:center} .tmrline .towi svg{width:18px;height:18px}
   .tmrline[aria-expanded="true"]{border-radius:11px 11px 0 0}
   .tmrdet{padding:8px 10px 10px;border:1.5px solid var(--meter);border-top:0;border-radius:0 0 11px 11px;background:var(--sign-white);font-size:12.5px;line-height:1.4}
-  .tmrdet[hidden]{display:none} .tmrdet .nw{white-space:nowrap}
+  .tmrdet[hidden]{display:none}
   .tmrdet ul{margin:0;padding-left:16px;font-weight:700}
   .tmrdet .tsrc{margin-top:8px;color:var(--ink-soft);font-weight:600}
   .tmrdet .tsign{margin-top:5px;font-weight:800}
@@ -912,7 +912,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .tchip{appearance:none;font:inherit;font-size:13px;font-weight:800;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:13px;
     padding:7px 11px;cursor:pointer;min-height:38px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.15}
   .tchip small{font-size:10.5px;font-weight:700;color:var(--ink-soft)}
-  .tchip.sug{background:var(--ink);color:var(--paper)} .tchip.sug small{color:var(--pop-blue)}
+  .tchip.tsug{background:var(--ink);color:var(--paper)} .tchip.tsug small{color:var(--pop-blue)}  /* not .sug: the search list owns it (position:absolute) */
   .tchip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
   .tchip:disabled{opacity:.55;cursor:default}
   .tmrpaid{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
@@ -1210,7 +1210,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script>window.CURB_CITY="glendale";</script>
 <script src="/lib/city-configs.js?v=aea80f4c"></script>
 <script src="/lib/city.js?v=54c791ba"></script>
-<script src="/lib/curb-timer.js?v=1"></script>
+<script src="/lib/curb-timer.js?v=2"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
      retry URL is the tag's own plus retry=1: Safari reuses a failed load for the same URL instead of asking
@@ -3291,8 +3291,9 @@ document.getElementById('alertsPanel').addEventListener('click',e=>{ if(e.target
 // one per device in its own slot: never a sweep alert's place, never one of the 5), saved the way an alert is: the iPhone app's
 // bridge, which forwards the spot untouched (1.0.8 included), or this browser's push subscription (the Android app is a TWA).
 // Never started on its own: permit holders and paid sessions differ. In San Francisco the curb's rule sits on top
-// (data/curb-limits.json via lib/curb-timer.js, its ⓘ the week and the source) and a first chip offers the earliest hard stop:
-// now + the limit, the end of the meter's hours, the next sweep or tow-away window. The car's side, or the side a timer runs
+// (data/curb-limits.json via lib/curb-timer.js, its ⓘ the rule, its share and the source) with no hours (owner, 2026-12-01: hidden
+// until a few signs are checked), and a first chip offers the earliest hard stop: now + the limit or the meters' max, or the side's
+// next sweep. The car's side, or the side a timer runs
 // on, shows it in the peek; any other side behind "Parking timer" lower down. One timer per device: localStorage curbTimer.
 const TMR={sheet:null,busy:false,paid:false};
 const TIMER_CHIPS=[30,60,120,240];
@@ -3370,14 +3371,14 @@ function paidEnd(v,now){
 }
 const hhmm=t=>{const p=sfParts(new Date(t));return String(p.h).padStart(2,'0')+':'+String(p.mi).padStart(2,'0');};
 function timerHtml(s,t,now){
-  const x=CITY==='sf'&&LIMITS?curbTimer.sideRules(LIMITS,s.cnn,s.lr):[], line=x.length?curbTimer.ruleLine(x[0],now,x):null;
+  const x=CITY==='sf'&&LIMITS?curbTimer.sideRules(LIMITS,s.cnn,s.lr):[], line=x.length?curbTimer.ruleLine(x[0]):null;
   const busy=TMR.busy?' disabled':'', made=LIMITS&&LIMITS._meta&&Date.parse(LIMITS._meta.generated);
   let h='';
   if(line)h+=`<div class="tmrrule"><button type="button" class="tmrline" id="tmrInfo" aria-expanded="false" aria-controls="tmrDet"><span class="tmrx">${esc(nbspLast(line))}</span>`
     +`<span class="srh">. Details and source</span><span class="towi" aria-hidden="true">${TOW_INFO}</span></button>`
-    +`<div class="tmrdet" id="tmrDet" hidden><ul>${x.flatMap(curbTimer.ruleDetail).map(l=>`<li>${esc(nbspLast(l)).replace(/Tow-away/,'<span class="nw">Tow-away</span>')}</li>`).join('')}</ul>`
+    +`<div class="tmrdet" id="tmrDet" hidden><ul>${x.flatMap(curbTimer.ruleDetail).map(l=>`<li>${esc(nbspLast(l))}</li>`).join('')}</ul>`
     +`<p class="tsrc">Source: SFMTA via DataSF (the Digital Curb, parking meters and their schedules)${made?', '+new Date(made).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Los_Angeles'}):''}. Holidays and temporary signs aren't in it, and new signs take 2 to 4 weeks to&nbsp;show.</p>`
-    +`<p class="tsign">The posted sign wins.</p></div></div>`;
+    +`<p class="tsign">CURB doesn't show the hours yet: the City's curb data and the signs don't always agree. The posted sign&nbsp;wins.</p></div></div>`;
   if(timerHere(t,s)){
     const end=Date.parse(t.endsISO), ms=end-now;
     return `<div class="tmr">${h}<div class="tmrhd"><span class="tmrk">Timer${t.mins?' · '+curbTimer.lengthWords(t.mins):t.paid?' · paid until':''}</span></div>`
@@ -3389,7 +3390,7 @@ function timerHtml(s,t,now){
   const meterEnd=stop&&/^meter/.test(stop.why)?stop.at:null;
   return `<div class="tmr">${h}<div class="tmrhd"><span class="tmrk">Start a timer</span><span class="tmrsub">We'll ping you about 10 minutes before it&nbsp;ends</span></div>`
     +`<div class="tmrchips" role="group" aria-label="Timer">`
-    +(stop?`<button type="button" class="tchip sug" data-end="${stop.at}"${stop.mins?` data-min="${stop.mins}"`:''}${busy}>Until ${curbTimer.at(stop.at,now)}<small>${esc(stop.why)}</small></button>`:'')
+    +(stop?`<button type="button" class="tchip tsug" data-end="${stop.at}"${stop.mins?` data-min="${stop.mins}"`:''}${busy}>Until ${curbTimer.at(stop.at,now)}<small>${esc(stop.why)}</small></button>`:'')
     +TIMER_CHIPS.map(m=>`<button type="button" class="tchip" data-min="${m}"${busy}>${curbTimer.lengthWords(m)}</button>`).join('')
     +`<button type="button" class="tchip" id="tmrPaidBtn" aria-expanded="${TMR.paid}" aria-controls="tmrPaid"${busy}>Paid until</button></div>`
     +`<div class="tmrpaid" id="tmrPaid"${TMR.paid?'':' hidden'}><label>Paid until <input type="time" id="tmrTime" value="${hhmm(meterEnd||Math.ceil((now+36e5)/3e5)*3e5)}"></label>`

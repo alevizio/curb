@@ -250,16 +250,17 @@ describe('exact timing through QStash (off by default)', () => {
 });
 
 describe('the iPhone Parked answer (api/parked-ios.js)', () => {
-  const PST = (y, mo, da, h, mi = 0) => Date.UTC(y, mo - 1, da, h + 8, mi);
-  // 2 hr, Mon to Thu 10 AM to 9 PM, except Area S (Guerrero St in data/curb-limits.json)
+  // 2 hr, except Area S (Guerrero St in data/curb-limits.json; its hours stay in the data and are never said)
   const LIM = { k: 't', w: [[30, 600, 1260, 120], [32, 480, 1260, 120]], p: 'S' }, METER = { k: 'm', w: [[62, 540, 1080, 350, 240]] };
-  const D = { r: [LIM, METER], b: { 1: { L: [[0, 90]], R: [[0, 100]] }, 2: { L: [[0, 90]], R: [[1, 80, 6, 0]] }, 3: { R: [[1, 80, 6, 0]] } } };
-  it('adds the limit while one is in force, "here" only when both sides share it, never a timer', () => {
-    expect(parkedLimitLine('1', PST(2026, 12, 1, 13, 40), D)).toBe('2 hr limit here until 9 PM. Open CURB to start a timer.');
-    expect(parkedLimitLine('2', PST(2026, 12, 1, 13, 40), D)).toBe('2 hr limit on one side of this block until 9 PM. Open CURB to start a timer.');
-    expect(parkedLimitLine('1', PST(2026, 12, 1, 22, 0), D)).toBe('');    // after 9 PM: no limit now
-    expect(parkedLimitLine('3', PST(2026, 12, 1, 13, 40), D)).toBe('');   // meters only: their apps remind
-    expect(parkedLimitLine('nope', PST(2026, 12, 1, 13, 40), D)).toBe('');
-    expect(parkedLimitLine('6578101', PST(2026, 12, 1, 13, 40))).toMatch(/^(|.+ Open CURB to start a timer\.)$/);   // the real file loads
+  const OPEN = { k: 't', w: [[62, 480, 1080, 120]] };   // 2 hr, no permit area
+  const D = { r: [LIM, METER, OPEN], b: { 1: { L: [[0, 90]], R: [[0, 100]] }, 2: { L: [[0, 90]], R: [[1, 80, 6, 0]] }, 3: { R: [[1, 80, 6, 0]] },
+    4: { L: [[0, 90]], R: [[2, 100]] } } };
+  it('adds the limit and permit areas, never the hours, "here" only when both sides share them, never a timer', () => {
+    expect(parkedLimitLine('1', D)).toBe('2 hr limit here, except Area S. Open CURB to start a timer.');
+    expect(parkedLimitLine('2', D)).toBe('2 hr limit on one side of this block, except Area S. Open CURB to start a timer.');
+    expect(parkedLimitLine('4', D)).toBe('2 hr limit on one side of this block, except Area S. Open CURB to start a timer.');
+    expect(parkedLimitLine('3', D)).toBe('');      // meters only: their apps remind
+    expect(parkedLimitLine('nope', D)).toBe('');
+    expect(parkedLimitLine('6577101')).toBe('2 hr limit on one side of this block, except Area S. Open CURB to start a timer.');   // Guerrero, the real file
   });
 });

@@ -18,17 +18,19 @@ export function parkedHillLine(cnn) {
 }
 
 /** The parking timer's nudge for the Parked alert (owner pick 2026-12-01, Option B; lib/curb-timer.js, data/curb-limits.json):
- *  "2 hr limit here until 9 PM. Open CURB to start a timer." while an unmetered time limit is in force on the block, '' otherwise.
- *  GPS can't tell the side (pickParkedSpot saves the side swept soonest), so "here" only when both sides have the same limit
- *  until the same time, else "on one side of this block". Never starts a timer: permit holders and paid sessions differ. A
- *  missing file must not cost the alert. */
-export function parkedLimitLine(cnn, now = Date.now(), data = null) {
+ *  "2 hr limit here, except Area S. Open CURB to start a timer." when the block has an unmetered time limit, '' otherwise. No
+ *  hours (owner, 2026-12-01: hidden until a few signs are checked), so it never says whether the limit is in force now. GPS
+ *  can't tell the side (pickParkedSpot saves the side swept soonest), so "here" only when both sides have the same limit and
+ *  permit areas, else "on one side of this block". Never starts a timer: permit holders and paid sessions differ. A missing
+ *  file must not cost the alert. */
+export function parkedLimitLine(cnn, data = null) {
   try {
     const D = data || require('../data/curb-limits.json');
-    const [l, r] = ['L', 'R'].map((lr) => curbTimer.limitNow(curbTimer.sideRules(D, cnn, lr), now));
-    const both = l && r && l.limit === r.limit && l.end === r.end, one = l || r;
-    if (!one) return '';
-    const line = both ? l.line : curbTimer.limitNow(curbTimer.sideRules(D, cnn, l ? 'L' : 'R'), now, 'on one side of this block').line;
+    const sides = ['L', 'R'].map((lr) => curbTimer.sideRules(D, cnn, lr));
+    const [l, r] = sides.map((x) => curbTimer.sideLimit(x));
+    if (!l && !r) return '';
+    const both = l && r && l.limit === r.limit && l.p === r.p;
+    const line = both ? l.line : curbTimer.sideLimit(sides[l ? 0 : 1], 'on one side of this block').line;
     return line + ' Open CURB to start a timer.';
   } catch { return ''; }
 }
