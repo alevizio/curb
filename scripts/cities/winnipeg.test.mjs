@@ -27,7 +27,9 @@ describe('the City\'s bans', () => {
     expect(() => readBan({ id: '1', description: 'SNOW EMERGENCY', ban_start: '2026-12-01T00:00:00.000' })).toThrow(/changed shape/);
   });
   it('Winnipeg\'s wall clock, with daylight saving', () => {
-    expect(localNow(Date.parse('2026-12-01T08:00:00Z'))).toBe('2026-12-01T02:00');   // CST, UTC-6
+    // Manitoba kept daylight time all year from 2026-11-01 (tzdata 2026e): a winter date before that change reads
+    // the same in old and new time zone data, so the test holds on any Node.
+    expect(localNow(Date.parse('2026-01-15T08:00:00Z'))).toBe('2026-01-15T02:00');   // CST, UTC-6
     expect(localNow(Date.parse('2026-04-01T07:00:00Z'))).toBe('2026-04-01T02:00');   // CDT, UTC-5
   });
   it('the switch, at any moment of last winter, from the bans file alone', () => {
