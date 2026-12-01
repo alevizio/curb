@@ -3,14 +3,15 @@
 // server-side; humans get a signage-styled summary + a deep link into the live map.
 //
 // Everything comes from baked files (data/schedules.json via scripts/build-schedules.mjs, plus the
-// enforcement + DPW route files) — no DataSF call at request time, so a DataSF outage or host move
+// enforcement, DPW route and ticket history files) — no DataSF call at request time, so a DataSF outage or host move
 // can't take the pages down (Sep 2026: 18 days of every /b/ page 302ing home). An unknown cnn is a
 // real 404; any internal failure is a 503 + Retry-After + no-store, which crawlers retry instead of
 // reading as "this page is gone".
 import { createRequire } from 'node:module';
 import '../lib/sweep-core.js'; // side effect: SF time core on globalThis
+import '../lib/tickets.js';    // side effect: the ticket history's words (curbTickets), shared with the block sheet
 const require = createRequire(import.meta.url);
-const { sfTodayParts, sfWallToInstant, sweepSuspended, sweepDayWords, HOLIDAY_DOW } = globalThis;
+const { sfTodayParts, sfWallToInstant, sweepSuspended, sweepDayWords, HOLIDAY_DOW, curbTickets } = globalThis;
 
 const FINE = 105; // current SF street-cleaning fine (2026), same as the /n/ pages
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -172,11 +173,22 @@ function ticketLine(enf, rows) {
   return { when, n, short: `~${fmtMin(lo)}` };
 }
 
+// "Tickets on this block": every curb ticket written on it in the last 12 months (data/tickets.json, scripts/build-block-tickets.mjs),
+// in the block sheet's words (lib/tickets.js): counts only, the busiest window, both sides by name, the source line. '' without one.
+function ticketsHtml(T, cnn) {
+  const e = T && T.b && T.b[cnn], W = curbTickets;
+  if (!e) return '';
+  const rows = W.reasons(e).map((r) => `<li><span>${esc(W.cap(r.label))}</span><b>${r.n.toLocaleString('en-US')}</b></li>`).join('');
+  const lines = [W.busiest(e), W.sideNames(e)].filter(Boolean).map((l) => `<p>${esc(l)}</p>`).join('');
+  return `<section class="tix"><h2>Tickets on this block</h2><p>${esc(W.summary(e))}.</p><ul>${rows}</ul>${lines}<p class="src">${esc(W.SOURCE)}</p></section>`;
+}
+
 export function loadData() {
   return {
     S: require('../data/schedules.json'),
     ENF: require('../data/enforcement.json'),
     R: require('../data/routes.json'),
+    T: require('../data/tickets.json'),
   };
 }
 
@@ -215,6 +227,12 @@ border:2px solid var(--sign-red);border-radius:8px;padding:6px 2px 5px}
 .meta .nm{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-soft)}
 .facts{border-top:2px solid var(--ink);padding-top:12px;font-size:13.5px;font-weight:700;line-height:1.55}
 .facts .enf{color:var(--red-text)}
+.tix{border-top:2px solid var(--ink);margin-top:12px;padding-top:12px;font-size:13.5px;font-weight:700;line-height:1.5;text-wrap:pretty}
+.tix h2{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft);margin-bottom:4px}
+.tix ul{list-style:none;margin:6px 0 8px}
+.tix li{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px dashed rgba(23,21,15,.2);padding:4px 0}
+.tix li b{font-variant-numeric:tabular-nums}
+.tix .src{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-top:8px}
 .cta{display:block;text-align:center;margin-top:16px;font-weight:800;font-size:15px;text-decoration:none;
 border:2.5px solid var(--ink);border-radius:12px;padding:14px;background:var(--ink);color:var(--paper);box-shadow:var(--shadow)}
 .adj{margin-top:18px;font-size:13px;font-weight:700;line-height:1.5}
@@ -241,7 +259,7 @@ ${HEAD_FONTS}
 <a class="cta" href="/">Open the live map →</a></main></body></html>`;
 
 /** Pure render: { status, headers, body } for one cnn against the loaded data. */
-export function renderBlock(cnn, { S, ENF, R }) {
+export function renderBlock(cnn, { S, ENF, R, T }) {
   const e = /^\d{1,9}$/.test(cnn) ? S.b[cnn] : null;
   if (!e) {
     return { status: 404, headers: { 'Cache-Control': 'public, s-maxage=86400' },
@@ -323,6 +341,7 @@ ${dates.length ? (hasHol ? '<p class="hol">These dates follow this block’s hol
 ${tl ? `<div class="enf">Tickets usually land ${esc(tl.when)} · ${tl.n} tickets in 2 yrs</div>` : ''}
 <div>Street-cleaning ticket: $${FINE}${route ? ` · Swept by DPW’s <b>${esc(route)}</b> sweeper route` : ''}</div>
 </div>
+${ticketsHtml(T, cnn)}
 <a class="cta" href="/?b=${cnn}">Open the live map →</a>
 ${adj ? `<nav class="adj" aria-label="Same street"><h2>Next door on ${esc(street)}</h2>${adj}</nav>` : ''}
 ${hoodUrl ? `<p class="more"><a href="${hoodUrl}">Every swept block in ${esc(hood[0])} →</a></p>` : `<p class="more"><a href="/n/">Street cleaning by neighborhood →</a></p>`}

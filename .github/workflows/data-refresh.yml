@@ -1,8 +1,9 @@
 # Monthly refresh of the precomputed data assets (data/*.json).
 #
 # Rebuilds the citywide overview, meter/loading zones, white (passenger/loading) curb
-# zones, the /tickets stats, and the baked block schedules (data/schedules.json, which the
-# /b/ pages read instead of calling DataSF) from their live sources,
+# zones, the /tickets stats, the baked block schedules (data/schedules.json, which the
+# /b/ pages read instead of calling DataSF) and each block's ticket history (data/tickets.json:
+# the sheet's "When tickets land" strip, /b/ and the /n/ most-ticketed lists) from their live sources,
 # validates the shapes (scripts/validate-data.mjs — fails loudly if a Socrata/ArcGIS
 # source changed), and commits only if something actually changed. The commit pushes
 # to main, which Vercel auto-deploys.
@@ -30,7 +31,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50   # build:blocktickets alone streams ~1.2M grouped rows (10 to 15 min)
     steps:
       # full history: the sitemaps date each page by its last commit (scripts/lastmod.mjs)
       - uses: actions/checkout@v7
@@ -58,6 +59,7 @@ jobs:
           npm run build:whitezones
           npm run build:stats
           npm run build:schedules
+          npm run build:blocktickets
 
       - name: Validate shapes (fail loudly on source drift)
         id: validate

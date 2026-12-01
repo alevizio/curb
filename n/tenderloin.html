@@ -96,6 +96,11 @@ h2 b{color:var(--red-text)}
 ul.streets{list-style:none;margin-top:6px;display:grid;gap:8px}
 ul.streets li{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px dashed rgba(23,21,15,.2);padding-bottom:7px;font-weight:700}
 ul.streets li .n{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+ol.mtb{list-style:none;margin-top:6px;display:grid;gap:8px}
+ol.mtb li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1.5px dashed rgba(23,21,15,.2);padding-bottom:7px;font-weight:700}
+ol.mtb li a{color:var(--ink);text-underline-offset:3px}
+ol.mtb li small{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-top:1px;text-wrap:pretty}
+ol.mtb li .n{flex:none;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .blocks{columns:2 300px;column-gap:26px;margin-top:14px}
 .blocks details{break-inside:avoid;border-bottom:1.5px dashed rgba(23,21,15,.2);padding:9px 0}
 .blocks summary{font-weight:800;cursor:pointer}
@@ -249,6 +254,24 @@ footer{border-top:3px solid var(--ink);margin-top:50px;padding:26px 0 calc(34px 
       <li><span>GEARY</span><span class="n">5,098 tickets</span></li>
       <li><span>LEAVENWORTH</span><span class="n">4,885 tickets</span></li>
     </ul></div>
+  </section>
+
+  <section>
+    <div class="sec-k">Every kind of ticket · November 2025 to October 2026</div>
+    <h2>Most-ticketed <b>blocks</b></h2>
+    <p class="lede">The 10 blocks in Tenderloin where the most parking tickets of any kind were written, and the most common reason. Long, busy blocks lead, since the counts are per block, not per foot of curb. History, not a forecast; the posted sign&nbsp;rules.</p>
+    <div class="panel"><ol class="mtb">
+      <li><span><a href="/b/5174000">Ellis St, Jones St to Leavenworth St</a><small>Mostly street cleaning</small></span><span class="n">1,814</span></li>
+      <li><span>Ellis St, Leavenworth St to Hyde St<small>Mostly street cleaning</small></span><span class="n">1,471</span></li>
+      <li><span><a href="/b/8799000">Mason St, Market St to Eddy St</a><small>Mostly street cleaning</small></span><span class="n">1,321</span></li>
+      <li><span><a href="/b/7570000">Jones St, O'Farrell St to Geary St</a><small>Mostly street cleaning</small></span><span class="n">1,235</span></li>
+      <li><span><a href="/b/6117000">Geary St, Larkin St to Polk St</a><small>Most often for street cleaning</small></span><span class="n">1,226</span></li>
+      <li><span><a href="/b/5064000">Eddy St, Larkin St to Polk St</a><small>Mostly street cleaning</small></span><span class="n">1,212</span></li>
+      <li><span><a href="/b/9729000">O'Farrell St, Jones St to Leavenworth St</a><small>Most often for no parking or tow-away hours</small></span><span class="n">1,065</span></li>
+      <li><span><a href="/b/8243000">Leavenworth St, O'Farrell St to Geary St</a><small>Mostly street cleaning</small></span><span class="n">1,064</span></li>
+      <li><span><a href="/b/8125000">Larkin St, Turk St to Eddy St</a><small>Mostly street cleaning</small></span><span class="n">1,022</span></li>
+      <li><span><a href="/b/8242000">Leavenworth St, Ellis St to O'Farrell St</a><small>Most often for street cleaning</small></span><span class="n">1,008</span></li>
+    </ol></div>
   </section>
   
   <section>

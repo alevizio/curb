@@ -906,6 +906,24 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .secl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:24px 0 8px}
   .secl+.hillcard,.secl+.enf,.secl+.rtline{margin-top:0}
   .secl+.enf{border:0;background:transparent;box-shadow:none;padding:0;width:100%}  /* under the fold: lines, not boxes */
+  /* the block's ticket history (lib/tickets.js): one line whose ⓘ opens the reasons inline; counts only, no color scale */
+  #tixSec+.enf{margin-top:0;border:0;background:transparent;box-shadow:none;padding:0;width:100%}
+  #tixSec:has(.tixstrip)+.enf{margin-top:8px}
+  .tixstrip{display:flex;align-items:center;width:100%;min-height:44px;margin:-6px 0 0;padding:6px 0;border:0;background:transparent;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+  .tixstrip>span{font-size:13px;font-weight:700;line-height:1.35;text-wrap:pretty}
+  .tixstrip .nw{white-space:nowrap}
+  .tixi{width:17px;height:17px;margin-left:3px;vertical-align:-3.5px;fill:none;stroke:var(--ink-soft);stroke-width:2;stroke-linecap:round}
+  .tixstrip[aria-expanded="true"] .tixi{stroke:var(--ink)}
+  .tixstrip[aria-expanded="true"] .tixi circle{fill:rgba(23,21,15,.1)}
+  .tixmore{margin:2px 0 0;padding:11px 12px 10px;border:1.5px solid rgba(23,21,15,.22);border-radius:12px;background:var(--sign-white)}
+  .tixmore[hidden]{display:none}
+  .tixr{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:8px}
+  .tixr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:12.5px;font-weight:700;line-height:1.3}
+  .tixr .tn{font-variant-numeric:tabular-nums}
+  .tixr .tb{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(23,21,15,.09);overflow:hidden}
+  .tixr .tb i{display:block;height:100%;border-radius:3px;background:var(--ink-soft)}
+  .tixl{font-size:12.5px;font-weight:600;line-height:1.4;margin-top:6px}
+  .tixsrc{font-size:11px;font-weight:600;line-height:1.4;color:var(--ink-soft);margin-top:9px}
   .sheet p,.sheet .hs,.sheet .ho,.afterpass,.asched,.toast,.mb-date,.holcard .hs,.hillstrip small,.towx,.towdet dd,.towdet li{text-wrap:pretty}
   @media (max-width:767px){
     .mapbar{left:0;right:0}
@@ -1478,6 +1496,30 @@ document.getElementById('sheetBody').addEventListener('click',e=>{
   const open=b.getAttribute('aria-expanded')!=='true';
   b.setAttribute('aria-expanded',String(open)); document.getElementById('towDet').hidden=!open;
 });
+/* ---------- ticket history per block (precomputed; data/tickets.json) ---------- */
+// TIX.b[cnn] = every curb ticket written on the block in the last 12 months (scripts/build-block-tickets.mjs); lib/tickets.js
+// words it. Owner, 2026-12-01 (Option B): one line at the top of "When tickets land", "597 tickets here in the last year, mostly
+// permit time limits ⓘ", whose ⓘ opens the reasons, the busiest window, the next 3 hours and the two sides inline. The peek
+// stays as it is, and the 🎯 street cleaning time below keeps its own number. SF only: the city pages drop lib/tickets.js, so
+// curbTickets is missing there and the file never loads. Fetched once, when the first sheet opens.
+let TIX=null, tixLoad=null;
+function loadTickets(){
+  return tixLoad||(tixLoad=(async()=>{try{const r=await fetch('data/tickets.json'); if(r.ok)TIX=await r.json();}catch(_){}})());
+}
+const TIX_INFO='<svg class="tixi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6M12 7.6v.1"/></svg>';
+// the "Next 3 hours" line, in SF time now (the sheet can stay open a while: it's refreshed when the ⓘ opens)
+function tixNext(e){const p=sfParts(new Date());return curbTickets.nextHours(e,new Date(Date.UTC(p.y,p.mo-1,p.da)).getUTCDay(),p.h,p.mi);}
+// The section's heading (with the 🎯 line or tickets) and the strip with its closed detail; lr = the side's cnnrightleft
+function tixSection(cnn,lr,ae){
+  const T=window.curbTickets, e=T&&TIX&&TIX.b[cnn];
+  const head=ae||e?'<h2 class="secl">When tickets land</h2>':'';
+  if(!e)return head;
+  const rs=T.reasons(e), max=rs.length?rs[0].n:1;
+  const lines=[[T.busiest(e),''],[tixNext(e),' id="tixNext"'],[T.sideSplit(e,lr),'']].filter(l=>l[0]);
+  return head+`<button type="button" class="tixstrip" id="tixBtn" aria-expanded="false" aria-controls="tixMore"><span>${T.summary(e).replace(/(\S+)$/,'<span class="nw">$1'+TIX_INFO+'</span>')}</span></button>`
+    +`<div class="tixmore" id="tixMore" hidden><ul class="tixr" aria-label="Reasons">${rs.map(r=>`<li><span>${T.cap(r.label)}</span><span class="tn">${r.n.toLocaleString('en-US')}</span><span class="tb" aria-hidden="true"><i style="width:${Math.max(3,Math.round(r.n/max*100))}%"></i></span></li>`).join('')}</ul>`
+    +lines.map(([l,id])=>`<p class="tixl"${id}>${l}</p>`).join('')+`<p class="tixsrc">${T.SOURCE}</p></div>`;
+}
 // stable, distinct color per route number (golden-angle hue) — the same route reads the same everywhere
 function routeColor(n){return `hsl(${(n*137.508)%360|0} 68% 42%)`;}
 function fmtMin(m){let h=Math.floor(m/60),mm=m%60;const ap=h>=12?'pm':'am';h=h%12;if(h===0)h=12;return h+':'+String(mm).padStart(2,'0')+ap;}
@@ -2121,7 +2163,7 @@ function openSheet(group, activeKey){
     const etxt=(lead!=null&&lead>0)
       ? `The city's GPS shows the sweeper passing <b>~${fmtMin(as.avg)}</b>, then tickets land <b>~${fmtMin(ae.avg)}</b>, ${lead} min later.`
       : `Tickets here usually land <b>~${fmtMin(ae.avg)}</b>, ${intoTxt} into the window.`;
-    enfHtml=`<h2 class="secl">When tickets land</h2><button class="enf" id="enfBtn" type="button" aria-label="Where this estimate comes from">
+    enfHtml=`<button class="enf" id="enfBtn" type="button" aria-label="Where this estimate comes from">
       <span class="tgt" aria-hidden="true">${ICONS.target}</span>
       <span class="etxt">${etxt}<span class="enfsrc">where from?</span></span>
     </button>`;
@@ -2206,7 +2248,7 @@ function openSheet(group, activeKey){
     </div>
     </div>
     <div id="hillSlot">${hillCard(group.cnn,_ar&&_ar.cnnrightleft)}</div>
-    ${enfHtml}
+    <div id="tixSec" data-cnn="${group.cnn}" data-lr="${(_ar&&_ar.cnnrightleft)||''}">${tixSection(group.cnn,_ar&&_ar.cnnrightleft,!!ae)}</div>${enfHtml}
     ${rtHtml}
     ${ns||others.length?'<h2 class="secl">Schedule</h2>':''}
     ${aSched}
@@ -2238,6 +2280,9 @@ function openSheet(group, activeKey){
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then
   if(gradesLoad&&!GRADES)gradesLoad.then(()=>{if(sheetSpot!==spot)return;const el=document.getElementById('hillSlot');if(el)el.innerHTML=hillCard(group.cnn,_ar&&_ar.cnnrightleft);
     const st=document.getElementById('hillStripSlot');if(st)st.innerHTML=hillStrip(group.cnn,_ar&&_ar.cnnrightleft);});
+  // the ticket history loads with the first sheet (SF only, lib/tickets.js): fill the strip in once it lands, if this side is still up
+  if(window.curbTickets&&!TIX)loadTickets().then(()=>{const el=document.getElementById('tixSec');
+    if(el&&el.dataset.cnn===String(group.cnn)&&el.dataset.lr===((_ar&&_ar.cnnrightleft)||''))el.innerHTML=tixSection(group.cnn,_ar&&_ar.cnnrightleft,!!ae);});
 
   if(canRemind){
     const doCal=k=>{try{localStorage.setItem('curbCalPref',k);}catch(_){}
@@ -2395,6 +2440,20 @@ document.getElementById('sheetBody').addEventListener('click',e=>{
   const s=document.getElementById('sheet');
   if(!s.classList.contains('tall'))document.getElementById('grabBtn').click();
   setTimeout(()=>{const h=document.getElementById('hillSlot');if(h)s.scrollTo({top:Math.max(0,h.offsetTop-14),behavior:'smooth'});},360);
+});
+// the ticket strip's ⓘ opens its detail inline (the next 3 hours read again, the sheet may have stayed open), on the tall sheet
+// and scrolled just far enough to show it; a second tap closes it
+document.getElementById('sheetBody').addEventListener('click',e=>{
+  const b=e.target.closest('#tixBtn'), m=document.getElementById('tixMore');
+  if(!b||!m)return;
+  const open=m.hidden; m.hidden=!open; b.setAttribute('aria-expanded',String(open));
+  if(!open)return;
+  const nx=document.getElementById('tixNext'), sec=document.getElementById('tixSec'), en=TIX&&sec&&TIX.b[sec.dataset.cnn];
+  if(nx&&en){const t=tixNext(en);if(t)nx.textContent=t;}
+  const s=document.getElementById('sheet'), tall=s.classList.contains('tall');
+  if(!tall)document.getElementById('grabBtn').click();
+  setTimeout(()=>{const below=m.offsetTop+m.offsetHeight+parseFloat(getComputedStyle(s).paddingBottom)-(s.scrollTop+s.clientHeight);
+    if(below>0)s.scrollBy({top:below,behavior:'smooth'});},tall?0:360);
 });
 document.addEventListener('click',e=>{const c=document.getElementById('shareChoice');
   if(!c.hidden&&!c.contains(e.target)&&!e.target.closest('#shareBtn')){c.hidden=true;document.getElementById('shareBtn').setAttribute('aria-expanded','false');}});

@@ -68,6 +68,24 @@ describe('block page — content', () => {
     expect(body).toContain('<b>Pacific Hts./ Jordan Park</b> sweeper route');
   });
 
+  it('shows the block\'s ticket history under the facts, in the sheet\'s words, without touching the title or description', () => {
+    // data/tickets.json shape (scripts/build-block-tickets.mjs): [n, top reasons, [left, right, left side's name], grid]
+    const grid = [2 * 24 + 6, 181, 2 * 24 + 7, 20, 1 * 24 + 9, 396];
+    const T = { b: { '1000': [597, ['p', 319, 's', 230, 'r', 33], [212, 385, 'E'], grid] } };
+    const plain = renderBlock('1000', DATA).body, { body } = renderBlock('1000', { ...DATA, T });
+    const sec = un(body.match(/<section class="tix">(.*?)<\/section>/)[1]).replace(/ /g, ' ');
+    expect(sec).toContain('<h2>Tickets on this block</h2><p>597 tickets here in the last year, mostly permit time limits.</p>');
+    expect(sec).toContain('<li><span>Permit time limits</span><b>319</b></li><li><span>Street cleaning</span><b>230</b></li><li><span>Plates or registration</span><b>33</b></li>');
+    expect(sec).toContain('<p>Most tickets: Mondays 9 to 11 AM (396)</p>');
+    expect(sec).toContain('<p>East side 212 · west side 385</p>');
+    expect(sec).toContain('<p class="src">Tickets written on this block, last 12 months, SFMTA via DataSF. History, not a forecast. The posted sign rules.</p>');
+    expect(body.indexOf('<div class="facts">')).toBeLessThan(body.indexOf('<section class="tix">'));
+    expect(body.indexOf('<section class="tix">')).toBeLessThan(body.indexOf('<a class="cta"'));
+    expect([title(body), desc(body)]).toEqual([title(plain), desc(plain)]);
+    expect(plain).not.toContain('class="tix"');                                  // no record, no section
+    expect(renderBlock('999', { ...DATA, T }).body).not.toContain('<section class="tix">');
+  });
+
   it('links breadcrumb, neighborhood, previous/next block and the site nav', () => {
     const { body } = renderBlock('1000', DATA);
     expect(body).toMatch(/<nav class="crumb"[^>]*><a href="\/">CURB<\/a> › <a href="\/n\/pacific-heights">Pacific Heights<\/a> › Pierce St<\/nav>/);

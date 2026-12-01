@@ -208,6 +208,20 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   CURB label and a thin curb with no edge line; it sits flush in a white column that carries the curb to the card's bottom (.hic.cr/.cl). The sheet's
   first look has a one-row strip (`hillStrip`, hillAdvice's strip + stripSub) that pulls the sheet up to the full card; the car pill repeats the move.
   Bump lib/hill.js?v= (and the two generators' 'no SF hill words' edit) whenever the page reads a new field from it.
+- scripts/build-block-tickets.mjs + data/tickets.json + lib/tickets.js — each block's ticket history (owner, 2026-12-01, Option B of the
+  research in curb-research-2026-11-30/tickets-per-block.md): every curb ticket in the last 12 full months (ab4h-6ztd, ~1.24M; Muni fare,
+  garages, voided and the Marina Green lot left out), keyed by the TYPED address: the nearest segment of the address's own street within
+  40 m (3psu-pn9h), else the one segment whose address range holds the number; corners stay unkeyed (98% keyed). The side is the house
+  number's parity on the segment's left/right ranges, the frame of cnnrightleft (`_meta.side_check`: 96.4% against the posted sweeping).
+  Hours through fixHour's guard. b[cnn] = [n, top 3 reasons, [left, right, left side's name], hour grid from 52 a year]; u = unswept blocks
+  for the /n/ lists. 1.6 MB, ~455 KB gzipped, fetched once with the first sheet. lib/tickets.js words it for the sheet, /b/ and /n/:
+  the strip at the top of "When tickets land" ("597 tickets here in the last year, mostly permit time limits ⓘ") opens inline: the top 3
+  reasons as bars, "Most tickets: Tuesdays 6 to 8 AM (181)", "Next 3 hours (Tue 8 to 11 AM): ..." (SF time, past midnight, 52+ a year
+  only), this side vs the other side and the source line. COUNTS ONLY: never Low/Medium/High, a percent, "risk", "worst" or a color
+  scale (no denominator: it can't say anyone's odds); the 🎯 street cleaning time keeps its own number. /b/ pages render "Tickets on
+  this block" (api/block.js, sides by name); /n/ pages "Most-ticketed blocks", the top 10 with count and leading reason (unswept ones
+  unlinked). In the monthly data-refresh (`npm run build:blocktickets`, ~10 to 15 min, one month's grouped query at a time) and
+  validate-data. SF only: the city and Boston generators drop lib/tickets.js, so the file never loads there.
 - lib/sf-fixes.js — fixes to the City's sweeping rows where its own street cleaning tickets (and a posted sign, when we
   have one) show a side is wrong (GitHub #66: Shotwell's east side published as Wed 12 to 2 PM, ticketed every Thursday
   about 8 AM). Every reader of the SF schedule runs its rows through `applySweepFixes`: index.html (loadViewport,

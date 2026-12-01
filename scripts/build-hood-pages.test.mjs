@@ -17,10 +17,30 @@ describe('neighborhood pages', () => {
   it('link every swept block of the neighborhood, and only blocks that render', () => {
     for (const f of pages) {
       const html = read(`n/${f}`);
-      const linked = [...html.matchAll(/href="\/b\/(\d+)"/g)].map((m) => m[1]);
+      // a most-ticketed block is linked twice: in its list and street by street
+      const linked = new Set([...html.matchAll(/href="\/b\/(\d+)"/g)].map((m) => m[1]));
       const own = Object.entries(S.b).filter(([, e]) => S.hoods[e[3]] && `${S.hoods[e[3]][1]}.html` === f).map(([c]) => c);
-      expect(linked.length, f).toBe(own.length);
-      expect(linked.filter((c) => !S.b[c]), f).toEqual([]);
+      expect(linked.size, f).toBe(own.length);
+      expect([...linked].filter((c) => !S.b[c]), f).toEqual([]);
+    }
+  });
+
+  // data/tickets.json (build:blocktickets): the 10 blocks with the most tickets of any kind, count and leading reason, never "worst"
+  it('list the most-ticketed blocks, most first, with the counts in data/tickets.json', () => {
+    const T = JSON.parse(read('data/tickets.json'));
+    for (const f of pages) {
+      const sec = read(`n/${f}`).match(/<h2>Most-ticketed <b>blocks<\/b><\/h2>[\s\S]*?<\/ol>/);
+      expect(sec, f).toBeTruthy();
+      const rows = [...sec[0].matchAll(/<li><span>(?:<a href="\/b\/(\d+)">)?[^<]+(?:<\/a>)?<small>([^<]+)<\/small><\/span><span class="n">([\d,]+)<\/span><\/li>/g)];
+      expect(rows.length, f).toBeGreaterThan(0);
+      expect(rows.length, f).toBeLessThanOrEqual(10);
+      const counts = rows.map((m) => +m[3].replace(/,/g, ''));
+      expect(counts, f).toEqual([...counts].sort((a, b) => b - a));
+      for (const [, cnn, why, n] of rows) {
+        if (cnn) expect(T.b[cnn][0], `${f} ${cnn}`).toBe(+n.replace(/,/g, ''));
+        expect(why, f).toMatch(/^(Mostly|Most often for|All for|For) /);
+      }
+      expect(sec[0], f).not.toMatch(/\bworst\b|\brisk\b|%/i);
     }
   });
 

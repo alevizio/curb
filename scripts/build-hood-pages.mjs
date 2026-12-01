@@ -21,6 +21,8 @@ import { gitDate, today, cityDataDate } from './lastmod.mjs';
 import { HOLIDAY_SCHEDULE_BLOCKS } from './build-holidays-page.mjs'; // the /holidays page's count, so the FAQ agrees
 import { PUBLIC, BOSTON } from './cities/public.mjs';  // the cities in the sitemap
 import { renderSfPage } from './build-sf-page.mjs';     // /san-francisco: its neighborhood grid counts these blocks
+import '../lib/tickets.js';                             // the ticket history's words (curbTickets), as on the block sheet
+const { curbTickets } = globalThis;
 
 const ROOT = new URL('../', import.meta.url);
 const stats = JSON.parse(readFileSync(new URL('data/stats.json', ROOT), 'utf8'));
@@ -167,6 +169,36 @@ const blocksSection = (name, sl) => {
   </section>`;
 };
 
+// "Most-ticketed blocks" (owner pick, 2026-12-01: one list): the 10 blocks of the neighborhood with the most curb tickets of any
+// kind in the last 12 months (data/tickets.json, build:blocktickets), each with its count and leading reason in the block sheet's
+// words (lib/tickets.js), linking its /b/ page; a block CURB doesn't sweep has no page, so it's named without a link (u). Never
+// "worst": the counts can't tell anyone their odds. Skipped while there is no tickets.json.
+let TIX = null;
+try { TIX = JSON.parse(readFileSync(new URL('data/tickets.json', ROOT), 'utf8')); } catch { /* no ticket history yet */ }
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const monthOf = (iso, back = 0) => { const d = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1 - back, 1)); return `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+const blockName = (street, a, b, tag) => [a && b ? `${street}, ${a} to ${b}` : a || b ? `${street} at ${a || b}` : street, tag].filter(Boolean).join(' · ');
+const mostTicketed = (sl) => {
+  if (!TIX) return [];
+  const list = (BLOCKS.get(sl) || []).filter(([cnn]) => TIX.b[cnn]).map(([cnn, e]) => ({ cnn, t: TIX.b[cnn], name: blockName(e[0], e[1], e[2], e[7]) }));
+  for (const [cnn, u] of Object.entries(TIX.u || {})) if (slug(u[5]) === sl) list.push({ cnn, t: u, name: blockName(u[2], u[3], u[4], ''), unswept: true });
+  return list.sort((x, y) => y.t[0] - x.t[0] || +x.cnn - +y.cnn).slice(0, 10);
+};
+const mostTicketedSection = (name, sl) => {
+  const top = mostTicketed(sl);
+  if (!top.length) return '';
+  const li = ({ cnn, t, name: nm, unswept }) => `<li><span>${unswept ? esc(nm) : `<a href="/b/${cnn}">${esc(nm)}</a>`}<small>${esc(curbTickets.cap(curbTickets.lead(t)))}</small></span><span class="n">${num(t[0])}</span></li>`;
+  return `
+  <section>
+    <div class="sec-k">Every kind of ticket · ${monthOf(TIX._meta.since)} to ${monthOf(TIX._meta.until, 1)}</div>
+    <h2>Most-ticketed <b>blocks</b></h2>
+    <p class="lede">The ${top.length} blocks in ${esc(name)} where the most parking tickets of any kind were written, and the most common reason. Long, busy blocks lead, since the counts are per block, not per foot of curb. History, not a forecast; the posted sign&nbsp;rules.</p>
+    <div class="panel"><ol class="mtb">
+      ${top.map(li).join('\n      ')}
+    </ol></div>
+  </section>`;
+};
+
 // "Nearby" = neighborhoods that share a border (common vertices in data/neighborhoods.geojson),
 // longest border first; hoods with few paged neighbors (coast, parks) are topped up by distance.
 const GEO = JSON.parse(readFileSync(new URL('data/neighborhoods.geojson', ROOT), 'utf8'));
@@ -256,6 +288,11 @@ h2 b{color:var(--red-text)}
 ul.streets{list-style:none;margin-top:6px;display:grid;gap:8px}
 ul.streets li{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px dashed rgba(23,21,15,.2);padding-bottom:7px;font-weight:700}
 ul.streets li .n{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+ol.mtb{list-style:none;margin-top:6px;display:grid;gap:8px}
+ol.mtb li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1.5px dashed rgba(23,21,15,.2);padding-bottom:7px;font-weight:700}
+ol.mtb li a{color:var(--ink);text-underline-offset:3px}
+ol.mtb li small{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-top:1px;text-wrap:pretty}
+ol.mtb li .n{flex:none;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .blocks{columns:2 300px;column-gap:26px;margin-top:14px}
 .blocks details{break-inside:avoid;border-bottom:1.5px dashed rgba(23,21,15,.2);padding:9px 0}
 .blocks summary{font-weight:800;cursor:pointer}
@@ -580,6 +617,7 @@ ${blocksSection(name, sl)}
     </div>
   </section>
 ${streetsSection}
+${mostTicketedSection(name, sl)}
   ${enforcementSection(name, typical, days)}
   <section>
     <div class="sec-k">FAQ</div>

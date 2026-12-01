@@ -75,6 +75,17 @@ try {
   check('sweeps.json', 'meta.blocks', sw._meta?.blocks, 50, 400);
   check('sweeps.json', 'keyed entries', Object.keys(sw).filter((k) => k !== '_meta').length, 50, 400);
 
+  // tickets.json — each block's tickets in the last 12 months (build:blocktickets): ~1.24M curb tickets, 98% keyed by address on
+  // 2026-12-01; a renamed column, a short page or a join that stops matching shrinks it, and the sheet strip, /b/ and /n/ go quiet
+  const tix = load('tickets.json');
+  check('tickets.json', 'meta.tickets', tix._meta?.tickets, 800000, 2000000);
+  check('tickets.json', 'meta.keyed_pct', tix._meta?.keyed_pct, 85, 100);
+  check('tickets.json', 'meta.on_curb_blocks_pct', tix._meta?.on_curb_blocks_pct, 75, 100);
+  check('tickets.json', 'keyed entries', Object.keys(tix.b || {}).length, 8000, 14000);
+  check('tickets.json', 'entries with an hour grid', Object.values(tix.b || {}).filter((e) => e[3]).length, 3000, 9000);
+  // the curb side by house number parity: on street cleaning tickets where one side was being swept, how often it is that side
+  check('tickets.json', 'meta.side_check.parity_pct', tix._meta?.side_check?.parity_pct, 90, 100);
+
   // grades.json — how steep each swept block is, for the hill reminder (scripts/build-grades.mjs, a local build)
   const gr = load('grades.json');
   check('grades.json', 'blocks at the minimum grade', Object.keys(gr.b || {}).length, 6500, 8500);
