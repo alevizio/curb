@@ -520,17 +520,18 @@ describe('two watches on one device', () => {
     expect(send).toHaveBeenCalledTimes(2);
   });
 
-  it('a tap opens the side the push is about: /b/<cnn>?side=<blockside>, on web and iOS', async () => {
+  it('a tap opens the map on the side the push is about, with the sweep for the "I moved my car" banner, on web and iOS', async () => {
+    const swN = Date.parse(north.nextSweepISO) / 1000, swS = Date.parse(south.nextSweepISO) / 1000;
     arm2();
     vi.setSystemTime(EVE);
     await run(bearer());
-    expect(send.mock.calls.map(([, p]) => JSON.parse(p).url)).toEqual(['/b/42?side=North', '/b/42?side=South']);
-    // a side name /b/ would not pass on (not letters only) and a spot without a cnn keep the old links
+    expect(send.mock.calls.map(([, p]) => JSON.parse(p).url)).toEqual([`/?b=42&side=North&sw=${swN}`, `/?b=42&side=South&sw=${swS}`]);
+    // a side name that isn't letters only falls back to the side key; a spot without a cnn opens the map as before
     for (const k of Object.keys(kv)) delete kv[k];
     send.mockClear();
-    arm2({ ...north, blockside: 'North East' }, { ...south, cnn: undefined, rule: undefined, rules: undefined });
+    arm2({ ...north, blockside: 'North East', sideKey: 'L' }, { ...south, cnn: undefined, rule: undefined, rules: undefined });
     await run(bearer());
-    expect(send.mock.calls.map(([, p]) => JSON.parse(p).url)).toEqual(['/b/42', '/']);
+    expect(send.mock.calls.map(([, p]) => JSON.parse(p).url)).toEqual([`/?b=42&side=L&sw=${swN}`, '/']);
 
     const tok = 'ab'.repeat(32);
     for (const k of Object.keys(kv)) delete kv[k];
@@ -540,7 +541,49 @@ describe('two watches on one device', () => {
     const urls = [];
     apnsReply = (t, collapse, aps) => { urls.push(aps.url); return { status: 200 }; };
     await run(bearer());
-    expect(urls).toEqual(['/b/42?side=South']);   // the app opens it relative to curb.guide (AppDelegate)
+    expect(urls).toEqual([`/?b=42&side=South&sw=${swS}`]);   // the app opens it relative to curb.guide (AppDelegate)
+  });
+
+  it('every sweep push carries "I moved my car": the button (web), the category (APNs), the sweep and the side', async () => {
+    arm2();
+    vi.setSystemTime(EVE);
+    await run(bearer());
+    const side = { cnn: '42', sideKey: 'North', corridor: 'Steiner St', limits: '', blockside: 'North' };
+    expect(JSON.parse(send.mock.calls[0][1])).toMatchObject({ sweep: north.nextSweepISO, side, actions: [{ action: 'moved', title: 'I moved my car' }] });
+    expect(JSON.parse(send.mock.calls[0][1]).car).toBeUndefined();
+
+    // the iPhone app's car watch says so (1.0.9 clears the saved spot), with the category 1.0.8 ignores
+    const tok = 'ab'.repeat(32);
+    for (const k of Object.keys(kv)) delete kv[k];
+    mem['curb:subs'] = {};
+    mem['curb:apns'] = { [tok]: JSON.stringify({ token: tok, spot: south, notified: {}, savedAt: NOW, platform: 'ios', car: true }) };
+    Object.assign(process.env, { APNS_KEY_P8: 'k', APNS_KEY_ID: 'KEYID', APNS_TEAM_ID: 'TEAMID' });
+    let got = null;
+    apnsReply = (t, collapse, aps) => { got = aps; return { status: 200 }; };
+    await run(bearer());
+    expect(got.aps.category).toBe('curb-sweep');
+    expect(got).toMatchObject({ sweep: south.nextSweepISO, side: { ...side, sideKey: 'South', blockside: 'South' }, car: 1, tag: 'curb-sweep-eve' });
+  });
+
+  it('a muted sweep ("I moved my car") sends nothing more, and the next sweep alerts as usual', async () => {
+    arm2(north, south);
+    mem['curb:subs'][EP] = rec(EP, north, { moved: north.nextSweepISO });
+    vi.setSystemTime(EVE);
+    await run(bearer());
+    expect(sentTags()).toEqual(['curb-sweep-eve-1']);   // only the other side
+    for (const k of Object.keys(kv)) delete kv[k];
+    vi.setSystemTime(Date.parse('2026-06-25T15:35:00Z'));   // 8:35 AM: north's 30 min push would be due
+    await run(bearer());
+    expect(sentTags()).toEqual(['curb-sweep-eve-1']);
+    for (const k of Object.keys(kv)) delete kv[k];
+    vi.setSystemTime(Date.parse('2026-06-25T19:30:00Z'));   // both over: the advance keeps the mute, which names last week
+    await run(bearer());
+    expect(stored(EP).spot.nextSweepISO).toBe('2026-07-02T16:00:00.000Z');
+    expect(stored(EP).notified.moved).toBe(north.nextSweepISO);
+    for (const k of Object.keys(kv)) delete kv[k];
+    vi.setSystemTime(Date.parse('2026-07-02T03:05:00Z'));   // next Wednesday 8:05 PM: north's night-before push again
+    await run(bearer());
+    expect(sentTags()).toContain('curb-sweep-eve');
   });
 
   it('a turned-off watch sends nothing and is never re-armed, while the other one keeps working', async () => {
@@ -785,7 +828,8 @@ describe('Boston watches (city: boston)', () => {
     const out = await run(bearer());
     expect(out.body.web.sent).toBe(1);
     const p = JSON.parse(send.mock.calls[0][1]);
-    expect(p.url).toBe('/boston?b=8&side=Southeast');
+    expect(p.url).toBe(`/boston?b=8&side=Southeast&sw=${Date.parse(bos.nextSweepISO) / 1000}`);
+    expect(p.side).toMatchObject({ cnn: '8', city: 'boston' });
     expect(p.body).toContain('at 9 AM');
   });
   it('a watch that fails to compute is skipped, and every other watch still gets its push', async () => {
@@ -827,6 +871,7 @@ describe('Madison winter watches (alternate side parking, quiet until the City t
     expect(send).toHaveBeenCalledTimes(1);
     const start = JSON.parse(send.mock.calls[0][1]);
     expect(start).toMatchObject({ title: 'Alternate side parking starts tonight', url: '/madison?b=ST1&side=North', tag: 'curb-winter' });
+    expect(start.actions).toBeUndefined();   // not a sweep push: no "I moved my car"
     expect(JSON.parse(mem['curb:subs'][EP]).notified).toEqual({ winter: '2026-12-01' });
     await run(bearer());                                    // the next tick: not again
     expect(send).toHaveBeenCalledTimes(1);
@@ -885,7 +930,8 @@ describe('Toronto watches (snow routes while a Major Snowstorm Condition is decl
     vi.setSystemTime(Date.parse('2026-12-02T02:30:00Z'));   // 9:30 PM Dec 1
     await run(bearer());
     expect(send).toHaveBeenCalledTimes(1);
-    expect(JSON.parse(send.mock.calls[0][1])).toMatchObject({ title: 'Move your car tonight', body: 'Kenneth Ave (West): no parking 2 to 6 AM.', url: '/toronto?b=437100&side=West' });
+    expect(JSON.parse(send.mock.calls[0][1])).toMatchObject({ title: 'Move your car tonight', body: 'Kenneth Ave (West): no parking 2 to 6 AM.', url: `/toronto?b=437100&side=West&sw=${Date.parse(ny.nextSweepISO) / 1000}`,
+      actions: [{ action: 'moved', title: 'I moved my car' }] });
     vi.setSystemTime(Date.parse('2026-12-02T11:10:00Z'));   // 6:10 AM: the night is over, the watch moves to the next
     await run(bearer());
     expect(JSON.parse(mem['curb:subs'][EP]).spot.nextSweepISO).toBe('2026-12-03T07:00:00.000Z');

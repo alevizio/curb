@@ -378,10 +378,54 @@ export async function disarmSub(endpoint, auth, side = null) {
   const slots = await readWatches(KEY, endpoint);
   const owner = slots.find((s) => s.rec); // watch 0 first
   if (!owner) return 'not-found';
-  const a = Buffer.from(String(auth || '')), b = Buffer.from(String(owner.rec.subscription?.keys?.auth || ''));
-  if (!b.length || a.length !== b.length || !timingSafeEqual(a, b)) return 'forbidden';
+  if (!ownsSub(owner.rec, auth)) return 'forbidden';
   await disarmWatches(KEY, slots, side);
   return 'ok';
+}
+// The browser's keys.auth against the stored one, in constant time (only the browser holding the subscription has it).
+function ownsSub(rec, auth) {
+  const a = Buffer.from(String(auth || '')), b = Buffer.from(String(rec.subscription?.keys?.auth || ''));
+  return Boolean(b.length) && a.length === b.length && timingSafeEqual(a, b);
+}
+
+// "I moved my car" (a sweep push's action, or the page's banner after a tap): the rest of THIS sweep goes quiet and the
+// forever-watch stays on for the next one. The mute is `notified.moved = <the sweep>`, read by dueAlert (lib/notify-core.js):
+// in the de-dupe map, which every save, Turn off and re-arm keeps, never in `spot` (a change there would make the cron's
+// advance skip that tick), and like every entry there it names its sweep, so it never blocks another. The request names
+// the sweep: only while the watch still waits for that one (nextSweepISO) does anything change, so a late tap on last
+// week's push can't mute next week's, and a slot reused for another side can't be hit. The car's own watch (the iPhone
+// app's Save Parking Spot) is turned off instead, as Clear Parking Spot does: it watches a curb the car has left. Through
+// casUpdate, like the cron's writes, so neither overwrites the other. `undo` takes the mute back.
+// → { state: 'muted' | 'unmuted' | 'cleared' | 'over' | 'not-found', spot?, notified? (the watch's, before the mute) }
+async function muteSweep(key, slots, side, sweep, { undo = false } = {}) {
+  const s = slots.find(onSide(side));
+  if (!s) return { state: 'not-found' };
+  let out;
+  await casUpdate(key, s.field, (rec) => {
+    if (!rec.spot || !sameSide(rec.spot, side)) { out = { state: 'not-found' }; return null; }
+    if (rec.spot.nextSweepISO !== sweep) { out = { state: 'over' }; return null; }
+    const spot = rec.spot, notified = notifiedMap(rec);
+    if (rec.car && !undo) { out = { state: 'cleared', spot }; return disarmRec(rec); }
+    out = { state: undo ? 'unmuted' : 'muted', spot, notified: { ...notified } };
+    delete out.notified.moved;
+    if ((notified.moved === sweep) !== undo) return null; // already so: nothing to write
+    if (undo) delete notified.moved; else notified.moved = sweep;
+    rec.notified = notified;
+    delete rec.notifiedFor; delete rec.notifiedEveFor;
+    return rec;
+  });
+  return out || { state: 'not-found' };
+}
+
+/** "I moved my car" from a browser (the service worker's action, the page's banner), proven like Turn off: the endpoint
+ *  and its keys.auth. → muteSweep's answer, or { state: 'forbidden' }. */
+export async function muteSub(endpoint, auth, side, sweep, opts) {
+  if (!redis()) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
+  const slots = await readWatches(KEY, endpoint);
+  const owner = slots.find((s) => s.rec);
+  if (!owner) return { state: 'not-found' };
+  if (!ownsSub(owner.rec, auth)) return { state: 'forbidden' };
+  return muteSweep(KEY, slots, side, sweep, opts);
 }
 
 /** Record that we already pushed one watch (its hash `field`) for a given sweep time and touchpoint, so
@@ -473,6 +517,13 @@ export async function disarmIosSub(token, side = null) {
   const r = redis();
   if (!r) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
   await disarmWatches(KEY_IOS, await readWatches(KEY_IOS, token), side);
+}
+
+/** "I moved my car" from the iPhone app: the page's banner through the 1.0.8 bridge, or 1.0.9's action. Holding the token
+ *  is the same bar as saving or turning off a watch for it. → muteSweep's answer. */
+export async function muteIosSub(token, side, sweep, opts) {
+  if (!redis()) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
+  return muteSweep(KEY_IOS, await readWatches(KEY_IOS, token), side, sweep, opts);
 }
 
 /** The iPhone app's Save Parking Spot (api/parked-ios.js): the car's watch moves to `spot` (saveWatch's `atBase`: the

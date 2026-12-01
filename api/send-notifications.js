@@ -27,7 +27,7 @@ import {
 import { recomputeSpot, withHolidayRules, watchAgeOf } from './_schedule.js';
 import { cityOf } from '../lib/cities.js';
 import { apnsConfigured, getProviderToken, resetProviderToken, openSession, sendOne, primaryHost, altHost } from './_apns.js';
-import { dueAlert, winterPlan } from '../lib/notify-core.js';
+import { dueAlert, winterPlan, SWEEP_KEYS } from '../lib/notify-core.js';
 
 const SEND_TIMEOUT_MS = 10000; // per push request (web push and APNs), well inside the 60 s function limit
 
@@ -102,9 +102,28 @@ export function judgeDelivery(prev, run) {
 // (?side=North; /b/ passes it on to the live map link, like a shared link): with both sides of a block
 // watched, a tap on one side's push must not open the other side's sheet. Letters only, as /b/ accepts.
 // Each city has its own block link (lib/cities.js): /b/<cnn> in SF, the Boston map's /boston?b=<cnn>.
-const deepLink = (spot) => (spot && spot.cnn
-  ? cityOf(spot).blockLink(spot.cnn, /^[A-Za-z]{1,12}$/.test(spot.blockside || '') ? spot.blockside : '')
-  : cityOf(spot).home);
+// A sweep push opens the MAP on that side instead (San Francisco's /?b=, the link every other city's block already is), with
+// the sweep as `sw` (epoch seconds): the page shows "I moved my car" there (the tap fallback where a push shows no
+// buttons). Its side is the blockside, else the side key (L / R on the ~255 SF blocks without one), letters only.
+const deepLink = (spot, sweep) => {
+  if (!spot || !spot.cnn) return cityOf(spot).home;
+  const side = (s) => (/^[A-Za-z]{1,12}$/.test(s || '') ? s : '');
+  if (!sweep) return cityOf(spot).blockLink(spot.cnn, side(spot.blockside));
+  const s = side(spot.blockside) || side(spot.sideKey);
+  return `${cityOf(spot).home}?b=${spot.cnn}${s ? '&side=' + s : ''}&sw=${Math.floor(Date.parse(sweep) / 1000)}`;
+};
+
+// What "I moved my car" needs, in a sweep push's payload (both transports): the sweep it is about, the side as Turn off
+// names it (sanitizeSide's fields) and whether it is the iPhone app's car watch. The web push also names its button (the
+// server picks the words, so they change with a deploy, not a service worker update); the iPhone app's button lives in
+// the app (1.0.9: category curb-sweep; older builds ignore the category and show the push as before).
+const MOVED_ACTIONS = [{ action: 'moved', title: 'I moved my car' }];
+const sweepPush = (due) => SWEEP_KEYS.includes(due.key);
+const movedData = (spot, car) => ({
+  sweep: spot.nextSweepISO,
+  side: { cnn: spot.cnn || '', sideKey: spot.sideKey || '', corridor: spot.corridor || '', limits: spot.limits || '', blockside: spot.blockside || '', ...(spot.city ? { city: spot.city } : {}) },
+  ...(car ? { car: 1 } : {}),
+});
 
 // One watch's re-arm or due push, worked out apart from its store writes, which stay in the loops (a store error
 // must still end the run: see the lock). A watch whose arithmetic throws (odd stored data, a city's time core) is
@@ -289,7 +308,7 @@ export default async function handler(req, res) {
     // ---- Web Push ---- (one entry per watch; `field` is the watch's record, `endpoint` its device)
     const subs = await loadAllSubs();
     const webGone = new Set(), webDown = new Set();
-    for (const { field, slot, endpoint, subscription, spot, notified, savedAt } of subs) {
+    for (const { field, slot, endpoint, subscription, spot, notified, savedAt, car } of subs) {
       if (!spot || !spot.nextSweepISO || webGone.has(endpoint)) continue;
       const plan = planWatch(spot, notified, savedAt, now);
       if (!plan) { skipped++; continue; }
@@ -298,7 +317,9 @@ export default async function handler(req, res) {
       if (plan.advanced) { if (await advanceSpot(field, plan.advanced, spot)) rearmed++; continue; }
       const due = plan.due;
       if (!due || webDown.has(endpoint)) continue;
-      const payload = JSON.stringify({ title: due.title, body: due.body, url: deepLink(spot), tag: tagFor(due.tag, slot), requireInteraction: due.urgent });
+      const sw = sweepPush(due);
+      const payload = JSON.stringify({ title: due.title, body: due.body, url: deepLink(spot, sw && spot.nextSweepISO), tag: tagFor(due.tag, slot), requireInteraction: due.urgent,
+        ...(sw ? { ...movedData(spot, car), actions: MOVED_ACTIONS } : {}) });
       // Bounded TTL (web-push's default is 4 weeks: an offline phone would get "move your car" days
       // late) + high urgency for act-now pushes (Android Doze holds normal ones). No Topic header:
       // Apple's web push service rejects it, which would silently drop every Safari/iOS PWA alert.
@@ -340,7 +361,7 @@ export default async function handler(req, res) {
       let altSession = null; // opened lazily only if a token mismatches the primary environment
       const isBadToken = (s, r) => s === 410 || (s === 400 && /BadDeviceToken|Unregistered/i.test(r));
       try {
-        for (const { field, slot, token, spot, notified, savedAt } of iosSubs) {
+        for (const { field, slot, token, spot, notified, savedAt, car } of iosSubs) {
           if (!spot || !spot.nextSweepISO || iosGone.has(token)) continue;
           const plan = planWatch(spot, notified, savedAt, now);
           if (!plan) { iosSkipped++; continue; }
@@ -351,7 +372,9 @@ export default async function handler(req, res) {
           // The act-now pushes (30 min before, "move it tonight": notify-core `urgent`) are Time Sensitive: in the app
           // from 1.0.5 (its entitlement) they can get through a Focus, like Sleep at 9 PM, that allows Time Sensitive
           // notifications. Older builds have no entitlement, so iOS shows them as before (active).
-          const aps = { aps: { alert: { title: due.title, body: due.body }, sound: 'default', 'thread-id': tag, ...(due.urgent ? { 'interruption-level': 'time-sensitive' } : {}) }, url: deepLink(spot), tag };
+          const sw = sweepPush(due);
+          const aps = { aps: { alert: { title: due.title, body: due.body }, sound: 'default', 'thread-id': tag, ...(due.urgent ? { 'interruption-level': 'time-sensitive' } : {}),
+            ...(sw ? { category: 'curb-sweep' } : {}) }, url: deepLink(spot, sw && spot.nextSweepISO), tag, ...(sw ? movedData(spot, car) : {}) };
           // apns-expiration = when this push stops being worth delivering (notify-core expiresAt: the
           // sweep for lead/tonight, SF midnight for the "tomorrow" eve push): a device that reconnects
           // later never shows a stale or wrong-day alert.

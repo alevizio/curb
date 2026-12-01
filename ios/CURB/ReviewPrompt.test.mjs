@@ -54,6 +54,21 @@ describe('rating ask: which taps count', () => {
   });
 });
 
+describe('"I moved my car" (1.0.9): the app\'s side of the sweep push', () => {
+  const PARKING = read('./Parking.swift');
+  it('declares at launch the category the sender names, with a background action that works from the lock screen', () => {
+    const category = PARKING.match(/static let category = "([^"]+)"/)[1];
+    expect(SENDER).toContain(`category: '${category}'`);
+    expect(category.startsWith(TAG_PREFIX)).toBe(true);
+    expect(PARKING).toMatch(/UNNotificationAction\(identifier: identifier, title: "I moved my car", options: \[\]\)/);   // no .foreground, no Face ID
+    expect(APP_DELEGATE).toMatch(/didFinishLaunchingWithOptions[\s\S]*setNotificationCategories\(MovedAction\.categories\)/);
+    // the action never opens a page or arms the rating ask, and tells iOS it's done only after the mute
+    expect(APP_DELEGATE).toMatch(/actionIdentifier == MovedAction\.identifier[\s\S]{0,200}await MovedAction\.run\(push\)\s*\n\s*completionHandler\(\)/);
+    // it reads the payload keys the sender writes
+    for (const key of ['sweep', 'side', 'car', 'url']) expect(PARKING).toContain(`userInfo["${key}"]`);
+  });
+});
+
 describe('rating ask: wiring and version', () => {
   it('counts opens, reports a tapped alert before routing it, and reports page loads', () => {
     expect(APP_DELEGATE.match(/ReviewPrompt\.shared\.enteredForeground\(\)/g)).toHaveLength(2);   // launch + back from background

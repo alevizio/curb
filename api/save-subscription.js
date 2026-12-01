@@ -5,10 +5,13 @@
 // open tab, a cached navigation) and MOVES the alerts to its curb, as that page tells the user (saveSub legacy).
 // DELETE { subscription, spot? } — turn alerts off (proven by its endpoint + keys.auth): the watch on the
 // side `spot` names, or every watch of the subscription when it names none (a page from before multi-watch).
-import { saveSub, ensureOwnerProof, storeReady, disarmSub, claimSlot, hasSub, MAX_WATCHES } from './_store.js';
+// POST { subscription, spot: { moved: true, sweep, undo?, <side> } }: "I moved my car" (api/_moved.js), that sweep of
+// the watch on that side goes quiet, proven like DELETE (a save itself needs no proof, a mute does).
+import { saveSub, ensureOwnerProof, storeReady, disarmSub, claimSlot, hasSub, muteSub, MAX_WATCHES } from './_store.js';
 // Spot/rule sanitizers live in a shared module (also used by save-ios-subscription) so web push and
 // native APNs validate the forever-watch rule identically.
 import { sanitizeSpot, sanitizeSide } from './_spot.js';
+import { movedRequest, movedAnswer, movedSlot, MOVED_MS } from './_moved.js';
 
 // Known browser push services. Endpoints are always https on one of these hosts.
 const PUSH_HOST = /(\.googleapis\.com|\.push\.services\.mozilla\.com|\.notify\.windows\.com|\.push\.apple\.com)$/i;
@@ -49,6 +52,16 @@ export default async function handler(req, res) {
   try {
     const { subscription, spot } = req.body || {};
     if (!validSubscription(subscription)) { res.status(400).json({ error: 'invalid subscription' }); return; }
+    // "I moved my car": checked before sanitizeSpot (it names a sweep, not a watch to save)
+    if (spot && spot.moved !== undefined) {
+      const m = movedRequest(spot);
+      if (!m) { res.status(400).json({ error: 'invalid moved request' }); return; }
+      if (!storeReady()) { res.status(503).json({ error: 'store not configured' }); return; }
+      if (!(await claimSlot(movedSlot(subscription.endpoint, m.undo), MOVED_MS))) { res.status(429).json({ error: 'slow down' }); return; }
+      const a = movedAnswer(await muteSub(subscription.endpoint, subscription.keys.auth, m.side, m.sweep, { undo: m.undo }));
+      res.status(a.code).json(a.body);
+      return;
+    }
     const cleanSpot = sanitizeSpot(spot);
     if (!cleanSpot) { res.status(400).json({ error: 'invalid or missing spot' }); return; }
     if (!storeReady()) {

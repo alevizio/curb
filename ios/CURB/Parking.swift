@@ -175,6 +175,92 @@ final class OneShotLocation: NSObject, @preconcurrency CLLocationManagerDelegate
     }
 }
 
+/// "I moved my car" on a sweep alert (1.0.9). Every sweep push carries `category: curb-sweep` (builds before 1.0.9 ignore it)
+/// and, beside the alert, the sweep it is about and the side (api/send-notifications.js). The button runs in the background,
+/// from the lock screen too (no Face ID: muting one sweep isn't worth one). It posts the mute the way the page's banner does
+/// (api/_moved.js: that sweep's other alerts stop, the forever-watch stays; the car's own watch is turned off instead, as Clear
+/// Parking Spot does), forgets the saved spot when it is on that side, and removes that sweep's delivered alerts for the side.
+/// A note shows only when CURB couldn't be reached; its tap opens the map, whose banner offers the button again.
+enum MovedAction {
+    static let category = "curb-sweep"
+    static let identifier = "curb.moved"
+
+    static var categories: Set<UNNotificationCategory> {
+        let moved = UNNotificationAction(identifier: identifier, title: "I moved my car", options: [])
+        return [UNNotificationCategory(identifier: category, actions: [moved], intentIdentifiers: [], options: [])]
+    }
+
+    /// What a sweep push carries for the button, as plain strings (read before the app goes to work in the background).
+    struct Push: Sendable {
+        let sweep: String
+        let side: [String: String]
+        let car: Bool
+        let url: String
+
+        init?(_ userInfo: [AnyHashable: Any]) {
+            guard let sweep = userInfo["sweep"] as? String, let raw = userInfo["side"] as? [String: Any] else { return nil }
+            var side: [String: String] = [:]
+            for (key, value) in raw { if let text = value as? String { side[key] = text } }
+            guard let cnn = side["cnn"], !cnn.isEmpty else { return nil }
+            self.sweep = sweep
+            self.side = side
+            self.car = (userInfo["car"] as? Int) == 1
+            self.url = userInfo["url"] as? String ?? "/"
+        }
+
+        func sameSweep(_ other: Push) -> Bool {
+            other.sweep == sweep && other.side["cnn"] == side["cnn"] && other.side["sideKey"] == side["sideKey"]
+        }
+
+        /// The saved spot (Save Parking Spot) is on this side.
+        func names(_ car: CarSpot) -> Bool {
+            car.cnn == side["cnn"] && (car.sideKey == side["sideKey"] || (!car.blockside.isEmpty && car.blockside == side["blockside"]))
+        }
+    }
+
+    static func run(_ push: Push) async {
+        guard let token = CurbDevice.apnsToken else { await couldNotReach(push); return }
+        var spot: [String: Any] = push.side
+        spot["moved"] = true
+        spot["sweep"] = push.sweep
+        guard let state = await post(["token": token, "platform": "ios", "bundleId": "guide.curb.ios", "spot": spot]) else {
+            await couldNotReach(push); return
+        }
+        // the car left this curb: its saved spot goes (the little car on the page with it)
+        if state == "cleared" || push.car || CurbDevice.car.map(push.names) == true { CurbDevice.saveCar(nil) }
+        let center = UNUserNotificationCenter.current()
+        let delivered = await center.deliveredNotifications()
+        let ids = delivered.filter { Push($0.request.content.userInfo)?.sameSweep(push) == true }.map(\.request.identifier)
+        center.removeDeliveredNotifications(withIdentifiers: ids)
+    }
+
+    /// The server's state ("muted", "cleared", "over"; "not-found" when alerts are already off on that side, so there is
+    /// nothing to stop), or nil when CURB couldn't be reached or refused.
+    private static func post(_ body: [String: Any]) async -> String? {
+        guard let url = URL(string: "https://curb.guide/api/save-ios-subscription"),
+              let data = try? JSONSerialization.data(withJSONObject: body) else { return nil }
+        var req = URLRequest(url: url, timeoutInterval: 20)
+        req.httpMethod = "POST"
+        req.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        req.httpBody = data
+        guard let answer = try? await URLSession.shared.data(for: req) else { return nil }
+        let status = (answer.1 as? HTTPURLResponse)?.statusCode ?? 0
+        if status == 404 { return "not-found" }
+        guard (200...299).contains(status) else { return nil }
+        let json = (try? JSONSerialization.jsonObject(with: answer.0)) as? [String: Any]
+        return json?["state"] as? String ?? "muted"
+    }
+
+    private static func couldNotReach(_ push: Push) async {
+        let content = UNMutableNotificationContent()
+        content.title = "Couldn't reach CURB"
+        content.body = "Open CURB to try again."
+        content.threadIdentifier = "curb-moved"
+        content.userInfo = ["url": push.url, "tag": "curb-moved"]
+        try? await UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: "curb-moved", content: content, trigger: nil))
+    }
+}
+
 /// The confirmation, as a notification: a tap opens the block (AppDelegate routes `url`). It replaces the previous one.
 enum ParkingNotice {
     static func post(_ result: ParkResult) async {

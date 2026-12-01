@@ -797,6 +797,40 @@ Close again when a redraw removes the focused button.
 Headless check: `scripts/check-alerts-panel.mjs` (in verify.yml; hermetic: answers DataSF and /api itself; which
 curb sweeps first is read from the page's nextSweep, so holiday weeks can't reorder its fixture).
 
+"I moved my car" (owner pick 2026-12-01, Option 1; research and platform table in curb-research-2026-11-30/moved-my-car.md):
+one button on every sweep push (eve, morn, lead, tonight: notify-core `SWEEP_KEYS`; never the winter switch's `winter` pushes
+nor tests), every watch, every city. It stops the rest of THAT sweep and keeps the forever-watch: `notified.moved = <sweep>`
+(api/_store.js `muteSweep`, through `casUpdate`, never in `spot`, which would make the advance skip), and `dueAlert` returns
+null while it equals `nextSweepISO`; like every de-dupe entry it names its sweep, so it survives re-saves, off → on and the
+advance and never blocks another sweep. The request names the sweep (api/_moved.js: POST `spot: { moved: true, sweep, undo?,
+<side> }` on save-subscription.js, proven by endpoint + keys.auth like DELETE, and on save-ios-subscription.js, the token):
+only while the watch's `nextSweepISO` is that sweep does anything change, so a late tap answers `over`. The car's own watch
+(`car: true`, the iPhone app's Save Parking Spot) is turned off instead (`cleared`, as `disarmIosCar`). One mute and one Undo
+per device every 5 s (`movedSlot`). The answer carries the words (`movedCopy`): "Got it. No more alerts for <block> (<side>)
+this sweep. Next sweep: Tue 12/8, 9 AM." only when pushes were left (`alertsLeft`), else "You're set. Next sweep: …"; "Parking
+spot cleared. CURB will alert you where you park next."; "That sweep is over. Alerts stay on for the next one."; Undo
+"Undone. Alerts stay on for <block>." The sender puts `sweep`, `side` (Turn off's fields) and `car: 1` in every sweep push,
+web `actions: [{action:'moved', title:'I moved my car'}]` (the server picks the words), APNs `aps.category: 'curb-sweep'`
+(1.0.8 ignores it), and the tap opens the MAP on that side (SF's `/?b=<cnn>&side=<blockside|sideKey>&sw=<epoch s>`, no longer
+/b/; other cities' block links already were the map). sw.js: the button POSTs with the worker's own subscription, closes that
+sweep's notifications for the side and shows the server's words quietly under the same tag (a tap on that opens the map with
+`&mv=1`); on any failure it opens the push's link. Chrome, Edge and Firefox 152+ show the button (macOS hides it behind a
+hover; the Android Play app is a TWA, so it should too, unchecked on a device); Safari, iPhone Home Screen apps and the
+iPhone app before 1.0.9 don't, so the page's banner (`#movedBar` under the search, `MOVED` … `movedBanner` in index.html)
+is the main path: shown while that sweep hasn't ended (the side's rules from `alertSides`) for a side in `curbAlert`, or the
+app's own uncovered car (`__curbAutoPark.clear()`, no Undo). It sends the mute like Turn off (web queue with the
+subscription; the app's bridge with the side in the spot, which 1.0.8 forwards untouched), writes its own words (the same as
+`movedCopy`, from the anchors as `pingLine`) and offers Undo; the saved side keeps `movedFor` (rememberAlert carries it), so
+the Sweep alerts panel says "You moved your car: no more pings this sweep". A covered car (the side's own watch alerted) is
+muted and its saved spot cleared too. The iPhone app from 1.0.9 (ios/CURB/Parking.swift `MovedAction`, AppDelegate): the
+category is declared at launch, the action runs in the background (no `.foreground`, no `.authenticationRequired`), posts
+the same body with `CurbDevice.apnsToken`, forgets `CarSpot` when it is on that side, removes that sweep's delivered alerts,
+and posts "Couldn't reach CURB" only on failure. Gaps: a mute landing inside a sender run can't stop the push that run is
+about to send (as Turn off); a mute from a button reaches the panel's line only through the `mv=1` tap; the sweep after
+(`sweepAfter`) is read from the stored rules, without the Holiday rows the sender adds. Tests: moved-banner.test.mjs,
+sw.test.mjs, api/_store.test.mjs, api/_save-subscription.test.mjs, api/_send-notifications.test.mjs, lib/notify-core.test.mjs,
+ios/CURB/ReviewPrompt.test.mjs.
+
 Setup to run live: see README "Push notifications". Env: VAPID_{PUBLIC,PRIVATE}_KEY,
 VAPID_SUBJECT, CRON_SECRET, QSTASH_{CURRENT,NEXT}_SIGNING_KEY, HC_PING_URL (optional),
 KV_REST_API_URL/TOKEN (Upstash). Embedded VAPID *public* key

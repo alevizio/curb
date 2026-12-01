@@ -835,6 +835,14 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .cp-hill{display:flex;align-items:center;gap:10px;padding:0 12px 0 0;background:#F7E6C6;color:var(--ink);border-top:2px solid var(--ink);
     font-size:13px;font-weight:800;min-height:36px}
   .cp-hill .hic{width:40px;align-self:stretch;display:flex;align-items:center}
+  /* "I moved my car": a sweep push opened this map on its side (movedBanner) */
+  .movedbar{pointer-events:auto;display:flex;align-items:center;gap:8px;padding:6px 4px 6px 14px;border:2px solid var(--ink);border-radius:18px;
+    background:var(--sign-white);box-shadow:3px 3px 0 var(--ink-soft);color:var(--ink)}
+  .movedbar[hidden],.movedbar .btn[hidden]{display:none}
+  .mb-t{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.3;text-wrap:pretty}
+  .movedbar .btn{flex:none;min-width:0;padding:9px 13px;font-size:13.5px;border-width:2px;border-radius:13px;box-shadow:2px 2px 0 var(--ink)}
+  .mb-x{flex:none;position:relative;width:32px;height:32px;border:0;background:transparent;color:var(--ink);font:400 22px/1 'Hanken Grotesk',sans-serif;cursor:pointer}
+  .mb-x::after{content:'';position:absolute;inset:-6px}  /* 44px hit area */
   /* the block card */
   .verdict .head{font-size:46px}
   @media (max-width:380px){.verdict .head{font-size:40px}}
@@ -996,6 +1004,11 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
     </div>
   </div>
   <button class="carpill" id="carPill" type="button" hidden></button>
+  <div class="movedbar" id="movedBar" role="region" aria-label="I moved my car" hidden>
+    <span class="mb-t" id="mbText" aria-live="polite"></span>
+    <button class="btn mb-go" id="mbGo" type="button"></button>
+    <button class="mb-x" id="mbX" type="button" aria-label="Dismiss">×</button>
+  </div>
   <div class="dayrow" aria-label="Filter by sweep day">
     <button class="datechip" id="dateChip" aria-pressed="false" data-tip="Show only today's sweeping" data-tip-pos="b"></button>
     <button class="dchip on" data-day="all">All</button>
@@ -2501,7 +2514,8 @@ function savedAlert(spot){return spot&&spot.cnn?savedAlerts()[alertId(spot)]||nu
 function rememberAlert(spot,v){
   const a={cnn:String(spot.cnn),sideKey:String(spot.sideKey||''),corridor:spot.corridor||'',limits:spot.limits||'',
     blockside:spot.blockside||'',level:spot.level,voice:spot.voice,armedAt:Date.now(),v:v||2,...(spot.city?{city:spot.city}:{})};
-  const m=savedAlerts(); m[alertId(a)]=a;
+  const m=savedAlerts(), was=m[alertId(a)]; if(was&&was.movedFor)a.movedFor=was.movedFor;  // a re-arm keeps "I moved my car" (movedBanner)
+  m[alertId(a)]=a;
   try{localStorage.setItem('curbAlert',JSON.stringify(m));localStorage.removeItem('curbAlertKey');}catch(_){}
   return a;
 }
@@ -2852,8 +2866,10 @@ function pingDay(t){
 function pingTime(t){const p=sfParts(new Date(t));return ((p.h%12)||12)+(p.mi?':'+String(p.mi).padStart(2,'0'):'')+(p.h<12?' AM':' PM');}
 // When a curb's pushes land for the sweep it is armed for, at the anchors the server sends at (lib/notify-core.js):
 // a sweep before 7 AM gets one ~9 PM push the evening before at every level; any other, 8 PM the night before
-// (Normal, Intense), 2 h before (Intense, only from 6 AM) and 30 min before. Past ones are left out.
-function pingLine(spot,level){
+// (Normal, Intense), 2 h before (Intense, only from 6 AM) and 30 min before. Past ones are left out. `moved`: the sweep
+// "I moved my car" muted from this page (the saved side's movedFor), which pings no more.
+function pingLine(spot,level,moved){
+  if(moved&&moved===spot.nextSweepISO)return 'You moved your car: no more pings this sweep';
   const start=Date.parse(spot.nextSweepISO), a=alertAnchors(start), now=Date.now();
   const at=(a.night?[+a.tonight]:[level!=='light'&&Date.parse(spot.eveningISO),level==='intense'&&Date.parse(spot.morningISO),start-18e5]).filter(t=>t>now);
   if(!at.length)return 'No more pings before this sweep';
@@ -2899,7 +2915,7 @@ function apRow(a,level){
   if(away)when=`<div class="ap-next">In ${cityLabel(ac)}. Its next sweep shows on that map.</div>`;
   else if(x&&x.armNs){const rp=relPhrase(x.armNs);
     when=`<div class="ap-next ${rp.cls}">Next sweep ${esc(rp.txt)}${x.armNs.holiday?' · holiday schedule':''}</div>`
-      +`<div class="ap-ping">${ICONS.bell}<span>${esc(pingLine(x.spot,level))}</span></div>`;}
+      +`<div class="ap-ping">${ICONS.bell}<span>${esc(pingLine(x.spot,level,a.movedFor))}</span></div>`;}
   else when=`<div class="ap-next">${!AP.loaded?'Loading the schedule…':AP.err?"Couldn't load the schedule. Its alerts still work.":'No sweep coming up here.'}</div>`;
   return `<div class="ap-row" data-id="${esc(alertId(a))}"><div class="ap-nm">${esc(alertLabel(a,[a]))}</div>`
     +(a.limits?`<div class="ap-lim">${esc(fmtLimits(a.limits))}</div>`:'')+when
@@ -3285,6 +3301,116 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 (function carLink(){
   const b=QS.get('b'), v=QS.get('car'); if(!/^(1|[a-k])$/.test(v||'')||!b||!/^[A-Za-z0-9_.:-]{1,40}$/.test(b))return;
   CAR.link={cnn:b,side:QS.get('side')||'',style:CAR_STYLES[v]?v:'d'}; drawCar();  // &car=1 (before the styles) or a dropped style: D
+})();
+
+/* ---------- "I moved my car" (owner pick 2026-12-01, Option 1) ---------- */
+// A sweep push opens this map on its side with the sweep in its link (&sw=<epoch s>, api/send-notifications.js). Where the
+// push shows no button (Safari, iPhone Home Screen apps, the iPhone app before 1.0.9, an action macOS hides), this banner
+// offers the same: "I moved my car" stops the rest of that sweep's alerts for the side and keeps them on for the next sweep
+// (api/_moved.js), with Undo. Only while that sweep hasn't ended, and only for a side this device has on (curbAlert), or
+// the iPhone app's car (Save Parking Spot), which it clears as Clear Parking Spot does (no Undo: the app forgets the spot).
+// &mv=1: the service worker already did it from the push's button, so the banner opens done, with Undo.
+const MOVED=(()=>{const s=QS.get('sw'),b=QS.get('b');
+  if(!/^\d{9,11}$/.test(s||'')||!/^[A-Za-z0-9_.:-]{1,40}$/.test(b||''))return null;
+  return {sweep:new Date(s*1e3).toISOString(),cnn:b,side:QS.get('side')||'',done:QS.get('mv')==='1'};})();
+// the saved side (or the app's car) a link names: its block, and its key or its blockside ("West", any case)
+const movedMatch=(a,m)=>!!a&&String(a.cnn)===m.cnn&&(a.city||'sf')===CITY
+  &&(!m.side||a.sideKey===m.side||String(a.blockside||'').toLowerCase()===m.side.toLowerCase());
+// The sweep `sweep` on a side's rules: when it ends, and the sweep after it. null when the rules don't have it.
+function movedSweep(rules,sweep){
+  const t=Date.parse(sweep); let end=0, next=null;
+  rules.forEach(r=>{const n=nextSweep(r,t);if(n&&+n.start===t)end=Math.max(end,+n.end);});
+  if(!end)return null;
+  rules.forEach(r=>{const n=nextSweep(r,end);if(n&&+n.start>t&&(!next||+n.start<+next))next=n.start;});
+  return {end,next};
+}
+// How many pings that sweep still sends after `now` at this level (the server's anchors, as pingLine): none = "You're set",
+// so the answer never says it stopped alerts when none were left.
+function movedLeft(sweep,level,now){
+  const t=Date.parse(sweep), a=alertAnchors(new Date(t));
+  return (a.night?[+a.tonight]:[level!=='light'&&+a.eve,level==='intense'&&a.morn&&+a.morn,t-18e5]).filter(x=>x&&x>now&&x<t).length;
+}
+// "Tue 12/8, 9 AM"
+const movedWhen=t=>{const p=sfParts(new Date(t));return DAYLBL[new Date(Date.UTC(p.y,p.mo-1,p.da)).getUTCDay()]+' '+p.mo+'/'+p.da+', '+pingTime(t);};
+// The banner's words for an answer (the server's movedCopy says the same in the push's place, lib/notify-core.js)
+function movedWords(st,a,left,next){
+  const block=(a.corridor||'your block')+(a.blockside?' ('+a.blockside+')':''), nx=next?' Next sweep: '+movedWhen(next)+'.':'';
+  return st==='cleared'?'Parking spot cleared. CURB will alert you where you park next.'
+    :st==='over'?'That sweep is over. Alerts stay on for the next one.'
+    :st==='unmuted'?'Undone. Alerts stay on for '+block+'.'
+    :st==='not-found'?"Alerts aren't on for this curb anymore."
+    :st==='denied'?'Turn notifications on for CURB in Settings, then try again.'
+    :st==='fail'?"Couldn't reach CURB. Try again."
+    :left?'Got it. No more alerts for '+block+' this sweep.'+nx:"You're set."+nx;
+}
+// The mute, as Turn off goes: the web through the queue, proven by the subscription (endpoint + keys.auth); the app through
+// its bridge with the side in the spot, which it forwards untouched to save-ios-subscription with its token.
+// → 'muted' | 'unmuted' | 'over' | 'not-found' | 'denied' | 'fail'
+async function movedSend(a,sweep,undo){
+  const spot={...sideOf(a),moved:true,sweep,...(undo?{undo:true}:{})};
+  if(window.__curbNativePush){
+    const r=await nativePush(spot);
+    return r.ok?(undo?'unmuted':'muted'):/^save-failed:404\b/.test(r.message)?'not-found':nativeDenied(r.message)?'denied':'fail';
+  }
+  if(!pushSupported())return 'not-found';
+  return webQueue(async()=>{
+    const sub=await(await navigator.serviceWorker.ready).pushManager.getSubscription();
+    if(!sub)return 'not-found';
+    const res=await fetch('/api/save-subscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON(),spot})});
+    if(res.status===404)return 'not-found';
+    const d=res.ok?await res.json().catch(()=>({})):{};
+    return d.state||'fail';
+  }).catch(()=>'fail');
+}
+// the saved side remembers the sweep it muted, for the Sweep alerts panel's line (pingLine)
+function setMovedFor(a,sweep){
+  try{const m=savedAlerts(),k=alertId(a);if(!m[k])return;if(sweep)m[k].movedFor=sweep;else delete m[k].movedFor;localStorage.setItem('curbAlert',JSON.stringify(m));}catch(_){}
+  renderAlertsPanel();
+}
+const MB={m:null,a:null,car:null,clearCar:false,next:null,text:'',btn:'',busy:false};
+function paintMoved(){
+  const el=document.getElementById('movedBar'), go=document.getElementById('mbGo');
+  if(!MB.m){el.hidden=true;return;}
+  document.getElementById('mbText').textContent=MB.text.replace(/ (\S+)$/,' $1');  // no widow
+  go.hidden=!MB.btn; go.classList.toggle('busy',MB.busy); go.classList.toggle('alt',MB.btn==='undo');
+  go.textContent=MB.busy?(MB.btn==='undo'?'Undoing…':'Saving…'):MB.btn==='undo'?'Undo':'I moved my car';
+  el.hidden=false;
+}
+async function movedTap(){
+  if(MB.busy||!MB.btn)return;
+  const undo=MB.btn==='undo', a=MB.a, m=MB.m; MB.busy=true; paintMoved();
+  let st='fail';
+  if(MB.car){try{await window.__curbAutoPark.clear();if(AP.park)AP.park.car=null;ownCar();st='cleared';}catch(_){}}
+  else st=await movedSend(a,m.sweep,undo);
+  MB.busy=false;
+  const left=st==='muted'?movedLeft(m.sweep,a.level||getAlertLevel(),Date.now()):0;
+  MB.text=movedWords(st,a||MB.car,left,MB.next);
+  MB.btn=st==='muted'?'undo':st==='fail'||st==='denied'||st==='unmuted'?'go':'';
+  if(st==='muted'||st==='unmuted')setMovedFor(a,st==='muted'?m.sweep:null);
+  // the car moved: a saved spot on this side goes too (the side's own watch alerted, Save Parking Spot's was covered)
+  if(st==='muted'&&MB.clearCar){MB.clearCar=false;window.__curbAutoPark.clear().then(()=>{if(AP.park)AP.park.car=null;ownCar();},()=>{});}
+  if(st==='muted'||st==='cleared')track('push_moved'); else if(st==='unmuted')track('push_moved_undo');
+  else if(st==='fail')curbReport('push-moved-failed',window.__curbNativePush?'ios':'web');
+  paintMoved();
+}
+document.getElementById('mbGo').onclick=movedTap;
+document.getElementById('mbX').onclick=()=>{MB.m=null;paintMoved();};
+(async function movedBanner(){
+  const m=MOVED; if(!m)return;
+  const a=liveAlerts().find(x=>movedMatch(x,m))||null;
+  let car=null;
+  if(window.__curbAutoPark&&CITY==='sf'){
+    const s=await parkStatus(); if(s){AP.park=s;ownCar();}
+    const c=apCar(); if(c&&movedMatch(c,m))car={...c,covered:!!AP.park.car.covered};
+  }
+  // the side's own alerts, or the car's (a covered car's alerts come from the side's own watch)
+  const w=a||(car&&!car.covered?car:null); if(!w)return;
+  let x=null; try{x=(await alertSides([w]))[alertId(w)];}catch(_){}
+  const sp=x&&x.spot, s=sp&&movedSweep(sp.rules||(sp.rule?[sp.rule]:[]),m.sweep);
+  if(!s||Date.now()>=s.end)return;  // that sweep is over (or the city no longer lists it): nothing left to stop
+  Object.assign(MB,{m,a,car:a?null:car,clearCar:!!(a&&car),next:s.next,text:'Moved your car?',btn:'go'});
+  if(m.done&&a){setMovedFor(a,m.sweep);Object.assign(MB,{text:movedWords('muted',a,movedLeft(m.sweep,a.level||getAlertLevel(),Date.now()),s.next),btn:'undo'});}
+  paintMoved(); track('moved_banner');
 })();
 
 /* ---------- the other maps: San Francisco and the public cities (owner, 2026-10-20) ---------- */

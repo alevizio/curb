@@ -43,6 +43,7 @@ export const REPORT_KINDS = {
   'event:block-open-timeout': () => true,                 // a tapped / located / linked block never opened
   'event:push-save-failed': (msg) => !DENIED_PUSH.test(msg),
   'event:push-off-failed': (msg) => !DENIED_PUSH.test(msg),
+  'event:push-moved-failed': () => true,                  // "I moved my car" from the banner didn't land (a denial isn't reported)
   'event:locate-failed': (msg) => /^code 1\b/.test(msg) && !DENIED_LOCATE.test(msg), // only a code 1 we caused
   'event:locate-coarse': () => false,                     // an approximate fix: a device setting
   // Leaflet or the time core never came, retry from curb.guide included, while the page itself did: something on the

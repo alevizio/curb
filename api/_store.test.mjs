@@ -47,7 +47,7 @@ const { saveSub, saveIosSub, advanceSpot, markNotified, loadAllSubs, getSub,
   saveToken, resolveToken, deleteTokensForEndpoint,
   ensureOwnerProof, verifyOwnerProof, claimSlot,
   disarmSub, disarmIosSub, markIosNotified, loadAllIosSubs, advanceIosSpot,
-  deleteSub, deleteIosSub, splitField, sameSide, scrubOffSides, MAX_WATCHES } = await import('./_store.js');
+  deleteSub, deleteIosSub, splitField, sameSide, scrubOffSides, muteSub, muteIosSub, parkIosCar, MAX_WATCHES } = await import('./_store.js');
 const { dueAlert } = await import('../lib/notify-core.js');
 
 const SUB = { endpoint: 'https://web.push.apple.com/abc123', keys: { p256dh: 'p', auth: 'a' } };
@@ -862,5 +862,98 @@ describe('Turn off keeps no trace of the block', () => {
     expect(rec('curb:subs', `${EP}#1`).notified).toEqual({ eve: north.nextSweepISO });
     expect(await saveIosSub(tok, north)).toEqual({ slot: 0 });
     expect(rec('curb:apns', tok).notified).toEqual({ eve: north.nextSweepISO });
+  });
+});
+
+// ---- "I moved my car" (owner pick 2026-12-01): one sweep of one watch goes quiet, the forever-watch stays ----
+describe('muteSweep: "I moved my car"', () => {
+  const tok = 'ab'.repeat(32);
+  const ios = (f = tok) => JSON.parse(mem['curb:apns'][f]);
+  const side = { cnn: '123', sideKey: 'L', corridor: 'Haight St', limits: '', blockside: '' };
+  const leadTime = Date.parse(spotA.nextSweepISO) - 20 * 60000;
+
+  it('mutes that sweep in the de-dupe map (never the spot), so dueAlert sends nothing more; Undo takes it back', async () => {
+    await saveSub(SUB, spotA);
+    await markNotified(EP, spotA.nextSweepISO, 'eve');
+    const r = await muteSub(EP, 'a', side, spotA.nextSweepISO);
+    expect(r).toMatchObject({ state: 'muted', spot: { cnn: '123' }, notified: { eve: spotA.nextSweepISO } });
+    expect(r.notified.moved).toBeUndefined();   // the map as it was, for "what was left"
+    const stored = await rec();
+    expect(stored.spot).toEqual(spotA);
+    expect(stored.notified).toEqual({ eve: spotA.nextSweepISO, moved: spotA.nextSweepISO });
+    expect(dueAlert(stored.spot, stored.notified, leadTime)).toBe(null);
+    // a second tap changes nothing
+    const raw = mem['curb:subs'][EP];
+    expect((await muteSub(EP, 'a', side, spotA.nextSweepISO)).state).toBe('muted');
+    expect(mem['curb:subs'][EP]).toBe(raw);
+    // Undo
+    expect((await muteSub(EP, 'a', side, spotA.nextSweepISO, { undo: true })).state).toBe('unmuted');
+    expect((await rec()).notified).toEqual({ eve: spotA.nextSweepISO });
+    expect(dueAlert((await rec()).spot, (await rec()).notified, leadTime)).toMatchObject({ key: 'lead' });
+  });
+
+  it('a late tap on last week\'s push mutes nothing (the watch waits for another sweep now): "over"', async () => {
+    await saveSub(SUB, spotB);
+    expect((await muteSub(EP, 'a', side, spotA.nextSweepISO)).state).toBe('over');
+    expect((await rec()).notified).toEqual({});
+  });
+
+  it('needs this browser\'s keys.auth; another side or an unknown device is not found', async () => {
+    await saveSub(SUB, spotA);
+    expect((await muteSub(EP, 'guess', side, spotA.nextSweepISO)).state).toBe('forbidden');
+    expect((await muteSub(EP, '', side, spotA.nextSweepISO)).state).toBe('forbidden');
+    expect((await rec()).notified).toEqual({});
+    expect((await muteSub(EP, 'a', { ...side, cnn: '999' }, spotA.nextSweepISO)).state).toBe('not-found');
+    expect((await muteSub('https://web.push.apple.com/ghost', 'a', side, spotA.nextSweepISO)).state).toBe('not-found');
+    await disarmSub(EP, 'a');
+    expect((await muteSub(EP, 'a', side, spotA.nextSweepISO)).state).toBe('not-found');   // alerts off: nothing to mute
+  });
+
+  it('touches only the watch on that side', async () => {
+    await saveSub(SUB, { ...spotA, multi: 1 });
+    await saveSub(SUB, { ...spotA, sideKey: 'R', multi: 1 });
+    expect((await muteSub(EP, 'a', { ...side, sideKey: 'R' }, spotA.nextSweepISO)).state).toBe('muted');
+    expect((await rec()).notified).toEqual({});
+    expect(JSON.parse(mem['curb:subs'][EP + '#1']).notified).toEqual({ moved: spotA.nextSweepISO });
+  });
+
+  it('survives what keeps the de-dupe map: the daily re-save, the advance (where it names last week), off and on', async () => {
+    await saveSub(SUB, spotA);
+    await muteSub(EP, 'a', side, spotA.nextSweepISO);
+    await saveSub(SUB, { ...spotA });
+    expect((await rec()).notified.moved).toBe(spotA.nextSweepISO);
+    expect(await advanceSpot(EP, spotB, (await rec()).spot)).toBe(true);
+    const r = await rec();
+    expect(r.notified.moved).toBe(spotA.nextSweepISO);
+    expect(dueAlert(r.spot, r.notified, Date.parse(spotB.nextSweepISO) - 20 * 60000)).toMatchObject({ key: 'lead' });
+  });
+
+  it('a cron write landing inside the mute is kept, and so is the mute (compare-and-set)', async () => {
+    await saveSub(SUB, spotA);
+    onRead = () => markNotified(EP, spotA.nextSweepISO, 'eve');
+    expect((await muteSub(EP, 'a', side, spotA.nextSweepISO)).state).toBe('muted');
+    expect((await rec()).notified).toEqual({ eve: spotA.nextSweepISO, moved: spotA.nextSweepISO });
+    // and the other way: a mute landing inside the cron's de-dupe write
+    await saveIosSub(tok, spotA);
+    onRead = () => muteIosSub(tok, side, spotA.nextSweepISO);
+    await markIosNotified(tok, spotA.nextSweepISO, 'lead');
+    expect(ios().notified).toEqual({ lead: spotA.nextSweepISO, moved: spotA.nextSweepISO });
+  });
+
+  it('iOS: the token is the proof; the car\'s own watch is cleared (as Clear Parking Spot), the user\'s are only muted', async () => {
+    await saveIosSub(tok, { ...spotA, multi: 1 });
+    expect((await muteIosSub(tok, side, spotA.nextSweepISO)).state).toBe('muted');
+    expect(ios().notified).toEqual({ moved: spotA.nextSweepISO });
+    expect((await muteIosSub('cd'.repeat(32), side, spotA.nextSweepISO)).state).toBe('not-found');
+
+    const carSpot = { ...spotA, cnn: '777', sideKey: 'R', corridor: 'Oak St' };
+    const parked = await parkIosCar(tok, carSpot);
+    const field = parked.slot ? `${tok}#${parked.slot}` : tok;
+    expect(ios(field).car).toBe(true);
+    const r = await muteIosSub(tok, { cnn: '777', sideKey: 'R', corridor: 'Oak St', limits: '', blockside: '' }, spotA.nextSweepISO);
+    expect(r).toMatchObject({ state: 'cleared', spot: { cnn: '777' } });
+    expect(ios(field)).toMatchObject({ spot: null, car: true });   // off, its tag kept for the next park
+    expect(JSON.stringify(ios(field))).not.toContain('Oak St');     // and, like Turn off, no block kept
+    expect(ios().spot).toMatchObject({ cnn: '123' });               // the user's watch untouched
   });
 });

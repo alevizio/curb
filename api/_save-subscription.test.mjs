@@ -1,7 +1,7 @@
 // Handler tests for the two save endpoints: the alerts OFF switch (web DELETE proven by endpoint +
 // keys.auth; iOS DELETE / POST {spot:{off:true}} by token) and the iOS throttle that used to 429 any
 // second save within 60 s (dropping a block switch or an Intensity/Voice change).
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 
 Object.assign(process.env, { KV_REST_API_URL: 'https://fake.upstash.io', KV_REST_API_TOKEN: 'fake' });
 const mem = {}, kv = {};
@@ -236,5 +236,81 @@ describe('a save with no multi marker (a page from before multi-watch) moves the
     expect(armed('curb:apns')).toEqual([[0, '3']]);
     expect((await app({ ...at(OLD, '3'), level: 'light' })).code).toBe(200); // its daily refresh: in place, still one
     expect(armed('curb:apns')).toHaveLength(1);
+  });
+});
+
+// "I moved my car" (api/_moved.js): POST { subscription | token, spot: { moved: true, sweep, undo?, <side> } }
+describe('"I moved my car" on the save endpoints', () => {
+  const SIDE = { cnn: '123', sideKey: 'North', corridor: 'Haight St', limits: '', blockside: 'North' };
+  const ARMED = { ...SPOT, blockside: 'North', eveningISO: '2026-10-06T03:00:00.000Z', level: 'normal' };
+  const moved = (over = {}) => ({ ...SIDE, moved: true, sweep: SPOT.nextSweepISO, ...over });
+  const app = (spot) => call(ios, 'POST', { token: TOKEN, platform: 'ios', bundleId: 'guide.curb.ios', spot });
+  beforeEach(() => { vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(Date.parse('2026-10-06T03:05:00Z')); });   // Mon 8:05 PM, the night before
+  afterEach(() => vi.useRealTimers());
+
+  it('web: mutes that sweep, proven by keys.auth, and answers in the words the service worker shows', async () => {
+    await call(web, 'POST', { subscription: SUB, spot: ARMED });
+    mem['curb:subs'][SUB.endpoint] = JSON.stringify({ ...webRec(), notified: { eve: SPOT.nextSweepISO } });   // the 8 PM push went out
+    const out = await call(web, 'POST', { subscription: SUB, spot: moved() });
+    expect(out.code).toBe(200);
+    expect(out.body).toEqual({ ok: true, state: 'muted', left: 1, next: '2026-10-13T16:00:00.000Z',   // the 30 min push it stopped
+      title: 'Got it', body: 'No more alerts for Haight St (North) this sweep. Next sweep: Tue 10/13, 9 AM.' });
+    expect(webRec().notified).toEqual({ eve: SPOT.nextSweepISO, moved: SPOT.nextSweepISO });
+    expect(webRec().spot.nextSweepISO).toBe(SPOT.nextSweepISO);   // the forever-watch is untouched
+    // Undo has its own throttle slot, so it lands right after
+    const undo = await call(web, 'POST', { subscription: SUB, spot: moved({ undo: true }) });
+    expect(undo.body).toMatchObject({ state: 'unmuted', title: 'Undone', body: 'Alerts stay on for Haight St (North).' });
+    expect(webRec().notified).toEqual({ eve: SPOT.nextSweepISO });
+  });
+
+  it('web: at the last push of the sweep it says only "You\'re set"', async () => {
+    await call(web, 'POST', { subscription: SUB, spot: ARMED });
+    vi.setSystemTime(Date.parse('2026-10-06T15:40:00Z'));   // the 30 min push went out
+    mem['curb:subs'][SUB.endpoint] = JSON.stringify({ ...webRec(), notified: { lead: SPOT.nextSweepISO } });
+    const out = await call(web, 'POST', { subscription: SUB, spot: moved() });
+    expect(out.body).toMatchObject({ state: 'muted', left: 0, title: "You're set", body: 'Next sweep: Tue 10/13, 9 AM.' });
+  });
+
+  it('web: refused without the subscription\'s keys.auth, 404 for alerts that aren\'t on, 400 for a malformed request', async () => {
+    await call(web, 'POST', { subscription: SUB, spot: ARMED });
+    expect((await call(web, 'POST', { subscription: { ...SUB, keys: { ...SUB.keys, auth: 'guess' } }, spot: moved() })).code).toBe(403);
+    expect(webRec().notified).toEqual({});
+    expect((await call(web, 'POST', { subscription: { ...SUB, endpoint: SUB.endpoint + 'x' }, spot: moved() }, '9.9.9.9')).code).toBe(404);
+    for (const bad of [moved({ sweep: 'soon' }), moved({ sweep: undefined }), moved({ sweep: 'x'.repeat(41) }), moved({ undo: 'yes' }), moved({ moved: 1 }),
+      { moved: true, sweep: SPOT.nextSweepISO }]) {
+      expect((await call(web, 'POST', { subscription: SUB, spot: bad }, '7.7.7.7')).code, JSON.stringify(bad)).toBe(400);
+    }
+    expect(webRec().notified).toEqual({});
+  });
+
+  it('web: a late tap on last week\'s push can\'t mute this week\'s sweep', async () => {
+    await call(web, 'POST', { subscription: SUB, spot: ARMED });
+    const out = await call(web, 'POST', { subscription: SUB, spot: moved({ sweep: '2026-09-29T16:00:00.000Z' }) });
+    expect(out.body).toMatchObject({ ok: true, state: 'over', title: 'That sweep is over', body: 'Alerts stay on for the next one.' });
+    expect(webRec().notified).toEqual({});
+  });
+
+  it('web: a second mute within 5 s is throttled (429), and stores nothing new', async () => {
+    await call(web, 'POST', { subscription: SUB, spot: ARMED });
+    expect((await call(web, 'POST', { subscription: SUB, spot: moved() })).code).toBe(200);
+    expect((await call(web, 'POST', { subscription: SUB, spot: moved() })).code).toBe(429);
+  });
+
+  it('iOS (the 1.0.8 bridge forwards the spot untouched; 1.0.9\'s action posts the same): mutes, and clears the car\'s own watch', async () => {
+    expect((await app(ARMED)).code).toBe(200);
+    const out = await app(moved());
+    expect(out.code).toBe(200);
+    expect(out.body).toMatchObject({ state: 'muted', title: 'Got it' });
+    expect(iosRec().notified).toEqual({ moved: SPOT.nextSweepISO });
+    expect((await call(ios, 'POST', { token: 'cd'.repeat(32), spot: moved() })).code).toBe(404);
+    expect((await call(ios, 'POST', { token: 'nope', spot: moved() })).code).toBe(400);
+    expect((await app(moved({ sweep: 'never' }))).code).toBe(400);
+
+    // the car's watch (Save Parking Spot): "I moved my car" is Clear Parking Spot
+    mem['curb:apns'][TOKEN] = JSON.stringify({ ...iosRec(), car: true, notified: {} });
+    for (const k of Object.keys(kv)) delete kv[k];
+    const car = await app(moved());
+    expect(car.body).toEqual({ ok: true, state: 'cleared', title: 'Parking spot cleared', body: 'CURB will alert you where you park next.' });
+    expect(iosRec()).toMatchObject({ spot: null, car: true });
   });
 });

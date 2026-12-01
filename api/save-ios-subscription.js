@@ -12,8 +12,11 @@
 // sideKey, corridor, limits, blockside } }: the watch on that side, or every watch of the token when the
 // spot names no side (a page from before multi-watch sends just { off: true }).
 // Holding the token is the same bar as saving a watch for it.
-import { saveIosSub, storeReady, claimSlot, hasIosSub, disarmIosSub, MAX_WATCHES } from './_store.js';
+// "I moved my car": POST { token, spot: { moved: true, sweep, undo?, <side> } } (api/_moved.js), the same way: the
+// page's banner through the shipped bridge (1.0.8 forwards the spot untouched), or 1.0.9's notification action.
+import { saveIosSub, storeReady, claimSlot, hasIosSub, disarmIosSub, muteIosSub, MAX_WATCHES } from './_store.js';
 import { sanitizeSpot, sanitizeSide } from './_spot.js';
+import { movedRequest, movedAnswer, movedSlot, MOVED_MS } from './_moved.js';
 
 // APNs device tokens are hex strings — historically 64 chars, but Apple has said they may grow, so
 // accept a generous length-bounded hex range rather than a hard 64.
@@ -36,6 +39,15 @@ export default async function handler(req, res) {
       res.status(400).json({ error: 'bundle mismatch' }); return;
     }
     const tok = token.toLowerCase();
+    if (req.method === 'POST' && spot && spot.moved !== undefined) {
+      const m = movedRequest(spot);
+      if (!m) { res.status(400).json({ error: 'invalid moved request' }); return; }
+      if (!storeReady()) { res.status(503).json({ error: 'store not configured' }); return; }
+      if (!(await claimSlot(movedSlot(tok, m.undo), MOVED_MS))) { res.status(429).json({ error: 'slow down' }); return; }
+      const a = movedAnswer(await muteIosSub(tok, m.side, m.sweep, { undo: m.undo }));
+      res.status(a.code).json(a.body);
+      return;
+    }
     // Off is checked BEFORE sanitizeSpot ({off:true} has no sweep → would 400) and never throttled,
     // so "arm, then turn off right away" works. It disarms rather than deletes, keeping the de-dupe
     // so turning alerts back on for the same sweep can't re-send a push already delivered.

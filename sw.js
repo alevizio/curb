@@ -67,10 +67,13 @@ self.addEventListener('fetch', e => {
   })());
 });
 
-// Push payload shape: { title, body, url, tag, requireInteraction? }
+// Push payload shape: { title, body, url, tag, requireInteraction?, actions?, sweep?, side?, car? }. A sweep push carries
+// its sweep and side and the button "I moved my car" (api/send-notifications.js; Chrome, Edge and Firefox 152+ show it,
+// Safari and iPhone Home Screen apps don't: there the tap opens the map, whose banner offers the same).
 self.addEventListener('push', e => {
   let p = {};
   try { p = e.data ? e.data.json() : {}; } catch (_) { p = { body: e.data && e.data.text() }; }
+  const moved = typeof p.sweep === 'string' && !!p.side && typeof p.side === 'object';
   const title = p.title || 'Move your car \uD83E\uDDF9';
   const opts = {
     body: p.body || 'Street sweeping starts soon on your block.',
@@ -81,20 +84,51 @@ self.addEventListener('push', e => {
     // Only the act-now pushes (lead / tonight) stay on screen until dismissed; a sticky night-before
     // "Sweep day tomorrow" still showing on sweep day read as the wrong day. Tests never stick.
     requireInteraction: p.requireInteraction === true,
-    data: { url: p.url || '/' }
+    data: { url: p.url || '/', ...(moved ? { sweep: p.sweep, side: p.side } : {}) }
   };
+  if (moved && Array.isArray(p.actions)) {
+    opts.actions = p.actions.filter(a => a && typeof a.action === 'string' && typeof a.title === 'string').slice(0, 2)
+      .map(a => ({ action: a.action, title: a.title }));
+  }
   e.waitUntil(self.registration.showNotification(title, opts));
 });
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();
-  const base = (e.notification.data && e.notification.data.url) || '/';
-  const url = base + (base.indexOf('?') === -1 ? '?' : '&') + 'p=1';  // marker → page fires push_clicked
-  e.waitUntil((async () => {
-    const all = await clients.matchAll({ type: 'window', includeUncontrolled: true });
-    for (const c of all) {
-      if ('focus' in c) { if (c.navigate) c.navigate(url); return c.focus(); }
-    }
-    if (clients.openWindow) return clients.openWindow(url);
-  })());
+  const d = e.notification.data || {};
+  const url = withMarker(d.url || '/');
+  if (e.action === 'moved' && d.sweep && d.side) { e.waitUntil(moved(e.notification, d, url)); return; }
+  e.waitUntil(openPage(url));
 });
+const withMarker = base => base + (base.indexOf('?') === -1 ? '?' : '&') + 'p=1';  // marker → page fires push_clicked
+async function openPage(url) {
+  const all = await clients.matchAll({ type: 'window', includeUncontrolled: true });
+  for (const c of all) {
+    if ('focus' in c) { if (c.navigate) c.navigate(url); return c.focus(); }
+  }
+  if (clients.openWindow) return clients.openWindow(url);
+}
+// "I moved my car": mute the rest of this sweep for that side (api/_moved.js), proven by this browser's own subscription
+// (endpoint + keys.auth, as Turn off), with no window opened. Then this sweep's pushes for the side go, and one quiet note
+// says what it did (the server's words); a tap on it opens the map with the banner done, offering Undo (mv=1). If CURB
+// can't be reached, the push's own link opens instead, and its banner offers the button again.
+async function moved(n, d, url) {
+  let r = null;
+  try {
+    const sub = await self.registration.pushManager.getSubscription();
+    if (sub) {
+      const res = await fetch('/api/save-subscription', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subscription: sub.toJSON(), spot: { ...d.side, moved: true, sweep: d.sweep } }) });
+      if (res.ok) r = await res.json();
+    }
+  } catch (_) { r = null; }
+  if (!r || !r.ok || typeof r.title !== 'string') return openPage(url);
+  const same = x => !!x && x.sweep === d.sweep && !!x.side && x.side.cnn === d.side.cnn && x.side.sideKey === d.side.sideKey;
+  for (const x of await self.registration.getNotifications()) if (same(x.data)) x.close();
+  const link = d.url || '/';
+  await self.registration.showNotification(r.title, {
+    body: r.body || '', icon: 'icons/icon-192.png', badge: 'icons/icon-monochrome.png',
+    tag: n.tag || 'curb-sweep', silent: true, renotify: false,
+    data: { url: r.state === 'muted' ? link + (link.indexOf('?') === -1 ? '?' : '&') + 'mv=1' : link },
+  });
+}

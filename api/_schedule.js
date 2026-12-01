@@ -70,6 +70,19 @@ export function watchDead(rec, now = Date.now()) {
   return !rules.length || Boolean(rec.savedAt && now - rec.savedAt >= watchAgeOf(spot));
 }
 
+/** The sweep after the stored one (the earliest start past its window across the side's rules), for the answer to
+ *  "I moved my car": "Next sweep: Tue 12/8, 9 AM". null when the rules give none. */
+export function sweepAfter(spot) {
+  const sweep = Date.parse(spot && spot.nextSweepISO);
+  if (!Number.isFinite(sweep)) return null;
+  const { nextSweep } = cityOf(spot).core, rules = rulesOf(spot);
+  let end = sweep + 1;
+  for (const r of rules) { const n = nextSweep(r, sweep); if (n && +n.start === sweep) end = Math.max(end, +n.end); }
+  let ns = null;
+  for (const r of rules) { const n = nextSweep(r, end); if (n && +n.start > sweep && (!ns || +n.start < +ns.start)) ns = n; }
+  return ns ? ns.start : null;
+}
+
 /** Given a stored spot carrying its recurring `rules` (or a legacy single `rule`), return an ADVANCED
  *  spot when the sweep has rolled to a new occurrence — the EARLIEST next sweep across the rules no
  *  longer matches spot.nextSweepISO — else null. The earliest next occurrence never moves earlier, so

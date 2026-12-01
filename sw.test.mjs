@@ -150,5 +150,82 @@ describe('sw.js', () => {
     }
     expect(opened).toEqual(['/b/8753101?side=North&p=1', '/b/8753101?p=1', '/?p=1']);
   });
+
+  // "I moved my car" (api/send-notifications.js puts the button, the sweep and the side in every sweep push)
+  const SWEEP = '2026-12-08T17:00:00.000Z';
+  const SIDE = { cnn: '7735000', sideKey: 'West', corridor: 'Kansas St', limits: '', blockside: 'West' };
+  const URL_ = '/?b=7735000&side=West&sw=1796749200';
+  function pusher({ answer = { status: 200, body: { ok: true, state: 'muted', title: 'Got it', body: 'No more alerts for Kansas St (West) this sweep. Next sweep: Tue 12/8, 9 AM.' } }, shown = [] } = {}) {
+    const handlers = {}, opened = [], posts = [], closed = [];
+    const note = (title, opts) => ({ title, ...opts, close() { closed.push(opts.tag); } });
+    const g = {
+      self: { addEventListener: (t, fn) => { handlers[t] = fn; }, skipWaiting() {}, clients: { claim: async () => {} },
+        registration: {
+          showNotification: async (title, opts) => { shown.push(note(title, opts)); },
+          getNotifications: async () => shown.slice(),
+          pushManager: { getSubscription: async () => ({ toJSON: () => ({ endpoint: 'https://fcm.googleapis.com/x', keys: { p256dh: 'p', auth: 'a' } }) }) },
+        } },
+      clients: { matchAll: async () => [], openWindow: async (u) => { opened.push(u); } },
+      caches: { open: async () => ({}) }, URL, location: { origin: ORIGIN },
+      fetch: async (url, init) => {
+        posts.push({ url, body: JSON.parse(init.body) });
+        if (answer instanceof Error) throw answer;
+        return { ok: answer.status === 200, status: answer.status, json: async () => answer.body };
+      },
+    };
+    vm.createContext(g);
+    vm.runInContext(SW, g);
+    const fire = async (type, ev) => { let p; handlers[type]({ ...ev, waitUntil: (x) => { p = x; } }); await p; };
+    return { g, shown, opened, posts, closed, fire };
+  }
+  const payload = (over = {}) => ({ data: { json: () => ({ title: '🧹 Sweep day tomorrow', body: 'Kansas St (West) gets cleaned at 9 AM.', url: URL_, tag: 'curb-sweep-eve',
+    sweep: SWEEP, side: SIDE, actions: [{ action: 'moved', title: 'I moved my car' }], ...over }) } });
+
+  it('a sweep push shows "I moved my car" and keeps its sweep and side; any other push shows no button', async () => {
+    const w = pusher();
+    await w.fire('push', payload());
+    expect(w.shown[0].actions).toEqual([{ action: 'moved', title: 'I moved my car' }]);
+    expect(w.shown[0].data).toEqual({ url: URL_, sweep: SWEEP, side: SIDE });
+    await w.fire('push', payload({ sweep: undefined, side: undefined, tag: 'curb-winter' }));
+    expect(w.shown[1].actions).toBeUndefined();
+    expect(w.shown[1].data).toEqual({ url: URL_ });
+  });
+
+  it('the button mutes the sweep with this browser\'s own subscription, clears that sweep\'s pushes and says so quietly, with no window', async () => {
+    const w = pusher();
+    await w.fire('push', payload());
+    await w.fire('push', payload({ tag: 'curb-sweep-morn' }));
+    await w.fire('push', payload({ tag: 'curb-sweep-eve-1', side: { ...SIDE, sideKey: 'East', blockside: 'East' } }));   // the other side stays
+    await w.fire('notificationclick', { action: 'moved', notification: w.shown[0] });
+    expect(w.posts).toEqual([{ url: '/api/save-subscription', body: { subscription: { endpoint: 'https://fcm.googleapis.com/x', keys: { p256dh: 'p', auth: 'a' } },
+      spot: { ...SIDE, moved: true, sweep: SWEEP } } }]);
+    expect(w.closed).toEqual(['curb-sweep-eve', 'curb-sweep-eve', 'curb-sweep-morn']);
+    const done = w.shown[w.shown.length - 1];
+    expect(done).toMatchObject({ title: 'Got it', body: 'No more alerts for Kansas St (West) this sweep. Next sweep: Tue 12/8, 9 AM.', tag: 'curb-sweep-eve',
+      silent: true, renotify: false, data: { url: URL_ + '&mv=1' } });
+    expect(done.actions).toBeUndefined();
+    expect(w.opened).toEqual([]);
+    // a tap on that note opens the map with the banner done (mv=1), offering Undo
+    await w.fire('notificationclick', { action: '', notification: done });
+    expect(w.opened).toEqual([URL_ + '&mv=1&p=1']);
+  });
+
+  it('when CURB can\'t be reached (or says no), the push\'s own link opens, whose banner offers the button again', async () => {
+    for (const answer of [new TypeError('Failed to fetch'), { status: 500, body: { error: 'internal error' } }, { status: 404, body: { error: 'no alerts on this side' } }]) {
+      const w = pusher({ answer });
+      await w.fire('push', payload());
+      await w.fire('notificationclick', { action: 'moved', notification: w.shown[0] });
+      expect(w.opened).toEqual([URL_ + '&p=1']);
+      expect(w.shown).toHaveLength(1);
+    }
+  });
+
+  it('a plain tap on a sweep push opens its link as before', async () => {
+    const w = pusher();
+    await w.fire('push', payload());
+    await w.fire('notificationclick', { action: '', notification: w.shown[0] });
+    expect(w.opened).toEqual([URL_ + '&p=1']);
+    expect(w.posts).toEqual([]);
+  });
 });
 afterEach(() => { vi.useRealTimers(); });
