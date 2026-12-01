@@ -9,7 +9,7 @@
 //
 // Run: npm run validate:data   (exits non-zero on any failure)
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 
 const here = new URL('../data/', import.meta.url);
 const load = (name) => JSON.parse(readFileSync(new URL(name, here), 'utf8'));
@@ -89,6 +89,17 @@ try {
   // grades.json — how steep each swept block is, for the hill reminder (scripts/build-grades.mjs, a local build)
   const gr = load('grades.json');
   check('grades.json', 'blocks at the minimum grade', Object.keys(gr.b || {}).length, 6500, 8500);
+
+  // curb-limits.json — San Francisco's time limits and meters per curb side, for the parking timer (build:curblimits). The joins
+  // are by geometry (the Digital Curb's side_of_street is only E or W): a moved column or a reprojected line drops them.
+  const cl = load('curb-limits.json');
+  check('curb-limits.json', 'blocks', Object.keys(cl.b || {}).length, 3000, 9000);
+  check('curb-limits.json', 'meta.sides', cl._meta?.sides, 5000, 14000);
+  check('curb-limits.json', 'rules', Array.isArray(cl.r) ? cl.r.length : NaN, 1000, 8000);
+  check('curb-limits.json', 'time-limit zones joined to a side (%)', cl._meta?.zone_join_pct, 90, 100);
+  check('curb-limits.json', 'meters joined to a side (%)', cl._meta?.post_join_pct, 90, 100);
+  check('curb-limits.json', 'meter sides agreeing with their parity digit (%)', cl._meta?.parity_agree_pct, 95, 100);
+  check('curb-limits.json', 'size (KB, loaded on the car\'s sheet)', Math.round(statSync(new URL('curb-limits.json', here)).size / 1024), 200, 1200);
 } catch (e) {
   errors.push(`failed to read/parse a data file: ${e.message}`);
 }

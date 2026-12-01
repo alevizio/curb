@@ -14,9 +14,12 @@
 // Holding the token is the same bar as saving a watch for it.
 // "I moved my car": POST { token, spot: { moved: true, sweep, undo?, <side> } } (api/_moved.js), the same way: the
 // page's banner through the shipped bridge (1.0.8 forwards the spot untouched), or 1.0.9's notification action.
-import { saveIosSub, storeReady, claimSlot, hasIosSub, disarmIosSub, muteIosSub, MAX_WATCHES } from './_store.js';
-import { sanitizeSpot, sanitizeSide } from './_spot.js';
+// The parking timer, the same way too: POST { token, spot: { kind: 'timer', endsISO, mins | paid, <side> } } starts or
+// extends it (its own slot, api/_store.js saveIosTimer), spot { kind: 'timer', stop: true } stops it.
+import { saveIosSub, storeReady, claimSlot, hasIosSub, disarmIosSub, muteIosSub, saveIosTimer, stopIosTimer, MAX_WATCHES } from './_store.js';
+import { sanitizeSpot, sanitizeSide, sanitizeTimer } from './_spot.js';
 import { movedRequest, movedAnswer, movedSlot, MOVED_MS } from './_moved.js';
+import { bookTimer } from './_timer.js';
 
 // APNs device tokens are hex strings — historically 64 chars, but Apple has said they may grow, so
 // accept a generous length-bounded hex range rather than a hard 64.
@@ -46,6 +49,19 @@ export default async function handler(req, res) {
       if (!(await claimSlot(movedSlot(tok, m.undo), MOVED_MS))) { res.status(429).json({ error: 'slow down' }); return; }
       const a = movedAnswer(await muteIosSub(tok, m.side, m.sweep, { undo: m.undo }));
       res.status(a.code).json(a.body);
+      return;
+    }
+    if (req.method === 'POST' && spot && spot.kind === 'timer') {
+      if (!storeReady()) { res.status(503).json({ error: 'store not configured' }); return; }
+      if (spot.stop === true) { await stopIosTimer(tok); res.status(200).json({ ok: true, stopped: true }); return; }
+      const t = sanitizeTimer(spot);
+      if (!t) { res.status(400).json({ error: 'invalid timer' }); return; }
+      if (!(await hasIosSub(tok)) && !(await claimSlot('iosnew:' + clientIp(req), NEW_TOKEN_MS))) {
+        res.status(429).json({ error: 'slow down' }); return;
+      }
+      const exact = await bookTimer(t, tok);
+      await saveIosTimer(tok, exact ? { ...t, exactISO: exact } : t);
+      res.status(200).json({ ok: true, stored: true, endsISO: t.endsISO, ...(exact ? { exact: true } : {}) });
       return;
     }
     // Off is checked BEFORE sanitizeSpot ({off:true} has no sweep → would 400) and never throttled,

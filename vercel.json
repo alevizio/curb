@@ -7,7 +7,7 @@
       "includeFiles": "data/{schedules,enforcement,routes,tickets}.json"
     },
     "api/parked-ios.js": {
-      "includeFiles": "data/grades.json"
+      "includeFiles": "data/{grades,curb-limits}.json"
     },
     "api/send-notifications.js": {
       "maxDuration": 60,

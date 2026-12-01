@@ -113,9 +113,26 @@ export function sanitizeSide(spot) {
   return side.cnn || side.corridor || side.limits || side.blockside ? side : null;
 }
 
+// A parking timer (owner pick 2026-12-01, Option B of curb-research-2026-11-30/meter-timer.md; api/_store.js saveTimer): when
+// it ends, what was picked (`mins`, a length from the sheet's chips plus any +30 min, or `paid`, "Paid until __:__", which the
+// push words as the person's own time), and the curb side it is for, clamped like sanitizeSide. The end must be ahead and
+// within a day. Nothing else from the client is kept: `exactISO` (a booked QStash message) is the server's alone.
+export const TIMER_MAX_MS = 24 * 36e5;
+export function sanitizeTimer(spot, now = Date.now()) {
+  if (!spot || typeof spot !== 'object' || spot.kind !== 'timer' || unknownCity(spot.city)) return null;
+  const end = Date.parse(spot.endsISO);
+  if (!Number.isFinite(end) || end <= now || end > now + TIMER_MAX_MS) return null;
+  const side = sanitizeSide(spot);
+  if (!side) return null;
+  const mins = Math.round(Number(spot.mins));
+  return { kind: 'timer', endsISO: new Date(end).toISOString(),
+    ...(spot.paid === true || spot.paid === 1 ? { paid: 1 } : mins > 0 && mins <= 1440 ? { mins } : {}), ...side };
+}
+
 // Coerce/clamp the untrusted spot into the exact shape the cron expects, or null if unusable.
 export function sanitizeSpot(spot) {
   if (!spot || typeof spot !== 'object') return null;
+  if (spot.kind === 'timer') return null;   // a timer never lands in a sweep watch's slot (sanitizeTimer, saveTimer)
   const t = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
   const ts = Date.parse(spot.nextSweepISO);
   if (!Number.isFinite(ts)) return null; // no valid sweep time => nothing for the cron to fire on

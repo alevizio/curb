@@ -108,11 +108,15 @@ export function storeReady() {
 // records (side-named fields would keep a record for every side ever armed and turned off).
 export const MAX_WATCHES = 5;
 const slotField = (base, n) => (n ? `${base}#${n}` : base);
-const SLOT_RE = new RegExp(`#([1-${MAX_WATCHES - 1}])$`);
-/** A hash field → { base: the device's endpoint / token, slot }. (Endpoints with a '#' are refused.) */
+// The parking timer (saveTimer below) has its own slot, `<device>#t`, outside the 5: a timer never takes a sweep watch's
+// place, never counts toward the limit, and pickSlot / readWatches never see it.
+export const TIMER_SLOT = 't';
+const timerField = (base) => `${base}#${TIMER_SLOT}`;
+const SLOT_RE = new RegExp(`#([1-${MAX_WATCHES - 1}]|${TIMER_SLOT})$`);
+/** A hash field → { base: the device's endpoint / token, slot (0..4, or 't' the timer) }. (Endpoints with a '#' are refused.) */
 export function splitField(field) {
   const m = SLOT_RE.exec(field);
-  return m ? { base: field.slice(0, m.index), slot: Number(m[1]) } : { base: field, slot: 0 };
+  return m ? { base: field.slice(0, m.index), slot: m[1] === TIMER_SLOT ? TIMER_SLOT : Number(m[1]) } : { base: field, slot: 0 };
 }
 
 /** Two spots name the same curb side: the same cnn and sideKey, or the same cnn and blockside (auto-park
@@ -350,14 +354,15 @@ export async function loadAllSubs() {
     .filter(Boolean);
 }
 
-/** True if this endpoint already has a record (re-saves of a known endpoint are never throttled). */
+/** True if this endpoint already has a record, a watch or a timer (re-saves of a known endpoint are never throttled). */
 export async function hasSub(endpoint) {
   const r = redis();
   if (!r) return false;
-  return Boolean(await r.hexists(KEY, endpoint));
+  return Boolean(await r.hexists(KEY, endpoint)) || Boolean(await r.hexists(KEY, timerField(endpoint)));
 }
 
-const allSlots = (base) => Array.from({ length: MAX_WATCHES }, (_, n) => slotField(base, n));
+// every field a device can hold: its 5 watches and its timer
+const allSlots = (base) => [...Array.from({ length: MAX_WATCHES }, (_, n) => slotField(base, n)), timerField(base)];
 
 /** Remove an expired/invalid subscription with every watch on it (called on push 410/404): one HDEL. */
 export async function deleteSub(endpoint) {
@@ -496,11 +501,11 @@ export async function loadAllIosSubs() {
     .filter(Boolean);
 }
 
-/** True if this APNs token already has a record (re-saves of a known token are never throttled). */
+/** True if this APNs token already has a record, a watch or a timer (re-saves of a known token are never throttled). */
 export async function hasIosSub(token) {
   const r = redis();
   if (!r) return false;
-  return Boolean(await r.hexists(KEY_IOS, token));
+  return Boolean(await r.hexists(KEY_IOS, token)) || Boolean(await r.hexists(KEY_IOS, timerField(token)));
 }
 
 /** Remove a dead APNs token with every watch on it (called on 410 Unregistered / 400 BadDeviceToken). */
@@ -556,6 +561,71 @@ export async function markIosNotified(field, nextSweepISO, key = 'lead') {
     return rec;
   });
 }
+
+// ---- the parking timer: one per device, in its own slot `<device>#t` (TIMER_SLOT) ----
+// Owner pick 2026-12-01 (Option B of curb-research-2026-11-30/meter-timer.md). Its record has a watch's shape ({ subscription
+// (web only), spot, notified, savedAt }), so the sender's loops, markNotified / markIosNotified and casUpdate work on it as on
+// any watch; its spot is sanitizeTimer's ({ kind: 'timer', endsISO, … }), which dueAlert words as the timer (lib/notify-core.js
+// timerDue: one push, no eve, morning or tonight, no re-arm) and the sender frees once it has ended (freeTimer). Start and
+// Extend are the same save (a new end) through claimField, so a cron write landing meanwhile is never lost; the de-dupe map is
+// kept (its entry names the end it fired for, so a new end gets its own push). Never in readWatches: the 5 watches and the
+// limit don't see it, and muteSweep ("I moved my car") never touches it.
+async function saveTimerRec(key, base, spot, record) {
+  const field = timerField(base), r = rawRedis();
+  for (let i = 0; i < 3; i++) {
+    const raw = await r.hget(key, field), had = typeof raw === 'string' ? raw : null;
+    const prev = had ? safeParse(had) : null;
+    if (await claimField(key, field, had, JSON.stringify(record(spot, prev ? notifiedMap(prev) : {})))) return { slot: TIMER_SLOT };
+  }
+  throw new Error('the timer kept changing during the save');
+}
+/** Start or extend a browser's timer (`spot` from sanitizeTimer). → { slot: 't' } */
+export async function saveTimer(subscription, spot) {
+  if (!redis()) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
+  return saveTimerRec(KEY, subscription.endpoint, spot, (s, notified) => ({ subscription, spot: s, notified, savedAt: Date.now() }));
+}
+/** Start or extend an iPhone's timer. No `token` property, like watch n: the field names the device. → { slot: 't' } */
+export async function saveIosTimer(token, spot) {
+  if (!redis()) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
+  return saveTimerRec(KEY_IOS, token, spot, (s, notified) => ({ spot: s, notified, savedAt: Date.now(), platform: 'ios' }));
+}
+/** Stop a browser's timer, proven like Turn off (the endpoint and its keys.auth, against the subscription the timer holds).
+ *  One HDEL: a user's write wins any race, like Turn off. → 'ok' | 'not-found' | 'forbidden' */
+export async function stopTimer(endpoint, auth) {
+  const r = redis();
+  if (!r) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
+  const v = await r.hget(KEY, timerField(endpoint));
+  const rec = typeof v === 'string' ? safeParse(v) : v;
+  if (!rec) return 'not-found';
+  if (!ownsSub(rec, auth)) return 'forbidden';
+  await r.hdel(KEY, timerField(endpoint));
+  return 'ok';
+}
+/** Stop an iPhone's timer (holding the token is the bar, as for saving one). */
+export async function stopIosTimer(token) {
+  const r = redis();
+  if (!r) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
+  await r.hdel(KEY_IOS, timerField(token));
+}
+// Delete a field only while it still holds the exact string read (the compare-and-set's twin).
+const CAS_DEL = "if redis.call('HGET', KEYS[1], ARGV[1]) == ARGV[2] then redis.call('HDEL', KEYS[1], ARGV[1]) return 1 end return 0";
+async function freeTimerRec(key, field, seenSpot) {
+  const r = rawRedis();
+  if (!r) return false;
+  const raw = await r.hget(key, field);
+  const rec = typeof raw === 'string' ? safeParse(raw) : null;
+  if (!rec || !sameSpot(rec.spot, seenSpot)) return false;   // stopped, or extended since the run's snapshot: leave it
+  try { return Number(await r.eval(CAS_DEL, [key], [field, raw])) === 1; }
+  catch (e) {
+    console.error('compare-and-delete unavailable, plain delete:', String(e && e.message || e).slice(0, 120));
+    await r.hdel(key, field);
+    return true;
+  }
+}
+/** The sender frees a timer once it has ended (its `field` from loadAllSubs), unless it changed since `seenSpot` was read. */
+export const freeTimer = (field, seenSpot) => freeTimerRec(KEY, field, seenSpot);
+/** The same for an iPhone's timer (its field from loadAllIosSubs). */
+export const freeIosTimer = (field, seenSpot) => freeTimerRec(KEY_IOS, field, seenSpot);
 
 /** Rewrite every turned-off watch that still names its side (`offSide`, before 2026-10-20) with the keys a
  *  Turn off stores now. `web` / `ios` = the sender run's loaded watches; once done it finds nothing.

@@ -887,6 +887,44 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .towdet .tsrc{margin-top:9px;color:var(--ink-soft);font-weight:600}
   .towdet .tsrc a{color:var(--meter);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
   .towdet .tsign{margin-top:6px;font-weight:800}
+  /* the parking timer (lib/curb-timer.js; owner pick 2026-12-01, Option B): on the car's side (or the timer's) in the peek, under
+     the buttons; on any other side behind "Parking timer" below. San Francisco's curb rule on top, its ⓘ the week and source. */
+  .tmr{margin-top:12px;border:2px solid var(--ink);border-radius:15px;background:var(--sign-white);padding:10px 11px 11px;text-wrap:pretty}
+  .tmrlow .tmr{margin-top:10px}
+  .tmrrule{margin:-2px -3px 9px}
+  .tmrline{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:4px 2px 4px 8px;border:1.5px solid var(--meter);border-radius:11px;
+    background:color-mix(in srgb,var(--pop-blue) 55%,var(--sign-white));color:var(--ink);font:inherit;font-size:13px;font-weight:800;line-height:1.3;text-align:left;cursor:pointer}
+  .tmrline .tmrx{flex:1;min-width:0}
+  .tmrline .towi{flex:none;width:32px;height:32px;display:grid;place-items:center} .tmrline .towi svg{width:18px;height:18px}
+  .tmrline[aria-expanded="true"]{border-radius:11px 11px 0 0}
+  .tmrdet{padding:8px 10px 10px;border:1.5px solid var(--meter);border-top:0;border-radius:0 0 11px 11px;background:var(--sign-white);font-size:12.5px;line-height:1.4}
+  .tmrdet[hidden]{display:none} .tmrdet .nw{white-space:nowrap}
+  .tmrdet ul{margin:0;padding-left:16px;font-weight:700}
+  .tmrdet .tsrc{margin-top:8px;color:var(--ink-soft);font-weight:600}
+  .tmrdet .tsign{margin-top:5px;font-weight:800}
+  .tmrhd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .tmrk{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
+  .tmrsub{font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+  .tmrchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+  .tchip{appearance:none;font:inherit;font-size:13px;font-weight:800;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:13px;
+    padding:7px 11px;cursor:pointer;min-height:38px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.15}
+  .tchip small{font-size:10.5px;font-weight:700;color:var(--ink-soft)}
+  .tchip.sug{background:var(--ink);color:var(--paper)} .tchip.sug small{color:var(--pop-blue)}
+  .tchip[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+  .tchip:disabled{opacity:.55;cursor:default}
+  .tmrpaid{display:flex;align-items:center;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .tmrpaid[hidden]{display:none}
+  .tmrpaid label{font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px}
+  .tmrpaid input{font:inherit;font-size:15px;font-weight:700;border:2px solid var(--ink);border-radius:11px;padding:5px 8px;background:#fff;color:var(--ink)}
+  .tmrpaid .btn{flex:0 0 auto;min-width:0;padding:8px 16px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+  .tmrrun{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+  .tmrrun b{font-family:'Anton',sans-serif;font-weight:400;font-size:26px;letter-spacing:.01em;line-height:1.1}
+  .tmrleft{font-size:13px;font-weight:800;color:var(--green-text)} .tmrleft.soon{color:var(--red-text)}
+  .tmrnote{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-top:6px}
+  .tmracts{display:flex;gap:8px;margin-top:9px}
+  .tmracts .btn{min-width:0;font-size:13px;padding:9px 10px;border-width:2px;border-radius:13px;box-shadow:2px 2px 0 var(--ink)}
+  .tmrlow[hidden]{display:none}
+  .ap-tmr b{font-weight:800;color:var(--ink)}
   /* the wheels picture sits flush in a white column; the column carries the curb on down (.cr right, .cl left) */
   .hic.cr{background:linear-gradient(to right,var(--sign-white) 86.1%,#D5D6D1 86.1%)}
   .hic.cl{background:linear-gradient(to right,#D5D6D1 13.9%,var(--sign-white) 13.9%)}
@@ -1165,6 +1203,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script>window.CURB_CITY="cambridge";</script>
 <script src="/lib/city-configs.js?v=aea80f4c"></script>
 <script src="/lib/city.js?v=54c791ba"></script>
+<script src="/lib/curb-timer.js?v=1"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
      retry URL is the tag's own plus retry=1: Safari reuses a failed load for the same URL instead of asking
@@ -2246,6 +2285,7 @@ function openSheet(group, activeKey){
       </div>
       <div class="alertnote" id="alertNote" hidden></div>`:''}
     </div>
+    <div id="timerSlot"></div>
     </div>
     <div id="hillSlot">${hillCard(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     <div id="tixSec" data-cnn="${group.cnn}" data-lr="${(_ar&&_ar.cnnrightleft)||''}">${tixSection(group.cnn,_ar&&_ar.cnnrightleft,!!ae)}</div>${enfHtml}
@@ -2256,6 +2296,7 @@ function openSheet(group, activeKey){
     ${sidesBlock}
       <div class="acfg-row car-pick" id="carPick" data-cnn="${group.cnn}" data-key="${active.key}" hidden><span class="acfg-lbl">Your car</span>
         <div class="seg" role="group" aria-label="Your car">${Object.keys(CAR_STYLES).map(k=>`<button type="button" data-v="${k}" aria-label="${CAR_STYLES[k][0]}" title="${CAR_STYLES[k][0]}">${carTop(0,k)}</button>`).join('')}</div></div>
+    <details class="alertcfg tmrlow" id="timerLow" hidden><summary><span>Parking timer</span><b class="acfg-st">Start one ▸</b></summary><div id="timerLowBody"></div></details>
     ${canRemind?`<details class="alertcfg" id="alertCfg">
       <summary><span>Alert style</span><b class="acfg-st">${alertOn?'On · '+getAlertLevel():'Customize ▸'}</b></summary>
       <div class="acfg-row" data-k="curbAlertLevel" data-def="normal">
@@ -2348,6 +2389,10 @@ function openSheet(group, activeKey){
     shareOut(text,url,'Link copied. Send it to whoever needs the car.','parked_shared');
   };
   document.querySelectorAll('#carPick button').forEach(b=>{b.onclick=()=>setCarStyle(b.dataset.v);});
+  // the parking timer's side (syncTimer, called by syncCarPick): its next sweep is one of the stops the suggestion weighs
+  const _tsw=sweepingNow?armNs:ns;
+  TMR.sheet={cnn:String(group.cnn),key:active.key,corridor:group.corridor||'',limits:group.limits||'',blockside:active.blockside||'',
+    lr:(_ar&&_ar.cnnrightleft)||'',sweep:_tsw&&+_tsw.start>Date.now()?+_tsw.start:null};
   syncCarPick();
   // Tapping another side's row makes it the active side (re-renders the sheet around it).
   document.querySelectorAll('#sheetBody .srow.tap').forEach(el=>{
@@ -2718,21 +2763,7 @@ async function onAlertTap(spot, btn){
   try{
     const perm=await Notification.requestPermission();
     if(perm!=='granted'){ track('permission_denied'); toast('Allow notifications to get move-your-car alerts.'); throw new Error('permission-'+perm); }
-    const reg=await navigator.serviceWorker.ready;
-    const appKey=urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
-    let sub=await reg.pushManager.getSubscription();
-    if(sub){
-      // Self-heal if this endpoint was minted for a different VAPID key (e.g. rotated). Only act when
-      // the existing key is exposed and provably differs — otherwise keep the subscription as-is.
-      const cur=sub.options&&sub.options.applicationServerKey?new Uint8Array(sub.options.applicationServerKey):null;
-      if(cur&&(cur.length!==appKey.length||!cur.every((b,i)=>b===appKey[i]))){
-        try{await sub.unsubscribe();}catch(_){}
-        sub=null;
-      }
-    }
-    if(!sub){
-      sub=await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:appKey});
-    }
+    const sub=await pushSubscription();
     const res=await fetch('/api/save-subscription',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
@@ -2753,6 +2784,25 @@ async function onAlertTap(spot, btn){
   }
 }
 
+// This browser's push subscription (permission already granted), made on first use: a sweep alert's first tap, a timer's start.
+async function pushSubscription(){
+  const reg=await navigator.serviceWorker.ready;
+  const appKey=urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
+  let sub=await reg.pushManager.getSubscription();
+  if(sub){
+    // Self-heal if this endpoint was minted for a different VAPID key (e.g. rotated). Only act when
+    // the existing key is exposed and provably differs — otherwise keep the subscription as-is.
+    const cur=sub.options&&sub.options.applicationServerKey?new Uint8Array(sub.options.applicationServerKey):null;
+    if(cur&&(cur.length!==appKey.length||!cur.every((b,i)=>b===appKey[i]))){
+      try{await sub.unsubscribe();}catch(_){}
+      sub=null;
+    }
+  }
+  if(!sub){
+    sub=await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:appKey});
+  }
+  return sub;
+}
 // The curb side a Turn off names, so the server disarms that one watch and leaves the device's others on.
 const sideOf=s=>({cnn:String(s.cnn||''),sideKey:String(s.sideKey||''),corridor:s.corridor||'',limits:s.limits||'',blockside:s.blockside||'',...(s.city?{city:s.city}:{})});
 // "✓ Alerts on" → Turn off: disarms this side's watch on the server (web: DELETE proven by the
@@ -3045,7 +3095,7 @@ function renderAlertsPanel(){
   document.getElementById('apKicker').textContent=app?'On this iPhone':'On this device';
   const seg=(k,cur,opts,lbl)=>`<div class="acfg-row" data-k="${k}"><span class="acfg-lbl">${lbl}</span><div class="seg" role="group" aria-label="Alert ${lbl.toLowerCase()}">`
     +Object.entries(opts).map(([v,[t]])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}">${t}</button>`).join('')+'</div></div>';
-  let h=apStatus(app,list.length)
+  let h=apStatus(app,list.length)+apTimer()
     +`<div class="ap-sec"><span>Your curbs</span><span>${list.length} of ${MAX_ALERTS}</span></div>`
     +(list.length?`<div class="ap-list">${list.map(a=>apRow(a,level)).join('')}</div>`
       :`<div class="ap-empty"><b>No alerts on yet.</b> Tap the curb where you parked, then <b>Sweep alerts</b>. You can have alerts on for up to ${MAX_ALERTS} curbs.</div>`)
@@ -3096,6 +3146,7 @@ function renderAlertsPanel(){
     const x=liveAlerts().map(a=>AP.sides[alertId(a)]).find(x=>x&&x.spot);
     sendTestPush({...(x?x.spot:{}),level:getAlertLevel(),voice:getAlertVoice()},e.currentTarget);
   };
+  apTimerWire();
   const all=document.getElementById('apAllOff'); if(all)all.onclick=()=>{AP.confirmAll=true;renderAlertsPanel();document.getElementById('apAllNo').focus();};
   const yes=document.getElementById('apAllYes'); if(yes)yes.onclick=turnOffAllAlerts;
   const no=document.getElementById('apAllNo'); if(no)no.onclick=()=>{AP.confirmAll=false;renderAlertsPanel();const b=document.getElementById('apAllOff');if(b)b.focus();};
@@ -3227,6 +3278,168 @@ document.getElementById('imAlerts').onclick=openAlertsPanel;
 document.getElementById('apClose').onclick=closeAlertsPanel;
 document.getElementById('alertsPanel').addEventListener('click',e=>{ if(e.target.id==='alertsPanel')closeAlertsPanel(); });
 
+/* ---------- the parking timer (owner pick 2026-12-01, Option B of curb-research-2026-11-30/meter-timer.md) ---------- */
+// "Start a timer": 30 min, 1 hr, 2 hr, 4 hr or "Paid until __:__", and one push before it ends, worded with the end time (lib/
+// notify-core.js timerDue: 13 to 5 minutes before with the cron). On the server it is a watch of its own (api/_store.js saveTimer,
+// one per device in its own slot: never a sweep alert's place, never one of the 5), saved the way an alert is: the iPhone app's
+// bridge, which forwards the spot untouched (1.0.8 included), or this browser's push subscription (the Android app is a TWA).
+// Never started on its own: permit holders and paid sessions differ. In San Francisco the curb's rule sits on top
+// (data/curb-limits.json via lib/curb-timer.js, its ⓘ the week and the source) and a first chip offers the earliest hard stop:
+// now + the limit, the end of the meter's hours, the next sweep or tow-away window. The car's side, or the side a timer runs
+// on, shows it in the peek; any other side behind "Parking timer" lower down. One timer per device: localStorage curbTimer.
+const TMR={sheet:null,busy:false,paid:false};
+const TIMER_CHIPS=[30,60,120,240];
+let LIMITS=null, limitsLoad=null;
+function loadLimits(){
+  if(CITY!=='sf')return null;  // every other city: the plain timer
+  return limitsLoad||(limitsLoad=(async()=>{try{const r=await fetch('data/curb-limits.json'); if(r.ok)LIMITS=await r.json();}catch(_){} syncTimer();})());
+}
+// the running timer, or null (an ended one is forgotten here: the server frees its slot on the next tick)
+function savedTimer(){try{
+  const t=JSON.parse(localStorage.getItem('curbTimer')||'null');
+  if(t&&t.endsISO&&Date.parse(t.endsISO)>Date.now())return t;
+  if(t)localStorage.removeItem('curbTimer');
+  return null;
+}catch(_){return null;}}
+function keepTimer(t){try{if(t)localStorage.setItem('curbTimer',JSON.stringify(t));else localStorage.removeItem('curbTimer');}catch(_){}}
+const timerHere=(t,s)=>!!t&&!!s&&String(t.cnn)===s.cnn&&String(t.sideKey||'')===s.key&&(t.city||'sf')===CITY;
+const timerSide=s=>({cnn:s.cnn,sideKey:s.key,corridor:s.corridor,limits:s.limits,blockside:s.blockside});
+const nbspLast=s=>String(s).replace(/ (\S+)$/,'\u00a0$1');  // no widows
+// Start, extend or stop on the server, as an alert saves: the app's bridge, else this browser's push subscription.
+// → 'ok' | 'denied' | 'install' (iPhone Safari: alerts need the app or the Home Screen) | 'unsupported' | 'blocked' | 'fail:<why>'
+async function timerSend(spot){
+  if(window.__curbNativePush){const r=await nativePush(spot);return r.ok?'ok':nativeDenied(r.message)?'denied':'fail:'+r.message;}
+  const post=sub=>fetch('/api/save-subscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON(),spot})})
+    .then(res=>res.ok?'ok':'fail:HTTP '+res.status);
+  if(spot.stop){  // no subscription here: nothing on the server to stop
+    if(!pushSupported())return 'ok';
+    return webQueue(async()=>{const sub=await(await navigator.serviceWorker.ready).pushManager.getSubscription();return sub?post(sub):'ok';})
+      .catch(e=>'fail:'+((e&&e.message)||e));
+  }
+  if(isIOS()&&!isStandalone())return 'install';
+  if(!pushSupported())return 'unsupported';
+  if(Notification.permission==='denied')return 'blocked';
+  try{
+    if(await Notification.requestPermission()!=='granted')return 'denied';
+    const sub=await pushSubscription();
+    return await webQueue(()=>post(sub));
+  }catch(e){return 'fail:'+((e&&e.message)||e);}
+}
+function timerFail(r){
+  if(r==='install'){track('ios_install_gate');showIosHint();return;}
+  if(r==='unsupported')return toast("This browser can't show alerts, so it can't ping you when time's almost up.");
+  if(r==='blocked')return toast('Notifications are blocked. Allow them for curb.guide in your browser settings, then try again.');
+  if(r==='denied')return toast(window.__curbNativePush?"Allow notifications for CURB in Settings to get the timer's ping.":"Allow notifications to get the timer's ping.");
+  toast("Couldn't save the timer, try again."); curbReport('push-save-failed','timer '+(window.__curbNativePush?'ios ':'web ')+r);
+}
+// Start a timer on `side` ending at `end` (ms), or move a running one there (+30 min, another curb: one per device)
+async function setTimer(side,end,how){
+  if(TMR.busy)return;
+  const spot={kind:'timer',endsISO:new Date(end).toISOString(),...how,...sideOf({...(CITY!=='sf'?{city:CITY}:{}),...side})};
+  const was=savedTimer(); TMR.busy=true; syncTimer();
+  const r=await timerSend(spot);
+  TMR.busy=false;
+  if(r==='ok'){const same=!!was&&String(was.cnn)===spot.cnn&&String(was.sideKey||'')===spot.sideKey;
+    keepTimer({...spot,startedAt:Date.now()});TMR.paid=false;track(same?'timer_extend':was?'timer_move':'timer_start');
+    toast(nbspLast((same?'Timer extended: ':was?'Timer moved here: ':'Timer set: ')+'ends '+curbTimer.at(end)+". We'll ping you about 10 minutes before."));}
+  else timerFail(r);
+  syncTimer(); renderAlertsPanel();
+}
+async function stopTimer(){
+  if(TMR.busy||!savedTimer())return;
+  TMR.busy=true; syncTimer();
+  const r=await timerSend({kind:'timer',stop:true});
+  TMR.busy=false;
+  // off in iPhone Settings: no ping can arrive anyway, so it is as good as stopped
+  if(r==='ok'||r==='denied'){keepTimer(null);track('timer_stop');toast('Timer stopped.');}
+  else{toast("Couldn't stop the timer, try again.");curbReport('push-off-failed','timer '+(window.__curbNativePush?'ios ':'web ')+r);}
+  syncTimer(); renderAlertsPanel();
+}
+// "Paid until 15:40" → that time today in the city, else tomorrow (a meter paid past midnight); null when unreadable
+function paidEnd(v,now){
+  const m=/^(\d{1,2}):(\d{2})$/.exec(v||''); if(!m)return null;
+  const p=sfParts(new Date(now)), at=k=>{const d=new Date(Date.UTC(p.y,p.mo-1,p.da+k));return +sfWallToInstant(d.getUTCFullYear(),d.getUTCMonth()+1,d.getUTCDate(),+m[1],+m[2]);};
+  const e=at(0); return e>now+6e4?e:at(1);
+}
+const hhmm=t=>{const p=sfParts(new Date(t));return String(p.h).padStart(2,'0')+':'+String(p.mi).padStart(2,'0');};
+function timerHtml(s,t,now){
+  const x=CITY==='sf'&&LIMITS?curbTimer.sideRules(LIMITS,s.cnn,s.lr):[], line=x.length?curbTimer.ruleLine(x[0],now,x):null;
+  const busy=TMR.busy?' disabled':'', made=LIMITS&&LIMITS._meta&&Date.parse(LIMITS._meta.generated);
+  let h='';
+  if(line)h+=`<div class="tmrrule"><button type="button" class="tmrline" id="tmrInfo" aria-expanded="false" aria-controls="tmrDet"><span class="tmrx">${esc(nbspLast(line))}</span>`
+    +`<span class="srh">. Details and source</span><span class="towi" aria-hidden="true">${TOW_INFO}</span></button>`
+    +`<div class="tmrdet" id="tmrDet" hidden><ul>${x.flatMap(curbTimer.ruleDetail).map(l=>`<li>${esc(nbspLast(l)).replace(/Tow-away/,'<span class="nw">Tow-away</span>')}</li>`).join('')}</ul>`
+    +`<p class="tsrc">Source: SFMTA via DataSF (the Digital Curb, parking meters and their schedules)${made?', '+new Date(made).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Los_Angeles'}):''}. Holidays and temporary signs aren't in it, and new signs take 2 to 4 weeks to&nbsp;show.</p>`
+    +`<p class="tsign">The posted sign wins.</p></div></div>`;
+  if(timerHere(t,s)){
+    const end=Date.parse(t.endsISO), ms=end-now;
+    return `<div class="tmr">${h}<div class="tmrhd"><span class="tmrk">Timer${t.mins?' · '+curbTimer.lengthWords(t.mins):t.paid?' · paid until':''}</span></div>`
+      +`<div class="tmrrun"><b>Ends ${curbTimer.at(end,now)}</b><span class="tmrleft${ms<15*6e4?' soon':''}" id="tmrLeft">in ${curbTimer.left(ms)}</span></div>`
+      +`<div class="tmrnote">We'll ping you about 10 minutes before it&nbsp;ends.</div>`
+      +`<div class="tmracts"><button type="button" class="btn alt" id="tmrMore"${busy}>+30 min</button><button type="button" class="btn alt" id="tmrStop"${busy}>Stop</button></div></div>`;
+  }
+  const stop=CITY==='sf'&&LIMITS?curbTimer.hardStop(x,now,s.sweep):null;
+  const meterEnd=stop&&/^meter/.test(stop.why)?stop.at:null;
+  return `<div class="tmr">${h}<div class="tmrhd"><span class="tmrk">Start a timer</span><span class="tmrsub">We'll ping you about 10 minutes before it&nbsp;ends</span></div>`
+    +`<div class="tmrchips" role="group" aria-label="Timer">`
+    +(stop?`<button type="button" class="tchip sug" data-end="${stop.at}"${stop.mins?` data-min="${stop.mins}"`:''}${busy}>Until ${curbTimer.at(stop.at,now)}<small>${esc(stop.why)}</small></button>`:'')
+    +TIMER_CHIPS.map(m=>`<button type="button" class="tchip" data-min="${m}"${busy}>${curbTimer.lengthWords(m)}</button>`).join('')
+    +`<button type="button" class="tchip" id="tmrPaidBtn" aria-expanded="${TMR.paid}" aria-controls="tmrPaid"${busy}>Paid until</button></div>`
+    +`<div class="tmrpaid" id="tmrPaid"${TMR.paid?'':' hidden'}><label>Paid until <input type="time" id="tmrTime" value="${hhmm(meterEnd||Math.ceil((now+36e5)/3e5)*3e5)}"></label>`
+    +`<button type="button" class="btn" id="tmrPaidGo"${busy}>Start</button></div>`
+    +(t?`<div class="tmrnote">${esc(nbspLast('Starting one here replaces your timer on '+(t.corridor||'another block')+', which ends '+curbTimer.at(Date.parse(t.endsISO),now)+'.'))}</div>`:'')+`</div>`;
+}
+// Draw the timer for the open sheet: in the peek on the car's side or the timer's, else behind "Parking timer" lower down
+function syncTimer(){
+  const peek=document.getElementById('timerSlot'), low=document.getElementById('timerLow'), lowBody=document.getElementById('timerLowBody');
+  if(!peek||!low||!lowBody)return;
+  const s=TMR.sheet, t=savedTimer();
+  if(!s){peek.innerHTML='';low.hidden=true;return;}
+  if(CITY==='sf'&&!LIMITS)loadLimits();
+  const inPeek=timerHere(t,s)||!!(CAR.at&&CAR.at.cnn===s.cnn&&CAR.at.key===s.key);
+  const info=!!document.querySelector('#tmrInfo[aria-expanded="true"]'), html=timerHtml(s,t,Date.now());
+  peek.innerHTML=inPeek?html:''; lowBody.innerHTML=inPeek?'':html; low.hidden=inPeek;
+  if(info){const b=document.getElementById('tmrInfo');if(b){b.setAttribute('aria-expanded','true');document.getElementById('tmrDet').hidden=false;}}
+}
+document.getElementById('sheetBody').addEventListener('click',e=>{
+  const b=e.target.closest('.tmr button'); if(!b||b.disabled)return;
+  const s=TMR.sheet, now=Date.now();
+  if(b.id==='tmrInfo'){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));document.getElementById('tmrDet').hidden=!open;return;}
+  if(b.id==='tmrPaidBtn'){TMR.paid=!TMR.paid;b.setAttribute('aria-expanded',String(TMR.paid));document.getElementById('tmrPaid').hidden=!TMR.paid;if(TMR.paid)document.getElementById('tmrTime').focus();return;}
+  if(b.id==='tmrStop')return stopTimer();
+  if(b.id==='tmrMore'){const t=savedTimer();if(!t)return syncTimer();return setTimer(t,Date.parse(t.endsISO)+18e5,t.paid?{paid:true}:t.mins?{mins:t.mins+30}:{});}
+  if(!s)return;
+  if(b.id==='tmrPaidGo'){const end=paidEnd(document.getElementById('tmrTime').value,now);return end?setTimer(timerSide(s),end,{paid:true}):toast('Pick the time your meter runs out.');}
+  if(b.dataset.end)return setTimer(timerSide(s),+b.dataset.end,b.dataset.min?{mins:+b.dataset.min}:{});
+  if(b.dataset.min)return setTimer(timerSide(s),now+b.dataset.min*6e4,{mins:+b.dataset.min});
+});
+// the countdown; an ended timer goes back to "Start a timer"
+setInterval(()=>{
+  const t=savedTimer(), el=document.getElementById('tmrLeft');
+  if(!t){if(el||document.getElementById('tmrStop'))syncTimer();if(document.getElementById('apTmrStop'))renderAlertsPanel();return;}
+  if(el){const ms=Date.parse(t.endsISO)-Date.now();el.textContent='in '+curbTimer.left(ms);el.classList.toggle('soon',ms<15*6e4);}
+},30e3);
+// The Sweep alerts panel's timer row (renderAlertsPanel)
+function apTimer(){
+  const t=savedTimer(); if(!t)return '';
+  const end=Date.parse(t.endsISO), away=(t.city||'sf')!==CITY;
+  return `<div class="ap-sec"><span>Timer</span></div><div class="ap-row ap-tmr"><div class="ap-nm">⏱ ${esc(alertLabel(t,[t]))}</div>`
+    +(t.limits?`<div class="ap-lim">${esc(fmtLimits(t.limits))}</div>`:'')
+    +`<div class="ap-next"><b>Ends ${esc(curbTimer.at(end))}</b> · in ${esc(curbTimer.left(end-Date.now()))}</div>`
+    +`<div class="ap-ping">${ICONS.bell}<span>Pings you about 10 minutes before it&nbsp;ends</span></div>`
+    +`<div class="ap-acts"><button class="btn alt" type="button" id="apTmrShow">${away?'Open the '+esc(cityLabel(t.city))+' map':'Show on map'}</button>`
+    +`<button class="btn alt ap-x" type="button" id="apTmrStop"${TMR.busy?' disabled':''}>Stop</button></div></div>`;
+}
+function apTimerWire(){
+  const show=document.getElementById('apTmrShow'), stop=document.getElementById('apTmrStop'), t=savedTimer();
+  if(show&&t)show.onclick=()=>{
+    closeAlertsPanel();
+    if((t.city||'sf')!==CITY){location.href=(CITY_PAGE[t.city]||'/'+t.city)+'?b='+encodeURIComponent(t.cnn)+'&side='+encodeURIComponent(t.sideKey||'');return;}
+    userPicked(); showEveryCurb(); openCurb(t.cnn,t.sideKey||t.blockside||'');
+  };
+  if(stop)stop.onclick=stopTimer;
+}
+
 /* ---------- the little car: where you parked (owner, 2026-10-30) ---------- */
 // One car on the map: the spot a "Share where I parked" link names (carLink, for that visit only), else the car the
 // app's auto-park saved (AP.park.car, SF's map). Both name a block and its side, never the exact spot, so the car sits
@@ -3341,6 +3554,7 @@ function syncCarPick(){
   const el=document.getElementById('carPick'); if(!el)return;
   el.hidden=!(CAR.at&&el.dataset.cnn===CAR.at.cnn&&el.dataset.key===CAR.at.key);  // CAR.at is set only with a car on the map
   const k=carStyle(); el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===k)));
+  syncTimer();  // the timer sits in the peek on the car's side
 }
 // the car seen from above, nose up, turned by deg
 const carTop=(deg,k)=>`<svg viewBox="0 0 18 34" style="--deg:${deg}deg" aria-hidden="true" stroke="var(--ink)" stroke-width="1.4" stroke-linejoin="round">${CAR_WHEELS+CAR_STYLES[k][1]}</svg>`;

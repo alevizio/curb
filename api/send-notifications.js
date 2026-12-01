@@ -22,7 +22,7 @@ import { readFileSync } from 'node:fs';
 import {
   loadAllSubs, deleteSub, markNotified, advanceSpot, storeReady,
   loadAllIosSubs, deleteIosSub, markIosNotified, advanceIosSpot, claimSlot, releaseSlot, scrubOffSides,
-  saveRunStatus, loadRunStatus, loadDelivery,
+  saveRunStatus, loadRunStatus, loadDelivery, freeTimer, freeIosTimer,
 } from './_store.js';
 import { recomputeSpot, withHolidayRules, watchAgeOf } from './_schedule.js';
 import { cityOf } from '../lib/cities.js';
@@ -105,12 +105,13 @@ export function judgeDelivery(prev, run) {
 // A sweep push opens the MAP on that side instead (San Francisco's /?b=, the link every other city's block already is), with
 // the sweep as `sw` (epoch seconds): the page shows "I moved my car" there (the tap fallback where a push shows no
 // buttons). Its side is the blockside, else the side key (L / R on the ~255 SF blocks without one), letters only.
+// A timer's push opens the map on its side too (no sweep), where the sheet shows the timer with Stop and +30 min.
 const deepLink = (spot, sweep) => {
   if (!spot || !spot.cnn) return cityOf(spot).home;
   const side = (s) => (/^[A-Za-z]{1,12}$/.test(s || '') ? s : '');
-  if (!sweep) return cityOf(spot).blockLink(spot.cnn, side(spot.blockside));
+  if (!sweep && spot.kind !== 'timer') return cityOf(spot).blockLink(spot.cnn, side(spot.blockside));
   const s = side(spot.blockside) || side(spot.sideKey);
-  return `${cityOf(spot).home}?b=${spot.cnn}${s ? '&side=' + s : ''}&sw=${Math.floor(Date.parse(sweep) / 1000)}`;
+  return `${cityOf(spot).home}?b=${spot.cnn}${s ? '&side=' + s : ''}${sweep ? '&sw=' + Math.floor(Date.parse(sweep) / 1000) : ''}`;
 };
 
 // What "I moved my car" needs, in a sweep push's payload (both transports): the sweep it is about, the side as Turn off
@@ -130,6 +131,9 @@ const movedData = (spot, car) => ({
 // skipped and logged, never the end of the run for every watch after it. null when skipped.
 function planWatch(spot, notified, savedAt, now) {
   try {
+    // The parking timer (api/_store.js saveTimer): its one push (lib/notify-core.js timerDue, through dueAlert), no re-arm,
+    // and once it has ended its slot is freed (`free`).
+    if (spot.kind === 'timer') return Date.parse(spot.endsISO) <= now ? { free: true } : { due: dueAlert(spot, notified, now) };
     // A watch from before the holiday model gets its side's Holiday rules here, every run (an old page's re-save
     // drops them again); they are stored only by an advance.
     const watch = withHolidayRules(spot, holidayRowsOf);
@@ -156,8 +160,9 @@ function planWatch(spot, notified, savedAt, now) {
 // once; and a device whose send failed this run skips its other watches until the next tick, so a dead or
 // stalled push service costs one failure and one timeout per device, never one per watch.
 // Watch n's pushes carry `<tag>-<n>` (web tag and APNs collapse id): with one shared tag, both sides' eve
-// pushes at 8 PM would collapse into one notification. Watch 0 keeps the tag it always had.
-const tagFor = (tag, slot) => (slot ? `${tag}-${slot}` : tag);
+// pushes at 8 PM would collapse into one notification. Watch 0 keeps the tag it always had, and so does the timer (slot 't',
+// one per device, its own tag).
+const tagFor = (tag, slot) => (typeof slot === 'number' && slot ? `${tag}-${slot}` : tag);
 
 // The QStash JWT's `sub` claim is the schedule's destination URL; the schedule must target exactly this
 // (no query string), so a signed request can never reach ?test / ?status.
@@ -299,8 +304,10 @@ export default async function handler(req, res) {
 
   try {
     const now = Date.now();
-    let sent = 0, pruned = 0, rearmed = 0, skipped = 0;
-    let iosSent = 0, iosPruned = 0, iosRearmed = 0, iosSkipped = 0;
+    let sent = 0, pruned = 0, rearmed = 0, skipped = 0, freed = 0;
+    let iosSent = 0, iosPruned = 0, iosRearmed = 0, iosSkipped = 0, iosFreed = 0;
+    // a sweep watch has its sweep, a timer its end (api/_spot.js sanitizeTimer); a turned-off watch has no spot
+    const live = (spot) => Boolean(spot && (spot.nextSweepISO || spot.kind === 'timer'));
     // Delivery health: failures by status per channel, and each device's outcome (see judgeDelivery).
     const webFailures = {}, iosFailures = {}, webOut = [], iosOut = [];
     const failedOn = (map, out, id, why) => { map[why] = (map[why] || 0) + 1; out.push({ id: deviceId(id), ok: false, why }); };
@@ -309,9 +316,10 @@ export default async function handler(req, res) {
     const subs = await loadAllSubs();
     const webGone = new Set(), webDown = new Set();
     for (const { field, slot, endpoint, subscription, spot, notified, savedAt, car } of subs) {
-      if (!spot || !spot.nextSweepISO || webGone.has(endpoint)) continue;
+      if (!live(spot) || webGone.has(endpoint)) continue;
       const plan = planWatch(spot, notified, savedAt, now);
       if (!plan) { skipped++; continue; }
+      if (plan.free) { if (await freeTimer(field, spot)) freed++; continue; }
       // The re-arm is skipped when the user turned the watch off or re-saved it since the snapshot (advanceSpot
       // re-reads it and compares with the stored `spot`, never the holiday-filled watch).
       if (plan.advanced) { if (await advanceSpot(field, plan.advanced, spot)) rearmed++; continue; }
@@ -362,9 +370,10 @@ export default async function handler(req, res) {
       const isBadToken = (s, r) => s === 410 || (s === 400 && /BadDeviceToken|Unregistered/i.test(r));
       try {
         for (const { field, slot, token, spot, notified, savedAt, car } of iosSubs) {
-          if (!spot || !spot.nextSweepISO || iosGone.has(token)) continue;
+          if (!live(spot) || iosGone.has(token)) continue;
           const plan = planWatch(spot, notified, savedAt, now);
           if (!plan) { iosSkipped++; continue; }
+          if (plan.free) { if (await freeIosTimer(field, spot)) iosFreed++; continue; }
           if (plan.advanced) { if (await advanceIosSpot(field, plan.advanced, spot)) iosRearmed++; continue; }
           const due = plan.due;
           if (!due || iosDown.has(token)) continue;
@@ -431,7 +440,7 @@ export default async function handler(req, res) {
     };
     // checked = devices (alerts off included, as before); watches = armed watches across them
     const count = (list, dev) => ({ checked: new Set(list.map((x) => x[dev])).size, watches: list.filter((x) => x.spot).length });
-    await finish(200, { ok: true, web: { ...count(subs, 'endpoint'), ...tally(sent, pruned, webFailures), rearmed, ...(skipped ? { skipped } : {}), ...(scrubbed.web ? { scrubbed: scrubbed.web } : {}) }, ios: { configured: iosConfigured, ...count(iosSubs, 'token'), ...tally(iosSent, iosPruned, iosFailures), rearmed: iosRearmed, ...(iosSkipped ? { skipped: iosSkipped } : {}), ...(scrubbed.ios ? { scrubbed: scrubbed.ios } : {}), ...(iosError ? { error: iosError } : {}) } },
+    await finish(200, { ok: true, web: { ...count(subs, 'endpoint'), ...tally(sent, pruned, webFailures), rearmed, ...(skipped ? { skipped } : {}), ...(freed ? { freed } : {}), ...(scrubbed.web ? { scrubbed: scrubbed.web } : {}) }, ios: { configured: iosConfigured, ...count(iosSubs, 'token'), ...tally(iosSent, iosPruned, iosFailures), rearmed: iosRearmed, ...(iosSkipped ? { skipped: iosSkipped } : {}), ...(iosFreed ? { freed: iosFreed } : {}), ...(scrubbed.ios ? { scrubbed: scrubbed.ios } : {}), ...(iosError ? { error: iosError } : {}) } },
       undefined, { web: webOut, ios: iosOut, iosError, iosUnconfigured: iosConfigured ? 0 : iosSubs.filter((t) => t.spot).length });
   } catch (e) {
     console.error('send-notifications failed:', e);

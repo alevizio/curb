@@ -7,11 +7,15 @@
 // side `spot` names, or every watch of the subscription when it names none (a page from before multi-watch).
 // POST { subscription, spot: { moved: true, sweep, undo?, <side> } }: "I moved my car" (api/_moved.js), that sweep of
 // the watch on that side goes quiet, proven like DELETE (a save itself needs no proof, a mute does).
-import { saveSub, ensureOwnerProof, storeReady, disarmSub, claimSlot, hasSub, muteSub, MAX_WATCHES } from './_store.js';
+// POST { subscription, spot: { kind: 'timer', endsISO, mins | paid, <side> } }: start or extend the parking timer (its own slot,
+// api/_store.js saveTimer: never a sweep watch's place, never the 5 limit); spot { kind: 'timer', stop: true }: stop it,
+// proven like DELETE.
+import { saveSub, ensureOwnerProof, storeReady, disarmSub, claimSlot, hasSub, muteSub, saveTimer, stopTimer, MAX_WATCHES } from './_store.js';
 // Spot/rule sanitizers live in a shared module (also used by save-ios-subscription) so web push and
 // native APNs validate the forever-watch rule identically.
-import { sanitizeSpot, sanitizeSide } from './_spot.js';
+import { sanitizeSpot, sanitizeSide, sanitizeTimer } from './_spot.js';
 import { movedRequest, movedAnswer, movedSlot, MOVED_MS } from './_moved.js';
+import { bookTimer } from './_timer.js';
 
 // Known browser push services. Endpoints are always https on one of these hosts.
 const PUSH_HOST = /(\.googleapis\.com|\.push\.services\.mozilla\.com|\.notify\.windows\.com|\.push\.apple\.com)$/i;
@@ -60,6 +64,25 @@ export default async function handler(req, res) {
       if (!(await claimSlot(movedSlot(subscription.endpoint, m.undo), MOVED_MS))) { res.status(429).json({ error: 'slow down' }); return; }
       const a = movedAnswer(await muteSub(subscription.endpoint, subscription.keys.auth, m.side, m.sweep, { undo: m.undo }));
       res.status(a.code).json(a.body);
+      return;
+    }
+    // the parking timer: checked before sanitizeSpot (which refuses it), so it never lands in a sweep watch's slot
+    if (spot && spot.kind === 'timer') {
+      if (!storeReady()) { res.status(503).json({ error: 'store not configured' }); return; }
+      if (spot.stop === true) {
+        const r = await stopTimer(subscription.endpoint, subscription.keys.auth);
+        if (r === 'forbidden') { res.status(403).json({ error: 'not your subscription' }); return; }
+        res.status(200).json({ ok: true, stopped: r === 'ok' });   // none stored: already gone, which is what Stop wants
+        return;
+      }
+      const t = sanitizeTimer(spot);
+      if (!t) { res.status(400).json({ error: 'invalid timer' }); return; }
+      if (!(await hasSub(subscription.endpoint)) && !(await claimSlot('webnew:' + clientIp(req), NEW_SUB_MS))) {
+        res.status(429).json({ error: 'slow down' }); return;
+      }
+      const exact = await bookTimer(t, subscription.endpoint);
+      await saveTimer(subscription, exact ? { ...t, exactISO: exact } : t);
+      res.status(200).json({ ok: true, stored: true, endsISO: t.endsISO, ...(exact ? { exact: true } : {}) });
       return;
     }
     const cleanSpot = sanitizeSpot(spot);

@@ -2,8 +2,10 @@
 #
 # Rebuilds the citywide overview, meter/loading zones, white (passenger/loading) curb
 # zones, the /tickets stats, the baked block schedules (data/schedules.json, which the
-# /b/ pages read instead of calling DataSF) and each block's ticket history (data/tickets.json:
-# the sheet's "When tickets land" strip, /b/ and the /n/ most-ticketed lists) from their live sources,
+# /b/ pages read instead of calling DataSF), each block's ticket history (data/tickets.json:
+# the sheet's "When tickets land" strip, /b/ and the /n/ most-ticketed lists) and the parking timer's curb rules
+# (data/curb-limits.json: time limits and meters per curb side, from SFMTA's Digital Curb and meter schedules)
+# from their live sources,
 # validates the shapes (scripts/validate-data.mjs — fails loudly if a Socrata/ArcGIS
 # source changed), and commits only if something actually changed. The commit pushes
 # to main, which Vercel auto-deploys.
@@ -31,7 +33,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 50   # build:blocktickets alone streams ~1.2M grouped rows (10 to 15 min)
+    timeout-minutes: 60   # build:blocktickets alone streams ~1.2M grouped rows (10 to 15 min); build:curblimits ~100 MB more
     steps:
       # full history: the sitemaps date each page by its last commit (scripts/lastmod.mjs)
       - uses: actions/checkout@v7
@@ -60,6 +62,9 @@ jobs:
           npm run build:stats
           npm run build:schedules
           npm run build:blocktickets
+          # Monthly, with the rest: the Digital Curb itself lags the street by 2 to 4 weeks (SFMTA) and meter rates move a few
+          # times a year, so a weekly run would mostly commit the same rules. ~100 MB of downloads, one query at a time.
+          npm run build:curblimits
 
       - name: Validate shapes (fail loudly on source drift)
         id: validate

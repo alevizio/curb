@@ -12,7 +12,8 @@
 // so when notifications are off, iPhone Safari pointing at the app, and Android Chrome (only there, never in the
 // Android app) pointing at the Play beta. The little car: the app's auto-saved car on the map (on its side, a tap
 // opens it, Clear removes it, a park while the page slept shows on return), a "Share where I parked" link
-// (?car=1) putting the car on its side, and the sheet's Share where I parked / Share this block texts.
+// (?car=1) putting the car on its side, and the sheet's Share where I parked / Share this block texts. The parking timer on the
+// car's sheet (a save of its own kind) and its row in the panel, stopped from there.
 //
 //   npx -y serve . -l 3211 &   node scripts/check-alerts-panel.mjs http://localhost:3211 [--shots dir]
 // Needs puppeteer-core (like scripts/monitor/browser.mjs) and Chrome (CHROME_PATH or the default).
@@ -440,6 +441,23 @@ try {
   await sleep(100);
   const bs = await linked.evaluate(() => window.__shared);
   check('…Share this block still sends the block\'s rules and its /b/ link', !!bs && bs.url.endsWith('/b/7735000?side=West') && bs.text.startsWith('Kansas St (16th St to 17th St): sweeps '), JSON.stringify(bs));
+  // The parking timer (owner pick 2026-12-01, Option B): in the car's peek, one save of its own kind, listed in the panel above
+  // the curbs (whose rows and "N of 5" it never touches), stopped from there
+  check('the car\'s sheet offers a timer in its peek: 30 min, 1 hr, 2 hr, 4 hr, Paid until',
+    (await text(linked, '#timerSlot .tmrk')) === 'Start a timer' && (await texts(linked, '#timerSlot .tchip:not(.sug)')).join('|') === '30 min|1 hr|2 hr|4 hr|Paid until');
+  const t0 = linked.__posts.length;
+  await tap(linked, '#timerSlot .tchip[data-min="60"]');
+  await linked.waitForFunction(() => document.getElementById('tmrStop'), { timeout: 5000 }).catch(() => {});
+  const ts = linked.__posts.slice(t0).map((p) => p.body.spot);
+  check('1 hr: one save of kind timer for that side, no sweep in it', ts.length === 1 && ts[0].kind === 'timer' && ts[0].mins === 60 && ts[0].cnn === '7735000' && ts[0].sideKey === 'West' && !ts[0].nextSweepISO && !ts[0].multi, JSON.stringify(ts));
+  check('…it runs: "Ends <time>", the time left, +30 min and Stop', /^Ends \d{1,2}(:\d\d)? (AM|PM)$/.test(await text(linked, '.tmrrun b')) && /^in (1 hr|59 min)$/.test(await text(linked, '#tmrLeft')) && !!(await linked.$('#tmrMore')), await text(linked, '.tmrrun'));
+  await openPanel(linked);
+  check('the panel lists the timer above the curbs, "0 of 5" untouched', /^⏱ Kansas St, West side$/.test(await text(linked, '.ap-tmr .ap-nm')) && (await texts(linked, '.ap-sec span:last-child')).includes('0 of 5'), await text(linked, '#apBody'));
+  await tap(linked, '#apTmrStop');
+  await linked.waitForFunction(() => !document.getElementById('apTmrStop'), { timeout: 5000 }).catch(() => {});
+  const st = linked.__posts.at(-1).body.spot;
+  check('…Stop there: one stop request, the row goes, the sheet offers a timer again', st.kind === 'timer' && st.stop === true && !(await linked.$('.ap-tmr')) && (await text(linked, '#timerSlot .tmrk')) === 'Start a timer', JSON.stringify(st));
+  await closePanel(linked);
   await linked.close();
   const taxi = await openPage(false, ctl, { path: '/?b=7735000&side=West&car=h' });
   await taxi.waitForSelector('.car-pin', { timeout: 8000 }).catch(() => {});

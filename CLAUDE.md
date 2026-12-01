@@ -234,6 +234,24 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   which reads `was` from DataSF at that moment. A side the City doesn't list (`was` empty, `lr` its cnnrightleft) is built
   from the block's other side. After a rerun: the converter, then build:overview, build:schedules, build:hoodpages,
   build:blocksitemap.
+- scripts/build-curb-limits.mjs + data/curb-limits.json + lib/curb-timer.js — San Francisco's curb rules for the parking timer (owner pick
+  2026-12-01, Option B of curb-research-2026-11-30/meter-timer.md; the timer itself is in the push section below). `npm run build:curblimits`,
+  in the MONTHLY data-refresh (the Digital Curb lags the street by 2 to 4 weeks and rates move a few times a year, so weekly would mostly
+  commit the same file) and validate-data. Sources, data.sf.gov only, PDDL: wntw-x37e Digital Curb (unmetered time limits: General Parking,
+  not paid, under 72 hours; the Residential Permit policies on the same zone are the "except Area S"; every parking zone's length, for a
+  rule's share of its side), 8vzz-qzz9 meters (CNN, point, parity digit) and qq7v-hds4 meter policies (current paid hours, rate, limit, TOW
+  windows; OP and ALT are paid, PRE and FREE are not; grey and green caps only). Two Digital Curb bugs: `side_of_street` is only E or W, so
+  every zone and meter goes on a side BY GEOMETRY against the sweeping line (yhqp-riqs, which cnnrightleft is relative to: right of the way
+  it was digitized = R); paid zones say "4 minute" for 240, so meter limits come from qq7v-hds4 only. 1-Dec-2026: 97.2% of zones and 98.1%
+  of meters on swept blocks joined, parity agrees 99.8%, 5,258 blocks, 562 KB (86 KB gzipped), loaded on the first SF sheet. Format:
+  b[cnn][L|R] = [[rule, share %(, posts, posts on another schedule)]], largest share first; r[rule] = {k:'t', w:[[days mask, from min, to
+  min, limit min]], p:'S'} or {k:'m', w:[[mask, from, to, rate cents, limit min]], tw:[[mask, from, to]]}. lib/curb-timer.js words it for
+  the page and api/parked-ios.js: the strip ("2 hr limit here, 8 AM to 9 PM, except Area S", "on part of this side" under 50%, "Meter
+  $3.50/hr to 6 PM, 4 hr max", "Meter free now, paid from Wed 9 AM"), its ⓘ (the week, tow-away, other meters, the source, "The posted
+  sign wins"), the first chip's earliest hard stop (`hardStop`: now + the limit inside its window, the meter's max or the end of its paid
+  hours, when meters start, the next tow-away window, the side's next sweep; within a day) and the Parked line (`limitNow`). Not in the
+  data: holidays, temporary signs, re-parking rules. Unmetered tow-away windows aren't read (the Digital Curb's "No Parking" rows are mostly
+  sweeping, which CURB has better). Checks: scripts/build-curb-limits.test.mjs, lib/curb-timer.test.mjs.
 - api/block.js + sitemap-blocks.xml (scripts/build-block-sitemap.mjs, `npm run build:blocksitemap`) —
   /b/<cnn> server-rendered block share/landing pages, ~10.5k long-tail SEO pages. NO DataSF call at
   request time: they read `data/schedules.json` (scripts/build-schedules.mjs, `npm run build:schedules`,
@@ -845,8 +863,34 @@ about to send (as Turn off); a mute from a button reaches the panel's line only 
 sw.test.mjs, api/_store.test.mjs, api/_save-subscription.test.mjs, api/_send-notifications.test.mjs, lib/notify-core.test.mjs,
 ios/CURB/ReviewPrompt.test.mjs.
 
+The parking timer (owner pick 2026-12-01, Option B of curb-research-2026-11-30/meter-timer.md): "Start a timer" with 30 min, 1 hr,
+2 hr, 4 hr or "Paid until __:__", one push before it ends, worded with the end time ("⏱ Time's almost up" / "Your 2 hours on Guerrero St
+end at 3:40 PM.", "Your time on … ends at …" for Paid until: CURB never says what someone paid), every city. Never started on its own
+(permit holders and paid sessions differ). A watch of kind 'timer': `sanitizeTimer` (api/_spot.js: end ahead and within a day, `mins` or
+`paid`, the side as sanitizeSide clamps it; `sanitizeSpot` refuses kind 'timer', so it can never land in a sweep slot), its OWN slot per
+device `<endpoint>#t` / `<token>#t` (api/_store.js TIMER_SLOT; splitField returns slot 't'; `allSlots` has it, so deleteSub/deleteIosSub
+prune it with the device; hasSub/hasIosSub count it; readWatches/pickSlot never see it, so it never takes a sweep watch's place nor counts
+toward the 5, and muteSweep never touches it). Start and Extend are one save (saveTimer/saveIosTimer through claimField; the de-dupe map is
+kept, `notified.timer` names the end it fired for, so a new end gets its own push); Stop is POST spot {kind:'timer', stop:true} (web proven
+by keys.auth like DELETE; iOS by the token; a plain HDEL that wins any race, like Turn off). Both save endpoints branch on kind 'timer'
+before anything else; the iPhone app 1.0.8 forwards the spot untouched, the Android app is web push. dueAlert routes it to `timerDue`
+(lib/notify-core.js): due from TIMER_LEAD = 13 minutes before the end (Vercel Cron and QStash leave 7 and 8 minute gaps, so a tick always
+lands 13 to 5 minutes before) until 2 minutes before, tag `curb-timer` (no slot suffix, not `curb-sweep*`, so no rating ask), urgent
+(time sensitive), no eve, morning or tonight, no "I moved my car" button, no re-arm; its tap opens the map on its side (`/?b=&side=`).
+planWatch returns `{free}` once it has ended and the sender deletes it with a compare-and-delete (`freeTimer`: an Extend landing meanwhile
+keeps it); runs count `freed`. Exact timing (api/_timer.js, OFF by default): only when a QSTASH_TOKEN env var exists, a save books one
+QStash delayed message (empty body, deduplication id, one per device every 10 s) to the sender's own URL for the end minus 10 minutes; the
+timer stores that moment as `exactISO` and timerDue holds it until then, the cron being the fallback after. Such runs count as QStash
+runs in curb:cron. The page (index.html "the parking timer", localStorage `curbTimer`, one per device): in the peek under the buttons on
+the car's side (CAR.at) or the side a timer runs on, else behind "Parking timer" lower down; SF's strip and its ⓘ (data/curb-limits.json,
+loaded only when CITY is 'sf') and a first chip "Until 3:40 PM · 2 hr limit" with the earliest hard stop; running: "Ends 3:40 PM" with
+the time left, +30 min and Stop. The Sweep alerts panel lists a running timer above the curbs (Show on map, Stop). The Parked answer
+(api/parked-ios.js via api/_park.js `parkedLimitLine`) adds "2 hr limit here until 9 PM. Open CURB to start a timer." while an unmetered
+limit is in force ("here" only when both sides share it, else "on one side of this block"). Tests: api/_timer.test.mjs,
+lib/curb-timer.test.mjs, scripts/build-curb-limits.test.mjs.
+
 Setup to run live: see README "Push notifications". Env: VAPID_{PUBLIC,PRIVATE}_KEY,
-VAPID_SUBJECT, CRON_SECRET, QSTASH_{CURRENT,NEXT}_SIGNING_KEY, HC_PING_URL (optional),
+VAPID_SUBJECT, CRON_SECRET, QSTASH_{CURRENT,NEXT}_SIGNING_KEY, HC_PING_URL (optional), QSTASH_TOKEN (optional: the timer's exact push),
 KV_REST_API_URL/TOKEN (Upstash). Embedded VAPID *public* key
 lives in `index.html` (`const VAPID_PUBLIC_KEY`).
 
