@@ -29,6 +29,19 @@ export const spanText = (spans) => (spans || []).filter(Boolean).map((t) => {
 export const isSweepSign = (p) => (p.rules || []).some((r) => r && (r.activity === 'no parking' || r.activity === 'no stopping'))
   && (p.time_spans || []).some((t) => t && (t.weeks_of_month || t.months));
 
+// The Curbs API since 13-Nov-2026 (/v1) is street cleaning only. A zone's policies → 'sweeping' (a street cleaning window),
+// 'emergencyUse' (no parking in an emergency-use area, the snow emergency routes), 'noParking' (a no parking window with no
+// weeks or months, like "Wednesday 5 to 7 AM"), 'other' (any other sign: meters, permits or limits are back) or 'noPolicy'.
+export function apiCurbKind(policies) {
+  if (!policies.length) return 'noPolicy';
+  if (policies.some(isSweepSign)) return 'sweeping';
+  const rules = policies.flatMap((p) => (p.rules || []).filter(Boolean));
+  const plain = rules.length && rules.every((r) => r.activity === 'no parking' && !clean(r.user_classes).length && !clean(r.user_classes_except).length)
+    && policies.every((p) => !(p.rates || []).length);
+  if (!plain) return 'other';
+  return rules.some((r) => clean(r.purposes).includes('emergency_use')) ? 'emergencyUse' : 'noParking';
+}
+
 // "no parking except X": the curb is X's loading zone
 const LOADS = { commercial_vehicle: 'commercial', truck: 'commercial', bus: 'bus', rideshare: 'rideshare' };
 

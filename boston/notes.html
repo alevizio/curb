@@ -384,7 +384,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
 
   <section class="wrap">
     <div class="stats">
-      <div class="stat"><b>7,397</b><span>swept blocks on the map, 14,277 curb sides</span></div>
+      <div class="stat"><b>7,399</b><span>swept blocks on the map, 14,281 curb sides</span></div>
       <div class="stat"><b>96%</b><span>of the sweeping schedule placed on its streets: 3,599 of 3,758 rows</span></div>
       <div class="stat"><b>19,039</b><span>Curb Lab curb zones drawn on six map layers</span></div>
       <div class="stat"><b>5,063</b><span>curb sides that list the rules posted on them</span></div>
@@ -467,7 +467,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
         <h3>“If the right API shape for public maps becomes obvious, let us know.”</h3>
         <p>From building this, in order of impact:</p>
         <ul>
-          <li>Renew the certificate on <span class="mono">cds-curb-api.boston.gov</span>, which expired on July 28. Meanwhile the map uses the Cloud Run address that curb-atlas uses.</li>
+          <li>Keep meters, permits, loading zones and time limits in the <span class="mono">/v1</span> curbs. Since the November republish they carry street cleaning only, so CURB's Parking mode still reads the October sign snapshot.</li>
           <li>Publish a nightly citywide export of curb zones with their policies resolved, as GeoJSON or vector tiles, so a map loads one file instead of hundreds of queries.</li>
           <li>Publish the sweeping schedule with its route geometry, so nobody has to rebuild the join. 159 rows, 4%, still can't be placed on a street.</li>
           <li>Serve a summary of the rules in force on each curb side, which is what a sheet shows. Ours covers the whole city in 30 KB compressed.</li>
@@ -481,7 +481,7 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
     <div class="k">Map fixes</div>
     <h2>Before and after.</h2>
     <p class="lede">Every block's line was checked against the streets the basemap is drawn from, and every street name against the
-      City's street list. <b>7,140 of 7,410</b> lines sit within 4 m of their street. These are the
+      City's street list. <b>7,142 of 7,412</b> lines sit within 4 m of their street. These are the
       changes, each one recorded with a small map on <a href="/boston/fixes">the fixes page</a>.</p>
     <div class="change">
       <h3>Lines follow the streets</h3>

@@ -395,6 +395,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   Calgary and Winnipeg (previews, 2026-11-30) use the same declared view. Calgary emails, like Toronto: winter-watch.yml reads
   the status card on calgary.ca/snow and the newsroom RSS every 30 minutes, October to May, and emails when a snow route
   parking ban is declared or lifted (the card once per change, memory.card in the cache); the switch is flipped by hand.
+  Its downtown and business area routes close only 9 PM to 6 AM during a ban (owner pick 2026-12-01): their rule is
+  [-1, 21, 6, ...], and a declared rule whose hours differ from winter.start/end keeps them on the map, sheet, card, calendar and
+  push (lib/winter-ui.js `ownHours`; winter.span words the plate). Toronto's and Winnipeg's rules carry their city's window.
   Winnipeg switches itself: .github/workflows/winter-switch.yml (scripts/cities/winter-switch.mjs, `contents: write`) reads
   the City's Snow Parking Bans (mfzv-893p) every 30 minutes, November to April, and when `switchFromBans()` differs from
   data/winnipeg/winter.json, writes it, commits and pushes to main (never forced; one rebase on a race, else an email), and

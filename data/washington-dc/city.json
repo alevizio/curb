@@ -62,28 +62,28 @@
    "name": "Parking Zones (DDOT)",
    "url": "https://opendata.dc.gov/datasets/DCGIS::parking-zones",
    "license": "CC BY 4.0",
-   "fetched": "2026-10-18",
+   "fetched": "2026-12-01",
    "api": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_Parking_WebMercator/MapServer/156"
   },
   {
    "name": "Roadway Block (DDOT)",
    "url": "https://opendata.dc.gov/datasets/DCGIS::roadway-block",
    "license": "CC BY 4.0",
-   "fetched": "2026-10-18",
+   "fetched": "2026-12-01",
    "api": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Transportation_WebMercator/MapServer/163"
   },
   {
    "name": "Parking Violations Issued, 2026 (DPW, DDOT)",
    "url": "https://opendata.dc.gov/",
    "license": "CC BY 4.0",
-   "fetched": "2026-10-18",
+   "fetched": "2026-12-01",
    "api": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Violations_Parking_2026/MapServer"
   },
   {
    "name": "Neighborhood Names (Office of Planning)",
    "url": "https://opendata.dc.gov/",
    "license": "CC BY 4.0",
-   "fetched": "2026-10-18",
+   "fetched": "2026-12-01",
    "api": "https://maps2.dcgis.dc.gov/dcgis/rest/services/DCGIS_DATA/Administrative_Other_Boundaries_WebMercator/MapServer/18"
   }
  ]

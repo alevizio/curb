@@ -12,6 +12,15 @@
 //      from sign photos. It gives the paid, resident permit, accessible and loading curbs, and a check of
 //      its own sweeping signs against the schedule (report.json).
 //
+// The API moved on 13-Nov-2026: the old paths (/curbs/zones, /curbs/policies) answer 404, the API is now under /v1 on
+// cds-curb-api.boston.gov (certificate valid again), and it was republished with new zone ids and street cleaning only:
+// every policy is "no parking" (the sweeping windows, the overnight ones and the snow emergency routes). The meters,
+// resident permits, loading, accessible and time limit signs are gone from it. So the layers (curbs.json, rules.json) and
+// Parking mode (zones.json) keep reading the signs as the API served them on 16-Oct-2026, kept in the cache
+// (cds-zones.json, cds-policies.json; never fetched again, and the build stops without them), and the /v1 street
+// cleaning curbs (cds-v1-zones.json, cds-v1-policies.json, fetched again on --refresh) are checked against the schedule's
+// block sides (report.json curbsApi).
+//
 // Writes data/boston/segments.json (swept blocks + rules: the map, the sheet), data/boston/curbs.json (the
 // Curb Lab layers), data/boston/report.json (match and coverage numbers) and data/boston/fixes.json (every fix made to
 // the City's data on the way: street names, and blocks left off the map because the basemap has a pedestrian street or
@@ -22,7 +31,7 @@
 
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { clean, DOW3, isSweepSign, classifyPolicy } from './boston-curbs.mjs';
+import { clean, DOW3, isSweepSign, classifyPolicy, apiCurbKind } from './boston-curbs.mjs';
 import { buildZones } from './boston-zones.mjs';
 import { RENAME, titleCase as title, streetIndex, streetFit, classify, PARKING_LAYERS, shortcut } from './boston-fixes.mjs';
 
@@ -34,10 +43,13 @@ const log = (...a) => console.error('[boston]', ...a);
 
 const SCHEDULE = 'https://data.boston.gov/api/3/action/datastore_search?resource_id=9fdbdcad-67c8-4b23-b6ec-861e77d56227&limit=10000';
 const SAM = 'https://gisportal.boston.gov/arcgis/rest/services/SAM/Live_SAM_Address/FeatureServer/3/query';
-// The Curb Lab's API. cds-curb-api.boston.gov serves the same API, but its certificate expired on
-// 2026-07-28, so the build reads the Cloud Run address the City's own beta map (OETBoston/curb-atlas) uses.
-const CDS = 'https://smart-curb-api-726931983438.us-east4.run.app';
+// The City's Curbs API (OpenAPI at https://cds-curb-api.boston.gov/openapi.json). Until 13-Nov-2026 the build read the
+// Cloud Run address the City's beta map uses (smart-curb-api-726931983438.us-east4.run.app, the same API), while this
+// host's certificate was expired (28-Jul to 30-Oct-2026).
+const CDS = 'https://cds-curb-api.boston.gov/v1';
 const CITY_BBOX = 'min_lng=-71.20&min_lat=42.22&max_lng=-70.98&max_lat=42.40';
+// When the cached signs (cds-zones.json, cds-policies.json) were fetched, the API's last copy with every kind of sign.
+const SIGNS_FETCHED = '2026-10-16';
 
 async function getJSON(url, tries = 3) {
   for (let i = 1; ; i++) {
@@ -52,9 +64,9 @@ async function getJSON(url, tries = 3) {
   }
 }
 
-async function cached(name, fetcher) {
+async function cached(name, fetcher, refresh = REFRESH) {
   const f = CACHE + name;
-  if (!REFRESH && fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (!refresh && fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
   const v = await fetcher();
   fs.mkdirSync(CACHE, { recursive: true });
   fs.writeFileSync(f, JSON.stringify(v));
@@ -80,8 +92,26 @@ const sam = await cached('sam-segments.json', async () => {
   }
 });
 
-const cdsZones = await cached('cds-zones.json', async () => {
-  log('fetching Curb Lab zones…');
+// SAM's field names came in capitals until late 2026 and in lower case since (checked 2026-12-01: "segment_id", "st_name"):
+// the build reads them in capitals either way, and stops if the fields it needs are gone.
+const SAM_FIELDS = ['SEGMENT_ID', 'L_F_ADD', 'L_T_ADD', 'R_F_ADD', 'R_T_ADD', 'PRE_DIR', 'ST_NAME', 'ST_TYPE', 'SUF_DIR', 'NBHD_L', 'NBHD_R'];
+for (const f of sam) f.properties = Object.fromEntries(Object.entries(f.properties || {}).map(([k, v]) => [k.toUpperCase(), v]));
+if (!sam.length || !SAM_FIELDS.every((k) => k in sam[0].properties)) throw new Error(`SAM street segments changed shape: expected the fields ${SAM_FIELDS.join(', ')}`);
+
+// The Curb Lab's signs of 16-Oct-2026: the API no longer serves them, so they are read from the cache only.
+function signsSnapshot(name) {
+  const f = CACHE + name;
+  if (!fs.existsSync(f)) {
+    throw new Error(`${f} is missing: the Curb Lab's signs as the API served them on ${SIGNS_FETCHED} (the API has served street cleaning only `
+      + 'since 13-Nov-2026). Copy private/cache/boston/ from a Mac that built Boston before then; the layers and Parking mode need it.');
+  }
+  return JSON.parse(fs.readFileSync(f, 'utf8'));
+}
+const cdsZones = signsSnapshot('cds-zones.json'), cdsPolicies = signsSnapshot('cds-policies.json');
+
+// The API's street cleaning curbs (/v1, since 13-Nov-2026), for the check in report.json.
+const apiZones = await cached('cds-v1-zones.json', async () => {
+  log('fetching the Curbs API\'s zones…');
   const out = [];
   for (let off = 0; ; off += 10000) {
     const page = (await getJSON(`${CDS}/curbs/zones?${CITY_BBOX}&limit=10000&offset=${off}`)).data.zones;
@@ -89,15 +119,16 @@ const cdsZones = await cached('cds-zones.json', async () => {
     if (page.length < 10000) return out;
   }
 });
-
-const cdsPolicies = await cached('cds-policies.json', async () => {
-  log('fetching Curb Lab policies…');
-  const ids = [...new Set(cdsZones.flatMap((z) => z.curb_policy_ids || []).filter(Boolean))].sort();
-  const out = [];
-  for (let i = 0; i < ids.length; i += 150) out.push(...(await getJSON(`${CDS}/curbs/policies?ids=${ids.slice(i, i + 150).join(',')}`)).data.policies);
-  return out;
+const apiPolicies = await cached('cds-v1-policies.json', async () => {
+  log('fetching the Curbs API\'s policies…');
+  return (await getJSON(`${CDS}/curbs/policies`)).data.policies;
 });
-log(`${schedule.length} schedule rows, ${sam.length} street segments, ${cdsZones.length} curb zones, ${cdsPolicies.length} policies`);
+if (!apiZones.length || !apiZones.every((z) => z.curb_zone_id && Array.isArray(z.curb_policy_ids))
+  || !apiPolicies.length || !apiPolicies.every((p) => p.curb_policy_id && Array.isArray(p.rules))) {
+  throw new Error('the Curbs API changed shape: zones need curb_zone_id and curb_policy_ids, policies curb_policy_id and rules');
+}
+log(`${schedule.length} schedule rows, ${sam.length} street segments, ${cdsZones.length} curb zones and ${cdsPolicies.length} policies `
+  + `(signs of ${SIGNS_FETCHED}), ${apiZones.length} zones and ${apiPolicies.length} policies in the Curbs API now`);
 
 // ---------- 2. street names and the street graph ---------------------------------------------------
 
@@ -363,22 +394,41 @@ function nearestStreetName(g) {
   const hood = title(String(best.NBHD_L || best.NBHD_R || ''));
   return hood ? `${street} · ${hood}` : street;
 }
-const check = { signSides: 0, agree: 0, differ: 0, signOnly: 0, weeksAgree: 0, weeksOtherSide: 0 };
 // a sign span matches a rule on its weekday and start hour, and on its weeks when `weeks` and the sign has them
 const matches = (spans, rules, weeks) => !!rules && spans.some((t) => clean(t.days_of_week).some((d) => [...rules.values()].some((r) =>
   DOW3[r[0]] === d && r[1] === hourOf(t.time_of_day_start) && (!weeks || !t.weeks_of_month || t.weeks_of_month.every((n) => r[3] & (1 << (n - 1)))))));
-const signed = new Set();
-for (const z of signSweep) {
-  const hit = nearestSide(z.c); if (!hit) continue;
-  const k = hit.s.id + '|' + hit.side; if (signed.has(k)) continue;
-  signed.add(k); check.signSides++;
-  const sides = blocks.get(hit.s.id)?.sides, rules = sides?.get(hit.side);
-  if (!rules) { check.signOnly++; continue; }
-  matches(z.spans, rules, false) ? check.agree++ : check.differ++;
-  // Odd and even: the sign's weeks (1st & 3rd vs 2nd & 4th) on this side, or only on the other side of the street?
-  if (matches(z.spans, rules, true)) check.weeksAgree++;
-  else if (matches(z.spans, sides.get(flip(hit.side)), true)) check.weeksOtherSide++;
+// Each street cleaning curb ({c: line, spans}) → its block side, once a side: does the schedule agree there?
+function sweepCheck(list) {
+  const check = { signSides: 0, agree: 0, differ: 0, signOnly: 0, weeksAgree: 0, weeksOtherSide: 0 };
+  const signed = new Set();
+  for (const z of list) {
+    const hit = nearestSide(z.c); if (!hit) continue;
+    const k = hit.s.id + '|' + hit.side; if (signed.has(k)) continue;
+    signed.add(k); check.signSides++;
+    const sides = blocks.get(hit.s.id)?.sides, rules = sides?.get(hit.side);
+    if (!rules) { check.signOnly++; continue; }
+    matches(z.spans, rules, false) ? check.agree++ : check.differ++;
+    // Odd and even: the sign's weeks (1st & 3rd vs 2nd & 4th) on this side, or only on the other side of the street?
+    if (matches(z.spans, rules, true)) check.weeksAgree++;
+    else if (matches(z.spans, sides.get(flip(hit.side)), true)) check.weeksOtherSide++;
+  }
+  return check;
 }
+const check = sweepCheck(signSweep);
+// The same check with the Curbs API's street cleaning curbs (/v1). Its other curbs (apiCurbKind) are counted; any 'other'
+// means the API has other signs again.
+const apiPol = new Map(apiPolicies.map((p) => [p.curb_policy_id, p]));
+const apiSweep = [], apiKinds = { sweeping: 0, emergencyUse: 0, noParking: 0, other: 0, noPolicy: 0 };
+let apiPublished = 0;
+for (const z of apiZones) {
+  apiPublished = Math.max(apiPublished, +z.published_date || 0);
+  const ps = (z.curb_policy_ids || []).map((i) => apiPol.get(i)).filter(Boolean);
+  apiKinds[apiCurbKind(ps)]++;
+  const sw = ps.filter(isSweepSign);
+  if (sw.length && z.geometry?.type === 'LineString') apiSweep.push({ c: z.geometry.coordinates, spans: sw.flatMap((p) => p.time_spans || []).filter(Boolean) });
+}
+const apiCheck = sweepCheck(apiSweep);
+if (apiKinds.other) log(`the Curbs API has ${apiKinds.other} zones with other signs (meters, permits, limits?): read them, the layers still keep the ${SIGNS_FETCHED} signs`);
 
 // Every curb zone → the swept block side it sits on, so a tapped curb lists its posted rules without loading the
 // zones' geometry (curbs.json, for the map layers). rules.json: t = each distinct [layer, fields] once, s = side → t indexes.
@@ -395,11 +445,12 @@ for (const [k, list] of Object.entries(layers)) for (const { g, ...fields } of l
 
 // Each block's line against the streets the basemap is drawn from (OpenStreetMap, boston-fixes.mjs): a block along a
 // pedestrian street (Downtown Crossing) or mostly where the basemap has no street is left off the map, unless the Curb
-// Lab posts parking rules on it, which keeps it. Every decision goes to fixes.json.
+// Lab posts parking rules on it, which keeps it. Every decision goes to fixes.json. --refresh is for the City's data and
+// leaves these alone (basemap/boston.pmtiles is a local intermediate, often gone): delete the cache file after a basemap rebuild.
 const streets = await cached('basemap-streets.json', async () => {
   log('reading the basemap\'s streets from basemap/boston.pmtiles…');
   return (await import('./boston-basemap-streets.mjs')).basemapStreets(ROOT + 'basemap/boston.pmtiles');
-});
+}, false);
 const streetGrid = streetIndex(streets), blocksBefore = out.length, hidden = [], kept = [];
 let nearStreets = 0;
 const layersOn = (c) => [...new Set(['L', 'R'].flatMap((lr) => (sideRules[c + '|' + lr] || []).map((i) => ruleList[i][0])))];
@@ -433,8 +484,11 @@ const today = new Date().toISOString().slice(0, 10);
 const sources = [
   { name: 'Street Sweeping Schedules (Public Works)', url: 'https://data.boston.gov/dataset/street-sweeping-schedules', license: 'ODC PDDL', fetched: today },
   { name: 'Boston Street Segments (SAM)', url: 'https://data.boston.gov/dataset/boston-street-segments-sam-system', license: 'ODC PDDL', fetched: today },
-  { name: 'Curb Lab Curbs API (Curb Data Specification, beta)', url: 'https://www.boston.gov/curb-lab', license: 'not stated', fetched: today },
+  { name: 'Curb Lab Curbs API (Curb Data Specification, beta)', url: 'https://www.boston.gov/curb-lab', license: 'not stated', fetched: SIGNS_FETCHED },
 ];
+const apiFetched = fs.statSync(CACHE + 'cds-v1-zones.json').mtime.toISOString().slice(0, 10);
+const apiSource = { name: 'City of Boston Curbs API v1 (street cleaning only since 13-Nov-2026)', url: 'https://cds-curb-api.boston.gov/documentation',
+  license: 'not stated', fetched: apiFetched };
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
   _meta: { city: 'boston', time_zone: 'America/New_York', generated: new Date().toISOString(), sources,
@@ -485,6 +539,11 @@ const rep = {
     nostop: layers.nostop.length, sweepingSignSides: check.signSides,
     signAgreesWithSchedule: check.agree, signDiffers: check.differ, signWhereScheduleHasNone: check.signOnly,
     scheduleSidesWithASign: check.agree + check.differ, signWeeksAgree: check.weeksAgree, signWeeksOnlyOtherSide: check.weeksOtherSide },
+  curbsApi: { source: apiSource, published: apiPublished ? new Date(apiPublished).toISOString().slice(0, 10) : null,
+    zones: apiZones.length, policies: apiPolicies.length, ...apiKinds,
+    note: `Street cleaning only since 13-Nov-2026: no meters, resident permits, loading, accessible or time limit signs, so the layers and Parking mode keep the signs of ${SIGNS_FETCHED} (curbLab).`,
+    sweepingSides: apiCheck.signSides, agreeWithSchedule: apiCheck.agree, differ: apiCheck.differ, whereScheduleHasNone: apiCheck.signOnly,
+    scheduleSidesWithOne: apiCheck.agree + apiCheck.differ, weeksAgree: apiCheck.weeksAgree, weeksOnlyOtherSide: apiCheck.weeksOtherSide },
   fixes: fixSummary,
   unmatchedRows: report.unmatched,
 };
@@ -492,5 +551,6 @@ fs.writeFileSync(OUT + 'report.json', JSON.stringify(rep, null, 1));
 log(`schedule: ${report.matched}/${report.rows} rows matched (${report.exactBothEnds} at both cross streets), ${out.length} blocks, ${schedSides} block sides, side unknown on ${report.sideUnknown} rows`);
 log(`curb lab: ${cdsZones.length} zones (${unreadable} unreadable only, ${noPolicy} without policy); ${Object.entries(layers).map(([k, v]) => `${k} ${v.length}`).join(', ')}`);
 log(`sweeping signs on ${check.signSides} block sides: ${check.agree} agree with the schedule, ${check.differ} differ, ${check.signOnly} where the schedule has none; weeks agree on ${check.weeksAgree}, match only the other side on ${check.weeksOtherSide}`);
+log(`curbs api (${rep.curbsApi.published}): ${apiZones.length} zones, ${Object.entries(apiKinds).map(([k, v]) => `${k} ${v}`).join(', ')}; street cleaning on ${apiCheck.signSides} block sides: ${apiCheck.agree} agree with the schedule, ${apiCheck.differ} differ, ${apiCheck.signOnly} where the schedule has none; weeks agree on ${apiCheck.weeksAgree}, match only the other side on ${apiCheck.weeksOtherSide}`);
 log(`fixes: ${nearStreets}/${blocksBefore} block lines within 4 m of the basemap's streets; left off the map ${hidden.length} (${fixSummary.pedestrian} pedestrian streets, ${fixSummary.offMap} with no street under them), kept ${kept.length} with posted parking; ${names.length} street names (${fixSummary.renamedBlocks} blocks), ${crossNames.length} cross street spellings; ${fixSummary.shortcuts.over10m} straight end to end lines strayed 10 m or more (max ${fixSummary.shortcuts.max} m)`);
 for (const f of ['segments.json', 'curbs.json', 'rules.json', 'zones.json', 'report.json', 'fixes.json']) log(`wrote data/boston/${f} (${Math.round(fs.statSync(OUT + f).size / 1024)} KB)`);

@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-18T18:52:40.949Z",
+ "generated": "2026-12-01T21:48:49.680Z",
  "season": {
   "months": "March to October (bits 2-9, mask 1020)",
   "posted": "MARCH 1 THRU OCTOBER 31 EXCEPT HOLIDAYS (sign plaque text in DDOT data)",
@@ -7,37 +7,37 @@
   "partialMonths": "none for 2026: March 1 is a Sunday and October 31 a Saturday, and DC sweeps Monday to Friday"
  },
  "zones": {
-  "sweeping": 5675,
-  "used": 5454,
+  "sweeping": 5684,
+  "used": 5462,
   "skipped": {
-   "window over 12 hours": {
-    "n": 19,
+   "on an alley or driveway route, not a street block": {
+    "n": 98,
     "examples": [
-     "00b71a7c9152adaa420411abbd3ea4f1-left-3",
+     "1199522969fd75074ca57386293dbb15-left-0",
+     "05454aa54975b615110618703a77ca0a-right-0",
+     "057a00075f920315c6b1e503d01751b5-left-0",
+     "1c319db09433d350b18d42f6cbf1b67b-right-0",
+     "1ddc55e06f336676b35fd1716768077c-right-0"
+    ]
+   },
+   "window over 12 hours": {
+    "n": 18,
+    "examples": [
      "07140bfaaf3d1618fbba651dbf4bbf13-right-0",
+     "00b71a7c9152adaa420411abbd3ea4f1-left-3",
      "161e65f8a2949df25ec37f4b49a8b590-left-2",
      "24105feb3a835e7bda9e54aef9b848d6-left-0",
      "3d77cbda1d850d07b6f388fbb7a098ab-left-0"
     ]
    },
-   "on an alley or driveway route, not a street block": {
-    "n": 97,
-    "examples": [
-     "05454aa54975b615110618703a77ca0a-right-0",
-     "1199522969fd75074ca57386293dbb15-left-0",
-     "057a00075f920315c6b1e503d01751b5-left-0",
-     "1641f960e2f4ce6ce62fe40a74beb674-left-1",
-     "125cdf277afbe2491cb6e11bfbadbfbd-right-2"
-    ]
-   },
    "no hours": {
-    "n": 92,
+    "n": 93,
     "examples": [
      "0c01d7afc0ffa277bc7ecfe660c7f2e1-right-4",
-     "05122464f8a678902a9df0ff66f67a0b-right-1",
      "0d4573aa920b4306c7e0be595c02ce31-right-3",
-     "235f9e07bd74d91312c54d0c305562aa-right-2",
-     "1e245c2d241f6308287b27a1d3884282-left-2"
+     "05122464f8a678902a9df0ff66f67a0b-right-1",
+     "1f68f7e00be1f51b299a5ad37f75e33c-left-0",
+     "1bed551450537fde07adc2c5abbc44bf-right-3"
     ]
    },
    "no sign on the street (DDOT field note)": {
@@ -46,17 +46,17 @@
      "2c73f548c556ad44348de1d9effa1c40-left-0",
      "5442b7f1f2e2e49142fe65f98217b983-right-1",
      "5f87d7a0b90d18e087c4bbfa2d0dea53-left-2",
-     "90d027b70c345346679239a514f16257-right-6",
-     "8b1cd90c12f9077b284ee069cf319c60-left-0"
+     "8b1cd90c12f9077b284ee069cf319c60-left-0",
+     "90d027b70c345346679239a514f16257-right-6"
     ]
    },
    "night over several days": {
     "n": 4,
     "examples": [
      "9911db4985ed20b6914217f163906e0b-right-7",
-     "a9768a467ba4c2c3fbc6de1aac5f6ec9-right-4",
+     "a9768a467ba4c2c3fbc6de1aac5f6ec9-right-5",
      "d9db3e5b9d66a1c2acd0b9f6df2c08cf-left-3",
-     "e85806a54975bd23d37b5dbba86d8bf1-right-3"
+     "e85806a54975bd23d37b5dbba86d8bf1-right-7"
     ]
    },
    "no weekday": {
@@ -67,9 +67,9 @@
    }
   },
   "dataErrors": {
-   "Missing: | ": 5345,
-   "Missing: | Invalid Time Range": 231,
-   "Missing: | Invalid Day Range,Invalid Time Range": 90,
+   "Missing: | ": 5349,
+   "Missing: | Invalid Time Range": 235,
+   "Missing: | Invalid Day Range,Invalid Time Range": 91,
    "Missing: | Invalid Day Range,": 8,
    "Missing: Time Restriction | ": 1
   },
@@ -100,10 +100,10 @@
     ]
    },
    {
-    "zone": "1a45277e378f7a06778f4e88b02e457f-left-1",
-    "street": "Kansas Ave NW",
+    "zone": "17ca8ac4336329d4a85c2485503f3587-left-1",
+    "street": "Otis Pl NW",
     "was": [
-     "9:30",
+     "21:30",
      "23:30"
     ],
     "now": [
@@ -112,10 +112,10 @@
     ]
    },
    {
-    "zone": "17ca8ac4336329d4a85c2485503f3587-left-1",
-    "street": "Otis Pl NW",
+    "zone": "1a45277e378f7a06778f4e88b02e457f-left-1",
+    "street": "Kansas Ave NW",
     "was": [
-     "21:30",
+     "9:30",
      "23:30"
     ],
     "now": [
@@ -136,8 +136,8 @@
     ]
    },
    {
-    "zone": "3358c7b32058893e904c01332b0da0cc-right-3",
-    "street": "Lincoln Rd NE",
+    "zone": "244d8d843597f85822ae53bd976c85a2-left-1",
+    "street": "Bryant St NE",
     "was": [
      21,
      "11:30"
@@ -148,14 +148,14 @@
     ]
    },
    {
-    "zone": "34209dcdabfca8338819314b3269dcc1-right-1",
-    "street": "13th St NW",
+    "zone": "2f3c71b4c12ff7f02943fe06be364a0d-right-3",
+    "street": "Fairmont St NW",
     "was": [
-     21,
+     "21:30",
      "11:30"
     ],
     "now": [
-     9,
+     "9:30",
      "11:30"
     ]
    },
@@ -172,20 +172,20 @@
     ]
    },
    {
-    "zone": "2f3c71b4c12ff7f02943fe06be364a0d-right-3",
-    "street": "Fairmont St NW",
+    "zone": "3358c7b32058893e904c01332b0da0cc-right-3",
+    "street": "Lincoln Rd NE",
     "was": [
-     "21:30",
+     21,
      "11:30"
     ],
     "now": [
-     "9:30",
+     9,
      "11:30"
     ]
    },
    {
-    "zone": "244d8d843597f85822ae53bd976c85a2-left-1",
-    "street": "Bryant St NE",
+    "zone": "34209dcdabfca8338819314b3269dcc1-right-1",
+    "street": "13th St NW",
     "was": [
      21,
      "11:30"
@@ -220,6 +220,18 @@
     ]
    },
    {
+    "zone": "45aa84581f7f777ceb8416b271930271-left-2",
+    "street": "2nd St NW",
+    "was": [
+     "12:30",
+     "2:30"
+    ],
+    "now": [
+     "12:30",
+     "14:30"
+    ]
+   },
+   {
     "zone": "54b9e97d2769e90d965416cf6107782d-right-2",
     "street": "Caroline St NW",
     "was": [
@@ -232,15 +244,15 @@
     ]
    },
    {
-    "zone": "45aa84581f7f777ceb8416b271930271-left-2",
-    "street": "2nd St NW",
+    "zone": "5c426485e73d42bd46dfae097ca3f8bb-left-0",
+    "street": "Forrester St SW",
     "was": [
-     "12:30",
-     "2:30"
+     "21:30",
+     "11:30"
     ],
     "now": [
-     "12:30",
-     "14:30"
+     "9:30",
+     "11:30"
     ]
    },
    {
@@ -261,18 +273,6 @@
     "was": [
      "9:30",
      "23:30"
-    ],
-    "now": [
-     "9:30",
-     "11:30"
-    ]
-   },
-   {
-    "zone": "5c426485e73d42bd46dfae097ca3f8bb-left-0",
-    "street": "Forrester St SW",
-    "was": [
-     "21:30",
-     "11:30"
     ],
     "now": [
      "9:30",
@@ -376,18 +376,6 @@
     ]
    },
    {
-    "zone": "a0c98065d1437337bcd8c2015afb5180-left-3",
-    "street": "Massachusetts Ave SE",
-    "was": [
-     "21:30",
-     "23:30"
-    ],
-    "now": [
-     "9:30",
-     "11:30"
-    ]
-   },
-   {
     "zone": "9f5d77b9df9e88917719725ea69a7c8b-left-3",
     "street": "Holbrook St NE",
     "was": [
@@ -402,6 +390,18 @@
    {
     "zone": "a12a0fb8450256bea24787eaf3c5f9da-right-3",
     "street": "Forrester St SW",
+    "was": [
+     "21:30",
+     "23:30"
+    ],
+    "now": [
+     "9:30",
+     "11:30"
+    ]
+   },
+   {
+    "zone": "a0c98065d1437337bcd8c2015afb5180-left-3",
+    "street": "Massachusetts Ave SE",
     "was": [
      "21:30",
      "23:30"
@@ -436,26 +436,14 @@
     ]
    },
    {
-    "zone": "cbdd5960dcc03eb66605d0c67067422a-right-5",
-    "street": "10th St NW",
+    "zone": "c43f2e86025c250c5e983905fdd156a6-left-3",
+    "street": "Wisconsin Ave NW",
     "was": [
-     "9:30",
-     "23:30"
+     1,
+     17
     ],
     "now": [
-     "9:30",
-     "11:30"
-    ]
-   },
-   {
-    "zone": "c6c1d237f91624ca440269cf0d726b56-right-4",
-    "street": "Constitution Ave NW",
-    "was": [
-     10,
-     5
-    ],
-    "now": [
-     22,
+     1,
      5
     ]
    },
@@ -472,15 +460,39 @@
     ]
    },
    {
-    "zone": "c43f2e86025c250c5e983905fdd156a6-left-3",
-    "street": "Wisconsin Ave NW",
+    "zone": "c6c1d237f91624ca440269cf0d726b56-right-4",
+    "street": "Constitution Ave NW",
     "was": [
-     1,
-     17
+     10,
+     5
     ],
     "now": [
-     1,
+     22,
      5
+    ]
+   },
+   {
+    "zone": "d2797178eef6120ba4ec7cc53343787d-left-8",
+    "street": "G St SW",
+    "was": [
+     "21:30",
+     "23:30"
+    ],
+    "now": [
+     "9:30",
+     "11:30"
+    ]
+   },
+   {
+    "zone": "cbdd5960dcc03eb66605d0c67067422a-right-5",
+    "street": "10th St NW",
+    "was": [
+     "9:30",
+     "23:30"
+    ],
+    "now": [
+     "9:30",
+     "11:30"
     ]
    },
    {
@@ -508,30 +520,6 @@
     ]
    },
    {
-    "zone": "d2797178eef6120ba4ec7cc53343787d-left-8",
-    "street": "G St SW",
-    "was": [
-     "21:30",
-     "23:30"
-    ],
-    "now": [
-     "9:30",
-     "11:30"
-    ]
-   },
-   {
-    "zone": "e78e79955fc980d8ce2aec23313956cb-left-3",
-    "street": "11th St NW",
-    "was": [
-     "21:30",
-     "11:30"
-    ],
-    "now": [
-     "9:30",
-     "11:30"
-    ]
-   },
-   {
     "zone": "ed3d6466aed9afc3644f8a009415efb9-left-1",
     "street": "57th St NE",
     "was": [
@@ -544,11 +532,11 @@
     ]
    },
    {
-    "zone": "fa0af6e212d5d45a6797edce7a97005b-right-3",
-    "street": "Kansas Ave NW",
+    "zone": "e78e79955fc980d8ce2aec23313956cb-left-3",
+    "street": "11th St NW",
     "was": [
-     "9:30",
-     "23:30"
+     "21:30",
+     "11:30"
     ],
     "now": [
      "9:30",
@@ -566,47 +554,59 @@
      "9:30",
      "11:30"
     ]
+   },
+   {
+    "zone": "fa0af6e212d5d45a6797edce7a97005b-right-3",
+    "street": "Kansas Ave NW",
+    "was": [
+     "9:30",
+     "23:30"
+    ],
+    "now": [
+     "9:30",
+     "11:30"
+    ]
    }
   ],
   "sideCheck": {
-   "agree": 5452,
+   "agree": 5460,
    "differ": 2
   },
-  "sidesWithSeveralZonesAndRules": 313
+  "sidesWithSeveralZonesAndRules": 315
  },
  "output": {
-  "blocks": 2064,
-  "blockSides": 3541,
-  "rules": 3897,
+  "blocks": 2067,
+  "blockSides": 3545,
+  "rules": 3903,
   "windows": {
-   "9:30-11:30": 3685,
+   "9:30-11:30": 3686,
    "12:30-14:30": 1298,
-   "22-5": 174,
+   "22-5": 178,
    "7-19": 74,
-   "9-11:30": 48,
+   "9-11:30": 47,
    "2-5": 38,
    "8:30-11:30": 38,
-   "9:30-10:30": 25,
+   "9:30-10:30": 26,
    "1-5": 22,
    "9:30-11": 10,
+   "22-0": 7,
    "9:30-12:30": 7,
-   "0-5": 5,
-   "22-0": 5,
+   "0-5": 6,
    "9:30-20:30": 4,
    "7-18:30": 3,
    "12:30-14": 3,
    "9-11": 3,
    "7-11:30": 3,
    "10-17": 3,
-   "10:30-12:30": 3,
    "12:30-15:30": 3,
+   "10:30-12:30": 3,
    "12:30-14:45": 2,
    "4-5": 2,
-   "12-14:30": 2,
    "22-23:45": 2,
+   "12-14:30": 2,
    "7:30-11:30": 2,
-   "10-17:15": 2,
    "22-3:45": 2,
+   "10-17:15": 2,
    "12:30-14:15": 2,
    "8:30-10:30": 1,
    "22-2": 1,
@@ -615,30 +615,30 @@
    "9:30-18:30": 1,
    "12-15": 1,
    "9:30-10": 1,
-   "22-23:30": 1,
    "23-5": 1,
-   "22-5:15": 1,
+   "22-23:30": 1,
    "12:30-20:30": 1,
+   "22-5:15": 1,
    "8-11": 1,
    "9:30-11:15": 1,
    "7-9:30": 1,
    "2:30-5": 1,
    "0:30-2:30": 1,
-   "10-11:30": 1,
-   "9:30-11:45": 1
+   "9:30-11:45": 1,
+   "10-11:30": 1
   }
  },
  "tickets": {
-  "tickets": 68529,
-  "unlocated": 540,
-  "located": 67989,
-  "onPostedBlock": 64985,
-  "blockInWindow": 62374,
-  "withSide": 58256,
-  "onSideInWindow": 52929,
-  "onSideOtherTime": 3234,
-  "otherSideInWindow": 318,
-  "sideNotPosted": 1775,
+  "tickets": 77086,
+  "unlocated": 586,
+  "located": 76500,
+  "onPostedBlock": 73149,
+  "blockInWindow": 70229,
+  "withSide": 65501,
+  "onSideInWindow": 59455,
+  "onSideOtherTime": 3711,
+  "otherSideInWindow": 353,
+  "sideNotPosted": 1982,
   "byMonth": {
    "2026-01": 1,
    "2026-03": 7479,
@@ -647,7 +647,8 @@
    "2026-06": 10903,
    "2026-07": 10145,
    "2026-08": 9089,
-   "2026-09": 9320
+   "2026-09": 9406,
+   "2026-10": 8471
   },
   "holidays": [
    {
@@ -689,9 +690,17 @@
     "weekBefore": "2026-08-31",
     "ticketsWeekBefore": 538,
     "nextMorningBefore6": 0
+   },
+   {
+    "date": "2026-10-12",
+    "name": "Indigenous Peoples' Day",
+    "tickets": 0,
+    "weekBefore": "2026-10-05",
+    "ticketsWeekBefore": 571,
+    "nextMorningBefore6": 0
    }
   ],
-  "shareOnSideInWindow": "90.9%",
+  "shareOnSideInWindow": "90.8%",
   "shareBlockInWindow": "96.0%",
   "shareOnPostedBlock": "95.6%",
   "note": "located = XCOORD/YCOORD within 30 m of a DDOT street block (preferring one named like LOCATION); withSide = located on a posted block and LOCATION names a side; onSideInWindow = that side has a rule for the ticket's weekday and time (windows ending the next morning count on the night before). The tickets' points are block address points, not the officer's position."

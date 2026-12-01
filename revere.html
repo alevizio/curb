@@ -1198,7 +1198,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=8"></script>
 <script>window.CURB_CITY="revere";</script>
-<script src="/lib/city-configs.js?v=aea80f4c"></script>
+<script src="/lib/city-configs.js?v=c1833120"></script>
 <script src="/lib/city.js?v=54c791ba"></script>
 <script src="/lib/curb-timer.js?v=2"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
@@ -2324,7 +2324,7 @@ function openSheet(group, activeKey){
     </details>`:''}
     <details class="noted">
       <summary>The <b>posted sign</b> wins. Temporary signs &amp; holidays override. <b class="dn">Data notes ▸</b></summary>
-      <p>Days come from the City's street sweeping map, placed on MassGIS street centerlines; MassGIS address points tell which side of each block is even. Sides and the main streets' hours follow the City's ordinance (Schedule XXI). Most streets have no hours in any City source: they show 8 AM to 2 PM, the hours on a posted sign, so check the sign on your block. Sweep alerts and calendar reminders run on Revere time: an overnight sweep gets one alert around 9 PM the evening before.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
+      <p>Days come from the City's street sweeping map, placed on MassGIS street centerlines; MassGIS address points tell which side of each block is even. Sides and the main streets' hours follow the City's ordinance (Schedule XXI). Most streets have no hours in any City source: they show 8 AM to 2 PM, the hours on every posted sign read so far (10 streets, Google Street View), so check the sign on your block. Sweep alerts and calendar reminders run on Revere time: an overnight sweep gets one alert around 9 PM the evening before.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
     </details>
     <div class="signfix"><a href="${_report}" target="_blank" rel="noopener" id="signfixLink">Doesn't match the posted sign? <b>Report a fix →</b></a></div>`;
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then

@@ -14,9 +14,10 @@
 //
 // The rule: on most streets the even side is swept on the first of its two days a month and the odd side on the
 // second; main streets weekly. Tow zones (10.32.240), $50 ticket (10.99.010, group D). April 1 to December 31. Most
-// streets have no hours in any City source; the posted sign checked on Agawam St (Street View, June 2025) reads "4th
-// Wednesday of each month, 8 AM - 2 PM, Apr 1st - Dec 31st", the window the ordinance gives Nahant Ave, so those
-// streets get 8 to 2 (UNPOSTED_HOURS, flagged in the report).
+// streets have no hours in any City source (the ordinance, the Parking Clerk's and DPW's pages, the DPW schedule of
+// October 2024, the 311 answers and the reminder tool give none), so those streets get 8 to 2 (UNPOSTED_HOURS): every
+// posted sign read so far says 8 AM to 2 PM, on 10 streets (Agawam St in June 2025, then 9 more in Google Street View on
+// 2026-12-01, STREET_VIEW below), the window the ordinance gives Nahant Ave.
 //
 // The shared part (MassGIS streets, sides, walks between cross streets) is exported for Malden and Everett.
 //
@@ -370,8 +371,20 @@ export const ORDINANCE_FINES = 'https://ecode360.com/45388021';      // 10.99.01
 export const RECOLLECT = 'https://api.recollect.net/api';
 
 export const MONTHS = monthsMask(4, 12), TOW = 2;                      // April 1 to December 31 (4088); towable
-// Streets the ordinance gives no hours for: the posted sign on Agawam St ("8 AM - 2 PM") and Nahant Ave's window.
+// Streets the ordinance gives no hours for: the posted signs (all 8 AM to 2 PM, STREET_VIEW) and Nahant Ave's window.
 export const UNPOSTED_HOURS = [8, 14];
+// The posted signs read in Google Street View (by hand, not part of the build): Agawam St (2025-06, read 2026-11-30), then
+// 16 blocks spread across the city read 2026-12-01 (~/Documents/curb-revere-streetview/: blocks.json, results.json, crops/).
+// A sign was read on 9 of them, every one "8 AM - 2 PM" (imagery 2019 to 2026); 3 more had a sweeping sign too far or too
+// oblique to read, 4 none (a new subdivision, a frontage road, two commercial blocks). Day, week and side agree with the map
+// on 8 of the 9; Winthrop Ave (Crescent Ave to Pearl Ave) is posted "4th Tuesday" on its west side, where the map has 3rd and
+// 4th on both.
+export const STREET_VIEW = {
+  read: '2026-12-01', blocks: 16, signsRead: 9, unreadable: 3, noSign: 4, hours: '8 AM - 2 PM on every sign read (10 streets with Agawam St)',
+  streets: ['Agawam St', 'Haskell Ave', 'Winthrop Ave', 'Bosson St', 'Taft St', 'Dana St', 'Cataldo Dr', 'Vera St', 'Amelia Pl', 'Washburn Ave'],
+  dayWeekSideAgree: 8, differs: 'Winthrop Ave (Crescent Ave - Pearl Ave), west side: "4th TUESDAY"; the map has 3rd and 4th Tuesday on both sides',
+  alsoSeen: 'Two newer signs carry a resident permit plate ("Sticker required, Residential parking only, 12 AM - 6 AM, Holidays excluded"): the holiday line is the permit\'s, not the sweep\'s. Vera St\'s 2019 sign read "April 1 to Nov 30" (replaced by Apr 1st - Dec 31st by 2024). The other side of Haskell Ave and Bosson St is posted "No parking this side".',
+};
 
 // The layer's and the ordinance's spellings → MassGIS's.
 export const ALIAS = { 'HITCHBORN ST': 'HICHBORN ST', 'BROAD SOUND AVE': 'BROADSOUND AVE', 'BAYVIEW ST': 'BAY VIEW ST',
@@ -655,7 +668,7 @@ async function main() {
     words: {
       rule: 'Most streets are swept on two days a month, the even side on the first and the odd side on the second; main streets are swept every week, some early in the morning.',
       afterpass: 'April 1 to December 31. $50 ticket, and the car can be towed. The City names no sweeping holidays, so a sweep on a holiday still shows.',
-      dataNotes: "Days come from the City's street sweeping map, placed on MassGIS street centerlines; MassGIS address points tell which side of each block is even. Sides and the main streets' hours follow the City's ordinance (Schedule XXI). Most streets have no hours in any City source: they show 8 AM to 2 PM, the hours on a posted sign, so check the sign on your block.",
+      dataNotes: "Days come from the City's street sweeping map, placed on MassGIS street centerlines; MassGIS address points tell which side of each block is even. Sides and the main streets' hours follow the City's ordinance (Schedule XXI). Most streets have no hours in any City source: they show 8 AM to 2 PM, the hours on every posted sign read so far (10 streets, Google Street View), so check the sign on your block.",
     },
   }, null, 1));
   const kinds = {};
@@ -682,13 +695,16 @@ async function main() {
       reminderTool: "The City's reminder tool (ReCollect) lists a street's two days with no side (\"Your neighborhood is scheduled for sweeping\"); the map follows the ordinance, which a posted sign confirms (Agawam St, odd side: \"4th Wednesday\").",
       oddSide: { ...net.oddCheck, method: 'Address points of the same street within 45 m of a block, by side: odd decided when at least 2 points and 3 to 1 agree; else MassGIS PARITY_L/PARITY_R; else the next block of the same street.' } },
     hours: { posted: 'From the ordinance for Broadway (5 to 6:30 AM), Shirley Ave and Revere St (5 to 8 AM), Bennington St, State Rd and Winthrop Ave (Monday and Friday 7 to 8 AM) and Nahant Ave (8 AM to 2 PM). Revere St: the map\'s note says 6 to 8 AM, the ordinance 5 to 8 AM (the map uses 5).',
-      unposted: `Every other street: ${UNPOSTED_HOURS[0]} to ${UNPOSTED_HOURS[1]} (8 AM to 2 PM), an assumption: no City page, the map or the ordinance gives their hours. The posted sign on Agawam St (Street View, June 2025) reads "Street cleaning, 4th Wednesday of each month, 8 AM - 2 PM, Apr 1st - Dec 31st", the same window the ordinance gives Nahant Ave.` },
+      unposted: `Every other street: ${UNPOSTED_HOURS[0]} to ${UNPOSTED_HOURS[1]} (8 AM to 2 PM), from the posted signs: no City page, the map, the ordinance or the DPW schedule of October 2024 gives their hours, and every sign read in Street View says 8 AM to 2 PM (10 streets, signCheck). The same window the ordinance gives Nahant Ave.`,
+      dpwSchedule2024: 'The DPW "Street Sweeping Schedule" (updated 2024-10-23, linked from the Public Works page) gives hours only on four main streets: Revere St both sides every Thursday 6 to 8 AM, Shirley Ave 5 to 8 AM, State Rd and Winthrop Ave (Donnley Sq to Crescent Ave) 7 to 8 AM. Revere St stays 5 to 8 AM, the earlier start, until a sign is read.',
+      checkedWithoutHours: "revere.org/street-sweeping, the Public Works and Parking Clerk pages, the 311 answer on street sweeping, the City's news posts, and the reminder tool (ReCollect: \"Your neighborhood is scheduled for sweeping.\", a day with no time), 2026-12-01." },
     tow: 'Ordinance 10.32.240: parking on a street on its Schedule XXI day is unlawful and the car "shall be removed or towed away". Hichborn St from the Parkway to Lee Burbank Hwy is "(no tow)": its rules have no tow flag.',
     fine: 'Ordinance 10.99.010 Schedule I, group D, $50: "Parking to obstruct street sweeping or catch basin cleaning".',
     holidays: { rule: 'none', note: "No City page or ordinance names a holiday without sweeping, and the City's reminder tool lists sweeps on Patriots' Day, Memorial Day, Labor Day, Indigenous Peoples' Day, Veterans Day and Thanksgiving 2026 (addresses on Broadway, Allston St and Arnold St). So the map shows sweeps on holidays (the safe reading)." },
     crossCheck: { what: "The City's map against its ordinance (the Parking Clerk's table), street by street, for streets with one schedule and no stretch: the same days and weeks.", ...crossCheck,
       parkAve: 'Park Ave: the ordinance (2019) says both sides every Tuesday; the map and the DPW schedule of October 2024 say 2nd and 4th Tuesday, both sides. The map wins (newer).' },
-    signCheck: { what: 'By hand, Google Street View, not part of the build.', agawamSt: 'Odd (north) side at the corner of Agawam St, June 2025: "No Parking, Tow Zone. Street cleaning, 4th Wednesday of each month, 8 AM - 2 PM, Apr 1st - Dec 31st." The map: Agawam St is "3rd & 4th Wednesday", so the odd side is the 4th (the ordinance\'s second assigned week).' },
+    signCheck: { what: 'By hand, Google Street View, not part of the build.', agawamSt: 'Odd (north) side at the corner of Agawam St, June 2025: "No Parking, Tow Zone. Street cleaning, 4th Wednesday of each month, 8 AM - 2 PM, Apr 1st - Dec 31st." The map: Agawam St is "3rd & 4th Wednesday", so the odd side is the 4th (the ordinance\'s second assigned week).',
+      streetView: STREET_VIEW },
     spotCheck: spot,
     ticketCheck: 'none: Revere publishes no parking tickets.',
   }, null, 1));

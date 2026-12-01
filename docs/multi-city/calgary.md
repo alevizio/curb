@@ -12,7 +12,7 @@ dropped), `city.json`, `report.json`, and `winter.json` (the switch, written onc
   to 72 hours or until the City lifts it. Ticket and/or tow. Signed (blue signs with a white snowflake).
   - **72 hour routes**: 14,002 lines, 2,129 km. Closed at all hours during a ban.
   - **Night routes** (Downtown and Business Improvement Areas, the ParkPlus zones on snow routes): 321 lines, 49 km. Closed only
-    9 PM to 6 AM during a ban.
+    9 PM to 6 AM during a ban, and drawn so (since 2026-12-01: see the page).
 - **18,945 blocks, 37,890 block sides** (473 blocks night only), placed on the City's Street Centreline. 97.3% of the 72 hour
   routes' length and 99.6% of the night routes' lies along a block on the map; most of the rest is the ring road.
 - The ban follows CURB's switch (`data/calgary/winter.json`), flipped by hand, as Toronto's. The City says whether a ban is on
@@ -86,8 +86,9 @@ attribution statement as the credit line: "Contains information licensed under t
 - **Rules**: `[-1, 0, 24, 0, 0, 15, "snow1"|"snow2"|"snow3"]` on each side: all day on the dates of the season's three lists
   (October 1, 2026 to May 31, 2027: 81 dates each, under the 96 a saved alert keeps), flags 1 (holidays too), 2 (towable), 4 (the
   switch) and 8 (both sides). The City has called bans in October, so the season starts October 1 (Toronto's starts November 1).
-- **Night routes**: drawn with the same all day rule (see the gaps). Their 473 block ids are in `report.json`
-  (`snowRoutes.nightOnlyBlocks`), so a later per rule window is a one line change in `calgary.mjs`.
+- **Night routes**: `[-1, 21, 6, 0, 0, 15, "snow1"|"snow2"|"snow3"]` on the 473 night only blocks (`NIGHT` and `snowRules(lists,
+  'night')` in `calgary.mjs`; their ids in `report.json` `snowRoutes.nightOnlyBlocks`): 9 PM on each listed date to 6 AM the next
+  morning, the same three lists.
 
 ## Cross check: the City's own map
 
@@ -104,7 +105,19 @@ attribution statement as the credit line: "Contains information licensed under t
 ## The page
 
 Toronto's declared view: snow routes dashed while no ban is declared, red on both sides while one is, the plate above the map, one
-push when the switch turns on. See the gaps for the words it would show.
+push when the switch turns on. The ban's own words come from city.json `winter.name`, `ends`, `while`, and the plate's hours from
+`winter.span` ("all day, or 9 PM to 6 AM downtown and in business areas").
+
+Night routes (2026-12-01): a declared rule whose hours differ from the city's window (`winter.start`/`end`, here 0 to 24) keeps its
+own (lib/winter-ui.js `ownHours`). While a ban is on, its sides are colored by their next night like a sweep (amber in the day, red
+from 3 hours before 9 PM until 6 AM), the sheet keeps the page's verdict ("Park until Tue 9PM", "No parking until 6 AM" during the
+night) with "no parking on either side 9 PM to 6 AM until the City ends the parking ban", the hover card and the side cards say the
+hours, the calendar adds that night, and the citywide line takes the same color. Before a ban the sides wait dashed and say "9 PM
+to 6 AM while a snow route parking ban is on"; alerts arm the next night at 9 PM, which the server reads as the ban night
+(lib/notify-core.js `winterNightOf` matches the rule's own start), and the one push when the ban is declared says "no parking 9 PM
+to 6 AM until the City ends it". Toronto's and Winnipeg's rules carry their city's window, so their pages and pushes are unchanged.
+Checked by `scripts/check-city.mjs calgary` (amber 6 hours before the night, red an hour into it, dashed while waiting),
+lib/city.test.mjs and lib/notify-core.test.mjs.
 
 ## How a ban is declared, and how CURB can follow it
 
@@ -163,14 +176,9 @@ its two preview checks for calgary (no `lib/city-configs.js` entry, no `calgary.
 
 ## Gaps
 
-1. **Night routes, all day on the map.** The declared model has one window per city (city.json `winter.start`/`end`, 0 to 24), and
-   the alert server matches a stored occurrence against it (lib/notify-core.js `winterNightOf` compares the rule's start hour with
-   the occurrence; lib/winter-ui.js `arm` and `statusFor` use `P.winterWindow`, the city's window). A rule `[-1, 21, 6, ...]` on
-   a declared side would be armed at midnight and then not recognized as the snow route by the server. So the 473 night only
-   blocks carry the all day rule: during a ban the map shows them closed from 6 AM to 9 PM too (the safe reading; the words in
-   `words.rule` say night only). What fixes it: in the declared branch, read each winter rule's own `fromhour`/`tohour` (statusFor:
-   red only inside the rule's window on a declared date; `arm` and `declaredDay` from the rule; the plate and tip "9 PM to 6 AM"
-   instead of "all day"), then write `[-1, 21, 6, 0, 0, 15, list]` for the ids in `report.json`.
+1. **Night routes, all day on the map.** Fixed 2026-12-01 (see the page above): the 473 night only blocks carry
+   `[-1, 21, 6, 0, 0, 15, list]` and the declared view reads a rule's own hours. A ban declared for a date starts the night routes
+   at 9 PM that date (the night before it is not counted).
 2. **Toronto's words.** lib/winter-ui.js's declared branch and lib/notify-core.js say "Major Snowstorm Condition" and
    "snowstorm declaration" (the plate kicker, `notDeclared`, `declaredSheet`, `declaredTip`, `declaredAp`, `armedToast`, the
    default push reason in `declaredCtx`). Calgary's is a "snow route parking ban", lifted rather than ended. Proposal: city.json

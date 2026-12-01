@@ -584,13 +584,13 @@
   </url>
   <url>
     <loc>https://curb.guide/washington-dc</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://curb.guide/washington-dc/about</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -656,13 +656,13 @@
   </url>
   <url>
     <loc>https://curb.guide/calgary</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://curb.guide/calgary/about</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -680,19 +680,19 @@
   </url>
   <url>
     <loc>https://curb.guide/boston</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://curb.guide/boston/about</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://curb.guide/boston/fixes</loc>
-    <lastmod>2026-11-06</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

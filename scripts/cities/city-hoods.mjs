@@ -132,7 +132,8 @@ export function sideText(rules, ctx) {
     const parity = odd.every(Boolean) ? 'odd' : odd.every((x) => !x) ? 'even' : '';
     const span = spansText(nights);
     let t;
-    if (g.flags & 8 && ctx.declared) t = `No parking while a snowstorm is declared (snow route, both sides), ${span}`;
+    const own = ctx.declared && !(toHours(g.from) === toHours(ctx.declared[0]) && toHours(g.to) === toHours(ctx.declared[1]));
+    if (g.flags & 8 && ctx.declared) t = `No parking ${own ? hours(g.from, g.to) + ' ' : ''}while a snowstorm is declared (snow route, both sides), ${span}`;
     else if (g.flags & 8) t = `No parking ${hours(g.from, g.to)} (both sides), ${ctx.evening ? 'nights of ' : ''}${span}`;
     else if (parity) t = `No parking ${hours(g.from, g.to)} on ${parity} ${ctx.evening ? 'nights' : 'dates'}, ${span}`;
     else t = `No parking ${hours(g.from, g.to)} on listed ${ctx.evening ? 'nights' : 'dates'}, ${span}`;
@@ -304,7 +305,9 @@ export function buildCity(id) {
   // the areas: each neighborhood with MIN_BLOCKS or more, then the rest ("Other streets"), or every street when none has
   const { all, bounds, hoods, rest, small } = areasOf(id, c, seg), src = hoodSource(c, bounds);
   const flags = all.flatMap((b) => b.d.flatMap(([, , rules]) => rules.map((r) => r[5] || 0)));
-  const ctx = { cache: new Map(), evening: !!(c.winter && c.winter.night === 'evening'), declared: !!(c.winter && c.winter.declared),
+  // declared: the city's window (winter.start/end), so a declared rule with its own hours (Calgary's 9 PM to 6 AM night
+  // routes) says them, and one in the city's window (Toronto, Winnipeg) reads as before
+  const ctx = { cache: new Map(), evening: !!(c.winter && c.winter.night === 'evening'), declared: c.winter && c.winter.declared ? [c.winter.start, c.winter.end] : null,
     markTow: flags.some((f) => f & 2) && flags.some((f) => !(f & 2)), markHol: flags.some((f) => f & 1) && flags.some((f) => !(f & 1)) };
   const city = { id, name, data: portalOf(c), hoods: hoods.length > 0 }, image = `https://curb.guide/og-${id}.png?v=1`, home = `/${id}`, index = `/${id}/n`;
   const ticket = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : '';

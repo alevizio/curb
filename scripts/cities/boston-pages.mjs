@@ -558,7 +558,7 @@ ${ask([['', 'How it\'s built']], 'Are you using static data?', `<p>Yes. The map 
         <p>It's also built phone first: every phone picture on this page is the live site, and the automated checks run on a phone screen, with a laptop pass for hovering and clicking.</p>`)}
 ${ask([['idea', 'Suggestions']], 'If the right API shape for public maps becomes obvious, let us know.', `<p>From building this, in order of impact:</p>
         <ul>
-          <li>Renew the certificate on <span class="mono">cds-curb-api.boston.gov</span>, which expired on July 28. Meanwhile the map uses the Cloud Run address that curb-atlas uses.</li>
+          <li>Keep meters, permits, loading zones and time limits in the <span class="mono">/v1</span> curbs. Since the November republish they carry street cleaning only, so CURB's Parking mode still reads the October sign snapshot.</li>
           <li>Publish a nightly citywide export of curb zones with their policies resolved, as GeoJSON or vector tiles, so a map loads one file instead of hundreds of queries.</li>
           <li>Publish the sweeping schedule with its route geometry, so nobody has to rebuild the join. ${num(s.unmatched)} rows, ${pct(s.unmatched, s.rows)}, still can't be placed on a street.</li>
           <li>Serve a summary of the rules in force on each curb side, which is what a sheet shows. Ours covers the whole city in ${rulesKB} KB compressed.</li>

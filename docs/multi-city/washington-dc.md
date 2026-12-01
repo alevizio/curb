@@ -8,11 +8,37 @@ cached in `private/cache/washington-dc/`), tests: `npx vitest run scripts/cities
 
 - DC posts its residential street cleaning on signs, block side by block side, and DDOT publishes every sign zone with its
   side of the street, days and hours. That is enough for level 2 (map, sheet, alerts) with no join by street names.
-- 5,454 of the 5,675 sweeping zones become rules on **3,541 block sides of 2,064 blocks**.
+- 5,462 of the 5,684 sweeping zones become rules on **3,545 block sides of 2,067 blocks** (rebuilt 2026-12-01).
 - Checked against the District's own tickets: of the 2026 street cleaning tickets (P173, $45) placed on a posted block
   with a side named, **90.9% land on a side, weekday and window the data posts** (96.0% on the block, either side).
 - The season is March to October, and no ticket was written on any 2026 holiday inside the season, day or night. The
   2026 season ended Friday 2026-10-30, so the map stays green until March 2027.
+
+## Rebuild 2026-12-01 (before the 2027 season)
+
+`node scripts/cities/washington-dc.mjs --refresh`. DDOT's Parking Zones were edited on 2026-11-30: 5,684 sweeping zones
+(5,675 on 2026-10-18), 155 zone ids added and 146 gone, a few days and hours edited. Roadway Block: the same 13,833 lines
+and geometry (12 block names, a few address ranges and every OBJECTID changed), so the basemap stays.
+
+- **Blocks** 2,067 (2,064): 3 added, 4th St NW (Florida Ave to T St, east side, Monday 12:30 to 2:30 PM), Gallaudet St NE
+  (Kendall St to Central Pl, Wednesday 9:30 to 11:30 AM) and Wisconsin Ave NW (Warren St to Windom Pl, Wednesday night 10 PM
+  to midnight). None removed.
+- **Sides** 3,545 (3,541): 2 added (H St NW from Connecticut Ave and Jackson Pl to 17th St, Tuesday night 10 PM to 5 AM;
+  Independence Ave SW from 3rd St to Maryland Ave, Monday night 10 PM to 5 AM), 1 gone (18th St NE from Benning Rd to H St,
+  west side, Wednesday 12:30 to 2:30 PM).
+- **Rules** 3,903 (3,897): 3 sides changed, 17th St NW from Constitution Ave to C St (a Monday night 10 PM to 5 AM added),
+  O St NW from 6th to 7th St (Wednesday 9:30 to 10:30 AM added), Taylor St NW from 14th St to Arkansas Ave (Tuesday 9 to
+  11:30 AM gone, its 9:30 to 11:30 stays). 21 more sides list the same rules in another order (the zones came in another
+  order). Still 41 AM/PM fixes; skipped zones 98 alley or driveway, 93 no hours, 18 over 12 hours, 8 no sign, 4 nights over
+  several days, 1 no weekday.
+- **Tickets**: October 2026 is out (8,471 P173): 77,086 tickets in 2026, 90.8% on a posted side, weekday and window (90.9%),
+  96.0% on the block either side; none on Indigenous Peoples' Day (Oct 12).
+- **2027**: no dates published yet. DPW's spring page still describes 2026 (Monday March 2 to October 31, warnings to March
+  13); its street cleaning page says "March 3rd to October 31st" for the posted restrictions; the DC holiday page lists 2026
+  only. The rules' months (March to October) cover 2027 as the pattern runs: the first Monday of March is March 1, 2027 and
+  October 31 is a Sunday, so the season's first and last weekdays fall inside the months. The two warning weeks are not
+  in the data. 2027 holidays stay the computed list (DC Code rule, matching OPM's federal list). Rebuild again when DPW
+  announces the season (late February).
 
 ## How the rule works
 

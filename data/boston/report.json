@@ -1,13 +1,13 @@
 {
- "generated": "2026-11-06T07:51:58.796Z",
+ "generated": "2026-12-01T22:10:13.947Z",
  "schedule": {
   "rows": 3758,
   "matched": 3599,
   "exactBothEnds": 3092,
   "sideUnknown": 72,
   "unmatched": 159,
-  "blocks": 7397,
-  "blockSides": 14277
+  "blocks": 7399,
+  "blockSides": 14281
  },
  "curbLab": {
   "zones": 54185,
@@ -28,10 +28,34 @@
   "signWeeksAgree": 1541,
   "signWeeksOnlyOtherSide": 227
  },
+ "curbsApi": {
+  "source": {
+   "name": "City of Boston Curbs API v1 (street cleaning only since 13-Nov-2026)",
+   "url": "https://cds-curb-api.boston.gov/documentation",
+   "license": "not stated",
+   "fetched": "2026-12-01"
+  },
+  "published": "2026-11-13",
+  "zones": 71472,
+  "policies": 1077,
+  "sweeping": 67470,
+  "emergencyUse": 308,
+  "noParking": 3694,
+  "other": 0,
+  "noPolicy": 0,
+  "note": "Street cleaning only since 13-Nov-2026: no meters, resident permits, loading, accessible or time limit signs, so the layers and Parking mode keep the signs of 2026-10-16 (curbLab).",
+  "sweepingSides": 14078,
+  "agreeWithSchedule": 10876,
+  "differ": 1189,
+  "whereScheduleHasNone": 2013,
+  "scheduleSidesWithOne": 12065,
+  "weeksAgree": 10183,
+  "weeksOnlyOtherSide": 761
+ },
  "fixes": {
-  "blocks": 7410,
-  "shown": 7397,
-  "nearStreets": 7140,
+  "blocks": 7412,
+  "shown": 7399,
+  "nearStreets": 7142,
   "hidden": 13,
   "pedestrian": 10,
   "offMap": 3,

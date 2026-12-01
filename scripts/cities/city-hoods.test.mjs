@@ -110,7 +110,7 @@ describe('sitemap-cities.xml', () => {
 });
 
 describe('a rule in plain words', () => {
-  const ctx = { cache: new Map(), evening: false, declared: false, markTow: false, markHol: false };
+  const ctx = { cache: new Map(), evening: false, declared: null, markTow: false, markHol: false };
   it('says the day, the weeks, the hours and the season', () => {
     expect(sideText([[2, 8, 10, 31, 0, 0]], ctx)).toBe('Tue 8 to 10 AM');
     expect(sideText([[2, '9:30', 12, 5, 0, 0]], ctx)).toBe('1st and 3rd Tue 9:30 AM to 12 PM');
@@ -130,7 +130,10 @@ describe('a rule in plain words', () => {
     const winter = [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 2, 6, 31, 2055, 35]);
     expect(sideText(winter, ctx)).toBe('No parking every day 2 to 6 AM, December to March');
     const days = []; for (let d = Date.parse('2026-11-01'); d <= Date.parse('2027-04-30'); d += 864e5) days.push(new Date(d).toISOString().slice(0, 10));
-    expect(sideText([[-1, 0, 24, 0, 0, 15, days]], { ...ctx, declared: true })).toBe('No parking while a snowstorm is declared (snow route, both sides), Nov 1, 2026 to Apr 30, 2027');
+    expect(sideText([[-1, 0, 24, 0, 0, 15, days]], { ...ctx, declared: [0, 24] })).toBe('No parking while a snowstorm is declared (snow route, both sides), Nov 1, 2026 to Apr 30, 2027');
+    // a declared rule with its own hours, not the city's window (Calgary's downtown night routes): says them
+    expect(sideText([[-1, 21, 6, 0, 0, 15, days]], { ...ctx, declared: [0, 24] })).toBe('No parking 9 PM to 6 AM while a snowstorm is declared (snow route, both sides), Nov 1, 2026 to Apr 30, 2027');
+    expect(sideText([[-1, 2, 7, 0, 0, 15, days]], { ...ctx, declared: [2, 7] })).toBe('No parking while a snowstorm is declared (snow route, both sides), Nov 1, 2026 to Apr 30, 2027');
     expect(sideText([[0, 3, 7, 31, 2055, 3]], { ...ctx, markTow: true, markHol: true })).toBe('Sun 3 to 7 AM, December to March, also on holidays, tow-away');
     expect(sideText([[0, 3, 7, 31, 2055, 3]], ctx)).toBe('Sun 3 to 7 AM, December to March');
   });

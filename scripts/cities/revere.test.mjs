@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { parseTableRow, parseLayerRow, sideRules, tableOnlyRules, parseWindow, parseClerkTable, daysIn, streetKey, baseName, compass, sideOfPoint,
-  samples, streetNet, stretchBlocks, datesOf, weeksMask, monthsMask, ALIAS, MONTHS, UNPOSTED_HOURS } from './revere.mjs';
+  samples, streetNet, stretchBlocks, datesOf, weeksMask, monthsMask, ALIAS, MONTHS, UNPOSTED_HOURS, STREET_VIEW } from './revere.mjs';
 
 describe("the ordinance's table (10.99.210, Schedule XXI)", () => {
   it('reads a week pair with no side and no hours', () => {
@@ -56,6 +56,15 @@ describe("the City's map (Street Cleaning layer)", () => {
     expect(UNPOSTED_HOURS).toEqual([8, 14]);
     expect(weeksMask(1, 3)).toBe(5);
     expect(monthsMask(5, 10)).toBe(1008);
+  });
+  it('the default hours are the posted signs\' (Street View, 2026-12-01), and the data says so', () => {
+    expect(STREET_VIEW.signsRead + STREET_VIEW.unreadable + STREET_VIEW.noSign).toBe(STREET_VIEW.blocks);
+    expect(STREET_VIEW.streets).toHaveLength(STREET_VIEW.signsRead + 1);   // with Agawam St, read before
+    const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+    const report = JSON.parse(fs.readFileSync(ROOT + 'data/revere/report.json', 'utf8')), city = JSON.parse(fs.readFileSync(ROOT + 'data/revere/city.json', 'utf8'));
+    expect(report.signCheck.streetView).toEqual(STREET_VIEW);
+    expect(city.words.dataNotes).toMatch(/8 AM to 2 PM, the hours on every posted sign read so far \(10 streets/);
+    for (const v of [city.words.dataNotes, JSON.stringify(STREET_VIEW), report.hours.unposted, report.hours.dpwSchedule2024]) expect(v).not.toMatch(/[—–]|<\/?(i|em)>/);
   });
 });
 

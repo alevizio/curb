@@ -211,7 +211,7 @@ try {
   // lasts): as the switch says today, then on a declared day
   if (city.winter && city.winter.declared) {
     const sw = JSON.parse(readFileSync(new URL(`../data/${ID}/winter.json`, import.meta.url), 'utf8'));
-    const declaredPage = async (clock, status) => {
+    const declaredPage = async (clock, status, own) => {
       const w = await b.newPage();
       await w.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await w.setBypassServiceWorker(true);
@@ -226,9 +226,13 @@ try {
       }
       await w.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
       await w.waitForFunction(() => window.WINTER && !document.getElementById('wPlate').hidden, { timeout: 30000, polling: 250 }).catch(() => {});
-      // a block whose only rule is the declared one, on both sides, at street zoom
-      const q = await w.evaluate(async () => { const b = (await PLACE.load()).find((x) => x.d.length === 2 && x.d.every((d) => d[2].length && d[2].every((r) => r[5] & 4 && r[5] & 8)));
-        const m = PLACE.midpoint(b.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(b.c); });
+      // a block whose only rule is the declared one, in the city's window (not a rule with its own hours: Calgary's night
+      // routes, checked below), on both sides, at street zoom
+      const q = await w.evaluate(async (own) => { const W = PLACE.winter, cityWin = (r) => toHours(r[1]) === toHours(W.start) && toHours(r[2]) === toHours(W.end);
+        const b = (await PLACE.load()).find((x) => x.d.length === 2 && x.d.every((d) => d[2].length && d[2].every((r) => r[5] & 4 && r[5] & 8 && cityWin(r) !== own)));
+        if (!b) return null;
+        const m = PLACE.midpoint(b.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(b.c); }, !!own);
+      if (!q) return { w, q };
       await w.waitForFunction((c) => !ovMode && segCache.filter((x) => String(x.group.cnn) === c).length === 2, { timeout: 30000, polling: 250 }, q).catch(() => {});
       return { w, q };
     };
@@ -257,6 +261,35 @@ try {
     check(/No parking/i.test(s2.text) && /until the City ends/i.test(s2.text) && s2.alert && !s2.cal && s2.spot && Date.parse(s2.spot.next) > clock,
       `declared rule on: the sheet says no parking until the City ends it, and alerts arm the next day (${s2.text.slice(0, 70)})`);
     await w.close();
+    // a declared rule with its own hours (Calgary's downtown and business area routes, 9 PM to 6 AM during a ban): on the same
+    // declared day, open 6 hours before its night (amber) and closed an hour into it (red), in its words
+    const seg = JSON.parse(readFileSync(new URL(`../data/${ID}/segments.json`, import.meta.url), 'utf8'));
+    const toH = (v) => (typeof v === 'number' ? v : +String(v).split(':')[0] + (+String(v).split(':')[1] || 0) / 60);
+    const ownRule = seg.b.flatMap((x) => x.d.flatMap((d) => d[2])).find((r) => r[5] & 4 && !(toH(r[1]) === toH(city.winter.start) && toH(r[2]) === toH(city.winter.end)));
+    if (ownRule) {
+      const ON = { state: 'on', from: `${y}-12-01`, at: `${y}-12-01T15:00:00Z`, reason: `${city.name} declared a ${city.winter.name || 'ban'}.` };
+      // the city's wall clock → an instant, as lib/sweep-core.js wallToInstant (Node's time zone data; the page's own says
+      // when its window starts)
+      const wall = (h) => { let t = Date.UTC(+y, 11, 1, h); for (let i = 0; i < 2; i++) { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: city.tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hour12: false })
+        .formatToParts(new Date(t)).map((x) => [x.type, x.value])); t += Date.UTC(+y, 11, 1, h) - Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24); } return t; };
+      const before = await declaredPage(wall(toH(ownRule[1]) - 6), ON, true), words = await before.w.evaluate((r) => hoursText(r[1], r[2]), ownRule);
+      const amber = await before.w.evaluate(() => getCSS('--amber')), c1 = await sideColors(before.w, before.q), s3 = await sheetOf(before.w, before.q);
+      check(c1.length === 2 && c1.every((x) => x === amber) && s3.text.toLowerCase().includes(`no parking on either side ${words} until the city ends`.toLowerCase()) && s3.cal
+        && s3.spot && Date.parse(s3.spot.next) === await before.w.evaluate((y, h) => +PLACE.core.wallToInstant(+y, 12, 1, h), y, toH(ownRule[1])),
+        `declared rule with its own hours (${words}), 6 hours before its night: both sides amber, the sheet says its hours, alerts and calendar arm that night (${s3.text.slice(0, 80)})`);
+      await before.w.close();
+      const during = await declaredPage(wall(toH(ownRule[1]) + 1), ON, true);
+      const red2 = await during.w.evaluate(() => getCSS('--red')), c2 = await sideColors(during.w, during.q), s4 = await sheetOf(during.w, during.q);
+      check(c2.length === 2 && c2.every((x) => x === red2) && /No parking/i.test(s4.text) && /Until \d+ AM/i.test(s4.text),
+        `declared rule with its own hours, an hour into its night: both sides red, the sheet says no parking until morning (${s4.text.slice(0, 60)})`);
+      await during.w.close();
+      // before any declaration the same block waits, dashed, in its own hours
+      const wait = await declaredPage(wall(toH(ownRule[1]) + 1), { state: 'waiting' }, true);
+      const dash2 = await wait.w.evaluate(() => getCSS('--winter-dash')), c3 = await sideColors(wait.w, wait.q), s5 = await sheetOf(wait.w, wait.q);
+      check(c3.length === 2 && c3.every((x) => x === dash2) && s5.text.toLowerCase().includes(`no parking on either side ${words} while`.toLowerCase()),
+        `declared rule with its own hours, not declared: dashed, the sheet says its hours (${s5.text.slice(0, 60)})`);
+      await wait.w.close();
+    }
   }
 
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));

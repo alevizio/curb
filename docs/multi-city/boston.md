@@ -27,10 +27,41 @@ How it is built:
 | Check | `scripts/check-boston.mjs` | Headless walk of the page: overview (real lines), the fixes, menu and card, street zoom, sheet, calendar time zone, address search, layers, alerts, the two pages, no SF requests |
 
 Sources: the Street Sweeping Schedules (Public Works), the SAM street segments, and the Curb Lab's Curbs
-API. The API's own address (`cds-curb-api.boston.gov`) has had an expired certificate since 2026-07-28, so the
-build reads the Cloud Run address the City's beta map uses (`OETBoston/curb-atlas`). The API answers bulk pages
+API. Until 2026-11-13 the build read the API at the Cloud Run address the City's beta map uses (`OETBoston/curb-atlas`),
+because `cds-curb-api.boston.gov` had an expired certificate from 2026-07-28 to 2026-10-30. The API answers bulk pages
 fast (10,000 zones in about 2 s) but small area queries slowly (about 20 s), which is why the page reads a
 snapshot, as everywhere in CURB.
+
+### The Curbs API moved to /v1 (2026-11-13, build changed 2026-12-01)
+
+- **Path and host.** `/curbs/zones` and `/curbs/policies` answer 404. The API is now `/v1/curbs/zones` and
+  `/v1/curbs/policies` (all policies when `ids` is left out) on `cds-curb-api.boston.gov`, whose certificate is valid
+  again (OpenAPI at `/openapi.json`, docs at `/documentation`, no key). The build reads it there.
+- **Street cleaning only.** Republished 2026-11-13 with 71,472 zones (54,185 before), all with new ids, and 1,077
+  policies, every one "no parking": 67,470 zones are street cleaning windows, 308 no parking in an emergency-use area
+  (the snow emergency routes), 3,694 plain no parking windows with no weeks or months ("Wednesday 5 to 7 AM"). The
+  meters, resident permits, loading, accessible, time limit and no stopping signs are gone, and so are the unreadable
+  photos. `street_name` and `street_side` are still empty.
+- **What the build does.** The layers (`curbs.json`, `rules.json`) and Parking mode (`zones.json`) keep the signs as the
+  API served them on 2026-10-16, kept in `private/cache/boston/cds-zones.json` and `cds-policies.json`: never fetched
+  again, and the build stops without them (copy `private/cache/boston/` from a Mac that has it). Built from that copy and the
+  same schedule and SAM, the five data files are the same as the 2026-11-06 build. The /v1 curbs (`cds-v1-zones.json`, `cds-v1-policies.json`,
+  fetched again on `--refresh`) are checked against the schedule's block sides like the signs were, in
+  `report.json` `curbsApi`; the build says so when the API has any other kind of sign again. `--refresh` no longer reads
+  the basemap's streets again (`basemap/boston.pmtiles` is a local intermediate): delete `basemap-streets.json` from the
+  cache after a basemap rebuild.
+- **The check (2026-12-01).** The City's street cleaning curbs land on 14,078 block sides: 12,065 of the schedule's
+  14,281 (84%), and 2,013 where the schedule (as CURB places it) has none. Of the 12,065, 10,876 agree on day and hour
+  and 10,183 on the weeks too; on 761 the weeks are the other side's. The policies read like the schedule's own rows
+  ("12:01 AM to 7:00 AM"), so this looks like the City's own placement of the schedule on curbs: the geometry asked for in
+  question 5 below. It could replace the join, or fix its 159 unplaced rows and its odd and even sides; that's a
+  separate change.
+- **SAM's field names are lower case now** (`segment_id`, `st_name`; capitals in the October copy). The build upper-cases
+  them and stops if one it reads is missing; without that, a `--refresh` would have placed no block at all.
+- **Rebuilt 2026-12-01** with today's SAM (19,442 segments: South Boston's W Third St and Athens St split at a new Third
+  Street Ct, 8 segments edited) and the /v1 check: 7,399 blocks and 14,281 sides (7,397 and 14,277), the 2 new blocks being
+  pieces of those two streets, no rule changed. The schedule could not be fetched that day (Analyze Boston redirected to its
+  host's status page); the build used the cached copy, which the 2026-11-30 check found identical to the live one.
 
 What the numbers say (`data/boston/report.json`, 2026-10-16):
 
@@ -96,7 +127,8 @@ against SAM. The fixes are made by the data build and written down one by one in
 Questions for the City, from building it:
 
 1. Which address should apps use for the Curbs API, and will the `cds-curb-api.boston.gov` certificate be
-   renewed?
+   renewed? (Answered: renewed 2026-10-30, and the API is there under /v1 since 2026-11-13.) Will the meters, permits,
+   loading and time limits come back to it?
 2. The public API's policies were last published 2026-05-07. Is it refreshed from the nightly sign system?
 3. Could curb zones carry `street_name` and `street_side` (empty today), and sweeping policies a street
    cleaning purpose?

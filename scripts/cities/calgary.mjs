@@ -60,6 +60,10 @@ export const NEWS_RSS = 'https://newsroom.calgary.ca/tagfeed/en/tags/transportat
 // October (2018, 2019) as well as in winter, so the dates run October 1 to May 31, in three lists of under 96 dates (a saved
 // alert keeps 96 dates a rule: api/_spot.js), each day a window from midnight to midnight.
 export const SNOW = { from: '2026-10-01', to: '2027-05-31', start: 0, end: 24, declared: true };
+// Downtown and Business Improvement Area routes (the open data's "Night" lines): during a ban, "Parking is not permitted ...
+// overnight, from 9 p.m. to 6 a.m." (SNOW_PAGE). Their rule carries that window, from the night of each listed date to the
+// next morning; lib/winter-ui.js and lib/notify-core.js read a declared rule's own hours when they differ from SNOW's.
+export const NIGHT = { start: 21, end: 6 };
 // Flags (docs/multi-city/city-build.md): 1 = runs on holidays (a ban has no holiday exception), 2 = towable ("Calgary Parking
 // can ticket and/or tow"), 4 = applies only while the switch is on (the ban), 8 = closes both sides.
 export const SNOW_FLAGS = 15;
@@ -533,7 +537,11 @@ export function snowDates(from = SNOW.from, to = SNOW.to) {
   for (let i = 0; i < n; i++) out['snow' + (i + 1)] = all.slice(i * size, (i + 1) * size);
   return out;
 }
-export const snowRules = (lists = Object.keys(snowDates())) => lists.map((k) => [-1, SNOW.start, SNOW.end, 0, 0, SNOW_FLAGS, k]);
+/** A block's rules: all day on a 72 hour route, 9 PM to 6 AM on a night route ('night'). */
+export const snowRules = (lists = Object.keys(snowDates()), type = '72 hr') => {
+  const { start, end } = type === 'night' ? NIGHT : SNOW;
+  return lists.map((k) => [-1, start, end, 0, 0, SNOW_FLAGS, k]);
+};
 
 // city.json's words: what a resident reads on the page (the welcome card, the line under a sheet's schedule, the data notes)
 export const WORDS = {
@@ -597,7 +605,7 @@ export async function run() {
   const blocks = chosen.map((s) => {
     const a = addr.sides.get(s.id), h = commOf(s.c), cross = [crossAt(s, 0), crossAt(s, 1)].filter(Boolean);
     return { c: s.id, s: s.name, l: [...new Set(cross)].join(' - '), ...(h ? { h } : {}), ...(a ? { n: a.n } : {}), ...(a && a.o ? { o: a.o } : {}),
-      g: simplify(s.c), d: ['L', 'R'].map((sd) => [sd, compass(s.c, sd), snowRules(lists)]) };
+      g: simplify(s.c), d: ['L', 'R'].map((sd) => [sd, compass(s.c, sd), snowRules(lists, s.type)]) };
   });
   blocks.sort((x, y) => x.s.localeCompare(y.s, 'en', { numeric: true }) || (x.n ? x.n[0] : 0) - (y.n ? y.n[0] : 0) || x.c.localeCompare(y.c, 'en', { numeric: true }));
 
@@ -640,7 +648,7 @@ export async function run() {
         kmNight: km(lines.filter((l) => l.type === 'night').reduce((n, l) => n + lineLength(l.c), 0)) },
       howPlaced: `A centreline segment is on a snow route when ${HALF * 100}% or more of its length lies within ${TOL} m of a route line running the same way (within ${ANGLE} degrees), sampled every ${STEP} m; its type is the one it lies along most. Lanes and pedestrian bridges left out. Segments of the same street and type are then joined where only lanes meet them (the centreline breaks a street at every lane): a block runs between cross streets, its id the first segment's.`,
       segments: segsOnRoutes.length, blocks: blocks.length, blockSides: sideCount, blocksNight: nightIds.length, blocks72hr: blocks.length - nightIds.length,
-      nightOnlyBlocks: { note: 'Downtown and Business Improvement Area routes close only 9 PM to 6 AM during a ban. The declared rule has one window per city (city.json winter.start/end, here all day), so these are drawn closed all day while a ban is on: the safe reading. Their ids, for a later per-rule window.', ids: nightIds },
+      nightOnlyBlocks: { note: `Downtown and Business Improvement Area routes close only 9 PM to 6 AM during a ban: their rule is [-1, ${NIGHT.start}, ${NIGHT.end}, 0, 0, ${SNOW_FLAGS}, list], the night of each listed date into the next morning (the other routes all day).`, ids: nightIds },
       byClass: classes,
       routeLengthOnBlocks: { '72 hr': pct(placed.cover['72 hr'].near, placed.cover['72 hr'].len), night: pct(placed.cover.night.near, placed.cover.night.len),
         note: 'Of the routes\' own length, how much lies along a block on the map (within the same distance and angle).' },
@@ -665,7 +673,8 @@ export async function run() {
   const body = JSON.stringify({
     _meta: { city: 'calgary', time_zone: CITY.tz, generated: new Date().toISOString(), sources, blocks: blocks.length, sides: sideCount,
       format: 'b[] = {c: Street Centreline segment_id (the first along the block, which joins the segments between cross streets), s: street, l: cross streets, h: community, n: [lowest, highest house number], o: the side with odd numbers (L|R), g: centreline [[lng,lat]], d: [[side L|R, compass label, rules]]}; '
-        + `rule = [-1, 0, 24, 0, 0, ${SNOW_FLAGS}, "snow1"|"snow2"|"snow3"] (all day on the dates of that list in \`dates\`, applied only while data/calgary/winter.json says a snow route parking ban is declared); `
+        + `rule = [-1, 0, 24, 0, 0, ${SNOW_FLAGS}, "snow1"|"snow2"|"snow3"] (all day on the dates of that list in \`dates\`, applied only while data/calgary/winter.json says a snow route parking ban is declared), `
+        + `or on a Downtown or Business Improvement Area route [-1, ${NIGHT.start}, ${NIGHT.end}, 0, 0, ${SNOW_FLAGS}, list] (9 PM on each date to 6 AM the next morning); `
         + 'flags 1 = holidays too, 2 = towable, 4 = applies only while the switch is on, 8 = both sides close' },
     dates,
     b: blocks });
@@ -687,7 +696,9 @@ export async function run() {
     credit: `Contains information licensed under the ${LICENCE}.`, creditUrl: LICENCE_URL,
     // the ban's own words on the page and in the push (lib/winter-ui.js DECL / DEND / DWHILE), not Toronto's
     winter: { from: SNOW.from, to: SNOW.to, start: SNOW.start, end: SNOW.end, declared: true,
-      name: 'Snow Route Parking Ban', ends: 'the parking ban', while: 'a snow route parking ban is on' },
+      name: 'Snow Route Parking Ban', ends: 'the parking ban', while: 'a snow route parking ban is on',
+      // the plate's hours, citywide (a block's own come from its rule: the night routes' 9 PM to 6 AM)
+      span: 'all day, or 9 PM to 6 AM downtown and in business areas' },
     words: WORDS, sources }, null, 1) + '\n');
   // The switch (data/calgary/winter.json): written once, then only by scripts/cities/winter.mjs
   if (!fs.existsSync(OUT + 'winter.json')) fs.writeFileSync(OUT + 'winter.json', JSON.stringify({ state: 'waiting' }, null, 1) + '\n');

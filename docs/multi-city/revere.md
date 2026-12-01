@@ -9,8 +9,10 @@ Built: `data/revere/segments.json` has 1,416 blocks, 2,832 block sides and 2,969
   first of the two days, the odd side on the second (the ordinance). Main streets are swept every week, some early in
   the morning (Broadway 5 to 6:30 AM, Shirley Ave and Revere St 5 to 8 AM). April 1 to December 31.
 - Every listed street is a tow zone, and the ticket is $50.
-- No City source gives the hours of most streets. A posted sign read on Street View (Agawam St) says 8 AM to 2 PM, the
-  window the ordinance gives Nahant Ave, so those streets show 8 AM to 2 PM. This is the main thing to confirm.
+- No City source gives the hours of most streets. Every posted sign read in Street View says 8 AM to 2 PM: Agawam St, then
+  9 more streets on 2026-12-01 (16 blocks spread across the city; see "More evidence of the hours" below). So those streets
+  show 8 AM to 2 PM, the window the ordinance gives Nahant Ave. Fairly sure now; a person on the street is still the open
+  check.
 - The days come from the City's street sweeping map (Revere GIS), placed on MassGIS street centerlines; the sides and
   the main streets' hours from the ordinance. The map and the ordinance agree on 428 of 434 streets, and the City's
   reminder tool gives the same dates at all 5 addresses checked.
@@ -72,20 +74,65 @@ Built: `data/revere/segments.json` has 1,416 blocks, 2,832 block sides and 2,969
   Dehon St, Lantern Rd, which the map splits between two days. The map wins (newer).
 - **Reminder tool** at 5 addresses (Bradstreet Ave, Agawam St, Allston St, Arnold St, Broadway), April to December
   2026: the same dates at all 5 (`--spot-check` asks it again).
-- **Sign** on Agawam St (above): side, week, hours and season as the map shows them.
+- **Signs** on Agawam St (above) and 9 more streets in Street View (2026-12-01, below): hours on all 10, side, day and week
+  on 9 as the map shows them.
 
 ## Left out and gaps
 
-- **Hours** of most streets are an assumption (8 AM to 2 PM, from one sign and Nahant Ave's row).
+- **Hours** of most streets come from posted signs, not a City source (8 AM to 2 PM on every sign read, 10 streets).
 - Lines the map gives no schedule: 293 blank (mostly state roads and ramps), 49 DCR, 26 "Unknown Schedule", 24 state
   roads, 11 gravel, 6 too narrow, 4 "Malden Line - Malden sweeps", 1 private.
 - Streets in neither source (Fuller St, Lawrence St, Monroe St, Robert St, Stewart St and others in
   `report.json`): not on the map.
 - About 50 short map lines get no block (pieces at corners, or a different name on MassGIS); listed in the report.
-- Revere St: the map's note says 6 to 8 AM, the ordinance 5 to 8 AM; the map uses 5.
+- Revere St: the map's note and the DPW schedule of October 2024 say 6 to 8 AM, the ordinance 5 to 8 AM; the map uses 5, the earlier start.
 - The ordinance's Winthrop Ave rows don't place cleanly; the map's lines (Monday and Friday 7 to 8 AM by side from
   Donnley Sq to Crescent Ave, 3rd and 4th Tuesday from Crescent Ave on) are used.
 - 2027 has no holidays because none are named; if the City stops sweeping on holidays, they need adding.
+
+## More evidence of the hours (2026-12-01)
+
+**City sources, none with hours for most streets.** revere.org/street-sweeping (season, the reminder app, the GIS map), the
+Public Works page ("street sweeping occurs from April 1st to December 31st", "pay attention to signage"), the Parking Clerk's
+page (the Schedule XXI table, hours on Broadway, Shirley Ave, Revere St, Bennington St, State Rd, Winthrop Ave and Nahant
+Ave only), the 311 answer on street sweeping (season and app only), the City's news posts (season and towing), and the
+reminder tool (ReCollect: "Your neighborhood is scheduled for sweeping.", a day with no time). The DPW "Street Sweeping
+Schedule" updated 2024-10-23 (linked from the Public Works page, 10 pages): a street list like the ordinance's, with hours on
+four main streets only, Revere St both sides every Thursday 6 to 8 AM (the ordinance: 5 to 8), Shirley Ave 5 to 8 AM, State
+Rd and Winthrop Ave (Donnley Sq to Crescent Ave) 7 to 8 AM; Nahant Ave "Every Thursday with towing", no hours. No news story
+or photo with hours turned up.
+
+**Posted signs, Google Street View.** 16 blocks with a monthly rule and no City hours, spread across the city by farthest
+point (`~/Documents/curb-revere-streetview/`: blocks.json, results.json, results.md, crops/; read by hand, not part of the
+build; `STREET_VIEW` in revere.mjs, `signCheck.streetView` in report.json):
+
+| Verdict | Blocks |
+|---|---|
+| A sign read, 8 AM to 2 PM | 9: Haskell Ave, Winthrop Ave, Bosson St, Taft St, Dana St, Cataldo Dr, Vera St, Amelia Pl, Washburn Ave |
+| Other hours | 0 |
+| A sweeping sign, unreadable | 3: Chamberlain Ave, Waitt Park, McCoba St |
+| No sign seen | 4: Morris St (new subdivision), Marshall St (frontage road), Prospect Ave, Everett St (commercial) |
+
+- Every sign read says "8 AM - 2 PM" (7) or "8:00AM - 2:00PM" (3, older layout), imagery September 2019 to September 2026.
+  With Agawam St, 10 streets.
+- Day, week and side agree with the map on 8 of the 9 (4th Monday on Haskell Ave's even side, 3rd Wednesday on Bosson St,
+  2nd Thursday on Taft St, 1st Tuesday on Dana St, 4th Friday on Cataldo Dr, 1st Wednesday on Vera St, 1st Friday on Amelia
+  Pl, 3rd Tuesday on Washburn Ave). The ordinal is a little blurred on Taft St, Cataldo Dr and Amelia Pl.
+- Winthrop Ave from Crescent Ave to Pearl Ave, a one way lane beside the boulevard: its west side is posted "4th TUESDAY",
+  where the map has 3rd and 4th Tuesday on both sides (the east side is a barrier, no curb). Not changed: one sign.
+- Haskell Ave's and Bosson St's other side are posted "No parking this side": CURB shows a sweep there, which never tells
+  anyone to park.
+- The newer signs read "Apr 1st - Dec 31st" (Vera St's 2019 sign said "April 1 to Nov 30"), the season CURB uses. Two carry
+  a resident permit plate, "Sticker required, Residential parking only, 12 AM - 6 AM, Holidays excluded": the holiday line is
+  the permit's (the Parking Clerk: permits are needed 12 AM to 6 AM "except holidays"), not the sweep's.
+
+How sure: the hours are the same on every readable sign, old and new layouts, in all parts of the city, so 8 AM to 2 PM on
+the streets with no City hours is now well supported. Still unknown: whether any street is posted otherwise, and holidays.
+
+**Could Revere be public?** On the hours, yes: the hours were the reason it stayed a preview, and they now rest on 10 posted
+signs. What would still be open: holidays (no source names any; the map shows sweeps on them, the safe reading), the
+Winthrop Ave lane and the "No parking this side" curbs above, Revere St's start (5 or 6 AM: the map keeps 5), and no license
+on the City's map. The call is the owner's.
 
 ## Questions for the City
 

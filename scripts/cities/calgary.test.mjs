@@ -120,6 +120,8 @@ describe('placing the routes', () => {
     expect(all[all.length - 1]).toBe(SNOW.to);
     expect(new Set(all).size).toBe(all.length);
     expect(snowRules()).toEqual([[-1, 0, 24, 0, 0, 15, 'snow1'], [-1, 0, 24, 0, 0, 15, 'snow2'], [-1, 0, 24, 0, 0, 15, 'snow3']]);
+    // a downtown or business area route: 9 PM to 6 AM on the same dates ("Parking is not permitted ... from 9 p.m. to 6 a.m.")
+    expect(snowRules(undefined, 'night')).toEqual([[-1, 21, 6, 0, 0, 15, 'snow1'], [-1, 21, 6, 0, 0, 15, 'snow2'], [-1, 21, 6, 0, 0, 15, 'snow3']]);
   });
 });
 
@@ -127,12 +129,14 @@ describe('the built data/calgary/', () => {
   const seg = read('data/calgary/segments.json'), city = read('data/calgary/city.json'), report = read('data/calgary/report.json');
   const blocks = seg.b, byId = new Map(blocks.map((b) => [b.c, b]));
   const night = new Set(report.snowRoutes.nightOnlyBlocks.ids);
-  it('has every block once, both sides closed during a ban', () => {
+  it('has every block once, both sides closed during a ban: all day, or 9 PM to 6 AM on a night route', () => {
     expect(blocks.length).toBeGreaterThan(15000);
     expect(byId.size).toBe(blocks.length);
-    const rules = JSON.stringify(snowRules()), LABEL = /^(North|South|East|West|Northeast|Northwest|Southeast|Southwest)$/;
+    const rules = JSON.stringify(snowRules()), nightRules = JSON.stringify(snowRules(undefined, 'night'));
+    const LABEL = /^(North|South|East|West|Northeast|Northwest|Southeast|Southwest)$/;
     const bad = blocks.filter((b) => !b.s || b.g.length < 2 || b.d.map(([s]) => s).join() !== 'L,R'
-      || b.d.some(([, label, r]) => !LABEL.test(label) || JSON.stringify(r) !== rules));
+      || b.d.some(([, label, r]) => !LABEL.test(label) || JSON.stringify(r) !== (night.has(b.c) ? nightRules : rules)));
+    expect(night.size).toBeGreaterThan(400);
     expect(bad.slice(0, 3)).toEqual([]);
     for (const l of Object.values(seg.dates)) expect(l.length).toBeLessThanOrEqual(96);
     expect(SNOW_FLAGS).toBe(15);
@@ -161,7 +165,7 @@ describe('the built data/calgary/', () => {
   });
   it('city.json: the switch rule, its season, the fine and the words', () => {
     expect(city).toMatchObject({ id: 'calgary', tz: 'America/Edmonton', fine: '$120', tow: 'sometimes', holidayRule: 'all',
-      winter: { from: SNOW.from, to: SNOW.to, start: 0, end: 24, declared: true } });
+      winter: { from: SNOW.from, to: SNOW.to, start: 0, end: 24, declared: true, span: 'all day, or 9 PM to 6 AM downtown and in business areas' } });
     expect(city.holidays).toEqual(HOLIDAYS);
     expect(city.credit).toBe('Contains information licensed under the Open Government Licence - City of Calgary.');
     for (const s of city.sources) { expect(s.url).toMatch(/^https:/); expect(s.license).toBeTruthy(); expect(s.fetched).toMatch(/^\d{4}-\d{2}-\d{2}$/); }

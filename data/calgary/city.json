@@ -56,7 +56,8 @@
   "declared": true,
   "name": "Snow Route Parking Ban",
   "ends": "the parking ban",
-  "while": "a snow route parking ban is on"
+  "while": "a snow route parking ban is on",
+  "span": "all day, or 9 PM to 6 AM downtown and in business areas"
  },
  "words": {
   "what": "snow route parking",
@@ -71,43 +72,43 @@
    "name": "Snow Route Parking Bans",
    "url": "https://data.calgary.ca/d/a84c-t6j3",
    "license": "Open Government Licence - City of Calgary",
-   "fetched": "2026-11-30"
+   "fetched": "2026-12-01"
   },
   {
    "name": "Street Centreline",
    "url": "https://data.calgary.ca/d/4dx8-rtm5",
    "license": "Open Government Licence - City of Calgary",
-   "fetched": "2026-11-30"
+   "fetched": "2026-12-01"
   },
   {
    "name": "Parcel Address (house numbers on each block)",
    "url": "https://data.calgary.ca/d/9zvu-p8uz",
    "license": "Open Government Licence - City of Calgary",
-   "fetched": "2026-11-30"
+   "fetched": "2026-12-01"
   },
   {
    "name": "Community District Boundaries",
    "url": "https://data.calgary.ca/d/surr-xmvs",
    "license": "Open Government Licence - City of Calgary",
-   "fetched": "2026-11-30"
+   "fetched": "2026-12-01"
   },
   {
    "name": "Snow route map, its two layers (the cross check in report.json)",
    "url": "https://maps.calgary.ca/SnowRouteParkingBans/",
    "license": "Open Government Licence - City of Calgary",
-   "fetched": "2026-11-30"
+   "fetched": "2026-12-01"
   },
   {
    "name": "Snow route parking bans (the rule, the status card)",
    "url": "https://www.calgary.ca/roads/conditions/snow-route-parking-bans.html",
    "license": "City page",
-   "fetched": "2026-11-30"
+   "fetched": "2026-12-01"
   },
   {
    "name": "Calgary Parking, bylaws and fines (snow route: $80, $90, $120)",
    "url": "https://www.calgaryparking.com/parking-enforcement/bylaws-fines.html",
    "license": "City page",
-   "fetched": "2026-11-30"
+   "fetched": "2026-12-01"
   }
  ]
 }

@@ -1,6 +1,6 @@
 // The Curb Lab policy classifier behind the Boston map's layers (scripts/cities/boston-curbs.mjs).
 import { describe, it, expect } from 'vitest';
-import { classifyPolicy } from './boston-curbs.mjs';
+import { classifyPolicy, apiCurbKind } from './boston-curbs.mjs';
 
 const ALL = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'], WEEK = ['mon', 'tue', 'wed', 'thu', 'fri'];
 const rule = (activity, o = {}) => ({ activity, user_classes: null, user_classes_except: null, purposes: null, max_stay: null, max_stay_unit: null, ...o });
@@ -82,5 +82,30 @@ describe('no stopping, snow emergency, and what is left out', () => {
     expect(classifyPolicy(policy([rule('no parking')], [span({ weeks_of_month: [1, 3], time_of_day_start: '08:00', time_of_day_end: '12:00' })]))).toEqual([]);
     expect(classifyPolicy(policy([rule('no stopping', { purposes: ['fire_hydrant'] })], null))).toEqual([]);
     expect(classifyPolicy(policy([rule('unusable image')]))).toEqual([]);
+  });
+});
+
+// Policies as the Curbs API (/v1) serves them since 13-Nov-2026, trimmed to the fields read (cds-v1-policies.json, 1-Dec-2026).
+describe('the Curbs API since 13-Nov-2026 (apiCurbKind)', () => {
+  const v1 = (purposes, t) => ({ curb_policy_id: 'x', rules: [rule('no parking', { purposes })], rates: null,
+    time_spans: [span({ days_of_week: [t.day], time_of_day_start: t.from, time_of_day_end: t.to, weeks_of_month: t.weeks || null, months: t.months || null })] });
+  const APR_NOV = [4, 5, 6, 7, 8, 9, 10, 11];
+  it('reads "No parking: Friday; weeks 1, 3; April to November; 1 to 5 PM" as street cleaning', () => {
+    expect(apiCurbKind([v1(null, { day: 'fri', from: '13:00', to: '17:00', weeks: [1, 3], months: APR_NOV })])).toBe('sweeping');
+  });
+  it('keeps an overnight sweep with a season and no weeks as street cleaning', () => {
+    expect(apiCurbKind([v1(null, { day: 'tue', from: '00:01', to: '07:00', months: APR_NOV.slice(1) })])).toBe('sweeping');
+  });
+  it('reads a sweeping window in an emergency-use area as street cleaning, and a plain one there as emergency use', () => {
+    expect(apiCurbKind([v1(['emergency_use'], { day: 'thu', from: '12:00', to: '16:00', weeks: [1, 3] })])).toBe('sweeping');
+    expect(apiCurbKind([v1(['emergency_use'], { day: 'sun', from: '00:01', to: '07:00' })])).toBe('emergencyUse');
+  });
+  it('reads "No parking: Wednesday; 5 to 7 AM" as a plain no parking window', () => {
+    expect(apiCurbKind([v1(null, { day: 'wed', from: '05:00', to: '07:00' })])).toBe('noParking');
+  });
+  it('says other for a meter, a permit or a time limit, the signs the API dropped, and noPolicy for none', () => {
+    const meter = policy([rule('parking', { max_stay: 2, max_stay_unit: 'hour' })], [span()], { rates: [{ rate: 200, rate_unit: 'hour' }] });
+    const permit = policy([rule('no parking', { user_classes_except: ['resident_permit'] })]);
+    expect([apiCurbKind([meter]), apiCurbKind([permit]), apiCurbKind([])]).toEqual(['other', 'other', 'noPolicy']);
   });
 });

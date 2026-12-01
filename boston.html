@@ -4184,7 +4184,7 @@ map.whenReady(()=>{drawOutlines();drawCityPins();});
 let dayChips=[];
 // Approx citywide blocks swept per weekday (distinct cnn, yhqp-riqs, 2026-06-13).
 // Refresh if the sweep dataset changes materially; kept rounded so drift doesn't matter.
-const DAY_BLOCKS=[860,1903,2289,2803,2616,2352,861];  // Sun..Sat, JS getDay order
+const DAY_BLOCKS=[860,1903,2289,2803,2616,2354,861];  // Sun..Sat, JS getDay order
 const FULLDAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dayHeadsUp(v){
   const n=DAY_BLOCKS[v]; if(n==null)return;
