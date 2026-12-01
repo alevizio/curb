@@ -137,6 +137,20 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   Mon 4/5" on the other side's row, the hover card and the car pill. Never for a side with a rule that sweeps all year (San
   Francisco, most cities) nor on a winter page (lib/winter-ui.js words those). Alerts, the calendar and the alerts panel
   keep the sweep and its countdown. French in lib/i18n-fr.js ("Pas de nettoyage avant avril", the fact "En avril").
+- Temporary no-parking signs (owner pick 2026-12-01, Option A of the 30-Nov research, `lib/tow.js`, `towHtml` / `loadTow` in index.html): one
+  line on SF's sheet under the block name, above the facts, when a permit is active on the block or starts within 3 days (SF time; signs
+  go up 72 hours ahead). Amber with a warning sign for a posting with hours ("Temporary no parking · Wed Dec 2, 7 PM to 4 AM · east side",
+  from sftu-nd43; "Street closed · ...", an all lanes closure in 8x25-yybr, status Permitted only); dashed and softer for a permit without
+  hours ("Construction permit here, Dec 7 to Jan 6 · tow-away signs may be posted": Clariti fxfq-npa9 in phase Tow Sign Photo or Active, or a
+  some lanes closure). The line stays in view (a tow costs far more than a ticket); the whole row is the ⓘ button that opens who, when, side,
+  length, signs posted or verified, "+N more on this block", the source with its Last-Modified date (Clariti is ODC-BY: "Source: SF Public
+  Works via DataSF") and "The posted sign wins. Check it before you leave the car." All live from the page per block, kept 10 minutes, no
+  server: Clariti has no CNN, so the join runs the other way (EAS 3mea-di5p grouped by street gives the block's streets and number range,
+  then Clariti is asked for those streets). Side only when the data gives it: O odd, V even, B both, E W S; "N" is the form's default
+  and means north only when location_1 ends "-- NORTH --". sftu postings longer than 366 days are typos in the year and dropped. No permit,
+  a failed feed or another city: no line, never a line that says a block is clear (moving vans, film and SFMTA utility tow zones have had no
+  public feed since Aug 2026). Never selects names or phones. The city and Boston generators drop its script and the loadTow call
+  (bump lib/tow.js?v= in both edits). Checks: lib/tow.test.mjs, scripts/check-tow-sheet.mjs (hermetic).
 - Geolocation: navigator.geolocation is attempted but is often BLOCKED inside
   sandboxed preview iframes. Fallbacks: tap-the-map to drop "parked here", or search
   a street. Real GPS works once deployed / opened in a normal browser tab.

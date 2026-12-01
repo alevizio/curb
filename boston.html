@@ -881,6 +881,29 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .hillstrip .hst b{font-size:14px;font-weight:800}
   .hillstrip .hst small{font-size:12px;font-weight:600;color:var(--ink-soft)}
   .hillstrip .chev{width:12px;height:12px;flex:none;fill:none;stroke:var(--amber-text);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  /* temporary no-parking signs (lib/tow.js; owner pick 2026-12-01, Option A): one line under the verdict, always in view, its
+     details behind the ⓘ. Amber for a posting with hours, dashed and softer for a construction permit without them. */
+  .tow{margin:10px 0 0}
+  .towline{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 4px 6px 10px;border:1.5px solid var(--ink);border-radius:12px;
+    background:color-mix(in srgb,var(--pop-amber) 70%,var(--sign-white));color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;line-height:1.3;text-align:left;cursor:pointer}
+  .tow.soft .towline{background:var(--sign-white);border-style:dashed;font-weight:700}
+  .towline .towx{flex:1;min-width:0}
+  .towx .nw,.towdet .nw{white-space:nowrap}
+  .towline .twarn{flex:none;width:17px;height:17px}
+  .towline .towi{flex:none;width:32px;height:32px;display:grid;place-items:center}
+  .towline .towi svg{width:18px;height:18px}
+  .towline[aria-expanded="true"]{border-radius:12px 12px 0 0}
+  .towdet{padding:9px 11px 11px;border:1.5px solid var(--ink);border-top:0;border-radius:0 0 12px 12px;background:var(--sign-white);font-size:12.5px;line-height:1.4}
+  .tow.soft .towdet{border-style:dashed}
+  .towdet[hidden]{display:none}
+  .towdet dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+  .towdet dt{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);padding-top:1.5px}
+  .towdet dd{font-weight:700}
+  .towdet .tmore{margin-top:9px;font-weight:700}
+  .towdet .tmore ul{margin:3px 0 0;padding-left:16px;font-weight:600}
+  .towdet .tsrc{margin-top:9px;color:var(--ink-soft);font-weight:600}
+  .towdet .tsrc a{color:var(--meter);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+  .towdet .tsign{margin-top:6px;font-weight:800}
   /* the wheels picture sits flush in a white column; the column carries the curb on down (.cr right, .cl left) */
   .hic.cr{background:linear-gradient(to right,var(--sign-white) 86.1%,#D5D6D1 86.1%)}
   .hic.cl{background:linear-gradient(to right,#D5D6D1 13.9%,var(--sign-white) 13.9%)}
@@ -900,7 +923,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .secl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin:24px 0 8px}
   .secl+.hillcard,.secl+.enf,.secl+.rtline{margin-top:0}
   .secl+.enf{border:0;background:transparent;box-shadow:none;padding:0;width:100%}  /* under the fold: lines, not boxes */
-  .sheet p,.sheet .hs,.sheet .ho,.afterpass,.asched,.toast,.mb-date,.holcard .hs,.hillstrip small{text-wrap:pretty}
+  .sheet p,.sheet .hs,.sheet .ho,.afterpass,.asched,.toast,.mb-date,.holcard .hs,.hillstrip small,.towx,.towdet dd,.towdet li{text-wrap:pretty}
   @media (max-width:767px){
     .mapbar{left:0;right:0}
     .layers{left:auto;right:12px;top:auto;bottom:calc(var(--barH,104px) + 14px)}
@@ -1437,6 +1460,43 @@ function hillStrip(cnn,lr){
   return `<button type="button" class="hillstrip" id="hillStripBtn">${hillPic(h)}`
     +`<span class="hst"><b>${h.strip}</b><small>${h.stripSub}</small></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
 }
+/* ---------- temporary no-parking signs (lib/tow.js) ---------- */
+// Owner pick 2026-12-01 (Option A): one line under the verdict when a permit with temporary no-parking signs is active on the
+// block or starts within 3 days, amber for a posting with hours, dashed for a construction permit without them; the ⓘ opens
+// who, when, side, length, the source and its last update. Read live from DataSF per block (towLoad), kept 10 minutes. No
+// permit, no line: moving vans and film have no public feed, so nothing here ever says a block is clear.
+// SF only: the city and Boston pages drop lib/tow.js and the loadTow call, so TOW stays empty there.
+const TOW={}, TOW_TTL=10*60e3;
+function loadTow(cnn){
+  if(typeof towLoad!=='function'||!cnn)return;
+  const c=TOW[cnn]; if(c&&(c.busy||Date.now()-c.at<TOW_TTL))return;
+  TOW[cnn]={at:Date.now(),permits:c?c.permits:null,busy:true};
+  towLoad(String(cnn)).catch(()=>null).then(ps=>{
+    TOW[cnn]={at:Date.now(),permits:ps||(c&&c.permits)||null};
+    const s=document.getElementById('towSlot');
+    if(s&&s.dataset.cnn===String(cnn))s.innerHTML=towHtml(cnn,s.dataset.side);
+  });
+}
+const TOW_WARN='<svg class="twarn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22.5 20.5h-21Z" fill="var(--amber)" stroke="var(--ink)" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="var(--ink)"/></svg>';
+const TOW_INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M12 11v6"/><path d="M12 7.4v.1" stroke-width="2.8"/></svg>';
+// the line and its details; '' with nothing to say
+function towHtml(cnn,side){
+  const c=TOW[cnn]; if(!c||!c.permits||typeof towPick!=='function')return '';
+  const now=new Date(), pick=towPick(c.permits,side,now); if(!pick)return '';
+  const p=pick.main.p, x=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'), line=s=>x(s).replace(/ (\S+)$/,'&nbsp;$1').replace(/tow-away/g,'<span class="nw">tow-away</span>');  // never "tow-" / "away"
+  const src=towSource(p,p.updated), soft=p.kind==='soft';
+  const more=pick.more.length?`<div class="tmore">+${pick.more.length} more on this block<ul>${pick.more.slice(0,3).map(m=>`<li>${line(towLine(m.p,now))}</li>`).join('')}</ul></div>`:'';
+  return `<div class="tow ${soft?'soft':'hrs'}"><button type="button" class="towline" id="towBtn" aria-expanded="false" aria-controls="towDet">${soft?'':TOW_WARN}`
+    +`<span class="towx">${line(towLine(p,now))}</span><span class="srh">. Details and source</span><span class="towi" aria-hidden="true">${TOW_INFO}</span></button>`
+    +`<div class="towdet" id="towDet" hidden><dl>${towDetail(p).map(([k,v])=>`<dt>${k}</dt><dd>${x(v)}</dd>`).join('')}</dl>${more}`
+    +`<p class="tsrc">${x(src.text)} <a href="${src.href}" target="_blank" rel="noopener">Open the data ↗</a></p>`
+    +`<p class="tsign">The posted sign wins. Check it before you leave the&nbsp;car.</p></div></div>`;
+}
+document.getElementById('sheetBody').addEventListener('click',e=>{
+  const b=e.target.closest('#towBtn'); if(!b)return;
+  const open=b.getAttribute('aria-expanded')!=='true';
+  b.setAttribute('aria-expanded',String(open)); document.getElementById('towDet').hidden=!open;
+});
 // stable, distinct color per route number (golden-angle hue) — the same route reads the same everywhere
 function routeColor(n){return `hsl(${(n*137.508)%360|0} 68% 42%)`;}
 function fmtMin(m){let h=Math.floor(m/60),mm=m%60;const ap=h>=12?'pm':'am';h=h%12;if(h===0)h=12;return h+':'+String(mm).padStart(2,'0')+ap;}
@@ -2170,6 +2230,7 @@ function openSheet(group, activeKey){
     <div class="verdict ${vClass}"><span class="kicker">${kicker}</span>
       <div class="headrow"><span class="head">${head}</span></div>${_season?`<span class="vnext">${_season.next}</span>`:''}</div>
     <div class="where"><span class="wtxt"><span id="rangeSlot">${fmtRange(group.cnn)}</span>${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></span><span class="hmeter" id="headMeter" style="display:none" title="Metered curb: pay at the meter; it shows the hours &amp; rates">${METER_ICON}Metered</span></div>
+    <div id="towSlot" data-cnn="${group.cnn}" data-side="${active.blockside||''}">${towHtml(group.cnn,active.blockside)}</div>
     <div class="chips"><span class="chip rpp" id="rppSlot" style="display:none"></span></div>
     <div class="crules" id="curbRules" hidden></div>
     ${_holNote}
