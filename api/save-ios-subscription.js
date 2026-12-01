@@ -9,8 +9,8 @@
 // web view never reloads on its own) and MOVES the alerts to its curb, as that page tells the user.
 // Turn alerts off: DELETE { token, spot? }, or — because the shipped app's bridge can only POST whatever
 // spot the page hands it, and the page never learns the token — POST { token, spot: { off: true, cnn,
-// sideKey, corridor, limits, blockside } }: the watch on that side, or every watch of the token when the
-// spot names no side (a page from before multi-watch sends just { off: true }).
+// sideKey, corridor, limits, blockside } }: the watch on that side, or every watch of the token and its parking timer
+// when the spot names no side (Turn off all, and a page from before multi-watch, send just { off: true }).
 // Holding the token is the same bar as saving a watch for it.
 // "I moved my car": POST { token, spot: { moved: true, sweep, undo?, <side> } } (api/_moved.js), the same way: the
 // page's banner through the shipped bridge (1.0.8 forwards the spot untouched), or 1.0.9's notification action.

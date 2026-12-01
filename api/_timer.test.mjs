@@ -180,6 +180,35 @@ describe('the timer in the store', () => {
     expect(await store.freeTimer(SUB.endpoint + '#t', webT().spot)).toBe(true);
     expect(webT()).toBe(null);
   });
+  it('Turn off all (an off naming no side) stops the timer too; a curb\'s own Turn off leaves it (owner, 2026-12-01)', async () => {
+    const side = { cnn: '101', sideKey: 'North', corridor: 'Haight St', limits: '', blockside: 'North' };
+    for (const cnn of ['101', '102']) await call(web, 'POST', { subscription: SUB, spot: sweepSpot(cnn) });
+    await call(web, 'POST', { subscription: SUB, spot: TIMER });
+    expect((await call(web, 'DELETE', { subscription: SUB, spot: side })).code).toBe(200);
+    expect(webT()).toBeTruthy();
+    expect((await call(web, 'DELETE', { subscription: { ...SUB, keys: { ...SUB.keys, auth: 'guess' } } })).code).toBe(403);
+    expect(webT()).toBeTruthy();
+    expect((await call(web, 'DELETE', { subscription: SUB })).code).toBe(200);
+    expect(webT()).toBe(null);
+    expect(JSON.parse(mem['curb:subs'][SUB.endpoint]).spot).toBe(null);   // the watches are off, kept for their de-dupe
+    // a timer with no watch beside it: proven against the timer's own record
+    await call(web, 'POST', { subscription: SUB, spot: TIMER });
+    for (const f of Object.keys(mem['curb:subs'])) if (!f.endsWith('#t')) delete mem['curb:subs'][f];
+    expect((await call(web, 'DELETE', { subscription: { ...SUB, keys: { ...SUB.keys, auth: 'guess' } } })).code).toBe(403);
+    expect((await call(web, 'DELETE', { subscription: SUB })).code).toBe(200);
+    expect(webT()).toBe(null);
+    expect((await call(web, 'DELETE', { subscription: SUB })).code).toBe(404);
+    // iPhone: { off: true } with no side, and DELETE { token }; one side's off leaves it
+    await call(ios, 'POST', { token: TOKEN, spot: sweepSpot('101') });
+    await call(ios, 'POST', { token: TOKEN, spot: TIMER });
+    await call(ios, 'POST', { token: TOKEN, spot: { off: true, ...side } });
+    expect(iosT()).toBeTruthy();
+    expect((await call(ios, 'POST', { token: TOKEN, spot: { off: true } })).code).toBe(200);
+    expect(iosT()).toBe(null);
+    await call(ios, 'POST', { token: TOKEN, spot: TIMER });
+    expect((await call(ios, 'DELETE', { token: TOKEN })).code).toBe(200);
+    expect(iosT()).toBe(null);
+  });
   it('"I moved my car" never touches the timer', async () => {
     await call(web, 'POST', { subscription: SUB, spot: TIMER });
     const r = await store.muteSub(SUB.endpoint, SUB.keys.auth, SIDE, END);

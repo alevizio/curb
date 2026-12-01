@@ -37,7 +37,8 @@ export const YEAR = 2026;                       // the zones dataset is publishe
 export const MONTHS = ['april', 'may', 'june', 'july', 'august', 'september', 'october', 'november'];   // months 4 to 11
 export const SWEEP_FROM = 9, SWEEP_TO = 14;     // weekdays 9 AM to 2 PM (the City's Sweeper Tracker page)
 export const SWEEP_FLAGS = 0;                   // a $60 ticket: the City's words for street sweeping never mention a tow
-export const WINTER_FLAGS = 3;                  // 1 = runs on holidays, 2 = towed ("will be towed", the City's winter page)
+export const WINTER_FLAGS = 35;                 // 1 = runs on holidays, 2 = towed ("will be towed", the City's winter page), 32 = a no
+                                                // parking rule, not a sweep (2026-12-01: off season, the sheet and the night push)
 export const WINTER_MONTHS = (1 << 11) | (1 << 0) | (1 << 1) | (1 << 2);   // December to March = 2055
 export const RESIDENTIAL_CLASS = '4';
 export const OPEN_STATUS = new Set(['N', 'UC']);   // N = open, UC = under construction in 2016 (open since); P private, V vacated, C closed
@@ -578,7 +579,7 @@ export async function main() {
     _meta: { city: 'chicago', time_zone: 'America/Chicago', generated: new Date().toISOString(), sources, blocks: out.length, sides, season,
       format: 'b[] = {c: Street Center Lines trans_id, s: street, l: cross streets, h: community area, n: [lowest, highest house number], o: the side with odd numbers (L|R), g: centerline [[lng,lat]], d: [[side L|R, compass label, rules]]}; '
         + 'rule = [-1, fromH, toH, 0, 0, flags, [local dates YYYY-MM-DD]] (street sweeping: the dates of the side\'s ward section, both days of each pair on both sides; the April 1 end of the winter ban) '
-        + 'or [jsDow, fromH, toH, weeksMask (bit i = week i+1), monthsMask (bit m-1; 0 = all year), flags] (the winter overnight parking ban); flags: 1 = not suspended on holidays, 2 = towable' },
+        + 'or [jsDow, fromH, toH, weeksMask (bit i = week i+1), monthsMask (bit m-1; 0 = all year), flags] (the winter overnight parking ban); flags: 1 = not suspended on holidays, 2 = towable, 32 = a no parking rule, not a sweep (the winter ban)' },
     b: out });
   fs.writeFileSync(OUT + 'segments.json', segJSON);
 
@@ -649,7 +650,7 @@ export async function main() {
       'Section boundaries follow street centerlines, so on a boundary street each side takes the dates of the section it faces.',
       'A residential side outside every section but inside the city takes the other side\'s section (streets along rail lines, channels and parks).',
       'Street sweeping is a ticket, not a tow (rule flags 0): the City\'s own words for street sweeping never mention towing. Its fine schedule lists "9-64-040(b) Street Cleaning $60.00", and its 2026 release says only "Residents are reminded to check for the bright orange signs announcing temporary parking restrictions. These signs are posted two days prior to scheduled street sweeping events." News reports say a tow is possible; the City does not.',
-      'city.json tow is "sometimes": sweeping is ticket only, but the winter ban streets on the same map tow. The winter ban tows (flags 2) and runs on holidays (flags 1): "Violators of the parking ban will be towed" and it is "enforced ... from 3 am to 7 am starting December 1st through April 1st, regardless of snow" (the City\'s winter page; the 2025 release: "in effect through April 1, 2026"; the posted sign: "NO PARKING 3AM-7AM DEC 1-APR 1"), so the April 1 morning is in.',
+      'city.json tow is "sometimes": sweeping is ticket only, but the winter ban streets on the same map tow. The winter ban tows (flags 2), runs on holidays (flags 1) and is a no parking rule, not a sweep (flags 32): "Violators of the parking ban will be towed" and it is "enforced ... from 3 am to 7 am starting December 1st through April 1st, regardless of snow" (the City\'s winter page; the 2025 release: "in effect through April 1, 2026"; the posted sign: "NO PARKING 3AM-7AM DEC 1-APR 1"), so the April 1 morning is in.',
       '2027 holidays follow the City\'s 2026 list and its observed date rule (not posted yet).',
       'Centerlines are the City\'s 2016 street network (last updated 2021-06-11); newer streets are missing.',
     ],

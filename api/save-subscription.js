@@ -4,7 +4,8 @@
 // `multi: 1` = a page that knows about multi-watch. A spot without it comes from a page loaded before (an
 // open tab, a cached navigation) and MOVES the alerts to its curb, as that page tells the user (saveSub legacy).
 // DELETE { subscription, spot? } — turn alerts off (proven by its endpoint + keys.auth): the watch on the
-// side `spot` names, or every watch of the subscription when it names none (a page from before multi-watch).
+// side `spot` names, or every watch of the subscription and its parking timer when it names none (Turn off all, or a
+// page from before multi-watch).
 // POST { subscription, spot: { moved: true, sweep, undo?, <side> } }: "I moved my car" (api/_moved.js), that sweep of
 // the watch on that side goes quiet, proven like DELETE (a save itself needs no proof, a mute does).
 // POST { subscription, spot: { kind: 'timer', endsISO, mins | paid, <side> } }: start or extend the parking timer (its own slot,

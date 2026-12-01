@@ -25,19 +25,22 @@ describe('neighborhood pages', () => {
     }
   });
 
-  // data/tickets.json (build:blocktickets): the 10 blocks with the most tickets of any kind, count and leading reason, never "worst"
-  it('list the most-ticketed blocks, most first, with the counts in data/tickets.json', () => {
+  // data/tickets.json (build:blocktickets): the 10 blocks with the most tickets of any kind, count and leading reason, never "worst";
+  // only blocks CURB maps, each linking its /b/ page (owner, 2026-12-01: unmapped blocks, once plain text, are left out)
+  it('list the most-ticketed blocks, most first, with the counts in data/tickets.json, every row linked', () => {
     const T = JSON.parse(read('data/tickets.json'));
     for (const f of pages) {
       const sec = read(`n/${f}`).match(/<h2>Most-ticketed <b>blocks<\/b><\/h2>[\s\S]*?<\/ol>/);
       expect(sec, f).toBeTruthy();
-      const rows = [...sec[0].matchAll(/<li><span>(?:<a href="\/b\/(\d+)">)?[^<]+(?:<\/a>)?<small>([^<]+)<\/small><\/span><span class="n">([\d,]+)<\/span><\/li>/g)];
-      expect(rows.length, f).toBeGreaterThan(0);
-      expect(rows.length, f).toBeLessThanOrEqual(10);
+      const rows = [...sec[0].matchAll(/<li><span><a href="\/b\/(\d+)">[^<]+<\/a><small>([^<]+)<\/small><\/span><span class="n">([\d,]+)<\/span><\/li>/g)];
+      expect(rows.length, f).toBe((sec[0].match(/<li>/g) || []).length);   // no row without its link
+      const mapped = Object.entries(S.b).filter(([c, e]) => S.hoods[e[3]] && `${S.hoods[e[3]][1]}.html` === f && T.b[c]).length;
+      expect(rows.length, f).toBe(Math.min(10, mapped));
       const counts = rows.map((m) => +m[3].replace(/,/g, ''));
       expect(counts, f).toEqual([...counts].sort((a, b) => b - a));
       for (const [, cnn, why, n] of rows) {
-        if (cnn) expect(T.b[cnn][0], `${f} ${cnn}`).toBe(+n.replace(/,/g, ''));
+        expect(S.b[cnn], `${f} ${cnn}`).toBeTruthy();
+        expect(T.b[cnn][0], `${f} ${cnn}`).toBe(+n.replace(/,/g, ''));
         expect(why, f).toMatch(/^(Mostly|Most often for|All for|For) /);
       }
       expect(sec[0], f).not.toMatch(/\bworst\b|\brisk\b|%/i);

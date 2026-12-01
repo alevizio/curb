@@ -218,7 +218,7 @@ const bosSides=rows=>new Set(rows.map(r=>r.cnn+r.cnnrightleft)).size;
   ['no SF ticket, sweeper or route files', /loadEnforcement\(\);[^\n]*\nloadSweeps\(\);[^\n]*\nloadRoutes\(\);[^\n]*\n/, ''],
   ['no SF hill file', /loadGrades\(\);[^\n]*\n/, ''],
   ['no SF hill words', '<script src="/lib/hill.js?v=3"></script>\n', ''],
-  ['no SF tow words', '<script src="/lib/tow.js?v=1"></script>\n', ''],   // the temporary no-parking line: DataSF, SF only
+  ['no SF tow words', '<script src="/lib/tow.js?v=2"></script>\n', ''],   // the temporary no-parking line: DataSF, SF only
   ['no SF tow permits', '  loadTow(group.cnn);\n', ''],
   ['no SF ticket history words', '<script src="/lib/tickets.js?v=1"></script>\n', ''],
   ['no SF schedule fixes', '<script src="/lib/sf-fixes.js?v=2"></script>\n', ''],

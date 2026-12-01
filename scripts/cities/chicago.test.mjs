@@ -98,12 +98,12 @@ describe('rules', () => {
   it('a street sweeping rule lists dates, 9 AM to 2 PM, ticket only', () => {
     expect(sweepRule(['2026-04-02', '2026-04-01', '2026-04-02'])).toEqual([-1, 9, 14, 0, 0, 0, ['2026-04-01', '2026-04-02']]);
   });
-  it('the winter ban: every night 3 to 7 AM, December to March, towed and kept on holidays, plus the April 1 mornings', () => {
+  it('the winter ban: every night 3 to 7 AM, December to March, towed, kept on holidays and no parking (not a sweep), plus the April 1 mornings', () => {
     expect(WINTER_MONTHS).toBe(2055);
     const r = winterRules(aprilFirsts('2026-10-18'));
     expect(r).toHaveLength(8);
-    expect(r.slice(0, 7)).toEqual([0, 1, 2, 3, 4, 5, 6].map((dow) => [dow, 3, 7, 31, 2055, 3]));
-    expect(r[7]).toEqual([-1, 3, 7, 0, 0, 3, ['2027-04-01', '2028-04-01']]);
+    expect(r.slice(0, 7)).toEqual([0, 1, 2, 3, 4, 5, 6].map((dow) => [dow, 3, 7, 31, 2055, 35]));
+    expect(r[7]).toEqual([-1, 3, 7, 0, 0, 35, ['2027-04-01', '2028-04-01']]);
   });
   it('the April 1 mornings are the coming one and the next', () => {
     expect(aprilFirsts('2026-10-18')).toEqual(['2027-04-01', '2028-04-01']);
@@ -279,8 +279,8 @@ describe.skipIf(!fs.existsSync(BUILT))('data/chicago/segments.json', () => {
           if (r.length !== 7 || r[3] !== 0 || r[4] !== 0 || !sorted) bad.push([b.c, 'date list', r.slice(0, 6)]);
           if (r[1] === 9) {
             if (r.slice(0, 6).join() !== '-1,9,14,0,0,0' || !ds.every(okDate)) bad.push([b.c, 'sweeping', ds.filter((d) => !okDate(d))]);
-          } else if (r.slice(0, 6).join() !== '-1,3,7,0,0,3' || !ds.every((d) => d.endsWith('-04-01'))) bad.push([b.c, 'winter dates']);
-        } else if (r.length !== 6 || r.slice(1).join() !== '3,7,31,2055,3' || !(r[0] >= 0 && r[0] <= 6)) bad.push([b.c, 'weekly', r]);
+          } else if (r.slice(0, 6).join() !== '-1,3,7,0,0,35' || !ds.every((d) => d.endsWith('-04-01'))) bad.push([b.c, 'winter dates']);
+        } else if (r.length !== 6 || r.slice(1).join() !== '3,7,31,2055,35' || !(r[0] >= 0 && r[0] <= 6)) bad.push([b.c, 'weekly', r]);
       }
     }
     expect(bad.slice(0, 5)).toEqual([]);

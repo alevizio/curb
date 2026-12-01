@@ -82,12 +82,28 @@ try {
     await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c && x.side.key === q.k), { timeout: 30000, polling: 250 }, off.first).catch(() => {});
     const v = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.key === q.k); if (!o) return null;
       openSheet(o.group, o.side.key); const s = seasonFor(o.side.rows, o.side.ns), el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
-      return { month: s && s.month, kicker: el('.verdict .kicker'), head: el('.verdict .head'), next: el('.verdict .vnext'), facts: el('.facts'), sched: el('.asched'), peek: el('.peek'),
+      return { month: s && s.month, short: s && s.short, kicker: el('.verdict .kicker'), head: el('.verdict .head'), next: el('.verdict .vnext'), facts: el('.facts'), sched: el('.asched'), peek: el('.peek'),
         tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, off.first);
     check(!!v && /^No sweeping until$/i.test(v.kicker) && v.head.toLowerCase() === String(v.month).toLowerCase() && /^next (Sun|Mon|Tue|Wed|Thu|Fri|Sat)/i.test(v.next)
-      && new RegExp(`\\bIn ${v.month}\\b`, 'i').test(v.facts) && new RegExp(`no sweeping until ${v.month}$`, 'i').test(v.sched) && !/\bin \d+ days\b/.test(v.peek)
+      && new RegExp(`\\bIn ${v.short}\\b`, 'i').test(v.facts) && new RegExp(`no sweeping until ${v.month}$`, 'i').test(v.sched) && !/\bin \d+ days\b/.test(v.peek)
       && new RegExp(`^No sweeping until ${v.month} `, 'i').test(v.tip),
       `off season (${off.n} sides): the sheet and hover card say the season (${v && [v.kicker, v.head, v.next].join(' ')} · ${v && v.sched})`);
+  }
+
+  // a no parking rule that is not a sweep (flag 32: Chicago's winter overnight ban, 2026-12-01) reads "no parking" on the sheet
+  // and the hover card, never as a sweep nor its season; a winter page (Toronto) words its own
+  const ban = city.winter ? null : await p.evaluate(async () => {
+    for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => r.flags & 32)) return { c: String(b.c), m: PLACE.midpoint(b.g) };
+    return null;
+  });
+  if (ban) {
+    await p.evaluate((q) => map.setView([q.m[1], q.m[0]], 17, { animate: false }), ban);
+    await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c), { timeout: 30000, polling: 250 }, ban).catch(() => {});
+    const b = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.ns && isBanRow(x.side.row)); if (!o) return null;
+      openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
+      return { facts: el('.facts'), sched: el('.asched'), peek: el('.peek'), tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, ban);
+    check(!!b && /\bNo parking\b/i.test(b.facts) && !/\bSweeps\b/i.test(b.facts) && /· no parking\b/.test(b.sched) && /· no parking /.test(b.tip)
+      && !/No sweeping until|Sweeping now/i.test(b.peek + ' ' + b.tip), `a no parking rule reads "no parking" (${b && b.sched})`);
   }
 
   // calendar time zone and a saved alert: on a curb with a coming rule. A city whose every rule follows the City's

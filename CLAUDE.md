@@ -137,6 +137,12 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   Mon 4/5" on the other side's row, the hover card and the car pill. Never for a side with a rule that sweeps all year (San
   Francisco, most cities) nor on a winter page (lib/winter-ui.js words those). Alerts, the calendar and the alerts panel
   keep the sweep and its countdown. French in lib/i18n-fr.js ("Pas de nettoyage avant avril", the fact "En avril").
+  Owner, 2026-12-01: the break must be two months in a row or more, the months before this one counted (OFF_SEASON_MIN_MONTHS:
+  San Diego's curbs swept every other month keep their countdown; Everett, Philadelphia, Chicago, DC and Malden keep the
+  season); a no parking rule (flag 32) never makes a season, and a side whose next restriction is one is never off season
+  (Chicago's winter ban sides from April). The IN and OTHER SIDE facts take a short month for the long ones ("Sept", "Oct",
+  "Nov", "Dec", "Jan", "Feb", "Aug"; March to July whole: index.html SEASON_SHORT, French "sept.", "déc."); the verdict and
+  the lines keep the full name.
 - Temporary no-parking signs (owner pick 2026-12-01, Option A of the 30-Nov research, `lib/tow.js`, `towHtml` / `loadTow` in index.html): one
   line on SF's sheet under the block name, above the facts, when a permit is active on the block or starts within 3 days (SF time; signs
   go up 72 hours ahead). Amber with a warning sign for a posting with hours ("Temporary no parking · Wed Dec 2, 7 PM to 4 AM · east side",
@@ -150,7 +156,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   and means north only when location_1 ends "-- NORTH --". sftu postings longer than 366 days are typos in the year and dropped. No permit,
   a failed feed or another city: no line, never a line that says a block is clear (moving vans, film and SFMTA utility tow zones have had no
   public feed since Aug 2026). Never selects names or phones. The city and Boston generators drop its script and the loadTow call
-  (bump lib/tow.js?v= in both edits). Checks: lib/tow.test.mjs, scripts/check-tow-sheet.mjs (hermetic).
+  (bump lib/tow.js?v= in both edits). An all day posting ("24 HOURS - Sun - Mon", "ANYTIME - …", or `_24hourenforcement` Y)
+  reads as every day of the permit's dates, not only the days its notes name (owner, 2026-12-01: a tow costs more than a
+  false warning); its details say "Nov 30 to Dec 9 · all day". Checks: lib/tow.test.mjs, scripts/check-tow-sheet.mjs (hermetic).
 - Geolocation: navigator.geolocation is attempted but is often BLOCKED inside
   sandboxed preview iframes. Fallbacks: tap-the-map to drop "parked here", or search
   a street. Real GPS works once deployed / opened in a normal browser tab.
@@ -219,8 +227,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   reasons as bars, "Most tickets: Tuesdays 6 to 8 AM (181)", "Next 3 hours (Tue 8 to 11 AM): ..." (SF time, past midnight, 52+ a year
   only), this side vs the other side and the source line. COUNTS ONLY: never Low/Medium/High, a percent, "risk", "worst" or a color
   scale (no denominator: it can't say anyone's odds); the 🎯 street cleaning time keeps its own number. /b/ pages render "Tickets on
-  this block" (api/block.js, sides by name); /n/ pages "Most-ticketed blocks", the top 10 with count and leading reason (unswept ones
-  unlinked). In the monthly data-refresh (`npm run build:blocktickets`, ~10 to 15 min, one month's grouped query at a time) and
+  this block" (api/block.js, sides by name); /n/ pages "Most-ticketed blocks", the top 10 blocks CURB maps with count and leading
+  reason, every row linked (owner, 2026-12-01: the unswept ones in `u`, once plain text, are left out; `u` is no longer read). In the
+  monthly data-refresh (`npm run build:blocktickets`, ~10 to 15 min, one month's grouped query at a time) and
   validate-data. SF only: the city and Boston generators drop lib/tickets.js, so the file never loads there.
 - lib/sf-fixes.js — fixes to the City's sweeping rows where its own street cleaning tickets (and a posted sign, when we
   have one) show a side is wrong (GitHub #66: Shotwell's east side published as Wed 12 to 2 PM, ticketed every Thursday
@@ -378,7 +387,10 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   "…"`, off with `waiting` when the City ends it); dashed while waiting, red both sides while declared, the plate says which;
   one push when it turns on (lib/notify-core.js `winterPlan`, declared branch), none while it lasts. The former North York's
   2 to 6 AM ban (December to March) is seven weekly rules flagged 32 (a no parking rule, not a sweep: the night push and the
-  sheet say "no parking"). winter-watch.yml also reads toronto.ca/news every 30 minutes, November to April, and emails when a
+  sheet say "no parking"). Chicago's winter overnight ban is flagged 32 too (2026-12-01, scripts/cities/chicago.mjs WINTER_FLAGS
+  35): on a page without a winter view, index.html `isBanRow` words it "No parking" in the verdict during it, the facts, the
+  schedule line ("no parking every night, December to March"), the other side's badge and the hover card, and city-page.mjs keeps
+  flag 32 in its alerts (the welcome key says "no parking soon" only where every rule is one, Toronto). winter-watch.yml also reads toronto.ca/news every 30 minutes, November to April, and emails when a
   release declares or ends a Major Snowstorm Condition. See docs/multi-city/toronto.md.
   Calgary and Winnipeg (previews, 2026-11-30) use the same declared view. Calgary emails, like Toronto: winter-watch.yml reads
   the status card on calgary.ca/snow and the newsroom RSS every 30 minutes, October to May, and emails when a snow route
@@ -813,7 +825,8 @@ sweep first: each side's name + cross streets, "Next sweep …" (relPhrase) and 
 ~9 PM push for a night sweep), with Show on map (`openCurb`, shared with the /?b= deep link) and Turn off
 (`turnOffAlerts`, which now repaints the sheet only when it shows that side: `sheetSpot`). From 2 curbs a Turn off
 all (confirm first) sends ONE off naming no side (iOS `{off:true}`, web DELETE without `spot`): the server turns
-off every watch of the device. The rows come from one DataSF query (`cnn in(...)`, `alertSides`) through the
+off every watch of the device and stops its parking timer (owner, 2026-12-01: api/_store.js disarmSub / disarmIosSub drop the
+`#t` slot; the page forgets curbTimer and says "All alerts and your timer are off."); a curb's own Turn off leaves the timer. The rows come from one DataSF query (`cnn in(...)`, `alertSides`) through the
 sheet's own `sideNext` / `armFor` / `alertSpotFor` (extracted from drawSegments / openSheet, so the panel can
 never disagree with a sheet), and those spots let the panel's Intensity / Voice re-save EVERY curb at once (one
 queued reArm each; a failure snaps the dials back, like saveStyleSoon). Opening it re-saves the soonest curb (a
@@ -888,7 +901,8 @@ runs in curb:cron. The page (index.html "the parking timer", localStorage `curbT
 the car's side (CAR.at) or the side a timer runs on, else behind "Parking timer" lower down; SF's strip and its ⓘ (data/curb-limits.json,
 loaded only when CITY is 'sf'; no hours since 1-Dec-2026, see the curb-limits bullet) and a first chip "Until 3:40 PM · 2 hr limit" with
 the earliest hard stop (`.tchip.tsug`: plain `.sug` is the search list's absolute dropdown and hid the chip); running: "Ends 3:40 PM" with
-the time left, +30 min and Stop. The Sweep alerts panel lists a running timer above the curbs (Show on map, Stop). The Parked answer
+the time left, +30 min and Stop. The Sweep alerts panel lists a running timer above the curbs (Show on map, Stop); its Turn off
+all stops the timer too. The Parked answer
 (api/parked-ios.js via api/_park.js `parkedLimitLine`) adds "2 hr limit here, except Area S. Open CURB to start a timer." whenever the
 block has an unmetered limit, never deciding from the hours whether it is in force ("here" only when both sides share the limit and
 permit areas, else "on one side of this block"). Tests: api/_timer.test.mjs,

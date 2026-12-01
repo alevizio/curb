@@ -171,8 +171,9 @@ const blocksSection = (name, sl) => {
 
 // "Most-ticketed blocks" (owner pick, 2026-12-01: one list): the 10 blocks of the neighborhood with the most curb tickets of any
 // kind in the last 12 months (data/tickets.json, build:blocktickets), each with its count and leading reason in the block sheet's
-// words (lib/tickets.js), linking its /b/ page; a block CURB doesn't sweep has no page, so it's named without a link (u). Never
-// "worst": the counts can't tell anyone their odds. Skipped while there is no tickets.json.
+// words (lib/tickets.js), each linking its /b/ page. Only blocks CURB maps (owner, 2026-12-01): one it doesn't sweep has no page,
+// so it is left out rather than listed without a link (tickets.json's u). Never "worst": the counts can't tell anyone their odds.
+// Skipped while there is no tickets.json.
 let TIX = null;
 try { TIX = JSON.parse(readFileSync(new URL('data/tickets.json', ROOT), 'utf8')); } catch { /* no ticket history yet */ }
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -181,13 +182,12 @@ const blockName = (street, a, b, tag) => [a && b ? `${street}, ${a} to ${b}` : a
 const mostTicketed = (sl) => {
   if (!TIX) return [];
   const list = (BLOCKS.get(sl) || []).filter(([cnn]) => TIX.b[cnn]).map(([cnn, e]) => ({ cnn, t: TIX.b[cnn], name: blockName(e[0], e[1], e[2], e[7]) }));
-  for (const [cnn, u] of Object.entries(TIX.u || {})) if (slug(u[5]) === sl) list.push({ cnn, t: u, name: blockName(u[2], u[3], u[4], ''), unswept: true });
   return list.sort((x, y) => y.t[0] - x.t[0] || +x.cnn - +y.cnn).slice(0, 10);
 };
 const mostTicketedSection = (name, sl) => {
   const top = mostTicketed(sl);
   if (!top.length) return '';
-  const li = ({ cnn, t, name: nm, unswept }) => `<li><span>${unswept ? esc(nm) : `<a href="/b/${cnn}">${esc(nm)}</a>`}<small>${esc(curbTickets.cap(curbTickets.lead(t)))}</small></span><span class="n">${num(t[0])}</span></li>`;
+  const li = ({ cnn, t, name: nm }) => `<li><span><a href="/b/${cnn}">${esc(nm)}</a><small>${esc(curbTickets.cap(curbTickets.lead(t)))}</small></span><span class="n">${num(t[0])}</span></li>`;
   return `
   <section>
     <div class="sec-k">Every kind of ticket · ${monthOf(TIX._meta.since)} to ${monthOf(TIX._meta.until, 1)}</div>

@@ -30,7 +30,9 @@ sweeping rule is a date list rule.
   starting December 1st through April 1st, regardless of snow ... Violators of the parking ban will be towed and
   face a minimum $150 towing fee, a $60 ticket, and a storage fee of $25 per day" (the City's winter parking
   page). The sign reads "NO PARKING 3AM-7AM DEC 1-APR 1 OR WHEN SNOW IS OVER 2 INCHES TOW ZONE". The ban is a weekly
-  rule on every day, December to March, plus the April 1 mornings as dates; it runs on holidays and tows (flags 3).
+  rule on every day, December to March, plus the April 1 mornings as dates; it runs on holidays and tows, and is a no parking
+  rule, not a sweep (flags 35 = 1 + 2 + 32, since 2026-12-01: never an off season, worded "no parking" on the sheet and in the
+  night push).
   The two inch snow ban (about 500 more miles) depends on snowfall and is not in the data.
 
 ## The data

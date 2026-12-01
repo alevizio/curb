@@ -1214,7 +1214,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script>window.CURB_CITY="montreal";</script>
 <script src="/lib/city-configs.js?v=aea80f4c"></script>
 <script src="/lib/city.js?v=54c791ba"></script>
-<script src="/lib/i18n-fr.js?v=10273935"></script>
+<script src="/lib/i18n-fr.js?v=f1b185d9"></script>
 <script>window.CURB_FR&&CURB_FR.startI18n([["Each side of the street has its own street cleaning time on the signs: no parking for a few hours, usually one day a week, from April 1 to December 1 in most boroughs.","Chaque côté de la rue a son heure de nettoyage sur les panneaux : quelques heures sans stationnement, souvent un jour par semaine, du 1er avril au 1er décembre dans la plupart des arrondissements."],[" Tap where you parked for the rules."," Touchez la bordure où vous êtes stationné pour voir les règles."],["You're on Montréal's map.","Vous êtes sur la carte de Montréal."],["Montréal neighborhoods","Les arrondissements de Montréal"],[" Built on the City's open data."," Fait avec les données ouvertes de la Ville."],["Signs give exact dates, April 1 to December 1 in most boroughs; the map moves each date to the nearest first of a month (December 1 is left out, March 15 starts March 1, November 15 ends October 31). Also on holidays. A ticket, sometimes a tow.","Les panneaux donnent les dates exactes, du 1er avril au 1er décembre dans la plupart des arrondissements; la carte ramène chaque date au premier du mois le plus proche (le 1er décembre est omis, le 15 mars commence le 1er mars, le 15 novembre finit le 31 octobre). Aussi les jours fériés. Une contravention, parfois le remorquage."],["Read sign by sign from the City of Montréal's parking sign inventory (Signalisation, updated daily, CC BY 4.0): each street cleaning sign goes on the nearest street side of the City's Géobase within 15 m, and a side shows every rule its signs post. The inventory is thin in Lachine, Saint-Laurent, Montréal-Nord and Saint-Léonard and nearly empty in LaSalle and Verdun; Pierrefonds-Roxboro and L'Île-Bizard–Sainte-Geneviève have no street cleaning. The sign on the street wins.","Lu panneau par panneau dans l'inventaire de la signalisation de stationnement de la Ville de Montréal (Signalisation, mis à jour chaque jour, CC BY 4.0) : chaque panneau de nettoyage est placé sur le côté de rue le plus proche de la Géobase, à moins de 15 m, et un côté montre toutes les règles de ses panneaux. L'inventaire est mince à Lachine, Saint-Laurent, Montréal-Nord et Saint-Léonard, et presque vide à LaSalle et à Verdun; Pierrefonds-Roxboro et L'Île-Bizard–Sainte-Geneviève n'ont pas de nettoyage. Le panneau sur la rue a toujours raison."]]);</script>
 <script src="/lib/curb-timer.js?v=2"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
@@ -1592,10 +1592,10 @@ function statusFor(ns){
   if(hrs<24)return {rank:4,color:getCSS('--amber')};
   return {rank:2,color:getCSS('--green')};
 }
-function relPhrase(ns){
+function relPhrase(ns,ban){
   if(!ns)return {txt:'see posted sign',short:'see posted sign',rel:'',cls:'green'};
   const now=new Date();
-  if(now>=ns.start&&now<ns.end){const t='Sweeping now · until '+fmtHour(ns.toH);return {txt:t,short:t,rel:'now',cls:'red'};}
+  if(now>=ns.start&&now<ns.end){const t=(ban?'No parking now':'Sweeping now')+' · until '+fmtHour(ns.toH);return {txt:t,short:t,rel:'now',cls:'red'};}
   const hrs=(ns.start-now)/36e5;
   // Words from lib/sweep-core.js (sweepWords): SF calendar days, never hours/24, and a sweep starting before
   // 6 AM reads by its night, "Mon night 10/5 → Tue 12 to 2 AM · tonight" (day sweeps: "Tue 10/6, 9AM to 11AM")
@@ -1608,10 +1608,17 @@ function relPhrase(ns){
 // a month its rules don't sweep says the season instead of a countdown, "No sweeping until April · next Mon 4/5", in the
 // verdict, the facts, the schedule line, the other sides, the hover card and the car pill (lib/sweep-core.js offSeason).
 // Never on a winter page: lib/winter-ui.js words those sides. Alerts and the calendar keep the sweep itself.
+// The card's IN and OTHER SIDE facts take a short month where the full one would crowd a 360 px phone ("Sept", "Dec");
+// March to July stay whole (owner, 2026-12-01). The verdict and the lines keep the full name.
+const SEASON_SHORT={January:'Jan',February:'Feb',August:'Aug',September:'Sept',October:'Oct',November:'Nov',December:'Dec'};
 function seasonFor(rows,ns){
   const o=!window.WINTER&&ns&&typeof offSeason==='function'?offSeason(rows||[],ns):null;
-  return o&&{month:o.month,next:'next '+o.next,line:'No sweeping until '+o.month+' · next '+o.next};
+  return o&&{month:o.month,short:SEASON_SHORT[o.month]||o.month,next:'next '+o.next,line:'No sweeping until '+o.month+' · next '+o.next};
 }
+// A no parking rule that is not a sweep (flag 32: Chicago's winter overnight ban; Toronto's North York ban, which
+// lib/winter-ui.js words on its winter page): the sheet and the hover card say "no parking" where they would say sweeping.
+// San Francisco's and Boston's rows never carry it.
+const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
 function offsetLine(latlngs, meters, sign){
@@ -2081,15 +2088,16 @@ function verdictClass(ns){
 }
 function previewHtml(group, side){
   const ns=side.ns, now=new Date(), so=seasonFor(side.rows,ns);
-  const head=!ns?'Posted sign':(now>=ns.start&&now<ns.end)?'Sweeping now':so?'No sweeping until '+so.month:sweepWords(ns,now).head;
-  const rp=relPhrase(ns);
   const r=side.row||side.rows[0];  // the rule that produced ns — rows[0] can be a different weekday
+  const ban=isBanRow(r);
+  const head=!ns?'Posted sign':(now>=ns.start&&now<ns.end)?(ban?'No parking until '+fmtHour(ns.toH):'Sweeping now'):so?'No sweeping until '+so.month:sweepWords(ns,now).head;
+  const rp=relPhrase(ns,ban);
   const day=dayTag(r);
   const rpp=nearestRpp(side.mid);
   const e=enfFor(group.cnn, normDay(r.weekday));
   return `<div class="tip-head${so?' sn':''}">${head}</div>
     <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
-    <div class="tip-side">${side.blockside||'Curbside'} · sweeps ${day} ${fmtHour(r.fromhour)} to ${fmtHour(r.tohour)}</div>
+    <div class="tip-side">${side.blockside||'Curbside'} · ${ban?'no parking':'sweeps'} ${day} ${fmtHour(r.fromhour)} to ${fmtHour(r.tohour)}</div>
     <div class="tip-next ${rp.cls}">${so?so.next:rp.txt}</div>
     ${e?`<div class="tip-enf">${ICONS.target} Ticketed ~${fmtMin(e.avg)} · earliest ${fmtMin(e.lo)}</div>`:''}
     ${rpp?`<div class="tip-rpp">Permit Zone ${rpp.area}${rpp.hrlimit?' · '+rpp.hrlimit+'hr limit':''} · holders exempt</div>`:''}
@@ -2164,8 +2172,9 @@ function openSheet(group, activeKey){
   const {armNs,armRow,sweepingNow}=armFor(active,now);
   sheetArmNote=sweepingNow&&armNs?`, next sweep ${sweepWords(armNs,now).day}`:'';
   let vClass=verdictClass(ns),kicker='Park until',head='';
+  const _ban=isBanRow(active.row);  // the next restriction is a no parking rule, not a sweep (flag 32)
   if(!ns){kicker='Schedule';head='Posted sign';}
-  else if(now>=ns.start&&now<ns.end){kicker='Restricted';head='Sweeping now';}
+  else if(now>=ns.start&&now<ns.end){if(_ban){kicker='No parking';head='Until '+fmtHour(ns.toH);}else{kicker='Restricted';head='Sweeping now';}}
   else{head=sweepWords(ns,now).head;}  // "Tue 9AM", or "Mon night" for a sweep starting before 6 AM
   // past its season's break: "No sweeping until" / "April" / "next Mon 4/5"
   const _season=seasonFor(active.rows,ns); if(_season){kicker='No sweeping until';head=_season.month;}
@@ -2173,7 +2182,7 @@ function openSheet(group, activeKey){
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
   const sidesHtml=others.map(s=>{
-    const r=s.row||s.rows[0]; const rp=relPhrase(s.ns), so=seasonFor(s.rows,s.ns);
+    const r=s.row||s.rows[0]; const ban=isBanRow(r); const rp=relPhrase(s.ns,ban), so=seasonFor(s.rows,s.ns);
     const weeks=[r.week1,r.week2,r.week3,r.week4,r.week5].map(x=>String(x)==="1");
     const allW=weeks.every(Boolean);
     const wkHtml=weeks.map((on,i)=>`<span class="wk ${on?'on':'off'}">${i+1}</span>`).join('');
@@ -2182,7 +2191,7 @@ function openSheet(group, activeKey){
     const e=enfFor(group.cnn, normDay(r.weekday));
     const sw=swpFor(group.cnn, normDay(r.weekday));
     return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${s.blockside||'other'} side">
-      <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">STREET CLEANING</div></div>
+      <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">${ban?'NO PARKING':'STREET CLEANING'}</div></div>
       <div class="smeta">
         <div class="nm">${s.blockside||'Curbside'}${hol?' · holiday schedule':allW?' · every week':''}</div>
         <div class="nx ${rp.cls}${so?' sn':''}">${so?so.line:rp.short||rp.txt}</div>
@@ -2226,7 +2235,10 @@ function openSheet(group, activeKey){
   const _arp=relPhrase(ns);
   // the window: "9AM to 11AM" under a "Tue 9AM" head; "Tue 12 to 2 AM" under a "Mon night" one
   // a sweep by the side's holiday schedule says so where the weekly frequency would be
-  const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · no sweeping until '+_season.month:_arp.rel?' · '+_arp.rel:''}</div>`:'';
+  // a no parking rule says so where the frequency would be: "Tue 3 to 7 AM · no parking every night, December to March"
+  const _banSeason=_ban&&_ar.months&&window.PLACE?PLACE.seasonText(_ar.months):null;
+  const _banWords=!_ban?'':'no parking'+(!_ar.dates&&new Set(active.rows.filter(r=>isBanRow(r)&&!r.dates).map(r=>normDay(r.weekday))).size===7?' every night':'')+(_banSeason?', '+_banSeason:'');
+  const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · no sweeping until '+_season.month:_arp.rel?' · '+_arp.rel:''}</div>`:'';
   // The "park after the sweeper passes" rule — most useful when a sweep is active now or imminent (within 24h).
   const _soon=ns&&((now>=ns.start&&now<ns.end)||(ns.start-now)<864e5);
   // City holiday heads-up (lib/sweep-core.js holidayNote): regular sweeps stop on every holiday, and a side with a
@@ -2254,9 +2266,9 @@ function openSheet(group, activeKey){
 
   const _facts=[], _sweeping=!!ns&&now>=ns.start&&now<ns.end;
   if(ns){
-    _facts.push(['Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
+    _facts.push([_ban?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
     if(_sweeping){const m=Math.max(1,Math.round((ns.end-now)/6e4));_facts.push(['Ends in',m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':''),'red']);}
-    else if(_season)_facts.push(['In',_season.month,_arp.cls]);
+    else if(_season)_facts.push(['In',_season.short,_arp.cls]);
     else if(_arp.rel)_facts.push([/^in /.test(_arp.rel)?'In':'When',_arp.rel.replace(/^in /,''),_arp.cls]);
   }
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
@@ -2264,7 +2276,7 @@ function openSheet(group, activeKey){
   else if(_cfg&&_cfg.fine)_facts.push(['Fine',_cfg.fine,'']);
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0];
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
-  if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.month:sweepWords(_other.ns,now).head,'']);
+  if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
   const factsHtml=_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'';
   const calPref=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
   // Crowdsourced "Correct a Sign": opens the repo's existing wrong-data issue FORM with this block's
@@ -3242,26 +3254,29 @@ function apSetStyle(k,v){
     if(sheetSpot){applyAlertCfg(sheetSpot);paintAlertState(sheetSpot);}
   },600);
 }
+// Turn off all also stops a running parking timer (owner, 2026-12-01): the server's off for no side drops the device's
+// timer slot too (api/_store.js disarmSub / disarmIosSub), and the page forgets curbTimer. A curb's own Turn off leaves it.
 async function turnOffAllAlerts(){
   const list=liveAlerts(); if(!list.length)return;
   list.forEach(a=>{_offSeq[alertId(a)]=offSeq(a)+1;});  // re-arms queued or in flight stand down (reArm)
   Object.assign(AP,{confirmAll:false,busyAll:true}); renderAlertsPanel();
-  const done=msg=>{AP.busyAll=false;renderAlertsPanel();if(sheetSpot)paintAlertState(sheetSpot);toast(msg);};
+  const timer=!!savedTimer(), ok=timer?nbspLast('All alerts and your timer are off.'):'All alerts off.';
+  const done=msg=>{if(msg===ok){keepTimer(null);syncTimer();}AP.busyAll=false;renderAlertsPanel();if(sheetSpot)paintAlertState(sheetSpot);toast(msg);};
   if(window.__curbNativePush){
-    const r=await nativePush({off:true});  // names no side: the server turns off every watch of this phone
-    if(r.ok){forgetAlert();return done('All alerts off.');}
+    const r=await nativePush({off:true});  // names no side: the server turns off every watch of this phone, and its timer
+    if(r.ok){forgetAlert();return done(ok);}
     if(nativeDenied(r.message))return done('Turn notifications back on for CURB in Settings, then turn alerts off here.');
     curbReport('push-off-failed','ios all '+(r.message||'unknown'));return done("Couldn't turn alerts off, try again.");
   }
   try{
     await webQueue(async()=>{  // after any re-arm already sent, so the DELETE lands last
       const sub=pushSupported()?await(await navigator.serviceWorker.ready).pushManager.getSubscription():null;
-      if(sub){  // no side: every watch of this browser
+      if(sub){  // no side: every watch of this browser, and its timer
         const res=await fetch('/api/save-subscription',{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({subscription:sub.toJSON()})});
         if(!res.ok&&res.status!==404)throw new Error('HTTP '+res.status);
       }
     });
-    forgetAlert();done('All alerts off.');
+    forgetAlert();done(ok);
   }catch(err){curbReport('push-off-failed','web all '+((err&&err.message)||err));done("Couldn't turn alerts off, try again.");}
 }
 function openAlertsPanel(){

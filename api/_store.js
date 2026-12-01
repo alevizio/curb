@@ -371,8 +371,9 @@ export async function deleteSub(endpoint) {
 }
 
 /** Turn a web watch OFF ("✓ Alerts on" → Turn off): the one on `side` (sanitizeSide), or every watch of the
- *  device when side is null (a page from before multi-watch). Ownership = the endpoint AND its keys.auth,
- *  which only the browser holding the subscription has, compared in constant time with the stored one.
+ *  device when side is null (the Sweep alerts panel's Turn off all, or a page from before multi-watch), and then
+ *  its parking timer too (owner, 2026-12-01: Turn off all stops a running timer). Ownership = the endpoint AND its
+ *  keys.auth, which only the browser holding the subscription has, compared in constant time with the stored one.
  *  Disarms (spot = null — the cron skips spot-less records) rather than deleting, so auto-park and
  *  its tokens still resolve the subscription, and the de-dupe survives turning it back on for the same
  *  sweep. Other watches are never touched. → 'ok' (also when no armed watch is on that side) |
@@ -382,9 +383,10 @@ export async function disarmSub(endpoint, auth, side = null) {
   if (!r) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
   const slots = await readWatches(KEY, endpoint);
   const owner = slots.find((s) => s.rec); // watch 0 first
-  if (!owner) return 'not-found';
+  if (!owner) return side ? 'not-found' : stopTimer(endpoint, auth);   // a timer alone: proven against its own record
   if (!ownsSub(owner.rec, auth)) return 'forbidden';
   await disarmWatches(KEY, slots, side);
+  if (!side) await stopTimer(endpoint, auth);
   return 'ok';
 }
 // The browser's keys.auth against the stored one, in constant time (only the browser holding the subscription has it).
@@ -514,14 +516,15 @@ export async function deleteIosSub(token) {
   if (r) await r.hdel(KEY_IOS, ...allSlots(token));
 }
 
-/** Turn an iOS watch OFF: the one on `side`, or every watch of the token when side is null (the page's
- *  {off:true} before multi-watch). Like disarmSub: spot = null (the cron skips it) and the de-dupe map is
- *  kept, so turning alerts back on for the same sweep can't re-send a push already delivered. An unknown
- *  token stores nothing. */
+/** Turn an iOS watch OFF: the one on `side`, or every watch of the token when side is null (the Sweep alerts
+ *  panel's Turn off all, {off:true}, or a page from before multi-watch), and then its parking timer too. Like
+ *  disarmSub: spot = null (the cron skips it) and the de-dupe map is kept, so turning alerts back on for the same
+ *  sweep can't re-send a push already delivered. An unknown token stores nothing. */
 export async function disarmIosSub(token, side = null) {
   const r = redis();
   if (!r) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
   await disarmWatches(KEY_IOS, await readWatches(KEY_IOS, token), side);
+  if (!side) await stopIosTimer(token);
 }
 
 /** "I moved my car" from the iPhone app: the page's banner through the 1.0.8 bridge, or 1.0.9's action. Holding the token

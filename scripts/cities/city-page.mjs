@@ -108,6 +108,8 @@ function cityPage(id) {
   // A city with no parking rules that are not sweeps (flag 32: Toronto's North York night ban): its alerts keep the flag,
   // and the page says "no parking" where it would say swept
   const bans = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 32))), flagMask = bans ? 61 : 29;
+  // no sweeping at all, only no parking and declared rules (Toronto; not Chicago, whose winter ban sits beside its sweeps)
+  const onlyBans = bans && data.b.every((b) => b.d.every(([, , rules]) => rules.every((r) => r[5] & 36)));
   // The credit line a City asks for (Toronto: its Open Government Licence), in the menu and the welcome card
   const credit = c.credit || '';
 
@@ -255,7 +257,7 @@ const placeSides=rows=>new Set(rows.map(r=>r.cnn+r.cnnrightleft)).size;
     ['no SF ticket, sweeper or route files', /loadEnforcement\(\);[^\n]*\nloadSweeps\(\);[^\n]*\nloadRoutes\(\);[^\n]*\n/, ''],
     ['no SF hill file', /loadGrades\(\);[^\n]*\n/, ''],
     ['no SF hill words', '<script src="/lib/hill.js?v=3"></script>\n', ''],
-    ['no SF tow words', '<script src="/lib/tow.js?v=1"></script>\n', ''],   // the temporary no-parking line: DataSF, SF only
+    ['no SF tow words', '<script src="/lib/tow.js?v=2"></script>\n', ''],   // the temporary no-parking line: DataSF, SF only
     ['no SF tow permits', '  loadTow(group.cnn);\n', ''],
     ['no SF ticket history words', '<script src="/lib/tickets.js?v=1"></script>\n', ''],
     ['no SF schedule fixes', '<script src="/lib/sf-fixes.js?v=2"></script>\n', ''],
@@ -266,7 +268,7 @@ const placeSides=rows=>new Set(rows.map(r=>r.cnn+r.cnnrightleft)).size;
     ['a listed date in the badge', "function dayTag(r){return isHolidayRow(r)?'HOLIDAYS':",
       "function dayTag(r){if(Array.isArray(r.dates)){const n=nextSweep(r);return n?(MONLBL[n.mo-1]+' '+n.da).toUpperCase():'NO MORE DATES';}return isHolidayRow(r)?'HOLIDAYS':"],
     ['no week boxes for listed dates', "${allW||hol?'':`<div class=\"weeks\">${wkHtml}</div>`}", "${allW||hol||r.dates?'':`<div class=\"weeks\">${wkHtml}</div>`}"],
-    ['the dates after the next one', "${ns.holiday?'holiday schedule':freqLabel(_aw)}", "${ns.holiday?'holiday schedule':_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}"],
+    ['the dates after the next one', "${ns.holiday?'holiday schedule':_ban?_banWords:freqLabel(_aw)}", "${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}"],
     ['dates after: words', 'function freqLabel(weeks){', `// the city's date today ("YYYY-MM-DD"): an alert carries a listed rule's dates from today on, a year of them fits
 function todayISO(){const p=sfTodayParts();return p.y+'-'+String(p.mo).padStart(2,'0')+'-'+String(p.da).padStart(2,'0');}
 // a rule on listed dates: the dates after this one ("then Nov 2 and Nov 16"), or that it is the last
@@ -406,7 +408,7 @@ if(CAN_HOVER){
   ];
 
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
-  if (bans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
+  if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // a declared rule (Toronto's snow routes): the toast when its alerts turn on says what they do
   if (winter && c.winter.declared) edits.push(['declared: the alerts toast', 'function armedToast(spot){', 'function armedToast(spot){\n  if(window.WINTER){const t=WINTER.armedToast(spot);if(t)return toast(t);}']);
   if (!sweeps || perDay.every((n) => !n)) edits.push(['no day chips without sweeping', '<div class="dayrow" aria-label="Filter by sweep day">', '<div class="dayrow" aria-label="Filter by sweep day" style="display:none">']);
