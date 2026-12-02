@@ -28,7 +28,7 @@ for (const line of log.split('\n')) {
   if (SKIP.has(type)) continue;
   let [tag, cls] = TAGMAP[type] || ['New', 'new'];
   if (/\b(ios|apns|wkwebview|xcode|app ?store|swift)\b/i.test(subject)) { tag = 'iOS'; cls = 'ios'; }
-  text = cap(text.replace(/\s*\((?:WEB|ALE)-[\d-]+\)\s*$/i, '').trim());
+  text = cap(text.replace(/\s*\[(?:ci|skip) (?:skip|ci)\]/gi, '').replace(/\s*\((?:WEB|ALE)-[\d-]+\)\s*$/i, '').trim());   // [ci skip] is for Xcode Cloud, not readers
   if (!byDate.has(date)) byDate.set(date, []);
   byDate.get(date).push({ tag, cls, text });
 }
