@@ -46,25 +46,31 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
 <main class="wrap">
   <h1>Privacy<span class="d">.</span></h1>
   <p class="lede">The short version: <b>no accounts, no ads, no cookies, no tracking of you.</b> CURB is a map
-    built on public San Francisco open data. It works without knowing who you are.</p>
+    built on the public open data each city publishes. It works without knowing who you are.</p>
 
   <h2>What we don't do</h2>
   <p>No sign-up. No advertising. No cookies. No selling or sharing data. No third-party trackers. You can use
     the entire map, look up any block, and read the ticket data without giving us anything.</p>
 
-  <h2>The one thing we store about you</h2>
+  <h2>What we store for your alerts</h2>
   <p>If you tap <b>Sweep alerts</b> on a block, your browser creates a <b>push subscription</b> — an anonymous
-    endpoint your browser provides — and we save it with the block and sweep time you picked, so a scheduled
+    endpoint your browser provides — and we save it with the block and sweep time you picked (up to 5 blocks), so a scheduled
     job can send the "move your car" notification before sweeping. It contains no name, email, or account. In the iPhone app it is the anonymous device push token Apple provides, saved the same way.</p>
+  <p>Two things ride on that same anonymous subscription. If you tap <b>I moved my car</b>, we note on that block's
+    alert that this one sweep is done, so its other pings stop. If you start a <b>parking timer</b>, we save the block,
+    the time it ends and the length you picked, send one notification before it ends, and delete it once it has ended.</p>
   <p><b>Remove it any time:</b> tap <b>Turn off</b> on the block's alert, which removes the block and sweep time
     (the anonymous endpoint is kept, with nothing to send, so turning alerts back on doesn't repeat a push you
-    already got), or turn off notifications for curb.guide in your browser or phone settings. A subscription the
+    already got), or turn off notifications for curb.guide in your browser or phone settings. <b>Stop</b> removes a
+    timer, and <b>Turn off all</b> in the Sweep alerts panel removes every block and the timer. A subscription the
     browser has revoked is deleted the next time CURB tries to send to it.</p>
 
   <h2>Your location</h2>
   <p>On your first visit, curb.guide asks your browser for your location, once. It is used on your phone only, to
     open the map for your city, and is <b>never sent to us or stored</b>. Say no and nothing changes: the map stays on
     San Francisco, and CURB won't ask again. The locate button works the same way: your location only moves the map.</p>
+  <p>In the iPhone app, <b>Save Parking Spot</b> (a shortcut you set up yourself) sends your location to CURB once,
+    to find the block you parked on. CURB keeps the block, <b>never the coordinates</b>.</p>
 
   <h2>City requests</h2>
   <p>If you ask for your city on <a href="/cities">curb.guide/cities</a>, the city, the region, your answer and the link
@@ -88,13 +94,20 @@ html,body{min-height:100%;overflow-x:clip;-webkit-overflow-scrolling:touch}
 
   <h2>Where the data comes from</h2>
   <p>Everything CURB shows is public record from <a href="https://datasf.org" rel="noopener">DataSF</a> and
-    SFMTA — sweeping schedules, citations, permit areas, meters. CURB aggregates it; it never tracks
+    SFMTA — sweeping schedules, citations, permit areas, meters, time limits and temporary no-parking permits. CURB aggregates it; it never tracks
     enforcement or live activity. In the other cities it comes from each city's own open data, listed on
     <a href="/cities">curb.guide/cities</a>. The posted street sign is always the source of truth.</p>
+  <p>In San Francisco, your browser asks DataSF for the blocks on screen and a block's no-parking permits
+    directly, so DataSF sees those requests the way any website sees a visit. They don't go through CURB.</p>
+
+  <h2>Supporting CURB</h2>
+  <p>The <a href="/support">Support</a> page links to Ko-fi. If you send something, it happens on Ko-fi, under
+    Ko-fi's own privacy policy, and CURB never sees your card details.</p>
 
   <h2>Open source</h2>
   <p>The whole app is open source under the MIT license — you can read exactly what it does on
     <a href="https://github.com/alevizio/curb" rel="noopener">GitHub</a>. Questions? Open an issue there.</p>
+  <p>Last updated December 1, 2026.</p>
 </main>
 <!-- footer injected by /site.js -->
 </body></html>
