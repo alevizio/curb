@@ -1,6 +1,6 @@
 # Culver City
 
-Built 2026-12-02 as a preview. Data build: `scripts/cities/culver-city.mjs` → `data/culver-city/` (format in
+Built 2026-12-02 as a preview and made public the same day (the owner's pick, "Make it public now"). Data build: `scripts/cities/culver-city.mjs` → `data/culver-city/` (format in
 [city-build.md](city-build.md)); tests: `scripts/cities/culver-city.test.mjs`.
 
 ## Permission
@@ -37,6 +37,7 @@ domain too. Until it says yes, the night routes stay off the map.
 |---|---|---|
 | [Draftv1_Street_Sweeping_Map_WFL1](https://services2.arcgis.com/LNAhiRpezPbHTIUO/arcgis/rest/services/Draftv1_Street_Sweeping_Map_WFL1/FeatureServer/0) | 568 lines, one per curb: `DAY___TIME` ("Tuesday 8-10", "Wednesday 11-1"), plus `DAY_` and `TIME_` | The data behind the City's [interactive street sweeping map](https://experience.arcgis.com/experience/fa3689942316468fb44b19b8562f29d7). Last edited 27 Jul 2026. No street names (565 of 568 blank), no side. Public domain (see above). |
 | [CAMS Address Lines](https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0) (LA County eGIS) | Street centerlines with names, address ranges and parity | The block ids (`SourceID`), names, house numbers and the odd side. Already used for the LA County map, under the County's eGIS terms of use. |
+| [City and Unincorporated Boundaries (Legal)](https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/City_and_Unincorporated_Boundaries_(Legal)/FeatureServer/0) (LA County eGIS) | The City's outline, simplified to about 40 m: city.json `area` | Culver City's box is mostly Los Angeles, so a first visit opens this map only inside the outline (index.html `mapAt`); 853 of 882 block middles are inside, the rest sit on boundary streets. |
 
 - **Hours have no AM or PM.** 6 to 11 are read as the morning, 12 as noon and 1 to 5 as the afternoon: the windows run
   from 6 AM to 3 PM ("1-3" is 1 to 3 PM, "6-7" is 6 to 7 AM).
