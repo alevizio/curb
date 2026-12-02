@@ -640,6 +640,10 @@
       "destination": "/revere/n/:slug.html"
     },
     {
+      "source": "/culver-city",
+      "destination": "/culver-city.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

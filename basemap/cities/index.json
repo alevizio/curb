@@ -19,6 +19,11 @@
     "maxzoom": 13,
     "bytes": 10591710
   },
+  "culver-city": {
+    "build": "20261202",
+    "maxzoom": 13,
+    "bytes": 5800457
+  },
   "denver": {
     "build": "20261018",
     "maxzoom": 13,

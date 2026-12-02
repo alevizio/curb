@@ -1,0 +1,63 @@
+{
+ "id": "culver-city",
+ "name": "Culver City",
+ "region": "California",
+ "tz": "America/Los_Angeles",
+ "center": [
+  34.0079,
+  -118.4061
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   33.9752,
+   -118.4474
+  ],
+  [
+   34.0337,
+   -118.3715
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-05-25": "Memorial Day",
+  "2026-07-04": "Independence Day",
+  "2026-09-07": "Labor Day",
+  "2026-11-26": "Thanksgiving Day",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-05-31": "Memorial Day",
+  "2027-07-04": "Independence Day",
+  "2027-09-06": "Labor Day",
+  "2027-11-25": "Thanksgiving Day",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.culvercity.gov/City-Hall",
+ "holidaysNote": "The City's holiday table: no street sweeping on New Year's Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day and Christmas Day; normal sweeping on Martin Luther King Day and the Friday after Thanksgiving.",
+ "holidayRule": "all",
+ "fine": null,
+ "tow": null,
+ "fineSource": null,
+ "agency": "City of Culver City Public Works (Mobility and Traffic Engineering)",
+ "scheduleUrl": "https://www.culvercity.gov/Services/Parking-Streets-Transportation/Street-Sweeping",
+ "mapUrl": "https://experience.arcgis.com/experience/fa3689942316468fb44b19b8562f29d7",
+ "sources": [
+  {
+   "name": "Street Sweeping (City of Culver City, the data behind the City's street sweeping map)",
+   "url": "https://services2.arcgis.com/LNAhiRpezPbHTIUO/arcgis/rest/services/Draftv1_Street_Sweeping_Map_WFL1/FeatureServer/0",
+   "license": "Public domain, provided as is with no warranties (the City Traffic Engineer, by email, 2 Dec 2026)",
+   "fetched": "2026-12-02"
+  },
+  {
+   "name": "CAMS Address Lines (LA County eGIS)",
+   "url": "https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0",
+   "license": "LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)",
+   "fetched": "2026-12-02"
+  }
+ ],
+ "words": {
+  "rule": "Weekly street sweeping by posted signs: no parking for the two hours on the sign, one weekday a week, each side of a street on its own day.",
+  "afterpass": "All year · not on the City's six sweeping holidays",
+  "dataNotes": "The City's street sweeping map data gives each curb its own line with its weekday and two hour window. Each line was put on the side of LA County's street centerline it runs along. The night sweeping routes are only on the City's nighttime map, so they are not here yet."
+ }
+}

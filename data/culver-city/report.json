@@ -1,0 +1,533 @@
+{
+ "generated": "2026-12-02T18:43:38.340Z",
+ "season": "All year, weekly: the layer gives each curb one weekday and no week of the month, as the City's map shows it. No sweeping on the six holidays of the City's holiday table; no make-up day is mentioned.",
+ "input": {
+  "lines": 568,
+  "withSchedule": 567,
+  "unreadable": 1,
+  "schedules": {
+   "Wednesday 11-1": {
+    "lines": 42,
+    "km": 14.9
+   },
+   "Friday 11-1": {
+    "lines": 39,
+    "km": 14.2
+   },
+   "Tuesday 8-10": {
+    "lines": 44,
+    "km": 12.1
+   },
+   "Friday 8-10": {
+    "lines": 43,
+    "km": 11.2
+   },
+   "Monday 9-11": {
+    "lines": 42,
+    "km": 10.8
+   },
+   "Monday 10-12": {
+    "lines": 41,
+    "km": 10.4
+   },
+   "Monday 8-10": {
+    "lines": 34,
+    "km": 10.3
+   },
+   "Tuesday 9-11": {
+    "lines": 23,
+    "km": 9
+   },
+   "Wednesday 10-12": {
+    "lines": 17,
+    "km": 8.3
+   },
+   "Wednesday 1-3": {
+    "lines": 12,
+    "km": 8.1
+   },
+   "Thursday 1-3": {
+    "lines": 10,
+    "km": 7.5
+   },
+   "Tuesday 10-12": {
+    "lines": 21,
+    "km": 7.4
+   },
+   "Friday 10-12": {
+    "lines": 23,
+    "km": 7.4
+   },
+   "Thursday 8-10": {
+    "lines": 23,
+    "km": 6.5
+   },
+   "Friday 12-2": {
+    "lines": 20,
+    "km": 6.1
+   },
+   "Friday 9-11": {
+    "lines": 23,
+    "km": 6
+   },
+   "Thursday 11-1": {
+    "lines": 25,
+    "km": 5.9
+   },
+   "Thursday 9-11": {
+    "lines": 11,
+    "km": 4.6
+   },
+   "Wednesday 9-11": {
+    "lines": 15,
+    "km": 4.3
+   },
+   "Wednesday 8-10": {
+    "lines": 12,
+    "km": 3.8
+   },
+   "Monday 11-1": {
+    "lines": 13,
+    "km": 3.6
+   },
+   "Thursday 10-12": {
+    "lines": 10,
+    "km": 3.5
+   },
+   "Tuesday 11-1": {
+    "lines": 12,
+    "km": 3.1
+   },
+   "Thursday 12-2": {
+    "lines": 1,
+    "km": 0.4
+   },
+   "Tuesday 6-7": {
+    "lines": 2,
+    "km": 0.3
+   },
+   "Wednesday 8-12": {
+    "lines": 1,
+    "km": 0.2
+   },
+   "Monday 8-12": {
+    "lines": 2,
+    "km": 0.2
+   },
+   "Tuesday 8-12": {
+    "lines": 2,
+    "km": 0.1
+   },
+   "Thursday 8-12": {
+    "lines": 1,
+    "km": 0
+   },
+   "Friday 8-12": {
+    "lines": 3,
+    "km": 0
+   }
+  },
+  "fieldsDiffer": {
+   "lines": 9,
+   "examples": [
+    {
+     "id": 42,
+     "dayTime": "Tuesday 10-12",
+     "day": "Tuesday",
+     "time": "8-12"
+    },
+    {
+     "id": 76,
+     "dayTime": "Friday 11-1",
+     "day": "Friday",
+     "time": "9-11"
+    },
+    {
+     "id": 118,
+     "dayTime": "Friday 8-10",
+     "day": "Thursday",
+     "time": "8-10"
+    },
+    {
+     "id": 262,
+     "dayTime": "Friday 11-1",
+     "day": "Friday",
+     "time": "10-2"
+    },
+    {
+     "id": 351,
+     "dayTime": "Wednesday 10-12",
+     "day": "Wednesday",
+     "time": "10-2"
+    },
+    {
+     "id": 361,
+     "dayTime": "Wednesday 8-10",
+     "day": "Wednesday",
+     "time": "10-12"
+    },
+    {
+     "id": 373,
+     "dayTime": "Thursday 9-11",
+     "day": "Thursday",
+     "time": "10-2"
+    },
+    {
+     "id": 520,
+     "dayTime": "Thursday 1-3",
+     "day": "Wednesday",
+     "time": "1-3"
+    },
+    {
+     "id": 539,
+     "dayTime": "Thursday 8-10",
+     "day": "Thursday",
+     "time": "10-2"
+    }
+   ],
+   "note": "Lines where DAY_ and TIME_ disagree with DAY___TIME. DAY___TIME is the corrected field (a day moved, a 4 hour window cut to 2); the build reads it."
+  },
+  "centerlines": 6255,
+  "blockCenterlines": 4587,
+  "intersectionPiecesLeftOut": 185,
+  "box": [
+   -118.4474,
+   33.9751,
+   -118.3717,
+   34.0336
+  ]
+ },
+ "placement": {
+  "method": "Each curb line sampled every 5 m; a sample goes to the nearest Highway, Primary, Secondary or Minor surface centerline within 30 m whose direction is within about 37 degrees of the line, on the side where it lies (code shared with santa-monica.mjs). A side keeps a schedule carried by at least 15% of the block length and 15 m of curb (60% of a block shorter than 25 m).",
+  "sampledKm": 180.5,
+  "placedKm": 178.7,
+  "placedShare": 0.9901,
+  "metersBySideMeanDistance": {
+   "0": 253,
+   "1": 715,
+   "2": 1153,
+   "3": 4051,
+   "4": 5616,
+   "5": 11462,
+   "6": 14437,
+   "7": 28582,
+   "8": 33708,
+   "9": 29629,
+   "10": 20063,
+   "11": 9201,
+   "12": 7204,
+   "13": 3533,
+   "14": 2734,
+   "15": 2663,
+   "16": 1560,
+   "17": 174,
+   "18": 446,
+   "19": 225,
+   "20": 142,
+   "21": 102,
+   "23": 233,
+   "24": 212,
+   "25": 35,
+   "26": 28,
+   "27": 551,
+   "28": 3,
+   "29": 3
+  },
+  "linesMostlyUnplaced": 6,
+  "linesMostlyUnplacedKm": 0.59,
+  "unplacedExamples": [
+   {
+    "id": "391",
+    "label": "Tuesday 11-1",
+    "m": 209,
+    "at": [
+     -118.377883,
+     34.016327
+    ]
+   },
+   {
+    "id": "392",
+    "label": "Friday 8-10",
+    "m": 195,
+    "at": [
+     -118.379155,
+     34.017372
+    ]
+   },
+   {
+    "id": "64",
+    "label": "Tuesday 9-11",
+    "m": 125,
+    "at": [
+     -118.417766,
+     34.011894
+    ]
+   },
+   {
+    "id": "521",
+    "label": "Wednesday 1-3",
+    "m": 60,
+    "at": [
+     -118.394831,
+     34.014213
+    ]
+   },
+   {
+    "id": "407",
+    "label": "Friday 8-12",
+    "m": 0,
+    "at": [
+     -118.403328,
+     33.98862
+    ]
+   },
+   {
+    "id": "408",
+    "label": "Friday 8-12",
+    "m": 0,
+    "at": [
+     -118.403328,
+     33.98862
+    ]
+   }
+  ],
+  "sidesBelowThreshold": 34,
+  "sidesBelowThresholdKm": 0.29,
+  "sidesWithSeveralSchedules": 10,
+  "severalSchedulesExamples": [
+   {
+    "c": "7141BE8F-C141-4BE7-80DE-22DAB46C5EC7",
+    "s": "Redwood Ave",
+    "side": "West",
+    "rules": [
+     "Mon 8-10",
+     "Tue 8-10"
+    ]
+   },
+   {
+    "c": "64C55F5C-DB61-49EF-8AFD-057383FCCFAF",
+    "s": "Globe Ave",
+    "side": "Southwest",
+    "rules": [
+     "Mon 8-12",
+     "Tue 9-11"
+    ]
+   },
+   {
+    "c": "6D2F3CD0-E4EB-43A7-A4B4-4A2F5CCD783F",
+    "s": "Globe Ave",
+    "side": "Southwest",
+    "rules": [
+     "Mon 8-12",
+     "Tue 9-11"
+    ]
+   },
+   {
+    "c": "EDFA2ABE-EA26-42B1-8631-5C7C04D6B0ED",
+    "s": "S Slauson Ave",
+    "side": "Northeast",
+    "rules": [
+     "Mon 9-11",
+     "Fri 10-12"
+    ]
+   },
+   {
+    "c": "FCCEBDBA-D71D-48CC-B59F-65DC968862DE",
+    "s": "Culver Park Pl",
+    "side": "Northeast",
+    "rules": [
+     "Mon 10-12",
+     "Fri 11-13"
+    ]
+   },
+   {
+    "c": "060239FA-7453-405F-96C5-2DCA383F6098",
+    "s": "Midway Ave",
+    "side": "East",
+    "rules": [
+     "Wed 9-11",
+     "Fri 9-11"
+    ]
+   },
+   {
+    "c": "71D99886-949C-48CB-AD40-EFC06BF6B33D",
+    "s": "Irving Pl",
+    "side": "Southwest",
+    "rules": [
+     "Tue 6-7",
+     "Wed 11-13"
+    ]
+   },
+   {
+    "c": "B8D21AC6-4C89-41E2-9589-C6827037270B",
+    "s": "McConnell Blvd",
+    "side": "Southwest",
+    "rules": [
+     "Mon 8-10",
+     "Tue 8-10"
+    ]
+   },
+   {
+    "c": "0718FF26-0F2A-4A38-8128-16BFB5AAC41F",
+    "s": "Farragut Dr",
+    "side": "Northwest",
+    "rules": [
+     "Wed 13-15",
+     "Thu 9-11"
+    ]
+   },
+   {
+    "c": "A27ED410-DB66-4D0F-923C-E9EEC7864C89",
+    "s": "Coombs Ave",
+    "side": "Northeast",
+    "rules": [
+     "Wed 11-13",
+     "Thu 11-13"
+    ]
+   }
+  ]
+ },
+ "oldWindows": {
+  "sides": 2,
+  "examples": [
+   {
+    "c": "64C55F5C-DB61-49EF-8AFD-057383FCCFAF",
+    "s": "Globe Ave",
+    "side": "Southwest",
+    "rules": [
+     "Mon 8-12",
+     "Tue 9-11"
+    ]
+   },
+   {
+    "c": "6D2F3CD0-E4EB-43A7-A4B4-4A2F5CCD783F",
+    "s": "Globe Ave",
+    "side": "Southwest",
+    "rules": [
+     "Mon 8-12",
+     "Tue 9-11"
+    ]
+   }
+  ],
+  "replacedOnSameDay": {
+   "sides": 5,
+   "examples": [
+    {
+     "c": "9B8FF6DF-A529-4D7D-8ADB-8ECF3311C209",
+     "s": "Buckingham Pkwy",
+     "side": "East",
+     "dropped": [
+      "Mon 8-12"
+     ],
+     "kept": [
+      "Mon 8-10"
+     ]
+    },
+    {
+     "c": "53F58152-23C1-44CD-B6B8-BBFEE368C868",
+     "s": "Buckingham Pkwy",
+     "side": "East",
+     "dropped": [
+      "Mon 8-12"
+     ],
+     "kept": [
+      "Mon 8-10"
+     ]
+    },
+    {
+     "c": "01BBB77D-144C-4D13-9DC5-F31EB4CBEAE8",
+     "s": "Lucerne Ave",
+     "side": "Northwest",
+     "dropped": [
+      "Wed 8-12"
+     ],
+     "kept": [
+      "Wed 10-12"
+     ]
+    },
+    {
+     "c": "DB42E1E4-AA6A-4B9E-836B-905DEAE32E74",
+     "s": "Maxella Ave",
+     "side": "Southeast",
+     "dropped": [
+      "Tue 8-12"
+     ],
+     "kept": [
+      "Tue 8-10"
+     ]
+    },
+    {
+     "c": "A49F82D4-76B4-46A1-A9C7-59529117E4F8",
+     "s": "Maxella Ave",
+     "side": "Northwest",
+     "dropped": [
+      "Tue 8-12"
+     ],
+     "kept": [
+      "Tue 8-10"
+     ]
+    }
+   ],
+   "note": "A side with a window over two hours and a 2 hour window on the same weekday keeps only the 2 hour one: the City Traffic Engineer wrote on 2 Dec 2026 that the move to 2 hour windows is finished and the new signs are up."
+  },
+  "note": "Sides that still keep a window longer than two hours (no 2 hour window that day): these few lines may not be updated in the layer yet; kept as published (a longer window holds the 2 hour one)."
+ },
+ "sides": {
+  "blocksWithTwoSides": 704,
+  "sameRulesBothSides": 21,
+  "differentRulesBothSides": 683,
+  "oneSideOnly": 178
+ },
+ "output": {
+  "blocks": 882,
+  "sides": 1586,
+  "rules": 1596,
+  "rulesByDayAndHours": {
+   "Mon 8-10": 89,
+   "Tue 8-10": 100,
+   "Mon 10-12": 92,
+   "Fri 12-14": 62,
+   "Fri 9-11": 58,
+   "Wed 8-10": 40,
+   "Tue 10-12": 68,
+   "Thu 10-12": 39,
+   "Fri 11-13": 133,
+   "Mon 11-13": 35,
+   "Fri 10-12": 79,
+   "Thu 9-11": 26,
+   "Thu 11-13": 57,
+   "Fri 8-10": 110,
+   "Wed 10-12": 39,
+   "Thu 8-10": 63,
+   "Wed 11-13": 143,
+   "Mon 9-11": 112,
+   "Tue 9-11": 83,
+   "Wed 9-11": 32,
+   "Thu 13-15": 43,
+   "Wed 13-15": 50,
+   "Tue 11-13": 38,
+   "Thu 12-14": 1,
+   "Mon 8-12": 2,
+   "Tue 6-7": 2
+  },
+  "oddSideKnown": 802,
+  "openingView": {
+   "center": [
+    34.0079,
+    -118.4061
+   ],
+   "blocksWithin600m": 138
+  }
+ },
+ "skipped": {
+  "unreadable": [
+   {
+    "id": 376,
+    "schedule": "Monday 10-2",
+    "why": "no geometry"
+   }
+  ]
+ },
+ "notInTheLayer": "The night sweeping routes (the City's Street Sweeping Nighttime Map, a PDF from November 2025) are not in this layer. Asked the City whether that map's layer can be used too.",
+ "ticketCheck": "Culver City publishes no parking citations with time and place, so no ticket cross-check."
+}
