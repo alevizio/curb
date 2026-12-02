@@ -412,6 +412,24 @@ Sources:
 - Pittsburgh Street Centerline (Public Works; sweep_left and sweep_right) (license: Creative Commons CCZero (WPRDC)): https://data.wprdc.org/dataset/pittsburgh-street-centerlines
 - Neighborhoods (City of Pittsburgh), names only (license: City of Pittsburgh GIS data, provided as is (no license named)): https://services1.arcgis.com/YZCmUqbcsUpOKfj7/arcgis/rest/services/PGHWebNeighborhoods/FeatureServer/0
 
+## Revere, Massachusetts
+
+Map: https://curb.guide/revere. Rules page: https://curb.guide/revere/about. JSON: https://curb.guide/data/revere/city.json
+
+Street sweeping. Most streets are swept on two days a month, the even side on the first and the odd side on the second; main streets are swept every week, some early in the morning.
+
+April 1 to December 31. $50 ticket, and the car can be towed. The City names no sweeping holidays, so a sweep on a holiday still shows.
+
+Fine: $50. Tow: yes.
+
+The City's own page: https://www.revere.org/street-sweeping
+
+Sources:
+- Street Cleaning (Revere GIS, Street_Sweeping map) (license: City of Revere public map service (no license stated)): https://gis.revere.org/arcgis/rest/services/Street_Sweeping/MapServer/1
+- Street sweeping schedule, Office of the Parking Clerk (Revised Ordinances 10.99.210, Schedule XXI) (license: City of Revere public web page and ordinance (no license stated)): https://www.revere.org/departments/parking-clerk
+- MassGIS Roads (NG911 road centerlines) (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer
+- MassGIS Master Address Points (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer
+
 ## Riverside, California
 
 Map: https://curb.guide/riverside. Rules page: https://curb.guide/riverside/about. JSON: https://curb.guide/data/riverside/city.json

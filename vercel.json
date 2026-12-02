@@ -628,6 +628,18 @@
       "destination": "/winnipeg/n/:slug.html"
     },
     {
+      "source": "/revere/about",
+      "destination": "/revere/about.html"
+    },
+    {
+      "source": "/revere/n",
+      "destination": "/revere/n/index.html"
+    },
+    {
+      "source": "/revere/n/:slug",
+      "destination": "/revere/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

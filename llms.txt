@@ -1,6 +1,6 @@
 # CURB, curb.guide
 
-> Free, open source (MIT) street sweeping and parking maps for 35 cities in the US and Canada. Every curb side is
+> Free, open source (MIT) street sweeping and parking maps for 36 cities in the US and Canada. Every curb side is
 > colored by its next street sweep (or the city's other towable or ticketed rule, like alternate side or winter night
 > parking), with free alerts the evening before and 30 minutes before. No account, no ads. Each map is built from the
 > schedule its city publishes. The posted street sign always has the final word.
@@ -35,6 +35,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Paterson, New Jersey](https://curb.guide/paterson): street cleaning, $50 ticket, tow. Rules in plain words: https://curb.guide/paterson/about. Rules as JSON: https://curb.guide/data/paterson/city.json
 - [Philadelphia, Pennsylvania](https://curb.guide/philadelphia): street cleaning, $31 ticket. Rules in plain words: https://curb.guide/philadelphia/about. Rules as JSON: https://curb.guide/data/philadelphia/city.json
 - [Pittsburgh, Pennsylvania](https://curb.guide/pittsburgh): street cleaning, $30 ticket. Rules in plain words: https://curb.guide/pittsburgh/about. Rules as JSON: https://curb.guide/data/pittsburgh/city.json
+- [Revere, Massachusetts](https://curb.guide/revere): street sweeping, $50 ticket, tow. Rules in plain words: https://curb.guide/revere/about. Rules as JSON: https://curb.guide/data/revere/city.json
 - [Riverside, California](https://curb.guide/riverside): street sweeping, $46 ticket. Rules in plain words: https://curb.guide/riverside/about. Rules as JSON: https://curb.guide/data/riverside/city.json
 - [Sacramento, California](https://curb.guide/sacramento): street sweeping, $72.50 ticket, tow. Rules in plain words: https://curb.guide/sacramento/about. Rules as JSON: https://curb.guide/data/sacramento/city.json
 - [Saint Paul, Minnesota](https://curb.guide/saint-paul): street sweeping, tow. Rules in plain words: https://curb.guide/saint-paul/about. Rules as JSON: https://curb.guide/data/saint-paul/city.json

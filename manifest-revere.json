@@ -1,7 +1,7 @@
 {
-  "name": "CURB Revere (preview)",
+  "name": "CURB Revere",
   "short_name": "CURB Revere",
-  "description": "Revere street sweeping, block by block. A preview on the City's open data.",
+  "description": "Revere street sweeping, block by block, from the City's open data.",
   "start_url": "/revere",
   "scope": "/",
   "display": "standalone",

@@ -17,6 +17,8 @@ export const PUBLIC = [
   'everett', 'grand-rapids', 'malden', 'santa-ana', 'santa-barbara',
   // with their snow watches (Calgary emails, Winnipeg switches itself): owner, 2026-11-30
   'calgary', 'winnipeg',
+  // owner, 2026-12-01: "Make it public", with its hours from 10 signs (8 AM to 2 PM) and its holidays still unknown
+  'revere',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a
