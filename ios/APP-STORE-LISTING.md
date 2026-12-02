@@ -1,12 +1,12 @@
 # CURB — App Store Connect listing (paste-ready)
 
 **Name** (≤30): `CURB: Street Parking Map` (Ale's pick, 1 Nov 2026, live with 1.0.6; was `CURB: SF Street Parking`)
-**Subtitle** (≤30): `Sweeping alerts for 28 cities` (28 since 19 Nov 2026, when Lodi went public on the site: the owner's pick of 16 Nov, one version for both; 27 from the owner's pick of 13 Nov 2026, goes in with 1.0.8; was `Sweeping alerts for 25 cities`, live since 1.0.6, which left out Boston and Somerville). 28 = SF plus the 27 public city maps, as curb.guide/cities counts them
+**Subtitle** (≤30): `Sweeping alerts for 36 cities` (goes in with 1.0.9: the owner's pick of 1 Dec 2026, "Build 1.0.9 for TestFlight" with the store copy for 35 cities, 36 once Revere went public the same day; 36 = SF plus the 35 public city maps). Live until then: `Sweeping alerts for 28 cities` (28 since 19 Nov 2026, when Lodi went public on the site: the owner's pick of 16 Nov, one version for both; 27 from the owner's pick of 13 Nov 2026, goes in with 1.0.8; was `Sweeping alerts for 25 cities`, live since 1.0.6, which left out Boston and Somerville). 28 = SF plus the 27 public city maps, as curb.guide/cities counts them
 **Category:** Navigation (primary), Utilities (secondary) · **Price:** Free · **Age:** 4+
 **Support URL:** https://curb.guide
 
 **Promotional text** (≤170, editable anytime without review):
-`New look, more map. Search in one pill, the answer first on every block card, and one map for 28 cities.` (the owner's pick of 10 Nov 2026 with 1.0.7, the count moved from 25 to 27 on 13 Nov 2026 and to 28 on 19 Nov 2026; before that `New: CURB saves where you park by itself and puts a little car on that curb, so you know when to move it. Pick your car, or share where you parked.`, set 1 Nov 2026)
+`New look, more map. Search in one pill, the answer first on every block card, and one map for 36 cities.` (36 with 1.0.9, the owner's pick of 1 Dec 2026; the owner's pick of 10 Nov 2026 with 1.0.7, the count moved from 25 to 27 on 13 Nov 2026 and to 28 on 19 Nov 2026; before that `New: CURB saves where you park by itself and puts a little car on that curb, so you know when to move it. Pick your car, or share where you parked.`, set 1 Nov 2026)
 
 **Keywords** (≤100 chars; words already in the name and subtitle left out, since Apple joins them):
 ```
@@ -14,7 +14,7 @@ cleaning,SF,tickets,reminder,citation,permit,los angeles,oakland,nyc,chicago,tor
 ```
 
 ## Description
-Saved in App Store Connect on 1 Nov 2026 with 1.0.6 (the 13 Oct full records file text plus the MORE CITIES section). For 1.0.8 (13 Nov 2026) MORE CITIES counts 26 and names Boston and Somerville. Its first line said "from each city's open data" until 16 Nov 2026; the owner picked "from the schedules each city publishes", true for the open data portals, Somerville's web pages and a parking code alike (saved in App Store Connect that day). On 19 Nov 2026 Lodi went public on the site: MORE CITIES counts 27 and names Lodi.
+Saved in App Store Connect on 1 Nov 2026 with 1.0.6 (the 13 Oct full records file text plus the MORE CITIES section). For 1.0.8 (13 Nov 2026) MORE CITIES counts 26 and names Boston and Somerville. Its first line said "from each city's open data" until 16 Nov 2026; the owner picked "from the schedules each city publishes", true for the open data portals, Somerville's web pages and a parking code alike (saved in App Store Connect that day). On 19 Nov 2026 Lodi went public on the site: MORE CITIES counts 27 and names Lodi. With 1.0.9 (the owner's pick of 1 Dec 2026) it counts 35 and names Santa Ana, Santa Barbara, Malden, Everett, Revere, Grand Rapids, Calgary and Winnipeg.
 ```
 Your street-cleaning sign says 9 to 11am. The tickets say 9:12am.
 
@@ -38,13 +38,14 @@ MOVE-YOUR-CAR ALERTS
 • No more "I forgot it was Tuesday"
 
 MORE CITIES
-CURB now maps 27 more cities block by block, from the schedules each city publishes, with alerts before the rule starts:
-• Oakland, Berkeley, San Jose, Sacramento, Los Angeles, Unincorporated LA County, Santa Monica, Glendale, Riverside, San Diego, Denver, Saint Paul, Somerville, Lodi and Norfolk: street sweeping
+CURB now maps 35 more cities block by block, from the schedules each city publishes, with alerts before the rule starts:
+• Oakland, Berkeley, San Jose, Sacramento, Los Angeles, Unincorporated LA County, Santa Monica, Santa Ana, Santa Barbara, Glendale, Riverside, San Diego, Denver, Saint Paul, Somerville, Malden, Everett, Revere, Lodi and Norfolk: street sweeping
 • New York City and Hoboken: alternate side parking
 • Boston, Philadelphia, Pittsburgh, Paterson, Washington DC and Montréal (in French or English): street cleaning
 • Chicago and Madison: street sweeping and winter rules
+• Grand Rapids: odd/even parking
 • Milwaukee: night parking and winter rules
-• Toronto: winter parking
+• Toronto, Calgary and Winnipeg: winter parking and snow route bans
 Zoom out and tap a city pin, or open Cities in the ⓘ menu.
 
 THE SCALE OF IT
@@ -59,6 +60,22 @@ CURB reads the patterns in public data so you don't have to. But the posted phys
 Built by one person in San Francisco who got tired of the parking math.
 
 Free. No ads. No signup. No account. No cookies. If you turn on alerts, CURB stores an anonymous push token with the curb you picked.
+```
+
+## What's New (v1.0.9)
+Build 14. DRAFT for Alejandro to edit, not final (the owner's pick of 1 Dec 2026: "Build 1.0.9 for TestFlight", then set
+up 1.0.9 in App Store Connect with the 36-city copy above and stop before Submit). The change inside the app: the "I moved
+my car" button on sweep alerts (ios/CURB/Parking.swift MovedAction). The rest is curb.guide, already live, new since 1.0.8.
+Shot 8 still says "ONE MAP. 28 CITIES." until it is redone.
+```
+"I moved my car" and 8 more cities.
+
+• I moved my car: one tap on a sweep alert, right from the lock screen, stops the rest of that sweep's alerts.
+• Parking timer: start one on your curb, and CURB pings you before it ends.
+• San Francisco: temporary no parking signs on the block card, and each block's tickets from the last year.
+• New maps: Santa Ana, Santa Barbara, Grand Rapids, Malden, Everett, Revere, Calgary and Winnipeg. One map for 36 cities.
+
+The posted sign is always the final authority.
 ```
 
 ## What's New (v1.0.8)
@@ -239,6 +256,12 @@ Only the reminders that ask the user to move the car now are marked Time Sensiti
 
 AUTO-SAVE WHERE YOU PARK (new in 1.0.6)
 Two optional Shortcuts actions (App Intents): Save Parking Spot and Clear Parking Spot. Nothing runs on its own: the user makes an automation in the Shortcuts app (CarPlay, or a Bluetooth device, Disconnects / Connects) that runs them. Save Parking Spot sends the parked location once to curb.guide, which finds the nearest swept block in San Francisco and turns on that block's sweep reminders for this device's push token; it keeps the block, never the coordinates. Clear Parking Spot turns those reminders off. Outside San Francisco the action says so and saves nothing. To try it anywhere: in Shortcuts, add the CURB action Save Parking Spot to a new shortcut, set its Location to "Valencia St and 20th St, San Francisco", and run it. A "Parked" notification names the block and its next sweep, and the spot shows in the app under ⓘ, Sweep alerts.
+
+I MOVED MY CAR (new in 1.0.9)
+Every street sweeping reminder carries one notification action, "I moved my car". It runs in the background without opening the app: it tells curb.guide, with the device's push token, to send no more reminders for that one sweep (the next sweep on that block still gets its reminders). If it can't reach curb.guide, a notification says so. No other data is sent.
+
+PARKING TIMER
+Users can start a timer on a block (30 minutes to 4 hours, or until a time they enter). CURB sends one reminder before it ends and then deletes it. It is never started automatically.
 ```
 
 ## App Privacy (questionnaire answers)
