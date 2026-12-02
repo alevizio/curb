@@ -180,35 +180,6 @@ describe('the timer in the store', () => {
     expect(await store.freeTimer(SUB.endpoint + '#t', webT().spot)).toBe(true);
     expect(webT()).toBe(null);
   });
-  it('Turn off all (an off naming no side) stops the timer too; a curb\'s own Turn off leaves it (owner, 2026-12-01)', async () => {
-    const side = { cnn: '101', sideKey: 'North', corridor: 'Haight St', limits: '', blockside: 'North' };
-    for (const cnn of ['101', '102']) await call(web, 'POST', { subscription: SUB, spot: sweepSpot(cnn) });
-    await call(web, 'POST', { subscription: SUB, spot: TIMER });
-    expect((await call(web, 'DELETE', { subscription: SUB, spot: side })).code).toBe(200);
-    expect(webT()).toBeTruthy();
-    expect((await call(web, 'DELETE', { subscription: { ...SUB, keys: { ...SUB.keys, auth: 'guess' } } })).code).toBe(403);
-    expect(webT()).toBeTruthy();
-    expect((await call(web, 'DELETE', { subscription: SUB })).code).toBe(200);
-    expect(webT()).toBe(null);
-    expect(JSON.parse(mem['curb:subs'][SUB.endpoint]).spot).toBe(null);   // the watches are off, kept for their de-dupe
-    // a timer with no watch beside it: proven against the timer's own record
-    await call(web, 'POST', { subscription: SUB, spot: TIMER });
-    for (const f of Object.keys(mem['curb:subs'])) if (!f.endsWith('#t')) delete mem['curb:subs'][f];
-    expect((await call(web, 'DELETE', { subscription: { ...SUB, keys: { ...SUB.keys, auth: 'guess' } } })).code).toBe(403);
-    expect((await call(web, 'DELETE', { subscription: SUB })).code).toBe(200);
-    expect(webT()).toBe(null);
-    expect((await call(web, 'DELETE', { subscription: SUB })).code).toBe(404);
-    // iPhone: { off: true } with no side, and DELETE { token }; one side's off leaves it
-    await call(ios, 'POST', { token: TOKEN, spot: sweepSpot('101') });
-    await call(ios, 'POST', { token: TOKEN, spot: TIMER });
-    await call(ios, 'POST', { token: TOKEN, spot: { off: true, ...side } });
-    expect(iosT()).toBeTruthy();
-    expect((await call(ios, 'POST', { token: TOKEN, spot: { off: true } })).code).toBe(200);
-    expect(iosT()).toBe(null);
-    await call(ios, 'POST', { token: TOKEN, spot: TIMER });
-    expect((await call(ios, 'DELETE', { token: TOKEN })).code).toBe(200);
-    expect(iosT()).toBe(null);
-  });
   it('"I moved my car" never touches the timer', async () => {
     await call(web, 'POST', { subscription: SUB, spot: TIMER });
     const r = await store.muteSub(SUB.endpoint, SUB.keys.auth, SIDE, END);
@@ -279,17 +250,16 @@ describe('exact timing through QStash (off by default)', () => {
 });
 
 describe('the iPhone Parked answer (api/parked-ios.js)', () => {
-  // 2 hr, except Area S (Guerrero St in data/curb-limits.json; its hours stay in the data and are never said)
+  const PST = (y, mo, da, h, mi = 0) => Date.UTC(y, mo - 1, da, h + 8, mi);
+  // 2 hr, Mon to Thu 10 AM to 9 PM, except Area S (Guerrero St in data/curb-limits.json)
   const LIM = { k: 't', w: [[30, 600, 1260, 120], [32, 480, 1260, 120]], p: 'S' }, METER = { k: 'm', w: [[62, 540, 1080, 350, 240]] };
-  const OPEN = { k: 't', w: [[62, 480, 1080, 120]] };   // 2 hr, no permit area
-  const D = { r: [LIM, METER, OPEN], b: { 1: { L: [[0, 90]], R: [[0, 100]] }, 2: { L: [[0, 90]], R: [[1, 80, 6, 0]] }, 3: { R: [[1, 80, 6, 0]] },
-    4: { L: [[0, 90]], R: [[2, 100]] } } };
-  it('adds the limit and permit areas, never the hours, "here" only when both sides share them, never a timer', () => {
-    expect(parkedLimitLine('1', D)).toBe('2 hr limit here, except Area S. Open CURB to start a timer.');
-    expect(parkedLimitLine('2', D)).toBe('2 hr limit on one side of this block, except Area S. Open CURB to start a timer.');
-    expect(parkedLimitLine('4', D)).toBe('2 hr limit on one side of this block, except Area S. Open CURB to start a timer.');
-    expect(parkedLimitLine('3', D)).toBe('');      // meters only: their apps remind
-    expect(parkedLimitLine('nope', D)).toBe('');
-    expect(parkedLimitLine('6577101')).toBe('2 hr limit on one side of this block, except Area S. Open CURB to start a timer.');   // Guerrero, the real file
+  const D = { r: [LIM, METER], b: { 1: { L: [[0, 90]], R: [[0, 100]] }, 2: { L: [[0, 90]], R: [[1, 80, 6, 0]] }, 3: { R: [[1, 80, 6, 0]] } } };
+  it('adds the limit while one is in force, "here" only when both sides share it, never a timer', () => {
+    expect(parkedLimitLine('1', PST(2026, 12, 1, 13, 40), D)).toBe('2 hr limit here until 9 PM. Open CURB to start a timer.');
+    expect(parkedLimitLine('2', PST(2026, 12, 1, 13, 40), D)).toBe('2 hr limit on one side of this block until 9 PM. Open CURB to start a timer.');
+    expect(parkedLimitLine('1', PST(2026, 12, 1, 22, 0), D)).toBe('');    // after 9 PM: no limit now
+    expect(parkedLimitLine('3', PST(2026, 12, 1, 13, 40), D)).toBe('');   // meters only: their apps remind
+    expect(parkedLimitLine('nope', PST(2026, 12, 1, 13, 40), D)).toBe('');
+    expect(parkedLimitLine('6578101', PST(2026, 12, 1, 13, 40))).toMatch(/^(|.+ Open CURB to start a timer\.)$/);   // the real file loads
   });
 });

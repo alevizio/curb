@@ -255,13 +255,17 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   of meters on swept blocks joined, parity agrees 99.8%, 5,258 blocks, 562 KB (86 KB gzipped), loaded on the first SF sheet. Format:
   b[cnn][L|R] = [[rule, share %(, posts, posts on another schedule)]], largest share first; r[rule] = {k:'t', w:[[days mask, from min, to
   min, limit min]], p:'S'} or {k:'m', w:[[mask, from, to, rate cents, limit min]], tw:[[mask, from, to]]}. lib/curb-timer.js words it for
-  the page and api/parked-ios.js WITHOUT THE HOURS (owner, 2026-12-01, "until a few signs are checked": the Digital Curb's windows are often
-  templated, e.g. "8 to 10 AM Mon to Thu" on 11,066 zones, 94% of them swept on one of those days, and Guerrero's 2 hr limit starts at
-  10 AM there but 8 AM in hi6h-neyh; the hours stay in the data for later): the strip ("2 hr limit here, except Area S", "on part of this
-  side" under 50%, "Meter $3 to $4.75/hr, 4 hr max"; limits that differ only in hours merge in `sideRules`, several limits read as the
-  shortest), its ⓘ (the limit or rate and max, the share, the permit areas, other meters, the source, "CURB doesn't show the hours yet:
-  the City's curb data and the signs don't always agree. The posted sign wins."), the first chip's earliest hard stop (`hardStop`: now +
-  the limit or the meters' max, or the side's next sweep; within a day) and the Parked line (`sideLimit`). Not in the
+  the page and api/parked-ios.js WITH THE HOURS, limit starts corrected (`fixStarts`, applied in `sideRules`): the Digital Curb cuts its
+  templated "no parking 8 to 10 AM" sweeping window ("8 to 10 AM Mon to Thu" on 11,066 zones) out of time limits even on days a block
+  isn't swept, so a limit's windows with the same end and limit start at the earliest of their starts. Owner pick 2026-12-01 ("Bring
+  back, start at 8 AM") after 12 signs read in Street View (scratchpad signs10/results.md, the memory note curb-multi-city): 8 of 9
+  readable timed signs start at 8 AM on every posted day where the data started some days at 10 AM (Guerrero, Castro, Del Monte, Ocean,
+  California, San Jose Ave, Beverly, Pennsylvania, Vandewater); Cuvier (4 hr, 9 to 5) and Cherry (9 to 4) differ altogether; none matched
+  the data as published. Where wrong, the fix errs early, never late. The strip ("2 hr limit here, 8 AM to 9 PM, except Area S", "on part
+  of this side" under 50% counting rules with the same next window, "Meter $4.50/hr to 6 PM, 4 hr max"), its ⓘ (the week, the tow-away
+  windows, the other meters, the share, the source, "The posted sign wins."), the first chip's earliest hard stop (`hardStop`: now + the
+  limit inside its window, the meter's end or max, a tow-away window, or the side's next sweep; within a day) and the Parked line
+  (`limitNow`: "2 hr limit here until 9 PM."). Not in the
   data: holidays, temporary signs, re-parking rules. Unmetered tow-away windows aren't read (the Digital Curb's "No Parking" rows are mostly
   sweeping, which CURB has better). Checks: scripts/build-curb-limits.test.mjs, lib/curb-timer.test.mjs.
 - api/block.js + sitemap-blocks.xml (scripts/build-block-sitemap.mjs, `npm run build:blocksitemap`) —
@@ -902,13 +906,13 @@ QStash delayed message (empty body, deduplication id, one per device every 10 s)
 timer stores that moment as `exactISO` and timerDue holds it until then, the cron being the fallback after. Such runs count as QStash
 runs in curb:cron. The page (index.html "the parking timer", localStorage `curbTimer`, one per device): in the peek under the buttons on
 the car's side (CAR.at) or the side a timer runs on, else behind "Parking timer" lower down; SF's strip and its ⓘ (data/curb-limits.json,
-loaded only when CITY is 'sf'; no hours since 1-Dec-2026, see the curb-limits bullet) and a first chip "Until 3:40 PM · 2 hr limit" with
+loaded only when CITY is 'sf'; hours with corrected starts, see the curb-limits bullet) and a first chip "Until 3:40 PM · 2 hr limit" with
 the earliest hard stop (`.tchip.tsug`: plain `.sug` is the search list's absolute dropdown and hid the chip); running: "Ends 3:40 PM" with
 the time left, +30 min and Stop. The Sweep alerts panel lists a running timer above the curbs (Show on map, Stop); its Turn off
 all stops the timer too. The Parked answer
-(api/parked-ios.js via api/_park.js `parkedLimitLine`) adds "2 hr limit here, except Area S. Open CURB to start a timer." whenever the
-block has an unmetered limit, never deciding from the hours whether it is in force ("here" only when both sides share the limit and
-permit areas, else "on one side of this block"). Tests: api/_timer.test.mjs,
+(api/parked-ios.js via api/_park.js `parkedLimitLine`) adds "2 hr limit here until 9 PM. Open CURB to start a timer." when a limit is in
+force at that moment (`limitNow`, corrected starts; "here" only when both sides share the limit and its end, else "on one side of this
+block"). Tests: api/_timer.test.mjs,
 lib/curb-timer.test.mjs, scripts/build-curb-limits.test.mjs.
 
 Setup to run live: see README "Push notifications". Env: VAPID_{PUBLIC,PRIVATE}_KEY,
