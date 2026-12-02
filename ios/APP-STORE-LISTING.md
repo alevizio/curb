@@ -63,10 +63,12 @@ Free. No ads. No signup. No account. No cookies. If you turn on alerts, CURB sto
 ```
 
 ## What's New (v1.0.9)
-Build 14. DRAFT for Alejandro to edit, not final (the owner's pick of 1 Dec 2026: "Build 1.0.9 for TestFlight", then set
-up 1.0.9 in App Store Connect with the 36-city copy above and stop before Submit). The change inside the app: the "I moved
+Build 14. The owner approved the words below on 1 Dec 2026 ("Use it as is"), with "Build 1.0.9 for TestFlight": set up
+1.0.9 in App Store Connect with the 36-city copy above and stop before Submit. The change inside the app: the "I moved
 my car" button on sweep alerts (ios/CURB/Parking.swift MovedAction). The rest is curb.guide, already live, new since 1.0.8.
-Shot 8 still says "ONE MAP. 28 CITIES." until it is redone.
+Shot 8 redone for 36 (the owner's pick "Redo shot 8 for 36"): "ONE MAP. 36 CITIES.", Calgary and Winnipeg on the map (the
+crop moved down so Calgary isn't on the edge), 18 cities a column; on the Mac in ~/Documents/curb-store-shot8-36/
+(8-36-cities.png, a JPEG copy, us-map-4.mjs).
 ```
 "I moved my car" and 8 more cities.
 
