@@ -66,6 +66,7 @@ Free. No ads. No signup. No account. No cookies. If you turn on alerts, CURB sto
 Build 14. The owner approved the words below on 1 Dec 2026 ("Use it as is"), with "Build 1.0.9 for TestFlight": set up
 1.0.9 in App Store Connect with the 36-city copy above and stop before Submit. The change inside the app: the "I moved
 my car" button on sweep alerts (ios/CURB/Parking.swift MovedAction). The rest is curb.guide, already live, new since 1.0.8.
+PREPARED in App Store Connect on 1 Dec 2026 (Ale: "ok lets update with new submission"), NOT submitted: version 1.0.9 created, build 67 (Xcode Cloud, 1.0.9) attached, What's New, promotional text, description (MORE CITIES 35) and the App Review notes saved (the notes trimmed under Apple's 4,000 characters: 3,916), subtitle "Sweeping alerts for 36 cities" in App Information, release automatic, all users at once, rating kept; all read back after a reload. Screenshots (Face ID large slot): the 1.0.8 set kept with four swaps on the owner's picks (he preferred the old set to a full redesign): 3 "TOW SIGNS, FLAGGED." (Rivera St, a City posting), 5 "A PING BEFORE THE SWEEPER." (lock screen with I moved my car), 8 "ONE MAP. 36 CITIES.", 10 "2 HR LIMIT? START A TIMER." (Castro St); files in ~/Documents/curb-store-shots-109/set-1.0.9/. Add for Review and Submit are the owner's. The age rating banner (Location Sharing and Dating questions) isn't required until Jan 10, 2027.
 Shot 8 redone for 36 (the owner's pick "Redo shot 8 for 36"): "ONE MAP. 36 CITIES.", Calgary and Winnipeg on the map (the
 crop moved down so Calgary isn't on the edge), 18 cities a column; on the Mac in ~/Documents/curb-store-shot8-36/
 (8-36-cities.png, a JPEG copy, us-map-4.mjs).
@@ -260,10 +261,10 @@ AUTO-SAVE WHERE YOU PARK (new in 1.0.6)
 Two optional Shortcuts actions (App Intents): Save Parking Spot and Clear Parking Spot. Nothing runs on its own: the user makes an automation in the Shortcuts app (CarPlay, or a Bluetooth device, Disconnects / Connects) that runs them. Save Parking Spot sends the parked location once to curb.guide, which finds the nearest swept block in San Francisco and turns on that block's sweep reminders for this device's push token; it keeps the block, never the coordinates. Clear Parking Spot turns those reminders off. Outside San Francisco the action says so and saves nothing. To try it anywhere: in Shortcuts, add the CURB action Save Parking Spot to a new shortcut, set its Location to "Valencia St and 20th St, San Francisco", and run it. A "Parked" notification names the block and its next sweep, and the spot shows in the app under ⓘ, Sweep alerts.
 
 I MOVED MY CAR (new in 1.0.9)
-Every street sweeping reminder carries one notification action, "I moved my car". It runs in the background without opening the app: it tells curb.guide, with the device's push token, to send no more reminders for that one sweep (the next sweep on that block still gets its reminders). If it can't reach curb.guide, a notification says so. No other data is sent.
+Every street sweeping reminder has one action, "I moved my car". It runs in the background, sends the device's push token to curb.guide and stops the rest of that sweep's reminders (the next sweep still gets its own). Nothing else is sent.
 
 PARKING TIMER
-Users can start a timer on a block (30 minutes to 4 hours, or until a time they enter). CURB sends one reminder before it ends and then deletes it. It is never started automatically.
+Users can start a timer on a block (30 minutes to 4 hours, or until a time they enter). CURB sends one reminder before it ends, then deletes it. It never starts by itself.
 ```
 
 ## App Privacy (questionnaire answers)
