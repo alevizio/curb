@@ -59,9 +59,11 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         let content = response.notification.request.content
         if response.actionIdentifier == MovedAction.identifier {
             guard let push = MovedAction.Push(content.userInfo) else { completionHandler(); return }
+            // The system's handler isn't Sendable; it's called exactly once, after the mute has been posted.
+            nonisolated(unsafe) let done = completionHandler
             Task {
                 await MovedAction.run(push)
-                completionHandler()
+                done()
             }
             return
         }

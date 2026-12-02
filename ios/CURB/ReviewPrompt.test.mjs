@@ -63,7 +63,8 @@ describe('"I moved my car" (1.0.9): the app\'s side of the sweep push', () => {
     expect(PARKING).toMatch(/UNNotificationAction\(identifier: identifier, title: "I moved my car", options: \[\]\)/);   // no .foreground, no Face ID
     expect(APP_DELEGATE).toMatch(/didFinishLaunchingWithOptions[\s\S]*setNotificationCategories\(MovedAction\.categories\)/);
     // the action never opens a page or arms the rating ask, and tells iOS it's done only after the mute
-    expect(APP_DELEGATE).toMatch(/actionIdentifier == MovedAction\.identifier[\s\S]{0,200}await MovedAction\.run\(push\)\s*\n\s*completionHandler\(\)/);
+    // (the handler goes through `done`: Swift 6 refuses a non-Sendable closure captured by a Task, Xcode Cloud build 66)
+    expect(APP_DELEGATE).toMatch(/actionIdentifier == MovedAction\.identifier[\s\S]{0,400}let done = completionHandler[\s\S]{0,80}await MovedAction\.run\(push\)\s*\n\s*done\(\)/);
     // it reads the payload keys the sender writes
     for (const key of ['sweep', 'side', 'car', 'url']) expect(PARKING).toContain(`userInfo["${key}"]`);
   });
