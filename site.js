@@ -136,7 +136,9 @@
     tag: 'Know where to park, block by block, in every city CURB maps. It started in San Francisco, with the part no sign tells you.',
     app: '<a class="sn-fapp" href="' + APP + '" rel="noopener">Download the iOS app' + ext + '</a>'
       + '<a class="sn-fplay" href="' + ANDROID + '">' + BETA + '</a>',
-    data: '<a href="https://datasf.org" rel="noopener">Data: DataSF</a>',
+    // SF's own pages name DataSF; CURB's pages point at every city's sources, listed under each city on /cities
+    // (owner, 2026-12-01: "should there be more data points not just SF")
+    data: SF ? '<a href="https://datasf.org" rel="noopener">Data: DataSF</a>' : '<a href="/cities#list">Data: every city\'s sources</a>',
     fine: 'The posted street sign is always the source of truth: temporary signs &amp; holidays override everything here. ' +
       'Free &amp; open source (MIT), no accounts, no ads, no cookies. Made in San Francisco, on public data, ' +
       'with thanks to <b>SF Public Works</b> &amp; <b>SFMTA</b> for the records behind it.'
