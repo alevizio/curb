@@ -1,11 +1,11 @@
 <!DOCTYPE html><html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Changelog — CURB</title>
-<meta name="description" content="What's changed in CURB — the free San Francisco street-parking map. Three weeks, 213 commits; built in the open with a design timelapse.">
+<meta name="description" content="What's changed in CURB, the free street parking map, commit by commit since June 2026, with the map's design beside it as it changed.">
 <link rel="canonical" href="https://curb.guide/changelog">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Changelog — CURB">
-<meta property="og:description" content="Watch CURB take shape — three weeks of building, commit by commit, with a design timelapse.">
+<meta property="og:description" content="Watch CURB take shape: every commit since June 2026, with the map's design as it changed.">
 <meta property="og:url" content="https://curb.guide/changelog">
 <meta property="og:image" content="https://curb.guide/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,21 +27,25 @@
   .lede{font-weight:600;color:var(--soft);max-width:44em;margin-bottom:6px}
   .lede a{color:var(--meter);text-underline-offset:3px}
   a{color:var(--meter)}
-  /* design timelapse */
-  .tl{margin:clamp(26px,5vh,42px) 0 clamp(40px,7vh,68px);display:flex;gap:clamp(18px,4vw,38px);align-items:center;flex-wrap:wrap}
-  .tl-phone{flex:none;width:min(238px,60vw);aspect-ratio:420/760;position:relative;border:3px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--ink);box-shadow:6px 6px 0 var(--ink)}
-  .tl-phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .7s ease}
+  /* design timelapse: a sticky phone beside the log on desktop, inline at each design's date on phones */
+  .tla{display:none}
+  .tla .k{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:10px}
+  .tl-phone{width:100%;aspect-ratio:420/760;position:relative;border:3px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--ink);box-shadow:6px 6px 0 var(--ink)}
+  .tl-phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .5s ease}
   .tl-phone img.on{opacity:1}
-  .tl-side{flex:1;min-width:230px}
-  .tl-side .k{font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft)}
-  .tl-side h2{font-family:'Anton',sans-serif;font-size:clamp(30px,5.5vw,48px);text-transform:uppercase;line-height:.97;margin:6px 0 10px;border:0;padding:0}
-  .tl-side h2 .d{color:var(--red)}
-  .tl-cap{font-family:'Anton',sans-serif;color:var(--red)}
-  .tl-side p{font-weight:600;color:var(--soft);max-width:30em}
-  .tl-dots{display:flex;gap:8px;margin-top:16px}
-  .tl-dots button{width:13px;height:13px;border-radius:50%;border:2.5px solid var(--ink);background:transparent;cursor:pointer;padding:0}
-  .tl-dots button.on{background:var(--ink)}
-  h1 + .lede + .tl{margin-top:24px}
+  .tla-cap{font-family:'Anton',sans-serif;font-size:22px;line-height:1.1;text-transform:uppercase;color:var(--red);margin-top:16px}
+  .tlf{margin:2px 0 18px;width:min(200px,55vw)}
+  .tlf img{display:block;width:100%;height:auto;aspect-ratio:420/760;object-fit:cover;object-position:top center;border:3px solid var(--ink);border-radius:22px;background:var(--ink);box-shadow:5px 5px 0 var(--ink)}
+  .tlf figcaption{font-size:13px;font-weight:700;color:var(--soft);margin-top:12px}
+  .cllog>.entry:first-child{border-top:0;padding-top:clamp(18px,4vh,30px)}
+  @media (min-width:900px){
+    .wrap{max-width:1060px}
+    .clg{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(36px,5vw,64px);align-items:start;margin-top:clamp(26px,5vh,42px)}
+    .tla{display:block;position:sticky;top:104px}
+    .tlf{display:none}
+    .cllog>.entry:first-child{padding-top:0}
+  }
+  @media (prefers-reduced-motion:reduce){.tl-phone img{transition:none}}
   .entry{border-top:3px solid var(--ink);padding:22px 0 4px}
   .tl + .entry{border-top:0;padding-top:0}   /* no separator stroke directly under the timelapse */
   .entry .date{font-family:'Anton',sans-serif;font-size:21px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px}
@@ -62,27 +66,32 @@
   <p class="lede">CURB is built in the open — here's the whole thing, commit by commit, newest first.
     The complete history also lives on <a href="https://github.com/alevizio/curb/commits" rel="noopener">GitHub</a>.</p>
 
-  <div class="tl" id="tl">
-    <div class="tl-phone">
-      <img src="/icons/timelapse/01-2026-06-08.png" alt="CURB on June 8, 2026" data-cap="June 8" class="on">
-      <img src="/icons/timelapse/02-2026-06-10.png" alt="" data-cap="June 10">
-      <img src="/icons/timelapse/03-2026-06-12.png" alt="" data-cap="June 12">
-      <img src="/icons/timelapse/04-2026-06-13.png" alt="" data-cap="June 13">
-      <img src="/icons/timelapse/05-2026-06-16.png" alt="" data-cap="June 16">
-      <img src="/icons/timelapse/06-2026-06-22.png" alt="" data-cap="June 22">
-      <img src="/icons/timelapse/07-2026-06-29.png" alt="" data-cap="June 29">
-    </div>
-    <div class="tl-side">
-      <div class="k">From a windshield to this</div>
-      <h2>Watch CURB<br>take shape<span class="d">.</span></h2>
-      <p>Three weeks, 213 commits — the same screen from <span class="tl-cap" id="tlCap">June 8</span> to June 29, 2026.</p>
-      <div class="tl-dots" id="tlDots"></div>
-    </div>
-  </div>
-
+  <div class="clg">
+    <aside class="tla" aria-label="The map's design on the dates you're reading">
+      <div class="k">The map on</div>
+      <div class="tl-phone" id="tlPhone">
+        <!-- frames:start -->
+        <img src="/icons/timelapse/01-2026-06-08.png" alt="" data-date="2026-06-08" data-cap="June 8, 2026" loading="lazy">
+        <img src="/icons/timelapse/02-2026-06-10.png" alt="" data-date="2026-06-10" data-cap="June 10, 2026" loading="lazy">
+        <img src="/icons/timelapse/03-2026-06-12.png" alt="" data-date="2026-06-12" data-cap="June 12, 2026" loading="lazy">
+        <img src="/icons/timelapse/04-2026-06-13.png" alt="" data-date="2026-06-13" data-cap="June 13, 2026" loading="lazy">
+        <img src="/icons/timelapse/05-2026-06-16.png" alt="" data-date="2026-06-16" data-cap="June 16, 2026" loading="lazy">
+        <img src="/icons/timelapse/06-2026-06-22.png" alt="" data-date="2026-06-22" data-cap="June 22, 2026" loading="lazy">
+        <img src="/icons/timelapse/07-2026-06-29.png" alt="" data-date="2026-06-29" data-cap="June 29, 2026" loading="lazy">
+        <img src="/icons/timelapse/08-2026-09-27.jpg" alt="" data-date="2026-09-27" data-cap="September 27, 2026" loading="lazy">
+        <img src="/icons/timelapse/09-2026-10-18.jpg" alt="" data-date="2026-10-18" data-cap="October 18, 2026" loading="lazy">
+        <img src="/icons/timelapse/10-2026-10-31.jpg" alt="" data-date="2026-10-31" data-cap="October 31, 2026" loading="lazy">
+        <img src="/icons/timelapse/11-2026-11-09.jpg" alt="" data-date="2026-11-09" data-cap="November 9, 2026" loading="lazy">
+        <img src="/icons/timelapse/12-2026-12-01.jpg" alt="" data-date="2026-12-01" data-cap="December 1, 2026" class="on">
+        <!-- frames:end -->
+      </div>
+      <p class="tla-cap" id="tlCap" aria-live="polite">December 1, 2026</p>
+    </aside>
+    <div class="cllog">
   <!-- changelog:start -->
-    <div class="entry">
+    <div class="entry" data-date="2026-12-01">
       <h2 class="date">December 1, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/12-2026-12-01.jpg" alt="CURB's map on December 1, 2026" width="420" height="760" loading="lazy"><figcaption>The map on December 1, 2026</figcaption></figure>
       <div class="cl"><span class="tag new">New</span><p>The privacy page says what the timer, "I moved my car" and Save Parking Spot keep</p></div>
       <div class="cl"><span class="tag new">New</span><p>Revere is public, 36 cities</p></div>
       <div class="cl"><span class="tag ios">iOS</span><p>Let the "I moved my car" action compile under Swift 6</p></div>
@@ -96,7 +105,7 @@
       <div class="cl"><span class="tag new">New</span><p>"I moved my car" stops the rest of that sweep's alerts</p></div>
       <div class="cl"><span class="tag new">New</span><p>Temporary no-parking signs on San Francisco's curb card</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-30">
       <h2 class="date">November 30, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Support CURB in the map's menu</p></div>
       <div class="cl"><span class="tag new">New</span><p>The Support CURB button goes to Ko-fi</p></div>
@@ -125,43 +134,43 @@
       <div class="cl"><span class="tag fix">Fix</span><p>Rebuild for the City's Oct 21 exception street change</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Ask for the city outside every map, and list a numbered pin's cities</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-27">
       <h2 class="date">November 27, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Link CURB's Instagram, @curb.guide, in every page's footer</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-25">
       <h2 class="date">November 25, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Let Claude's mention search use its tools, and drop Reddit's retired RSS feed</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Run the Claude summary on its own API key, and drop "(success)" from its errors</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>One "load-failed" report when the map's scripts never come, not a code error</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-20">
       <h2 class="date">November 20, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Build the preview from the City's 2026 district schedule</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Say there is no sweeping or tickets when it rains</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>The about page says a car can be towed</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-19">
       <h2 class="date">November 19, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Show the Code's short windows as 9 AM to 3 PM, as the signs read</p></div>
       <div class="cl"><span class="tag new">New</span><p>Make the Lodi map public</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-18">
       <h2 class="date">November 18, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Retry a DataSF server error once, like a dropped connection</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>The map library's retry comes from curb.guide, not cdnjs again</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>84 more SF block sides follow their tickets, not the City's rows</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Shotwell's east side shows Thursday, from the City's own tickets (#66)</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-16">
       <h2 class="date">November 16, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>/cities says "the schedules each city publishes", not "open data"</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-12">
       <h2 class="date">November 12, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Make the Boston map public</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-11">
       <h2 class="date">November 11, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Montréal and Toronto read the temperature in Celsius</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>The Montréal card and bottom bar read French again</p></div>
@@ -172,71 +181,73 @@
       <div class="cl"><span class="tag new">New</span><p>Lodi, NJ as an unlisted preview, built from the Borough's Code</p></div>
       <div class="cl"><span class="tag new">New</span><p>A request for a community on the LA County map links that map</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-10">
       <h2 class="date">November 10, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>A request for a city CURB already covers gets its map, not an issue</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-09">
       <h2 class="date">November 9, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/11-2026-11-09.jpg" alt="CURB's map on November 9, 2026" width="420" height="760" loading="lazy"><figcaption>The map on November 9, 2026</figcaption></figure>
       <div class="cl"><span class="tag fix">Fix</span><p>The closed block card ends under its buttons on every phone</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>A block card opened where the last one was left, verdict out of view</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Layers button sank into the bottom bar inside the iPhone app</p></div>
       <div class="cl"><span class="tag new">New</span><p>Option B mobile layout, map first</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-07">
       <h2 class="date">November 7, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Draw which way to turn the wheels on a steep block's card</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-06">
       <h2 class="date">November 6, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Remind people to curb their wheels on steep blocks, and how</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-05">
       <h2 class="date">November 5, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Parking mode, what each curb allows at a chosen time</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>A motorcycle meter's rate no longer shows as the curb's price</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-04">
       <h2 class="date">November 4, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>The error log drops a scraper's reports and code the browser injects</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-11-01">
       <h2 class="date">November 1, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Keep the white-zones snapshot when SFMTA's Digital Curb layer is gone</p></div>
       <div class="cl"><span class="tag new">New</span><p>Both curbs apart when zoomed out, and six new cars to pick</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-31">
       <h2 class="date">October 31, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/10-2026-10-31.jpg" alt="CURB's map on October 31, 2026" width="420" height="760" loading="lazy"><figcaption>The map on October 31, 2026</figcaption></figure>
       <div class="cl"><span class="tag new">New</span><p>The car seen from above, parked along the curb, and pick your car</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-30">
       <h2 class="date">October 30, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>A little car where you parked, and Share where I parked</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-29">
       <h2 class="date">October 29, 2026</h2>
       <div class="cl"><span class="tag ios">iOS</span><p>Auto-save where you park with Save / Clear Parking Spot</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-26">
       <h2 class="date">October 26, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Check DataSF once more before calling curb.guide broken</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-24">
       <h2 class="date">October 24, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Point Android visitors on SF's map to the Play beta</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-23">
       <h2 class="date">October 23, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>@mention the repo owner in each new city issue</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>The request thank-you says "within a few hours"</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-22">
       <h2 class="date">October 22, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>About page titles capitalize every word</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Bus routes are free on Sunday and holiday winter mornings</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>The winter rules start the morning of December 2</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-20">
       <h2 class="date">October 20, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>A city request sent from a preview deployment is not stored</p></div>
       <div class="cl"><span class="tag ios">iOS</span><p>No App Store or Android beta links inside the Android app</p></div>
@@ -257,7 +268,7 @@
       <div class="cl"><span class="tag new">New</span><p>Take city requests from curb.guide/cities</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Turn off stores no block, as the privacy page says</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-19">
       <h2 class="date">October 19, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Vouch for Google Play's app signing key</p></div>
       <div class="cl"><span class="tag new">New</span><p>The CURB Android app, a Trusted Web Activity of curb.guide</p></div>
@@ -268,8 +279,9 @@
       <div class="cl"><span class="tag fix">Fix</span><p>Drop browser-extension promise rejections from the error log</p></div>
       <div class="cl"><span class="tag new">New</span><p>Night parking, tonight's side every night of the year</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-18">
       <h2 class="date">October 18, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/09-2026-10-18.jpg" alt="CURB's map on October 18, 2026" width="420" height="760" loading="lazy"><figcaption>The map on October 18, 2026</figcaption></figure>
       <div class="cl"><span class="tag fix">Fix</span><p>Draw the basemap under the winter streets, not just the center</p></div>
       <div class="cl"><span class="tag new">New</span><p>Email the owner when the City posts its winter parking notice</p></div>
       <div class="cl"><span class="tag new">New</span><p>Winter alternate side parking, as tonight's side once the City turns it on</p></div>
@@ -279,7 +291,7 @@
       <div class="cl"><span class="tag new">New</span><p>Previews for 23 cities, built from each City's own data</p></div>
       <div class="cl"><span class="tag new">New</span><p>One page, time core and alert path for any city built from open data</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-17">
       <h2 class="date">October 17, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>/boston/notes, the page to share with the City</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Layers show when switched on, and stay off when switched off</p></div>
@@ -289,7 +301,7 @@
       <div class="cl"><span class="tag new">New</span><p>A saved alert knows its city</p></div>
       <div class="cl"><span class="tag new">New</span><p>Every curb layer the Curb Lab data allows</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-16">
       <h2 class="date">October 16, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Neighborhood list on the welcome card, like SF's</p></div>
       <div class="cl"><span class="tag new">New</span><p>Crisp street level basemap downtown</p></div>
@@ -301,17 +313,17 @@
       <div class="cl"><span class="tag new">New</span><p>Curb.guide/boston preview generated from the SF page</p></div>
       <div class="cl"><span class="tag new">New</span><p>Build Boston's swept blocks and curb layers from City data</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-15">
       <h2 class="date">October 15, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Switch the 12 AM hour fix off on days the city feed already has right</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-13">
       <h2 class="date">October 13, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Quote the full records file: about 1.35 million tickets, over a million matched</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Read the records file's second tab (303k tickets, Aug 2025 to Mar 2026)</p></div>
       <div class="cl"><span class="tag ios">iOS</span><p>Retry one slow or failed App Store Connect answer before alerting</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-11">
       <h2 class="date">October 11, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Overnight ticket peaks read by the night before, like the app</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Put the city feed's 12 AM tickets back at 12 AM on /n/ and /tickets</p></div>
@@ -320,7 +332,7 @@
       <div class="cl"><span class="tag fix">Fix</span><p>Review fixes for the Sweep alerts panel</p></div>
       <div class="cl"><span class="tag new">New</span><p>A Sweep alerts panel in the ⓘ menu for every curb's alerts</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-05">
       <h2 class="date">October 5, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Never fill a holiday schedule onto a side-less block's watch</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>No "on city holidays" pill above a "No street sweeping" card</p></div>
@@ -350,21 +362,21 @@
       <div class="cl"><span class="tag fix">Fix</span><p>Count visits on block and neighborhood pages</p></div>
       <div class="cl"><span class="tag new">New</span><p>Wednesday email report for the owner</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-04">
       <h2 class="date">October 4, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Ship harfbuzzjs hb.wasm with the og function for satori 0.33</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-03">
       <h2 class="date">October 3, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Share card, privacy wording, press kit and review fixes before launch</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-02">
       <h2 class="date">October 2, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Neighborhood totals by the city's own label, rolling 24 months</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Steiner example from the 200 block, plain sourcing, no 'complete record', owner's quotes</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Correct stale and false numbers across the site before launch</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-10-01">
       <h2 class="date">October 1, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>A failed monthly data refresh opens an alert and wakes the on-call routine</p></div>
       <div class="cl"><span class="tag new">New</span><p>Retry a dropped Leaflet or time core, then say CURB didn't load</p></div>
@@ -375,7 +387,7 @@
       <div class="cl"><span class="tag fix">Fix</span><p>Skip reports from self-declared crawlers</p></div>
       <div class="cl"><span class="tag fix">Design</span><p>One time core per city, SF is the default instance</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-09-30">
       <h2 class="date">September 30, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Keep the logo on phones, still no white pill</p></div>
       <div class="cl"><span class="tag new">New</span><p>Phones show just the ≡ button, no white nav pill</p></div>
@@ -400,17 +412,18 @@
       <div class="cl"><span class="tag new">New</span><p>A ready-made wait-for-verify script for the ship gate</p></div>
       <div class="cl"><span class="tag new">New</span><p>Verify claude/ branches with tests and a real-browser walk before they ship</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-09-29">
       <h2 class="date">September 29, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Wake an on-call Claude routine when an alert opens or changes</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Retry a dropped connection once before "Couldn't load that area"</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-09-28">
       <h2 class="date">September 28, 2026</h2>
       <div class="cl"><span class="tag ios">iOS</span><p>Watch App Store reviews and alert on unanswered low ones</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-09-27">
       <h2 class="date">September 27, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/08-2026-09-27.jpg" alt="CURB's map on September 27, 2026" width="420" height="760" loading="lazy"><figcaption>The map on September 27, 2026</figcaption></figure>
       <div class="cl"><span class="tag fix">Fix</span><p>Join cross streets with a slash in /b/ titles, not an ampersand</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>No dangling "&amp;…" in clipped /b/ titles</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Bump the sweep-core script version for sweepCountdown</p></div>
@@ -482,22 +495,23 @@
       <div class="cl"><span class="tag new">New</span><p>Self-hosted parchment basemap, $0</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Move DataSF calls to data.sf.gov</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-07-04">
       <h2 class="date">July 4, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Block-page sitemap — ~10.5k long-tail /b/&lt;cnn&gt; landing pages</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-07-01">
       <h2 class="date">July 1, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Real DPW sweeper routes — Truck Routes layer + block sheet</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Drop build:enforcement from data-refresh (needs a local xlsx)</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-30">
       <h2 class="date">June 30, 2026</h2>
       <div class="cl"><span class="tag data">Data</span><p>June 30 #26-5451 batch — denser export, 190 -&gt; 227 blocks</p></div>
       <div class="cl"><span class="tag new">New</span><p>Vercel Speed Insights via shared chrome + index head</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-29">
       <h2 class="date">June 29, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/07-2026-06-29.png" alt="CURB's map on June 29, 2026" width="420" height="760" loading="lazy"><figcaption>The map on June 29, 2026</figcaption></figure>
       <div class="cl"><span class="tag fix">Design</span><p>More space below the timelapse + drop the stroke under it</p></div>
       <div class="cl"><span class="tag ios">iOS</span><p>Harden push-bridge re-tap + assert LocationBridge main-thread; build 6</p></div>
       <div class="cl"><span class="tag ios">iOS</span><p>Resolve first-launch locate timeout; bump to 1.0.1 (build 5)</p></div>
@@ -525,40 +539,41 @@
       <div class="cl"><span class="tag new">New</span><p>Expand sweeper coverage, publish the SF GPS dataset, add a changelog</p></div>
       <div class="cl"><span class="tag new">New</span><p>Label the sweeper-pass times as the city's REAL GPS (keep routes Beta)</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-28">
       <h2 class="date">June 28, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Rainbow-outlined logo (30° gradient), drop modal rule, run through June</p></div>
       <div class="cl"><span class="tag new">New</span><p>Festive Pride-weekend touch on the map (date-gated, auto-retires)</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-26">
       <h2 class="date">June 26, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Real "when the sweeper passes" from SF Public Works AVL GPS (#26-5451)</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-25">
       <h2 class="date">June 25, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Funding rails -- funding.json (FLOSS/fund manifest), FUNDING.yml, Code of Conduct</p></div>
       <div class="cl"><span class="tag new">New</span><p>Correct ticket-timing stats from the complete GPS dataset</p></div>
       <div class="cl"><span class="tag data">Data</span><p>Rebuild enforcement.json from the complete GPS citation record (#26-5453)</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-23">
       <h2 class="date">June 23, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Inline the Google logo with the attribution, drop the white box</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Show the Google logo alongside the per-viewport attribution (Map Tiles policy)</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-22">
       <h2 class="date">June 22, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/06-2026-06-22.png" alt="CURB's map on June 22, 2026" width="420" height="760" loading="lazy"><figcaption>The map on June 22, 2026</figcaption></figure>
       <div class="cl"><span class="tag new">New</span><p>Press kit page at /press (noindex), linked subtly in footers</p></div>
       <div class="cl"><span class="tag ios">iOS</span><p>Self-activating 'Get the iOS app' App Store link in the info menu</p></div>
       <div class="cl"><span class="tag new">New</span><p>Configurable push-notification cadence, voice, and on-device self-test</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-19">
       <h2 class="date">June 19, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Divider between pages and the rest, add Privacy, drop redundant Report-a-bug</p></div>
       <div class="cl"><span class="tag ios">iOS</span><p>Self-activating 'Rate CURB' — lights up via iTunes lookup once we're on the App Store</p></div>
       <div class="cl"><span class="tag new">New</span><p>Wire Correct-a-Sign to the existing wrong-data form + add Share/Send-feedback menu items</p></div>
       <div class="cl"><span class="tag new">New</span><p>Correct a Sign — report a wrong block straight to a pre-filled GitHub issue</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-18">
       <h2 class="date">June 18, 2026</h2>
       <div class="cl"><span class="tag fix">Fix</span><p>Remember Google's daily quota outage per SF-day, skip straight to CARTO</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Stop the attribution refresher from re-adding Google credit after CARTO fallback</p></div>
@@ -570,7 +585,7 @@
       <div class="cl"><span class="tag new">New</span><p>Add Juneteenth holiday + surface 'no sweeping — city holiday' note</p></div>
       <div class="cl"><span class="tag new">New</span><p>Surface the 'park after the sweeper passes' rule</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-17">
       <h2 class="date">June 17, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Phase 2 — per-neighborhood curb-mix + off-street garages</p></div>
       <div class="cl"><span class="tag new">New</span><p>Enrich neighborhood pages — enforcement explainer + high-intent FAQs</p></div>
@@ -579,8 +594,9 @@
       <div class="cl"><span class="tag new">New</span><p>Add 'The receipts' data-sources + methodology section</p></div>
       <div class="cl"><span class="tag new">New</span><p>Refresh social-preview cards</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-16">
       <h2 class="date">June 16, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/05-2026-06-16.png" alt="CURB's map on June 16, 2026" width="420" height="760" loading="lazy"><figcaption>The map on June 16, 2026</figcaption></figure>
       <div class="cl"><span class="tag ios">iOS</span><p>App Store screenshot framer (iPhone captures → 1290x2796 marketing PNGs)</p></div>
       <div class="cl"><span class="tag new">New</span><p>"22 Minutes" launch trailer generator</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Match install icons to the padded native app icon</p></div>
@@ -597,7 +613,7 @@
       <div class="cl"><span class="tag ios">iOS</span><p>Native push client — APNs registration bridge + deep links</p></div>
       <div class="cl"><span class="tag ios">iOS</span><p>Native iOS APNs transport alongside Web Push (ALE backend)</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-15">
       <h2 class="date">June 15, 2026</h2>
       <div class="cl"><span class="tag ios">iOS</span><p>Native bridges for Share and the .ics calendar reminder</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Service worker stale-while-revalidate (instant + fresh)</p></div>
@@ -616,8 +632,9 @@
       <div class="cl"><span class="tag new">New</span><p>"Back to map" button + scroll fix on sub-pages</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Make ticket bar charts render — fill was an inline span</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-13">
       <h2 class="date">June 13, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/04-2026-06-13.png" alt="CURB's map on June 13, 2026" width="420" height="760" loading="lazy"><figcaption>The map on June 13, 2026</figcaption></figure>
       <div class="cl"><span class="tag new">New</span><p>Per-block dynamic Open Graph cards</p></div>
       <div class="cl"><span class="tag new">New</span><p>"find a safe spot" move-mode + smart-pin prompt (ALE-164/168)</p></div>
       <div class="cl"><span class="tag new">New</span><p>"your car" persistent status strip + pin=parked</p></div>
@@ -636,8 +653,9 @@
       <div class="cl"><span class="tag fix">Fix</span><p>Toolbar tooltips drop down (not cropped) + cleaner permit chip</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Preconnect to tile.googleapis.com (now the live basemap host)</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-12">
       <h2 class="date">June 12, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/03-2026-06-12.png" alt="CURB's map on June 12, 2026" width="420" height="760" loading="lazy"><figcaption>The map on June 12, 2026</figcaption></figure>
       <div class="cl"><span class="tag fix">Fix</span><p>Clear the launch-check punch list</p></div>
       <div class="cl"><span class="tag new">New</span><p>Permit chip names the area + taps to outline it</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Share &amp; location buttons were dead — close button's hit-area blanketed the toolbar</p></div>
@@ -677,7 +695,7 @@
       <div class="cl"><span class="tag new">New</span><p>Truck-routes Beta explainer on /about + free 15-min alerts scheduler</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Complete overview when a viewport exceeds the row cap + day rollover</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-11">
       <h2 class="date">June 11, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>Info menu hub for all pages + truck-route day label</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Zoom-aware rendering so every layer holds up in/out</p></div>
@@ -686,8 +704,9 @@
       <div class="cl"><span class="tag new">New</span><p>Bottom-left legend, joined zoom pill, floating locate; routes flow fix</p></div>
       <div class="cl"><span class="tag fix">Design</span><p>Legend-first rows — map symbols + eye toggles + Beta tag</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-10">
       <h2 class="date">June 10, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/02-2026-06-10.png" alt="CURB's map on June 10, 2026" width="420" height="760" loading="lazy"><figcaption>The map on June 10, 2026</figcaption></figure>
       <div class="cl"><span class="tag new">New</span><p>/tickets — the SF parking ticket economy, visualized</p></div>
       <div class="cl"><span class="tag fix">Fix</span><p>Launch-hardening quick wins from verified deep research</p></div>
       <div class="cl"><span class="tag new">New</span><p>Share-a-block — /b/&lt;cnn&gt; pages, Share button, deep link</p></div>
@@ -708,7 +727,7 @@
       <div class="cl"><span class="tag new">New</span><p>Authentic SF sign stack on landing + permit-area browser in the app</p></div>
       <div class="cl"><span class="tag fix">Design</span><p>Distill pass from design critique — peek, two actions, drawn glyphs</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-09">
       <h2 class="date">June 9, 2026</h2>
       <div class="cl"><span class="tag new">New</span><p>First-run welcome + first-verdict alerts toast</p></div>
       <div class="cl"><span class="tag new">New</span><p>Curb.guide landing page — "an official notice you actually want to read"</p></div>
@@ -720,8 +739,9 @@
       <div class="cl"><span class="tag new">New</span><p>Branded 1200x630 social card + canonical curb.guide URLs</p></div>
       <div class="cl"><span class="tag new">New</span><p>Fix curb side matching for address search</p></div>
     </div>
-    <div class="entry">
+    <div class="entry" data-date="2026-06-08">
       <h2 class="date">June 8, 2026</h2>
+      <figure class="tlf"><img src="/icons/timelapse/01-2026-06-08.png" alt="CURB's map on June 8, 2026" width="420" height="760" loading="lazy"><figcaption>The map on June 8, 2026</figcaption></figure>
       <div class="cl"><span class="tag new">New</span><p>Deliver Google Maps key via gitignored config.js (local) + env-injected /config.js (Vercel)</p></div>
       <div class="cl"><span class="tag new">New</span><p>Official Google Map Tiles basemap with CARTO fallback; open at street zoom</p></div>
       <div class="cl"><span class="tag new">New</span><p>Initial commit: CURB — SF parking PWA with Web Push alerts</p></div>
@@ -730,30 +750,26 @@
 
   <p class="clfoot">Built solo, in the open, on San Francisco's public data — see every commit on
     <a href="https://github.com/alevizio/curb/commits" rel="noopener">GitHub →</a></p>
+    </div>
+  </div>
 </main>
 <!-- footer injected by /site.js -->
 <script>
+  // The sticky phone shows the design of the day being read: the newest frame on or before the entry at the phone's top edge.
   (function () {
-    var ph = document.querySelector('.tl-phone'); if (!ph) return;
-    var imgs = [].slice.call(ph.querySelectorAll('img')), cap = document.getElementById('tlCap'), dots = document.getElementById('tlDots');
-    var n = 0, timer;
-    imgs.forEach(function (_, i) {
-      var d = document.createElement('button'); d.type = 'button'; if (i === 0) d.className = 'on';
-      d.setAttribute('aria-label', imgs[i].getAttribute('data-cap'));
-      d.addEventListener('click', function () { show(i); restart(); });
-      dots.appendChild(d);
-    });
-    var dotEls = [].slice.call(dots.children);
-    function show(i) {
-      n = i; imgs.forEach(function (im, k) { im.classList.toggle('on', k === i); });
-      dotEls.forEach(function (d, k) { d.classList.toggle('on', k === i); });
-      cap.textContent = imgs[i].getAttribute('data-cap');
+    var ph = document.getElementById('tlPhone'), cap = document.getElementById('tlCap'); if (!ph || !cap) return;
+    var imgs = [].slice.call(ph.querySelectorAll('img')), entries = [].slice.call(document.querySelectorAll('.entry[data-date]'));
+    var wide = window.matchMedia('(min-width:900px)'), current = null, queued = false;
+    function frameFor(date) { var pick = imgs[0]; imgs.forEach(function (im) { if (im.getAttribute('data-date') <= date) pick = im; }); return pick; }
+    function sync() {
+      queued = false; if (!wide.matches || !imgs.length || !entries.length) return;
+      var line = ph.getBoundingClientRect().top, at = entries[entries.length - 1];
+      for (var i = 0; i < entries.length; i++) if (entries[i].getBoundingClientRect().bottom > line) { at = entries[i]; break; }
+      var im = frameFor(at.getAttribute('data-date')); if (im === current) return;
+      current = im; imgs.forEach(function (x) { x.classList.toggle('on', x === im); }); cap.textContent = im.getAttribute('data-cap');
     }
-    function next() { show((n + 1) % imgs.length); }
-    function restart() { clearInterval(timer); timer = setInterval(next, 1500); }
-    restart();
-    ph.addEventListener('mouseenter', function () { clearInterval(timer); });
-    ph.addEventListener('mouseleave', restart);
+    function later() { if (!queued) { queued = true; requestAnimationFrame(sync); } }
+    window.addEventListener('scroll', later, { passive: true }); window.addEventListener('resize', later); sync();
   })();
 </script>
 </body></html>

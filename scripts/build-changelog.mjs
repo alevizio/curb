@@ -34,20 +34,47 @@ for (const line of log.split('\n')) {
 }
 
 const fmt = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+// The design timelapse: the map on the day each design shipped (icons/timelapse/, 420x760 at 1x for June, 2x after).
+// Desktop: a sticky phone beside the log shows the design of the dates being read. Phones: each screen sits inline
+// at its date (owner, 2026-12-01: "show these images next to the change log instead of the top"). Add a frame here
+// after a design change: serve that commit, screenshot it at 420x760, then npm run build:changelog.
+const FRAMES = [
+  ['2026-06-08', '01-2026-06-08.png'], ['2026-06-10', '02-2026-06-10.png'], ['2026-06-12', '03-2026-06-12.png'],
+  ['2026-06-13', '04-2026-06-13.png'], ['2026-06-16', '05-2026-06-16.png'], ['2026-06-22', '06-2026-06-22.png'],
+  ['2026-06-29', '07-2026-06-29.png'], ['2026-09-27', '08-2026-09-27.jpg'], ['2026-10-18', '09-2026-10-18.jpg'],
+  ['2026-10-31', '10-2026-10-31.jpg'], ['2026-11-09', '11-2026-11-09.jpg'], ['2026-12-01', '12-2026-12-01.jpg'],
+];
+const dates = [...byDate.keys()].sort();
+const inlineAt = new Map();   // entry date -> frames shown inline there (the first day with entries on or after the frame)
+for (const [d, f] of FRAMES) {
+  const at = dates.find((x) => x >= d);
+  if (at) inlineAt.set(at, [...(inlineAt.get(at) || []), [d, f]]);
+}
+const src = (f) => `/icons/timelapse/${f}`;
+
 let html = '';
-for (const date of [...byDate.keys()].sort().reverse()) {
-  html += `    <div class="entry">\n      <h2 class="date">${fmt(date)}</h2>\n`;
+for (const date of [...dates].reverse()) {
+  html += `    <div class="entry" data-date="${date}">\n      <h2 class="date">${fmt(date)}</h2>\n`;
+  for (const [d, f] of inlineAt.get(date) || [])
+    html += `      <figure class="tlf"><img src="${src(f)}" alt="CURB's map on ${fmt(d)}" width="420" height="760" loading="lazy"><figcaption>The map on ${fmt(d)}</figcaption></figure>\n`;
   for (const { tag, cls, text } of byDate.get(date))
     html += `      <div class="cl"><span class="tag ${cls}">${esc(tag)}</span><p>${esc(text)}</p></div>\n`;
   html += '    </div>\n';
 }
+const newest = FRAMES[FRAMES.length - 1][0];
+const frames = FRAMES.map(([d, f]) => `        <img src="${src(f)}" alt="" data-date="${d}" data-cap="${fmt(d)}"${d === newest ? ' class="on"' : ' loading="lazy"'}>\n`).join('');
 
 const file = new URL('../changelog.html', import.meta.url);
 let doc = readFileSync(file, 'utf8');
-if (!/<!-- changelog:start -->[\s\S]*<!-- changelog:end -->/.test(doc)) {
-  console.error('changelog.html is missing the <!-- changelog:start/end --> markers'); process.exit(1);
+for (const m of ['changelog', 'frames']) {
+  if (!new RegExp(`<!-- ${m}:start -->[\\s\\S]*<!-- ${m}:end -->`).test(doc)) {
+    console.error(`changelog.html is missing the <!-- ${m}:start/end --> markers`); process.exit(1);
+  }
 }
 doc = doc.replace(/<!-- changelog:start -->[\s\S]*?<!-- changelog:end -->/, `<!-- changelog:start -->\n${html}    <!-- changelog:end -->`);
+doc = doc.replace(/<!-- frames:start -->[\s\S]*?<!-- frames:end -->/, `<!-- frames:start -->\n${frames}        <!-- frames:end -->`);
+doc = doc.replace(/(<p class="tla-cap" id="tlCap"[^>]*>)[^<]*(<\/p>)/, `$1${fmt(newest)}$2`);
 writeFileSync(file, doc);
 const n = [...byDate.values()].reduce((a, b) => a + b.length, 0);
 console.log(`changelog: ${n} entries across ${byDate.size} days`);
