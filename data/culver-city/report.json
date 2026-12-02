@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T18:43:38.340Z",
+ "generated": "2026-12-02T18:58:40.796Z",
  "season": "All year, weekly: the layer gives each curb one weekday and no week of the month, as the City's map shows it. No sweeping on the six holidays of the City's holiday table; no make-up day is mentioned.",
  "input": {
   "lines": 568,
@@ -517,6 +517,11 @@
     -118.4061
    ],
    "blocksWithin600m": 138
+  },
+  "area": {
+   "points": 89,
+   "blockMiddlesInside": 853,
+   "note": "city.json area: the City's legal boundary, simplified to about 40 m, [lat, lng]. Blocks on a boundary street can sit just outside it."
   }
  },
  "skipped": {

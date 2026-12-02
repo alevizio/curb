@@ -17,7 +17,8 @@ const FIRST = slice('const FIRST_VISIT=', '\n})();\n');
 const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1';
 const AT = { sf: [37.7596, -122.4148], chicago: [41.8818, -87.6278], hoboken: [40.744, -74.0305], newark: [40.7357, -74.1724], santaMonica: [34.0195, -118.4912],
   eastLA: [34.0239, -118.172], hollywood: [34.0928, -118.3287], montreal: [45.5017, -73.5673], boston: [42.3601, -71.0589], miami: [25.7617, -80.1918],
-  berkeley: [37.8716, -122.2727], oakland: [37.8044, -122.2712], lodi: [40.8779, -74.0834] };
+  berkeley: [37.8716, -122.2727], oakland: [37.8044, -122.2712], lodi: [40.8779, -74.0834],
+  culverCity: [34.0219, -118.3965], palms: [34.0222, -118.4045], marVista: [34.0024, -118.431] };
 
 function maps() { const g = {}; vm.createContext(g); vm.runInContext(MAPS + '\nthis.mapAt=mapAt; this.CITY_MAPS=CITY_MAPS;', g); return g; }
 
@@ -60,6 +61,14 @@ describe('the map at a point', () => {
     expect(mapAt(...AT.lodi)?.id).toBe('lodi');                  // public since 2026-11-19, inside New York's wide box
     expect(mapAt(...AT.berkeley)?.id).toBe('berkeley');
     expect(mapAt(...AT.sf)?.id).toBe('sf');
+  });
+  it('a map with an outline holds only the points inside it (Culver City, whose box is mostly Los Angeles)', () => {
+    const culver = maps().CITY_MAPS.find((m) => m.id === 'culver-city');
+    const inBox = ([lat, lng]) => { const [[s, w], [n, e]] = culver.bounds; return lat >= s && lat <= n && lng >= w && lng <= e; };
+    expect(culver.area.length).toBeGreaterThan(20);
+    expect(mapAt(...AT.culverCity)?.id).toBe('culver-city');                 // downtown, public since 2026-12-02
+    for (const p of [AT.palms, AT.marVista]) { expect(inBox(p)).toBe(true); expect(mapAt(...p)?.id).toBe('los-angeles'); }
+    expect(mapAt(...culver.center)?.id).toBe('culver-city');                 // its own opening view
   });
   it('places CURB doesn\'t map are none; a map can be left out', () => {
     expect(mapAt(...AT.miami)).toBe(null);

@@ -644,6 +644,18 @@
       "destination": "/culver-city.html"
     },
     {
+      "source": "/culver-city/about",
+      "destination": "/culver-city/about.html"
+    },
+    {
+      "source": "/culver-city/n",
+      "destination": "/culver-city/n/index.html"
+    },
+    {
+      "source": "/culver-city/n/:slug",
+      "destination": "/culver-city/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

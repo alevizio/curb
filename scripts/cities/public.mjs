@@ -19,6 +19,8 @@ export const PUBLIC = [
   'calgary', 'winnipeg',
   // owner, 2026-12-01: "Make it public", with its hours from 10 signs (8 AM to 2 PM) and its holidays still unknown
   'revere',
+  // owner, 2026-12-02: "Make it public now", the day the City said its layer is public domain (night routes not yet)
+  'culver-city',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

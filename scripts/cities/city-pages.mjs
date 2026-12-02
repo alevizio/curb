@@ -332,7 +332,7 @@ export function aboutPage(f) {
     <div class="stats">
       <div class="stat"><b>${num(f.blocks)}</b><span>blocks on the map</span></div>
       <div class="stat"><b>${num(f.sides)}</b><span>curb sides with a rule</span></div>
-      <div class="stat"><b>${esc(c.fine || 'A ticket')}</b><span>${c.fine ? 'a ticket' : 'amount not published'}${c.tow === 'yes' ? ', and a tow' : c.tow === 'sometimes' ? ', sometimes a tow' : ', no tow'}</span></div>
+      <div class="stat"><b>${esc(c.fine || 'A ticket')}</b><span>${c.fine ? 'a ticket' : 'amount not published'}${c.tow === 'yes' ? ', and a tow' : c.tow === 'sometimes' ? ', sometimes a tow' : c.tow === 'no' ? ', no tow' : ''}</span></div>
       <div class="stat"><b>${esc(day(f.generated))}</b><span>when the map's data was built</span></div>
     </div>
   </section>

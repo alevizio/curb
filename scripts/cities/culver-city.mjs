@@ -31,6 +31,10 @@ export const SOURCES = {
   centerlines: { url: 'https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0',
     oid: 'OBJECTID', outFields: 'OBJECTID,SourceID,FullName,Type,Elevation,From_L,To_L,From_R,To_R,Parity_L,Parity_R,LCity_L,LCity_R',
     file: 'centerlines.json' },
+  // the City's legal boundary, simplified to about 40 m: city.json `area`, so a first visit in Palms or Mar Vista (inside
+  // Culver City's box, outside the City) opens Los Angeles, not this map (index.html mapAt)
+  boundary: { url: 'https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/City_and_Unincorporated_Boundaries_(Legal)/FeatureServer/0',
+    file: 'boundary.json' },
 };
 const MAP_URL = 'https://experience.arcgis.com/experience/fa3689942316468fb44b19b8562f29d7';
 const SCHEDULE_URL = 'https://www.culvercity.gov/Services/Parking-Streets-Transportation/Street-Sweeping';
@@ -74,6 +78,15 @@ export function parseSchedule(dayTime) {
   const w = parseWindow(m[2]);
   if (!w) return { rules: [], why: `hours "${dayTime}"` };
   return { rules: [[dow, w.from, w.to, 31, 0, 0]] };
+}
+/** Whether a [lng, lat] point is inside a ring of [lat, lng] (city.json `area`, index.html mapAt's order). */
+export function inArea([lng, lat], ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [yi, xi] = ring[i], [yj, xj] = ring[j];
+    if ((yi > lat) !== (yj > lat) && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
 }
 /** A window longer than two hours: the old 4 hour windows the City is replacing (2 Dec 2026: the new ones are in place). */
 export const oldWindow = (r) => r[2] - r[1] > 2;
@@ -148,6 +161,18 @@ async function main() {
     for (const c of coords) for (const [lo, la] of c) { w = Math.min(w, lo); e = Math.max(e, lo); s = Math.min(s, la); n = Math.max(n, la); }
   }
 
+  // the City's outline, one ring of [lat, lng]
+  const boundary = await cached(SOURCES.boundary.file, async () => {
+    log('fetching the City boundary…');
+    const q = new URLSearchParams({ where: "CITY_NAME='Culver City'", outFields: 'CITY_NAME', outSR: '4326', geometryPrecision: '5', maxAllowableOffset: '0.0004', f: 'geojson' });
+    const r = await fetch(`${SOURCES.boundary.url}/query?${q}`);
+    if (!r.ok) throw new Error(`boundary: HTTP ${r.status}`);
+    return (await r.json()).features || [];
+  }, refresh);
+  if (boundary.length !== 1 || boundary[0].geometry?.type !== 'Polygon') throw new Error('boundary: expected one Polygon for Culver City (the layer changed)');
+  const area = boundary[0].geometry.coordinates[0].map(([lo, la]) => [+la.toFixed(4), +lo.toFixed(4)]);
+  if (area.length < 20 || area.length > 400) throw new Error(`boundary: ${area.length} points`);
+
   // 2. blocks: the County's centerlines in the box around the curbs (plus about 200 m)
   const box = [w - 0.002, s - 0.002, e + 0.002, n + 0.002].map((v) => +v.toFixed(4));
   const centerlines = await cached(SOURCES.centerlines.file, () => { log('fetching the CAMS centerlines…'); return fetchLayer(SOURCES.centerlines, box); }, refresh);
@@ -215,6 +240,8 @@ async function main() {
       license: 'Public domain, provided as is with no warranties (the City Traffic Engineer, by email, 2 Dec 2026)', fetched: today },
     { name: 'CAMS Address Lines (LA County eGIS)', url: SOURCES.centerlines.url,
       license: 'LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)', fetched: today },
+    { name: 'City and Unincorporated Boundaries (Legal) (LA County eGIS), for which map a first visit opens', url: SOURCES.boundary.url,
+      license: 'LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)', fetched: today },
   ];
   fs.mkdirSync(OUT, { recursive: true });
   let bw = 180, bs = 90, be = -180, bn = -90;
@@ -229,6 +256,7 @@ async function main() {
     id: 'culver-city', name: 'Culver City', region: 'California', tz: 'America/Los_Angeles',
     center: [center[1], center[0]].map((v) => +v.toFixed(4)), zoom: 15,
     bounds: [[+(bs - 0.002).toFixed(4), +(bw - 0.002).toFixed(4)], [+(bn + 0.002).toFixed(4), +(be + 0.002).toFixed(4)]],
+    area,
     holidays: HOLIDAYS, holidaysSource: HOLIDAYS_URL,
     holidaysNote: 'The City\'s holiday table: no street sweeping on New Year\'s Day, Memorial Day, Independence Day, Labor Day, Thanksgiving Day and Christmas Day; normal sweeping on Martin Luther King Day and the Friday after Thanksgiving.',
     holidayRule: 'all',
@@ -267,7 +295,9 @@ async function main() {
       note: 'Sides that still keep a window longer than two hours (no 2 hour window that day): these few lines may not be updated in the layer yet; kept as published (a longer window holds the 2 hour one).' },
     sides: { blocksWithTwoSides: both.length, sameRulesBothSides: sameBoth, differentRulesBothSides: both.length - sameBoth, oneSideOnly: out.length - both.length },
     output: { blocks: out.length, sides: sideCount, rules: ruleCount, rulesByDayAndHours: byRule, oddSideKnown: out.filter((b) => b.o).length,
-      openingView: { center: city.center, blocksWithin600m: bestN } },
+      openingView: { center: city.center, blocksWithin600m: bestN },
+      area: { points: area.length, blockMiddlesInside: out.filter((b) => inArea(b.g[Math.floor(b.g.length / 2)], area)).length,
+        note: 'city.json area: the City\'s legal boundary, simplified to about 40 m, [lat, lng]. Blocks on a boundary street can sit just outside it.' } },
     skipped: { unreadable },
     notInTheLayer: 'The night sweeping routes (the City\'s Street Sweeping Nighttime Map, a PDF from November 2025) are not in this layer. Asked the City whether that map\'s layer can be used too.',
     ticketCheck: 'Culver City publishes no parking citations with time and place, so no ticket cross-check.',

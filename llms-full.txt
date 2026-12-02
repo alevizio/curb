@@ -80,6 +80,23 @@ Sources:
 - Winter Overnight Parking Restrictions (Streets and Sanitation) (license: City of Chicago Data Portal terms of use): https://data.cityofchicago.org/d/mcad-r2g5
 - Boundaries - Community Areas (license: City of Chicago Data Portal terms of use): https://data.cityofchicago.org/d/igwz-8jzy
 
+## Culver City, California
+
+Map: https://curb.guide/culver-city. Rules page: https://curb.guide/culver-city/about. JSON: https://curb.guide/data/culver-city/city.json
+
+Street sweeping. Weekly street sweeping by posted signs: no parking for the two hours on the sign, one weekday a week, each side of a street on its own day.
+
+All year · not on the City's six sweeping holidays
+
+City of Culver City Public Works (Mobility and Traffic Engineering) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Memorial Day (Mon, May 25, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Memorial Day (Mon, May 31, 2027); Independence Day (Sun, Jul 4, 2027); Labor Day (Mon, Sep 6, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.culvercity.gov/Services/Parking-Streets-Transportation/Street-Sweeping
+
+Sources:
+- Street Sweeping (City of Culver City, the data behind the City's street sweeping map) (license: Public domain, provided as is with no warranties (the City Traffic Engineer, by email, 2 Dec 2026)): https://services2.arcgis.com/LNAhiRpezPbHTIUO/arcgis/rest/services/Draftv1_Street_Sweeping_Map_WFL1/FeatureServer/0
+- CAMS Address Lines (LA County eGIS) (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0
+- City and Unincorporated Boundaries (Legal) (LA County eGIS), for which map a first visit opens (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/City_and_Unincorporated_Boundaries_(Legal)/FeatureServer/0
+
 ## Denver, Colorado
 
 Map: https://curb.guide/denver. Rules page: https://curb.guide/denver/about. JSON: https://curb.guide/data/denver/city.json

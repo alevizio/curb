@@ -16,9 +16,10 @@ const ids = fs.readdirSync(ROOT + 'data', { withFileTypes: true })
   .filter((d) => d.isDirectory() && d.name !== 'boston' && fs.existsSync(`${ROOT}data/${d.name}/city.json`) && fs.existsSync(`${ROOT}data/${d.name}/segments.json`))
   .map((d) => d.name).sort();
 
-const configs = {};
+const configs = {}, areas = {};
 for (const id of ids) {
   const c = JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8'));
+  if (c.area) areas[id] = c.area;
   if (c.id !== id) throw new Error(`data/${id}/city.json: id is "${c.id}", not "${id}"`);
   for (const k of ['tz', 'center', 'zoom', 'bounds', 'holidays']) if (c[k] == null) throw new Error(`data/${id}/city.json: no ${k}`);
   configs[id] = Object.fromEntries(KEEP.filter((k) => c[k] != null).map((k) => [k, c[k]]));
@@ -43,9 +44,11 @@ for (const id of PUBLIC) if (!configs[id]) throw new Error(`scripts/cities/publi
 // Boston, built by hand, has no entry in lib/city-configs.js: its line comes from public.mjs's BOSTON
 const maps = [...PUBLIC, BOSTON.id];
 const blocks = Object.fromEntries(maps.map((id) => [id, JSON.parse(fs.readFileSync(`${ROOT}data/${id}/segments.json`, 'utf8')).b.length]));
+// A city whose box is mostly another city's streets (Culver City inside Los Angeles) carries its outline, city.json `area`
+// ([lat, lng] ring): mapAt then opens it only for a point inside the outline.
 const lines = maps.sort((a, b) => blocks[b] - blocks[a] || a.localeCompare(b)).map((id) => {
-  const c = id === BOSTON.id ? BOSTON : configs[id];
-  return JSON.stringify({ id, name: c.name, region: c.region, path: '/' + id, center: c.center, bounds: c.bounds }) + ',';
+  const c = id === BOSTON.id ? BOSTON : configs[id], area = areas[id];
+  return JSON.stringify({ id, name: c.name, region: c.region, path: '/' + id, center: c.center, bounds: c.bounds, ...(area ? { area } : {}) }) + ',';
 });
 // the lines between index.html's /* <name>:start */ and /* <name>:end */ markers (extracted: CITY_MAPS and CITY_SOON both use it)
 function writeMarked(name, list) {

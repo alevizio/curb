@@ -187,7 +187,7 @@ describe('the generated pages are current', () => {
     expect(block).toContain(JSON.stringify({ id: BOSTON.id, name: BOSTON.name, region: BOSTON.region, path: '/boston', center: BOSTON.center, bounds: BOSTON.bounds }));
     for (const id of PUBLIC) {
       const c = json(`data/${id}/city.json`);
-      expect(block).toContain(JSON.stringify({ id, name: c.name, region: c.region, path: '/' + id, center: c.center, bounds: c.bounds }));
+      expect(block).toContain(JSON.stringify({ id, name: c.name, region: c.region, path: '/' + id, center: c.center, bounds: c.bounds, ...(c.area ? { area: c.area } : {}) }));
     }
     expect(home).toContain('const CITY_MAPS=[{"id":"sf","name":"San Francisco"');
   });
