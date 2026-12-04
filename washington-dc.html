@@ -873,6 +873,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .towline{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:6px 4px 6px 10px;border:1.5px solid var(--ink);border-radius:12px;
     background:color-mix(in srgb,var(--pop-amber) 70%,var(--sign-white));color:var(--ink);font:inherit;font-size:13.5px;font-weight:800;line-height:1.3;text-align:left;cursor:pointer}
   .tow.soft .towline{background:var(--sign-white);border-style:dashed;font-weight:700}
+  div.towline{cursor:default}   /* a sign's own tow line has no details to open */
   .towline .towx{flex:1;min-width:0}
   .towx .nw,.towdet .nw{white-space:nowrap}
   .towline .twarn{flex:none;width:17px;height:17px}
@@ -1208,7 +1209,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=8"></script>
 <script>window.CURB_CITY="washington-dc";</script>
-<script src="/lib/city-configs.js?v=90dfef31"></script>
+<script src="/lib/city-configs.js?v=4e83df95"></script>
 <script src="/lib/city.js?v=54c791ba"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
@@ -1536,6 +1537,14 @@ function towHtml(cnn,side){
     +`<div class="towdet" id="towDet" hidden><dl>${towDetail(p).map(([k,v])=>`<dt>${k}</dt><dd>${x(v)}</dd>`).join('')}</dl>${more}`
     +`<p class="tsrc">${x(src.text)} <a href="${src.href}" target="_blank" rel="noopener">Open the data ↗</a></p>`
     +`<p class="tsign">The posted sign wins. Check it before you leave the&nbsp;car.</p></div></div>`;
+}
+// A side whose own sign says Tow Away Zone, in a city whose facts word it (`towSide`; Hoboken, OPRA 26-3343, owner pick
+// 2026-12-03): the same amber line, worded by the city, no details. Other cities flag towing on most rules (rule flag 2),
+// so the flag alone never shows it.
+function signTowHtml(rows){
+  const cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
+  if(!cfg||!cfg.towSide||!(rows||[]).some(r=>r.tow==='1'))return '';
+  return `<div class="tow hrs"><div class="towline">${TOW_WARN}<span class="towx">${esc(nbspLast(cfg.towSide))}</span></div></div>`;
 }
 document.getElementById('sheetBody').addEventListener('click',e=>{
   const b=e.target.closest('#towBtn'); if(!b)return;
@@ -2284,7 +2293,7 @@ function openSheet(group, activeKey){
     <div class="verdict ${vClass}"><span class="kicker">${kicker}</span>
       <div class="headrow"><span class="head">${head}</span></div>${_season?`<span class="vnext">${_season.next}</span>`:''}</div>
     <div class="where"><span class="wtxt"><span id="rangeSlot">${fmtRange(group.cnn)}</span>${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></span><span class="hmeter" id="headMeter" style="display:none" title="Metered curb: pay at the meter; it shows the hours &amp; rates">${METER_ICON}Metered</span></div>
-    <div id="towSlot" data-cnn="${group.cnn}" data-side="${active.blockside||''}">${towHtml(group.cnn,active.blockside)}</div>
+    <div id="towSlot" data-cnn="${group.cnn}" data-side="${active.blockside||''}">${towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}</div>
     <div class="chips"><span class="chip rpp" id="rppSlot" style="display:none"></span></div>
     ${_holNote}
     <div id="hillStripSlot">${hillStrip(group.cnn,_ar&&_ar.cnnrightleft)}</div>

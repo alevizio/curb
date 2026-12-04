@@ -364,7 +364,10 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   boston-page.mjs; never hand-edit; it also writes manifest-<id>.json and the page's vercel.json rewrite; a city page has
   no layers yet, so SF's tiles and the Layers button are hidden and only `#carBtn` stays in the right-hand stack: owner,
   2026-11-11, "Layers is empty"; a city whose city.json has `words.source`, Lodi's "the Borough's parking code", says that
-  wherever the others say "<City> open data"); basemap:
+  wherever the others say "<City> open data"; a city whose city.json has `towSide`, Hoboken's "Tow away zone during street
+  cleaning" (owner pick 2026-12-03, from OPRA 26-3343's six sides), shows SF's amber tow line, with no details, on a side
+  whose rules are flagged 2: index.html `signTowHtml`; most cities flag 2 on nearly every rule, so the flag alone never
+  shows it); basemap:
   scripts/cities/basemap-city.mjs → basemap/cities/<id>.pmtiles (one vector file per city, z0-13, the parchment style
   drawn live by MapLibre from basemap/cities/style.json; no PNG tiles, thousands of files a city, and never CARTO,
   whose keyless tiles say "API KEY REQUIRED"); share card: scripts/cities/og-city.mjs → og-<id>.png; check:

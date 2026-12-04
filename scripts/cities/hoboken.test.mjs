@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import {
   streetName, parseWhen, parseLocation, parseRow, codeRows, pageRows, sideFacing, compass4, segmentsOf, stretch, lineOf, HOLIDAYS, SET_ASIDE,
+  TOW, TOW_SIDES, markTow,
 } from './hoboken.mjs';
 
 const f = (FID, FULLNAME, coordinates, values = {}, multi = false) => ({ properties: { FID, FULLNAME, ...values },
@@ -150,9 +151,16 @@ describe('the committed data', () => {
       for (const [dow, from, to, weeks, months, flags] of rules) {
         expect([1, 2, 3, 4, 5]).toContain(dow);
         expect(to - from).toBe(1);
-        expect([weeks, months, flags]).toEqual([31, 0, 0]);
+        const tow = TOW_SIDES.some((t) => t.c === b.c && t.side === label && t.rule[0] === dow && t.rule[1] === from);
+        expect([weeks, months, flags]).toEqual([31, 0, tow ? TOW : 0]);
       }
     }
+  });
+  it('flags exactly the sides whose sign has a Tow Away Zone panel (OPRA 26-3343), and stops if one is gone', () => {
+    const towed = segs.b.flatMap((b) => b.d.flatMap(([, label, rules]) => rules.filter((r) => r[5] & TOW).map((r) => `${b.c} ${label} ${r.slice(0, 3).join(' ')}`)));
+    expect(towed.sort()).toEqual(TOW_SIDES.map((t) => `${t.c} ${t.side} ${t.rule.join(' ')}`).sort());
+    expect(city.towSide).toBe('Tow away zone during street cleaning');
+    expect(() => markTow([{ c: '516', d: [['R', 'East', [[5, 13, 14, 31, 0, 0]]]] }])).toThrow(/tow side not found: block 516 East/);
   });
   it('writes city.json as the page expects, and agrees with report.json', () => {
     for (const k of ['id', 'name', 'region', 'tz', 'center', 'zoom', 'bounds', 'holidays', 'holidaysSource', 'holidayRule', 'fine', 'tow',

@@ -190,6 +190,28 @@ export const HOLIDAYS = {
 };
 export const WEEKS = 31, MONTHS = 0, FLAGS = 0;   // every week, all year, stops on holidays, not towable by default
 
+// The sides whose street cleaning sign carries a Tow Away Zone panel, from the City's sign work orders (OPRA 26-3343, records
+// of 2026-12-03; docs/multi-city/hoboken.md): only signs put up since late 2025, so not every tow sign in the city. Each names
+// its block (FID), the City's side and the sign's [jsDow, from, to]; the build stops if that rule is no longer on that side.
+export const TOW = 2;
+export const TOW_SIDES = [
+  { c: '516', side: 'East', rule: [4, 13, 14] },    // Grand St, 15th to 16th St
+  { c: '500', side: 'West', rule: [5, 13, 14] },    // Grand St, 14th to 15th St
+  { c: '496', side: 'East', rule: [4, 10, 11] },    // Jefferson St, 14th to 15th St
+  { c: '496', side: 'West', rule: [5, 10, 11] },
+  { c: '517', side: 'South', rule: [3, 15, 16] },   // 16th St, Grand St to Adams St
+  { c: '16', side: 'South', rule: [4, 15, 16] },    // 13th St, Clinton St to Willow Ave
+];
+/** Flags the TOW_SIDES rules on the built blocks, in place; throws when one is missing. */
+export function markTow(blocks) {
+  for (const t of TOW_SIDES) {
+    const side = blocks.find((b) => b.c === t.c)?.d.find(([, label]) => label === t.side);
+    const r = side && side[2].find(([dow, from, to]) => dow === t.rule[0] && +from === t.rule[1] && +to === t.rule[2]);
+    if (!r) throw new Error(`tow side not found: block ${t.c} ${t.side} ${t.rule.join(' ')}`);
+    r[5] |= TOW;
+  }
+}
+
 // ---------- parsing -------------------------------------------------------------------------------
 
 const ORD = { FIRST: '1st', SECOND: '2nd', THIRD: '3rd', FOURTH: '4th', FIFTH: '5th', SIXTH: '6th', SEVENTH: '7th', EIGHTH: '8th',
@@ -530,6 +552,7 @@ async function main() {
       d: [...m.entries()].sort(([x], [y]) => x.localeCompare(y)).map(([side, rules]) => [side, compass4(s.c, side), [...rules.values()].sort((p, q) => p[0] - q[0] || String(p[1]).localeCompare(String(q[1]), 'en', { numeric: true }))]) });
   }
   out.sort((x, y) => +x.c - +y.c);
+  markTow(out);
   const nSides = out.reduce((n, b) => n + b.d.length, 0), nRules = out.reduce((n, b) => n + b.d.reduce((k, x) => k + x[2].length, 0), 0);
 
   let w = 180, s0 = 90, e = -180, n0 = -90;
@@ -548,7 +571,7 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { city: 'hoboken', time_zone: 'America/New_York', generated: new Date().toISOString(), sources, blocks: out.length, sides: nSides,
       format: 'b[] = {c: Hoboken Streets segment id (FID), s: street, l: cross streets, g: centerline [[lng,lat]] first point to last, d: [[side L|R, North|South|East|West as the City names it, rules]]}; '
-        + 'rule = [jsDow, fromH, toH, weeksMask (31 = every week), monthsMask (0 = all year), flags (0 = suspended on City holidays, not towable)]' },
+        + 'rule = [jsDow, fromH, toH, weeksMask (31 = every week), monthsMask (0 = all year), flags (0 = suspended on City holidays, not towable; 2 = a Tow Away Zone panel on the side\'s sign)]' },
     b: out }));
 
   const city = {
@@ -556,6 +579,7 @@ async function main() {
     center: [40.744, -74.0305], zoom: 15, bounds,
     holidays: HOLIDAYS, holidaysSource: HOLIDAYS_URL, holidayRule: 'all',
     fine: '$50', tow: 'sometimes', fineSource: FINES_URL,
+    towSide: 'Tow away zone during street cleaning',   // the line on a side flagged TOW (owner pick 2026-12-03, option B)
     agency: 'Hoboken Parking Utility', scheduleUrl: PAGE, sources,
     words: {
       rule: 'Alternate side parking for street cleaning, all year: no parking on one side of the street during its posted hour each week (on Washington St, every weekday morning).',
@@ -582,7 +606,8 @@ async function main() {
     season: 'All year (no season in the Code).',
     holidays: { source: HOLIDAYS_URL, note: '2026 from the City\'s list; 2027 derived by the same rule; the 2027 Floating Holiday is not known.' },
     fine: { amount: '$50', source: FINES_URL, section: '§ 190-44A, § 190-28 Alternate side street parking (amended 4-22-2026 by Ord. No. J-28)' },
-    tow: '§ 190-44B: towing where a section allows it or a Tow Away Zone sign is posted; § 190-28 does not allow it by itself.',
+    tow: { rule: '§ 190-44B: towing where a section allows it or a Tow Away Zone sign is posted; § 190-28 does not allow it by itself.',
+      signs: 'OPRA 26-3343 (2026-12-03): sides whose street cleaning sign has a Tow Away Zone panel, flagged 2', sides: TOW_SIDES },
     checks: { tickets: 'No cross check: Hoboken publishes no parking citations with time and place.' },
   };
   fs.writeFileSync(OUT + 'report.json', JSON.stringify(report, null, 1));

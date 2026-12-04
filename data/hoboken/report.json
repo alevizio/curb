@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-18T18:49:47.199Z",
+ "generated": "2026-12-04T02:22:14.893Z",
  "inputs": {
   "layerSegments": 523,
   "layerEdited": "2019-12-03",
@@ -11,7 +11,7 @@
   "blocks": 464,
   "sides": 916,
   "rules": 1046,
-  "sizeBytes": 84390
+  "sizeBytes": 84436
  },
  "codeRows": {
   "applied": 117,
@@ -566,7 +566,66 @@
   "source": "https://ecode360.com/15237075",
   "section": "§ 190-44A, § 190-28 Alternate side street parking (amended 4-22-2026 by Ord. No. J-28)"
  },
- "tow": "§ 190-44B: towing where a section allows it or a Tow Away Zone sign is posted; § 190-28 does not allow it by itself.",
+ "tow": {
+  "rule": "§ 190-44B: towing where a section allows it or a Tow Away Zone sign is posted; § 190-28 does not allow it by itself.",
+  "signs": "OPRA 26-3343 (2026-12-03): sides whose street cleaning sign has a Tow Away Zone panel, flagged 2",
+  "sides": [
+   {
+    "c": "516",
+    "side": "East",
+    "rule": [
+     4,
+     13,
+     14
+    ]
+   },
+   {
+    "c": "500",
+    "side": "West",
+    "rule": [
+     5,
+     13,
+     14
+    ]
+   },
+   {
+    "c": "496",
+    "side": "East",
+    "rule": [
+     4,
+     10,
+     11
+    ]
+   },
+   {
+    "c": "496",
+    "side": "West",
+    "rule": [
+     5,
+     10,
+     11
+    ]
+   },
+   {
+    "c": "517",
+    "side": "South",
+    "rule": [
+     3,
+     15,
+     16
+    ]
+   },
+   {
+    "c": "16",
+    "side": "South",
+    "rule": [
+     4,
+     15,
+     16
+    ]
+   }
+  ]
+ },
  "checks": {
   "tickets": "No cross check: Hoboken publishes no parking citations with time and place."
  }

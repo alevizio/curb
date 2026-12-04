@@ -81,7 +81,7 @@ south Wednesday, north Friday). Washington St's rows say the same as the Code in
    9 is used (page and layer agree). The Code also marks four Washington St rows with an asterisk that has no note.
    Answered by OPRA 26-3343 (below): the posted sign is 8 to 9.
 3. **Tow away zones** are not in any data: every rule is ticket only, and the page says towing happens only where
-   posted. OPRA 26-3343 names seven sides with a tow away panel (below); not on the map yet.
+   posted. OPRA 26-3343 names seven sides with a tow away panel (below); the six it places are on the map.
 4. **Storm suspensions** are announced the same day (Nixle, social media); CURB cannot know them.
 5. **2027 holidays** are derived from 2026 by the same rule; the 2027 Floating Holiday is unknown and left out.
 6. **No citations** with time and place are published.
@@ -115,6 +115,12 @@ The seventh, "Washington Street, East side" (Monday to Friday 8 to 9 AM, signs r
 loading zone note is 40 feet south of Newark St, so likely Observer Hwy to Newark St (FID 92), unconfirmed. Older tow
 signs, if any, are not in these records.
 
+On the map (owner pick 2026-12-03, option B of three mocks): the build flags the six sides' rules 2 (`TOW_SIDES` in
+scripts/cities/hoboken.mjs, which stops if a side or its hours change), and city.json `towSide` ("Tow away zone during
+street cleaning") puts SF's amber tow line, without details, on those sides' card (index.html `signTowHtml`). The line
+needs both: most cities flag 2 on nearly every rule, and none of them has `towSide`. The seventh stays off until its block
+is known.
+
 ## Questions for the City
 
 Questions 2 and 4 are answered by OPRA 26-3343 (4 only for signs put up since late 2025).
@@ -132,6 +138,6 @@ To the Parking Utility (parking@hobokennj.gov):
 
 ## What the page needs that the format does not cover
 
-- A **per rule tow flag** is in the format (flags 2) but Hoboken publishes no tow zones; `tow: sometimes` covers it in
-  words only.
+- A **per rule tow flag** is in the format (flags 2). Hoboken publishes no tow zones; the six sides from OPRA 26-3343
+  carry it, and `tow: sometimes` covers the rest in words.
 - **Same day suspensions** (weather): a feed or a manual switch per city, if CURB ever wants to say "suspended today".

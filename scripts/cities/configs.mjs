@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { PUBLIC, BOSTON, IN_PROGRESS } from './public.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const KEEP = ['id', 'name', 'region', 'tz', 'center', 'zoom', 'bounds', 'holidays', 'holidayRule', 'cityHolidays', 'fine', 'tow', 'winter'];
+const KEEP = ['id', 'name', 'region', 'tz', 'center', 'zoom', 'bounds', 'holidays', 'holidayRule', 'cityHolidays', 'fine', 'tow', 'towSide', 'winter'];
 const ids = fs.readdirSync(ROOT + 'data', { withFileTypes: true })
   .filter((d) => d.isDirectory() && d.name !== 'boston' && fs.existsSync(`${ROOT}data/${d.name}/city.json`) && fs.existsSync(`${ROOT}data/${d.name}/segments.json`))
   .map((d) => d.name).sort();
