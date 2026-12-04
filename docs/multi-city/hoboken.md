@@ -79,13 +79,45 @@ south Wednesday, north Friday). Washington St's rows say the same as the Code in
    the 2002 ones. CURB shows both until the City says which is posted.
 2. **Washington St, west side, Newark St to 7th St:** the Code has two rows for the same side (9 to 10 and 8 to 9); 8 to
    9 is used (page and layer agree). The Code also marks four Washington St rows with an asterisk that has no note.
+   Answered by OPRA 26-3343 (below): the posted sign is 8 to 9.
 3. **Tow away zones** are not in any data: every rule is ticket only, and the page says towing happens only where
-   posted.
+   posted. OPRA 26-3343 names seven sides with a tow away panel (below); not on the map yet.
 4. **Storm suspensions** are announced the same day (Nixle, social media); CURB cannot know them.
 5. **2027 holidays** are derived from 2026 by the same rule; the 2027 Floating Holiday is unknown and left out.
 6. **No citations** with time and place are published.
 
+## OPRA 26-3343 (records, 2026-12-03)
+
+Asked 2026-11-27 through the City Clerk's OPRA form: (1) any list, map, sign inventory or ordinance of the blocks where
+cars parked during street cleaning may be towed (§ 190-44B), (2) the posted cleaning hours on Washington St's west side
+between Newark St and 7th St. The Hoboken Parking Utility answered with a 7 page scan: rows of the Signal and Traffic
+work orders (Microsoft Planner), exported 2026-12-01. It is the work orders since that system was used, not an inventory
+of every sign on the street.
+
+**Washington St, west side:** 13 work orders of October and November 2024 ("Sunday Street Signage", 64 to 626 Washington
+St) and the May 2026 meter project (Observer Hwy to 8th St, west side) all post NO PARKING MON THRU FRI 8 AM TO 9 AM
+STREET CLEANING. So 8 to 9 is what the street shows, as CURB has it; the 1998 row (9 to 10) is not posted. Their bottom
+panel, "No parking when road is snow covered, Tow away zone", is about snow, not cleaning.
+
+**Tow away zones during street cleaning:** seven work orders (December 2025 to September 2026) put a TOW AWAY ZONE panel
+on a street cleaning sign. Six match a CURB side exactly, days and hours included:
+
+| Block | Side | Sign | CURB block (FID) |
+|---|---|---|---|
+| Grand St, 15th to 16th St | East | Thursday 1 to 2 PM | 516 |
+| Grand St, 14th to 15th St | West | Friday 1 to 2 PM | 500 |
+| Jefferson St, 14th to 15th St | East | Thursday 10 to 11 AM | 496 |
+| Jefferson St, 14th to 15th St | West | Friday 10 to 11 AM | 496 |
+| 16th St, Grand St to Adams St | South | Wednesday 3 to 4 PM | 517 |
+| 13th St, Clinton St to Willow Ave | South ("visitor side") | Thursday 3 to 4 PM | 16 |
+
+The seventh, "Washington Street, East side" (Monday to Friday 8 to 9 AM, signs replaced April 2026), names no block; its
+loading zone note is 40 feet south of Newark St, so likely Observer Hwy to Newark St (FID 92), unconfirmed. Older tow
+signs, if any, are not in these records.
+
 ## Questions for the City
+
+Questions 2 and 4 are answered by OPRA 26-3343 (4 only for signs put up since late 2025).
 
 To the Parking Utility (parking@hobokennj.gov):
 
