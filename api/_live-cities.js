@@ -11,8 +11,9 @@
 // imported here); the test holds the two together.
 //
 // The LA County map is not one city but the unincorporated communities around Los Angeles, and people ask for those by
-// name ("Florence Graham, CA", 2026-11-11). PLACES holds the ones the map covers; a request for one is answered with
-// that community's name and the map it is on.
+// name ("Florence Graham, CA", 2026-11-11). New York City's map covers its boroughs, which people ask for the same way
+// ("Queens, NY", 2026-12-03). PLACES holds the ones a map covers; a request for one is answered with that place's name
+// and the map it is on.
 import '../lib/city-configs.js';
 
 const plain = (s) => String(s || '').replace(/\./g, '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
@@ -47,10 +48,11 @@ export const LIVE = [
   keys: new Set([cityKey(c.name), ...(ALIASES[c.id] || [])]),
 }));
 
-// The communities a map covers, by the neighborhood the map files them under (data/<id>/city.json `neighborhoods`; the
-// test checks each is there) → the names people type. `map` is how the answer names the map. Left out on purpose: the
-// LA County areas named after a city CURB has no map for (Arcadia, the San Gabriel ones), so a request for that city is
-// never mistaken for them.
+// The communities a map covers, by the neighborhood the map files them under, or the borough its neighborhoods name
+// (data/<id>/city.json `neighborhoods`; the test checks each is there) → the names people type. `map` is how the answer
+// names the map. Left out on purpose: the LA County areas named after a city CURB has no map for (Arcadia, the San
+// Gabriel ones), so a request for that city is never mistaken for them; and Staten Island, 4 block sides with almost no
+// alternate side parking.
 const COMMUNITIES = {
   'la-county': {
     map: 'LA County',
@@ -64,6 +66,15 @@ const COMMUNITIES = {
       'East Rancho Dominguez': ['East Rancho Dominguez'],
       'Rowland Heights': ['Rowland Heights'],
       'North Whittier': ['North Whittier'],
+    },
+  },
+  'new-york': {
+    map: 'New York City',
+    places: {
+      Queens: ['Queens'],
+      Brooklyn: ['Brooklyn'],
+      Bronx: ['Bronx', 'The Bronx'],
+      Manhattan: ['Manhattan'],
     },
   },
 };

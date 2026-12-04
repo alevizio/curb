@@ -27,9 +27,10 @@ describe('the live list', () => {
 
 describe('a community on a live map', () => {
   const FLORENCE = { id: 'la-county', name: 'Florence-Graham', url: '/la-county', map: 'LA County' };
-  it('is one of that map\'s neighborhoods, and never shares a name with a live city', () => {
+  it('is one of that map\'s neighborhoods (or their borough), and never shares a name with a live city', () => {
     for (const p of PLACES) {
-      const hoods = JSON.parse(fs.readFileSync(new URL(`../data/${p.id}/city.json`, import.meta.url), 'utf8')).neighborhoods.map((h) => h.name);
+      const hoods = JSON.parse(fs.readFileSync(new URL(`../data/${p.id}/city.json`, import.meta.url), 'utf8')).neighborhoods
+        .flatMap((h) => [h.name, h.borough]).filter(Boolean);
       expect(hoods, p.name).toContain(p.hood);
       expect(LIVE.some((c) => c.keys.has([...p.keys][0])), p.name).toBe(false);
     }
@@ -44,6 +45,25 @@ describe('a community on a live map', () => {
     expect(liveCity('East Los Angeles')?.name).toBe('East Los Angeles');
     expect(liveCity('Los Nietos', 'CA')?.map).toBe('LA County');
     expect(liveCity('Hacienda Heights')?.id).toBe('la-county');
+  });
+  it('a New York City borough is answered with the New York City map', () => {
+    const QUEENS = { id: 'new-york', name: 'Queens', url: '/new-york', map: 'New York City' };
+    expect(liveCity('Queens', 'New York')).toEqual(QUEENS);   // the request of 2026-12-03 (issue #78)
+    for (const [city, region] of [['Queens', 'NY'], ['Queens, NY', ''], ['queens new york', ''], ['Queens', 'New York, USA']]) {
+      expect(liveCity(city, region), `${city} | ${region}`).toEqual(QUEENS);
+    }
+    expect(liveCity('Brooklyn', 'NY')?.name).toBe('Brooklyn');
+    expect(liveCity('The Bronx')?.map).toBe('New York City');
+    expect(liveCity('Bronx, NY')?.name).toBe('Bronx');
+    expect(liveCity('Manhattan', 'New York')?.id).toBe('new-york');
+    expect(liveCity('New York', 'NY')).toEqual({ id: 'new-york', name: 'New York City', url: '/new-york' });
+  });
+  it('a borough\'s name in another state, or Staten Island, is a request like any other', () => {
+    expect(id('Manhattan', 'Kansas')).toBeNull();
+    expect(id('Manhattan, KS')).toBeNull();
+    expect(id('Brooklyn', 'Michigan')).toBeNull();
+    expect(id('Brooklyn Park', 'MN')).toBeNull();
+    expect(id('Staten Island', 'NY')).toBeNull();
   });
   it('a city keeps its own answer, with no map named', () => {
     expect(liveCity('LA County', 'California')).toEqual({ id: 'la-county', name: 'Unincorporated LA County', url: '/la-county' });
