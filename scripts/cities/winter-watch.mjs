@@ -18,10 +18,6 @@ import { dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildEml, sendEml } from '../weekly/send.mjs';
 import { statusCard, banNews, SNOW_PAGE, NEWS_RSS } from './calgary.mjs';
-import { statusLine, banRelease, BAN_PAGE as EDMONTON_PAGE } from './edmonton.mjs';
-
-// Edmonton's Media Releases open data (r9z6-7mh8), newest first: every parking ban has a release with its headline
-export const EDMONTON_RELEASES = 'https://data.edmonton.ca/resource/r9z6-7mh8.json?$select=date_issued,headline,release_url&$order=date_issued%20DESC&$limit=25';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 // Per city: its news listing and the words of an announcement worth a look. Over-matching costs an email; missing one
@@ -43,12 +39,6 @@ export const WATCH = {
   calgary: { name: 'Calgary', site: 'https://www.calgary.ca', news: SNOW_PAGE, feed: NEWS_RSS,
     words: /snow route|parking ban/i,
     reason: 'Calgary declared a snow route parking ban.', mail: calgaryEmail },
-  // edmonton.ca's seasonal parking ban page has one status line ("There is no parking ban in effect at this time.": statusLine()
-  // in edmonton.mjs), emailed when its phase changes; the City's Media Releases open data, a headline for every ban
-  // (banRelease()), is emailed as releases appear. CURB maps the Phase 1 ban only (major roads and bus routes); a Phase 2 ban
-  // (residential roads) is emailed as news. Added 2026-12-08 with the Edmonton preview: nothing else watched its switch.
-  edmonton: { name: 'Edmonton', site: 'https://www.edmonton.ca', news: EDMONTON_PAGE, releases: EDMONTON_RELEASES,
-    reason: 'Edmonton declared a Phase 1 parking ban.', mail: edmontonEmail },
 };
 const DAYS_BACK = 3;   // a notice older than this is not news any more (and a lost cache can't resend old ones)
 const KEEP = 200;      // announcements remembered
@@ -203,54 +193,6 @@ export function calgaryEmail(city, items, { state }) {
   return { subject, text, html };
 }
 
-/** Edmonton's notices this run: the ban page's status line when its phase changes (1 declared, 2 a Phase 2 ban, 0 none after a
- *  ban, which lifts it; the first reading emails only a ban), then the recent ban releases not emailed yet. line: statusLine()'s
- *  { text, phase } (phase null: unreadable, the last reading stands); releases: the dataset's rows; memory: { phase, seen }.
- *  → { items, phase } */
-export function edmontonNotices({ line, releases, today, memory = {} }) {
-  const was = memory.phase ?? null, now = line && line.phase != null ? line.phase : null;
-  const kindOf = (phase, end) => (phase === 2 ? 'phase2' : end ? 'lifted' : 'declared');
-  const items = [];
-  if (now !== null && now !== was && !(now === 0 && was === null)) {
-    items.push({ href: EDMONTON_PAGE, date: today, title: line.text, kind: now === 0 ? 'lifted' : kindOf(now, false), card: true });
-  }
-  const since = new Date(Date.parse(today + 'T12:00:00Z') - DAYS_BACK * 864e5).toISOString().slice(0, 10), seen = memory.seen || [];
-  for (const r of releases || []) {
-    const date = String(r.date_issued || '').slice(0, 10), b = banRelease(r.headline, r.date_issued);
-    const href = r.release_url || `https://data.edmonton.ca/d/r9z6-7mh8#${date}:${r.headline}`;
-    if (!b || date < since || seen.includes(href)) continue;
-    items.push({ href, date, title: String(r.headline).trim(), kind: kindOf(b.phase, b.kind === 'end'), from: b.kind === 'start' ? b.date : null, time: b.time });
-  }
-  return { items, phase: now ?? was };
-}
-
-/** Edmonton's email: what the page or each release says (Phase 1 declared or lifted, or a Phase 2 ban), in the City's words,
- *  and the command for the switch. */
-export function edmontonEmail(city, items, { state }) {
-  const kinds = new Set(items.map((i) => i.kind));
-  const start = items.find((i) => i.kind === 'declared' && i.from);
-  const on = `node scripts/cities/winter.mjs ${city.id} on --reason "${city.reason}"${start ? ` --from ${start.from}` : ''}`, off = `node scripts/cities/winter.mjs ${city.id} waiting`;
-  const head = kinds.has('declared') ? 'Edmonton declared a Phase 1 parking ban' : kinds.has('lifted') ? 'Edmonton ended its Phase 1 parking ban'
-    : 'Edmonton announced a Phase 2 parking ban';
-  const subject = items.length === 1 ? `${head}: ${items[0].title}` : `${head} (${items.length} notices)`;
-  const said = { declared: 'Declares a Phase 1 parking ban (major roads and bus routes).', lifted: 'Ends the Phase 1 parking ban.',
-    phase2: 'A Phase 2 ban (residential roads), which CURB does not map. Check whether the Phase 1 ban still holds.',
-    mentions: 'Mentions a parking ban; declares and ends nothing, as CURB reads it.' };
-  const where = (i) => (i.card ? `The status line on the City's parking ban page now says: ${i.title}` : `${i.title} (${i.date})`);
-  const lines = items.map((i) => `${where(i)}\n${i.href}\n${said[i.kind] || said.mentions}`);
-  const what = kinds.has('declared')
-    ? `To turn the Phase 1 ban on, tell Claude "Edmonton winter on", or run\n${on}${start && start.time ? `\n(the release says it takes effect ${start.from} at ${start.time})` : ''}`
-    : kinds.has('lifted') ? `To turn the Phase 1 ban off, tell Claude "Edmonton winter off", or run\n${off}` : '';
-  const then = `then commit and push data/${city.id}/winter.json: the page and the alerts follow the deploy.`;
-  const text = `The City of Edmonton posted:\n\n${lines.join('\n\n')}\n\nCURB's switch says "${state}".${what ? ` ${what}\n${then}` : ' Nothing to switch unless the page or a release declares or ends a Phase 1 ban.'}\n`;
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const html = `<p>The City of Edmonton posted:</p><ul>${items.map((i) => `<li>${i.card ? `The status line on <a href="${esc(i.href)}">the City's parking ban page</a> now says: <b>${esc(i.title)}</b>`
-    : `<a href="${esc(i.href)}">${esc(i.title)}</a> (${esc(i.date)})`}<br><b>${esc(said[i.kind] || said.mentions)}</b></li>`).join('')}</ul>`
-    + `<p>CURB's switch says <b>${esc(state)}</b>.</p>${what ? `<pre>${esc(what)}</pre><p>${esc(then)}</p>` : '<p>Nothing to switch unless the page or a release declares or ends a Phase 1 ban.</p>'}`
-    + `<p style="color:#4A4536">CURB winter watch, <a href="https://curb.guide/${esc(city.id)}">curb.guide/${esc(city.id)}</a></p>`;
-  return { subject, text, html };
-}
-
 // The city's date today, "YYYY-MM-DD".
 const cityToday = (tz, now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 const readJSON = (f, fallback) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fallback; } };
@@ -289,21 +231,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     } catch (e) { console.log(`${id}: ${url} unreachable (${(e && e.message) || e})`); }
     return '';
   };
-  if (test) items = [{ href: watch.items || watch.feed || watch.releases ? watch.news : '/news', date: today, title: 'Test: the CURB winter watch can reach you', kind: 'mentions' }];
-  else if (watch.releases) {
-    // Edmonton: the status line on its ban page, and the Media Releases dataset (--listing, --releases: saved copies)
-    const line = statusLine(await getText(listing, watch.news));
-    let releases = [];
-    try { releases = JSON.parse((await getText(opt('--releases'), watch.releases)) || '[]'); } catch (e) { console.log(`${id}: releases unreadable (${(e && e.message) || e})`); }
-    // an unreadable line (the page down or redesigned) is said after 1.5 hours (3 runs), then every 6 hours; releases still count
-    cardFailed = line.phase === null;
-    memory.fails = cardFailed ? (memory.fails || 0) + 1 : 0;
-    const got = edmontonNotices({ line, releases: Array.isArray(releases) ? releases : [], today, memory });
-    items = got.items;
-    if (got.phase !== null) memory.phase = got.phase;
-    console.log(`${id}: status line ${cardFailed ? `unreadable (${memory.fails} runs in a row)` : `"${line.text}" (phase ${line.phase})`}, ${releases.length} releases, `
-      + `${items.length} to email${items.map((i) => ` [${i.kind}] ${i.title}`).join('')}`);
-  }
+  if (test) items = [{ href: watch.items || watch.feed ? watch.news : '/news', date: today, title: 'Test: the CURB winter watch can reach you', kind: 'mentions' }];
   else if (watch.feed) {
     // Calgary: the status card on its snow page, and the newsroom's feed (--listing, --feed: saved copies)
     const card = statusCard(await getText(listing, watch.news)), news = rssItems(await getText(opt('--feed'), watch.feed), cfg.tz);

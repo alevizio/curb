@@ -1,7 +1,8 @@
 // scripts/cities/winter-switch.mjs: Winnipeg's switch following the City's bans by itself (what it writes, commits and emails).
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { decide, commitMessage, switchEmail, when, banLine } from './winter-switch.mjs';
+import { decide, commitMessage, switchEmail, when, banLine, edmontonDecide, edmontonCommit, edmontonEmail } from './winter-switch.mjs';
+import { statusLine } from './edmonton.mjs';
 import { switchTo } from './winter.mjs';
 
 // Rows of the Snow Parking Bans file (data.winnipeg.ca mfzv-893p) for the 2023-24 and 2025-26 winters, as the City publishes them
@@ -149,19 +150,100 @@ describe('what the Winnipeg switch says', () => {
   });
 });
 
+// ---- Edmonton (owner, 2026-12-08: "Flip it automatically"): the ban page's status line and the City's Media Releases ----
+describe('the Edmonton switch', () => {
+  const page = (msg) => statusLine(`<main><div class="flex-alert flex-alert--info" role="alert"><p>${msg}</p></div></main>`);
+  const NONE = page('There is no parking ban in effect at this time.');   // the page on 2026-12-08
+  const ON = page('A Phase 1 parking ban is in effect on major roads and bus routes.');
+  const P2 = page('A Phase 2 parking ban is in effect on residential roads.');
+  const LOST = { text: null, phase: null };
+  const rel = (date, headline, url = 'https://www.edmonton.ca/news/' + date + '-' + headline.length) => ({ date_issued: date + 'T00:00:00.000', headline, release_url: url });
+  const START = rel('2026-12-16', 'Citywide Phase 1 parking ban (major roads and bus routes) takes effect December 17 at 7 p.m.');
+  const END = rel('2026-12-19', 'Phase 1 parking ban ends Saturday at 7 a.m.');
+  const PHASE2 = rel('2026-12-19', 'Phase 2 residential parking ban begins Monday at 7 a.m.');
+  const SEASON = { from: '2026-10-15', to: '2027-04-15', start: 0, end: 24, declared: true };
+  const WAITING = { state: 'waiting' }, ONFILE = { state: 'on', from: '2026-12-17', at: '2026-12-16T20:00:00.000Z', reason: 'Edmonton declared a Phase 1 parking ban.' };
+  const run = (o) => edmontonDecide({ releases: [], current: WAITING, season: SEASON, ...o });
+
+  it('turns on the day the City announces a ban, from the day it takes effect', () => {
+    const d = run({ line: NONE, releases: [START], today: '2026-12-16' });
+    expect(d.change).toBe(true);
+    expect(d.want).toEqual({ state: 'on', from: '2026-12-17', reason: 'Edmonton declared a Phase 1 parking ban.' });
+    expect(d.cause.text).toBe(START.headline);
+  });
+  it('turns on when the page shows a Phase 1 ban, even with no release yet (from today)', () => {
+    const d = run({ line: ON, today: '2026-12-27' });
+    expect(d.change).toBe(true);
+    expect(d.want.from).toBe('2026-12-27');
+    expect(d.cause.text).toBe(ON.text);
+  });
+  it('leaves it on while the ban lasts, and through a Phase 2 ban with no Phase 1 end', () => {
+    expect(run({ line: ON, releases: [START], today: '2026-12-18', current: ONFILE }).change).toBe(false);
+    expect(run({ line: NONE, releases: [START], today: '2026-12-17', current: ONFILE }).change).toBe(false);   // the page not updated yet
+    expect(run({ line: P2, releases: [START], today: '2026-12-21', current: ONFILE }).change).toBe(false);
+  });
+  it('turns off when the page says no ban, or a Phase 1 end has come while the page shows Phase 2 or can\'t be read', () => {
+    const off = run({ line: NONE, releases: [END, START], today: '2026-12-19', current: ONFILE });
+    expect(off.change).toBe(true);
+    expect(off.want).toEqual({ state: 'waiting' });
+    expect(run({ line: P2, releases: [END, START], today: '2026-12-19', current: ONFILE }).want.state).toBe('waiting');
+    expect(run({ line: LOST, releases: [END, START], today: '2026-12-19', current: ONFILE }).want.state).toBe('waiting');
+    // Saturday's end is ahead on Friday: still on
+    expect(run({ line: LOST, releases: [END, START], today: '2026-12-18', current: ONFILE }).change).toBe(false);
+  });
+  it('decides nothing from an unreadable page alone, nor from releases older than a week', () => {
+    expect(run({ line: LOST, today: '2026-12-17', current: ONFILE })).toMatchObject({ want: null, change: false });
+    expect(run({ line: LOST, releases: [START], today: '2026-12-30' })).toMatchObject({ want: null, change: false });
+  });
+  it('emails a Phase 2 release once, and never switches for it', () => {
+    const d = run({ line: NONE, releases: [PHASE2], today: '2026-12-19' });
+    expect(d.change).toBe(false);
+    expect(d.news.map((e) => e.text)).toEqual([PHASE2.headline]);
+    expect(run({ line: NONE, releases: [PHASE2], today: '2026-12-19', told: d.told }).news).toEqual([]);
+  });
+  it('leaves the switch alone for a ban outside the season the map lists, and says so once', () => {
+    const d = run({ line: ON, today: '2027-04-20' });
+    expect(d.change).toBe(false);
+    expect(d.season).toBe('2027-04-20');
+    expect(run({ line: ON, today: '2027-04-20', told: d.told }).season).toBe(null);
+  });
+  it('says what it did, in the City\'s words, with the command to do it by hand and no dashes', () => {
+    const d = run({ line: NONE, releases: [START], today: '2026-12-16' });
+    expect(edmontonCommit(d).split('\n')[0]).toBe('chore(edmonton): Phase 1 parking ban on from 2026-12-17');
+    const m = edmontonEmail(d, { commit: 'abc1234', season: SEASON });
+    expect(m.subject).toBe('Edmonton Phase 1 parking ban on, from Thu Dec 17');
+    expect(m.text).toContain(START.headline);
+    expect(m.text).toContain('pushed it to main (commit abc1234)');
+    const failed = edmontonEmail(d, { failure: 'the push failed twice', season: SEASON });
+    expect(failed.text).toContain('node scripts/cities/winter.mjs edmonton on --from 2026-12-17 --reason "Edmonton declared a Phase 1 parking ban."');
+    const off = run({ line: NONE, releases: [END, START], today: '2026-12-19', current: ONFILE });
+    expect(edmontonCommit(off).split('\n')[0]).toBe('chore(edmonton): Phase 1 parking ban off');
+    expect(edmontonEmail(off, { failure: 'x', season: SEASON }).text).toContain('node scripts/cities/winter.mjs edmonton waiting');
+    for (const x of [m, failed]) expect((x.text + x.html).replace(/https?:\S+/g, '').replace(/ --\w+/g, '')).not.toMatch(/[—–]| - /);
+    expect(edmontonEmail(run({ line: NONE, today: '2026-12-08' }), { season: SEASON })).toBe(null);
+  });
+  it('writes what winter.mjs writes', () => {
+    const d = run({ line: NONE, releases: [START], today: '2026-12-16' });
+    const city = JSON.parse(fs.readFileSync(new URL('../../data/edmonton/city.json', import.meta.url), 'utf8'));
+    const out = switchTo(d.want.state, { from: d.want.from, reason: d.want.reason, city, now: Date.parse('2026-12-16T20:00:00Z') });
+    expect(out).toEqual({ state: 'on', from: '2026-12-17', at: '2026-12-16T20:00:00.000Z', reason: 'Edmonton declared a Phase 1 parking ban.' });
+  });
+});
+
 describe('the job', () => {
   const src = fs.readFileSync(new URL('./winter-switch.mjs', import.meta.url), 'utf8');
   const yml = fs.readFileSync(new URL('../../.github/workflows/winter-switch.yml', import.meta.url), 'utf8');
   it('pushes to main only, never by force, and only the switch file', () => {
     expect(src).not.toMatch(/'--force|'-f'|\+main|--force-with-lease/);
     expect(src).toMatch(/git\('push', 'origin', 'HEAD:main'\)/);
-    expect(src).toMatch(/git\('add', FILE\)/);
+    expect(src).toMatch(/git\('add', file\)/);
     expect(src).toMatch(/!== 'main'/);
   });
   it('runs every 30 minutes, November to April, with write access to the repo for its one job', () => {
     expect(yml).toMatch(/cron: '12,42 \* \* 11,12,1,2,3,4 \*'/);
     expect(yml).toMatch(/permissions:\s*\n\s*contents: write/);
     expect(yml).toMatch(/node scripts\/cities\/winter-switch\.mjs winnipeg --seen \.winter-switch\/seen-winnipeg\.json \$FLAGS/);
+    expect(yml).toMatch(/node scripts\/cities\/winter-switch\.mjs edmonton --seen \.winter-switch\/seen-edmonton\.json \$FLAGS/);
     expect(yml).toMatch(/dry_run:/);
   });
 });

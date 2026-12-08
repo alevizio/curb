@@ -14,12 +14,20 @@
 // nothing. With --dry-run, --bans <file> reads a saved bans file and --at YYYY-MM-DDTHH:MM decides as of that Winnipeg time.
 // Never force pushes: when the push races another commit it rebases once and tries again, else emails and stops.
 // Sending needs GMAIL_USER, GMAIL_APP_PASSWORD and WATCH_TO (comma separated), like the winter watch.
+//
+// Edmonton's Phase 1 parking ban follows its switch the same way (owner, 2026-12-08: "Flip it automatically"), from the
+// status line on the City's seasonal parking ban page and its Media Releases open data (edmontonDecide below):
+//
+//   node scripts/cities/winter-switch.mjs edmonton --seen .winter-switch/seen-edmonton.json [--dry-run]
+//
+// With --dry-run, --page <file> and --releases <file> read saved copies and --today YYYY-MM-DD decides as of that day.
 import fs from 'node:fs';
 import { dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildEml, sendEml } from '../weekly/send.mjs';
 import { readBan, localNow, switchFromBans, SODA, INPUTS } from './winnipeg.mjs';
+import { statusLine, banRelease, BAN_PAGE } from './edmonton.mjs';
 import { switchTo } from './winter.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -128,21 +136,105 @@ export function switchEmail(d, { commit = null, failure = null, dryRun = false, 
   return { subject, text, html };
 }
 
+// ---- Edmonton: the Phase 1 parking ban (major roads and bus routes) ----------------------------------------------------
+export const EDMONTON_FILE = 'data/edmonton/winter.json';
+// The City's Media Releases open data (r9z6-7mh8), newest first: every parking ban has a release with its headline
+export const EDMONTON_RELEASES = 'https://data.edmonton.ca/resource/r9z6-7mh8.json?$select=date_issued,headline,release_url&$order=date_issued%20DESC&$limit=25';
+const EDMONTON_REASON = 'Edmonton declared a Phase 1 parking ban.';
+const RECENT_DAYS = 7;   // a release older than this says nothing about now (Phase 1 bans run three to five days)
+const shiftIso = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+
+/** What Edmonton's switch should be now. line: statusLine() of the ban page ({ text, phase }: 0 no ban, 1 Phase 1, 2 Phase 2,
+ *  null unreadable); releases: the dataset's rows; today: Edmonton's date; current: winter.json as it stands; season: city.json
+ *  `winter`; told: the keys emailed before. The page wins: Phase 1 on it turns the switch on, no ban turns it off. A Phase 1
+ *  release announcing a start today or ahead turns it on from that day even before the page says so (the City announces a ban a
+ *  day ahead); a Phase 1 release ending it turns it off when the page is unreadable or shows Phase 2. Phase 2 alone (residential
+ *  roads, not on CURB's map) changes nothing and is emailed once as news.
+ *  → { want: { state, from?, reason? } | null (no opinion), was, change, cause: { text, href? }, season (a start outside the
+ *  season, or null), news (Phase 2 releases not emailed yet), told (this run's keys) } */
+export function edmontonDecide({ line, releases, today, current, season, told = [] }) {
+  const was = (current && current.state) || 'waiting';
+  const events = (releases || []).map((r) => {
+    const b = banRelease(r.headline, r.date_issued), issued = String(r.date_issued || '').slice(0, 10);
+    return b && { ...b, issued, text: String(r.headline).replace(/\s+/g, ' ').trim(), href: r.release_url || `https://data.edmonton.ca/d/r9z6-7mh8#${issued}` };
+  }).filter((e) => e && e.issued >= shiftIso(today, -RECENT_DAYS));
+  // the newest Phase 1 release (the dataset lists newest first; a sort keeps that order between releases of one day)
+  const p1 = events.filter((e) => e.phase === 1).sort((a, b) => b.issued.localeCompare(a.issued))[0] || null;
+  const ahead = p1 && p1.kind === 'start' && p1.date >= today ? p1 : null;
+  const ended = p1 && p1.kind === 'end' && p1.date <= today ? p1 : null;
+  const phase = line ? line.phase : null, page = line && line.text ? { text: line.text, href: BAN_PAGE } : null;
+  let state = null, cause = null;
+  if (phase === 1) { state = 'on'; cause = page; }
+  else if (ahead) { state = 'on'; cause = ahead; }
+  else if (phase === 0) { state = 'waiting'; cause = ended || page; }
+  else if (ended) { state = 'waiting'; cause = ended; }
+  const from = state === 'on' ? (ahead ? ahead.date : p1 && p1.kind === 'start' && p1.date <= today ? p1.date : today) : null;
+  let change = state !== null && state !== was, outside = null;
+  if (change && from && (from < season.from || from > season.to)) { outside = from; change = false; }
+  const want = state && { state, ...(from ? { from, reason: EDMONTON_REASON } : {}) };
+  const news = events.filter((e) => e.phase === 2 && !told.includes(e.href));
+  return { want, was, change, cause, season: outside && !told.includes('season:' + outside) ? outside : null, news,
+    told: [...news.map((e) => e.href), ...(outside ? ['season:' + outside] : [])] };
+}
+
+/** The commit: "chore(edmonton): Phase 1 parking ban on from 2026-12-17" (or off), then the City's words. */
+export function edmontonCommit(d) {
+  const head = d.want.state === 'on' ? `chore(edmonton): Phase 1 parking ban on from ${d.want.from}` : 'chore(edmonton): Phase 1 parking ban off';
+  const why = d.cause ? `The City: "${d.cause.text}"` : 'The City\'s page and releases.';
+  return `${head}\n\n${why}\nFrom the City's seasonal parking ban page and Media Releases (data.edmonton.ca r9z6-7mh8), by .github/workflows/winter-switch.yml.`;
+}
+
+/** The owner's email for this Edmonton run, or null: what the switch did (or would do, or could not do), a start outside the
+ *  season, and any new Phase 2 release. { subject, text, html } */
+export function edmontonEmail(d, { commit = null, failure = null, dryRun = false, season = {} } = {}) {
+  const parts = [], subjects = [];
+  const { want, was, cause } = d;
+  if (d.change) {
+    const on = want.state === 'on';
+    subjects.push(failure ? `Edmonton Phase 1 parking ban: CURB could not push "${want.state}"`
+      : on ? `Edmonton Phase 1 parking ban on, from ${when(want.from, { time: false })}` : 'Edmonton Phase 1 parking ban off');
+    const head = on ? `Edmonton declared a Phase 1 parking ban (major roads and bus routes). CURB's map shows it from ${when(want.from, { time: false })}, all day.`
+      : 'Edmonton\'s Phase 1 parking ban is over, as CURB reads the City.';
+    const city = cause ? `The City says:\n${cause.text}${cause.href ? `\n${cause.href}` : ''}` : '';
+    const hand = `node scripts/cities/winter.mjs edmonton ${want.state}${on ? ` --from ${want.from} --reason "${EDMONTON_REASON}"` : ''}`;
+    const did = failure
+      ? `CURB set data/edmonton/winter.json from "${was}" to "${want.state}" but could not push it (${failure}). Nothing changed on curb.guide. To set it by hand, tell Claude "Edmonton winter ${on ? 'on' : 'off'}", or run\n${hand}\nthen commit and push data/edmonton/winter.json.`
+      : dryRun ? `Dry run: CURB would set data/edmonton/winter.json from "${was}" to "${want.state}", commit and push it to main.`
+        : `CURB set data/edmonton/winter.json from "${was}" to "${want.state}"${on ? ` (from ${want.from})` : ''} and pushed it to main (commit ${commit}): curb.guide/edmonton and the alerts follow the deploy.`;
+    const hold = 'The switch follows the City every 30 minutes, so a change made by hand is undone on the next run. To hold it by hand, disable the winter-switch workflow in GitHub Actions first.';
+    parts.push(head, ...(city ? [city] : []), did, hold);
+  }
+  if (d.season) {
+    subjects.push('Edmonton\'s Phase 1 ban starts outside CURB\'s season');
+    parts.push(`The City announced a Phase 1 parking ban from ${d.season}, outside the season CURB's Edmonton map lists (${season.from} to ${season.to}). CURB left the switch alone. Rebuild Edmonton for the new season (docs/multi-city/edmonton.md); the next run then switches it.`);
+  }
+  for (const e of d.news) {
+    subjects.push(`Edmonton Phase 2 parking ban: ${e.text}`);
+    parts.push(`The City posted:\n${e.text} (${e.issued})\n${e.href}\nA Phase 2 ban covers residential roads, which CURB's map doesn't show. The Phase 1 switch follows the ban page and the Phase 1 releases.`);
+  }
+  if (!parts.length) return null;
+  const subject = subjects.length === 1 ? subjects[0] : `${subjects[0]} (and ${subjects.length - 1} more)`;
+  const text = `${parts.join('\n\n')}\n\nCURB winter switch, curb.guide/edmonton`;
+  const html = parts.map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')
+    + '<p style="color:#4A4536">CURB winter switch, <a href="https://curb.guide/edmonton">curb.guide/edmonton</a></p>';
+  return { subject, text, html };
+}
+
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 // git's own reason: its "! [rejected]", "error:", "fatal:" or "CONFLICT" line, not the hints after it
 const gitError = (e) => {
   const lines = String((e && (e.stderr || e.message)) || e).trim().split('\n').map((l) => l.trim()).filter(Boolean);
   return lines.find((l) => /^(! \[|error:|fatal:|CONFLICT)/.test(l)) || lines.pop() || 'unknown';
 };
-/** Commits the switch file and pushes it to main; when another commit got there first, rebases on it and pushes once more.
- *  Never forces. Returns the short commit id; throws with the reason when it can't. */
-function commitAndPush(message) {
+/** Commits a city's switch file and pushes it to main; when another commit got there first, rebases on it and pushes once
+ *  more. Never forces. Returns the short commit id; throws with the reason when it can't. */
+function commitAndPush(message, file = FILE, id = 'winnipeg') {
   const branch = git('rev-parse', '--abbrev-ref', 'HEAD');
   if (branch !== 'main') throw new Error(`on ${branch}, not main`);
-  git('add', FILE);
+  git('add', file);
   git('commit', '-m', message);
   try { git('push', 'origin', 'HEAD:main'); } catch (e) {
-    console.log(`winnipeg: push refused (${gitError(e)}), rebasing on main and trying once more`);
+    console.log(`${id}: push refused (${gitError(e)}), rebasing on main and trying once more`);
     try { git('pull', '--rebase', 'origin', 'main'); } catch (e2) {
       try { git('rebase', '--abort'); } catch { /* nothing to abort */ }
       throw new Error(`the rebase on main failed: ${gitError(e2)}`);
@@ -154,13 +246,28 @@ function commitAndPush(message) {
 
 const readJSON = (f, fallback) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return fallback; } };
 
+// Edmonton's date today, "YYYY-MM-DD"
+const edmontonToday = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Edmonton', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
+const UA = { 'user-agent': 'CURB winter switch (curb.guide)' };
+/** A saved copy (a dry run) or the live page; '' when it can't be read. */
+async function getText(file, url, id) {
+  try {
+    if (file) return fs.readFileSync(file, 'utf8');
+    const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(20000) });
+    if (r.ok) return await r.text();
+    console.log(`${id}: ${url} answered HTTP ${r.status}`);
+  } catch (e) { console.log(`${id}: ${url} unreachable (${(e && e.message) || e})`); }
+  return '';
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const [id, ...rest] = process.argv.slice(2);
   const opt = (k) => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : undefined; };
-  const dryRun = rest.includes('--dry-run'), bansFile = opt('--bans'), atArg = opt('--at');
-  if (id !== 'winnipeg') { console.error('usage: node scripts/cities/winter-switch.mjs winnipeg --seen <file> [--dry-run] [--bans <file>] [--at YYYY-MM-DDTHH:MM]'); process.exit(2); }
-  if ((bansFile || atArg) && !dryRun) { console.error('--bans and --at work only with --dry-run'); process.exit(2); }
-  const city = readJSON(`${ROOT}data/winnipeg/city.json`, {}), current = readJSON(ROOT + FILE, { state: 'waiting' });
+  const dryRun = rest.includes('--dry-run'), saved = id === 'edmonton' ? ['--page', '--releases', '--today'] : ['--bans', '--at'];
+  if (id !== 'winnipeg' && id !== 'edmonton') { console.error('usage: node scripts/cities/winter-switch.mjs winnipeg|edmonton --seen <file> [--dry-run] [--bans <file>] [--at YYYY-MM-DDTHH:MM] (Winnipeg) [--page <file>] [--releases <file>] [--today YYYY-MM-DD] (Edmonton)'); process.exit(2); }
+  if (saved.some(opt) && !dryRun) { console.error(`${saved.join(', ')} work only with --dry-run`); process.exit(2); }
+  const file = id === 'edmonton' ? EDMONTON_FILE : FILE;
+  const city = readJSON(`${ROOT}data/${id}/city.json`, {}), current = readJSON(ROOT + file, { state: 'waiting' });
   const seenFile = opt('--seen');
   const memory = { told: [], fails: 0, ...(seenFile ? readJSON(seenFile, {}) : {}) };
   // a real run keeps what it emailed and how many reads failed in a row; a dry run keeps nothing
@@ -169,51 +276,69 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     fs.mkdirSync(dirname(seenFile), { recursive: true });
     fs.writeFileSync(seenFile, JSON.stringify(memory));
   };
-  let rows = null;
-  try {
-    if (bansFile) rows = JSON.parse(fs.readFileSync(bansFile, 'utf8'));
-    else {
-      const r = await fetch(BANS_URL, { headers: { 'user-agent': 'CURB winter switch (curb.guide)' }, signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      rows = await r.json();
+  let d;
+  if (id === 'winnipeg') {
+    let rows = null;
+    try {
+      const bansFile = opt('--bans');
+      if (bansFile) rows = JSON.parse(fs.readFileSync(bansFile, 'utf8'));
+      else {
+        const r = await fetch(BANS_URL, { headers: UA, signal: AbortSignal.timeout(20000) });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        rows = await r.json();
+      }
+    } catch (e) { console.log(`winnipeg: bans file unreachable (${(e && e.message) || e})`); }
+    if (!Array.isArray(rows) || !rows.length) {
+      // the data is down or changed shape: the switch stays as it is; say so after 1.5 hours (3 runs), then every 6 hours
+      memory.fails = (memory.fails || 0) + 1;
+      remember();
+      console.log(`winnipeg: no bans read (${memory.fails} runs in a row), the switch stays "${current.state}"`);
+      process.exit(memory.fails % 12 === 3 ? 1 : 0);
     }
-  } catch (e) { console.log(`winnipeg: bans file unreachable (${(e && e.message) || e})`); }
-  if (!Array.isArray(rows) || !rows.length) {
-    // the data is down or changed shape: the switch stays as it is; say so after 1.5 hours (3 runs), then every 6 hours
-    memory.fails = (memory.fails || 0) + 1;
-    remember();
-    console.log(`winnipeg: no bans read (${memory.fails} runs in a row), the switch stays "${current.state}"`);
-    process.exit(memory.fails % 12 === 3 ? 1 : 0);
+    memory.fails = 0;
+    const at = opt('--at') || localNow();
+    d = decide(rows, at, current, city.winter, memory.told);
+    console.log(`winnipeg: ${rows.length} bans at ${at}; the switch says "${d.was}", the City's data says "${d.want.state}"${d.want.from ? ` from ${d.want.from}` : ''}`
+      + `${d.change ? ': switching' : ': no change'}${d.season ? `; annual ban from ${d.season} is outside the season` : ''}`
+      + `${d.dated.length ? `; ${d.dated.length} new dated ban(s)` : ''}${d.unknown.length ? `; ${d.unknown.length} unknown ban type(s)` : ''}`);
+  } else {
+    const today = opt('--today') || edmontonToday(), W = city.winter;
+    // in season only: from a week before its first day to its last (a dry run works any day)
+    if (!dryRun && (!W || today < shiftIso(W.from, -7) || today > W.to)) { console.log(`edmonton: outside the season (${W && W.from} to ${W && W.to}), nothing to follow`); process.exit(0); }
+    const line = statusLine(await getText(opt('--page'), BAN_PAGE, id));
+    let releases = [];
+    try { releases = JSON.parse((await getText(opt('--releases'), EDMONTON_RELEASES, id)) || '[]'); } catch (e) { console.log(`edmonton: releases unreadable (${(e && e.message) || e})`); }
+    // an unreadable line (the page down or redesigned) decides nothing; said after 1.5 hours (3 runs), then every 6 hours
+    memory.fails = line.phase === null ? (memory.fails || 0) + 1 : 0;
+    d = edmontonDecide({ line, releases: Array.isArray(releases) ? releases : [], today, current, season: W, told: memory.told });
+    console.log(`edmonton: ${today}; the page says ${line.phase === null ? `nothing readable (${memory.fails} runs in a row)` : `"${line.text}" (phase ${line.phase})`}, ${releases.length} releases; `
+      + `the switch says "${d.was}", the City says ${d.want ? `"${d.want.state}"${d.want.from ? ` from ${d.want.from}` : ''}` : 'nothing new'}${d.change ? ': switching' : ': no change'}`
+      + `${d.season ? `; a ban from ${d.season} is outside the season` : ''}${d.news.length ? `; ${d.news.length} Phase 2 release(s)` : ''}`);
   }
-  memory.fails = 0;
-  const at = atArg || localNow();
-  const d = decide(rows, at, current, city.winter, memory.told);
-  console.log(`winnipeg: ${rows.length} bans at ${at}; the switch says "${d.was}", the City's data says "${d.want.state}"${d.want.from ? ` from ${d.want.from}` : ''}`
-    + `${d.change ? ': switching' : ': no change'}${d.season ? `; annual ban from ${d.season} is outside the season` : ''}`
-    + `${d.dated.length ? `; ${d.dated.length} new dated ban(s)` : ''}${d.unknown.length ? `; ${d.unknown.length} unknown ban type(s)` : ''}`);
   let commit = null, failure = null;
   if (d.change) {
     const out = switchTo(d.want.state, { from: d.want.from, reason: d.want.reason, city });
-    const message = commitMessage(d);
-    if (dryRun) console.log(`dry run, not written: ${FILE} ${JSON.stringify(out)}\ndry run, not committed or pushed:\n${message}`);
+    const message = id === 'edmonton' ? edmontonCommit(d) : commitMessage(d);
+    if (dryRun) console.log(`dry run, not written: ${file} ${JSON.stringify(out)}\ndry run, not committed or pushed:\n${message}`);
     else {
       try {
-        fs.writeFileSync(ROOT + FILE, JSON.stringify(out, null, 1) + '\n');
-        commit = commitAndPush(message);
-        console.log(`winnipeg: pushed ${commit}: ${message.split('\n')[0]}`);
-      } catch (e) { failure = (e && e.message) || String(e); console.log(`winnipeg: not pushed (${failure})`); }
+        fs.writeFileSync(ROOT + file, JSON.stringify(out, null, 1) + '\n');
+        commit = commitAndPush(message, file, id);
+        console.log(`${id}: pushed ${commit}: ${message.split('\n')[0]}`);
+      } catch (e) { failure = (e && e.message) || String(e); console.log(`${id}: not pushed (${failure})`); }
     }
   }
-  const msg = switchEmail(d, { commit, failure, dryRun, season: city.winter });
+  const msg = (id === 'edmonton' ? edmontonEmail : switchEmail)(d, { commit, failure, dryRun, season: city.winter });
   if (msg && dryRun) console.log(`dry run, not sent:\n${msg.subject}\n\n${msg.text}`);
   else if (msg) {
     const rcpts = String(process.env.WATCH_TO || '').split(',').map((s) => s.trim()).filter(Boolean);
     const { GMAIL_USER, GMAIL_APP_PASSWORD } = process.env;
     if (!GMAIL_USER || !GMAIL_APP_PASSWORD || !rcpts.length) throw new Error('sending needs GMAIL_USER, GMAIL_APP_PASSWORD and WATCH_TO');
     await sendEml(buildEml({ from: `CURB winter switch <${GMAIL_USER}>`, to: rcpts, ...msg }), { user: GMAIL_USER, password: GMAIL_APP_PASSWORD, rcpts });
-    console.log(`winnipeg: emailed "${msg.subject}"`);
+    console.log(`${id}: emailed "${msg.subject}"`);
   }
   memory.told = [...new Set([...d.told, ...memory.told])].slice(0, KEEP);
   remember();
   if (failure) process.exit(1);
+  if (id === 'edmonton' && memory.fails % 12 === 3) process.exit(1);
 }

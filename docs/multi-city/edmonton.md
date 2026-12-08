@@ -15,7 +15,8 @@ scripts/cities/edmonton.test.mjs`. Output: `data/edmonton/segments.json` (4.7 MB
   improvement areas (the safe reading of the City's own list; see the gaps).
 - The **Residential (Phase 2) ban** is not on the map: it covers every residential and industrial road, and its schedule by area
   comes from an unofficial City JSON. Flagged for the City.
-- The ban follows CURB's switch (`data/edmonton/winter.json`), by hand. The City announces each ban in a news release, and its
+- The ban follows CURB's switch (`data/edmonton/winter.json`), which follows the City by itself since 2026-12-08 (The switch,
+  below). The City announces each ban in a news release, and its
   **Media Releases open data** (r9z6-7mh8) carries every release since 2013 with its headline ("Citywide Phase 1 parking ban
   (major roads and bus routes) takes effect December 17 at 7 p.m."). A watch can read that and the status line on the ban page.
 - Cross checks: the snow clearing map's own centreline table agrees on 13,443 of 13,780 priority 1 and 2 segments; the bus routes
@@ -163,9 +164,16 @@ are open again where cleared."` (the plate says "Paused" and the reason; no push
 4. Service Notifications (my.edmonton.ca, needs a login), social media. The old notification system (Facility/Service Notification
    History, u7r4-acwa, type Road Maintenance) carried ban notices until March 2022 and none since.
 
-**The watch** (live 2026-12-08: scripts/cities/winter-watch.mjs `edmonton`, in winter-watch.yml on Calgary's schedule; email only,
-the switch is flipped by hand). It reads the latest 25 releases and the status line; Phase 2 is emailed as news, with no command.
-The plan it follows:
+**The switch** (owner, 2026-12-08: "Flip it automatically"; the email only watch it replaced ran that afternoon):
+scripts/cities/winter-switch.mjs `edmonton` (`edmontonDecide`), in winter-switch.yml with Winnipeg's, every 30 minutes, November to
+April, in Edmonton's season. It reads the status line and the latest 25 releases (those from the last 7 days count). The page wins:
+Phase 1 on it turns the switch on (from today, or the day the newest Phase 1 release says it took effect), no ban turns it off. A
+Phase 1 release announcing a start today or ahead turns it on from that day before the page says so (the City announces a day
+ahead; the map then shows the whole day, from midnight, though the ban starts at 7 PM: early, never late). A Phase 1 end release
+whose day has come turns it off while the page shows Phase 2 or can't be read. Phase 2 alone changes nothing and is emailed once.
+An unreadable page decides nothing and fails the run after three reads in a row. When the switch changes it writes winter.json,
+commits, pushes to main (never forced) and emails the owner what it did, in the City's words. To hold it by hand, disable the
+workflow first. No ban has been seen since it went live, so its first one is worth a look. The plan it grew from:
 
 - Every 30 minutes, October 15 to April 15: fetch
   `https://data.edmonton.ca/resource/r9z6-7mh8.json?$select=date_issued,type_of_release,headline&$where=date_issued>='<3 days ago>' AND upper(headline) like '%PARKING BAN%'&$order=date_issued DESC`
