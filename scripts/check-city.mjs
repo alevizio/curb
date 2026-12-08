@@ -2,7 +2,8 @@
 // with no errors and no San Francisco data requests, the basemap draws from the city's vector file, the citywide view
 // draws, street zoom draws curb sides, a block's sheet opens with its schedule (no "undefined", no "NaN"), an address
 // search opens the right street, a shared link opens its block, the calendar carries the city's time zone, a saved
-// alert carries the city and every rule, and a city with a winter rule shows it as its switch says and on an enforced night.
+// alert carries the city and every rule, and a city with a winter rule shows it as its switch says and on an enforced night
+// (a city whose City calls each night, city.json winter.nightly: each kind of night, by zone or window, in English and French).
 // Usage: node scripts/check-city.mjs <id> [site]   (default site http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
@@ -21,7 +22,8 @@ try {
   await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
-  p.on('response', (r) => { const u = r.url(); if (r.status() >= 400 && !/_vercel|favicon|api\/client-error|\/config\.js$|basemaps\.cartocdn/.test(u)) bad.push(r.status() + ' ' + u); });
+  // (a per night city's page asks /api/winter first, which a local server doesn't have, then reads data/<id>/winter.json)
+  p.on('response', (r) => { const u = r.url(); if (r.status() >= 400 && !/_vercel|favicon|api\/client-error|\/config\.js$|basemaps\.cartocdn|\/api\/winter\?/.test(u)) bad.push(r.status() + ' ' + u); });
   const basemap = [];
   p.on('response', (r) => { if (/\/basemap\/cities\/[^/]+\.pmtiles/.test(r.url())) basemap.push(r.status()); });
   p.on('request', (r) => { if (/data\.sfgov\.org|data\.sf\.gov|\/data\/(enforcement|sweeps|routes|zones|overview)\.json|open-meteo\.com\/v1\/forecast\?latitude=37\.77/.test(r.url())) bad.push('SF request ' + r.url()); });
@@ -145,11 +147,11 @@ try {
     await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'fr'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
     await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
     await f.waitForFunction(() => typeof segCache !== 'undefined' && segCache.length > 0, { timeout: 30000, polling: 250 }).catch(() => {});
-    await f.evaluate(() => { const o = segCache.find((x) => x.side.ns); if (o) openSheet(o.group, o.side.key); });
+    await f.evaluate(() => { const o = segCache.find((x) => x.side.ns) || segCache[0]; if (o) openSheet(o.group, o.side.key); });
     await new Promise((r) => setTimeout(r, 900));
     const fr = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
       sheet: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim() }));
-    check(fr.lang === 'fr' && fr.item === 'English' && /Stationnez|Nettoyage en cours|voir le panneau|Pas de nettoyage avant/i.test(fr.sheet) && !/Park until|No sweeping until|every week|\bin \d+ days\b|\bnext (Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/i.test(fr.sheet),
+    check(fr.lang === 'fr' && fr.item === 'English' && /Stationnez|Nettoyage en cours|voir le panneau|Pas de nettoyage avant|Stationnement (permis|interdit)|C’est permis/i.test(fr.sheet) && !/Park until|No sweeping until|every week|\bin \d+ days\b|\bnext (Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b|OK to park|No parking/i.test(fr.sheet),
       `in French the page reads French (${fr.sheet.slice(0, 80)})`);
     await f.close();
   }
@@ -208,8 +210,8 @@ try {
   }
 
   // a declared rule (city.json winter.declared: Toronto's snow routes, both sides at all hours while the City's declaration
-  // lasts): as the switch says today, then on a declared day
-  if (city.winter && city.winter.declared) {
+  // lasts): as the switch says today, then on a declared day (a per night city is checked below)
+  if (city.winter && city.winter.declared && !city.winter.nightly) {
     // the city's own word for its streets (city.json winter.route / routes: Edmonton's Phase 1 roads), else snow routes
     const route = city.winter.route || 'snow route', routes = city.winter.routes || 'snow routes';
     const sw = JSON.parse(readFileSync(new URL(`../data/${ID}/winter.json`, import.meta.url), 'utf8'));
@@ -291,6 +293,103 @@ try {
       check(c3.length === 2 && c3.every((x) => x === dash2) && s5.text.toLowerCase().includes(`no parking on either side ${words} while`.toLowerCase()),
         `declared rule with its own hours, not declared: dashed, the sheet says its hours (${s5.text.slice(0, 60)})`);
       await wait.w.close();
+    }
+  }
+
+  // a rule the City calls night by night (city.json winter.nightly: Ottawa's declared windows, Sherbrooke's ban unless lifted,
+  // Trois-Rivières's closures by zone): as winter.json says today, then each kind of night at a fixed clock, on a block of one
+  // zone, a Wednesday's window in December (named by the date it starts on: Tuesday night into Wednesday after midnight, or
+  // Wednesday evening for Ottawa's 7 PM to 7 AM)
+  if (city.winter && city.winter.nightly) {
+    const N = city.winter.nightly, y = city.winter.from.slice(0, 4), D = `${y}-12-16`, E = `${y}-12-15`;
+    // the city's wall clock → an instant (Node's time zone data)
+    const wall = (iso, h) => { const [Y, M, Dd] = iso.split('-').map(Number), want = Date.UTC(Y, M - 1, Dd, Math.floor(h), Math.round((h % 1) * 60)); let t = want;
+      for (let i = 0; i < 2; i++) { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: city.tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date(t)).map((x) => [x.type, x.value])); t += want - Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); } return t; };
+    const win = N.windows ? N.windows.overnight : [city.winter.start, city.winter.end];   // Ottawa's overnight ban, else the city's window
+    const clk = (h) => `${h % 12 || 12} ${h % 24 < 12 ? 'AM' : 'PM'}`;
+    const hrs = win[0] === 0 ? `midnight to ${clk(win[1])}` : (win[0] < 12) === (win[1] < 12) ? `${win[0] % 12 || 12} to ${clk(win[1])}` : `${clk(win[0])} to ${clk(win[1])}`;
+    const start = wall(D, win[0]), zone = N.zones ? N.zones[0] : '';
+    const called = new Date(wall(E, 15.5)).toISOString();
+    const nights = (o) => JSON.stringify({ nights: o });
+    const nightlyPage = async (clock, status, lang = 'en') => {
+      const w = await b.newPage();
+      await w.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await w.setBypassServiceWorker(true);
+      w.on('pageerror', (e) => errors.push('nightly: ' + e.message));
+      await w.evaluateOnNewDocument((t, l) => {
+        try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); localStorage.setItem('curbLang', l); } catch (_) {}
+        if (t) { const D = Date, off = t - D.now(); class FD extends D { constructor(...a) { super(...(a.length ? a : [D.now() + off])); } static now() { return D.now() + off; } } window.Date = FD; }
+      }, clock || 0, lang);
+      if (status) {
+        await w.setRequestInterception(true);
+        w.on('request', (r) => (r.url().includes(`/data/${ID}/winter.json`) || r.url().includes('/api/winter?') ? r.respond({ status: 200, contentType: 'application/json', body: status }) : r.continue()));
+      }
+      await w.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+      await w.waitForFunction(() => window.WINTER && !document.getElementById('wPlate').hidden, { timeout: 30000, polling: 250 }).catch(() => {});
+      // a block whose two sides carry only the per night rule, in one zone (Trois-Rivières: the first zone), at street zoom
+      const q = await w.evaluate(async (z) => { const bl = (await PLACE.load()).find((x) => x.d.length === 2 && x.d.every((d) => d[2].length && d[2].every((r) => r[5] & 4)) && (!z || x.z === z));
+        if (!bl) return null; const m = PLACE.midpoint(bl.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(bl.c); }, zone);
+      if (q) await w.waitForFunction((c) => !ovMode && segCache.filter((x) => String(x.group.cnn) === c).length === 2, { timeout: 30000, polling: 250 }, q).catch(() => {});
+      return { w, q };
+    };
+    const look = async (clock, status, lang) => {
+      const { w, q } = await nightlyPage(clock, status, lang);
+      await new Promise((r) => setTimeout(r, lang === 'fr' ? 900 : 0));   // French is applied as the page changes
+      const plate = await w.evaluate(() => document.getElementById('wPlate').innerText.replace(/\s+/g, ' ').trim());   // before the sheet hides it
+      const v = q && await w.evaluate((c) => {
+        const name = { [getCSS('--red')]: 'red', [getCSS('--amber')]: 'amber', [getCSS('--winter-dash')]: 'dash' };
+        const sides = segCache.filter((x) => String(x.group.cnn) === c), o = sides[0];
+        openSheet(o.group, o.side.key);
+        return { colors: sides.map((x) => name[x.side.color] || x.side.color), cal: !!document.getElementById('calBtn'), alert: !!document.getElementById('alertBtn'),
+          next: sheetSpot && sheetSpot.nextSweepISO, zones: sheetSpot ? [...new Set((sheetSpot.rules || []).map((r) => r.zone || ''))] : [] };
+      }, q);
+      await new Promise((r) => setTimeout(r, lang === 'fr' ? 900 : 300));
+      const sheet = await w.evaluate(() => document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim());
+      await w.close();
+      return { q, ...v, plate, sheet };
+    };
+    const ON = N.windows ? /Overnight ban/i : N.zones ? new RegExp(`Zone ${zone} is closed`, 'i') : /Ban in effect/i;
+    const s0 = await look(0, null);
+    check(!!s0.q && s0.plate.length > 10 && !/undefined|NaN|null/.test(s0.plate + s0.sheet) && s0.colors.length === 2 && s0.alert,
+      `per night (as winter.json says today): the plate says tonight's call, the sheet opens, alerts can be on (${s0.plate.slice(0, 70)})`);
+    // called on, 6 hours before its window: amber both sides, the plate and the sheet say it with its hours, alerts and calendar arm it
+    const on = { [D]: { state: 'on', at: called, ...(N.zones ? { zones: [zone] } : {}), ...(N.windows ? { windows: ['overnight'] } : {}) } };
+    const s1 = await look(start - 6 * 36e5, nights(on));
+    check(ON.test(s1.plate) && s1.colors.every((c) => c === 'amber') && s1.sheet.toLowerCase().includes(`no parking ${hrs}`.toLowerCase()) && s1.cal && s1.alert
+      && Date.parse(s1.next) === start && (!N.zones || (s1.zones.length === 1 && s1.zones[0] === zone)),
+      `per night, called on, 6 hours before (${hrs}): amber, the plate and sheet say it, alerts and calendar arm it${N.zones ? ', each rule with its zone' : ''} (${s1.plate.slice(0, 60)} · ${s1.sheet.slice(0, 60)})`);
+    // an hour into it: red, no parking until the window ends
+    const s2 = await look(start + 36e5, nights(on));
+    check(s2.colors.every((c) => c === 'red') && /No parking/i.test(s2.sheet) && /Until \d+ AM/i.test(s2.sheet) && /^Now · /i.test(s2.plate),
+      `per night, an hour into it: red, "No parking, until" its end (${s2.plate.slice(0, 50)} · ${s2.sheet.slice(0, 50)})`);
+    // nothing for this street: dashed, the plate says why, OK to park, alerts can still be on, no calendar
+    const off = N.default === 'on' ? { [D]: { state: 'lifted', at: called } } : N.zones ? { [D]: { state: 'on', at: called, zones: N.zones.filter((z) => z !== zone) } } : {};
+    const OFF = N.default === 'on' ? /Lifted tonight/i : N.zones ? /closed/i : /Not in effect/i;
+    const s3 = await look(start - 6 * 36e5, nights(off));
+    check(OFF.test(s3.plate) && s3.colors.every((c) => c === 'dash') && /OK to park/i.test(s3.sheet) && s3.alert && !s3.cal,
+      `per night, nothing for this street (${N.default === 'on' ? 'lifted' : N.zones ? 'another zone closed' : 'none declared'}): dashed, OK to park, alerts can be on (${s3.plate.slice(0, 60)})`);
+    // Sherbrooke: no word yet at 2 PM: the ban stands (amber), the plate says the City decides around 4 PM
+    if (N.default === 'on') {
+      const s4 = await look(wall(E, 14), nights({}));
+      check(/Decision around 4 PM/i.test(s4.plate) && s4.colors.every((c) => c === 'amber'), `per night, pending: shown in effect, "Decision around 4 PM" (${s4.plate.slice(0, 60)})`);
+    }
+    // Ottawa: each window on its own: a daytime ban tomorrow colors the curb and names itself; an overnight ban never shows the daytime hours
+    if (N.windows) {
+      const s5 = await look(wall(E, 17), nights({ [D]: { state: 'on', at: called, windows: ['daytime'] } }));
+      check(/Daytime ban/i.test(s5.plate) && /tomorrow/i.test(s5.plate) && s5.colors.every((c) => c === 'amber') && /no parking 10 AM to 7 PM/i.test(s5.sheet) && !/7 PM to 7 AM/.test(s5.sheet),
+        `per night, a daytime ban tomorrow: amber, its own hours only (${s5.plate.slice(0, 60)})`);
+      check(!/10 AM to 7 PM/.test(s1.sheet), 'per night, an overnight ban: the sheet never shows the daytime hours');
+    }
+    // in French (a city with languages fr): the plate and the sheet of a night called on, in the City's terms
+    if ((city.languages || []).includes('fr')) {
+      const f1 = await look(start - 6 * 36e5, nights(on), 'fr');
+      check(/INTERDICTION|FERMÉE|en vigueur|fermée/i.test(f1.plate) && /Stationnement interdit|Stationnez/i.test(f1.sheet)
+        && !/\b(Tonight|tonight|closed|Ban in effect|No parking|OK to park|where you are|across the street)\b/.test(f1.plate + ' ' + f1.sheet),
+        `per night, in French: the plate and the sheet (${f1.plate.slice(0, 60)})`);
+      const f3 = await look(start - 6 * 36e5, nights(off), 'fr');
+      check(/Levée|fermée|Aucune/i.test(f3.plate) && /C’est permis/i.test(f3.sheet) && !/\b(Lifted|tonight|OK to park|open)\b/.test(f3.plate + ' ' + f3.sheet),
+        `per night, in French, nothing for this street (${f3.plate.slice(0, 60)})`);
     }
   }
 

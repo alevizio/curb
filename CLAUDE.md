@@ -410,6 +410,26 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   data/winnipeg/winter.json, writes it, commits and pushes to main (never forced; one rebase on a race, else an email), and
   emails the owner. A hand flip is undone on its next run: disable the workflow to hold it. Residential and extended bans are
   only emailed (their shifts need a rebuild). See docs/multi-city/calgary.md and winnipeg.md.
+  Ottawa, Sherbrooke and Trois-Rivières (previews, 2026-12-08, owner pick "Edmonton now, then night bans") are per night: the
+  City calls each night, so city.json `winter.nightly` (`default` 'on' or 'off', `decides` the hour of the call, `zones`,
+  `windows`, and the plate's sentences `call`, `none`, `why`, `lifted`, `offDays`, in French in words_fr.winter.nightly) and
+  data/<id>/winter.json's `nights`: { "<date>": { state: on | lifted | pending, zones?, windows?, words?, at?, hand? } }. A night
+  is named by the local date its window starts on (the morning's for Sherbrooke's midnight to 7 AM and Trois-Rivières's 1 to
+  7 AM, the evening's for Ottawa's 7 PM to 7 AM). No entry takes `default` (Sherbrooke's bylaw bans every night unless lifted);
+  pending counts as on; `zones` and `windows` narrow a night to the rules of those zones (a block's `z`, row.zone) or hours
+  (lib/city.js nightApplies, through suspended). The page: amber before a window that applies, red during it, dashed when
+  nothing applies tonight, the plate in the City's terms (lib/winter-ui.js, its per night branch: the same plate, cards and
+  pills), French in lib/i18n-fr.js (WINTER, only inside the plate and cards). The push: one per night the City calls on for the
+  watched street, after the call and before the window, with that night's hours, zone and the City's words (Ottawa's post);
+  none for a night lifted, not declared or pending; de-duped per night (lib/notify-core.js nightlyPlan). The City's calls:
+  api/winter-refresh.js (Vercel Cron every 15 minutes, November to April) reads each source once (Sherbrooke's
+  get-night-parking-state JSON, Ottawa's posts through Bluesky's public API, Trois-Rivières's "Dernières fermetures" box:
+  lib/winter-sources.js), keeps the nights in Upstash (curb:winter) and each city's outcome and failures in a row in
+  curb:cron `winter` (in ?status=1); a fetch or answer that fails keeps the last good nights. The page reads /api/winter?city=
+  (store over file, a minute at the edge, the file when it fails) and again every 5 minutes; the sender reads the store at the
+  start of a run (api/_winter.js freshenPlaces: 1.5 s at most, never throws). By hand, winning once deployed:
+  `node scripts/cities/winter.mjs <id> night <date> on|lifted|pending|clear [--zones A,C] [--window overnight]`, `paused`,
+  `resume`. See docs/multi-city/ottawa.md, sherbrooke.md and trois-rivieres.md.
 - README.md — human-facing run/deploy notes.
 
 ## Run / deploy

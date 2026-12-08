@@ -42,6 +42,19 @@ describe('saved rules', () => {
     expect(r.dates).toHaveLength(odd.length);
     expect(r.dates[r.dates.length - 1]).toBe(odd[odd.length - 1]);
   });
+  it('keep a per night rule\'s zone (Trois-Rivières: "A", "AB" along a zone line), and nothing else in its place', () => {
+    const night = { dates: ['2026-12-09', '2026-12-10'], fromhour: '1', tohour: '7', flags: 15 };
+    expect(sanitizeRule({ ...night, zone: 'A' }).zone).toBe('A');
+    expect(sanitizeRule({ ...night, zone: 'AB' })).toMatchObject({ zone: 'AB', flags: 13, dates: night.dates });
+    for (const bad of ['a', 'AA', 'ABCD', 'A B', '<b>', 7, null, ['A']]) expect(sanitizeRule({ ...night, zone: bad }).zone, String(bad)).toBeUndefined();
+    // every other rule stores exactly as before: no zone key
+    expect(sanitizeRule(sf)).not.toHaveProperty('zone');
+    // and a saved watch keeps it on every rule
+    const spot = sanitizeSpot({ nextSweepISO: '2026-12-09T06:00:00.000Z', corridor: 'rue des Forges', blockside: 'North', sideKey: 'L', cnn: '123',
+      rule: { ...night, zone: 'BA' }, rules: [{ ...night, zone: 'BA' }] });
+    expect(spot.rule.zone).toBe('BA');
+    expect(spot.rules.map((r) => r.zone)).toEqual(['BA']);
+  });
 });
 
 // any city built from lib/city-configs.js (not SF, not Boston), when one is built

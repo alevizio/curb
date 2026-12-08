@@ -1,0 +1,159 @@
+{
+ "generated": "2026-12-08T15:24:17.280Z",
+ "ban": {
+  "rule": "Winter Weather Parking Ban (Traffic and Parking By-law 2017-301, s. 16(6)(b)): between November 15 and April 1 the City may declare one when Environment Canada forecasts 7 cm or more of snow, or for freezing rain or other weather; no parking on any City street: overnight bans 7 PM to 7 AM, daytime bans 10 AM to 7 PM, until the City lifts it. Both sides. $125 ($105 within 15 days), and a tow. Vehicles with a valid residential parking permit are exempt in their permit area (s. 16(9)). Switch: data/ottawa/winter.json.",
+  "season": "2026-11-15 to 2027-04-01 (the dates a ban can switch on; 2 lists, 69 and 69 dates)",
+  "windows": {
+   "overnight": "[-1, 19, 7, 0, 0, 15, list]: 7 PM on each listed date to 7 AM the next morning",
+   "daytime": "[-1, 10, 19, 0, 0, 15, list]: 10 AM to 7 PM",
+   "note": "Every side carries both windows. CURB's switch is one on/off per city, so while it is on both windows show; the City's announcement says which applies. See docs/multi-city/ottawa.md for the shared code that would show only the declared one."
+  },
+  "howMapped": "Every Road Centrelines segment that is a public local, collector, major collector or arterial road, operational or open to traffic, with a name. Segments of the same street are joined where nothing else meets them, then on across cross streets into runs of up to 500 m.",
+  "segments": 25820,
+  "blocks": 14534,
+  "blockSides": 29068,
+  "byType": {
+   "Arterial Road": {
+    "segments": 3674,
+    "km": 1341
+   },
+   "Collector Road": {
+    "segments": 4678,
+    "km": 1746
+   },
+   "Local Road": {
+    "segments": 16541,
+    "km": 2849
+   },
+   "Major Collector Road": {
+    "segments": 927,
+    "km": 147
+   }
+  },
+  "runs": {
+   "maxMetres": 500,
+   "blocksBetweenCrossStreets": 25619,
+   "runs": 14534,
+   "segmentsPerRun": 1.78,
+   "note": "A block on this map is a run of up to 500 m of one street (its blocks between cross streets joined on across them, mergeRuns), so that every City street fits in a file the size of the other cities'. Its id is its first segment's RD_SEGMENT_ID, its cross streets the run's two ends. A street that splits or ends stops a run."
+  },
+  "leftOut": {
+   "noLine": 0,
+   "byClass": {
+    "Provincial Highway / Highway / Provincial": 273,
+    "Transit / Transitway / Public": 76,
+    "Arterial Road / Channel / Public": 74,
+    "Local Road / Local / Private": 1967,
+    "Provincial Highway / Ramp / Provincial": 269,
+    "Collector Road / Collector / Public / Commence Work Issued": 5,
+    "Local Road / Local / Public / Commence Work Issued": 146,
+    "Transit / Busonly / Public": 53,
+    "Arterial Road / Ramp / Public": 64,
+    "Federally Owned Road / Local / Federal": 168,
+    "Arterial Road / Arterial / Provincial": 6,
+    "Arterial Road / Roundabout / Public": 157,
+    "Local Road / Local / Public": 2,
+    "Unofficial / Emergency / Provincial": 39,
+    "Local Road / Roundabout / Private": 18,
+    "Collector Road / Roundabout / Public": 20,
+    "Major Collector Road / Roundabout / Public": 63,
+    "Local Road / Roundabout / Public": 34,
+    "Local Road / Local / Public / Removed from Service": 2,
+    "City Freeway / Freeway / Public": 39,
+    "Arterial Road / Arterial / Public / Commence Work Issued": 5,
+    "Local Road / Local / Other": 7,
+    "Unofficial / Emergency / Other": 2,
+    "City Freeway / Ramp / Public": 40,
+    "Major Collector Road / Majcollector / Public / Commence Work Issued": 6,
+    "Federally Owned Road / Connector / Federal": 26,
+    "Collector Road / Collector / Provincial": 1,
+    "Federally Owned Road / Local / Public": 3,
+    "Federally Owned Road / Parkway / Federal": 3,
+    "Unofficial / Other / Public": 2,
+    "Federally Owned Road / Parkway / Public": 7,
+    "Local Road / Local / Federal": 4,
+    "Collector Road / Channel / Public": 1,
+    "Unofficial / Emergency / Public": 1,
+    "Unofficial / Other / Provincial": 1,
+    "Federally Owned Road / Local / Private": 1,
+    "Unofficial / Other / Private": 2,
+    "Arterial Road / Arterial / Public": 1,
+    "Collector Road / Collector / Private": 2,
+    "City Freeway / Ramp / Public / Closed to Traffic": 1,
+    "Collector Road / Collector / Public / Closed to Traffic": 1,
+    "Local Road / Local / Public / Closed to Traffic": 1,
+    "Local Road / Local / Private / Commence Work Issued": 77,
+    "Unofficial / Other / Other": 4,
+    "Provincial Highway / Ramp / Provincial / Closed to Traffic": 1
+   },
+   "duplicateIds": 0,
+   "note": "Provincial highways and ramps, federal (NCC) roads, the Transitway and bus-only roads, City freeways and their ramps, roundabouts, channelized turn lanes, private roads, roads not yet open, and unnamed segments."
+  },
+  "geometry": {
+   "pointsIn": 146644,
+   "pointsOut": 84247,
+   "note": "Lines simplified to within 1 m of the City's, 6 decimals."
+  }
+ },
+ "houseNumbers": {
+  "blocksWithNumbers": 13025,
+  "oddSideKnown": 11860,
+  "addressCheck": {
+   "addressPointsChecked": 50279,
+   "onTheSideTheRangesSay": 49462,
+   "pct": 98.4
+  },
+  "note": "House numbers and the odd side come from the centreline's left and right address ranges. addressCheck: one in five Municipal Address Points (Main addresses, the OBJECTIDs divisible by 5) of the same street (the City's road name id) within 60 m and beside the block, on the side the ranges say (by their number's parity). A ban closes both sides, so the odd side only helps the address search."
+ },
+ "lastWinter": {
+  "source": "https://bsky.app/profile/en.ottawa.ca",
+  "bans": [
+   {
+    "date": "2025-12-10",
+    "window": "overnight",
+    "posted": "2025-12-10T14:00:44.202952342Z"
+   },
+   {
+    "date": "2026-01-11",
+    "window": "daytime",
+    "posted": "2026-01-10T20:35:11.803917174Z"
+   },
+   {
+    "date": "2026-01-15",
+    "window": "overnight",
+    "posted": "2026-01-15T13:52:06.91537288Z"
+   },
+   {
+    "date": "2026-01-26",
+    "window": "daytime",
+    "posted": "2026-01-26T14:50:12.261815676Z"
+   }
+  ],
+  "liftedPosts": [
+   "2026-01-27T00:05:03.608571049Z",
+   "2026-01-16T12:05:04.991586542Z",
+   "2026-01-12T00:05:02.430018133Z",
+   "2025-12-11T12:00:19.467046115Z"
+  ],
+  "note": "The City's English Bluesky posts from November 2025 to April 2026 that declared a ban, once per date and window (reminders repeat them), and the times it posted that a ban was lifted. Read through the public Bluesky API."
+ },
+ "tickets": "Ottawa publishes no parking tickets as open data, so there is no ticket check.",
+ "status": {
+  "page": "https://ottawa.ca/en/parking-roads-and-travel/parking/winter-parking/winter-weather-parking-bans",
+  "note": "The page says \"No winter weather parking restrictions in effect\" (read 2026-12-08 through a fetch tool; ottawa.ca answers a server's plain request with 403 and a browser check, so the build does not fetch it)."
+ },
+ "permitParking": {
+  "layers": [
+   "https://maps.ottawa.ca/arcgis/rest/services/Parking/MapServer/14",
+   "https://maps.ottawa.ca/arcgis/rest/services/Parking/MapServer/3"
+  ],
+  "note": "Residential Permit Parking Roads (layer 14, 1,240 lines) and Zones (layer 3, 58 areas) on the City's Parking map service: permit holders are exempt from the ban there. Not on the open data portal and no licence on the service, so not read; the exemption is in words only."
+ },
+ "output": {
+  "blocks": 14534,
+  "blockSides": 29068,
+  "bytes": 6803226,
+  "gzipBytes": 1121324,
+  "note": "Over the 6 MB guide (docs/multi-city/city-build.md): every City street, both sides, two windows on two date lists a side. Nothing dropped to fit."
+ }
+}

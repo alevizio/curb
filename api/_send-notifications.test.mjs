@@ -18,10 +18,11 @@ Object.assign(process.env, {
 const mem = {}, kv = {};
 let failSubsLoad = false;
 let afterSnapshot = null; // runs right after the sender's start-of-run read of curb:subs
+let failWinter = false;   // the per night cities' store (curb:winter) answers with an error
 vi.mock('@upstash/redis', () => ({
   Redis: class {
     async hget(k, f) { return mem[k] && mem[k][f]; }
-    async hmget(k, ...fs) { return fs.map((f) => (mem[k] && f in mem[k] ? mem[k][f] : null)); }
+    async hmget(k, ...fs) { if (k === 'curb:winter' && failWinter) throw new Error('upstash down'); return fs.map((f) => (mem[k] && f in mem[k] ? mem[k][f] : null)); }
     async hset(k, obj) { (mem[k] || (mem[k] = {})); Object.assign(mem[k], obj); }
     async hsetnx(k, f, v) { if (mem[k] && f in mem[k]) return 0; (mem[k] || (mem[k] = {}))[f] = v; return 1; }
     async hdel(k, ...fs) { if (mem[k]) for (const f of fs) delete mem[k][f]; }
@@ -84,7 +85,7 @@ const status = () => ({ last: JSON.parse(mem['curb:cron']?.last || 'null'), ok: 
 
 beforeEach(() => {
   for (const o of [mem, kv]) for (const k of Object.keys(o)) delete o[k];
-  failSubsLoad = false; afterSnapshot = null; apnsReply = null; send.mockReset(); send.mockImplementation(async () => ({ statusCode: 201 })); fetchMock.mockClear();
+  failSubsLoad = false; afterSnapshot = null; failWinter = false; apnsReply = null; send.mockReset(); send.mockImplementation(async () => ({ statusCode: 201 })); fetchMock.mockClear();
   process.env.CRON_SECRET = 'cron-s3cret';
   vi.useFakeTimers({ toFake: ['Date'] }); vi.setSystemTime(NOW);
   armSub(SPOT);
@@ -938,5 +939,34 @@ describe('Toronto watches (snow routes while a Major Snowstorm Condition is decl
     vi.setSystemTime(Date.parse('2026-12-03T02:30:00Z'));   // 9:30 PM Dec 2
     await run(bearer());
     expect(send).toHaveBeenCalledTimes(2);
+  });
+});
+
+// The per night cities' calls (api/_winter.js, kept by the night parking refresh in curb:winter) are read at the start of a run,
+// bounded and never in the way: a store that can't answer for them changes nothing for sweep alerts.
+describe('per night winter rules', () => {
+  const R = { dates: ['2026-12-08', '2026-12-09', '2026-12-10'], fromhour: '0', tohour: '7', week1: '0', week2: '0', week3: '0', week4: '0', week5: '0', holidays: '0', flags: 13 };
+  const SH = { corridor: 'rue King Ouest', blockside: 'North', city: 'sherbrooke', cnn: '1', sideKey: 'L', nextSweepISO: '2026-12-09T05:00:00.000Z', leadMinutes: 30,
+    level: 'normal', voice: 'cheeky', rule: R, rules: [R] };
+  const T = Date.parse('2026-12-08T21:10:00Z');   // 4:10 PM in Sherbrooke
+  afterEach(async () => { const { CITIES } = await import('../lib/cities.js'); CITIES.sherbrooke.place.setWinter({ nights: {} }); });
+  it('a night the City keeps, from the store, is pushed once with its words', async () => {
+    vi.setSystemTime(T);
+    armSub(SH);
+    mem['curb:winter'] = { sherbrooke: JSON.stringify({ nights: { '2026-12-09': { state: 'on', at: '2026-12-08T21:00:00.000Z' } }, at: '2026-12-08T21:00:00.000Z' }) };
+    const out = await run(bearer());
+    expect(out.code).toBe(200);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(send.mock.calls[0][1])).toMatchObject({ title: 'Move your car by midnight tonight', tag: 'curb-winter' });
+    expect(JSON.parse(mem['curb:subs'][EP]).notified.winter).toBe('2026-12-09T05:00:00.000Z');
+    send.mockClear();
+    await run(bearer());
+    expect(send).not.toHaveBeenCalled();   // once a night
+  });
+  it('a store that fails for them never stops a sweep alert', async () => {
+    failWinter = true;
+    const out = await run(bearer());
+    expect(out.code).toBe(200);
+    expect(out.body.web.sent).toBe(1);   // SPOT's lead push, as always
   });
 });

@@ -40,6 +40,12 @@ const MAPLIBRE_LEAFLET = 'https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-lea
 const CANADA = new Set(['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Nova Scotia', 'Ontario',
   'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Northwest Territories', 'Nunavut', 'Yukon']);
 
+// The French of a winter rule's own words, as phrases: [english, french] from city.json winter and words_fr.winter
+function winterFr(c) {
+  const W = c.winter || {}, F = (c.words_fr && c.words_fr.winter) || {}, N = W.nightly || {}, NF = F.nightly || {};
+  return [[W.name, F.name], ...['call', 'why', 'lifted', 'none', 'offDays'].map((k) => [N[k], NF[k]])];
+}
+
 function cityPage(id) {
   const c = JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8'));
   const data = JSON.parse(fs.readFileSync(`${ROOT}data/${id}/segments.json`, 'utf8'));
@@ -60,7 +66,9 @@ function cityPage(id) {
   const frWords = french ? [[words.rule, c.words_fr.rule], [' Tap where you parked for the rules.', ' Touchez la bordure où vous êtes stationné pour voir les règles.'],
     [`You're on ${c.name}'s map.`, `Vous êtes sur la carte de ${c.name}.`], [`${c.name} neighborhoods`, `Les arrondissements de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Fait avec les données ouvertes de la Ville.']] : []),
-    [words.afterpass, c.words_fr.afterpass], [words.dataNotes, c.words_fr.dataNotes]].filter(([en, f]) => en && f) : [];
+    [words.afterpass, c.words_fr.afterpass], [words.dataNotes, c.words_fr.dataNotes],
+    // a winter rule's own words (city.json winter, words_fr.winter): its name, and a per night rule's sentences (lib/winter-ui.js)
+    ...winterFr(c)].filter(([en, f]) => en && f) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;
@@ -108,6 +116,7 @@ function cityPage(id) {
   // A city with no parking rules that are not sweeps (flag 32: Toronto's North York night ban): its alerts keep the flag,
   // and the page says "no parking" where it would say swept
   const bans = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 32))), flagMask = bans ? 61 : 29;
+  const zones = !!(c.winter && c.winter.nightly && c.winter.nightly.zones);   // closures by zone (Trois-Rivières)
   // no sweeping at all, only no parking and declared rules (Toronto; not Chicago, whose winter ban sits beside its sweeps)
   const onlyBans = bans && data.b.every((b) => b.d.every(([, , rules]) => rules.every((r) => r[5] & 36)));
   // The credit line a City asks for (Toronto: its Open Government Licence), in the menu and the welcome card
@@ -276,8 +285,10 @@ function datesAfter(r,ns){const iso=ns.y+'-'+String(ns.mo).padStart(2,'0')+'-'+S
   const later=r.dates.filter(d=>d>iso).slice(0,2).map(d=>MONLBL[+d.slice(5,7)-1]+' '+(+d.slice(8,10)));
   return later.length?'then '+later.join(' and '):'the last date posted';}
 function freqLabel(weeks){`],
+    // (a city whose closures go by zone, Trois-Rivières: each rule carries its block's zone, row.zone, so the alert server knows
+    // which nights are this street's: lib/city.js nightApplies)
     ['alerts carry dates and the holiday flag', "holidays:r.holidays||'0',...(r.months?{months:r.months}:{})});",
-      `holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&${flagMask}?{flags:r.flags&${flagMask}}:{})});`],
+      `holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&${flagMask}?{flags:r.flags&${flagMask}}:{})${zones ? ',...(r.zone?{zone:r.zone}:{})' : ''}});`],
     // ---- the block sheet ----------------------------------------------------------------------------
     ['season and fine instead of the SF re-park rule',
       "${_soon?`<div class=\"afterpass\">Once the sweeper has passed, you can re-park here, even before the posted window ends. <a href=\"https://www.sfmta.com/getting-around/drive-park/how-avoid-parking-tickets\" target=\"_blank\" rel=\"noopener\">SFMTA rule ↗</a></div>`:''}",
@@ -411,6 +422,10 @@ if(CAN_HOVER){
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // a declared rule (Toronto's snow routes): the toast when its alerts turn on says what they do
   if (winter && c.winter.declared) edits.push(['declared: the alerts toast', 'function armedToast(spot){', 'function armedToast(spot){\n  if(window.WINTER){const t=WINTER.armedToast(spot);if(t)return toast(t);}']);
+  // a rule the City calls night by night (city.json winter.nightly: Ottawa, Sherbrooke, Trois-Rivières) is a no parking rule,
+  // not a sweep: the sheet's facts, its verdict during a window and its other side say "no parking", like flag 32
+  if (winter && c.winter.nightly) edits.push(['per night: no parking words', 'const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;',
+    'const isBanRow=r=>!!r&&((Number(r.flags)&32)!==0||(Number(r.flags)&4)!==0);']);
   if (!sweeps || perDay.every((n) => !n)) edits.push(['no day chips without sweeping', '<div class="dayrow" aria-label="Filter by sweep day">', '<div class="dayrow" aria-label="Filter by sweep day" style="display:none">']);
   // A public city has its own readable page (scripts/cities/city-pages.mjs): the welcome card and the menu's About open it.
   // A preview has none: its welcome card opens CURB's About, not San Francisco's landing page (index.html's link).

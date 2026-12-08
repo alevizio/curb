@@ -32,6 +32,9 @@ The same format as `data/boston/segments.json`, so the page reads every city the
 - `c`: the City's own id for the block or segment, stable between data refreshes (saved alerts depend on it). String.
 - `s`: the street as people say it ("Telegraph Ave", "W 9th St"). `l`: the two cross streets joined by ` - `.
 - `h`, `n`, `o` are optional. `o` is the side with the odd house numbers, when the data says.
+- `z` is optional: the block's zone letters where the City calls its rule by zone (Trois-Rivières's snow removal zones, "A";
+  two letters, the zone holding most of it first, for a street along the line between two zones, "BA"). The page carries it
+  onto each rule (`row.zone`) and a saved alert keeps it.
 - `g`: the street centerline of that block, first point to last, coordinates to 6 decimals. **L and R are the
   left and right side looking from the first point to the last.** Get this right: the map draws each side's
   line on that side of the street.
@@ -62,7 +65,10 @@ A **rule** is one of:
   York night ban: its night push and its sheet say "no parking"). city.json `winter` may add
   `night: 'evening'` (the evening's date names the side), `permit: true` (for cars with a permit), or `declared: true` (a rule
   that follows the City's declaration, all day on both sides while the switch is on, with one alert when it turns on: Toronto's
-  snow routes, `start: 0, end: 24`, see toronto.md); `words.what` names what a map without sweeping is about ("night parking"),
+  snow routes, `start: 0, end: 24`, see toronto.md), with `nightly` when the City calls each night (Ottawa, Sherbrooke,
+  Trois-Rivières): `{ default: 'on' | 'off', decides?: hour, zones?: ['A', 'B', 'C'], windows?: { overnight: [19, 7] },
+  call, none?, why?, lifted?, offDays? }`, and `data/<id>/winter.json` then lists the City's calls as `nights` by the date each
+  window starts on (see ottawa.md, sherbrooke.md, trois-rivieres.md and CLAUDE.md); `words.what` names what a map without sweeping is about ("night parking"),
   `words.tagline` what it shows of each curb (its descriptions and share card), `words.alerts` the data notes' sentence on alerts,
   `words.source` what the page (menu, welcome card, descriptions, manifest) and the share card's "from …" name when it is not
   the City's open data (Lodi: "the Borough's parking code"),

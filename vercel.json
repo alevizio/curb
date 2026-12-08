@@ -12,12 +12,23 @@
     "api/send-notifications.js": {
       "maxDuration": 60,
       "includeFiles": "{data/schedules.json,data/*/winter.json}"
+    },
+    "api/winter.js": {
+      "includeFiles": "data/*/winter.json"
+    },
+    "api/winter-refresh.js": {
+      "maxDuration": 60,
+      "includeFiles": "data/*/winter.json"
     }
   },
   "crons": [
     {
       "path": "/api/send-notifications",
       "schedule": "7,22,37,52 * * * *"
+    },
+    {
+      "path": "/api/winter-refresh",
+      "schedule": "*/15 * * 11,12,1,2,3,4 *"
     }
   ],
   "redirects": [
@@ -658,6 +669,18 @@
     {
       "source": "/edmonton",
       "destination": "/edmonton.html"
+    },
+    {
+      "source": "/ottawa",
+      "destination": "/ottawa.html"
+    },
+    {
+      "source": "/sherbrooke",
+      "destination": "/sherbrooke.html"
+    },
+    {
+      "source": "/trois-rivieres",
+      "destination": "/trois-rivieres.html"
     },
     {
       "source": "/tickets",

@@ -1,6 +1,6 @@
 // scripts/cities/winter.mjs: the switch for a city's winter rule (data/<id>/winter.json).
 import { describe, it, expect } from 'vitest';
-import { comingNight, switchTo } from './winter.mjs';
+import { comingNight, switchTo, setNight, pauseNights } from './winter.mjs';
 import '../../lib/city-configs.js';
 
 const city = { tz: 'America/Chicago', winter: { from: '2026-11-15', to: '2027-03-15', start: 1, end: 7 } };
@@ -37,6 +37,38 @@ describe('the switch for a declared rule (Toronto\'s snow routes: all day while 
     expect(switchTo('on', { now, city: toronto, from: '2027-01-27' }).from).toBe('2027-01-27');   // declared from tomorrow
     expect(switchTo('waiting', { now, city: toronto })).toEqual({ state: 'waiting' });
     expect(() => switchTo('on', { now, city: toronto, from: '2027-05-02' })).toThrow(/outside the season/);
+  });
+});
+
+describe('a night set by hand (a per night city: city.json winter.nightly)', () => {
+  const tr = { tz: 'America/Toronto', winter: { from: '2026-11-15', to: '2027-04-15', start: 1, end: 7, declared: true, nightly: { default: 'off', zones: ['A', 'B', 'C'] } } };
+  const ott = { tz: 'America/Toronto', winter: { from: '2026-11-15', to: '2027-04-01', start: 0, end: 24, declared: true, nightly: { default: 'off', windows: { overnight: [19, 7], daytime: [10, 19] } } } };
+  const now = Date.parse('2026-12-08T23:00:00Z');
+  it('sets a night with its zones or window and the City\'s words, marked by hand, and clears it back to the City\'s source', () => {
+    const f1 = setNight({ nights: {} }, { iso: '2026-12-09', state: 'on', zones: 'c,A', words: '8 décembre : zones A et C', now, city: tr });
+    expect(f1).toEqual({ nights: { '2026-12-09': { state: 'on', zones: ['A', 'C'], words: '8 décembre : zones A et C', at: '2026-12-08T23:00:00.000Z', hand: true } } });
+    expect(setNight(f1, { iso: '2026-12-09', state: 'clear', now, city: tr })).toEqual({ nights: {} });
+    expect(setNight({ nights: {} }, { iso: '2027-01-15', state: 'on', windows: 'overnight', now, city: ott }).nights['2027-01-15'])
+      .toMatchObject({ state: 'on', windows: ['overnight'], hand: true });
+    expect(setNight({ nights: {} }, { iso: '2026-12-09', state: 'lifted', now, city: tr }).nights['2026-12-09']).toMatchObject({ state: 'lifted', hand: true });
+    // old nights go; a pause by hand stays
+    const old = { state: 'paused', reason: 'Held.', nights: { '2026-11-20': { state: 'on', hand: true } } };
+    expect(setNight(old, { iso: '2026-12-09', state: 'on', now, city: tr })).toMatchObject({ state: 'paused', reason: 'Held.', nights: { '2026-12-09': { state: 'on' } } });
+    expect(Object.keys(setNight(old, { iso: '2026-12-09', state: 'on', now, city: tr }).nights)).toEqual(['2026-12-09']);
+  });
+  it('refuses a night outside the season, a zone or window the city doesn\'t have, a bad state, the switch\'s own states', () => {
+    expect(() => setNight({}, { iso: '2027-05-01', state: 'on', city: tr })).toThrow(/outside the season/);
+    expect(() => setNight({}, { iso: 'tonight', state: 'on', city: tr })).toThrow(/YYYY-MM-DD/);
+    expect(() => setNight({}, { iso: '2026-12-09', state: 'on', zones: 'D', city: tr })).toThrow(/no zone "D"/);
+    expect(() => setNight({}, { iso: '2026-12-09', state: 'on', windows: 'evening', city: ott })).toThrow(/no window "evening"/);
+    expect(() => setNight({}, { iso: '2026-12-09', state: 'maybe', city: tr })).toThrow(/on, lifted, pending or clear/);
+    expect(() => setNight({}, { iso: '2026-12-09', state: 'on', city })).toThrow(/no per night winter rule/);
+    expect(() => switchTo('on', { city: tr })).toThrow(/calls each night/);
+  });
+  it('pauses all of it by hand, and resumes', () => {
+    const p = pauseNights({ nights: { '2026-12-09': { state: 'on' } } }, { pause: true, reason: 'The City suspended the ban.', now });
+    expect(p).toEqual({ state: 'paused', at: '2026-12-08T23:00:00.000Z', reason: 'The City suspended the ban.', nights: { '2026-12-09': { state: 'on' } } });
+    expect(pauseNights(p, { pause: false })).toEqual({ nights: { '2026-12-09': { state: 'on' } } });
   });
 });
 

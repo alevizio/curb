@@ -1,0 +1,133 @@
+{
+ "id": "trois-rivieres",
+ "name": "Trois-Rivières",
+ "region": "Quebec",
+ "tz": "America/Toronto",
+ "center": [
+  46.3445,
+  -72.544
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   46.279,
+   -72.7717
+  ],
+  [
+   46.4614,
+   -72.4255
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-06": "Easter Monday",
+  "2026-05-18": "National Patriots' Day",
+  "2026-06-24": "Fête nationale du Québec",
+  "2026-07-01": "Canada Day",
+  "2026-09-07": "Labour Day",
+  "2026-10-12": "Thanksgiving",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-29": "Easter Monday",
+  "2027-05-24": "National Patriots' Day",
+  "2027-06-24": "Fête nationale du Québec",
+  "2027-07-01": "Canada Day",
+  "2027-09-06": "Labour Day",
+  "2027-10-11": "Thanksgiving",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries-chomes-payes",
+ "holidayRule": "all",
+ "fine": "$60",
+ "tow": "sometimes",
+ "fineSource": "https://www.v3r.net/wp-content/uploads/2024/11/2022-ch-100-Reglement-sur-la-circulation-et-le-stationnement-2026-05-21.pdf",
+ "agency": "Ville de Trois-Rivières, Travaux publics",
+ "scheduleUrl": "https://www.v3r.net/stationnementdenuit",
+ "portal": "https://www.donneesquebec.ca/recherche/organization/ville-de-trois-rivieres",
+ "winter": {
+  "from": "2026-11-15",
+  "to": "2027-04-15",
+  "start": 1,
+  "end": 7,
+  "declared": true,
+  "name": "Night Parking Closure",
+  "ends": "the closure",
+  "while": "the City closes your zone for snow removal",
+  "nightly": {
+   "default": "off",
+   "decides": 17,
+   "zones": [
+    "A",
+    "B",
+    "C"
+   ],
+   "call": "The City has until 5 PM every day to announce zone closures.",
+   "none": "No closure posted for tonight.",
+   "offDays": "The City's page is not updated on weekends and holidays: from 5 PM, 819 377-5308 has the zones' status."
+  }
+ },
+ "words": {
+  "what": "night parking",
+  "tagline": "snow removal zones A, B and C and their night closures",
+  "alerts": "Alerts run on Trois-Rivières time: a street gets one alert when the City closes its zone for the night.",
+  "rule": "From November 15 to April 15, no parking at the curb from 1 to 7 AM on the nights the City closes your zone (A, B or C) for snow removal or de-icing. The City announces zone closures by 5 PM, and parking reopens at 7 AM the next morning.",
+  "afterpass": "A $60 ticket, or $355 if the car is moved or towed. Zone status is on the City's site from 5 PM, by al3Rte alerts or at 819 377-5308.",
+  "dataNotes": "Zones A, B and C come from the City's Stationnement de nuit open data, placed on its road network (both on Données Québec, CC BY 4.0). Both sides of every public street in a closed zone close; lanes, highways and private roads are left out. A street along the line between two zones is shown in both. Part of rues Houssart and du Charretier stays open all night."
+ },
+ "languages": [
+  "fr",
+  "en"
+ ],
+ "words_fr": {
+  "what": "stationnement de nuit",
+  "tagline": "les zones A, B et C et leurs fermetures de nuit",
+  "alerts": "Les alertes suivent l'heure de Trois-Rivières : une rue reçoit une alerte quand la Ville ferme sa zone pour la nuit.",
+  "rule": "Du 15 novembre au 15 avril, le stationnement en bordure de rue est interdit de 1 h à 7 h les nuits où la Ville ferme votre zone (A, B ou C) pour le déneigement ou le déglaçage. La Ville annonce la fermeture des zones au plus tard à 17 h, et la réouverture se fait à 7 h le lendemain.",
+  "afterpass": "Un constat de 60 $, ou 355 $ si le véhicule est déplacé ou remorqué. L'état des zones est sur le site de la Ville dès 17 h, par les alertes al3Rte ou au 819 377-5308.",
+  "dataNotes": "Les zones A, B et C viennent des données ouvertes Stationnement de nuit de la Ville, placées sur son réseau routier (les deux sur Données Québec, CC BY 4.0). Les deux côtés de chaque rue publique d'une zone fermée sont interdits; les ruelles, les autoroutes et les chemins privés sont omis. Une rue qui longe la limite de deux zones est montrée dans les deux. Une partie des rues Houssart et du Charretier est permise toute la nuit.",
+  "winter": {
+   "name": "Fermeture de zone",
+   "ends": "la fermeture",
+   "while": "la Ville ferme la zone pour le déneigement",
+   "nightly": {
+    "call": "La Ville a jusqu'à 17 h chaque jour pour annoncer la fermeture des zones.",
+    "none": "Aucune fermeture affichée pour cette nuit.",
+    "offDays": "Aucune mise à jour n'est faite les fins de semaine et les jours fériés : dès 17 h, l'état des zones est au 819 377-5308."
+   }
+  }
+ },
+ "sources": [
+  {
+   "name": "Stationnement de nuit (zones A, B and C)",
+   "url": "https://www.donneesquebec.ca/recherche/dataset/stationnement-de-nuit",
+   "license": "CC BY 4.0",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Réseau routier (the block lines)",
+   "url": "https://www.donneesquebec.ca/recherche/dataset/reseau-routier-v3r",
+   "license": "CC BY 4.0",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Quartier (nom populaire)",
+   "url": "https://www.donneesquebec.ca/recherche/dataset/quartier-nom-populaire-v3r",
+   "license": "CC BY 4.0",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Stationnement de nuit (the rule, zone status, last closures)",
+   "url": "https://www.v3r.net/stationnementdenuit",
+   "license": "City page",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Règlement sur la circulation et le stationnement, 2022, c. 100, articles 65 to 70 (the rule, the fine, the zones)",
+   "url": "https://www.v3r.net/wp-content/uploads/2024/11/2022-ch-100-Reglement-sur-la-circulation-et-le-stationnement-2026-05-21.pdf",
+   "license": "City bylaw",
+   "fetched": "2026-12-08"
+  }
+ ]
+}

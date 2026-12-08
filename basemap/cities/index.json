@@ -105,6 +105,11 @@
     "maxzoom": 13,
     "bytes": 7009166
   },
+  "ottawa": {
+    "build": "20261208",
+    "maxzoom": 13,
+    "bytes": 14122715
+  },
   "paterson": {
     "build": "20261018",
     "maxzoom": 13,
@@ -165,6 +170,11 @@
     "maxzoom": 13,
     "bytes": 4911097
   },
+  "sherbrooke": {
+    "build": "20261208",
+    "maxzoom": 13,
+    "bytes": 4888569
+  },
   "somerville": {
     "build": "20261018",
     "maxzoom": 13,
@@ -174,6 +184,11 @@
     "build": "20261018",
     "maxzoom": 13,
     "bytes": 9434902
+  },
+  "trois-rivieres": {
+    "build": "20261208",
+    "maxzoom": 13,
+    "bytes": 2938414
   },
   "washington-dc": {
     "build": "20261018",

@@ -1,0 +1,573 @@
+{
+ "generated": "2026-12-08T15:07:27.951Z",
+ "rule": {
+  "text": "Article 5.2.25: no parking on a public street of the City from November 15 to March 31, midnight to 7 AM, except the streets its list names (unless temporary signs forbid it). Article 5.2.26: the ban is lifted for a night when a notice is published on the City's site, one notice per night, by 4 PM before that night, and only when no more than 5 cm of snow is forecast and no winter maintenance is under way or planned that night; a lift does not allow parking where signs forbid it. Article 5.2.244: a fine of $130 to $1,000. Article 5.2.16: the police may tow at the owner's cost. Street parking permit holders too (5.2.97), except Q, X and Y permits where they are valid. Switch: data/sherbrooke/winter.json.",
+  "season": "2026-11-15 to 2027-03-31 (the mornings of the nights; 2 lists, 69 and 68 dates)",
+  "rules": [
+   [
+    -1,
+    0,
+    7,
+    0,
+    0,
+    15,
+    "nuits1"
+   ],
+   [
+    -1,
+    0,
+    7,
+    0,
+    0,
+    15,
+    "nuits2"
+   ]
+  ],
+  "default": "The ban is the City's default: on every night unless lifted. CURB's declared switch turns a rule on; for Sherbrooke, \"on\" is the ban in effect and a lifted night is the exception (see docs/multi-city/sherbrooke.md)."
+ },
+ "state": {
+  "api": "https://www.sherbrooke.ca/api/content/get-night-parking-state",
+  "fetched": "2026-12-08",
+  "raw": "{\"success\":true,\"response\":{\"date\":\"2026-12-09T05:00:00Z\",\"state\":2}}",
+  "night": "2026-12-09",
+  "state": "pending"
+ },
+ "nights": {
+  "source": "https://www.sherbrooke.ca/fr/services-a-la-population/stationnement/stationnement-hivernal-de-nuit/historique-stationnement-hivernal-de-nuit",
+  "bySeason": {
+   "2026-27": {
+    "nights": 24,
+    "inEffect": 1,
+    "lifted": 23,
+    "inEffectDates": [
+     "2026-11-27"
+    ]
+   },
+   "2025-26": {
+    "nights": 137,
+    "inEffect": 52,
+    "lifted": 85,
+    "inEffectDates": [
+     "2025-11-16",
+     "2025-11-17",
+     "2025-11-18",
+     "2025-11-29",
+     "2025-12-01",
+     "2025-12-02",
+     "2025-12-03",
+     "2025-12-04",
+     "2025-12-05",
+     "2025-12-08",
+     "2025-12-11",
+     "2025-12-12",
+     "2025-12-15",
+     "2025-12-16",
+     "2025-12-17",
+     "2025-12-18",
+     "2025-12-20",
+     "2025-12-24",
+     "2025-12-29",
+     "2025-12-30",
+     "2025-12-31",
+     "2026-01-05",
+     "2026-01-07",
+     "2026-01-08",
+     "2026-01-11",
+     "2026-01-12",
+     "2026-01-13",
+     "2026-01-14",
+     "2026-01-15",
+     "2026-01-16",
+     "2026-01-17",
+     "2026-01-19",
+     "2026-01-23",
+     "2026-01-26",
+     "2026-01-27",
+     "2026-01-28",
+     "2026-01-29",
+     "2026-01-30",
+     "2026-02-08",
+     "2026-02-11",
+     "2026-02-12",
+     "2026-02-13",
+     "2026-02-16",
+     "2026-02-17",
+     "2026-02-18",
+     "2026-02-21",
+     "2026-02-26",
+     "2026-03-11",
+     "2026-03-14",
+     "2026-03-15",
+     "2026-03-23",
+     "2026-03-27"
+    ]
+   },
+   "2024-25": {
+    "nights": 137,
+    "inEffect": 52,
+    "lifted": 85,
+    "inEffectDates": [
+     "2024-11-29",
+     "2024-12-05",
+     "2024-12-06",
+     "2024-12-08",
+     "2024-12-09",
+     "2024-12-10",
+     "2024-12-11",
+     "2024-12-12",
+     "2024-12-19",
+     "2024-12-24",
+     "2025-01-03",
+     "2025-01-04",
+     "2025-01-06",
+     "2025-01-08",
+     "2025-01-09",
+     "2025-01-10",
+     "2025-01-11",
+     "2025-01-13",
+     "2025-01-14",
+     "2025-01-15",
+     "2025-01-20",
+     "2025-01-21",
+     "2025-01-22",
+     "2025-01-23",
+     "2025-01-24",
+     "2025-01-27",
+     "2025-01-28",
+     "2025-01-30",
+     "2025-01-31",
+     "2025-02-04",
+     "2025-02-05",
+     "2025-02-07",
+     "2025-02-08",
+     "2025-02-09",
+     "2025-02-10",
+     "2025-02-11",
+     "2025-02-12",
+     "2025-02-13",
+     "2025-02-14",
+     "2025-02-15",
+     "2025-02-16",
+     "2025-02-17",
+     "2025-02-18",
+     "2025-02-19",
+     "2025-02-20",
+     "2025-02-21",
+     "2025-02-24",
+     "2025-02-25",
+     "2025-02-26",
+     "2025-02-27",
+     "2025-02-28",
+     "2025-03-01"
+    ]
+   }
+  },
+  "note": "From the City's history table: each date is the morning the night ends on. Weekend nights are added on Mondays. The table lists \"29 février 2026\", a date that does not exist (left out)."
+ },
+ "houseNumbers": {
+  "points": 70977,
+  "placed": 63764,
+  "onOddSideKnown": 62163,
+  "agrees": 62031,
+  "inRange": 62579,
+  "agreesPct": 99.8,
+  "inRangePct": 98.1,
+  "blocksWithNumbers": 5309,
+  "oddSideKnown": 5145,
+  "note": "n and o from the City's ranges (gauche and droite along the way each segment was drawn). Checked with the address points: each placed beside the nearest block of its street within 50 m; agreesPct = the point's parity matches the side the ranges call odd."
+ },
+ "snowClearing": {
+  "blocksCovered": 6221,
+  "blocksCoveredPct": 98.7,
+  "byPriority": {
+   "1": 1561,
+   "2": 1501,
+   "3": 2935,
+   "Juridiction provinciale (MTQ)": 224,
+   "none": 83
+  },
+  "repeatsInLayer": 7152,
+  "notCoveredExamples": [
+   {
+    "c": "813",
+    "s": "rue du 24-Juin"
+   },
+   {
+    "c": "2211",
+    "s": "rue Richelieu"
+   },
+   {
+    "c": "2273",
+    "s": "rue Bachand"
+   },
+   {
+    "c": "2922",
+    "s": "rue de Grand-Pré"
+   },
+   {
+    "c": "7327",
+    "s": "chemin Bowers"
+   },
+   {
+    "c": "7219",
+    "s": "rue College"
+   },
+   {
+    "c": "7328",
+    "s": "chemin Bartlett"
+   },
+   {
+    "c": "7398",
+    "s": "chemin du 7e Rang"
+   },
+   {
+    "c": "2214",
+    "s": "place de la Cité"
+   },
+   {
+    "c": "6818",
+    "s": "rue Wilfred-Beaucage"
+   },
+   {
+    "c": "2641",
+    "s": "rue Bel-Horizon"
+   },
+   {
+    "c": "4634",
+    "s": "rue Albert-Côté"
+   },
+   {
+    "c": "6242",
+    "s": "rue Alfred-Lapointe"
+   },
+   {
+    "c": "349",
+    "s": "rue Bacon"
+   },
+   {
+    "c": "3159",
+    "s": "chemin du 2e Rang"
+   },
+   {
+    "c": "5251",
+    "s": "rue Bel-Horizon"
+   },
+   {
+    "c": "6582",
+    "s": "place des Roseraies"
+   },
+   {
+    "c": "7606",
+    "s": "rue de la Pointe-Gervais"
+   },
+   {
+    "c": "1776",
+    "s": "rue de Cherbourg"
+   },
+   {
+    "c": "7321",
+    "s": "rue Maurice"
+   }
+  ],
+  "note": "Each mapped block against the City's snow clearing priorities layer (its own ids, so by geometry: within 8 m, running the same way, half the block's length or more). Priority 1, 2, 3 or MTQ (provincial roads). A block outside it is still a public street the ban covers."
+ },
+ "exemptStreets": {
+  "found": [
+   {
+    "entry": "Aberdeen, both, Gillespie, Laurier",
+    "c": "1486",
+    "s": "rue Aberdeen",
+    "l": "rue Brooks - rue Gillespie",
+    "sides": [
+     "L South",
+     "R North"
+    ]
+   },
+   {
+    "entry": "Aberdeen, both, Gillespie, Laurier",
+    "c": "6832",
+    "s": "rue Aberdeen",
+    "l": "rue Laurier - rue Brooks",
+    "sides": [
+     "L South",
+     "R North"
+    ]
+   },
+   {
+    "entry": "Adélard-Collette, both, Short, Gérin-Lajoie",
+    "c": "5894",
+    "s": "rue Adélard-Collette",
+    "l": "rue Short - rue Gérin-Lajoie",
+    "sides": [
+     "L East",
+     "R West"
+    ]
+   },
+   {
+    "entry": "Ball, north, Laurier, Gillespie",
+    "c": "1481",
+    "s": "rue Ball",
+    "l": "rue Laurier - rue Brooks",
+    "sides": [
+     "R North"
+    ]
+   },
+   {
+    "entry": "Ball, north, Laurier, Gillespie",
+    "c": "1483",
+    "s": "rue Ball",
+    "l": "rue Brooks - rue Gillespie",
+    "sides": [
+     "R North"
+    ]
+   },
+   {
+    "entry": "Ball, south, Alexandre, Gillespie",
+    "c": "1484",
+    "s": "rue Ball",
+    "l": "rue Gillespie - rue Alexandre",
+    "sides": [
+     "L South"
+    ]
+   },
+   {
+    "entry": "Ball, south, Laurier, 40 m east",
+    "c": "5336",
+    "s": "rue Ball",
+    "l": "rue Wellington Sud - rue Laurier",
+    "sides": [
+     "L South"
+    ]
+   },
+   {
+    "entry": "Ball, south, Laurier, 40 m east",
+    "c": "1481",
+    "s": "rue Ball",
+    "l": "rue Laurier - rue Brooks",
+    "sides": [
+     "L South"
+    ]
+   },
+   {
+    "entry": "Brooks, west, Ball, Aberdeen",
+    "c": "2944",
+    "s": "rue Brooks",
+    "l": "rue Ball - rue Aberdeen",
+    "sides": [
+     "R West"
+    ]
+   },
+   {
+    "entry": "Brooks, east, Ball, King Ouest",
+    "c": "1482",
+    "s": "rue Brooks",
+    "l": "rue Sanborn - rue Ball",
+    "sides": [
+     "L Northeast"
+    ]
+   },
+   {
+    "entry": "Brooks, east, Ball, King Ouest",
+    "c": "2448",
+    "s": "rue Brooks",
+    "l": "rue King Ouest - rue Sanborn",
+    "sides": [
+     "L East"
+    ]
+   },
+   {
+    "entry": "Brooks, east, Aberdeen, to its end, south",
+    "c": "2944",
+    "s": "rue Brooks",
+    "l": "rue Ball - rue Aberdeen",
+    "sides": [
+     "L East"
+    ]
+   },
+   {
+    "entry": "Brooks, east, Aberdeen, to its end, south",
+    "c": "1524",
+    "s": "rue Brooks",
+    "l": "rue Aberdeen",
+    "sides": [
+     "L Northeast"
+    ]
+   },
+   {
+    "entry": "de l'Esplanade, both, King Ouest, de la Glacière",
+    "c": "3149",
+    "s": "rue de l'Esplanade",
+    "l": "rue King Ouest - rue de la Glacière",
+    "sides": [
+     "L Southeast",
+     "R Northwest"
+    ]
+   },
+   {
+    "entry": "Gillespie, east, Ball, King Ouest",
+    "c": "21147",
+    "s": "rue Gillespie",
+    "l": "rue King Ouest - rue Ball",
+    "sides": [
+     "L Northeast"
+    ]
+   },
+   {
+    "entry": "Gordon, both",
+    "c": "4181",
+    "s": "rue Gordon",
+    "l": "rue King Ouest - rue Sanborn",
+    "sides": [
+     "L Northeast",
+     "R Southwest"
+    ]
+   },
+   {
+    "entry": "High, west",
+    "c": "7386",
+    "s": "rue High",
+    "l": "rue Cliff - rue de Montréal",
+    "sides": [
+     "L Southwest"
+    ]
+   },
+   {
+    "entry": "Island, east",
+    "c": "1174",
+    "s": "rue Island",
+    "l": "rue Cliff - rue de Montréal",
+    "sides": [
+     "R Northeast"
+    ]
+   },
+   {
+    "entry": "LaRocque, both, Short, de Mère-Teresa",
+    "c": "1676",
+    "s": "rue LaRocque",
+    "l": "rue Short - rue de Mère-Teresa",
+    "sides": [
+     "L East",
+     "R West"
+    ]
+   },
+   {
+    "entry": "Laurier, both, Aberdeen, Galt Ouest",
+    "c": "4885",
+    "s": "rue Laurier",
+    "l": "rue Aberdeen - rue Galt Ouest",
+    "sides": [
+     "L Northeast",
+     "R Southwest"
+    ]
+   },
+   {
+    "entry": "Laurier, west, Ball, 30 m south",
+    "c": "6326",
+    "s": "rue Laurier",
+    "l": "rue Ball - rue Aberdeen",
+    "sides": [
+     "R West"
+    ]
+   },
+   {
+    "entry": "Laurier, west, facing 189 Laurier, Aberdeen",
+    "c": "6326",
+    "s": "rue Laurier",
+    "l": "rue Ball - rue Aberdeen",
+    "sides": [
+     "R West"
+    ]
+   },
+   {
+    "entry": "Laurier, west, facing 189 Laurier, Aberdeen",
+    "c": "4885",
+    "s": "rue Laurier",
+    "l": "rue Aberdeen - rue Galt Ouest",
+    "sides": [
+     "R Southwest"
+    ]
+   },
+   {
+    "entry": "de la Magog, west, George, du Général-De Montcalm",
+    "c": "1153",
+    "s": "rue de la Magog",
+    "l": "rue George - rue du Général-De Montcalm",
+    "sides": [
+     "L West"
+    ]
+   },
+   {
+    "entry": "Olivier, south",
+    "c": "6834",
+    "s": "rue Olivier",
+    "l": "rue Galt Ouest - rue Alexandre",
+    "sides": [
+     "L Southwest"
+    ]
+   },
+   {
+    "entry": "Olivier, south",
+    "c": "4880",
+    "s": "rue Olivier",
+    "l": "rue Galt Ouest - rue Alexandre",
+    "sides": [
+     "L South"
+    ]
+   },
+   {
+    "entry": "Sanborn, both",
+    "c": "4343",
+    "s": "rue Sanborn",
+    "l": "rue Wellington Sud - rue Gordon",
+    "sides": [
+     "L Southeast",
+     "R Northwest"
+    ]
+   },
+   {
+    "entry": "Sanborn, both",
+    "c": "3850",
+    "s": "rue Sanborn",
+    "l": "rue Gordon - rue Brooks",
+    "sides": [
+     "L Southeast",
+     "R Northwest"
+    ]
+   },
+   {
+    "entry": "Winter, east",
+    "c": "1173",
+    "s": "rue Winter",
+    "l": "rue William - rue Cliff",
+    "sides": [
+     "L East"
+    ]
+   }
+  ],
+  "entries": 21,
+  "note": "Article 5.2.25's list of streets where parking stays allowed at night (on the article 5.2.98 streets, for Q permit holders only). Kept on the map with the ban (the safe reading); the blocks matched here, with the side the bylaw names, could carry no rule instead. Limits in metres (\"40 m east\") and \"facing 189 Laurier\" are matched to the whole block."
+ },
+ "crossCheck": "Sherbrooke publishes no parking tickets. The checks: the City's snow clearing network (snowClearing), the house numbers against the address points (houseNumbers) and the City's night by night history (nights).",
+ "leftOut": {
+  "unnamed": 783,
+  "private": 81,
+  "entrance": 0,
+  "lane": 5,
+  "highway or ramp": 220,
+  "noLine": 0
+ },
+ "layers": {
+  "segmentRows": 15546,
+  "segments": 7773,
+  "repeats": 7773,
+  "onTheMap": 6684,
+  "blocks": 6304,
+  "joined": 350
+ },
+ "output": {
+  "blocks": 6304,
+  "blockSides": 12608,
+  "bytes": 2448995,
+  "gzipBytes": 386951
+ }
+}

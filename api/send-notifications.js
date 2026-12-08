@@ -28,6 +28,7 @@ import { recomputeSpot, withHolidayRules, watchAgeOf } from './_schedule.js';
 import { cityOf } from '../lib/cities.js';
 import { apnsConfigured, getProviderToken, resetProviderToken, openSession, sendOne, primaryHost, altHost } from './_apns.js';
 import { dueAlert, winterPlan, SWEEP_KEYS } from '../lib/notify-core.js';
+import { freshenPlaces } from './_winter.js';
 
 const SEND_TIMEOUT_MS = 10000; // per push request (web push and APNs), well inside the 60 s function limit
 
@@ -303,6 +304,9 @@ export default async function handler(req, res) {
   }
 
   try {
+    // The per night cities' latest calls (the night parking refresh keeps them in the store, api/_winter.js): a read bounded to
+    // 1.5 s that never throws; without it their places keep the deployed file's nights. Sweep alerts never wait on a City.
+    await freshenPlaces();
     const now = Date.now();
     let sent = 0, pruned = 0, rearmed = 0, skipped = 0, freed = 0;
     let iosSent = 0, iosPruned = 0, iosRearmed = 0, iosSkipped = 0, iosFreed = 0;

@@ -1,0 +1,259 @@
+{
+ "generated": "2026-12-08T15:07:26.836Z",
+ "rule": {
+  "text": "Article 65: no parking at the curb of a public street from November 15 to April 15, 1 to 7 AM, except when snow removal or de-icing has not been decreed in the zone (A, B or C, article 67). The decision is published at least 8 hours ahead (article 68); the City's page: closures announced by 5 PM, parking reopens at 7 AM. $60, $355 when the car is moved or towed. Exempt: City, Hydro-Québec and Énergir service vehicles, and part of rues Houssart and du Charretier (annex XIV). Switch: data/trois-rivieres/winter.json.",
+  "season": "2026-11-15 to 2027-04-15 (the mornings of the nights; 2 lists, 76 and 76 dates)",
+  "rules": [
+   [
+    -1,
+    1,
+    7,
+    0,
+    0,
+    15,
+    "nuits1"
+   ],
+   [
+    -1,
+    1,
+    7,
+    0,
+    0,
+    15,
+    "nuits2"
+   ]
+  ]
+ },
+ "zones": {
+  "blocks": {
+   "B": 2551,
+   "C": 1969,
+   "A": 2064
+  },
+  "km": {
+   "B": 345,
+   "C": 441.3,
+   "A": 210.2
+  },
+  "outsideThePolygons": {
+   "segments": [
+    {
+     "id": "80484",
+     "name": "rue Courteau",
+     "z": "C",
+     "metres": 15
+    },
+    {
+     "id": "81474",
+     "name": "rue Courteau",
+     "z": "C",
+     "metres": 14
+    },
+    {
+     "id": "83050",
+     "name": "rue Courteau",
+     "z": "C",
+     "metres": 13
+    },
+    {
+     "id": "84783",
+     "name": "rue Courteau",
+     "z": "C",
+     "metres": 58
+    }
+   ],
+   "note": "Segments wholly outside the three polygons, given the nearest zone within 300 m (farther ones are left out: leftOut.outsideZones)."
+  },
+  "blocksInTwoZones": 55,
+  "blocksInTwoZonesByPair": {
+   "AB": 27,
+   "BA": 19,
+   "AC": 2,
+   "CA": 1,
+   "BC": 4,
+   "CB": 2
+  },
+  "examplesInTwoZones": [
+   {
+    "c": "78690",
+    "s": "boulevard Thibeau",
+    "z": "AB",
+    "insideFirst": 1
+   },
+   {
+    "c": "78794",
+    "s": "boulevard Gene-H.-Kruger",
+    "z": "AB",
+    "insideFirst": 1
+   },
+   {
+    "c": "78870",
+    "s": "rue De Grandmont",
+    "z": "BA",
+    "insideFirst": 1
+   },
+   {
+    "c": "78871",
+    "s": "rue De Grandmont",
+    "z": "BA",
+    "insideFirst": 1
+   },
+   {
+    "c": "79525",
+    "s": "boulevard Gene-H.-Kruger",
+    "z": "AB",
+    "insideFirst": 0.75
+   },
+   {
+    "c": "79797",
+    "s": "boulevard des Récollets",
+    "z": "AB",
+    "insideFirst": 1
+   },
+   {
+    "c": "79798",
+    "s": "boulevard des Récollets",
+    "z": "BA",
+    "insideFirst": 0.5
+   },
+   {
+    "c": "79799",
+    "s": "boulevard des Récollets",
+    "z": "AB",
+    "insideFirst": 1
+   },
+   {
+    "c": "79976",
+    "s": "rue De Grandmont",
+    "z": "BA",
+    "insideFirst": 1
+   },
+   {
+    "c": "79977",
+    "s": "rue De Grandmont",
+    "z": "BA",
+    "insideFirst": 1
+   },
+   {
+    "c": "80462",
+    "s": "boulevard des Forges",
+    "z": "BA",
+    "insideFirst": 0.56
+   },
+   {
+    "c": "80513",
+    "s": "boulevard des Récollets",
+    "z": "AB",
+    "insideFirst": 1
+   },
+   {
+    "c": "80522",
+    "s": "boulevard des Récollets",
+    "z": "AB",
+    "insideFirst": 1
+   },
+   {
+    "c": "80721",
+    "s": "boulevard des Récollets",
+    "z": "AB",
+    "insideFirst": 1
+   },
+   {
+    "c": "82080",
+    "s": "boulevard des Récollets",
+    "z": "AB",
+    "insideFirst": 1
+   }
+  ],
+  "note": "A block's zone from points every 10 m along it: the zone holding most of it first; a second letter when it runs inside another zone for a fifth of its length or along another zone's edge (within 15 m) for half of it. The bylaw draws each zone as the streets inside a bold line, so a street on that line is read as in both zones (it closes with either: the safe reading)."
+ },
+ "exemptions": {
+  "streets": [
+   "rue Houssart",
+   "rue du Charretier"
+  ],
+  "blocksOnThoseStreets": [
+   {
+    "c": "78584",
+    "s": "rue du Charretier",
+    "l": "rue Houssart - rue du Sabotier"
+   },
+   {
+    "c": "78585",
+    "s": "rue du Charretier",
+    "l": "rue du Sabotier - rue Berlinguet"
+   },
+   {
+    "c": "81178",
+    "s": "rue Houssart",
+    "l": "rue du Charretier - rue Saint-Laurent"
+   },
+   {
+    "c": "81179",
+    "s": "rue Houssart",
+    "l": "rue Saint-Laurent - rue du Charpentier"
+   },
+   {
+    "c": "81180",
+    "s": "rue Houssart",
+    "l": "rue du Charpentier - rue du Serrurier"
+   },
+   {
+    "c": "84717",
+    "s": "rue Houssart",
+    "l": "rue des Érables - rue du Charretier"
+   }
+  ],
+  "note": "Article 65, 3°: parking is allowed on the part of rues Houssart and du Charretier the bylaw's annex XIV draws (41.5 m and 63 m at their corner). Kept on the map with the rule: too short to place from the drawing."
+ },
+ "houseNumbers": "The City's road network has no house numbers, so blocks have no n or o (the address search finds the street). Adresses Québec (AQréseau) has ranges per side, under CC BY 4.0, if they are wanted later.",
+ "status": {
+  "page": "https://www.v3r.net/stationnementdenuit",
+  "fetched": "2026-12-08",
+  "banner": "Règlementation sur le stationnement de nuit en vigueur.",
+  "months": [
+   {
+    "month": "Novembre 2026",
+    "lines": [
+     "Aucune fermeture"
+    ]
+   }
+  ],
+  "updated": "19 novembre 2026",
+  "readable": true,
+  "dashboard": "https://geo.v3r.net/portal/apps/dashboards/ab6112f83e2f470295702dc1bd7d28b7",
+  "alerts": "https://alerte.v3r.net/",
+  "dashboardNote": "The zone status map on the City's page (an ArcGIS dashboard on geo.v3r.net) answers with a Check Point firewall page (HTTP 403) from here; not read."
+ },
+ "crossCheck": "Trois-Rivières publishes no parking tickets, and its zone status map could not be read from here. The zones are the City's own polygons and every mapped block falls in one: see zones.",
+ "leftOut": {
+  "unnamed": 31,
+  "private": 216,
+  "lane": 130,
+  "highway, tunnel or bridge": 398,
+  "noLine": 0,
+  "outsideZones": 1,
+  "outsideExamples": [
+   {
+    "id": "83054",
+    "name": "voie de Desserte",
+    "at": [
+     -72.526166,
+     46.427995
+    ]
+   }
+  ]
+ },
+ "network": {
+  "segments": 7606,
+  "onTheMap": 6830,
+  "blocks": 6529,
+  "joined": 252
+ },
+ "output": {
+  "blocks": 6529,
+  "blockSides": 13058,
+  "bytes": 2192538,
+  "gzipBytes": 279588
+ }
+}

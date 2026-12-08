@@ -1,0 +1,246 @@
+{
+ "_note": "Bluesky getAuthorFeed (actor en.ottawa.ca, posts_no_replies). The first three items: a live read on 2026-12-08, trimmed to the fields CURB reads. Then winter 2025-26 ban posts from the Ottawa build cache in the same shape (their uris made up), and a made-up repost by another account.",
+ "feed": [
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/3n4435hwul22x",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-07T19:31:48.245Z",
+     "text": "Learn more about the 42nd Annual OC Transpo and Loblaw Holiday Food Drive: bit.ly/4tLARvw"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/3n43s4dkalt22",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-07T16:50:06.275182056Z",
+     "text": "The holiday season is just around the corner, and holiday parties will soon be filling calendars across #OttCity. Before heading out, have a plan to get home safely. Celebrate responsibly and never drive impaired.    \nMore: https://bit.ly/3WdBul6"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/3n43nngyozs2y",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-12-07T15:30:11.618819297Z",
+     "text": "More meals. More moments. More magic.\nStretch your festive feast further with these easy holiday tips: \n- Plan meals before you shop \n- Have a plan for using up leftovers \n- Invite guests to bring containers to take home leftovers \nMore holiday waste reduction tips: https://bit.ly/4CGANRX"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:z7aiqgf7fhnzj3b25itzem3n/app.bsky.feed.post/3n3kflahf4r2x",
+    "author": {
+     "handle": "octranspo.com"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-11-30T18:50:31.000Z",
+     "text": "Our O-Secure app is now available for free through the App Store and Google Play. \n\nThis safety reporting app allows riders to connect directly with OC Transpo’s Special Constable Unit (SCU) securely. \n\nLearn more here: www.octranspo.com/en...  "
+    }
+   },
+   "reason": {
+    "$type": "app.bsky.feed.defs#reasonRepost"
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban00",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-02-21T15:05:22.224Z",
+     "text": "#OttCity crews are now out clearing priority and residential sidewalks, roads and the winter cycling network. A winter weather parking ban is not in effect but if you are able, please remove your vehicle from the roads to allow our teams to clear them."
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban01",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-27T00:05:03.608Z",
+     "text": "The winter weather parking ban is now lifted. \n\nThanks, #OttCity, for your cooperation during the parking ban. Moving your vehicles allows us to be more efficient in our operations.\nhttps://bit.ly/4ag5f92"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban02",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-26T14:50:12.261Z",
+     "text": "A winter weather parking ban will be in effect today, Monday January 26, between 10 am and 7 pm across #OttCity.\n\nPlease note that during a winter weather parking ban, parking is prohibited on city streets so crews can plow easily and effectively.\n\nhttps://bit.ly/3YUoDCh"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban03",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-16T12:05:04.991Z",
+     "text": "The winter weather parking ban is now lifted. \n\nThanks, #OttCity, for your cooperation during the parking ban. Moving your vehicles allows us to be more efficient in our operations.  \n\nToday, our crews will be working to clean up ahead of the weekend.\n\nhttps://bit.ly/4pHCZRh"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban04",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-16T00:00:17.049Z",
+     "text": "REMINDER - A winter weather parking ban will be in effect tonight, January 15, at 7 pm. \n\nPlease do not park on #OttCity streets until 7 am tomorrow morning. This will help crews plow easily and effectively.\n\nDetails: https://bit.ly/45NpZlZ"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban05",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-15T13:52:06.915Z",
+     "text": "A winter weather parking ban will be in effect tonight, January 15, between 7 pm until 7 am tomorrow morning.\n\nDuring a winter weather parking ban, parking is prohibited on city streets so #OttCity crews \ncan plow easily and effectively. \n\nInfo: https://bit.ly/45NpZlZ"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban06",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-12T00:05:02.430Z",
+     "text": "The winter weather parking ban is now lifted. \n\nThanks, #OttCity, for your cooperation during the parking ban. Moving your vehicles allows us to be more efficient in our operations.\n\nhttps://bit.ly/4qMFBy3"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban07",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-11T18:25:04.588Z",
+     "text": "And just like that, it’s winter again! Overnight, #OttCity crews worked to clear sidewalks, roads and the winter cycling network. Clean-up continues today. If you’re out, please give our vehicles space to work.\n\nReminder: A parking ban is in effect until 7 pm tonight. \n\nhttps://bit.ly/3zAe1Mw"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban08",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-11T14:00:19.425Z",
+     "text": "REMINDER - A winter weather parking ban will be in effect today, January 11 until 7 pm.\n\nPlease do not park on #OttCity streets. This will help crews plow easily and effectively.\n\nDetails: https://bit.ly/3NbOPFS"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban09",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-10T20:35:11.803Z",
+     "text": "We are expecting 10 - 15 cm of snow tonight in #OttCity.  \n\nA winter weather parking ban will be in effect starting tomorrow, January 11 from 10 am until 7 pm. When vehicles are removed from our streets, our crews can clear snow efficiently.\n\nInfo: https://bit.ly/3NbOPFS"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban10",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2025-12-11T12:00:19.467Z",
+     "text": "The winter weather parking ban has been lifted.\nStay up-to-date on the winter weather parking bans by signing up for our e-newsletter: https://bit.ly/4pstar3 "
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban11",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2025-12-10T22:35:42.596Z",
+     "text": "REMINDER - A winter weather parking ban will be in effect tonight, December 10 at 7 pm. \nPlease do not park on #OttCity streets until 7 am tomorrow morning. This will help crews plow easily and effectively.\nDetails: https://bit.ly/4iPtsWn"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:7tifd4spofliqucctr6wyeo2/app.bsky.feed.post/ban12",
+    "author": {
+     "handle": "en.ottawa.ca"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2025-12-10T14:00:44.202Z",
+     "text": "A winter weather parking ban will be in effect tonight, December 10, from 7 pm to 7 am tomorrow morning. During a winter weather parking ban, parking is prohibited on city streets so #OttCity crews can plow easily and effectively. Info: https://bit.ly/4iPtsWn"
+    }
+   }
+  },
+  {
+   "post": {
+    "uri": "at://did:plc:example/app.bsky.feed.post/repost1",
+    "author": {
+     "handle": "example.bsky.social"
+    },
+    "record": {
+     "$type": "app.bsky.feed.post",
+     "createdAt": "2026-01-20T14:00:00.000Z",
+     "text": "A winter weather parking ban will be in effect tonight, January 20, from 7 pm to 7 am."
+    }
+   },
+   "reason": {
+    "$type": "app.bsky.feed.defs#reasonRepost"
+   }
+  }
+ ],
+ "cursor": "2026-11-25T23:28:41.668Z"
+}

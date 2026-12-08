@@ -61,6 +61,10 @@ export function sanitizeRule(rule) {
   // rule swept all year, every SF rule among them, stores exactly as before.
   const months = Array.isArray(rule.months) ? [...new Set(rule.months.map(Number).filter((m) => Number.isInteger(m) && m >= 1 && m <= 12))].sort((a, b) => a - b) : [];
   if (months.length && months.length < 12) out.months = months;
+  // A per night rule's zone (Trois-Rivières's snow removal zones, the block's `z`: "A", or "AB" along a zone line): one to three
+  // capital letters, none twice, so the alert server knows which closures are this street's (lib/city.js nightApplies)
+  const zone = typeof rule.zone === 'string' ? rule.zone.trim() : '';
+  if (/^[A-Z]{1,3}$/.test(zone) && new Set(zone).size === zone.length) out.zone = zone;
   return out;
 }
 

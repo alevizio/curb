@@ -763,13 +763,55 @@ export async function loadDelivery() {
   return (typeof v === 'string' ? safeParse(v) : v) || null;
 }
 
-/** { last, lastOk, lastQstash, lastQstashOk, delivery } — any may be null before the first such run. */
+/** { last, lastOk, lastQstash, lastQstashOk, delivery, winter? }: any may be null before the first such run; `winter` (the
+ *  night parking refresh's last run, saveWinterRun) only once it has run. */
 export async function loadRunStatus() {
   const r = redis();
   if (!r) return { last: null, lastOk: null, lastQstash: null, lastQstashOk: null, delivery: null };
   const all = (await r.hgetall(CKEY)) || {};
   const parse = (v) => (typeof v === 'string' ? safeParse(v) : v) || null;
-  return { last: parse(all.last), lastOk: parse(all.ok), lastQstash: parse(all.qstash), lastQstashOk: parse(all.qstashOk), delivery: parse(all.delivery) };
+  return { last: parse(all.last), lastOk: parse(all.ok), lastQstash: parse(all.qstash), lastQstashOk: parse(all.qstashOk), delivery: parse(all.delivery),
+    ...(all.winter ? { winter: parse(all.winter) } : {}) };
+}
+
+// ---- per night winter rules (api/winter-refresh.js, every 15 minutes in season; lib/winter-sources.js) ----
+// One hash, field = a city id, value = { nights, at } (the nights the City's own source gave, data/<id>/winter.json's shape),
+// read by the page (api/winter.js) and the alert sender (api/_winter.js freshenPlaces), merged over the deployed file. The
+// refresh's run (each city's outcome and its failures in a row) goes in the sender's run record (curb:cron field `winter`), so
+// ?status=1 and the monitor see it next to the sender's.
+const WKEY = 'curb:winter';
+
+/** { [city id]: { nights, at } } for the cities asked (all when none), or null without a store. */
+export async function loadWinterNights(ids = null) {
+  const r = redis();
+  if (!r) return null;
+  const parse = (v) => (typeof v === 'string' ? safeParse(v) : v) || null;
+  if (ids && ids.length) {
+    const vals = await r.hmget(WKEY, ...ids);
+    const list = Array.isArray(vals) ? vals : ids.map((id) => (vals || {})[id]);
+    return Object.fromEntries(ids.map((id, i) => [id, parse(list[i])]).filter(([, v]) => v));
+  }
+  const all = (await r.hgetall(WKEY)) || {};
+  return Object.fromEntries(Object.entries(all).map(([k, v]) => [k, parse(v)]).filter(([, v]) => v));
+}
+
+/** Keep one city's nights (after a good read of its source). */
+export async function saveWinterNights(id, state) {
+  const r = redis();
+  if (!r) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
+  await r.hset(WKEY, { [id]: JSON.stringify(state) });
+}
+
+/** The refresh's last run: { at, cities: { [id]: { at, ok, error?, fails, lastOk?, unread? } } }, and reading it back. */
+export async function saveWinterRun(status) {
+  const r = redis();
+  if (r) await r.hset(CKEY, { winter: JSON.stringify(status) });
+}
+export async function loadWinterRun() {
+  const r = redis();
+  if (!r) return null;
+  const v = await r.hget(CKEY, 'winter');
+  return (typeof v === 'string' ? safeParse(v) : v) || null;
 }
 
 // ---- client error log (anonymous; see /privacy) ----

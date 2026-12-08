@@ -1,0 +1,136 @@
+{
+ "id": "ottawa",
+ "name": "Ottawa",
+ "region": "Ontario",
+ "tz": "America/Toronto",
+ "center": [
+  45.4112,
+  -75.6981
+ ],
+ "zoom": 14,
+ "bounds": [
+  [
+   44.9664,
+   -76.3433
+  ],
+  [
+   45.5253,
+   -75.246
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-02-16": "Family Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-06": "Easter Monday",
+  "2026-05-18": "Victoria Day",
+  "2026-07-01": "Canada Day",
+  "2026-08-03": "Civic Holiday",
+  "2026-09-07": "Labour Day",
+  "2026-10-12": "Thanksgiving Day",
+  "2026-11-11": "Remembrance Day",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2027-01-01": "New Year's Day",
+  "2027-02-15": "Family Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-29": "Easter Monday",
+  "2027-05-24": "Victoria Day",
+  "2027-07-01": "Canada Day",
+  "2027-08-02": "Civic Holiday",
+  "2027-09-06": "Labour Day",
+  "2027-10-11": "Thanksgiving Day",
+  "2027-11-11": "Remembrance Day",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "Boxing Day",
+  "2027-12-27": "Boxing Day (observed)"
+ },
+ "holidaysSource": "https://documents.ottawa.ca/sites/default/files/1.%20Traffic%20and%20Parking%20By-law%202017-%20301%20-%20Consolidation%20%28EN%29.pdf",
+ "holidayRule": "all",
+ "fine": "$125",
+ "tow": "sometimes",
+ "fineSource": "https://ottawa.ca/en/parking-roads-and-travel/parking/regulations-and-restrictions/parking-infractions-and-associated-fines",
+ "agency": "City of Ottawa Public Works",
+ "scheduleUrl": "https://ottawa.ca/winterparking",
+ "portal": "https://open.ottawa.ca/",
+ "credit": "Contains information licensed under the Open Government Licence - City of Ottawa.",
+ "creditUrl": "https://open.ottawa.ca/pages/open-data-licence",
+ "winter": {
+  "from": "2026-11-15",
+  "to": "2027-04-01",
+  "start": 0,
+  "end": 24,
+  "declared": true,
+  "name": "Winter Weather Parking Ban",
+  "ends": "the parking ban",
+  "while": "a winter weather parking ban is on",
+  "span": "7 PM to 7 AM overnight, or 10 AM to 7 PM in the day, as the City declares",
+  "nightly": {
+   "default": "off",
+   "windows": {
+    "overnight": [
+     19,
+     7
+    ],
+    "daytime": [
+     10,
+     19
+    ]
+   },
+   "call": "The City declares a ban by 9 AM for an overnight ban and by 3:30 PM for a daytime ban.",
+   "none": "No winter weather parking restrictions in effect."
+  }
+ },
+ "words": {
+  "what": "winter parking",
+  "tagline": "every City street and its winter weather parking bans",
+  "alerts": "Alerts run on Ottawa time: a street gets one alert for each winter weather parking ban the City declares, with its hours.",
+  "rule": "No parking on any City street while the City declares a winter weather parking ban, November 15 to April 1: overnight bans run 7 PM to 7 AM, daytime bans 10 AM to 7 PM. Cars with a residential parking permit are exempt in their permit area.",
+  "afterpass": "During a ban: a $125 ticket, $105 if paid within 15 days, and the car may be towed. The City declares a ban when 7 cm or more of snow is forecast, or for freezing rain, usually by 9 AM for an overnight ban and by 3:30 PM for a daytime ban.",
+  "dataNotes": "The ban covers every City street, so every public road in the City's Road Centrelines open data is on this map, both sides. Each side shows the window the City declares, overnight or daytime, from the City's posts. Residential permit holders are exempt in their permit area, which this map does not show."
+ },
+ "sources": [
+  {
+   "name": "Road Centrelines",
+   "url": "https://open.ottawa.ca/datasets/ottawa::road-centrelines",
+   "license": "Open Government Licence - City of Ottawa",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Municipal Address Points (the odd side check)",
+   "url": "https://open.ottawa.ca/datasets/ottawa::municipal-address-points",
+   "license": "Open Government Licence - City of Ottawa",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Ottawa Neighbourhood Study (ONS) Neighbourhood Boundaries Gen 3",
+   "url": "https://open.ottawa.ca/datasets/ottawa::ottawa-neighbourhood-study-ons-neighbourhood-boundaries-gen-3",
+   "license": "Open Government Licence - City of Ottawa",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Winter Weather Parking Bans (the rule, the hours, the exemption, the status line)",
+   "url": "https://ottawa.ca/en/parking-roads-and-travel/parking/winter-parking/winter-weather-parking-bans",
+   "license": "City page",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Traffic and Parking By-law 2017-301, office consolidation (s. 16(6) to (9); holidays)",
+   "url": "https://documents.ottawa.ca/sites/default/files/1.%20Traffic%20and%20Parking%20By-law%202017-%20301%20-%20Consolidation%20%28EN%29.pdf",
+   "license": "City page",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Parking infractions and associated fines (the ban: $105 within 15 days, $125)",
+   "url": "https://ottawa.ca/en/parking-roads-and-travel/parking/regulations-and-restrictions/parking-infractions-and-associated-fines",
+   "license": "City page",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "City of Ottawa on Bluesky (@en.ottawa.ca): last winter's bans, in report.json",
+   "url": "https://bsky.app/profile/en.ottawa.ca",
+   "license": "City posts",
+   "fetched": "2026-12-08"
+  }
+ ]
+}

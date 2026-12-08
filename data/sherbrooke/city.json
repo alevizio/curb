@@ -1,0 +1,140 @@
+{
+ "id": "sherbrooke",
+ "name": "Sherbrooke",
+ "region": "Quebec",
+ "tz": "America/Toronto",
+ "center": [
+  45.401,
+  -71.8924
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   45.3002,
+   -72.1087
+  ],
+  [
+   45.5241,
+   -71.8121
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-06": "Easter Monday",
+  "2026-05-18": "National Patriots' Day",
+  "2026-06-24": "Fête nationale du Québec",
+  "2026-07-01": "Canada Day",
+  "2026-09-07": "Labour Day",
+  "2026-10-12": "Thanksgiving",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-29": "Easter Monday",
+  "2027-05-24": "National Patriots' Day",
+  "2027-06-24": "Fête nationale du Québec",
+  "2027-07-01": "Canada Day",
+  "2027-09-06": "Labour Day",
+  "2027-10-11": "Thanksgiving",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.cnesst.gouv.qc.ca/fr/conditions-travail/conges/jours-feries-chomes-payes",
+ "holidayRule": "all",
+ "fine": "$130",
+ "tow": "sometimes",
+ "fineSource": "https://contenu.maruche.ca/Fichiers/3337a882-4a53-e611-80ea-00155d09650f/Sites/333dd3d3-915d-e611-80ea-00155d09650f/Documents/Reglements%20municipaux/reglement-1300-texte.pdf",
+ "agency": "Ville de Sherbrooke",
+ "scheduleUrl": "https://www.sherbrooke.ca/fr/services-a-la-population/stationnement/stationnement-hivernal-de-nuit",
+ "portal": "https://donneesouvertes-sherbrooke.opendata.arcgis.com/",
+ "winter": {
+  "from": "2026-11-15",
+  "to": "2027-03-31",
+  "start": 0,
+  "end": 7,
+  "declared": true,
+  "name": "Night Parking Ban",
+  "ends": "the night parking ban",
+  "while": "the night parking ban is in effect",
+  "nightly": {
+   "default": "on",
+   "decides": 16,
+   "call": "As early as 4 PM every day, the City posts whether the ban is lifted for the coming night.",
+   "why": "The overnight street parking ban is maintained tonight.",
+   "lifted": "The City lifted the ban for tonight. A lifted ban does not apply where signs forbid parking."
+  }
+ },
+ "words": {
+  "what": "overnight parking",
+  "tagline": "the overnight parking ban on every street",
+  "alerts": "Alerts run on Sherbrooke time: a street gets one alert each night the City keeps the overnight parking ban, after its 4 PM notice.",
+  "rule": "From November 15 to March 31, no overnight parking on the street from midnight to 7 AM. The City can lift the ban for a night: it posts the notice on its site by 4 PM.",
+  "afterpass": "A ticket of at least $130, and the car can be towed. Without a notice lifting the ban, don't park on the street overnight. A lifted ban doesn't apply where signs forbid parking.",
+  "dataNotes": "Streets come from the City's Segments de rue open data (CC BY 4.0): both sides of every public street, leaving out highways, ramps, entrances and private roads. A few downtown streets where the bylaw allows overnight parking are shown with the ban. The posted sign always wins."
+ },
+ "languages": [
+  "fr",
+  "en"
+ ],
+ "words_fr": {
+  "what": "stationnement de nuit",
+  "tagline": "l'interdiction de stationner de nuit dans chaque rue",
+  "alerts": "Les alertes suivent l'heure de Sherbrooke : une rue reçoit une alerte chaque nuit où la Ville maintient l'interdiction de stationner de nuit, après son avis de 16 h.",
+  "rule": "Du 15 novembre au 31 mars, le stationnement de nuit dans les rues est interdit de minuit à 7 h. La Ville peut lever l'interdiction pour une nuit : l'avis est publié sur son site au plus tard à 16 h.",
+  "afterpass": "Un constat d'au moins 130 $, et le véhicule peut être remorqué. Sans avis de levée, ne vous stationnez pas dans la rue la nuit. La levée ne vaut pas là où la signalisation interdit le stationnement.",
+  "dataNotes": "Les rues viennent des données ouvertes Segments de rue de la Ville (CC BY 4.0) : les deux côtés de chaque chemin public, sans les autoroutes, les bretelles, les entrées et les chemins privés. Quelques rues du centre-ville où le règlement permet le stationnement de nuit sont montrées avec l'interdiction. La signalisation sur place a toujours raison.",
+  "winter": {
+   "name": "Interdiction de stationner de nuit",
+   "ends": "l'interdiction",
+   "while": "l'interdiction de stationner de nuit est en vigueur",
+   "nightly": {
+    "call": "Dès 16 h, chaque jour, la Ville indique si une levée de l'interdiction est en vigueur pour la nuit à venir.",
+    "why": "L'interdiction de stationner de nuit est maintenue cette nuit.",
+    "lifted": "La Ville a levé l'interdiction pour cette nuit. Les levées d'interdiction ne s'appliquent pas aux endroits où le stationnement est interdit par la signalisation."
+   }
+  }
+ },
+ "sources": [
+  {
+   "name": "Segments de rue (the block lines and house numbers)",
+   "url": "https://donneesouvertes-sherbrooke.opendata.arcgis.com/datasets/180087a8154f410c9ce53491f6b550c1",
+   "license": "CC BY 4.0",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Arrondissements",
+   "url": "https://donneesouvertes-sherbrooke.opendata.arcgis.com/datasets/b9dead8be4ea41f695ce5f82f0d5e93e",
+   "license": "CC BY 4.0",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Adresses (the house number check in report.json)",
+   "url": "https://donneesouvertes-sherbrooke.opendata.arcgis.com/datasets/d03eeb91762a41259eb8b959635c7437",
+   "license": "CC BY 4.0",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Priorités de déneigement des rues (the cross check in report.json)",
+   "url": "https://donneesouvertes-sherbrooke.opendata.arcgis.com/datasets/e9c27b258daa46818b2c532bc668ed9f",
+   "license": "CC BY 4.0",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Stationnement hivernal de nuit (the rule, the nightly notice)",
+   "url": "https://www.sherbrooke.ca/fr/services-a-la-population/stationnement/stationnement-hivernal-de-nuit",
+   "license": "City page",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Historique du stationnement hivernal de nuit (each night, lifted or in effect)",
+   "url": "https://www.sherbrooke.ca/fr/services-a-la-population/stationnement/stationnement-hivernal-de-nuit/historique-stationnement-hivernal-de-nuit",
+   "license": "City page",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Règlement no 1300, articles 5.2.16, 5.2.25, 5.2.26, 5.2.97 and 5.2.244 (the rule, the lifts, the tow, the fine)",
+   "url": "https://contenu.maruche.ca/Fichiers/3337a882-4a53-e611-80ea-00155d09650f/Sites/333dd3d3-915d-e611-80ea-00155d09650f/Documents/Reglements%20municipaux/reglement-1300-texte.pdf",
+   "license": "City bylaw",
+   "fetched": "2026-12-08"
+  }
+ ]
+}
