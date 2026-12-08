@@ -2149,10 +2149,12 @@ function alertSpotFor(group, side, armNs, armRow){
   // multi:1 rides in every save (arm, refresh, style; web body and both iOS bridges, which forward the
   // spot untouched): it tells the server this page ADDS a side. A save without it comes from a page
   // loaded before multi-watch, whose save moves the alerts (api/_store.js pickLegacy).
+  // lang:'fr' rides the same way while the page shows French (lib/i18n-fr.js sets <html lang="fr">): the pushes are worded
+  // in French (lib/notify-core.js); a save from the English page leaves it out, and the watch reads in English again.
   return {
     corridor: group.corridor||'', limits: group.limits||'', blockside: side.blockside||'',
     nextSweepISO: armNs.start.toISOString(), leadMinutes: 30, multi: 1, ...(CITY!=='sf'?{city:CITY}:{}),
-    level: getAlertLevel(), voice: getAlertVoice(),
+    level: getAlertLevel(), voice: getAlertVoice(), ...(document.documentElement?.lang==='fr'?{lang:'fr'}:{}),
     ...(_et?{tip:fmtMin(_et.avg)}:{}),
     ...(r0?{rule:ruleOf(r0), rules:(side.rows||[r0]).map(ruleOf), cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),
     ...(!a.night&&+a.eve>Date.now()+6e5&&+a.eve<+armNs.start?{eveningISO:a.eve.toISOString()}:{}),
@@ -2650,7 +2652,7 @@ function savedAlerts(){try{
 function savedAlert(spot){return spot&&spot.cnn?savedAlerts()[alertId(spot)]||null:null;}
 function rememberAlert(spot,v){
   const a={cnn:String(spot.cnn),sideKey:String(spot.sideKey||''),corridor:spot.corridor||'',limits:spot.limits||'',
-    blockside:spot.blockside||'',level:spot.level,voice:spot.voice,armedAt:Date.now(),v:v||2,...(spot.city?{city:spot.city}:{})};
+    blockside:spot.blockside||'',level:spot.level,voice:spot.voice,armedAt:Date.now(),v:v||2,...(spot.city?{city:spot.city}:{}),...(spot.lang?{lang:spot.lang}:{})};
   const m=savedAlerts(), was=m[alertId(a)]; if(was&&was.movedFor)a.movedFor=was.movedFor;  // a re-arm keeps "I moved my car" (movedBanner)
   m[alertId(a)]=a;
   try{localStorage.setItem('curbAlert',JSON.stringify(m));localStorage.removeItem('curbAlertKey');}catch(_){}
@@ -2935,13 +2937,14 @@ function saveStyleSoon(spot){
     });
   },600);
 }
-// A matching sheet silently re-arms the watch once a day (right away for a migrated legacy key or a
-// style picked elsewhere): refreshes the server's 120-day clock, sends this side's full rules and heals
-// a schedule change. A same-sweep save keeps the server's de-dupe, so this can never double-push.
+// A matching sheet silently re-arms the watch once a day (right away for a migrated legacy key, a
+// style picked elsewhere or the page's language switched since): refreshes the server's 120-day
+// clock, sends this side's full rules and heals a schedule change. A same-sweep save keeps the
+// server's de-dupe, so this can never double-push.
 function refreshWatch(spot){
   if(!alertSpotMatches(spot))return;
   const a=savedAlert(spot), s={...spot, level:getAlertLevel(), voice:getAlertVoice()};
-  if(!a||(a.v>=2&&Date.now()-a.armedAt<WATCH_REFRESH&&a.level===s.level&&a.voice===s.voice))return;
+  if(!a||(a.v>=2&&Date.now()-a.armedAt<WATCH_REFRESH&&a.level===s.level&&a.voice===s.voice&&(a.lang||'')===(s.lang||'')))return;
   reArm(s).then(r=>{
     if(r==='ok')markArmed(s);
     else if(r==='gone'){forgetAlert();paintAlertState(spot);}
@@ -3181,7 +3184,7 @@ function renderAlertsPanel(){
   const test=document.getElementById('apTest');
   if(test)test.onclick=e=>{
     const x=liveAlerts().map(a=>AP.sides[alertId(a)]).find(x=>x&&x.spot);
-    sendTestPush({...(x?x.spot:{}),level:getAlertLevel(),voice:getAlertVoice()},e.currentTarget);
+    sendTestPush({...(x?x.spot:{}),level:getAlertLevel(),voice:getAlertVoice(),...(document.documentElement?.lang==='fr'?{lang:'fr'}:{})},e.currentTarget);
   };
   apTimerWire();
   const all=document.getElementById('apAllOff'); if(all)all.onclick=()=>{AP.confirmAll=true;renderAlertsPanel();document.getElementById('apAllNo').focus();};
@@ -3376,7 +3379,7 @@ function timerFail(r){
 // Start a timer on `side` ending at `end` (ms), or move a running one there (+30 min, another curb: one per device)
 async function setTimer(side,end,how){
   if(TMR.busy)return;
-  const spot={kind:'timer',endsISO:new Date(end).toISOString(),...how,...sideOf({...(CITY!=='sf'?{city:CITY}:{}),...side})};
+  const spot={kind:'timer',endsISO:new Date(end).toISOString(),...how,...sideOf({...(CITY!=='sf'?{city:CITY}:{}),...side}),...(document.documentElement?.lang==='fr'?{lang:'fr'}:{})};
   const was=savedTimer(); TMR.busy=true; syncTimer();
   const r=await timerSend(spot);
   TMR.busy=false;
@@ -3659,7 +3662,7 @@ function movedWords(st,a,left,next){
 // its bridge with the side in the spot, which it forwards untouched to save-ios-subscription with its token.
 // → 'muted' | 'unmuted' | 'over' | 'not-found' | 'denied' | 'fail'
 async function movedSend(a,sweep,undo){
-  const spot={...sideOf(a),moved:true,sweep,...(undo?{undo:true}:{})};
+  const spot={...sideOf(a),moved:true,sweep,...(undo?{undo:true}:{}),...(document.documentElement?.lang==='fr'?{lang:'fr'}:{})};
   if(window.__curbNativePush){
     const r=await nativePush(spot);
     return r.ok?(undo?'unmuted':'muted'):/^save-failed:404\b/.test(r.message)?'not-found':nativeDenied(r.message)?'denied':'fail';

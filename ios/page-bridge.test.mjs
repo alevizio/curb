@@ -287,6 +287,14 @@ describe('saved alerts: a map of watched sides', () => {
     expect(s.store.curbAlert).toBe(undefined);
   });
 
+  it('keeps the page\'s language with the side (a French page\'s save), and drops it on a save from the English page', () => {
+    const s = alertState();
+    s.g.x = { ...side('1', 'North'), lang: 'fr' }; s.run('rememberAlert(x)');
+    expect(JSON.parse(s.store.curbAlert)['1|North'].lang).toBe('fr');   // refreshWatch re-saves a sheet in the other language at once
+    s.g.x = side('1', 'North'); s.run('rememberAlert(x)');
+    expect(JSON.parse(s.store.curbAlert)['1|North']).not.toHaveProperty('lang');
+  });
+
   it('is full at MAX_ALERTS (= the server\'s MAX_WATCHES) other sides, never on a side already watched', async () => {
     const { MAX_WATCHES } = await import('../api/_store.js');
     const s = alertState();

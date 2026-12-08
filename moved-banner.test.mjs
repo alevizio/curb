@@ -24,7 +24,7 @@ const SWEEP = '2026-12-08T17:00:00.000Z', SW = Date.parse(SWEEP) / 1000;
 const ALERT = { cnn: '7735000', sideKey: 'West', corridor: 'Kansas St', limits: '', blockside: 'West', level: 'normal', voice: 'cheeky', armedAt: 0, v: 2 };
 const EVE = Date.parse('2026-12-08T04:05:00Z');   // Mon 8:05 PM: the night-before push just landed
 
-function page({ search = `?b=7735000&side=West&sw=${SW}`, alerts = [ALERT], app = null, car = null, answer = { status: 200, body: { ok: true, state: 'muted' } } } = {}) {
+function page({ search = `?b=7735000&side=West&sw=${SW}`, alerts = [ALERT], app = null, car = null, answer = { status: 200, body: { ok: true, state: 'muted' } }, lang = '' } = {}) {
   const store = { curbAlert: JSON.stringify(Object.fromEntries(alerts.map((a) => [`${a.cnn}|${a.sideKey}`, a]))) };
   const els = Object.fromEntries(['movedBar', 'mbText', 'mbGo', 'mbX'].map((id) => [id, { id, hidden: true, textContent: '', onclick: null,
     classList: { set: new Set(), toggle(c, on) { if (on) this.set.add(c); else this.set.delete(c); }, contains(c) { return this.set.has(c); } } }]));
@@ -32,7 +32,7 @@ function page({ search = `?b=7735000&side=West&sw=${SW}`, alerts = [ALERT], app 
   const g = {
     Date, console, URLSearchParams, JSON, Promise, setTimeout,
     localStorage: { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } },
-    document: { getElementById: (id) => els[id] },
+    document: { getElementById: (id) => els[id], ...(lang ? { documentElement: { lang } } : {}) },   // <html lang>: lib/i18n-fr.js sets 'fr'
     CITY: 'sf', AP: { park: null },
     savedAlerts: () => JSON.parse(store.curbAlert || '{}'),
     liveAlerts: () => Object.values(JSON.parse(store.curbAlert || '{}')),
@@ -113,6 +113,15 @@ describe('"I moved my car" banner', () => {
     expect(p.els.mbText.textContent).toBe(nbsp(words('unmuted')));
     expect(p.els.mbGo.textContent).toBe('I moved my car');
     expect(p.store()['7735000|West'].movedFor).toBeUndefined();
+  });
+
+  it('on a page showing French (lib/i18n-fr.js sets <html lang="fr">) the request says so, for the server\'s French words; an English page sends none', async () => {
+    const p = page({ lang: 'fr' });
+    await p.settle(); await p.tap();
+    expect(p.did.posts[0].body.spot).toMatchObject({ moved: true, sweep: SWEEP, lang: 'fr' });
+    const q = page({ lang: 'en' });
+    await q.settle(); await q.tap();
+    expect(q.did.posts[0].body.spot).not.toHaveProperty('lang');
   });
 
   it('at the last push of the sweep it claims nothing more: "You\'re set."', async () => {
