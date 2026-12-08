@@ -239,6 +239,13 @@ describe('a stale-sheet re-save (the sheet stayed open while the cron re-armed t
     expect(i.notified).toEqual({ eve: tue.nextSweepISO });
   });
 
+  it('applies the page\'s language with the style: a stale save from the French page makes it French, one from the English page English', async () => {
+    await saveSub(SUB, { ...mon, lang: 'fr' });
+    expect((await rec()).spot).toEqual({ ...tue, lang: 'fr' });
+    await saveSub(SUB, mon);
+    expect((await rec()).spot).toEqual(tue);
+  });
+
   it('still saves a real change as sent: another side (its own watch), a changed schedule, or an earlier FUTURE sweep', async () => {
     const other = { ...mon, cnn: '556' };
     await saveSub(SUB, other);
@@ -896,6 +903,9 @@ describe('muteSweep: "I moved my car"', () => {
     await saveSub(SUB, spotB);
     expect((await muteSub(EP, 'a', side, spotA.nextSweepISO)).state).toBe('over');
     expect((await rec()).notified).toEqual({});
+    // a French watch's answer is worded in French (api/_moved.js movedAnswer): "over" carries its language
+    await saveSub(SUB, { ...spotB, lang: 'fr' });
+    expect(await muteSub(EP, 'a', side, spotA.nextSweepISO)).toEqual({ state: 'over', lang: 'fr' });
   });
 
   it('needs this browser\'s keys.auth; another side or an unknown device is not found', async () => {

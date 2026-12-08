@@ -78,6 +78,10 @@ const blockId = (v, city) => (city !== 'boston' && CITY_IDS.includes(city)
   ? String(v || '').replace(/[^A-Za-z0-9_.:-]/g, '').slice(0, 40)
   : String(v || '').replace(/[^0-9]/g, '').slice(0, 12));
 const unknownCity = (v) => v != null && v !== '' && !CITY_IDS.includes(v);
+// The language of the page the watch was turned on from (owner pick 2026-12-08, "Build French alerts"): French when that page
+// showed French (lib/i18n-fr.js), so its pushes are worded in French (lib/notify-core.js). Only 'fr' is kept: anything else,
+// and a save from the English page, leaves no field, so an English watch stores exactly as before.
+const langField = (v) => (v === 'fr' ? { lang: 'fr' } : {});
 
 // Every rule of the curb side: a quarter of SF sides are swept on several days (or on one weekday split
 // across week bits), and a single `rule` alerted on only one of them. The cron re-arms to the EARLIEST
@@ -130,7 +134,7 @@ export function sanitizeTimer(spot, now = Date.now()) {
   if (!side) return null;
   const mins = Math.round(Number(spot.mins));
   return { kind: 'timer', endsISO: new Date(end).toISOString(),
-    ...(spot.paid === true || spot.paid === 1 ? { paid: 1 } : mins > 0 && mins <= 1440 ? { mins } : {}), ...side };
+    ...(spot.paid === true || spot.paid === 1 ? { paid: 1 } : mins > 0 && mins <= 1440 ? { mins } : {}), ...side, ...langField(spot.lang) };
 }
 
 // Coerce/clamp the untrusted spot into the exact shape the cron expects, or null if unusable.
@@ -163,6 +167,7 @@ export function sanitizeSpot(spot) {
   // notification dials: intensity (cadence) + voice (tone), both coerced to a known value.
   out.level = normLevel(spot.level);
   out.voice = normVoice(spot.voice);
+  Object.assign(out, langField(spot.lang));
   // optional ticket-time flex woven into copy (e.g. "9:11am") — accept ONLY a clean time string,
   // never arbitrary client text, so nothing odd can ever land in a push body.
   const tipRaw = String(spot.tip || '').trim().slice(0, 14);

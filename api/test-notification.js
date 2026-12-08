@@ -33,6 +33,9 @@ const WHICH = ['eve', 'morn', 'lead', 'tonight', 'all'];
 const testTag = (key) => 'curb-test-' + key;
 const LABEL = { eve: 'Night before', morn: 'Morning of', lead: '30 min before', tonight: 'Night before' };
 const dayName = (t, tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, weekday: 'short' }).format(new Date(t));
+// A French watch's test (spot.lang 'fr', lib/notify-core.js): the label in French, the day and hour as the page writes them
+const LABEL_FR = { eve: 'La veille', morn: 'Le matin même', lead: '30 min avant', tonight: 'La veille' };
+const DAY_FR = { Sun: 'dim.', Mon: 'lun.', Tue: 'mar.', Wed: 'mer.', Thu: 'jeu.', Fri: 'ven.', Sat: 'sam.' };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') { res.status(405).json({ error: 'POST only' }); return; }
@@ -62,7 +65,10 @@ export default async function handler(req, res) {
       // night (Madison) gets the winter words
       ...(city.id !== 'sf' ? { city: city.id } : {}),
       ...(Array.isArray(real.rules) ? { rules: sanitizeRules(real.rules) } : {}),
+      // the page's language, so a French page's test reads in French
+      ...(real.lang === 'fr' ? { lang: 'fr' } : {}),
     };
+    const fr = spot.lang === 'fr';
     const a = city.core.alertAnchors(sweep);
     const fireAt = { eve: +a.eve, morn: sweep - 2 * 3600e3, lead: sweep - 30 * 60000, tonight: +a.tonight };
     // "all" replays the caller's ACTUAL cadence (Light=1, Normal=2, Intense=3; a night sweep = tonight).
@@ -70,7 +76,8 @@ export default async function handler(req, res) {
       const mins = tp === 'lead' ? 30 : tp === 'morn' ? 120 : undefined;
       const r = renderOne(spot, tp, { level, voice, mins });
       // a declared rule's push (Toronto's snow routes) comes when the City declares it, at no set time
-      const title = r.key === 'winter' ? 'Test · When the City declares it'
+      const title = r.key === 'winter' ? (fr ? 'Test · Quand la Ville l’annonce' : 'Test · When the City declares it')
+        : fr ? `Test · ${LABEL_FR[r.key]} (${DAY_FR[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'fr')})`
         : `Test · ${LABEL[r.key]} (${dayName(fireAt[r.key], city.tz)} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz)})`;
       return { key: r.key, tag: testTag(r.key), title, body: `${r.title}. ${r.body}`, urgent: r.urgent };
     });

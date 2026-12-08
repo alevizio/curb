@@ -68,8 +68,9 @@ function staleResave(prevSpot, spot) {
   const sched = (x) => JSON.stringify(x.rules || x.rule || null);
   return s < p && s <= Date.now() && sameSide && sched(prevSpot) === sched(spot);
 }
-const withStyle = (prevSpot, spot) =>
-  ({ ...prevSpot, ...(spot.level ? { level: spot.level } : {}), ...(spot.voice ? { voice: spot.voice } : {}) });
+// The page's language rides with the style (api/_spot.js langField): a save from the English page drops the French.
+const withStyle = ({ lang, ...prevSpot }, spot) =>
+  ({ ...prevSpot, ...(spot.level ? { level: spot.level } : {}), ...(spot.voice ? { voice: spot.voice } : {}), ...(spot.lang ? { lang: spot.lang } : {}) });
 
 // What a save writes over the watch it lands on: a re-save of the same sweep keeps the stored rule and
 // anchors, a stale-sheet re-save keeps the stored spot and applies only its style (see above).
@@ -403,14 +404,15 @@ function ownsSub(rec, auth) {
 // week's push can't mute next week's, and a slot reused for another side can't be hit. The car's own watch (the iPhone
 // app's Save Parking Spot) is turned off instead, as Clear Parking Spot does: it watches a curb the car has left. Through
 // casUpdate, like the cron's writes, so neither overwrites the other. `undo` takes the mute back.
-// → { state: 'muted' | 'unmuted' | 'cleared' | 'over' | 'not-found', spot?, notified? (the watch's, before the mute) }
+// → { state: 'muted' | 'unmuted' | 'cleared' | 'over' | 'not-found', spot?, notified? (the watch's, before the mute), lang? ('over':
+// the watch's language, for the answer's words) }
 async function muteSweep(key, slots, side, sweep, { undo = false } = {}) {
   const s = slots.find(onSide(side));
   if (!s) return { state: 'not-found' };
   let out;
   await casUpdate(key, s.field, (rec) => {
     if (!rec.spot || !sameSide(rec.spot, side)) { out = { state: 'not-found' }; return null; }
-    if (rec.spot.nextSweepISO !== sweep) { out = { state: 'over' }; return null; }
+    if (rec.spot.nextSweepISO !== sweep) { out = { state: 'over', ...(rec.spot.lang ? { lang: rec.spot.lang } : {}) }; return null; }
     const spot = rec.spot, notified = notifiedMap(rec);
     if (rec.car && !undo) { out = { state: 'cleared', spot }; return disarmRec(rec); }
     out = { state: undo ? 'unmuted' : 'muted', spot, notified: { ...notified } };

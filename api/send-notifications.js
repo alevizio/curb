@@ -120,6 +120,8 @@ const deepLink = (spot, sweep) => {
 // server picks the words, so they change with a deploy, not a service worker update); the iPhone app's button lives in
 // the app (1.0.9: category curb-sweep; older builds ignore the category and show the push as before).
 const MOVED_ACTIONS = [{ action: 'moved', title: 'I moved my car' }];
+// a French watch's button (spot.lang 'fr', lib/notify-core.js); the iPhone app's button is declared by the app, in English
+const MOVED_ACTIONS_FR = [{ action: 'moved', title: 'J’ai déplacé mon auto' }];
 const sweepPush = (due) => SWEEP_KEYS.includes(due.key);
 const movedData = (spot, car) => ({
   sweep: spot.nextSweepISO,
@@ -331,7 +333,7 @@ export default async function handler(req, res) {
       if (!due || webDown.has(endpoint)) continue;
       const sw = sweepPush(due);
       const payload = JSON.stringify({ title: due.title, body: due.body, url: deepLink(spot, sw && spot.nextSweepISO), tag: tagFor(due.tag, slot), requireInteraction: due.urgent,
-        ...(sw ? { ...movedData(spot, car), actions: MOVED_ACTIONS } : {}) });
+        ...(sw ? { ...movedData(spot, car), actions: spot.lang === 'fr' ? MOVED_ACTIONS_FR : MOVED_ACTIONS } : {}) });
       // Bounded TTL (web-push's default is 4 weeks: an offline phone would get "move your car" days
       // late) + high urgency for act-now pushes (Android Doze holds normal ones). No Topic header:
       // Apple's web push service rejects it, which would silently drop every Safari/iOS PWA alert.

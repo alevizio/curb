@@ -63,7 +63,7 @@ export default async function handler(req, res) {
       if (!m) { res.status(400).json({ error: 'invalid moved request' }); return; }
       if (!storeReady()) { res.status(503).json({ error: 'store not configured' }); return; }
       if (!(await claimSlot(movedSlot(subscription.endpoint, m.undo), MOVED_MS))) { res.status(429).json({ error: 'slow down' }); return; }
-      const a = movedAnswer(await muteSub(subscription.endpoint, subscription.keys.auth, m.side, m.sweep, { undo: m.undo }));
+      const a = movedAnswer(await muteSub(subscription.endpoint, subscription.keys.auth, m.side, m.sweep, { undo: m.undo }), Date.now(), m.lang);
       res.status(a.code).json(a.body);
       return;
     }

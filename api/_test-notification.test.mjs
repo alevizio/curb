@@ -54,6 +54,15 @@ describe('test push', () => {
     expect(plan.map((p) => [p.key, p.body])).toEqual([['tonight', 'Move to the odd side tonight. Jenifer St, even side: no parking 1 to 7 AM.']]);
   });
 
+  it('a French watch (Montréal, spot.lang fr) previews in French: the label, the day and the hour as the page writes them', async () => {
+    const { plan } = await call({ which: 'all', level: 'normal', spot: { corridor: 'rue Saint-Denis', blockside: 'East', city: 'montreal', nextSweepISO: TUE9, lang: 'fr' } });
+    expect(plan.map((p) => p.title)).toEqual(['Test · La veille (lun. 20\u00a0h)', 'Test · 30 min avant (mar. 11\u00a0h\u00a030)']);   // noon in Montréal
+    expect(plan[0].body).toBe('🧹 Nettoyage demain. Le balai passe à 12\u00a0h : rue Saint-Denis (côté est). Déplacez l’auto ce soir et dormez sur vos deux oreilles.');
+    // any other value is English, as before
+    const en = await call({ which: 'eve', spot: { corridor: 'rue Saint-Denis', city: 'montreal', nextSweepISO: TUE9, lang: 'en' } });
+    expect(en.plan[0].title).toBe('Test · Night before (Mon 8 PM)');
+  });
+
   it('with no future sweep, previews a demo sweep tomorrow at 9 AM (round, real-looking times)', async () => {
     const { plan } = await call({ which: 'lead', spot: { nextSweepISO: '2020-01-01T00:00:00Z' } });
     expect(plan[0].title).toBe('Test · 30 min before (Sun 8:30 AM)');

@@ -12,7 +12,8 @@ import { alertsLeft, movedCopy } from '../lib/notify-core.js';
 export const MOVED_MS = 5000;
 export const movedSlot = (device, undo) => `moved:${undo ? 'u' : 'm'}:${device}`;
 
-/** The request in the spot → { sweep (canonical ISO), side (sanitizeSide), undo }, or null (400). */
+/** The request in the spot → { sweep (canonical ISO), side (sanitizeSide), undo, lang? ('fr': the page's banner showed
+ *  French) }, or null (400). */
 export function movedRequest(spot) {
   if (!spot || typeof spot !== 'object' || spot.moved !== true) return null;
   if (typeof spot.sweep !== 'string' || spot.sweep.length > 40) return null;
@@ -20,17 +21,19 @@ export function movedRequest(spot) {
   if (!Number.isFinite(t)) return null;
   if (spot.undo !== undefined && typeof spot.undo !== 'boolean') return null;
   const side = sanitizeSide(spot);
-  return side ? { sweep: new Date(t).toISOString(), side, undo: spot.undo === true } : null;
+  return side ? { sweep: new Date(t).toISOString(), side, undo: spot.undo === true, ...(spot.lang === 'fr' ? { lang: 'fr' } : {}) } : null;
 }
 
 /** The store's answer → { code, body }: 200 with the state and its words ({ title, body }, the quiet notification sw.js
  *  shows in the push's place), 404 when this device has no alerts on that side, 403 a browser that can't prove it owns
- *  the subscription. */
-export function movedAnswer(r, now = Date.now()) {
+ *  the subscription. The words are French when the request came from a page showing French (`lang`) or the watch is
+ *  French (its spot's lang; muteSweep's `lang` for a sweep that is over, which returns no spot). */
+export function movedAnswer(r, now = Date.now(), lang) {
   if (r.state === 'forbidden') return { code: 403, body: { error: 'not your subscription' } };
   if (r.state === 'not-found') return { code: 404, body: { error: 'no alerts on this side' } };
   const left = r.state === 'muted' ? alertsLeft(r.spot, r.notified, now) : 0;
   const next = r.state === 'muted' ? sweepAfter(r.spot) : null;
-  const words = movedCopy(r.state, r.spot, { left, next });
+  const fr = lang === 'fr' || r.lang === 'fr' || (r.spot && r.spot.lang === 'fr');
+  const words = movedCopy(r.state, fr ? { ...(r.spot || {}), lang: 'fr' } : r.spot, { left, next });
   return { code: 200, body: { ok: true, state: r.state, ...(r.state === 'muted' ? { left } : {}), ...(next ? { next: next.toISOString() } : {}), ...words } };
 }

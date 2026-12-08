@@ -23,6 +23,9 @@ for (const id of ids) {
   if (c.id !== id) throw new Error(`data/${id}/city.json: id is "${c.id}", not "${id}"`);
   for (const k of ['tz', 'center', 'zoom', 'bounds', 'holidays']) if (c[k] == null) throw new Error(`data/${id}/city.json: no ${k}`);
   configs[id] = Object.fromEntries(KEEP.filter((k) => c[k] != null).map((k) => [k, c[k]]));
+  // a winter rule's French words (city.json words_fr.winter: Sherbrooke, Trois-Rivières), which a French watch's pushes say
+  // (lib/notify-core.js); the rest of words_fr is the page's alone (scripts/cities/city-page.mjs)
+  if (c.words_fr && c.words_fr.winter) configs[id].words_fr = { winter: c.words_fr.winter };
   // built, not public yet: "Request a city" must not answer that it is already on CURB (api/_live-cities.js, which is
   // deployed without scripts/ and so can't read public.mjs)
   if (!PUBLIC.includes(id)) configs[id].preview = true;
