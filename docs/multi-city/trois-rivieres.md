@@ -4,7 +4,7 @@ Built 2026-12-08 by [city-build.md](city-build.md), on Calgary's and Winnipeg's 
 [winnipeg.md](winnipeg.md)) and Montréal's French ([montreal.md](montreal.md)). Build: `node scripts/cities/trois-rivieres.mjs
 [--refresh]` (inputs cached in `private/cache/trois-rivieres/`, 6 MB), tests: `npx vitest run scripts/cities/trois-rivieres.test.mjs`.
 Output: `data/trois-rivieres/segments.json` (2.1 MB, 0.27 MB gzipped), `city.json`, `report.json`, and `winter.json` (the City's calls by night,
-written once as no nights; the 15 minute refresh keeps its own in the store). A preview: not in `scripts/cities/public.mjs`. Every number below is in `report.json`.
+written once as no nights; the 15 minute refresh keeps its own in the store). Public since 2026-12-08 (`scripts/cities/public.mjs`; owner: "All four now"). Every number below is in `report.json`.
 
 ## Short version
 

@@ -1,7 +1,7 @@
 {
-  "name": "CURB Ottawa (preview)",
+  "name": "CURB Ottawa",
   "short_name": "CURB Ottawa",
-  "description": "Ottawa winter parking, block by block. A preview on the City's open data.",
+  "description": "Ottawa winter parking, block by block, from the City's open data.",
   "start_url": "/ottawa",
   "scope": "/",
   "display": "standalone",

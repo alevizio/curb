@@ -24,8 +24,9 @@ function albers(lng, lat) {
   const rho = Math.sqrt(C - 2 * N * Math.sin(lat * D)) / N, t = N * (lng * D - LNG0);
   return [rho * Math.sin(t), RHO0 - rho * Math.cos(t)];
 }
-// The frame: every point of this box of longitude and latitude, projected, fits the picture.
-const BOX = { west: -125.5, east: -65.5, south: 23.5, north: 50.5 };
+// The frame: every point of this box of longitude and latitude, projected, fits the picture. North to 54.5 since
+// 2026-12-08, when Edmonton (53.5) went public: at 50.5 its pin fell off the top.
+const BOX = { west: -125.5, east: -65.5, south: 23.5, north: 54.5 };
 export const W = 1000;
 const edge = [];
 for (let i = 0; i <= 60; i++) {

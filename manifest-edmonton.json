@@ -1,7 +1,7 @@
 {
-  "name": "CURB Edmonton (preview)",
+  "name": "CURB Edmonton",
   "short_name": "CURB Edmonto",
-  "description": "Edmonton parking ban, block by block. A preview on the City's open data.",
+  "description": "Edmonton parking ban, block by block, from the City's open data.",
   "start_url": "/edmonton",
   "scope": "/",
   "display": "standalone",

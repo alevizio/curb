@@ -683,6 +683,54 @@
       "destination": "/trois-rivieres.html"
     },
     {
+      "source": "/edmonton/about",
+      "destination": "/edmonton/about.html"
+    },
+    {
+      "source": "/ottawa/about",
+      "destination": "/ottawa/about.html"
+    },
+    {
+      "source": "/sherbrooke/about",
+      "destination": "/sherbrooke/about.html"
+    },
+    {
+      "source": "/trois-rivieres/about",
+      "destination": "/trois-rivieres/about.html"
+    },
+    {
+      "source": "/edmonton/n",
+      "destination": "/edmonton/n/index.html"
+    },
+    {
+      "source": "/edmonton/n/:slug",
+      "destination": "/edmonton/n/:slug.html"
+    },
+    {
+      "source": "/ottawa/n",
+      "destination": "/ottawa/n/index.html"
+    },
+    {
+      "source": "/ottawa/n/:slug",
+      "destination": "/ottawa/n/:slug.html"
+    },
+    {
+      "source": "/sherbrooke/n",
+      "destination": "/sherbrooke/n/index.html"
+    },
+    {
+      "source": "/sherbrooke/n/:slug",
+      "destination": "/sherbrooke/n/:slug.html"
+    },
+    {
+      "source": "/trois-rivieres/n",
+      "destination": "/trois-rivieres/n/index.html"
+    },
+    {
+      "source": "/trois-rivieres/n/:slug",
+      "destination": "/trois-rivieres/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

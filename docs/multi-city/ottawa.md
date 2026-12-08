@@ -4,8 +4,7 @@ Built 2026-12-08 by [city-build.md](city-build.md), on Calgary's declared model 
 `node scripts/cities/ottawa.mjs [--refresh]` (inputs cached in `private/cache/ottawa/`, about 17 MB), tests: `npx vitest run
 scripts/cities/ottawa.test.mjs`. Output: `data/ottawa/segments.json` (6.8 MB, 1.1 MB gzipped), `city.json`, `report.json`, and
 `winter.json` (the City's calls by night, written once as no nights, then only by `scripts/cities/winter.mjs` by hand; the
-15 minute refresh keeps its own in the store). A preview: not in
-`scripts/cities/public.mjs`. Every number below is in `report.json`.
+15 minute refresh keeps its own in the store). Public since 2026-12-08 (`scripts/cities/public.mjs`; owner: "All four now"). Every number below is in `report.json`.
 
 ## Short version
 
@@ -169,7 +168,7 @@ that can't be read keeps the last good nights and counts a failure in a row (cur
 Before November 15 each year: the dates are listed for one season (city.json `winter.from` to `winter.to`;
 scripts/cities/winter.test.mjs fails in time). Set `BAN` in `ottawa.mjs`, run the build, then configs.mjs, basemap-city.mjs ottawa,
 city-page.mjs ottawa, og-city.mjs ottawa and check-city.mjs ottawa. Until configs.mjs and city-page.mjs run,
-`scripts/cities/launch.test.mjs` fails its two preview checks for ottawa.
+`scripts/cities/launch.test.mjs` fails its two checks for ottawa.
 
 ## Gaps
 

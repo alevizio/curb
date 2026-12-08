@@ -117,6 +117,32 @@ Sources:
 - Sign inventory, December 2025 export (Signs_12022025) (license: not stated): https://opendata-geospatialdenver.hub.arcgis.com/
 - Statistical Neighborhoods (ODC_ADMN_NEIGHBORHOOD_A) (license: CC BY 3.0 (City of Denver Open Data Catalog)): https://opendata-geospatialdenver.hub.arcgis.com/
 
+## Edmonton, Alberta
+
+Map: https://curb.guide/edmonton. Rules page: https://curb.guide/edmonton/about. JSON: https://curb.guide/data/edmonton/city.json
+
+Parking ban. No parking at any hour on arterial and collector roads, bus routes and roads in business improvement areas while the City declares a Phase 1 parking ban, until it ends. The City gives at least 8 hours' notice.
+
+During a ban: a $250 ticket, and the car can be towed. Phase 1 roads have white "Seasonal No Parking" signs. Residential roads close in a Phase 2 ban, which this map does not show.
+
+Fine: $250. Tow: sometimes.
+
+City of Edmonton Parks and Roads Services holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Alberta Family Day (Mon, Feb 16, 2026); Good Friday (Fri, Apr 3, 2026); Victoria Day (Mon, May 18, 2026); Canada Day (Wed, Jul 1, 2026); Labour Day (Mon, Sep 7, 2026); Thanksgiving Day (Mon, Oct 12, 2026); Remembrance Day (Wed, Nov 11, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Alberta Family Day (Mon, Feb 15, 2027); Good Friday (Fri, Mar 26, 2027); Victoria Day (Mon, May 24, 2027); Canada Day (Thu, Jul 1, 2027); Labour Day (Mon, Sep 6, 2027); Thanksgiving Day (Mon, Oct 11, 2027); Remembrance Day (Thu, Nov 11, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.edmonton.ca/transportation/on_your_streets/seasonal-parking-ban
+
+Sources:
+- Snow and Ice Clearing Route Status (priority 1 and 2 routes: the Phase 1 roads) (license: Open Government Licence - City of Edmonton): https://data.edmonton.ca/d/8pdx-hfxi
+- Road Network (license: Open Government Licence - City of Edmonton): https://data.edmonton.ca/d/9j8t-zm52
+- Parcel Addresses (the odd side check) (license: Open Government Licence - City of Edmonton): https://data.edmonton.ca/d/ut27-nrpn
+- City of Edmonton - Neighbourhoods (license: Open Government Licence - City of Edmonton): https://data.edmonton.ca/d/65fr-66s6
+- ETS GTFS Route Shapes and Routes, Business Improvement Areas (cross checks in report.json) (license: Open Government Licence - City of Edmonton): https://data.edmonton.ca/d/7f8n-igfx
+- Media Releases (the parking ban releases: cross check in report.json) (license: Open Government Licence - City of Edmonton): https://data.edmonton.ca/d/r9z6-7mh8
+- Parking Tickets Issued, "SEASONAL PARKING BAN" by day (cross check in report.json) (license: Open Government Licence - City of Edmonton): https://data.edmonton.ca/d/xb8m-zs67
+- Seasonal parking ban (the rule, the status line) (license: City page): https://www.edmonton.ca/transportation/on_your_streets/seasonal-parking-ban
+- Snow and Ice Control Procedure C409L (Phase 1 roads, 8 hours' notice) (license: City page): https://www.edmonton.ca/sites/default/files/public-files/documents/procedure-c409l.pdf
+- Welcome to Winter in Edmonton mailout ("may be ticketed $250 or towed") (license: City page): https://www.edmonton.ca/sites/default/files/public-files/documents/snic-parking-bans-mailout-english.pdf
+
 ## Everett, Massachusetts
 
 Map: https://curb.guide/everett. Rules page: https://curb.guide/everett/about. JSON: https://curb.guide/data/everett/city.json
@@ -374,6 +400,29 @@ Sources:
 - Oakland Addresses as of December 2022, revised view (City GIS) (license: not stated): https://services.arcgis.com/9tC74aDHuml0x5Yz/arcgis/rest/services/Oakland_Addresses_as_of_December_2022_revised_view/FeatureServer/0
 - Street Sweeping page (holidays) (license: City web page): https://www.oaklandca.gov/Public-Safety-Streets/Streets/Street-Sweeping
 
+## Ottawa, Ontario
+
+Map: https://curb.guide/ottawa. Rules page: https://curb.guide/ottawa/about. JSON: https://curb.guide/data/ottawa/city.json
+
+Winter parking. No parking on any City street while the City declares a winter weather parking ban, November 15 to April 1: overnight bans run 7 PM to 7 AM, daytime bans 10 AM to 7 PM. Cars with a residential parking permit are exempt in their permit area.
+
+During a ban: a $125 ticket, $105 if paid within 15 days, and the car may be towed. The City declares a ban when 7 cm or more of snow is forecast, or for freezing rain, usually by 9 AM for an overnight ban and by 3:30 PM for a daytime ban.
+
+Fine: $125. Tow: sometimes.
+
+City of Ottawa Public Works holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Family Day (Mon, Feb 16, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); Victoria Day (Mon, May 18, 2026); Canada Day (Wed, Jul 1, 2026); Civic Holiday (Mon, Aug 3, 2026); Labour Day (Mon, Sep 7, 2026); Thanksgiving Day (Mon, Oct 12, 2026); Remembrance Day (Wed, Nov 11, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Family Day (Mon, Feb 15, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); Victoria Day (Mon, May 24, 2027); Canada Day (Thu, Jul 1, 2027); Civic Holiday (Mon, Aug 2, 2027); Labour Day (Mon, Sep 6, 2027); Thanksgiving Day (Mon, Oct 11, 2027); Remembrance Day (Thu, Nov 11, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027); Boxing Day (observed) (Mon, Dec 27, 2027).
+
+The City's own page: https://ottawa.ca/winterparking
+
+Sources:
+- Road Centrelines (license: Open Government Licence - City of Ottawa): https://open.ottawa.ca/datasets/ottawa::road-centrelines
+- Municipal Address Points (the odd side check) (license: Open Government Licence - City of Ottawa): https://open.ottawa.ca/datasets/ottawa::municipal-address-points
+- Ottawa Neighbourhood Study (ONS) Neighbourhood Boundaries Gen 3 (license: Open Government Licence - City of Ottawa): https://open.ottawa.ca/datasets/ottawa::ottawa-neighbourhood-study-ons-neighbourhood-boundaries-gen-3
+- Winter Weather Parking Bans (the rule, the hours, the exemption, the status line) (license: City page): https://ottawa.ca/en/parking-roads-and-travel/parking/winter-parking/winter-weather-parking-bans
+- Traffic and Parking By-law 2017-301, office consolidation (s. 16(6) to (9); holidays) (license: City page): https://documents.ottawa.ca/sites/default/files/1.%20Traffic%20and%20Parking%20By-law%202017-%20301%20-%20Consolidation%20%28EN%29.pdf
+- Parking infractions and associated fines (the ban: $105 within 15 days, $125) (license: City page): https://ottawa.ca/en/parking-roads-and-travel/parking/regulations-and-restrictions/parking-infractions-and-associated-fines
+- City of Ottawa on Bluesky (@en.ottawa.ca): last winter's bans, in report.json (license: City posts): https://bsky.app/profile/en.ottawa.ca
+
 ## Paterson, New Jersey
 
 Map: https://curb.guide/paterson. Rules page: https://curb.guide/paterson/about. JSON: https://curb.guide/data/paterson/city.json
@@ -607,6 +656,29 @@ Sources:
 - Street Centerlines (license: ODC-By 1.0): https://gis.santamonica.gov/server/rest/services/Street_Centerlines/FeatureServer/0
 - Neighborhood Organizations (license: ODC-By 1.0): https://gis.santamonica.gov/server/rest/services/Neighborhood_Organizations/FeatureServer/0
 
+## Sherbrooke, Quebec
+
+Map: https://curb.guide/sherbrooke. Rules page: https://curb.guide/sherbrooke/about. JSON: https://curb.guide/data/sherbrooke/city.json
+
+Overnight parking. From November 15 to March 31, no overnight parking on the street from midnight to 7 AM. The City can lift the ban for a night: it posts the notice on its site by 4 PM.
+
+A ticket of at least $130, and the car can be towed. Without a notice lifting the ban, don't park on the street overnight. A lifted ban doesn't apply where signs forbid parking.
+
+Fine: $130. Tow: sometimes.
+
+Ville de Sherbrooke holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); National Patriots' Day (Mon, May 18, 2026); Fête nationale du Québec (Wed, Jun 24, 2026); Canada Day (Wed, Jul 1, 2026); Labour Day (Mon, Sep 7, 2026); Thanksgiving (Mon, Oct 12, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); National Patriots' Day (Mon, May 24, 2027); Fête nationale du Québec (Thu, Jun 24, 2027); Canada Day (Thu, Jul 1, 2027); Labour Day (Mon, Sep 6, 2027); Thanksgiving (Mon, Oct 11, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.sherbrooke.ca/fr/services-a-la-population/stationnement/stationnement-hivernal-de-nuit
+
+Sources:
+- Segments de rue (the block lines and house numbers) (license: CC BY 4.0): https://donneesouvertes-sherbrooke.opendata.arcgis.com/datasets/180087a8154f410c9ce53491f6b550c1
+- Arrondissements (license: CC BY 4.0): https://donneesouvertes-sherbrooke.opendata.arcgis.com/datasets/b9dead8be4ea41f695ce5f82f0d5e93e
+- Adresses (the house number check in report.json) (license: CC BY 4.0): https://donneesouvertes-sherbrooke.opendata.arcgis.com/datasets/d03eeb91762a41259eb8b959635c7437
+- Priorités de déneigement des rues (the cross check in report.json) (license: CC BY 4.0): https://donneesouvertes-sherbrooke.opendata.arcgis.com/datasets/e9c27b258daa46818b2c532bc668ed9f
+- Stationnement hivernal de nuit (the rule, the nightly notice) (license: City page): https://www.sherbrooke.ca/fr/services-a-la-population/stationnement/stationnement-hivernal-de-nuit
+- Historique du stationnement hivernal de nuit (each night, lifted or in effect) (license: City page): https://www.sherbrooke.ca/fr/services-a-la-population/stationnement/stationnement-hivernal-de-nuit/historique-stationnement-hivernal-de-nuit
+- Règlement no 1300, articles 5.2.16, 5.2.25, 5.2.26, 5.2.97 and 5.2.244 (the rule, the lifts, the tow, the fine) (license: City bylaw): https://contenu.maruche.ca/Fichiers/3337a882-4a53-e611-80ea-00155d09650f/Sites/333dd3d3-915d-e611-80ea-00155d09650f/Documents/Reglements%20municipaux/reglement-1300-texte.pdf
+
 ## Somerville, Massachusetts
 
 Map: https://curb.guide/somerville. Rules page: https://curb.guide/somerville/about. JSON: https://curb.guide/data/somerville/city.json
@@ -648,6 +720,27 @@ Sources:
 - Municipal Code Chapter 950, Traffic and Parking (§ 950-400D(9), § 950-406) (license: City of Toronto by-law): https://www.toronto.ca/legdocs/municode/1184_950.pdf
 - Snow routes list, Schedule XVII-A (current to December 31, 2025) (license: City page): https://www.toronto.ca/wp-content/uploads/2026/01/8d15-Major-Snow-Storm-Condition-Routes-List.pdf
 - Major Snowstorm Condition news release (January 15, 2026) (license: City page): https://www.toronto.ca/news/city-of-toronto-activates-new-snow-event-response-plan-as-major-snowstorm-condition-and-significant-weather-event-declared/
+
+## Trois-Rivières, Quebec
+
+Map: https://curb.guide/trois-rivieres. Rules page: https://curb.guide/trois-rivieres/about. JSON: https://curb.guide/data/trois-rivieres/city.json
+
+Night parking. From November 15 to April 15, no parking at the curb from 1 to 7 AM on the nights the City closes your zone (A, B or C) for snow removal or de-icing. The City announces zone closures by 5 PM, and parking reopens at 7 AM the next morning.
+
+A $60 ticket, or $355 if the car is moved or towed. Zone status is on the City's site from 5 PM, by al3Rte alerts or at 819 377-5308.
+
+Fine: $60. Tow: sometimes.
+
+Ville de Trois-Rivières, Travaux publics holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); National Patriots' Day (Mon, May 18, 2026); Fête nationale du Québec (Wed, Jun 24, 2026); Canada Day (Wed, Jul 1, 2026); Labour Day (Mon, Sep 7, 2026); Thanksgiving (Mon, Oct 12, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); National Patriots' Day (Mon, May 24, 2027); Fête nationale du Québec (Thu, Jun 24, 2027); Canada Day (Thu, Jul 1, 2027); Labour Day (Mon, Sep 6, 2027); Thanksgiving (Mon, Oct 11, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.v3r.net/stationnementdenuit
+
+Sources:
+- Stationnement de nuit (zones A, B and C) (license: CC BY 4.0): https://www.donneesquebec.ca/recherche/dataset/stationnement-de-nuit
+- Réseau routier (the block lines) (license: CC BY 4.0): https://www.donneesquebec.ca/recherche/dataset/reseau-routier-v3r
+- Quartier (nom populaire) (license: CC BY 4.0): https://www.donneesquebec.ca/recherche/dataset/quartier-nom-populaire-v3r
+- Stationnement de nuit (the rule, zone status, last closures) (license: City page): https://www.v3r.net/stationnementdenuit
+- Règlement sur la circulation et le stationnement, 2022, c. 100, articles 65 to 70 (the rule, the fine, the zones) (license: City bylaw): https://www.v3r.net/wp-content/uploads/2024/11/2022-ch-100-Reglement-sur-la-circulation-et-le-stationnement-2026-05-21.pdf
 
 ## Unincorporated LA County, California
 

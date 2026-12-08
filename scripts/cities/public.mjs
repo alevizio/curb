@@ -21,6 +21,8 @@ export const PUBLIC = [
   'revere',
   // owner, 2026-12-02: "Make it public now", the day the City said its layer is public domain (night routes not yet)
   'culver-city',
+  // owner, 2026-12-08: "All four now" (Edmonton with its own switch; Ottawa, Sherbrooke and Trois-Rivières with the night refresh)
+  'edmonton', 'ottawa', 'sherbrooke', 'trois-rivieres',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

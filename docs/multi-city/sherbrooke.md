@@ -4,7 +4,7 @@ Built 2026-12-08 by [city-build.md](city-build.md), on Calgary's and Winnipeg's 
 [winnipeg.md](winnipeg.md)) and Montréal's French ([montreal.md](montreal.md)). Build: `node scripts/cities/sherbrooke.mjs
 [--refresh]` (inputs cached in `private/cache/sherbrooke/`, about 30 MB), tests: `npx vitest run scripts/cities/sherbrooke.test.mjs`.
 Output: `data/sherbrooke/segments.json` (2.4 MB, 0.38 MB gzipped), `city.json`, `report.json`, and `winter.json` (the City's calls by night,
-written once as no nights; the 15 minute refresh keeps its own in the store) A preview: not in `scripts/cities/public.mjs`. Every number below is in `report.json`.
+written once as no nights; the 15 minute refresh keeps its own in the store) Public since 2026-12-08 (`scripts/cities/public.mjs`; owner: "All four now"). Every number below is in `report.json`.
 
 ## Short version
 
@@ -150,7 +150,7 @@ in /api/send-notifications?status=1). The history table is not read by the refre
 Before November 15 each year: the nights are listed for one season (city.json `winter.from` to `winter.to`; scripts/cities/winter.test.mjs
 fails in time). Set `WINTER` in `sherbrooke.mjs`, run the build, then configs.mjs, basemap-city.mjs sherbrooke, city-page.mjs
 sherbrooke, og-city.mjs sherbrooke and check-city.mjs sherbrooke. Until configs.mjs and city-page.mjs run,
-`scripts/cities/launch.test.mjs` fails its preview checks for sherbrooke.
+`scripts/cities/launch.test.mjs` fails its checks for sherbrooke.
 
 ## Gaps
 

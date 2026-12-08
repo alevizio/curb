@@ -1,7 +1,7 @@
 {
-  "name": "CURB Trois-Rivières (preview)",
+  "name": "CURB Trois-Rivières",
   "short_name": "CURB Trois-R",
-  "description": "Trois-Rivières night parking, block by block. A preview on the City's open data.",
+  "description": "Trois-Rivières night parking, block by block, from the City's open data.",
   "start_url": "/trois-rivieres",
   "scope": "/",
   "display": "standalone",

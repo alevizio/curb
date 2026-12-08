@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Sherbrooke Overnight Parking Map (preview) | CURB</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Sherbrooke overnight parking, block by block: the overnight parking ban on every street, from the City's open data. A CURB preview.">
+<title>Sherbrooke Overnight Parking Map | CURB</title>
+<meta name="description" content="Sherbrooke overnight parking, block by block: the overnight parking ban on every street. Free, with alerts, from the City's open data.">
 <link rel="canonical" href="https://curb.guide/sherbrooke">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Sherbrooke","url":"https://curb.guide/sherbrooke","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"description":"Sherbrooke overnight parking, block by block: the overnight parking ban on every street. Free, with alerts, from the City's open data.","image":"https://curb.guide/og-sherbrooke.png?v=1","areaServed":{"@type":"City","name":"Sherbrooke, Quebec"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+</script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -992,7 +994,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<h1 class="srh">Sherbrooke overnight parking map: the overnight parking ban on every street by block (a CURB preview)</h1>
+<h1 class="srh">Sherbrooke overnight parking map: the overnight parking ban on every street on every block, with alerts</h1>
 <main id="map" aria-label="Sherbrooke parking map"></main>
 
 <div class="top">
@@ -1036,7 +1038,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>37 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>41 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1047,6 +1049,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-tx"><b>Support CURB</b><small>Keep it free &amp; ad-free</small></span>
         </a>
         <div class="im-sec" role="presentation">Sherbrooke</div>
+        <a class="im-item" href="/sherbrooke/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How overnight parking works in Sherbrooke</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Overnight parking by Sherbrooke neighborhood</small></span>
@@ -1137,17 +1143,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">37 cities</b>.</p>
-  <p>You're on Sherbrooke's map, <b>a preview</b>. From November 15 to March 31, no overnight parking on the street from midnight to 7 AM. The City can lift the ban for a night: it posts the notice on its site by 4 PM. Tap where you parked for the rules.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">41 cities</b>.</p>
+  <p>You're on Sherbrooke's map. From November 15 to March 31, no overnight parking on the street from midnight to 7 AM. The City can lift the ban for a night: it posts the notice on its site by 4 PM. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
-  <a class="wabout" href="/about">How it works →</a>
+  <a class="wabout" href="/sherbrooke/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Sherbrooke neighborhoods</summary><ul><li><a href="/sherbrooke?bbox=-72.0893,45.3082,-71.9149,45.4876" data-bbox="-72.0893,45.3082,-71.9149,45.4876">Brompton–Rock Forest–Saint-Élie–Deauville</a></li><li><a href="/sherbrooke?bbox=-71.8989,45.3884,-71.8211,45.4475" data-bbox="-71.8989,45.3884,-71.8211,45.4475">Fleurimont</a></li><li><a href="/sherbrooke?bbox=-71.8750,45.3369,-71.8154,45.3924" data-bbox="-71.8750,45.3369,-71.8154,45.3924">Lennoxville</a></li><li><a href="/sherbrooke?bbox=-71.9815,45.3549,-71.8861,45.4243" data-bbox="-71.9815,45.3549,-71.8861,45.4243">Les Nations</a></li></ul></details>
+  <details class="whoods"><summary>Sherbrooke neighborhoods</summary><ul><li><a href="/sherbrooke?bbox=-72.0893,45.3082,-71.9149,45.4876" data-bbox="-72.0893,45.3082,-71.9149,45.4876">Brompton–Rock Forest–Saint-Élie–Deauville</a></li><li><a href="/sherbrooke?bbox=-71.8989,45.3884,-71.8211,45.4475" data-bbox="-71.8989,45.3884,-71.8211,45.4475">Fleurimont</a></li><li><a href="/sherbrooke?bbox=-71.8750,45.3369,-71.8154,45.3924" data-bbox="-71.8750,45.3369,-71.8154,45.3924">Lennoxville</a></li><li><a href="/sherbrooke?bbox=-71.9815,45.3549,-71.8861,45.4243" data-bbox="-71.9815,45.3549,-71.8861,45.4243">Les Nations</a></li></ul></details><a class="whoodlink" href="/sherbrooke/n">Sherbrooke, street by street →</a>
   <p class="wfoot">Free, no account. Built on <a href="https://donneesouvertes-sherbrooke.opendata.arcgis.com/" target="_blank" rel="noopener">Sherbrooke's open data</a>. The posted sign always wins.</p>
 </div>
 
@@ -1208,11 +1214,11 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=8"></script>
 <script>window.CURB_CITY="sherbrooke";</script>
-<script src="/lib/city-configs.js?v=b418f6a2"></script>
+<script src="/lib/city-configs.js?v=8b681f0b"></script>
 <script src="/lib/city.js?v=c33da99a"></script>
 <script src="/lib/winter-ui.js?v=22e4db2b"></script>
 <script src="/lib/i18n-fr.js?v=9ae56afd"></script>
-<script>window.CURB_FR&&CURB_FR.startI18n([["From November 15 to March 31, no overnight parking on the street from midnight to 7 AM. The City can lift the ban for a night: it posts the notice on its site by 4 PM.","Du 15 novembre au 31 mars, le stationnement de nuit dans les rues est interdit de minuit à 7 h. La Ville peut lever l'interdiction pour une nuit : l'avis est publié sur son site au plus tard à 16 h."],[" Tap where you parked for the rules."," Touchez la bordure où vous êtes stationné pour voir les règles."],["You're on Sherbrooke's map.","Vous êtes sur la carte de Sherbrooke."],["Sherbrooke neighborhoods","Les arrondissements de Sherbrooke"],["A ticket of at least $130, and the car can be towed. Without a notice lifting the ban, don't park on the street overnight. A lifted ban doesn't apply where signs forbid parking.","Un constat d'au moins 130 $, et le véhicule peut être remorqué. Sans avis de levée, ne vous stationnez pas dans la rue la nuit. La levée ne vaut pas là où la signalisation interdit le stationnement."],["Streets come from the City's Segments de rue open data (CC BY 4.0): both sides of every public street, leaving out highways, ramps, entrances and private roads. A few downtown streets where the bylaw allows overnight parking are shown with the ban. The posted sign always wins.","Les rues viennent des données ouvertes Segments de rue de la Ville (CC BY 4.0) : les deux côtés de chaque chemin public, sans les autoroutes, les bretelles, les entrées et les chemins privés. Quelques rues du centre-ville où le règlement permet le stationnement de nuit sont montrées avec l'interdiction. La signalisation sur place a toujours raison."],["Night Parking Ban","Interdiction de stationner de nuit"],["As early as 4 PM every day, the City posts whether the ban is lifted for the coming night.","Dès 16 h, chaque jour, la Ville indique si une levée de l'interdiction est en vigueur pour la nuit à venir."],["The overnight street parking ban is maintained tonight.","L'interdiction de stationner de nuit est maintenue cette nuit."],["The City lifted the ban for tonight. A lifted ban does not apply where signs forbid parking.","La Ville a levé l'interdiction pour cette nuit. Les levées d'interdiction ne s'appliquent pas aux endroits où le stationnement est interdit par la signalisation."]]);</script>
+<script>window.CURB_FR&&CURB_FR.startI18n([["From November 15 to March 31, no overnight parking on the street from midnight to 7 AM. The City can lift the ban for a night: it posts the notice on its site by 4 PM.","Du 15 novembre au 31 mars, le stationnement de nuit dans les rues est interdit de minuit à 7 h. La Ville peut lever l'interdiction pour une nuit : l'avis est publié sur son site au plus tard à 16 h."],[" Tap where you parked for the rules."," Touchez la bordure où vous êtes stationné pour voir les règles."],["You're on Sherbrooke's map.","Vous êtes sur la carte de Sherbrooke."],["Sherbrooke neighborhoods","Les arrondissements de Sherbrooke"],[" Built on the City's open data."," Fait avec les données ouvertes de la Ville."],["A ticket of at least $130, and the car can be towed. Without a notice lifting the ban, don't park on the street overnight. A lifted ban doesn't apply where signs forbid parking.","Un constat d'au moins 130 $, et le véhicule peut être remorqué. Sans avis de levée, ne vous stationnez pas dans la rue la nuit. La levée ne vaut pas là où la signalisation interdit le stationnement."],["Streets come from the City's Segments de rue open data (CC BY 4.0): both sides of every public street, leaving out highways, ramps, entrances and private roads. A few downtown streets where the bylaw allows overnight parking are shown with the ban.","Les rues viennent des données ouvertes Segments de rue de la Ville (CC BY 4.0) : les deux côtés de chaque chemin public, sans les autoroutes, les bretelles, les entrées et les chemins privés. Quelques rues du centre-ville où le règlement permet le stationnement de nuit sont montrées avec l'interdiction."],["Night Parking Ban","Interdiction de stationner de nuit"],["As early as 4 PM every day, the City posts whether the ban is lifted for the coming night.","Dès 16 h, chaque jour, la Ville indique si une levée de l'interdiction est en vigueur pour la nuit à venir."],["The overnight street parking ban is maintained tonight.","L'interdiction de stationner de nuit est maintenue cette nuit."],["The City lifted the ban for tonight. A lifted ban does not apply where signs forbid parking.","La Ville a levé l'interdiction pour cette nuit. Les levées d'interdiction ne s'appliquent pas aux endroits où le stationnement est interdit par la signalisation."]]);</script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -1701,7 +1707,7 @@ async function loadViewport(){
   if(map.hasLayer(overviewLayer)){ovrDrawTok++;map.removeLayer(overviewLayer);}
   hint.style.opacity='0';hint.style.visibility='hidden';
   lastRows=data; segBounds=b;
-  if(!data.length&&!noCovToasted){noCovToasted=true; toast("No overnight parking rule here. This preview covers Sherbrooke.");}
+  if(!data.length&&!noCovToasted){noCovToasted=true; toast("No overnight parking rule here. This map covers Sherbrooke.");}
   drawSegments(data);
   tryPendingOpen();
 }
@@ -2350,7 +2356,7 @@ function openSheet(group, activeKey){
     </details>`:''}
     <details class="noted">
       <summary>The <b>posted sign</b> wins. Temporary signs &amp; holidays override. <b class="dn">Data notes ▸</b></summary>
-      <p>Streets come from the City's Segments de rue open data (CC BY 4.0): both sides of every public street, leaving out highways, ramps, entrances and private roads. A few downtown streets where the bylaw allows overnight parking are shown with the ban. The posted sign always wins. Alerts run on Sherbrooke time: a street gets one alert each night the City keeps the overnight parking ban, after its 4 PM notice.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
+      <p>Streets come from the City's Segments de rue open data (CC BY 4.0): both sides of every public street, leaving out highways, ramps, entrances and private roads. A few downtown streets where the bylaw allows overnight parking are shown with the ban. Alerts run on Sherbrooke time: a street gets one alert each night the City keeps the overnight parking ban, after its 4 PM notice.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
     </details>
     <div class="signfix"><a href="${_report}" target="_blank" rel="noopener" id="signfixLink">Doesn't match the posted sign? <b>Report a fix →</b></a></div>`;
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then
@@ -3736,6 +3742,8 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"los-angeles","name":"Los Angeles","region":"California","path":"/los-angeles","center":[34.0635,-118.301],"bounds":[[33.72424,-118.64078],[34.32274,-118.16039]]},
 {"id":"calgary","name":"Calgary","region":"Alberta","path":"/calgary","center":[51.0453,-114.0705],"bounds":[[50.7977,-114.3054],[51.2125,-113.8598]]},
 {"id":"milwaukee","name":"Milwaukee","region":"Wisconsin","path":"/milwaukee","center":[42.99,-87.895],"bounds":[[42.9208,-88.0677],[43.1948,-87.8671]]},
+{"id":"edmonton","name":"Edmonton","region":"Alberta","path":"/edmonton","center":[53.5422,-113.4947],"bounds":[[53.3377,-113.7143],[53.7161,-113.2861]]},
+{"id":"ottawa","name":"Ottawa","region":"Ontario","path":"/ottawa","center":[45.4112,-75.6981],"bounds":[[44.9664,-76.3433],[45.5253,-75.246]]},
 {"id":"winnipeg","name":"Winnipeg","region":"Manitoba","path":"/winnipeg","center":[49.8899,-97.1453],"bounds":[[49.7135,-97.3388],[49.9894,-96.959]]},
 {"id":"montreal","name":"Montréal","region":"Quebec","path":"/montreal","center":[45.5249,-73.5901],"bounds":[[45.4314,-73.7537],[45.7018,-73.4791]]},
 {"id":"toronto","name":"Toronto","region":"Ontario","path":"/toronto","center":[43.6588,-79.3925],"bounds":[[43.5865,-79.6393],[43.8555,-79.1219]]},
@@ -3746,7 +3754,9 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"philadelphia","name":"Philadelphia","region":"Pennsylvania","path":"/philadelphia","center":[39.9905,-75.155],"bounds":[[39.9047,-75.2553],[40.0575,-75.0395]]},
 {"id":"riverside","name":"Riverside","region":"California","path":"/riverside","center":[33.961,-117.3915],"bounds":[[33.8676,-117.5284],[34.0237,-117.2738]]},
 {"id":"boston","name":"Boston","region":"Massachusetts","path":"/boston","center":[42.355,-71.0656],"bounds":[[42.24,-71.18],[42.4,-70.99]]},
+{"id":"trois-rivieres","name":"Trois-Rivières","region":"Quebec","path":"/trois-rivieres","center":[46.3445,-72.544],"bounds":[[46.279,-72.7717],[46.4614,-72.4255]]},
 {"id":"saint-paul","name":"Saint Paul","region":"Minnesota","path":"/saint-paul","center":[44.9395,-93.146],"bounds":[[44.8858,-93.2128],[44.997,-92.9994]]},
+{"id":"sherbrooke","name":"Sherbrooke","region":"Quebec","path":"/sherbrooke","center":[45.401,-71.8924],"bounds":[[45.3002,-72.1087],[45.5241,-71.8121]]},
 {"id":"santa-ana","name":"Santa Ana","region":"California","path":"/santa-ana","center":[33.7395,-117.8605],"bounds":[[33.6922,-117.946],[33.7806,-117.829]]},
 {"id":"pittsburgh","name":"Pittsburgh","region":"Pennsylvania","path":"/pittsburgh","center":[40.462,-79.948],"bounds":[[40.3717,-80.0794],[40.4983,-79.8741]]},
 {"id":"san-diego","name":"San Diego","region":"California","path":"/san-diego","center":[32.7172,-117.16],"bounds":[[32.5438,-117.2815],[33.0529,-116.9278]]},
@@ -3908,7 +3918,7 @@ function placeFix(p,quiet){
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
     else if(!mapAt(c.latitude,c.longitude)){ showAllCities(); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
-    else toast("You're outside Sherbrooke, and this preview only covers Sherbrooke. Search a street or tap a curb.");
+    else toast("You're outside Sherbrooke, and this map only covers Sherbrooke. Search a street or tap a curb.");
     return;
   }
   if(!(acc>ACC_MAX)){  // unknown (null/0/NaN) is trusted, as before
@@ -4054,7 +4064,7 @@ function tryPendingOpen(){
   const n=nearestSeg(po.lat,po.lng);
   // A search/link cnn fallback skips the cap: big parcels' address points sit >80 m from their block.
   if(n&&(po.cnnHint||n.d<=NEAR_M))return openPending(n);
-  endPendingOpen(lastRows.length?'No swept curb within 80 m. Tap your block on the map.':"No overnight parking rule here. This preview covers Sherbrooke.");
+  endPendingOpen(lastRows.length?'No swept curb within 80 m. Tap your block on the map.':"No overnight parking rule here. This map covers Sherbrooke.");
 }
 function openPending(n){endPendingOpen();openSheet(n.group,n.side.key);}
 function endPendingOpen(msg){const po=pendingOpen; if(!po)return; pendingOpen=null; if(po.loc)locBusy(false); if(msg)toast(msg);}

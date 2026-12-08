@@ -410,10 +410,10 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   data/winnipeg/winter.json, writes it, commits and pushes to main (never forced; one rebase on a race, else an email), and
   emails the owner. A hand flip is undone on its next run: disable the workflow to hold it. Residential and extended bans are
   only emailed (their shifts need a rebuild). See docs/multi-city/calgary.md and winnipeg.md.
-  Edmonton (preview, 2026-12-08) uses the declared view for its Phase 1 parking ban (major roads and bus routes), in its own words
+  Edmonton (public since 2026-12-08) uses the declared view for its Phase 1 parking ban (major roads and bus routes), in its own words
   (city.json winter.route / routes / event: "Phase 1 road"). winter-watch.yml emails, like Calgary: the status line on its
   seasonal parking ban page and the City's Media Releases open data (r9z6-7mh8); the switch is flipped by hand.
-  Ottawa, Sherbrooke and Trois-Rivières (previews, 2026-12-08, owner pick "Edmonton now, then night bans") are per night: the
+  Ottawa, Sherbrooke and Trois-Rivières (built 2026-12-08, owner pick "Edmonton now, then night bans"; public the same day) are per night: the
   City calls each night, so city.json `winter.nightly` (`default` 'on' or 'off', `decides` the hour of the call, `zones`,
   `windows`, and the plate's sentences `call`, `none`, `why`, `lifted`, `offDays`, in French in words_fr.winter.nightly) and
   data/<id>/winter.json's `nights`: { "<date>": { state: on | lifted | pending, zones?, windows?, words?, at?, hand? } }. A night

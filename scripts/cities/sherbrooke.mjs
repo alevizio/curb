@@ -418,7 +418,7 @@ export const WORDS_FR = {
   alerts: 'Les alertes suivent l\'heure de Sherbrooke : une rue reçoit une alerte chaque nuit où la Ville maintient l\'interdiction de stationner de nuit, après son avis de 16 h.',
   rule: 'Du 15 novembre au 31 mars, le stationnement de nuit dans les rues est interdit de minuit à 7 h. La Ville peut lever l\'interdiction pour une nuit : l\'avis est publié sur son site au plus tard à 16 h.',
   afterpass: 'Un constat d\'au moins 130 $, et le véhicule peut être remorqué. Sans avis de levée, ne vous stationnez pas dans la rue la nuit. La levée ne vaut pas là où la signalisation interdit le stationnement.',
-  dataNotes: 'Les rues viennent des données ouvertes Segments de rue de la Ville (CC BY 4.0) : les deux côtés de chaque chemin public, sans les autoroutes, les bretelles, les entrées et les chemins privés. Quelques rues du centre-ville où le règlement permet le stationnement de nuit sont montrées avec l\'interdiction. La signalisation sur place a toujours raison.',
+  dataNotes: 'Les rues viennent des données ouvertes Segments de rue de la Ville (CC BY 4.0) : les deux côtés de chaque chemin public, sans les autoroutes, les bretelles, les entrées et les chemins privés. Quelques rues du centre-ville où le règlement permet le stationnement de nuit sont montrées avec l\'interdiction.',
   winter: { name: 'Interdiction de stationner de nuit', ends: 'l\'interdiction', while: 'l\'interdiction de stationner de nuit est en vigueur', nightly: NIGHTLY_FR },
 };
 export const WORDS = {
@@ -427,7 +427,7 @@ export const WORDS = {
   alerts: 'Alerts run on Sherbrooke time: a street gets one alert each night the City keeps the overnight parking ban, after its 4 PM notice.',
   rule: 'From November 15 to March 31, no overnight parking on the street from midnight to 7 AM. The City can lift the ban for a night: it posts the notice on its site by 4 PM.',
   afterpass: 'A ticket of at least $130, and the car can be towed. Without a notice lifting the ban, don\'t park on the street overnight. A lifted ban doesn\'t apply where signs forbid parking.',
-  dataNotes: 'Streets come from the City\'s Segments de rue open data (CC BY 4.0): both sides of every public street, leaving out highways, ramps, entrances and private roads. A few downtown streets where the bylaw allows overnight parking are shown with the ban. The posted sign always wins.',
+  dataNotes: 'Streets come from the City\'s Segments de rue open data (CC BY 4.0): both sides of every public street, leaving out highways, ramps, entrances and private roads. A few downtown streets where the bylaw allows overnight parking are shown with the ban.',
 };
 
 // ---------- inputs ----------------------------------------------------------------------------------------------------------

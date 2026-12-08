@@ -3,8 +3,7 @@
 Built 2026-12-08 by [city-build.md](city-build.md), on Calgary's declared snow route model ([calgary.md](calgary.md)). Build:
 `node scripts/cities/edmonton.mjs [--refresh]` (inputs cached in `private/cache/edmonton/`, about 90 MB), tests: `npx vitest run
 scripts/cities/edmonton.test.mjs`. Output: `data/edmonton/segments.json` (4.7 MB, 0.57 MB gzipped), `city.json`, `report.json`, and
-`winter.json` (the switch, written once as `waiting`, then only by `scripts/cities/winter.mjs`). A preview: not in
-`scripts/cities/public.mjs`. Every number below is in `report.json`.
+`winter.json` (the switch, written once as `waiting`, then only by `scripts/cities/winter.mjs`). Public since 2026-12-08 (`scripts/cities/public.mjs`; owner: "All four now"). Every number below is in `report.json`.
 
 ## Short version
 
@@ -203,7 +202,7 @@ blocks.
 Before October 15 each year: the dates are listed for one season (city.json `winter.from` to `winter.to`;
 scripts/cities/winter.test.mjs fails in time). Set `BAN` in `edmonton.mjs`, run the build, then configs.mjs, basemap-city.mjs
 edmonton, city-page.mjs edmonton, og-city.mjs edmonton and check-city.mjs edmonton. Until configs.mjs and city-page.mjs run,
-`scripts/cities/launch.test.mjs` fails its two preview checks for edmonton.
+`scripts/cities/launch.test.mjs` fails its two checks for edmonton.
 
 ## Gaps
 

@@ -1,7 +1,7 @@
 {
-  "name": "CURB Sherbrooke (preview)",
+  "name": "CURB Sherbrooke",
   "short_name": "CURB Sherbro",
-  "description": "Sherbrooke overnight parking, block by block. A preview on the City's open data.",
+  "description": "Sherbrooke overnight parking, block by block, from the City's open data.",
   "start_url": "/sherbrooke",
   "scope": "/",
   "display": "standalone",
