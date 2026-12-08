@@ -656,6 +656,10 @@
       "destination": "/culver-city/n/:slug.html"
     },
     {
+      "source": "/edmonton",
+      "destination": "/edmonton.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

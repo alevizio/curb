@@ -29,6 +29,11 @@
     "maxzoom": 13,
     "bytes": 7918146
   },
+  "edmonton": {
+    "build": "20261208",
+    "maxzoom": 13,
+    "bytes": 8323424
+  },
   "everett": {
     "build": "20261130",
     "maxzoom": 13,

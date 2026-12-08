@@ -210,6 +210,8 @@ try {
   // a declared rule (city.json winter.declared: Toronto's snow routes, both sides at all hours while the City's declaration
   // lasts): as the switch says today, then on a declared day
   if (city.winter && city.winter.declared) {
+    // the city's own word for its streets (city.json winter.route / routes: Edmonton's Phase 1 roads), else snow routes
+    const route = city.winter.route || 'snow route', routes = city.winter.routes || 'snow routes';
     const sw = JSON.parse(readFileSync(new URL(`../data/${ID}/winter.json`, import.meta.url), 'utf8'));
     const declaredPage = async (clock, status, own) => {
       const w = await b.newPage();
@@ -245,9 +247,9 @@ try {
       const { w, q } = await declaredPage();
       const dash = await w.evaluate(() => getCSS('--winter-dash')), colors = await sideColors(w, q);
       check(/not declared|paused|from|not in season/i.test(await plate(w)) && colors.length === 2 && colors.every((x) => x === dash),
-        `declared rule (${sw.state}): the plate says none is declared, and both sides of a snow route are dashed (${(await plate(w)).slice(0, 60)})`);
+        `declared rule (${sw.state}): the plate says none is declared, and both sides of a ${route} are dashed (${(await plate(w)).slice(0, 60)})`);
       const s1 = await sheetOf(w, q);
-      check(/Snow route/i.test(s1.text) && s1.alert && !s1.cal && s1.spot && s1.spot.declared >= 1,
+      check(s1.text.toLowerCase().includes(route.toLowerCase()) && s1.alert && !s1.cal && s1.spot && s1.spot.declared >= 1,
         `declared rule (${sw.state}): the sheet says so, alerts can be on, no calendar (${s1.text.slice(0, 70)})`);
       await w.close();
     }
@@ -255,8 +257,8 @@ try {
     const y = city.winter.from.slice(0, 4), clock = Date.parse(`${y}-12-01T21:00:00Z`);
     const { w, q } = await declaredPage(clock, { state: 'on', from: `${y}-12-01`, at: `${y}-12-01T20:00:00Z`, reason: `${city.name} declared a Major Snowstorm Condition.` });
     const red = await w.evaluate(() => getCSS('--red')), colors = await sideColors(w, q);
-    check(/No parking on snow routes/i.test(await plate(w)) && colors.length === 2 && colors.every((x) => x === red),
-      `declared rule on: the plate says no parking on snow routes and both sides are red (${(await plate(w)).slice(0, 60)})`);
+    check((await plate(w)).toLowerCase().includes(`no parking on ${routes}`.toLowerCase()) && colors.length === 2 && colors.every((x) => x === red),
+      `declared rule on: the plate says no parking on ${routes} and both sides are red (${(await plate(w)).slice(0, 60)})`);
     const s2 = await sheetOf(w, q);
     check(/No parking/i.test(s2.text) && /until the City ends/i.test(s2.text) && s2.alert && !s2.cal && s2.spot && Date.parse(s2.spot.next) > clock,
       `declared rule on: the sheet says no parking until the City ends it, and alerts arm the next day (${s2.text.slice(0, 70)})`);

@@ -1,0 +1,134 @@
+{
+ "id": "edmonton",
+ "name": "Edmonton",
+ "region": "Alberta",
+ "tz": "America/Edmonton",
+ "center": [
+  53.5422,
+  -113.4947
+ ],
+ "zoom": 14,
+ "bounds": [
+  [
+   53.3377,
+   -113.7143
+  ],
+  [
+   53.7161,
+   -113.2861
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-02-16": "Alberta Family Day",
+  "2026-04-03": "Good Friday",
+  "2026-05-18": "Victoria Day",
+  "2026-07-01": "Canada Day",
+  "2026-09-07": "Labour Day",
+  "2026-10-12": "Thanksgiving Day",
+  "2026-11-11": "Remembrance Day",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-02-15": "Alberta Family Day",
+  "2027-03-26": "Good Friday",
+  "2027-05-24": "Victoria Day",
+  "2027-07-01": "Canada Day",
+  "2027-09-06": "Labour Day",
+  "2027-10-11": "Thanksgiving Day",
+  "2027-11-11": "Remembrance Day",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.alberta.ca/alberta-general-holidays",
+ "holidayRule": "all",
+ "fine": "$250",
+ "tow": "sometimes",
+ "fineSource": "https://www.edmonton.ca/sites/default/files/public-files/documents/snic-parking-bans-mailout-english.pdf",
+ "agency": "City of Edmonton Parks and Roads Services",
+ "scheduleUrl": "https://www.edmonton.ca/transportation/on_your_streets/seasonal-parking-ban",
+ "portal": "https://data.edmonton.ca/",
+ "credit": "Contains information licensed under the Open Government Licence - City of Edmonton.",
+ "creditUrl": "https://data.edmonton.ca/stories/s/City-of-Edmonton-Open-Data-Terms-of-Use/msh8-if28/",
+ "winter": {
+  "from": "2026-10-15",
+  "to": "2027-04-15",
+  "start": 0,
+  "end": 24,
+  "declared": true,
+  "name": "Phase 1 Parking Ban",
+  "ends": "the Phase 1 parking ban",
+  "while": "a Phase 1 parking ban is on",
+  "route": "Phase 1 road",
+  "routes": "Phase 1 roads",
+  "event": "Phase 1 parking ban"
+ },
+ "words": {
+  "what": "parking ban",
+  "tagline": "major roads and bus routes and their Phase 1 parking bans",
+  "alerts": "Alerts run on Edmonton time: a Phase 1 road gets one alert when the City declares a Phase 1 parking ban.",
+  "rule": "No parking at any hour on arterial and collector roads, bus routes and roads in business improvement areas while the City declares a Phase 1 parking ban, until it ends. The City gives at least 8 hours' notice.",
+  "afterpass": "During a ban: a $250 ticket, and the car can be towed. Phase 1 roads have white \"Seasonal No Parking\" signs. Residential roads close in a Phase 2 ban, which this map does not show.",
+  "dataNotes": "Phase 1 roads are the City's priority 1 and 2 snow clearing routes, from its Snow and Ice Clearing Route Status open data, placed on its Road Network. The City publishes no list of the roads that carry Seasonal No Parking signs. Both sides close during a ban."
+ },
+ "sources": [
+  {
+   "name": "Snow and Ice Clearing Route Status (priority 1 and 2 routes: the Phase 1 roads)",
+   "url": "https://data.edmonton.ca/d/8pdx-hfxi",
+   "license": "Open Government Licence - City of Edmonton",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Road Network",
+   "url": "https://data.edmonton.ca/d/9j8t-zm52",
+   "license": "Open Government Licence - City of Edmonton",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Parcel Addresses (the odd side check)",
+   "url": "https://data.edmonton.ca/d/ut27-nrpn",
+   "license": "Open Government Licence - City of Edmonton",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "City of Edmonton - Neighbourhoods",
+   "url": "https://data.edmonton.ca/d/65fr-66s6",
+   "license": "Open Government Licence - City of Edmonton",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "ETS GTFS Route Shapes and Routes, Business Improvement Areas (cross checks in report.json)",
+   "url": "https://data.edmonton.ca/d/7f8n-igfx",
+   "license": "Open Government Licence - City of Edmonton",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Media Releases (the parking ban releases: cross check in report.json)",
+   "url": "https://data.edmonton.ca/d/r9z6-7mh8",
+   "license": "Open Government Licence - City of Edmonton",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Parking Tickets Issued, \"SEASONAL PARKING BAN\" by day (cross check in report.json)",
+   "url": "https://data.edmonton.ca/d/xb8m-zs67",
+   "license": "Open Government Licence - City of Edmonton",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Seasonal parking ban (the rule, the status line)",
+   "url": "https://www.edmonton.ca/transportation/on_your_streets/seasonal-parking-ban",
+   "license": "City page",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Snow and Ice Control Procedure C409L (Phase 1 roads, 8 hours' notice)",
+   "url": "https://www.edmonton.ca/sites/default/files/public-files/documents/procedure-c409l.pdf",
+   "license": "City page",
+   "fetched": "2026-12-08"
+  },
+  {
+   "name": "Welcome to Winter in Edmonton mailout (\"may be ticketed $250 or towed\")",
+   "url": "https://www.edmonton.ca/sites/default/files/public-files/documents/snic-parking-bans-mailout-english.pdf",
+   "license": "City page",
+   "fetched": "2026-12-08"
+  }
+ ]
+}

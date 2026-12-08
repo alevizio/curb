@@ -1,0 +1,1015 @@
+{
+ "generated": "2026-12-08T15:42:12.851Z",
+ "phase1": {
+  "rule": "Major Roadways (Phase 1) parking ban (Traffic Bylaw 5590, s. 36, \"SEASONAL PARKING BAN\" in the tickets): when the City declares one, at least 8 hours ahead, no parking at any hour on arterial roads, collector roads, bus routes and roads within business improvement areas, marked with white \"Seasonal No Parking\" signs, until the City ends it (about three to five days). Both sides. $250 and/or tow. Switch: data/edmonton/winter.json.",
+  "season": "2026-10-15 to 2027-04-15 (the dates a ban can switch on; 2 lists, 92 and 91 dates)",
+  "input": {
+   "rows": 2240,
+   "phase1Lines": 3271,
+   "otherPriorityRows": 443,
+   "kmPriority1": 383.7,
+   "kmPriority2": 1666.2
+  },
+  "howPlaced": "Four parts, from what the City names (\"arterial roads, collector roads, bus routes and roads within business improvement areas\"). (1) Priority 1 and 2 snow clearing routes: a Road Network segment is on one when 50% or more of its length lies within 8 m of a priority 1 or 2 line running the same way (within 25 degrees), sampled every 5 m; where another road lies more than a metre closer, that stretch is the other road's. (2) Every other arterial and collector in the Road Network's classes. (3) Bus routes: the ETS bus shapes placed the same way, within 12 m. (4) Every other City street whose middle lies in a Business Improvement Area. City streets only (not the Province's, the counties' or private roads), no ramps, turn cutoffs, collector-distributor lanes, transit centre loops or parking lot roads. Segments of the same street are then joined where only alleys meet them: a block runs between cross streets, its id the first segment's centerlineid.",
+  "segments": 15165,
+  "blocks": 14820,
+  "blockSides": 29640,
+  "segmentsBySource": {
+   "priority1": 1409,
+   "priority2": 12371,
+   "arterialOrCollectorOnly": 886,
+   "busRouteOnly": 86,
+   "biaOnly": 413
+  },
+  "blocksBySource": {
+   "priority1": 1353,
+   "priority2": 12148,
+   "arterialOrCollectorOnly": 829,
+   "busRouteOnly": 86,
+   "biaOnly": 404
+  },
+  "blocksByClass": {
+   "Local-Industrial (Adjoining lots zoned > 50% Industrial)": 238,
+   "Collector-Residential": 6799,
+   "Arterial-Class D (Non-Truck Route, Low speeds)": 2603,
+   "Collector-Industrial (Adjoining lots zoned > 50% Industrial)": 544,
+   "Local-Residential": 648,
+   "Local-Commercial (Adjoining lots zoned > 50% Commercial)": 119,
+   "Arterial-Class C (Truck Route, Low speeds)": 3315,
+   "Arterial-Class A (Primary Highway, Truck Route)": 374,
+   "Arterial-Class B (Non-Primary Highway, Truck Route)": 116,
+   "Collector-Commercial (Adjoining lots zoned > 50% Commercial)": 9,
+   "Local-ParkWay": 33,
+   "Local-Residential (Enhanced)": 5,
+   "Local-Private": 11,
+   "Alley-Residential": 4,
+   "Alley-Commercial": 2
+  },
+  "routeLengthOnBlocks": {
+   "priority1": 100,
+   "priority2": 99.9,
+   "note": "Of the routes' own length, how much lies along a placed segment (before leaving out ramps and roads that are not the City's)."
+  },
+  "gapsOver30m": {
+   "count": 10,
+   "km": 2.2,
+   "largest": [
+    {
+     "priority": 2,
+     "route": "2sw 024 - 28",
+     "metres": 635,
+     "at": [
+      -113.627061,
+      53.410353
+     ]
+    },
+    {
+     "priority": 2,
+     "route": "2sw 005 - 06",
+     "metres": 516,
+     "at": [
+      -113.540934,
+      53.416757
+     ]
+    },
+    {
+     "priority": 2,
+     "route": "5se 005 - 06",
+     "metres": 221,
+     "at": [
+      -113.494097,
+      53.395722
+     ]
+    },
+    {
+     "priority": 2,
+     "route": "5se 005 - 06",
+     "metres": 220,
+     "at": [
+      -113.494086,
+      53.39596
+     ]
+    },
+    {
+     "priority": 2,
+     "route": "2sw 015 - 40",
+     "metres": 186,
+     "at": [
+      -113.496243,
+      53.517559
+     ]
+    },
+    {
+     "priority": 2,
+     "route": "4ne 007 - 04",
+     "metres": 173,
+     "at": [
+      -113.434147,
+      53.653013
+     ]
+    },
+    {
+     "priority": 2,
+     "route": "1ce 007 - 06",
+     "metres": 88,
+     "at": [
+      -113.504773,
+      53.54175
+     ]
+    },
+    {
+     "priority": 2,
+     "route": "4ne 009 - 03",
+     "metres": 86,
+     "at": [
+      -113.406298,
+      53.628659
+     ]
+    },
+    {
+     "priority": 2,
+     "route": "4ne 015 - 03",
+     "metres": 75,
+     "at": [
+      -113.479146,
+      53.616691
+     ]
+    },
+    {
+     "priority": 2,
+     "route": "4ne 007 - 04",
+     "metres": 46,
+     "at": [
+      -113.433964,
+      53.652985
+     ]
+    }
+   ]
+  },
+  "partlyAlongNotPlaced": {
+   "count": 95,
+   "examples": [
+    {
+     "id": "RD-1319548",
+     "name": "66 St SB NW",
+     "frac": 0.4,
+     "metres": 185
+    },
+    {
+     "id": "RD-1322347",
+     "name": "Ellerslie Rd SW",
+     "frac": 0.4,
+     "metres": 108
+    },
+    {
+     "id": "RD-1411687",
+     "name": "Yellowhead Trl WB NW",
+     "frac": 0.35,
+     "metres": 108
+    },
+    {
+     "id": "RD-1321941",
+     "name": "167 Ave WB NW",
+     "frac": 0.49,
+     "metres": 95
+    },
+    {
+     "id": "RD-1326360",
+     "name": "Yellowhead Trl EB NW",
+     "frac": 0.27,
+     "metres": 90
+    },
+    {
+     "id": "RD-1312591",
+     "name": "Yellowhead Trl EB NW",
+     "frac": 0.11,
+     "metres": 75
+    },
+    {
+     "id": "RD-1313466",
+     "name": "163 St NW",
+     "frac": 0.37,
+     "metres": 75
+    },
+    {
+     "id": "RD-1310695",
+     "name": "163 St NW",
+     "frac": 0.18,
+     "metres": 73
+    },
+    {
+     "id": "RD-1296203",
+     "name": "Whitemud Dr WB NW",
+     "frac": 0.28,
+     "metres": 69
+    },
+    {
+     "id": "RD-1310766",
+     "name": "Yellowhead Trl WB NW",
+     "frac": 0.09,
+     "metres": 64
+    },
+    {
+     "id": "RD-1319209",
+     "name": "66 St NB NW",
+     "frac": 0.18,
+     "metres": 62
+    },
+    {
+     "id": "RD-1296953",
+     "name": "Groat Rd NB NW",
+     "frac": 0.28,
+     "metres": 58
+    },
+    {
+     "id": "RD-1411684",
+     "name": "Yellowhead Trl EB NW",
+     "frac": 0.15,
+     "metres": 52
+    },
+    {
+     "id": "RD-1312249",
+     "name": "Yellowhead Trl WB NW",
+     "frac": 0.4,
+     "metres": 49
+    },
+    {
+     "id": "RD-1310584",
+     "name": "Sherwood Park Fwy EB NW",
+     "frac": 0.37,
+     "metres": 46
+    }
+   ]
+  },
+  "leftOut": {
+   "noLine": 0,
+   "notCity": {
+    "Private Organization": 80,
+    "Province of Alberta": 282,
+    "Strathcona County": 52,
+    "St. Albert": 9,
+    "Town of Beaumont": 2
+   },
+   "rampsAndCutoffs": 575,
+   "transitCentresAndLots": 98,
+   "unnamed": 0
+  }
+ },
+ "houseNumbers": {
+  "blocksWithNumbers": 8818,
+  "oddSideKnown": 6923,
+  "addressCheck": {
+   "addressPointsChecked": 40221,
+   "onTheSideTheRangesSay": 39935,
+   "pct": 99.3
+  },
+  "note": "House numbers and the odd side come from the Road Network's left and right address ranges. addressCheck: parcel address points of the block's street within 50 m and beside it, on the side the ranges say (by their number's parity). A ban closes both sides, so the odd side only helps the address search."
+ },
+ "snicTableCheck": {
+  "tableRows": 48075,
+  "centrelinesInTable": 47449,
+  "phase1InTable": 13950,
+  "placedPriority1or2": 13780,
+  "bothSay": 13443,
+  "tableOnly": 1,
+  "tableOnlyKm": 0.2,
+  "placedOnly": 337,
+  "placedOnlyKm": 10.8,
+  "placedOnlyInTable": {
+   "not in table": 290,
+   "table 4": 43,
+   "table 3": 4
+  },
+  "arterialOrCollectorOnlyInTable": {
+   "table 3": 272,
+   "not in table": 327,
+   "table 4": 286,
+   "table 1": 1
+  },
+  "busOnlyInTable": {
+   "not in table": 8,
+   "table 4": 76,
+   "table 3": 2
+  },
+  "biaOnlyInTable": {
+   "table 4": 366,
+   "not in table": 47
+  },
+  "tableOnlyExamples": [
+   {
+    "id": "RD-1321941",
+    "street": "167 Ave WB NW",
+    "class": "Arterial-Class C (Truck Route, Low speeds)",
+    "tablePriority": 1
+   }
+  ],
+  "placedOnlyExamples": [
+   {
+    "id": "RD-1291667",
+    "street": "63 Ave NW",
+    "class": "Collector-Residential",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1298717",
+    "street": "50 St NB NW",
+    "class": "Arterial-Class C (Truck Route, Low speeds)",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1300487",
+    "street": "62 St SW",
+    "class": "Collector-Residential",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1301382",
+    "street": "Charlesworth Dr SW",
+    "class": "Collector-Residential",
+    "tablePriority": 4
+   },
+   {
+    "id": "RD-1296097",
+    "street": "103 St NW",
+    "class": "Collector-Residential",
+    "tablePriority": 4
+   },
+   {
+    "id": "RD-1297799",
+    "street": "122 Ave NW",
+    "class": "Local-Residential",
+    "tablePriority": 4
+   },
+   {
+    "id": "RD-1306215",
+    "street": "105 Ave NW",
+    "class": "Collector-Residential",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1307079",
+    "street": "127 Ave NW",
+    "class": "Collector-Residential",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1307383",
+    "street": "Blackburn Dr E SW",
+    "class": "Local-Residential",
+    "tablePriority": 4
+   },
+   {
+    "id": "RD-1312142",
+    "street": "Saskatchewan Dr NW",
+    "class": "Arterial-Class D (Non-Truck Route, Low speeds)",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1312940",
+    "street": "Gateway Blvd NW",
+    "class": "Arterial-Class C (Truck Route, Low speeds)",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1313036",
+    "street": "108 Ave NW",
+    "class": "Arterial-Class C (Truck Route, Low speeds)",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1313116",
+    "street": "Stony Plain Rd WB NW",
+    "class": "Arterial-Class B (Non-Primary Highway, Truck Route)",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1314038",
+    "street": "167 St NW",
+    "class": "Collector-Residential",
+    "tablePriority": null
+   },
+   {
+    "id": "RD-1314320",
+    "street": "23 St NW",
+    "class": "Collector-Residential",
+    "tablePriority": null
+   }
+  ],
+  "note": "The snow clearing map's own table (V_SNIC_ROUTES, layer 2 of the service the map reads, 2026-12-08) names each route segment's centrelines. Its priority 0 is the public priority 1 and its 1 and 2 the public priority 2. bothSay: segments placed by geometry on a priority 1 or 2 line that the table also puts there. Read for this check only; nothing from it is in segments.json."
+ },
+ "busRouteCheck": {
+  "busShapes": 753,
+  "kmOnCityStreets": 6310,
+  "alongPriority1or2Pct": 98.9,
+  "alongPhase1Pct": 100,
+  "busOnlySegments": 86,
+  "offPriority1or2ByStreet": [
+   {
+    "street": "65 Ave NW",
+    "km": 5.8
+   },
+   {
+    "street": "Belgravia Rd NW",
+    "km": 4.7
+   },
+   {
+    "street": "95 Ave EB NW",
+    "km": 3.5
+   },
+   {
+    "street": "17 St NB NW",
+    "km": 3.4
+   },
+   {
+    "street": "83 St NB NW",
+    "km": 3.4
+   },
+   {
+    "street": "83 St SB NW",
+    "km": 3.3
+   },
+   {
+    "street": "68 Ave NW",
+    "km": 2.6
+   },
+   {
+    "street": "95 Ave WB NW",
+    "km": 2.5
+   },
+   {
+    "street": "Windermere Rd NW",
+    "km": 2.1
+   },
+   {
+    "street": "115 St NW",
+    "km": 2.1
+   },
+   {
+    "street": "Yellowhead Trl EB NW",
+    "km": 2
+   },
+   {
+    "street": "116 St NW",
+    "km": 2
+   },
+   {
+    "street": "107 St NW",
+    "km": 1.9
+   },
+   {
+    "street": "Edmonton Waste Management Centre NE",
+    "km": 1.7
+   },
+   {
+    "street": "107 St SB NW",
+    "km": 1.6
+   },
+   {
+    "street": "Campbell Rd SB NW",
+    "km": 1.6
+   },
+   {
+    "street": "Campbell Rd NB NW",
+    "km": 1.5
+   },
+   {
+    "street": "Heritage Valley Trl NB SW",
+    "km": 1.5
+   },
+   {
+    "street": "James Mowatt Trl SB SW",
+    "km": 1.4
+   },
+   {
+    "street": "175 St NW",
+    "km": 1
+   },
+   {
+    "street": "Sherwood Park Fwy EB NW",
+    "km": 0.9
+   },
+   {
+    "street": "85 St NW",
+    "km": 0.9
+   },
+   {
+    "street": "Alberta Hospital 2 Rd NW",
+    "km": 0.8
+   },
+   {
+    "street": "Callingwood Rd EB NW",
+    "km": 0.8
+   },
+   {
+    "street": "23 Ave EB NW",
+    "km": 0.8
+   }
+  ],
+  "note": "Every distinct ETS bus shape (route_type 3), sampled every 5 m where it runs along a City street (within 12 m, the same way): how much of it runs along a priority 1 or 2 block, and along any block on the map once the bus routes are added. By shape length (a street served by several patterns counts once each), not street length. Transit centre loops and parking lot roads are left out of the map."
+ },
+ "businessImprovementAreas": {
+  "note": "City road segments (no ramps) whose middle is inside each BIA: how many are Phase 1 here, and the streets that are not, with their segment counts. The policy says \"roadways within business districts\".",
+  "Kingsway": {
+   "segments": 307,
+   "priority1or2": 187,
+   "arterialOrCollectorOnly": 6,
+   "busOnly": 3,
+   "biaOnly": 111,
+   "biaOnlyStreets": [
+    "109 St NW (8)",
+    "120 St NW (7)",
+    "Alpha Blvd NW (7)",
+    "Cedric Mah Rd NW (5)",
+    "120 Ave NW (4)",
+    "114 Ave NW (4)",
+    "Bush Pilot Rd NW (4)",
+    "Flight Line Rd NW (4)"
+   ]
+  },
+  "Beverly": {
+   "segments": 30,
+   "priority1or2": 25,
+   "arterialOrCollectorOnly": 0,
+   "busOnly": 0,
+   "biaOnly": 5,
+   "biaOnlyStreets": [
+    "35 St NW (1)",
+    "46 St NW (1)",
+    "36 St NW (1)",
+    "40 St NW (1)",
+    "48 St NW (1)"
+   ]
+  },
+  "French Quarter": {
+   "segments": 74,
+   "priority1or2": 47,
+   "arterialOrCollectorOnly": 3,
+   "busOnly": 3,
+   "biaOnly": 21,
+   "biaOnlyStreets": [
+    "82 Ave NW (5)",
+    "86 Ave NW (3)",
+    "93 St NW (2)",
+    "88 Ave NW (2)",
+    "87 St NW (2)",
+    "96 St NW (1)",
+    "95a St NW (1)",
+    "85 Ave NW (1)"
+   ]
+  },
+  "North Edge": {
+   "segments": 95,
+   "priority1or2": 65,
+   "arterialOrCollectorOnly": 0,
+   "busOnly": 0,
+   "biaOnly": 30,
+   "biaOnlyStreets": [
+    "105 Ave NW (3)",
+    "115 St NW (3)",
+    "114 St NW (3)",
+    "112 St NW (3)",
+    "108 St NW (3)",
+    "107 St NW (2)",
+    "113 St NW (2)",
+    "110 St NW (2)"
+   ]
+  },
+  "124 Street and Area": {
+   "segments": 63,
+   "priority1or2": 47,
+   "arterialOrCollectorOnly": 0,
+   "busOnly": 0,
+   "biaOnly": 16,
+   "biaOnlyStreets": [
+    "123 St NW (2)",
+    "122 St NW (2)",
+    "108 Ave NW (2)",
+    "Jasper Ave NW (2)",
+    "104 Ave NW (2)",
+    "105 Ave NW (1)",
+    "103 Ave NW (1)",
+    "109 Ave NW (1)"
+   ]
+  },
+  "Northwest Industrial": {
+   "segments": 124,
+   "priority1or2": 95,
+   "arterialOrCollectorOnly": 1,
+   "busOnly": 0,
+   "biaOnly": 28,
+   "biaOnlyStreets": [
+    "109 Ave NW (5)",
+    "116 Ave NW (4)",
+    "174 St NW (3)",
+    "180 St NW (2)",
+    "175 St NW (2)",
+    "170 St NW (2)",
+    "177 St NW (2)",
+    "109a Ave NW (1)"
+   ]
+  },
+  "Chinatown and Area": {
+   "segments": 68,
+   "priority1or2": 42,
+   "arterialOrCollectorOnly": 0,
+   "busOnly": 1,
+   "biaOnly": 25,
+   "biaOnlyStreets": [
+    "99 St NW (5)",
+    "98 St NW (4)",
+    "108 Ave NW (3)",
+    "105a Ave NW (2)",
+    "109a Ave NW (2)",
+    "110a Ave NW (2)",
+    "107 Ave NW (2)",
+    "100 St NW (2)"
+   ]
+  },
+  "Stony Plain Road and Area": {
+   "segments": 181,
+   "priority1or2": 134,
+   "arterialOrCollectorOnly": 3,
+   "busOnly": 3,
+   "biaOnly": 41,
+   "biaOnlyStreets": [
+    "102 Ave NW (5)",
+    "162 St NW (3)",
+    "103a Ave NW (3)",
+    "Stony Plain Rd NW (3)",
+    "151 St NW (3)",
+    "155 St NW (2)",
+    "153 St NW (2)",
+    "152 St NW (2)"
+   ]
+  },
+  "Old Strathcona": {
+   "segments": 102,
+   "priority1or2": 76,
+   "arterialOrCollectorOnly": 2,
+   "busOnly": 0,
+   "biaOnly": 24,
+   "biaOnlyStreets": [
+    "102 St NW (4)",
+    "101 St NW (4)",
+    "81 Ave NW (3)",
+    "107 St NW (2)",
+    "77 Ave NW (2)",
+    "108 St NW (2)",
+    "80 Ave NW (2)",
+    "79 Ave NW (1)"
+   ]
+  },
+  "The Crossroads": {
+   "segments": 97,
+   "priority1or2": 68,
+   "arterialOrCollectorOnly": 2,
+   "busOnly": 1,
+   "biaOnly": 26,
+   "biaOnlyStreets": [
+    "Groat Rd NW (6)",
+    "116 Ave NW (5)",
+    "118 Ave NW (2)",
+    "117 Ave NW (2)",
+    "112 Ave NW (2)",
+    "129 St NW (2)",
+    "114 Ave NW (1)",
+    "St Albert Trl NW (1)"
+   ]
+  },
+  "Downtown": {
+   "segments": 314,
+   "priority1or2": 255,
+   "arterialOrCollectorOnly": 19,
+   "busOnly": 0,
+   "biaOnly": 40,
+   "biaOnlyStreets": [
+    "Grierson Hill Pkwy (11)",
+    "Louise Mckinney Riverfront Pkwy NW (9)",
+    "104 Ave NW (4)",
+    "105 Ave NW (2)",
+    "101a Ave NW (1)",
+    "100a St NW (1)",
+    "Shoctor Aly NW (1)",
+    "104 St NW (1)"
+   ]
+  },
+  "Fort Road and Area": {
+   "segments": 101,
+   "priority1or2": 69,
+   "arterialOrCollectorOnly": 3,
+   "busOnly": 0,
+   "biaOnly": 29,
+   "biaOnlyStreets": [
+    "131 Ave NW (3)",
+    "Belvedere Way NW (3)",
+    "Belvedere Gt NB NW (2)",
+    "134a Ave NW (2)",
+    "Belvedere Gt SB NW (2)",
+    "54 St NW (2)",
+    "136 Ave NW (2)",
+    "125 Ave NW (2)"
+   ]
+  },
+  "Alberta Avenue": {
+   "segments": 86,
+   "priority1or2": 69,
+   "arterialOrCollectorOnly": 0,
+   "busOnly": 0,
+   "biaOnly": 17,
+   "biaOnlyStreets": [
+    "113 Ave NW (4)",
+    "117 Ave NW (3)",
+    "114 Ave NW (2)",
+    "102 St NW (2)",
+    "89 St NW (1)",
+    "78 St NW (1)",
+    "116 Ave NW (1)",
+    "103 St NW (1)"
+   ]
+  }
+ },
+ "tickets": {
+  "note": "Parking Tickets Issued, \"SEASONAL PARKING BAN\" (Traffic Bylaw s. 36), by issue date (no time, no place). Tickets dated July to March are matched to the ban windows the City's own news releases announce (Media Releases, r9z6-7mh8, headlines since October 2018: each start paired with the next end of the same phase); April to June tickets are the spring sweep's.",
+  "bans": [
+   {
+    "phase": 1,
+    "from": "2018-12-03",
+    "to": "2018-12-07",
+    "fromTime": "01:00",
+    "toTime": null,
+    "assumed": true
+   },
+   {
+    "phase": 1,
+    "from": "2019-11-10",
+    "to": "2019-11-13",
+    "fromTime": null,
+    "toTime": "15:00"
+   },
+   {
+    "phase": 1,
+    "from": "2020-01-08",
+    "to": "2020-01-11",
+    "fromTime": null,
+    "toTime": null
+   },
+   {
+    "phase": 1,
+    "from": "2020-01-22",
+    "to": "2020-01-24",
+    "fromTime": null,
+    "toTime": "16:00"
+   },
+   {
+    "phase": 1,
+    "from": "2021-11-16",
+    "to": "2021-11-20",
+    "fromTime": null,
+    "toTime": "19:00"
+   },
+   {
+    "phase": 2,
+    "from": "2021-11-30",
+    "to": "2021-12-13",
+    "fromTime": null,
+    "toTime": null,
+    "assumed": true
+   },
+   {
+    "phase": 1,
+    "from": "2021-12-14",
+    "to": "2021-12-18",
+    "fromTime": null,
+    "toTime": null,
+    "assumed": true
+   },
+   {
+    "phase": 2,
+    "from": "2021-12-20",
+    "to": "2022-02-04",
+    "fromTime": "07:00",
+    "toTime": null
+   },
+   {
+    "phase": 1,
+    "from": "2022-03-04",
+    "to": "2022-03-07",
+    "fromTime": null,
+    "toTime": null
+   },
+   {
+    "phase": 1,
+    "from": "2022-11-08",
+    "to": "2022-11-11",
+    "fromTime": "19:00",
+    "toTime": "08:00"
+   },
+   {
+    "phase": 1,
+    "from": "2022-12-19",
+    "to": "2022-12-23",
+    "fromTime": "23:00",
+    "toTime": "19:00"
+   },
+   {
+    "phase": 2,
+    "from": "2023-01-24",
+    "to": "2023-02-07",
+    "fromTime": "19:00",
+    "toTime": "19:00"
+   },
+   {
+    "phase": 1,
+    "from": "2024-01-23",
+    "to": "2024-01-26",
+    "fromTime": null,
+    "toTime": "19:00"
+   },
+   {
+    "phase": 1,
+    "from": "2024-02-26",
+    "to": "2024-03-02",
+    "fromTime": "19:00",
+    "toTime": "07:00"
+   },
+   {
+    "phase": 1,
+    "from": "2024-11-24",
+    "to": "2024-11-28",
+    "fromTime": "19:00",
+    "toTime": "07:00"
+   },
+   {
+    "phase": 1,
+    "from": "2024-12-19",
+    "to": "2024-12-23",
+    "fromTime": "07:00",
+    "toTime": "17:00"
+   },
+   {
+    "phase": 2,
+    "from": "2025-01-07",
+    "to": "2025-01-24",
+    "fromTime": "07:00",
+    "toTime": "19:00"
+   },
+   {
+    "phase": 1,
+    "from": "2025-02-02",
+    "to": "2025-02-07",
+    "fromTime": "19:00",
+    "toTime": "07:00"
+   },
+   {
+    "phase": 1,
+    "from": "2025-12-17",
+    "to": "2025-12-22",
+    "fromTime": "19:00",
+    "toTime": "07:00"
+   },
+   {
+    "phase": 1,
+    "from": "2025-12-28",
+    "to": "2025-12-31",
+    "fromTime": "07:00",
+    "toTime": "12:00"
+   },
+   {
+    "phase": 2,
+    "from": "2026-01-12",
+    "to": "2026-01-23",
+    "fromTime": "07:00",
+    "toTime": "19:00"
+   },
+   {
+    "phase": 1,
+    "from": "2026-02-18",
+    "to": "2026-02-22",
+    "fromTime": "07:00",
+    "toTime": "07:00"
+   }
+  ],
+  "bySeason": {
+   "2018-19": {
+    "winterTickets": 1837,
+    "inPhase1": 1837,
+    "inPhase2": 0,
+    "outside": 0,
+    "outsideDays": [],
+    "springSweep": 0,
+    "inABanPct": 100
+   },
+   "2019-20": {
+    "winterTickets": 4145,
+    "inPhase1": 4141,
+    "inPhase2": 0,
+    "outside": 4,
+    "outsideDays": [],
+    "springSweep": 0,
+    "inABanPct": 99.9
+   },
+   "2021-22": {
+    "winterTickets": 3032,
+    "inPhase1": 1199,
+    "inPhase2": 1824,
+    "outside": 9,
+    "outsideDays": [],
+    "springSweep": 0,
+    "inABanPct": 99.7
+   },
+   "2022-23": {
+    "winterTickets": 4239,
+    "inPhase1": 1238,
+    "inPhase2": 3000,
+    "outside": 1,
+    "outsideDays": [],
+    "springSweep": 0,
+    "inABanPct": 100
+   },
+   "2023-24": {
+    "winterTickets": 718,
+    "inPhase1": 718,
+    "inPhase2": 0,
+    "outside": 0,
+    "outsideDays": [],
+    "springSweep": 808,
+    "inABanPct": 100
+   },
+   "2024-25": {
+    "winterTickets": 2223,
+    "inPhase1": 834,
+    "inPhase2": 1389,
+    "outside": 0,
+    "outsideDays": [],
+    "springSweep": 5691,
+    "inABanPct": 100
+   },
+   "2025-26": {
+    "winterTickets": 5437,
+    "inPhase1": 1239,
+    "inPhase2": 4197,
+    "outside": 1,
+    "outsideDays": [],
+    "springSweep": 8561,
+    "inABanPct": 100
+   }
+  }
+ },
+ "status": {
+  "page": "https://www.edmonton.ca/transportation/on_your_streets/seasonal-parking-ban",
+  "fetched": "2026-12-08",
+  "text": "There is no parking ban in effect at this time.",
+  "phase": 0
+ },
+ "phase2": {
+  "note": "Not mapped. The Residential (Phase 2) ban covers every residential and industrial road (priority 3 and 4) at all hours until lifted, enforced where crews are scheduled. The ban page's address tool reads the schedule from an unofficial City JSON (AREAS_JSON), not published as open data: ask the City before building on it.",
+  "areasJson": {
+   "url": "https://www.edmonton.ca/open-data/9130?queryParams=$select=*",
+   "fetched": "2026-12-08",
+   "rows": 224,
+   "fields": [
+    "route_id",
+    "linear_km",
+    "district",
+    "maintenance_area",
+    "priority",
+    "waste_collection_days",
+    "set_maint_area_status",
+    "completed_count",
+    "total_event_km_completed",
+    "elapsed_hours",
+    "target_level_achieved"
+   ],
+   "statusValues": {
+    "NA": 224
+   },
+   "sample": {
+    "route_id": "1ce Area 100",
+    "linear_km": "25.18",
+    "district": "CENTRAL",
+    "maintenance_area": "100",
+    "priority": "4",
+    "waste_collection_days": "Wednesday",
+    "set_maint_area_status": "NA",
+    "completed_count": "0",
+    "total_event_km_completed": "0.00",
+    "elapsed_hours": "0.00",
+    "target_level_achieved": "FALSE"
+   },
+   "pageReads": "maintenance_area, set_maint_area_status, date_scheduled, date_rescheduled, date_finished, last_updated (the date fields appear only during a Phase 2 ban)"
+  }
+ },
+ "springSweep": {
+  "note": "Not built: the same $250 ban, 7 AM to 7 PM on weekdays in the area's week, from April. Its schedule layer holds 2026 dates only; the Residential Street Cleaning Schedule dataset (5557-j2mr) was last updated 2025-07-01.",
+  "layer": "https://gis.edmonton.ca/arcgishosting/rest/services/Hosted/Sweep_Routes_view/FeatureServer/0",
+  "segments": 858,
+  "firstScheduledStart": "2026-04-20",
+  "lastScheduledStart": "2026-05-31"
+ },
+ "output": {
+  "blocks": 14820,
+  "blockSides": 29640,
+  "bytes": 4719546,
+  "gzipBytes": 574884
+ }
+}
