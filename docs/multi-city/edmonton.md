@@ -164,7 +164,9 @@ are open again where cleared."` (the plate says "Paused" and the reason; no push
 4. Service Notifications (my.edmonton.ca, needs a login), social media. The old notification system (Facility/Service Notification
    History, u7r4-acwa, type Road Maintenance) carried ban notices until March 2022 and none since.
 
-**Proposed watch** (not written; like Calgary's, email only):
+**The watch** (live 2026-12-08: scripts/cities/winter-watch.mjs `edmonton`, in winter-watch.yml on Calgary's schedule; email only,
+the switch is flipped by hand). It reads the latest 25 releases and the status line; Phase 2 is emailed as news, with no command.
+The plan it follows:
 
 - Every 30 minutes, October 15 to April 15: fetch
   `https://data.edmonton.ca/resource/r9z6-7mh8.json?$select=date_issued,type_of_release,headline&$where=date_issued>='<3 days ago>' AND upper(headline) like '%PARKING BAN%'&$order=date_issued DESC`
