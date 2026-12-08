@@ -435,7 +435,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   (store over file, a minute at the edge, the file when it fails) and again every 5 minutes; the sender reads the store at the
   start of a run (api/_winter.js freshenPlaces: 1.5 s at most, never throws). By hand, winning once deployed:
   `node scripts/cities/winter.mjs <id> night <date> on|lifted|pending|clear [--zones A,C] [--window overnight]`, `paused`,
-  `resume`. See docs/multi-city/ottawa.md, sherbrooke.md and trois-rivieres.md.
+  `resume`. winter-watch.yml emails the owner when the refresh stops or a City's source goes unread for an hour, and when it's
+  back (scripts/cities/winter-refresh-check.mjs, reading ?status=1 with CRON_SECRET; never the monitor's public issues: owner pick
+  2026-12-08). See docs/multi-city/ottawa.md, sherbrooke.md and trois-rivieres.md.
 - README.md — human-facing run/deploy notes.
 
 ## Run / deploy

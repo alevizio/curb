@@ -1,5 +1,5 @@
 name: winter-watch
-run-name: ${{ github.event_name == 'workflow_dispatch' && format('{0} {1}', inputs.city, inputs.test && 'test email' || 'manual check') || (github.event.schedule == '7,37 * * 11,12,1,2,3,4 *' && 'toronto watch' || (github.event.schedule == '22,52 * * 10,11,12,1,2,3,4,5 *' && 'calgary watch' || 'madison watch')) }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('{0} {1}', inputs.city, inputs.test && 'test email' || 'manual check') || (github.event.schedule == '7,37 * * 11,12,1,2,3,4 *' && 'toronto watch' || (github.event.schedule == '22,52 * * 10,11,12,1,2,3,4,5 *' && 'calgary watch and night refresh check' || 'madison watch')) }}
 
 # A city's winter rule that the City turns on by announcement follows CURB's switch (data/<id>/winter.json), flipped by hand
 # on the City's news. This reads each City's news and emails the owner when a notice about it appears
@@ -13,6 +13,8 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && format('{0} {1}', inpu
 #   on and off. Every 30 minutes, November to April.
 #   Calgary: a snow route parking ban, declared and lifted on the status card on calgary.ca/snow (emailed when the card
 #   changes) and in the newsroom's releases (RSS). Every 30 minutes, October to May.
+#   The night parking refresh (Ottawa, Sherbrooke, Trois-Rivières; api/winter-refresh.js): emailed when it stops or a City's
+#   source goes unread for an hour, and when it's back (scripts/cities/winter-refresh-check.mjs). On Calgary's schedule.
 on:
   schedule:
     - cron: '17 */2 * 11,12,1,2,3 *'
@@ -21,9 +23,9 @@ on:
   workflow_dispatch:
     inputs:
       city:
-        description: 'Which city to read'
+        description: 'Which city to read (nights: the night parking refresh check)'
         type: choice
-        options: [madison, toronto, calgary]
+        options: [madison, toronto, calgary, nights]
         default: madison
       test:
         description: 'Send a sample email now (checks delivery; reads no news)'
@@ -78,6 +80,18 @@ jobs:
           WATCH_TO: ${{ secrets.WEEKLY_TO }}
           FLAGS: ${{ github.event_name == 'workflow_dispatch' && (inputs.test && '--test' || (inputs.dry_run && '--dry-run' || '')) || '' }}
         run: node scripts/cities/winter-watch.mjs calgary --seen .winter-watch/seen-calgary.json $FLAGS
+      # the night parking refresh (api/winter-refresh.js): a private email when it stops or a City's source goes unread for an
+      # hour, and when it's back (owner pick 2026-12-08: email, not the monitor's public issues). Its own step: it runs even
+      # when a city's step above fails.
+      - name: Check the night parking refresh
+        if: ${{ !cancelled() && (github.event.schedule == '22,52 * * 10,11,12,1,2,3,4,5 *' || (github.event_name == 'workflow_dispatch' && inputs.city == 'nights')) }}
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          WATCH_TO: ${{ secrets.WEEKLY_TO }}
+          FLAGS: ${{ github.event_name == 'workflow_dispatch' && (inputs.test && '--test' || (inputs.dry_run && '--dry-run' || '')) || '' }}
+        run: node scripts/cities/winter-refresh-check.mjs --seen .winter-watch/seen-refresh.json $FLAGS
       # a real check keeps what it emailed (each city's file, in the one cache); a test or a dry run reads that memory but
       # never replaces it
       - uses: actions/cache/save@v6
