@@ -442,6 +442,13 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   `resume`. winter-watch.yml emails the owner when the refresh stops or a City's source goes unread for an hour, and when it's
   back (scripts/cities/winter-refresh-check.mjs, reading ?status=1 with CRON_SECRET; never the monitor's public issues: owner pick
   2026-12-08). See docs/multi-city/ottawa.md, sherbrooke.md and trois-rivieres.md.
+  Montréal's snow loading (Info-Neige, owner pick 2026-12-10 "Preview map + alerts"; CC BY 4.0, credit "Ville de Montréal") is a
+  PREVIEW at /montreal?neige=1 (localStorage curbNeige; ?neige=0 forgets it): montreal.html carries a dormant loader and two
+  hooks (city-page.mjs, when data/<id>/snow.json exists) that do nothing without lib/snow-core.js + lib/snow-ui.js. Geometry:
+  data/montreal/snow.json (scripts/cities/montreal-snow.mjs, the season's static Géobase double). States: api/_snow.js
+  refreshSnow after the night bans in api/winter-refresh.js (env INFO_NEIGE_KEY; Upstash curb:snow; curb:cron `snow`), read by
+  /api/snow?city=montreal and the sender (freshenSnow, snowEntry: nothing older than 2 hours). Pushes: lib/notify-core.js
+  snowPlan, for watches whose spot carries `snow` (the side's COTE_RUE_ID, api/_spot.js). See docs/multi-city/montreal.md.
 - README.md — human-facing run/deploy notes.
 
 ## Run / deploy

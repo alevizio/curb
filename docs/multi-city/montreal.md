@@ -1,8 +1,8 @@
 # Montréal
 
 Data built 2026-10-18 (`scripts/cities/montreal.mjs` → `data/montreal/`), following [city-build.md](city-build.md).
-No page yet. Every number below is in `data/montreal/report.json`. Snow removal (Planif-Neige, which needs a token
-by email) is out of scope.
+No page yet. Every number below is in `data/montreal/report.json`. Snow loading (Info-Neige) is a preview since
+2026-12-10: see [Snow loading](#snow-loading-info-neige-a-preview) below.
 
 ## How the rule works
 
@@ -121,6 +121,41 @@ by email) is out of scope.
 1. **French.** The words in `city.json` are English, as asked; the signs and street names are French. A French page
    is a separate decision.
 2. **Season edges:** months as asked, or add listed date rules for the days the months miss or add.
+
+## Snow loading (Info-Neige), a preview
+
+Owner pick 2026-12-10, "Preview map + alerts", after the City's open data team said yes the same day: "Yes, this usage is
+allowed under the license under which this data is provided" (CC BY 4.0, credit "Ville de Montréal" on the map and in the
+alerts). Only at `/montreal?neige=1` (remembered on the device, `?neige=0` forgets it) until the owner looks at it.
+
+- **The data.** The street planning API (`api.montreal.ca/api/public-works/operations/snow-removal/v1/street-planning`,
+  specification v1.1 and the PDF of 2026-11-15 on donnees.montreal.ca/dataset/deneigement): each planned street side
+  (`streetSideId` = the Géobase double's `COTE_RUE_ID` = `ID_TRC` × 10 + 1 Droite, 2 Gauche), a `state` and the no parking
+  window (`startsAt`, `endsAt`), only the sides changed since `fromDate`. States: 0 snow covered (an operation started, not
+  scheduled), 1 cleared, 2 planned, 3 and 4 rescheduled (the PDF gives a window to one and none to the other and contradicts
+  their names, so CURB goes by whether a window is there), 5 loading now (from the blowers' GPS), 9 awaiting information,
+  10 none. One call a key every 5 minutes (the specification) or 40 (the PDF), 10,000 sides a page. The key is issued per
+  season (November 15 to April 15). The geometry is the season's static Géobase double (the PDF says never the live "Côtés de
+  rue" layer): `scripts/cities/montreal-snow.mjs` → `data/montreal/snow.json` (72,254 City of Montréal sides, the other island
+  cities left out, simplified to 1.5 m, 3.7 MB, 1.3 MB gzipped).
+- **The refresh.** api/winter-refresh.js (Vercel Cron every 15 minutes, November to April) runs api/_snow.js `refreshSnow`
+  after the night bans: one read from the last change (the season's first read from November 15), merged into the sides in
+  Upstash `curb:snow` (lib/snow-core.js `encodeGroups`: grouped by state and window, about 3 bytes a side), its outcome in
+  curb:cron `snow` (in `?status=1`). A failed read keeps the last good sides. Without `INFO_NEIGE_KEY` it records `skipped`.
+- **The map** (lib/snow-ui.js): each planned side over the curbs, red while loading or inside its window, amber before it,
+  green once cleared, gray dashed when not scheduled yet; on a canvas pane that ignores taps (a tap still opens the nearest
+  block's card), the sweeping curbs dimmed under it; a key above the bottom bar with the credit and how fresh; states read
+  from `/api/snow?city=montreal` (a minute at the edge) every 5 minutes.
+- **The card.** One line in the peek, where San Francisco's temporary no parking line goes ("Snow loading tonight · no
+  parking 7 PM to 7 AM", "Snow cleared on this side"), its details behind the ⓘ (the City's word, the window, the side's
+  numbers, how fresh, the source, the posted sign). French on the French page.
+- **Alerts.** A watch turned on from the preview carries its side's id (`snow`, api/_spot.js); the sender (lib/notify-core.js
+  `snowPlan`) pushes once when the City plans a window for it, again an hour before the window when the first came 90 minutes
+  or more before, and once when loading starts unannounced; nothing from data older than 2 hours. Tag `curb-snow`, no "I
+  moved my car" button. Only sides with sweeping signs can be watched (they are the map's blocks).
+- **Gaps.** Streets without sweeping signs show their snow color but a tap opens the nearest swept block. The refresh check
+  (winter-refresh-check.mjs) doesn't read `snow` yet. Checks: lib/snow-core.test.mjs, api/_snow.test.mjs,
+  lib/notify-core-snow.test.mjs, scripts/cities/montreal-snow.test.mjs, scripts/check-snow-preview.mjs (hermetic).
 
 ## Questions for the City (donneesouvertes@montreal.ca)
 
