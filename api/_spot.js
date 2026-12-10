@@ -82,6 +82,15 @@ const unknownCity = (v) => v != null && v !== '' && !CITY_IDS.includes(v);
 // showed French (lib/i18n-fr.js), so its pushes are worded in French (lib/notify-core.js). Only 'fr' is kept: anything else,
 // and a save from the English page, leaves no field, so an English watch stores exactly as before.
 const langField = (v) => (v === 'fr' ? { lang: 'fr' } : {});
+// Montréal's snow loading (owner pick 2026-12-10, "Preview map + alerts"; lib/snow-ui.js on /montreal?neige=1): the watched
+// side's id as the City's Info-Neige writes it (COTE_RUE_ID = the block × 10 + 1 right | 2 left), so the sender can push its
+// snow loading (lib/notify-core.js snowPlan). Kept only for a Montréal side whose id names the same block; a save from the
+// public page leaves no field, so its watch stores exactly as before.
+const snowField = (v, city, cnn) => {
+  const n = Number(v);
+  return city === 'montreal' && Number.isInteger(n) && n > 10 && n < 1e10 && (n % 10 === 1 || n % 10 === 2) && String(Math.floor(n / 10)) === String(cnn)
+    ? { snow: n } : {};
+};
 
 // Every rule of the curb side: a quarter of SF sides are swept on several days (or on one weekday split
 // across week bits), and a single `rule` alerted on only one of them. The cron re-arms to the EARLIEST
@@ -180,6 +189,7 @@ export function sanitizeSpot(spot) {
     if (rules.length) out.rules = rules;
     out.cnn = blockId(spot.cnn, spot.city);
     out.sideKey = t(spot.sideKey, 8);
+    Object.assign(out, snowField(spot.snow, spot.city, out.cnn));
   }
   return out;
 }

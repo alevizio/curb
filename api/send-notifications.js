@@ -27,8 +27,9 @@ import {
 import { recomputeSpot, withHolidayRules, watchAgeOf } from './_schedule.js';
 import { cityOf } from '../lib/cities.js';
 import { apnsConfigured, getProviderToken, resetProviderToken, openSession, sendOne, primaryHost, altHost } from './_apns.js';
-import { dueAlert, winterPlan, SWEEP_KEYS } from '../lib/notify-core.js';
+import { dueAlert, winterPlan, snowPlan, SWEEP_KEYS } from '../lib/notify-core.js';
 import { freshenPlaces } from './_winter.js';
+import { freshenSnow, snowEntry } from './_snow.js';
 
 const SEND_TIMEOUT_MS = 10000; // per push request (web push and APNs), well inside the 60 s function limit
 
@@ -147,9 +148,12 @@ function planWatch(spot, notified, savedAt, now) {
       const advanced = recomputeSpot(watch);
       if (advanced) return { advanced };
     }
+    // Montréal's snow loading, for a watch turned on from its preview (spot.snow): a push when the City plans a no parking window
+    // for the side, an hour before it, or when loading starts unannounced (lib/notify-core.js snowPlan); null otherwise.
     // A winter rule (Madison): its "starts tonight" push once the City turns it on, and nothing for a night it doesn't
     // enforce (lib/notify-core.js winterPlan); null for every other watch.
-    return winterPlan(watch, notified, now) || { due: dueAlert(watch, notified, now) };
+    return (watch.snow && snowPlan(watch, notified, now, snowEntry(watch.snow, now)))
+      || winterPlan(watch, notified, now) || { due: dueAlert(watch, notified, now) };
   } catch (e) {
     console.error('watch skipped:', String((e && e.message) || e).slice(0, 200));
     return null;
@@ -309,6 +313,8 @@ export default async function handler(req, res) {
     // The per night cities' latest calls (the night parking refresh keeps them in the store, api/_winter.js): a read bounded to
     // 1.5 s that never throws; without it their places keep the deployed file's nights. Sweep alerts never wait on a City.
     await freshenPlaces();
+    // Montréal's snow loading sides (api/_snow.js, kept by the same refresh): the same bounded read, never throwing
+    await freshenSnow();
     const now = Date.now();
     let sent = 0, pruned = 0, rearmed = 0, skipped = 0, freed = 0;
     let iosSent = 0, iosPruned = 0, iosRearmed = 0, iosSkipped = 0, iosFreed = 0;
