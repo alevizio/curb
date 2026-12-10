@@ -773,7 +773,34 @@ export async function loadRunStatus() {
   const all = (await r.hgetall(CKEY)) || {};
   const parse = (v) => (typeof v === 'string' ? safeParse(v) : v) || null;
   return { last: parse(all.last), lastOk: parse(all.ok), lastQstash: parse(all.qstash), lastQstashOk: parse(all.qstashOk), delivery: parse(all.delivery),
-    ...(all.winter ? { winter: parse(all.winter) } : {}) };
+    ...(all.winter ? { winter: parse(all.winter) } : {}), ...(all.snow ? { snow: parse(all.snow) } : {}) };
+}
+
+// ---- Montréal snow loading (Info-Neige; api/_snow.js, run by the night parking refresh's cron) ----
+// One hash, field = a city id, value = { at, since, g } (lib/snow-core.js encodeGroups: every side the City planned, grouped by
+// state and window, about 3 bytes a side), read by the page (api/snow.js) and the alert sender (api/_snow.js freshenSnow). The
+// refresh's run goes in the sender's run record (curb:cron field `snow`), next to the night parking refresh's.
+const SNKEY = 'curb:snow';
+export async function loadSnow(id) {
+  const r = redis();
+  if (!r) return null;
+  const v = await r.hget(SNKEY, id);
+  return (typeof v === 'string' ? safeParse(v) : v) || null;
+}
+export async function saveSnow(id, state) {
+  const r = redis();
+  if (!r) throw new Error('store not configured (set KV_REST_API_URL / KV_REST_API_TOKEN)');
+  await r.hset(SNKEY, { [id]: JSON.stringify(state) });
+}
+export async function saveSnowRun(status) {
+  const r = redis();
+  if (r) await r.hset(CKEY, { snow: JSON.stringify(status) });
+}
+export async function loadSnowRun() {
+  const r = redis();
+  if (!r) return null;
+  const v = await r.hget(CKEY, 'snow');
+  return (typeof v === 'string' ? safeParse(v) : v) || null;
 }
 
 // ---- per night winter rules (api/winter-refresh.js, every 15 minutes in season; lib/winter-sources.js) ----
