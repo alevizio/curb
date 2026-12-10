@@ -30,6 +30,7 @@ const tpl = (s) => esc(s).replace(/`/g, '&#96;').replace(/\$\{/g, '$&#123;');   
 // miss a city added since (or lib/city.js's last change).
 const ver = (f) => createHash('sha1').update(fs.readFileSync(ROOT + f)).digest('hex').slice(0, 8);
 const CONFIGS_V = ver('lib/city-configs.js'), CITY_V = ver('lib/city.js'), FR_V = ver('lib/i18n-fr.js'), WINTER_V = ver('lib/winter-ui.js');
+const SNOW_V = ver('lib/snow-ui.js') + ver('lib/snow-core.js').slice(0, 4);
 // The basemap (scripts/cities/basemap-city.mjs): the parchment style, drawn live by MapLibre from the city's one vector file.
 const BASEMAPS = fs.existsSync(ROOT + 'basemap/cities/index.json') ? JSON.parse(fs.readFileSync(ROOT + 'basemap/cities/index.json', 'utf8')) : {};
 const STYLE_V = fs.existsSync(ROOT + 'basemap/cities/style.json') ? ver('basemap/cities/style.json') : '';
@@ -72,6 +73,12 @@ function cityPage(id) {
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;
+  // Montréal's snow loading (data/<id>/snow.json, scripts/cities/montreal-snow.mjs; owner pick 2026-12-10, "Preview map +
+  // alerts"): a PREVIEW. The page carries a dormant loader that fetches lib/snow-core.js and lib/snow-ui.js only after
+  // /<id>?neige=1 (remembered on the device; ?neige=0 forgets it), and two hooks that do nothing without them (window.SNOW):
+  // the card's line in the towSlot and the side's id in a watch's spot. Without the flag the page behaves as before.
+  const snow = fs.existsSync(`${ROOT}data/${id}/snow.json`);
+  const snowData = snow ? ver(`data/${id}/snow.json`) : '';
   // Blocks swept per weekday, for the day-chip heads-up (weekly rules by weekday; listed dates by their weekday). A winter
   // rule (flag 4) is not a sweep: it closes a side every other night.
   const perDay = [0, 1, 2, 3, 4, 5, 6].map((d) => data.b.filter((b) => b.d.some(([, , rules]) => rules.some((r) => !(r[5] & 4) && (
@@ -195,7 +202,9 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
     ['load the city', '<script src="/lib/sweep-core.js?v=8"></script>',
       `<script src="/lib/sweep-core.js?v=8"></script>\n<script>window.CURB_CITY=${js(id)};</script>\n<script src="/lib/city-configs.js?v=${CONFIGS_V}"></script>\n<script src="/lib/city.js?v=${CITY_V}"></script>`
       + (winter ? `\n<script src="/lib/winter-ui.js?v=${WINTER_V}"></script>` : '')
-      + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')});</script>` : '')],
+      + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')});</script>` : '')
+      + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
+        + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
     ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></span>
           <span class="im-tx"><b>Français</b><small>Voir la carte en français</small></span>
@@ -426,6 +435,12 @@ if(CAN_HOVER){
   // not a sweep: the sheet's facts, its verdict during a window and its other side say "no parking", like flag 32
   if (winter && c.winter.nightly) edits.push(['per night: no parking words', 'const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;',
     'const isBanRow=r=>!!r&&((Number(r.flags)&32)!==0||(Number(r.flags)&4)!==0);']);
+  if (snow) edits.push(
+    ['snow: the card\'s line', '${towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}',
+      '${(window.SNOW&&SNOW.line(group,active))||towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}'],
+    ['snow: the watch names its side', "cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),",
+      "cnn:String(group.cnn||''), sideKey:String(side.key||''), ...(window.SNOW?SNOW.spotExtra(group,side):{})}:{}),"],
+  );
   if (!sweeps || perDay.every((n) => !n)) edits.push(['no day chips without sweeping', '<div class="dayrow" aria-label="Filter by sweep day">', '<div class="dayrow" aria-label="Filter by sweep day" style="display:none">']);
   // A public city has its own readable page (scripts/cities/city-pages.mjs): the welcome card and the menu's About open it.
   // A preview has none: its welcome card opens CURB's About, not San Francisco's landing page (index.html's link).
