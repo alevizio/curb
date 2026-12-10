@@ -70,6 +70,12 @@ for 40, and "Push, set up and submit". Nothing changes inside the app: the versi
 and the age rating answers (saved 9 Dec 2026 on 1.0.10, created that day for them: Shared Location Yes, the owner's pick,
 for "Share where I parked"; Dating and Relationships No; the calculated rating stays 4+). The rest is curb.guide, already
 live, new since 1.0.9.
+SUBMITTED 10 Dec 2026 (the owner's pick "Push, set up and submit"; App Store Connect was signed out in Chrome, so through
+Itsyconnect, his "Can you use Itsyconnect?"): build 69 (Xcode Cloud, 1.0.10 (15)) attached, this What's New and the
+MORE CITIES 40 description saved and read back word for word, promotional text and subtitle at 41, App Review notes kept
+(3,916 characters), release automatic without phased rollout. Screenshots (6.5" slot): the 1.0.9 set with 8 swapped for
+"ONE MAP. 41 CITIES." (~/Documents/curb-store-shot8-41/: 8-41-cities.png, a JPEG copy, us-map-5.mjs on the 1000x615
+basemap), 1 to 10 in order after a reload. Status after a reload: "Waiting for review".
 ```
 5 more cities, and alerts in French.
 
