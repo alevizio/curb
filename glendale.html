@@ -1139,7 +1139,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
   <p class="wlead">Street sweeping maps for <b class="ncities">41 cities</b>.</p>
-  <p>You're on Glendale's map. Where street sweeping signs are posted, no parking on the day and hours on the sign, every week; the two sides of a street often have different days. Tap where you parked for the rules.</p>
+  <p>You're on Glendale's map. Where a No Parking sign gives a day and hours, no parking then, every week; the signs don't say street sweeping, and the two sides of a street often have different days. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
@@ -2345,7 +2345,7 @@ function openSheet(group, activeKey){
     </details>`:''}
     <details class="noted">
       <summary>The <b>posted sign</b> wins. Temporary signs &amp; holidays override. <b class="dn">Data notes ▸</b></summary>
-      <p>The City's street sweeping map data (Public Works) gives each curb its own line with a day and hours, put on the side of the street centerline it runs along. Streets whose hours read 8 AM to 3 PM, the sweeping shift, are swept weekly too but look unposted, so they are left off; the City tickets only where signs are posted. Sweep alerts and calendar reminders run on Glendale time: an overnight sweep gets one alert around 9 PM the evening before.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
+      <p>The City's street sweeping map data (Public Works) gives each curb its own line with a day and hours, put on the side of the street centerline it runs along. Streets whose hours read 8 AM to 3 PM, the sweeping shift, are swept weekly too but look unposted, so they are left off; the City tickets only where signs are posted. Where Public Works gave the signs' hours and they differ from its map data (south Brand, Central and Glendale, downtown north of Colorado, Carlton Dr), the map shows the signs' hours. Sweep alerts and calendar reminders run on Glendale time: an overnight sweep gets one alert around 9 PM the evening before.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
     </details>
     <div class="signfix"><a href="${_report}" target="_blank" rel="noopener" id="signfixLink">Doesn't match the posted sign? <b>Report a fix →</b></a></div>`;
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then

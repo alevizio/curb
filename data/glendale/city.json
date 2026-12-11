@@ -66,9 +66,9 @@
   }
  ],
  "words": {
-  "rule": "Where street sweeping signs are posted, no parking on the day and hours on the sign, every week; the two sides of a street often have different days.",
+  "rule": "Where a No Parking sign gives a day and hours, no parking then, every week; the signs don't say street sweeping, and the two sides of a street often have different days.",
   "afterpass": "All year · not on the 9 sweeping holidays · a ticket where signs are posted, no tow",
-  "dataNotes": "The City's street sweeping map data (Public Works) gives each curb its own line with a day and hours, put on the side of the street centerline it runs along. Streets whose hours read 8 AM to 3 PM, the sweeping shift, are swept weekly too but look unposted, so they are left off; the City tickets only where signs are posted."
+  "dataNotes": "The City's street sweeping map data (Public Works) gives each curb its own line with a day and hours, put on the side of the street centerline it runs along. Streets whose hours read 8 AM to 3 PM, the sweeping shift, are swept weekly too but look unposted, so they are left off; the City tickets only where signs are posted. Where Public Works gave the signs' hours and they differ from its map data (south Brand, Central and Glendale, downtown north of Colorado, Carlton Dr), the map shows the signs' hours."
  },
  "neighborhoods": [
   {

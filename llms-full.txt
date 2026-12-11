@@ -165,7 +165,7 @@ Sources:
 
 Map: https://curb.guide/glendale. Rules page: https://curb.guide/glendale/about. JSON: https://curb.guide/data/glendale/city.json
 
-Street sweeping. Where street sweeping signs are posted, no parking on the day and hours on the sign, every week; the two sides of a street often have different days.
+Street sweeping. Where a No Parking sign gives a day and hours, no parking then, every week; the signs don't say street sweeping, and the two sides of a street often have different days.
 
 All year · not on the 9 sweeping holidays · a ticket where signs are posted, no tow
 

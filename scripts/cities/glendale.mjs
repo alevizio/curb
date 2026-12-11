@@ -18,6 +18,10 @@
 // window had its sign. The City enforces "the day and timeframe posted on the street signage" (GMC 10.36.110: only
 // where posted), so those curbs are left off the map until the City says they are posted (SHIFT_IS_POSTED).
 //
+// Public Works (December 2026): the posted signs read "No Parking" with a day and hours, never "street sweeping"; they
+// read the same every week and a car can be ticketed any week, though the crews sweep each posted street every other
+// week. Where the signs' hours differ from the layer's, the build takes the signs' (signHours).
+//
 // Run: node scripts/cities/glendale.mjs [--refresh]   (Node 18+; inputs cached in private/cache/glendale/)
 
 import fs from 'node:fs';
@@ -79,6 +83,42 @@ export function parseSchedule(day, time) {
   const w = parseWindow(time);
   if (!w) return { rules: [], why: `hours "${time}"` };
   return { rules: [[dow, w.from, w.to, 31, 0, 0]] };
+}
+
+// ---------- the signs' hours where the layer's differ ---------------------------------------------
+// Public Works (Integrated Waste, by email on 11 Dec 2026, with its route maps): the posted routes were made to mirror
+// the "No Parking" signs, and on these streets the signs read otherwise than the layer:
+//   - Early "F": S Central Ave, S Brand Blvd and S Glendale Ave south of Colorado St are 7 to 8 AM (orange on the
+//     Thursday and Friday Week II maps); the layer gives them 8 to 10, the rest of Posted F. The Friday map ends the
+//     orange at San Fernando Rd, so S Brand Blvd's Friday side south of it stays 8 to 10.
+//   - Posted D, downtown between Brand Blvd and Glendale Ave (8 to 11 in the layer), is 8 to 10 from Colorado St to the
+//     134 and 9 to 11 from the 134 to Glenoaks Blvd.
+//   - Carlton Dr's sign reads 9 to 11 (10 to 12 in the layer; the crews sweep it 10 to 11 at a school's request).
+const COLORADO_LAT = 34.1427, FWY_134_LAT = 34.1564, BRAND_LON = -118.2556, SAN_FERNANDO_AT_BRAND_LAT = 34.124;
+const EARLY_F = new Set(['S Central Ave', 'S Brand Blvd', 'S Glendale Ave']);
+
+/**
+ * A rule with the signs' hours where Public Works says they differ from the layer's, else the same rule. street: the
+ * block's name; [lon, lat]: its midpoint; glendaleAveLon: where Glendale Ave (Posted D's east edge) crosses that
+ * latitude, or null.
+ */
+export function signHours(rule, street, [lon, lat], glendaleAveLon) {
+  const [dow, from, to, ...rest] = rule;
+  if (from === 8 && to === 10 && (dow === 4 || dow === 5) && EARLY_F.has(street)
+    && !(street === 'S Brand Blvd' && dow === 5 && lat < SAN_FERNANDO_AT_BRAND_LAT)) return [dow, 7, 8, ...rest];
+  if (from === 8 && to === 11 && glendaleAveLon != null && lat > COLORADO_LAT && lon > BRAND_LON && lon < glendaleAveLon)
+    return lat > FWY_134_LAT ? [dow, 9, 11, ...rest] : [dow, 8, 10, ...rest];
+  if (from === 10 && to === 12 && street === 'Carlton Dr') return [dow, 9, 11, ...rest];
+  return rule;
+}
+
+/** Where a street's centerline pieces cross a latitude (the first crossing found), or null. */
+export function lonAt(pieces, lat) {
+  for (const { coords: c } of pieces) for (let i = 1; i < c.length; i++) {
+    const [a, b] = [c[i - 1], c[i]];
+    if (a[1] !== b[1] && (a[1] - lat) * (b[1] - lat) <= 0) return a[0] + ((lat - a[1]) / (b[1] - a[1])) * (b[0] - a[0]);
+  }
+  return null;
 }
 
 // ---------- unnamed centerlines -------------------------------------------------------------------
@@ -215,6 +255,7 @@ async function main() {
   const m = matchCurbs(curbs, blocks, { project: xy });
   const sidesByBlock = new Map(), multi = [], dropped = { sides: 0, m: 0 }, nameless = { sides: 0, km: 0, middle: 0, middleKm: 0 };
   const shiftOnly = { sides: 0, km: 0, blocks: new Set() };
+  const glendaleAve = pieces.filter((p) => p.name && /^[NS] Glendale Ave$/i.test(p.name)), signed = {};
   for (const [key, side] of m.sides) {
     const [id, lr] = key.split('|'), b = byId.get(+id);
     if (!b.name) {
@@ -225,8 +266,14 @@ async function main() {
     }
     const kept0 = keepRules(side, lineLen(b.coords));
     if (!kept0.rules.length) { dropped.sides++; dropped.m += side.len; continue; }
-    const rules = SHIFT_IS_POSTED ? kept0.rules : kept0.rules.filter((r) => !isShiftWindow(r)), kept = kept0.kept - (kept0.rules.length - rules.length);
-    if (!rules.length) { shiftOnly.sides++; shiftOnly.km += side.len / 1000; shiftOnly.blocks.add(b.id); continue; }
+    const layerRules = SHIFT_IS_POSTED ? kept0.rules : kept0.rules.filter((r) => !isShiftWindow(r)), kept = kept0.kept - (kept0.rules.length - layerRules.length);
+    if (!layerRules.length) { shiftOnly.sides++; shiftOnly.km += side.len / 1000; shiftOnly.blocks.add(b.id); continue; }
+    const street = titleCase(b.name), at = midpoint(b.coords), aveLon = lonAt(glendaleAve, at[1]);
+    const rules = layerRules.map((r) => {
+      const s = signHours(r, street, at, aveLon);
+      if (s !== r) { const k = `${r[1]}-${r[2]} to ${s[1]}-${s[2]}`, c = (signed[k] ||= { rules: 0, streets: new Set() }); c.rules++; c.streets.add(street); }
+      return s;
+    });
     const label = compass(b.coords, lr, xy);
     if (kept > 1) multi.push({ c: String(b.id), s: titleCase(b.name), side: label, rules });
     if (!sidesByBlock.has(b.id)) sidesByBlock.set(b.id, []);
@@ -269,11 +316,12 @@ async function main() {
   for (const b of out) if (b.h) hoodCount[b.h] = (hoodCount[b.h] || 0) + 1;
 
   // 5. write
-  const today = new Date().toISOString().slice(0, 10);
+  // the day each input was fetched (its cache file's date), not the day of the build: a rebuild from the cache keeps it
+  const fetched = (src) => new Date(fs.statSync(CACHE + src.file).mtimeMs).toISOString().slice(0, 10);
   const sources = [
-    { name: 'Street Sweeping routes (Public Works)', url: SOURCES.sweeping.url, license: 'not stated', fetched: today },
-    { name: 'Streets (from LA County CAMS, edited by the City)', url: SOURCES.streets.url, license: 'not stated', fetched: today },
-    { name: 'Neighborhood Zones', url: SOURCES.hoods.url, license: 'not stated', fetched: today },
+    { name: 'Street Sweeping routes (Public Works)', url: SOURCES.sweeping.url, license: 'not stated', fetched: fetched(SOURCES.sweeping) },
+    { name: 'Streets (from LA County CAMS, edited by the City)', url: SOURCES.streets.url, license: 'not stated', fetched: fetched(SOURCES.streets) },
+    { name: 'Neighborhood Zones', url: SOURCES.hoods.url, license: 'not stated', fetched: fetched(SOURCES.hoods) },
   ];
   fs.mkdirSync(OUT, { recursive: true });
   let w = 180, s = 90, e = -180, nn = -90;
@@ -293,9 +341,9 @@ async function main() {
     agency: 'City of Glendale Public Works, Integrated Waste Management', scheduleUrl: 'https://glendalerecycles.com/street-sweeping/',
     sources,
     words: {
-      rule: 'Where street sweeping signs are posted, no parking on the day and hours on the sign, every week; the two sides of a street often have different days.',
+      rule: 'Where a No Parking sign gives a day and hours, no parking then, every week; the signs don\'t say street sweeping, and the two sides of a street often have different days.',
       afterpass: 'All year · not on the 9 sweeping holidays · a ticket where signs are posted, no tow',
-      dataNotes: 'The City\'s street sweeping map data (Public Works) gives each curb its own line with a day and hours, put on the side of the street centerline it runs along. Streets whose hours read 8 AM to 3 PM, the sweeping shift, are swept weekly too but look unposted, so they are left off; the City tickets only where signs are posted.',
+      dataNotes: 'The City\'s street sweeping map data (Public Works) gives each curb its own line with a day and hours, put on the side of the street centerline it runs along. Streets whose hours read 8 AM to 3 PM, the sweeping shift, are swept weekly too but look unposted, so they are left off; the City tickets only where signs are posted. Where Public Works gave the signs\' hours and they differ from its map data (south Brand, Central and Glendale, downtown north of Colorado, Carlton Dr), the map shows the signs\' hours.',
     },
     neighborhoods: [...hoodBoxes.entries()].filter(([h]) => hoodCount[h] >= 20).sort((x, y) => x[0].localeCompare(y[0]))
       .map(([name, bb]) => ({ name, bbox: bb.map((v) => v.toFixed(4)).join(',') })),
@@ -329,6 +377,8 @@ async function main() {
       note: '8 AM to 3 PM, the sweeping shift, is the window on most residential streets, mostly hillside and low density neighborhoods. Street View (2022 to 2025 imagery) showed no sweeping signs on the 4 such blocks checked (Cordova Ave, E Palmer Ave, W Windsor Rd, W Harvard St), while E Harvard St, with a 2 hour window, had its sign on the side the data says. Glendale enforces only posted signs (GMC 10.36.110; "the day and timeframe posted on the street signage"), so these curbs are left off until the City confirms they are posted; SHIFT_IS_POSTED = true in scripts/cities/glendale.mjs puts them on the map.' },
     output: { blocks: out.length, sides: sideCount, rules: ruleCount, oddSideKnown: out.filter((b) => b.o).length, withNeighborhood: out.filter((b) => b.h).length,
       blocksByNeighborhood: hoodCount },
+    signHours: { note: 'Rules whose hours were changed to the posted signs\' hours Public Works gave (December 2026): Early F, Posted D and Carlton Dr (signHours in scripts/cities/glendale.mjs).',
+      changed: Object.fromEntries(Object.entries(signed).map(([k, c]) => [k, { rules: c.rules, streets: [...c.streets].sort() }])) },
     skipped: { noDay: `${noDay.n} curb lines (${(noDay.m / 1000).toFixed(1)} km) have hours but no day`, unreadable },
     ticketCheck: 'Glendale publishes no parking citations with time and place, so no cross-check.',
   };

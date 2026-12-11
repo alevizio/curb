@@ -1,5 +1,5 @@
 {
- "generated": "2026-10-18T19:14:40.697Z",
+ "generated": "2026-12-11T17:33:37.947Z",
  "season": "All year, weekly. No sweeping and no sweeping enforcement on the 9 holidays of glendalerecycles.com/street-sweeping; no make-up day.",
  "input": {
   "curbLines": 12596,
@@ -410,7 +410,7 @@
      [
       3,
       8,
-      11,
+      10,
       31,
       0,
       0
@@ -433,7 +433,7 @@
      [
       2,
       8,
-      11,
+      10,
       31,
       0,
       0
@@ -543,6 +543,63 @@
    "Somerset": 62,
    "Montrose": 5,
    "Moorpark": 32
+  }
+ },
+ "signHours": {
+  "note": "Rules whose hours were changed to the posted signs' hours Public Works gave (December 2026): Early F, Posted D and Carlton Dr (signHours in scripts/cities/glendale.mjs).",
+  "changed": {
+   "8-10 to 7-8": {
+    "rules": 127,
+    "streets": [
+     "S Brand Blvd",
+     "S Central Ave",
+     "S Glendale Ave"
+    ]
+   },
+   "8-11 to 8-10": {
+    "rules": 192,
+    "streets": [
+     "Balboa Ave",
+     "E California Ave",
+     "E Doran St",
+     "E Harvard St",
+     "E Lexington Dr",
+     "E Wilson Ave",
+     "Geneva St",
+     "Glenvia St",
+     "Jackson Pl",
+     "Maryland Pl",
+     "Maurita Pl",
+     "N Everett St",
+     "N Howard St",
+     "N Isabel St",
+     "N Jackson St",
+     "N Kenwood St",
+     "N Louise St",
+     "N Maryland Ave",
+     "S Isabel St",
+     "S Jackson St",
+     "S Kenwood St"
+    ]
+   },
+   "10-12 to 9-11": {
+    "rules": 2,
+    "streets": [
+     "Carlton Dr"
+    ]
+   },
+   "8-11 to 9-11": {
+    "rules": 32,
+    "streets": [
+     "Geneva St",
+     "Monterey Rd",
+     "N Howard St",
+     "N Isabel St",
+     "N Jackson St",
+     "N Kenwood St",
+     "N Louise St"
+    ]
+   }
   }
  },
  "skipped": {

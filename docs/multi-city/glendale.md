@@ -10,6 +10,11 @@ tests: `scripts/cities/glendale.test.mjs`. The curb placement is shared with San
   "Parking restrictions are enforced based on the posted day and time, even if the sweeper has already passed." The
   code bans parking only where a street "is posted with signs which give notice that parking is prohibited for street
   cleaning purposes" (GMC 10.36.110). Towing needs tow-away signs posted 24 hours ahead (10.36.120): none in the data.
+- **The signs say "No Parking", every week.** Public Works (Integrated Waste, December 2026): the posted signs read
+  "No Parking" with a day and hours and never say street sweeping; they read the same every week, and a car can be
+  ticketed any week. The crews' route maps sweep each posted street every other week (Week I and Week II; December 7,
+  2026 was a Week II), so the map keeps every week, as the signs do. Alleys are swept but none are posted, so the
+  alley lines stay off.
 - **Posted windows** are 1 to 4 hours (8 to 10 AM, 8 to 11 AM, 9 AM to noon, noon to 2 PM…), on weekdays, mostly in
   south and central Glendale. Commercial streets have overnight windows: Monday 3 to 6:30 AM, Tuesday 3 to 6 AM.
 - **The two sides often differ.** Of the 1,282 built blocks with both sides, 893 have a different day or window on each
@@ -55,11 +60,27 @@ No parking citations are published, so there is no ticket cross-check.
   within 30 m: along the railroad, inside business parks whose streets are not in the layer (Grand Central), or where
   the curb line strays from the centerline (20 km of them are 8 AM to 3 PM, 11 km overnight commercial windows).
 
+- **The signs' hours where the layer's differ** (`signHours`, December 2026). The posted routes were made to mirror the
+  No Parking signs, but Public Works named three places where the signs read otherwise than the layer:
+  - Early "F": S Central Ave, S Brand Blvd and S Glendale Ave south of Colorado St are 7 to 8 AM (orange on the
+    Thursday and Friday Week II route maps), not the 8 to 10 of the rest of Posted F. The Friday map ends the orange
+    at San Fernando Rd, so S Brand Blvd's Friday side south of it keeps 8 to 10. 127 rules.
+  - Posted D, downtown between Brand Blvd and Glendale Ave (8 to 11 in the layer): 8 to 10 from Colorado St to the 134
+    (192 rules, all Tuesday or Wednesday), 9 to 11 from the 134 to Glenoaks Blvd (32 rules, Monterey Rd and the ends of
+    the streets that reach it). A block's midpoint decides its side of each line. 8 to 11 east of Glendale Ave is
+    Posted G and stays.
+  - Carlton Dr reads 9 to 11 (10 to 12 in the layer; the crews sweep it 10 to 11 at a private school's request).
+    2 rules.
+
+  Handwritten notes on the older D maps give other windows for single blocks (8:30 to 10:30, 7 to 9); Public Works'
+  answer covers the whole zone, so the build follows it. `report.json` `signHours` counts each change.
+
 Result (`data/glendale/report.json`): **1,505 blocks, 2,787 sides, 2,796 rules**. `segments.json` is 371 KB.
 
 ## Unverified
 
-1. That 8 AM to 3 PM streets are unposted (four Street View checks), and that every other window is posted.
+1. That 8 AM to 3 PM streets are unposted (four Street View checks), and that every other window is posted. Public
+   Works said some signs were changed over the years after complaints, so a block's sign can still differ from the map.
 2. The fine (not published), and whether a weekend holiday is kept on the Friday before or the Monday after (2026-07-03,
    2027-06-18, 2027-07-05, 2027-12-24 are not listed, so the map shows sweeps those days).
 3. Block ids are the Streets layer's `OBJECTID`, its only key; a republish of the layer could renumber them.
