@@ -1,7 +1,7 @@
 # CURB — App Store Connect listing (paste-ready)
 
 **Name** (≤30): `CURB: Street Parking Map` (Ale's pick, 1 Nov 2026, live with 1.0.6; was `CURB: SF Street Parking`)
-**Subtitle** (≤30): `Sweeping alerts for 41 cities` (saved in App Store Connect on 9 Dec 2026, goes live with 1.0.10; 41 = SF plus the 40 public city maps, after Culver City on 2 Dec and Edmonton, Ottawa, Sherbrooke and Trois-Rivières on 8 Dec). Before that `Sweeping alerts for 36 cities` (live with 1.0.9 since 2 Dec 2026: the owner's pick of 1 Dec 2026, "Build 1.0.9 for TestFlight" with the store copy for 35 cities, 36 once Revere went public the same day; 36 = SF plus the 35 public city maps). Live until then: `Sweeping alerts for 28 cities` (28 since 19 Nov 2026, when Lodi went public on the site: the owner's pick of 16 Nov, one version for both; 27 from the owner's pick of 13 Nov 2026, goes in with 1.0.8; was `Sweeping alerts for 25 cities`, live since 1.0.6, which left out Boston and Somerville). 28 = SF plus the 27 public city maps, as curb.guide/cities counts them
+**Subtitle** (≤30): `Sweeping alerts for 41 cities` (saved in App Store Connect on 9 Dec 2026, live with 1.0.10 since 10 Dec 2026; 41 = SF plus the 40 public city maps, after Culver City on 2 Dec and Edmonton, Ottawa, Sherbrooke and Trois-Rivières on 8 Dec). Before that `Sweeping alerts for 36 cities` (live with 1.0.9 since 2 Dec 2026: the owner's pick of 1 Dec 2026, "Build 1.0.9 for TestFlight" with the store copy for 35 cities, 36 once Revere went public the same day; 36 = SF plus the 35 public city maps). Live until then: `Sweeping alerts for 28 cities` (28 since 19 Nov 2026, when Lodi went public on the site: the owner's pick of 16 Nov, one version for both; 27 from the owner's pick of 13 Nov 2026, goes in with 1.0.8; was `Sweeping alerts for 25 cities`, live since 1.0.6, which left out Boston and Somerville). 28 = SF plus the 27 public city maps, as curb.guide/cities counts them
 **Category:** Navigation (primary), Utilities (secondary) · **Price:** Free · **Age:** 4+
 **Support URL:** https://curb.guide
 
@@ -70,6 +70,8 @@ for 40, and "Push, set up and submit". Nothing changes inside the app: the versi
 and the age rating answers (saved 9 Dec 2026 on 1.0.10, created that day for them: Shared Location Yes, the owner's pick,
 for "Share where I parked"; Dating and Relationships No; the calculated rating stays 4+). The rest is curb.guide, already
 live, new since 1.0.9.
+LIVE 10 Dec 2026, 9:52 AM PT: approved by Apple and released automatically (the App Store lookup reads 1.0.10, this
+What's New and 10 screenshots).
 SUBMITTED 10 Dec 2026 (the owner's pick "Push, set up and submit"; App Store Connect was signed out in Chrome, so through
 Itsyconnect, his "Can you use Itsyconnect?"): build 69 (Xcode Cloud, 1.0.10 (15)) attached, this What's New and the
 MORE CITIES 40 description saved and read back word for word, promotional text and subtitle at 41, App Review notes kept
