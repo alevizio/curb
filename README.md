@@ -1,14 +1,20 @@
 # CURB
 
-**Know where to park in SF.** Live at **[curb.guide](https://curb.guide)**.
+**Street sweeping and parking maps for 41 cities in the US and Canada.** Live at **[curb.guide](https://curb.guide)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2F5BD0)](LICENSE)
 [![Live](https://img.shields.io/badge/live-curb.guide-1F9E5A)](https://curb.guide)
-[![Data: DataSF](https://img.shields.io/badge/data-DataSF-E0322E)](https://data.sf.gov)
+[![Data: city open data](https://img.shields.io/badge/data-city%20open%20data-E0322E)](https://curb.guide/cities)
 
 ![CURB — every SF curb colored by its next street sweep, with the times tickets actually land on each block](docs/curb-screenshot.png)
 
-San Francisco posts a 2-hour street-cleaning window. We pulled **about 1.35 million real
+Every curb side is colored by its next street sweep (or the city's other towable or ticketed rule, like alternate
+side or winter night parking), with free alerts the evening before and 30 minutes before. No account, no ads. Each map
+is built from the schedule its city publishes, and the posted street sign always has the final word. On the web at
+[curb.guide](https://curb.guide), in the [iPhone app](https://apps.apple.com/app/id6780998238) and in the
+[Android beta](https://curb.guide/android).
+
+It started in San Francisco, which posts a 2-hour street-cleaning window. We pulled **about 1.35 million real
 citations** (over a million matched to their exact blocks): on the median block, most of the tickets land inside a
 **~20-minute span**. CURB puts that on a map — every curb in SF colored by its next
 sweep, with the posted schedule AND the times tickets are actually written there,
@@ -23,6 +29,33 @@ free tiers. Free, no accounts, no ads, no cookies.
 Read the data story: **[curb.guide/tickets](https://curb.guide/tickets)** · How it
 works: **[curb.guide/about](https://curb.guide/about)** · Contributions welcome —
 see [CONTRIBUTING.md](CONTRIBUTING.md) · Security: [SECURITY.md](SECURITY.md)
+
+## Cities
+
+**United States**
+
+- **California:** [San Francisco](https://curb.guide/), [Berkeley](https://curb.guide/berkeley), [Culver City](https://curb.guide/culver-city), [Glendale](https://curb.guide/glendale), [Los Angeles](https://curb.guide/los-angeles), [Oakland](https://curb.guide/oakland), [Riverside](https://curb.guide/riverside), [Sacramento](https://curb.guide/sacramento), [San Diego](https://curb.guide/san-diego), [San Jose](https://curb.guide/san-jose), [Santa Ana](https://curb.guide/santa-ana), [Santa Barbara](https://curb.guide/santa-barbara), [Santa Monica](https://curb.guide/santa-monica), [Unincorporated LA County](https://curb.guide/la-county)
+- **Colorado:** [Denver](https://curb.guide/denver)
+- **District of Columbia:** [Washington, DC](https://curb.guide/washington-dc)
+- **Illinois:** [Chicago](https://curb.guide/chicago)
+- **Massachusetts:** [Boston](https://curb.guide/boston), [Everett](https://curb.guide/everett), [Malden](https://curb.guide/malden), [Revere](https://curb.guide/revere), [Somerville](https://curb.guide/somerville)
+- **Michigan:** [Grand Rapids](https://curb.guide/grand-rapids)
+- **Minnesota:** [Saint Paul](https://curb.guide/saint-paul)
+- **New Jersey:** [Hoboken](https://curb.guide/hoboken), [Lodi](https://curb.guide/lodi), [Paterson](https://curb.guide/paterson)
+- **New York:** [New York City](https://curb.guide/new-york)
+- **Pennsylvania:** [Philadelphia](https://curb.guide/philadelphia), [Pittsburgh](https://curb.guide/pittsburgh)
+- **Virginia:** [Norfolk](https://curb.guide/norfolk)
+- **Wisconsin:** [Madison](https://curb.guide/madison), [Milwaukee](https://curb.guide/milwaukee)
+
+**Canada**
+
+- **Alberta:** [Calgary](https://curb.guide/calgary), [Edmonton](https://curb.guide/edmonton)
+- **Manitoba:** [Winnipeg](https://curb.guide/winnipeg)
+- **Ontario:** [Ottawa](https://curb.guide/ottawa), [Toronto](https://curb.guide/toronto)
+- **Quebec:** [Montréal](https://curb.guide/montreal), [Sherbrooke](https://curb.guide/sherbrooke), [Trois-Rivières](https://curb.guide/trois-rivieres)
+
+Each city's rule, fine, holidays and sources: **[curb.guide/cities](https://curb.guide/cities)**. Not on the list?
+[Ask for your city](https://curb.guide/cities#request).
 
 ## Run locally
 ```bash
