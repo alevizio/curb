@@ -669,14 +669,15 @@ async function main() {
       { name: 'OpenStreetMap (sentido de circulación, calles peatonales)', url: 'https://www.openstreetmap.org/copyright', license: 'ODbL, © OpenStreetMap contributors', fetched: fetched(SOURCES.osm.file) },
       { name: 'Feriados nacionales 2026', url: SOURCES.holidays.url, license: 'argentina.gob.ar', fetched: fetched(SOURCES.holidays.file) },
     ],
+    // the paid card (index.html): its rows, since the hours change with the season, and the line under them
+    paidFacts: [['Mon to Sat', '8 AM to 8 PM'], ['16 Dec to 15 Mar', '8 AM to 11 PM']],
+    paidNote: 'Free on Sundays and holidays · pay in the SEM Mobile app or at a shop',
     words: {
       what: 'parking rules', tagline: 'paid parking and no parking, curb by curb',
       rule: 'Downtown, between Buenos Aires, España, Colón and 25 de Mayo, parking is paid Monday to Saturday, 8 to 20, and 8 to 23 from 16 December to 15 March. Some streets ban parking from 7 to 24 or all day.',
       afterpass: 'Not paying: 30 hours of parking if you pay within 24 hours, then 100 to 150 hours at the municipal court. Free on Sundays and holidays.',
       dataNotes: 'The paid zone is drawn from the ordinance\'s boundary streets on the Municipio\'s street map, and the no parking streets from the ordinance\'s list (updated April 2026). Outside downtown the map shows only those streets. Signs, loading zones, bus stops and garage entrances are not in the data: the posted sign always has the final word.',
       alerts: 'Alerts work on the no parking streets.',
-      // the paid card's facts and line, for index.html once it reads them from the city (today they are Buenos Aires's)
-      paid: { facts: [['Mon to Sat', '8 AM to 8 PM'], ['16 Dec to 15 Mar', '8 AM to 11 PM']], line: 'Free on Sundays and holidays · pay in the SEM Mobile app or at a shop' },
     },
     og: { h1: 'Sabé dónde<br>estacionar en<br>Mar del Plata', h1Size: 58, sub: 'El estacionamiento medido y las prohibiciones de cada cuadra, con alertas.',
       from: 'con datos del Municipio', no: '<span style="font-size:27px">ESTACIONAMIENTO</span><br>MEDIDO', days: 'LUNES A SÁBADOS', time: '8 <span class="to">a</span> 20 <small>HS</small>', tow: '',
@@ -686,7 +687,8 @@ async function main() {
       afterpass: 'Si no pagás: 30 horas de estacionamiento si pagás dentro de las 24 horas, y después de 100 a 150 horas en el Juzgado de Faltas. Domingos y feriados es libre.',
       dataNotes: 'La zona del medido sale de las calles que la limitan según la ordenanza, dibujada sobre el callejero del Municipio, y las calles con prohibición, de la lista de la ordenanza (actualizada en abril de 2026). Fuera del centro el mapa muestra solo esas calles. Los carteles, las zonas de carga y descarga, las paradas de colectivo y las entradas de garaje no están en los datos: siempre manda el cartel.',
       alerts: 'Las alertas funcionan en las calles con prohibición.',
-      paid: { facts: [['Lun. a sáb.', '8 a 20 h'], ['16/12 al 15/3', '8 a 23 h']], line: 'Gratis domingos y feriados · pagás con la app SEM Mobile o en comercios' },
+      paidFacts: [['Lun. a sáb.', '8 a 20 h'], ['16/12 al 15/3', '8 a 23 h']],
+      paidNote: 'Gratis domingos y feriados · pagás con la app SEM Mobile o en comercios',
     },
   };
   const report = {
