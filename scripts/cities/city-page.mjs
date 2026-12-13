@@ -76,7 +76,7 @@ function cityPage(id) {
   const esWords = spanish ? [[words.rule, c.words_es.rule], [' Tap where you parked for the rules.', ' Tocá la cuadra donde estacionaste para ver las reglas.'],
     [`You're on ${c.name}'s map.`, `Estás en el mapa de ${c.name}.`], [`${c.name} neighborhoods`, `Barrios de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Hecho con los datos abiertos de la Ciudad.']] : []),
-    [words.afterpass, c.words_es.afterpass], [words.dataNotes, c.words_es.dataNotes]].filter(([en, e]) => en && e) : [];
+    [words.afterpass, c.words_es.afterpass], [words.dataNotes, c.words_es.dataNotes], [c.paidNote, c.words_es.paidNote]].filter(([en, e]) => en && e) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;

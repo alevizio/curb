@@ -1640,6 +1640,15 @@ const KIND={free:{rank:2,head:'All day',kicker:'Free parking',v:'Free all day',b
 const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='never'?'--gray':'--ink');
 // A paid side's next paid window (its rows' kindRules, lib/city.js): "Paid until 8 PM" while it runs, "Free until Mon 8AM" before
 const paidNext=row=>((row&&row.kindRules)||[]).map(r=>nextSweep(r)).filter(Boolean).sort((a,b)=>a.start-b.start)[0]||null;
+// A paid side's hours from its own rules: days with the same windows grouped, Monday first ("Mon to Fri" · "8AM to 8PM",
+// "Saturday" · "8AM to 1PM"; Mendoza's "Mon to Sat" · "8:30AM to 1:30PM, 4:30PM to 9PM")
+const WEEKDAY_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WK3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function paidHours(row){
+  const by=[1,2,3,4,5,6,0].map(d=>[d,((row&&row.kindRules)||[]).filter(r=>normDay(r.weekday)===d).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
+  const out=[];
+  for(const [d,w] of by){const g=out[out.length-1]; if(g&&g.w===w&&(g.to+1)%7===d)g.to=d; else out.push({from:d,to:d,w});}
+  return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);
+}
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
 function offsetLine(latlngs, meters, sign){
@@ -2332,7 +2341,7 @@ function openSheet(group, activeKey){
   }
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
-  else if(_kind==='paid'){_facts.push(['Mon to Fri','8 AM to 8 PM',''],['Saturday','8 AM to 1 PM','']);}
+  else if(_kind==='paid'){_facts.push(...paidHours(active.rows[0]).map(([l,v])=>[l,v,'']));}
   else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0];
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
@@ -2340,7 +2349,7 @@ function openSheet(group, activeKey){
   if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
   else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',KIND[_otherKind].fact,_otherKind==='free'?'green':'']);
   const factsHtml=(_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'')
-    +(_kind==='paid'?'<div class="asched">Free on Sundays and holidays · pay in the Blinkay app or at a shop</div>':'');
+    +(_kind==='paid'&&_cfg&&_cfg.paidNote?`<div class="asched">${_cfg.paidNote}</div>`:'');   // city.json paidNote: when it's free, how to pay
   const calPref=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
   // Crowdsourced "Correct a Sign": opens the repo's existing wrong-data issue FORM with this block's
   // context pre-filled (block + what CURB shows), so the reporter just adds the sign + a photo. The

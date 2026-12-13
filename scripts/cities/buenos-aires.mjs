@@ -290,6 +290,7 @@ async function main() {
     agency: 'Secretaría de Tránsito, Ciudad de Buenos Aires',
     scheduleUrl: 'https://buenosaires.gob.ar/gcaba_historico/jefaturadegabinete/movilidad/transporte/normas-de-estacionamiento',
     kinds: true,   // free and never sides are kept and drawn (lib/city.js, index.html KIND)
+    paidNote: 'Free on Sundays and holidays · pay in the Blinkay app or at a shop',   // the paid card's line (index.html)
     languages: ['es', 'en'],
     sources: [
       { name: 'Normativa de estacionamiento (IDECABA, catalogo_og_130:estacionamiento_normativa)', url: SOURCES.curbs.url,
@@ -310,6 +311,7 @@ async function main() {
       from: 'con datos de la Ciudad', no: 'PROHIBIDO<br>ESTACIONAR', days: 'DÍAS HÁBILES', time: '7 <span class="to">a</span> 21 <small>HS</small>', tow: '',
       plate: 'Estacioná hasta <em>lun. 7 h</em>' },
     words_es: {
+      paidNote: 'Gratis domingos y feriados · pagás con la app Blinkay o en comercios',
       rule: 'Avenidas: prohibido estacionar en días hábiles de 7 a 21 h, y te puede llevar la grúa. Calles: se puede estacionar de los dos lados todo el día, salvo que un cartel diga otra cosa.',
       afterpass: 'Multa: 100 unidades fijas (UF), más en paradas de colectivo, entradas de garaje y ciclovías. Si estacionás donde no se puede, te puede llevar la grúa.',
       dataNotes: 'Cada lado de cada cuadra muestra la regla que publica la Ciudad (IDECABA, marzo de 2026). Las esquinas, las entradas de garaje, las paradas de colectivo y los carteles especiales no están en los datos: siempre manda el cartel.',
