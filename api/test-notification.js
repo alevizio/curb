@@ -16,7 +16,7 @@ import { renderOne, normLevel, normVoice, touchpointsFor, localHour } from '../l
 import { cityOf } from '../lib/cities.js';
 import { apnsConfigured, getProviderToken, openSession, sendOne, altHost } from './_apns.js';
 import { claimSlot } from './_store.js';
-import { sanitizeRules } from './_spot.js';
+import { sanitizeRules, langField } from './_spot.js';
 
 const HEX_TOKEN = /^[0-9a-fA-F]{64,200}$/;
 // Same push-service allowlist as save-subscription.js — without it the web-push branch is an SSRF
@@ -36,6 +36,9 @@ const dayName = (t, tz) => new Intl.DateTimeFormat('en-US', { timeZone: tz, week
 // A French watch's test (spot.lang 'fr', lib/notify-core.js): the label in French, the day and hour as the page writes them
 const LABEL_FR = { eve: 'La veille', morn: 'Le matin même', lead: '30 min avant', tonight: 'La veille' };
 const DAY_FR = { Sun: 'dim.', Mon: 'lun.', Tue: 'mar.', Wed: 'mer.', Thu: 'jeu.', Fri: 'ven.', Sat: 'sam.' };
+// a Spanish watch's (spot.lang 'es', Buenos Aires) the same way
+const LABEL_ES = { eve: 'La noche anterior', morn: 'Esa mañana', lead: '30 min antes', tonight: 'La noche anterior' };
+const DAY_ES = { Sun: 'dom.', Mon: 'lun.', Tue: 'mar.', Wed: 'mié.', Thu: 'jue.', Fri: 'vie.', Sat: 'sáb.' };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') { res.status(405).json({ error: 'POST only' }); return; }
@@ -65,10 +68,10 @@ export default async function handler(req, res) {
       // night (Madison) gets the winter words
       ...(city.id !== 'sf' ? { city: city.id } : {}),
       ...(Array.isArray(real.rules) ? { rules: sanitizeRules(real.rules) } : {}),
-      // the page's language, so a French page's test reads in French
-      ...(real.lang === 'fr' ? { lang: 'fr' } : {}),
+      // the page's language, so a French or Spanish page's test reads in its language
+      ...langField(real.lang),
     };
-    const fr = spot.lang === 'fr';
+    const fr = spot.lang === 'fr', es = spot.lang === 'es';
     const a = city.core.alertAnchors(sweep);
     const fireAt = { eve: +a.eve, morn: sweep - 2 * 3600e3, lead: sweep - 30 * 60000, tonight: +a.tonight };
     // "all" replays the caller's ACTUAL cadence (Light=1, Normal=2, Intense=3; a night sweep = tonight).
@@ -76,8 +79,9 @@ export default async function handler(req, res) {
       const mins = tp === 'lead' ? 30 : tp === 'morn' ? 120 : undefined;
       const r = renderOne(spot, tp, { level, voice, mins });
       // a declared rule's push (Toronto's snow routes) comes when the City declares it, at no set time
-      const title = r.key === 'winter' ? (fr ? 'Test · Quand la Ville l’annonce' : 'Test · When the City declares it')
+      const title = r.key === 'winter' ? (fr ? 'Test · Quand la Ville l’annonce' : es ? 'Prueba · Cuando la Ciudad lo anuncie' : 'Test · When the City declares it')
         : fr ? `Test · ${LABEL_FR[r.key]} (${DAY_FR[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'fr')})`
+        : es ? `Prueba · ${LABEL_ES[r.key]} (${DAY_ES[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'es')})`
         : `Test · ${LABEL[r.key]} (${dayName(fireAt[r.key], city.tz)} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz)})`;
       return { key: r.key, tag: testTag(r.key), title, body: `${r.title}. ${r.body}`, urgent: r.urgent };
     });

@@ -584,6 +584,24 @@ describe('two watches on one device', () => {
     expect(got.aps).toMatchObject({ alert: { title: '🧹 Nettoyage demain' }, category: 'curb-sweep' });   // the app's buttons are its own, in English
   });
 
+  it('a Spanish watch (spot.lang es, saved from a page showing Spanish) gets its push and its button in Spanish; the APNs category stays', async () => {
+    arm2({ ...north, lang: 'es' }, south);
+    vi.setSystemTime(EVE);
+    await run(bearer());
+    const [es, en] = send.mock.calls.map(([, p]) => JSON.parse(p));
+    expect(es).toMatchObject({ title: '🧹 Mañana pasa la barredora', body: expect.stringContaining('Steiner St (lado norte)'), actions: [{ action: 'moved', title: 'Ya moví el auto' }] });
+    expect(en).toMatchObject({ title: '🧹 Sweep day tomorrow', actions: [{ action: 'moved', title: 'I moved my car' }] });
+    const tok = 'ab'.repeat(32);
+    for (const k of Object.keys(kv)) delete kv[k];
+    mem['curb:subs'] = {};
+    mem['curb:apns'] = { [tok]: JSON.stringify({ token: tok, spot: { ...south, lang: 'es' }, notified: {}, savedAt: NOW, platform: 'ios' }) };
+    Object.assign(process.env, { APNS_KEY_P8: 'k', APNS_KEY_ID: 'KEYID', APNS_TEAM_ID: 'TEAMID' });
+    let got = null;
+    apnsReply = (t, collapse, aps) => { got = aps; return { status: 200 }; };
+    await run(bearer());
+    expect(got.aps).toMatchObject({ alert: { title: '🧹 Mañana pasa la barredora' }, category: 'curb-sweep' });
+  });
+
   it('a muted sweep ("I moved my car") sends nothing more, and the next sweep alerts as usual', async () => {
     arm2(north, south);
     mem['curb:subs'][EP] = rec(EP, north, { moved: north.nextSweepISO });

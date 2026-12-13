@@ -111,7 +111,7 @@ try {
   // Buenos Aires (city.json kinds): a side free all day and a side never allowed each open with their own words and color,
   // no countdown, no alerts
   if (city.kinds) {
-    for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i]]) {
+    for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i], ['paid', /^(Paid parking Until \d|Free until \w+ \d)/i]]) {
       const at = await p.evaluate(async (k) => {
         for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => r.kind === k)) return { c: String(b.c), m: PLACE.midpoint(b.g) };
         return null;

@@ -79,9 +79,11 @@ const blockId = (v, city) => (city !== 'boston' && CITY_IDS.includes(city)
   : String(v || '').replace(/[^0-9]/g, '').slice(0, 12));
 const unknownCity = (v) => v != null && v !== '' && !CITY_IDS.includes(v);
 // The language of the page the watch was turned on from (owner pick 2026-12-08, "Build French alerts"): French when that page
-// showed French (lib/i18n-fr.js), so its pushes are worded in French (lib/notify-core.js). Only 'fr' is kept: anything else,
-// and a save from the English page, leaves no field, so an English watch stores exactly as before.
-const langField = (v) => (v === 'fr' ? { lang: 'fr' } : {});
+// showed French (lib/i18n-fr.js), so its pushes are worded in French (lib/notify-core.js), or Spanish when it showed Spanish
+// (lib/i18n-es.js, Buenos Aires). Only 'fr' and 'es' are kept: anything else, and a save from the English page, leaves no
+// field, so an English watch stores exactly as before.
+const LANGS = ['fr', 'es'];
+export const langField = (v) => (LANGS.includes(v) ? { lang: v } : {});
 // Montréal's snow loading (owner pick 2026-12-10, "Preview map + alerts"; lib/snow-ui.js on /montreal?neige=1): the watched
 // side's id as the City's Info-Neige writes it (COTE_RUE_ID = the block × 10 + 1 right | 2 left), so the sender can push its
 // snow loading (lib/notify-core.js snowPlan). Kept only for a Montréal side whose id names the same block; a save from the

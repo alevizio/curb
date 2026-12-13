@@ -1,6 +1,6 @@
 // Tests for the Buenos Aires build (scripts/cities/buenos-aires.mjs): the City's rule strings, names, holidays.
 import { describe, it, expect } from 'vitest';
-import { rulesFor, kindOf, nameEs, holidaysFrom, derivedHolidays, FLAG, RULES } from './buenos-aires.mjs';
+import { rulesFor, kindOf, nameEs, holidaysFrom, derivedHolidays, parsePaid, FLAG, RULES, PAID_RULES } from './buenos-aires.mjs';
 
 describe('rulesFor: the layer\'s seven rule strings', () => {
   it('knows every one, and nothing else', () => {
@@ -79,5 +79,25 @@ describe('holidays', () => {
     expect(y['2027-11-20']).toMatch(/Soberanía/);     // Saturday: stays
     expect(y['2027-02-08']).toBe('Carnaval');
     expect(y['2027-03-26']).toBe('Viernes Santo');
+  });
+});
+
+describe('paid block sides (the City\'s "Tramos Tarifado" PDF, as PDFKit reads it)', () => {
+  const text = `=== page 1
+Tipo Calle Altura Inicial Altura Final Lado Sentido Barrio Comuna Tipo de Tarifa
+AVENIDA ACHAVAL RODRIGUEZ, T., DR. AV. 1121 1400 izquierdo DOBLE PUERTO MADERO Comuna 1 Progresiva
+CALLE ACUÑA DE FIGUEROA, FRANCISCO 201 300 derecho DECRECIENTE ALMAGRO Comuna 5 Simple
+CALLE AGUERO 1001 1100 izquierdo DECRECIENTE RECOLETA Comuna 2 Progresiva`;
+  it('reads every row: street (plain), numbers, side, price mode', () => {
+    const rows = parsePaid(text);
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toEqual({ street: 'ACHAVAL RODRIGUEZ T DR AV', from: 1121, to: 1400, side: 'izquierdo', mode: 'Progresiva', barrio: 'PUERTO MADERO' });
+    expect(rows[1].street).toBe('ACUNA DE FIGUEROA FRANCISCO');
+    expect(rows[2]).toMatchObject({ street: 'AGUERO', from: 1001, to: 1100, side: 'izquierdo', mode: 'Progresiva' });
+  });
+  it('paid hours: business days 8 to 20, Saturday 8 to 13, off on holidays, read back as the paid kind', () => {
+    expect(PAID_RULES.map((r) => [r[0], r[1], r[2]])).toEqual([[1, 8, 20], [2, 8, 20], [3, 8, 20], [4, 8, 20], [5, 8, 20], [6, 8, 13]]);
+    expect(PAID_RULES.every((r) => r[5] === FLAG.PAID)).toBe(true);
+    expect(kindOf(PAID_RULES)).toBe('paid');
   });
 });

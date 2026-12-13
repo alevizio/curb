@@ -113,6 +113,18 @@ function card(id) {
     .replace('<div class="s-tow">TOW ZONE</div>', flags & 2 ? '<div class="s-tow">TOW ZONE</div>' : '')
     .replace('<div class="t">Park until <em>Mon 8 am</em></div>', `<div class="t"${fit(plate.replace(/<[^>]+>/g, ''), 19, 19)}>${plate}</div>`)
     .replace('<div class="s">curb.guide/boston</div>', `<div class="s"${fit(`curb.guide/${id}`, 17, 11, true)}>curb.guide/${id}</div>`);
+  // A city whose card needs its own words and sign (city.json `og`: Buenos Aires, in Spanish, with the avenue rule's sign,
+  // not its most common rule, which is "never"): each field replaces the generated one; '' removes a sign line.
+  const og = c.og;
+  if (og) out = out
+    .replace(/<h1 style="font-size:\d+px">[\s\S]*?<\/h1>/, `<h1 style="font-size:${og.h1Size || size}px">${og.h1}<span class="hl">.</span></h1>`)
+    .replace(/<p class="sub">[\s\S]*?<\/p>/, `<p class="sub">${esc(og.sub)}</p>`)
+    .replace(/<b>from [^<]*<\/b>/, `<b>${esc(og.from)}</b>`)
+    .replace('<div class="s-no">NO PARKING</div>', `<div class="s-no">${og.no}</div>`)
+    .replace(/<div class="s-days">[^<]*<\/div>/, `<div class="s-days">${og.days}</div>`)
+    .replace(/<div class="s-time">[\s\S]*?<\/div>\n/, og.time ? `<div class="s-time">${og.time}</div>\n` : '')
+    .replace('<div class="s-tow">TOW ZONE</div>', og.tow ? `<div class="s-tow">${og.tow}</div>` : '')
+    .replace(/<div class="t"[^>]*>[\s\S]*?<\/div>/, `<div class="t"${fit(og.plate.replace(/<[^>]+>/g, ''), 19, 19)}>${og.plate}</div>`);
   if (/Boston/.test(out.replace(/template-boston/g, ''))) throw new Error(`og-city ${id}: the card still says Boston`);
   const tmp = `${ROOT}og/.card-${id}.html`;
   fs.writeFileSync(tmp, out);

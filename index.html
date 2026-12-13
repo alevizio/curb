@@ -457,7 +457,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
     border-radius:7px;padding:4px 9px;white-space:nowrap}
   .hmeter .metico{width:14px;height:14px}
   .verdict.now .head{color:var(--red-text)} .verdict.soon .head{color:var(--amber-text)} .verdict.ok .head{color:var(--green-text)}
-  .verdict.never .head{color:var(--ink-soft)} .verdict.nostop .head{color:var(--ink)}
+  .verdict.never .head{color:var(--ink-soft)} .verdict.nostop .head{color:var(--ink)} .verdict.paid .head{color:var(--meter)}
   .where{font-size:15px;font-weight:700;margin:8px 0 2px;display:flex;align-items:center;gap:8px}
   .where .blk{color:var(--ink-soft);font-weight:600}
   .where .wtxt{flex:1;min-width:0;overflow-wrap:break-word}
@@ -718,7 +718,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .leaflet-tooltip.curbtip::before{display:none}
   .curbtip .tip-head{font-family:'Anton',sans-serif;font-size:17px;line-height:1;text-transform:uppercase;margin-bottom:4px}
   .curbtip.now .tip-head{color:var(--red-text)} .curbtip.soon .tip-head{color:var(--amber-text)} .curbtip.ok .tip-head{color:var(--green-text)}
-  .curbtip.never .tip-head{color:var(--ink-soft)} .curbtip.nostop .tip-head{color:var(--ink)}
+  .curbtip.never .tip-head{color:var(--ink-soft)} .curbtip.nostop .tip-head{color:var(--ink)} .curbtip.paid .tip-head{color:var(--meter)}
   .curbtip .tip-where{font-size:12px;font-weight:700}
   .curbtip .tip-where .blk{color:var(--ink-soft);font-weight:600}
   .curbtip .tip-side{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-top:3px}
@@ -1635,8 +1635,11 @@ const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;
 const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;
 const KIND={free:{rank:2,head:'All day',kicker:'Free parking',v:'Free all day',badge:'FREE',fact:'Free',cls:'ok'},
   never:{rank:1,head:'Any time',kicker:'No parking',v:'No parking, any time',badge:'NO PARKING',fact:'Never',cls:'never'},
-  nostop:{rank:1,head:'Any time',kicker:'No parking or stopping',v:'No parking or stopping, any time',badge:'NO STOPPING',fact:'No stopping',cls:'nostop'}};
-const kindColor=k=>getCSS(k==='free'?'--green':k==='never'?'--gray':'--ink');
+  nostop:{rank:1,head:'Any time',kicker:'No parking or stopping',v:'No parking or stopping, any time',badge:'NO STOPPING',fact:'No stopping',cls:'nostop'},
+  paid:{rank:2,head:'Mon to Sat',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}};
+const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='never'?'--gray':'--ink');
+// A paid side's next paid window (its rows' kindRules, lib/city.js): "Paid until 8 PM" while it runs, "Free until Mon 8AM" before
+const paidNext=row=>((row&&row.kindRules)||[]).map(r=>nextSweep(r)).filter(Boolean).sort((a,b)=>a.start-b.start)[0]||null;
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
 function offsetLine(latlngs, meters, sign){
@@ -2068,7 +2071,7 @@ function drawSegments(rows){
         // content re-renders per open with a fresh Date, but className is frozen at bind
         // time — re-sync the verdict color class so the headline can't go stale.
         hit.on('tooltipopen',e=>{const el=e.tooltip.getElement();
-          if(el){el.classList.remove('now','soon','ok','never','nostop');el.classList.add(tipCls());}});
+          if(el){el.classList.remove('now','soon','ok','never','nostop','paid');el.classList.add(tipCls());}});
         hit.on('mouseover',()=>vis.setStyle({weight:9,opacity:1}));
         hit.on('mouseout',()=>vis.setStyle({weight:5,opacity:.95}));
       }
@@ -2194,7 +2197,7 @@ function alertSpotFor(group, side, armNs, armRow){
   return {
     corridor: group.corridor||'', limits: group.limits||'', blockside: side.blockside||'',
     nextSweepISO: armNs.start.toISOString(), leadMinutes: 30, multi: 1, ...(CITY!=='sf'?{city:CITY}:{}),
-    level: getAlertLevel(), voice: getAlertVoice(), ...(document.documentElement?.lang==='fr'?{lang:'fr'}:{}),
+    level: getAlertLevel(), voice: getAlertVoice(), ...(['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{}),
     ...(_et?{tip:fmtMin(_et.avg)}:{}),
     ...(r0?{rule:ruleOf(r0), rules:(side.rows||[r0]).map(ruleOf), cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),
     ...(!a.night&&+a.eve>Date.now()+6e5&&+a.eve<+armNs.start?{eveningISO:a.eve.toISOString()}:{}),
@@ -2228,13 +2231,15 @@ function openSheet(group, activeKey){
   // past its season's break: "No sweeping until" / "April" / "next Mon 4/5"
   const _season=seasonFor(active.rows,ns); if(_season){kicker='No sweeping until';head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
+  if(_kind==='paid'){const pn=paidNext(active.rows[0]);
+    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}}
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
   const sidesHtml=others.map(s=>{
     const k=s.kind||sideKind(s.rows);
     if(k)return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
-      <div class="badge"><div class="d">24 H</div><div class="t"></div><div class="sc">${KIND[k].badge}</div></div>
+      <div class="badge"><div class="d">${k==='paid'?'8 TO 20':'24 H'}</div><div class="t"></div><div class="sc">${KIND[k].badge}</div></div>
       <div class="smeta"><div class="nm">${s.blockside||'Curbside'}</div><div class="nx ${k==='free'?'green':''}">${KIND[k].v}</div></div></div>`;
     const r=s.row||s.rows[0]; const ban=isBanRow(r); const rp=relPhrase(s.ns,ban), so=seasonFor(s.rows,s.ns);
     const weeks=[r.week1,r.week2,r.week3,r.week4,r.week5].map(x=>String(x)==="1");
@@ -2312,7 +2317,7 @@ function openSheet(group, activeKey){
   const _holNote=!_hol?'':`<div class="holcard"><span class="hic" aria-hidden="true">${ICONS.cal}</span><div><div class="hk">City holiday</div>`
     +(_holS?`<div class="hh">Holiday schedule</div><div class="hs"><b>${_hol.name}</b> · ${_holDate}. Regular sweeps are off; this side is swept at its posted holiday hours.</div>`
       :_holDone?`<div class="hh">Regular sweeps off</div><div class="hs"><b>${_hol.name}</b> · today. This side's holiday sweep is over. Leave your car where it is.</div>`
-      :`<div class="hh">No street sweeping</div><div class="hs"><b>${_hol.name}</b> · ${_holDate}. Leave your car where it is.</div>`)+`</div></div>`;
+      :`<div class="hh">${_ban?'No parking rule off':'No street sweeping'}</div><div class="hs"><b>${_hol.name}</b> · ${_holDate}. Leave your car where it is.</div>`)+`</div></div>`;
   // the side's holiday schedule like its sign, unless the line above or the card already shows those hours, or the
   // card says nothing sweeps that date (New Year's Day, Thanksgiving, Christmas): "on city holidays" would contradict it
   const _hr=(active.rows||[]).find(isHolidayRow);
@@ -2327,13 +2332,15 @@ function openSheet(group, activeKey){
   }
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
+  else if(_kind==='paid'){_facts.push(['Mon to Fri','8 AM to 8 PM',''],['Saturday','8 AM to 1 PM','']);}
   else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0];
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
   const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
   if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
   else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',KIND[_otherKind].fact,_otherKind==='free'?'green':'']);
-  const factsHtml=_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'';
+  const factsHtml=(_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'')
+    +(_kind==='paid'?'<div class="asched">Free on Sundays and holidays · pay in the Blinkay app or at a shop</div>':'');
   const calPref=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
   // Crowdsourced "Correct a Sign": opens the repo's existing wrong-data issue FORM with this block's
   // context pre-filled (block + what CURB shows), so the reporter just adds the sign + a photo. The
@@ -3232,7 +3239,7 @@ function renderAlertsPanel(){
   const test=document.getElementById('apTest');
   if(test)test.onclick=e=>{
     const x=liveAlerts().map(a=>AP.sides[alertId(a)]).find(x=>x&&x.spot);
-    sendTestPush({...(x?x.spot:{}),level:getAlertLevel(),voice:getAlertVoice(),...(document.documentElement?.lang==='fr'?{lang:'fr'}:{})},e.currentTarget);
+    sendTestPush({...(x?x.spot:{}),level:getAlertLevel(),voice:getAlertVoice(),...(['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{})},e.currentTarget);
   };
   apTimerWire();
   const all=document.getElementById('apAllOff'); if(all)all.onclick=()=>{AP.confirmAll=true;renderAlertsPanel();document.getElementById('apAllNo').focus();};
@@ -3428,7 +3435,7 @@ function timerFail(r){
 // Start a timer on `side` ending at `end` (ms), or move a running one there (+30 min, another curb: one per device)
 async function setTimer(side,end,how){
   if(TMR.busy)return;
-  const spot={kind:'timer',endsISO:new Date(end).toISOString(),...how,...sideOf({...(CITY!=='sf'?{city:CITY}:{}),...side}),...(document.documentElement?.lang==='fr'?{lang:'fr'}:{})};
+  const spot={kind:'timer',endsISO:new Date(end).toISOString(),...how,...sideOf({...(CITY!=='sf'?{city:CITY}:{}),...side}),...(['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{})};
   const was=savedTimer(); TMR.busy=true; syncTimer();
   const r=await timerSend(spot);
   TMR.busy=false;
@@ -3713,7 +3720,7 @@ function movedWords(st,a,left,next){
 // its bridge with the side in the spot, which it forwards untouched to save-ios-subscription with its token.
 // → 'muted' | 'unmuted' | 'over' | 'not-found' | 'denied' | 'fail'
 async function movedSend(a,sweep,undo){
-  const spot={...sideOf(a),moved:true,sweep,...(undo?{undo:true}:{}),...(document.documentElement?.lang==='fr'?{lang:'fr'}:{})};
+  const spot={...sideOf(a),moved:true,sweep,...(undo?{undo:true}:{}),...(['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{})};
   if(window.__curbNativePush){
     const r=await nativePush(spot);
     return r.ok?(undo?'unmuted':'muted'):/^save-failed:404\b/.test(r.message)?'not-found':nativeDenied(r.message)?'denied':'fail';
@@ -4295,7 +4302,7 @@ function closeDayMenu(){const m=document.getElementById('dayMenu');if(!m||m.hidd
   // Buenos Aires (city.json kinds): the two curb kinds that never change join the legend (not toggles), and the day lens
   // goes: a day chip would hide every free and never side, which carry no weekday
   const _kc=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
-  if(_kc&&_kc.kinds){if(leg)leg.insertAdjacentHTML('beforeend','<span class="lst on"><i style="background:var(--gray)"></i>Never</span><span class="lst on"><i style="background:var(--ink)"></i>No stopping</span>');btn.hidden=true;}
+  if(_kc&&_kc.kinds){if(leg)leg.insertAdjacentHTML('beforeend','<span class="lst on"><i style="background:var(--meter)"></i>Paid</span><span class="lst on"><i style="background:var(--gray)"></i>Never</span><span class="lst on"><i style="background:var(--ink)"></i>No stopping</span>');btn.hidden=true;}
   btn.onclick=e=>{e.stopPropagation();if(menu.hidden){menu.hidden=false;btn.setAttribute('aria-expanded','true');}else closeDayMenu();};
   menu.addEventListener('click',e=>{if(e.target.closest('.dchip,.datechip'))setTimeout(closeDayMenu,120);});
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))closeDayMenu();});

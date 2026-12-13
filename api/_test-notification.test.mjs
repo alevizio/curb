@@ -63,6 +63,25 @@ describe('test push', () => {
     expect(en.plan[0].title).toBe('Test · Night before (Mon 8 PM)');
   });
 
+  it('a Buenos Aires avenue previews its no parking words; a Spanish watch (spot.lang es) previews them in Spanish', async () => {
+    // the avenue's rule as the page saves it (no parking 7 to 21 on business days), Tue Oct 6, 7 AM in Buenos Aires
+    const rules = [1, 2, 3, 4, 5].map((d) => ({ weekday: ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'][d], fromhour: '7', tohour: '21',
+      week1: '1', week2: '1', week3: '1', week4: '1', week5: '1', holidays: '0', flags: 34 }));
+    const spot = { corridor: 'Av. Santa Fe', blockside: 'Even side', city: 'buenos-aires', rules, nextSweepISO: '2026-10-06T10:00:00.000Z' };
+    const en = await call({ which: 'all', level: 'intense', spot });
+    expect(en.plan.map((p) => [p.title, p.body])).toEqual([
+      ['Test · Night before (Mon 8 PM)', 'No parking from 7 AM tomorrow. Av. Santa Fe (Even side): no parking 7 AM to 9 PM. Move your car before then.'],
+      ['Test · 30 min before (Tue 6:30 AM)', '🚗 Move your car · ~30 min. Av. Santa Fe (Even side): no parking from 7 AM to 9 PM.'],
+    ]);
+    const { plan } = await call({ which: 'all', level: 'intense', spot: { ...spot, lang: 'es' } });
+    expect(plan.map((p) => [p.title, p.body])).toEqual([
+      ['Prueba · La noche anterior (lun. 20 h)', 'Prohibido estacionar mañana desde las 7 h. Av. Santa Fe (Mano par): prohibido estacionar de 7 a 21 h. Mové el auto antes de las 7 h. Te puede llevar la grúa.'],
+      ['Prueba · 30 min antes (mar. 6:30 h)', '🚗 Mové el auto · ~30 min. Av. Santa Fe (Mano par): prohibido estacionar de 7 a 21 h. Te puede llevar la grúa.'],
+    ]);
+    // any other value is English, as before
+    expect((await call({ which: 'eve', spot: { ...spot, lang: 'es-AR' } })).plan[0].title).toBe('Test · Night before (Mon 8 PM)');
+  });
+
   it('with no future sweep, previews a demo sweep tomorrow at 9 AM (round, real-looking times)', async () => {
     const { plan } = await call({ which: 'lead', spot: { nextSweepISO: '2020-01-01T00:00:00Z' } });
     expect(plan[0].title).toBe('Test · 30 min before (Sun 8:30 AM)');

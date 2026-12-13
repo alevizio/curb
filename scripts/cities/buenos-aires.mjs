@@ -22,6 +22,7 @@
 // Run: node scripts/cities/buenos-aires.mjs [--refresh]   (inputs cached in private/cache/buenos-aires/)
 
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { partsOf, lineLen, matchCurbs, limits, addresses, hoodAt, midpoint } from './santa-monica.mjs';
 
@@ -38,6 +39,10 @@ export const SOURCES = {
   streets: { url: WFS + 'vias_de_circulacion', file: 'vias_de_circulacion.json' },
   hoods: { url: WFS + 'barrios', file: 'barrios.json' },
   holidays: { url: 'https://www.argentina.gob.ar/sites/default/files/holidays-2026-es.json', file: 'holidays-2026.json' },
+  // the paid block sides (estacionamiento medido), "Tramos Tarifado Feb-25", linked from the City's paid parking page in
+  // October 2026 (the page now refuses scripts). A PDF: its text is read with macOS PDFKit (scripts/cities/pdftext.swift)
+  paid: { url: 'https://static.buenosaires.gob.ar/sites/default/files/2025-02/Tramos%20tarifado%20-%20Tramos%20Tarifado%20Feb-25%20%281%29.pdf',
+    file: 'tramos-tarifado-feb25.pdf', text: 'tramos-tarifado-feb25.txt' },
 };
 
 const LAT0 = -34.6, LON0 = -58.44, KX = Math.cos(LAT0 * Math.PI / 180) * 111320, KY = 110950;
@@ -45,7 +50,7 @@ export const xy = ([lon, lat]) => [(lon - LON0) * KX, (lat - LAT0) * KY];
 
 // ---------- rules ----------------------------------------------------------------------------------
 
-export const FLAG = { NOT_SUSPENDED: 1, TOW: 2, NO_PARKING: 32, NO_STOPPING: 64 };
+export const FLAG = { NOT_SUSPENDED: 1, TOW: 2, NO_PARKING: 32, NO_STOPPING: 64, PAID: 128 };
 const NEVER = FLAG.NOT_SUSPENDED | FLAG.TOW | FLAG.NO_PARKING;
 // The layer's seven rule strings. kind: free | never | weekdays. A string the build doesn't know stops it.
 export const RULES = {
@@ -57,7 +62,7 @@ export const RULES = {
   'PROHIBIDO ESTACIONAR Y DETENERSE 24 HORAS': { kind: 'never', noStop: true },
   'PROHIBIDO ESTACIONAR DIAS HABILES DE 7 A 21 HORAS': { kind: 'weekdays' },
 };
-const RANK = { free: 0, weekdays: 1, never: 2, nostop: 3 };   // the stricter one wins when a side carries two
+const RANK = { free: 0, paid: 1, weekdays: 2, never: 3, nostop: 4 };   // the stricter one wins when a side carries two
 
 /** A rule string → { kind, rules, note? }: the rule tuples CURB reads ([dow, from, to, weeks, months, flags]). */
 export function rulesFor(rgl) {
@@ -69,9 +74,25 @@ export function rulesFor(rgl) {
   return { kind: r.noStop ? 'nostop' : 'never', rules: [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, flags]) };
 }
 
-/** What a side's rules mean, read back from the tuples: free | weekdays | never | nostop. */
+// Paid parking (chapter 7.4 of the Traffic Code): business days 8 to 20, Saturdays 8 to 13, free on Sundays and holidays.
+// Flag 128 marks it: not a ban, not towable, shown as its own kind (blue) on a side where parking is allowed.
+export const PAID_RULES = [[1, 8, 20, 31, 0, FLAG.PAID], [2, 8, 20, 31, 0, FLAG.PAID], [3, 8, 20, 31, 0, FLAG.PAID], [4, 8, 20, 31, 0, FLAG.PAID],
+  [5, 8, 20, 31, 0, FLAG.PAID], [6, 8, 13, 31, 0, FLAG.PAID]];
+
+/** The PDF's text → [{ street (plain), from, to, side ('derecho' | 'izquierdo'), mode ('Simple' | 'Progresiva'), barrio }]. */
+export function parsePaid(text) {
+  const out = [];
+  for (const line of String(text).split('\n')) {
+    const m = /^(AVENIDA|CALLE|PASAJE|BOULEVARD|AUTOPISTA|SENDERO)\s+(.+?)\s+(\d+)\s+(\d+)\s+(izquierdo|derecho)\s+(DOBLE|CRECIENTE|DECRECIENTE)\s+(.+?)\s+Comuna\s+\d+\s+(Simple|Progresiva)\s*$/.exec(line.trim());
+    if (m) out.push({ street: plainName(m[2]), from: +m[3], to: +m[4], side: m[5], mode: m[8], barrio: m[7] });
+  }
+  return out;
+}
+
+/** What a side's rules mean, read back from the tuples: free | paid | weekdays | never | nostop. */
 export function kindOf(rules) {
   if (!rules.length) return 'free';
+  if (rules.every((r) => r[5] & FLAG.PAID)) return 'paid';
   if (rules.some((r) => r[5] & FLAG.NO_STOPPING)) return 'nostop';
   return rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24) ? 'never' : 'weekdays';
 }
@@ -143,6 +164,7 @@ export function derivedHolidays(y) {
 const KEEP_TYPES = new Set(['CALLE', 'AVENIDA', 'PASAJE', 'BOULEVARD', 'SENDERO', 'PASAJE PARTICULAR', 'PASAJE PÚBLICO',
   'CALLE PASAJE PARTICULAR']);   // streets with curbs; not motorways, ramps, bridges, tunnels or pedestrian streets
 const r6 = (v) => Math.round(v * 1e6) / 1e6;
+const plainName = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
 
 async function cached(name, url, refresh) {
   const f = CACHE + name;
@@ -167,16 +189,36 @@ async function main() {
   const streetsF = (await cached(SOURCES.streets.file, SOURCES.streets.url, refresh)).features;
   const hoods = (await cached(SOURCES.hoods.file, SOURCES.hoods.url, refresh)).features;
   const holidays2026 = await cached(SOURCES.holidays.file, SOURCES.holidays.url, refresh);
+  // the paid block sides: the PDF (cached), its text (cached), its rows
+  const pdf = CACHE + SOURCES.paid.file, txt = CACHE + SOURCES.paid.text;
+  if (refresh || !fs.existsSync(pdf)) {
+    log('fetching the paid block sides (PDF)…');
+    const r = await fetch(SOURCES.paid.url, { headers: { 'User-Agent': UA } });
+    if (!r.ok) throw new Error(`${SOURCES.paid.url}: HTTP ${r.status}`);
+    fs.writeFileSync(pdf, Buffer.from(await r.arrayBuffer()));
+  }
+  if (refresh || !fs.existsSync(txt)) fs.writeFileSync(txt, execFileSync('swift', [ROOT + 'scripts/cities/pdftext.swift', pdf], { encoding: 'utf8', maxBuffer: 1 << 24 }));
+  const paidRows = parsePaid(fs.readFileSync(txt, 'utf8'));
+  if (paidRows.length < 700) throw new Error(`paid block sides: ${paidRows.length} rows, expected about 737 (the PDF changed)`);
   expectShape('curbs', curbsF, ['id', 'nam', 'ldo', 'ade', 'aha', 'rgl', 'trf'], 50000);
   expectShape('streets', streetsF, ['id', 'nam', 'nom_mapa', 'tvc', 'typ', 'aii', 'aif', 'adi', 'adf'], 30000);
   expectShape('barrios', hoods, ['nam'], 48);
   log(`${curbsF.length} curb lines, ${streetsF.length} centerlines, ${hoods.length} barrios`);
 
-  // 1. curb lines, by rule
+  // 1. curb lines, by rule. A free curb line on a paid block side (the PDF's street, side and number range) is paid.
+  const paidBy = new Map();
+  for (const row of paidRows) { const k = row.street + '|' + row.side; if (!paidBy.has(k)) paidBy.set(k, []); paidBy.get(k).push(row); }
+  const paidHit = new Set(), paidOnBanned = [];
   const curbs = [], unknown = {}, byRule = {}, notes = {}, paidTagged = { lines: 0, notFree: 0 };
   for (const f of curbsF) {
     const p = f.properties, coords = partsOf(f.geometry).filter((c) => c.length > 1);
-    const r = rulesFor(p.rgl);
+    let r = rulesFor(p.rgl);
+    const paid = r && (paidBy.get(plainName(p.nam) + '|' + p.ldo) || []).filter((row) => p.ade > 0 && row.from <= p.aha && row.to >= p.ade);
+    if (paid && paid.length) {
+      paid.forEach((row) => paidHit.add(row));
+      if (r.kind === 'free') r = { kind: 'paid', rules: PAID_RULES };
+      else paidOnBanned.push({ id: p.id, street: p.nam, from: p.ade, side: p.ldo, rule: p.rgl });
+    }
     if (!r) { unknown[p.rgl] = (unknown[p.rgl] || 0) + 1; continue; }
     if (!coords.length) continue;
     const km = coords.reduce((s, c) => s + lineLen(c), 0) / 1000;
@@ -199,7 +241,7 @@ async function main() {
 
   // 3. curb lines → block sides
   const m = matchCurbs(curbs, pieces, { project: xy, maxD: 15 });
-  const sidesByBlock = new Map(), mixed = [], weak = { sides: 0, m: 0 }, counts = { free: 0, weekdays: 0, never: 0, nostop: 0 };
+  const sidesByBlock = new Map(), mixed = [], weak = { sides: 0, m: 0 }, counts = { free: 0, paid: 0, weekdays: 0, never: 0, nostop: 0 };
   for (const [key, side] of m.sides) {
     const [id, lr] = key.split('|'), b = byId.get(+id), blockLen = lineLen(b.coords);
     // every schedule covering at least 30% of the side (or 15 m on a short block); the stricter one wins
@@ -258,10 +300,15 @@ async function main() {
       { name: 'Feriados nacionales 2026', url: SOURCES.holidays.url, license: 'argentina.gob.ar', fetched: fetched(SOURCES.holidays.file) },
     ],
     words: {
+      what: 'parking rules', tagline: 'the rule of every curb side',
       rule: 'Avenues: no parking on business days from 7 to 21, and you can be towed. Streets: parking on both sides all day, unless a sign says otherwise.',
       afterpass: 'Fine: 100 fixed units (UF), more at bus stops, garage entrances and bike lanes. A car parked where it is not allowed can be towed.',
       dataNotes: 'Each curb side shows the rule the City publishes for it (IDECABA, March 2026). Corners, garage entrances, bus stops and signed exceptions are not in the data: the posted sign always has the final word.',
     },
+    // the share card (scripts/cities/og-city.mjs): in Spanish, with the avenue rule's sign
+    og: { h1: 'Sabé dónde<br>estacionar en<br>Buenos Aires', h1Size: 62, sub: 'La regla de cada cuadra, con alertas antes de que empiece la prohibición.',
+      from: 'con datos de la Ciudad', no: 'PROHIBIDO<br>ESTACIONAR', days: 'DÍAS HÁBILES', time: '7 <span class="to">a</span> 21 <small>HS</small>', tow: '',
+      plate: 'Estacioná hasta <em>lun. 7 h</em>' },
     words_es: {
       rule: 'Avenidas: prohibido estacionar en días hábiles de 7 a 21 h, y te puede llevar la grúa. Calles: se puede estacionar de los dos lados todo el día, salvo que un cartel diga otra cosa.',
       afterpass: 'Multa: 100 unidades fijas (UF), más en paradas de colectivo, entradas de garaje y ciclovías. Si estacionás donde no se puede, te puede llevar la grúa.',
@@ -279,7 +326,11 @@ async function main() {
       weakSides: { sides: weak.sides, m: Math.round(weak.m) }, mixedSides: mixed.length, mixedExamples: mixed.slice(0, 8) },
     out: { blocks: out.length, sides, bothSides: out.filter((b) => b.d.length === 2).length, oneSide: out.filter((b) => b.d.length === 1).length,
       noNumbers, byKind: counts },
-    paidTagInLayer: { ...paidTagged, note: 'trf is set on tariffed blocks, including sides where parking is never allowed: not used. Paid parking (Blinkay) is not in this preview.' },
+    paidTagInLayer: { ...paidTagged, note: 'trf is set on tariffed blocks, including sides where parking is never allowed: not used; the PDF list is.' },
+    paid: { source: 'Tramos Tarifado Feb-25 (PDF)', rows: paidRows.length, rowsMatched: paidHit.size,
+      unmatchedExamples: paidRows.filter((row) => !paidHit.has(row)).slice(0, 10).map((row) => `${row.street} ${row.from}-${row.to} ${row.side}`),
+      onSidesNotAllowingParking: paidOnBanned.length, onSidesNotAllowingParkingExamples: paidOnBanned.slice(0, 6),
+      hours: 'business days 8 to 20, Saturdays 8 to 13, free on Sundays and holidays' },
     holidays: { kept: Object.keys(holidays).length, rule: 'inamovible, trasladable and the City\'s "especial"; no laborable and tourist days stay business days (unverified, asked)', derived2027: true },
   };
   fs.mkdirSync(OUT, { recursive: true });
