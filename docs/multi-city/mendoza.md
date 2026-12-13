@@ -134,3 +134,17 @@ Two Street View checks on residential one way blocks decide whether to draw it o
 `node scripts/cities/mendoza.mjs` writes `data/mendoza/` (not committed). Raw downloads stay in `private/cache/mendoza/`.
 Not in `scripts/cities/public.mjs`. The page needs shared changes before it reads well (the paid card's hours and
 payment line are Buenos Aires's in index.html); they are listed in the build's handoff, not made here.
+
+## Street View checks (13 December 2026)
+
+Read in Google Street View, imagery dated on each line.
+
+- España between Sarmiento and Espejo (June 2024): traffic runs north, and cars park only on the west side, the left of
+  traffic. The build's paid west side is right, and the left side rule can't be drawn by default downtown. No medido sign
+  in view to read the hours; one no parking sign on the west side further north stands alone (a doorway, as signNever assumes).
+- San Martín between Lavalle and Buenos Aires, west side (July 2026): cars parked along the whole block, and along the
+  west curb toward Las Heras and toward Espejo. The sign layer's points had made five west sides of San Martín no parking
+  or no stopping. The press says that side became paid in June 2026, after the layer. Those five sides are left out
+  (`STALE_SIGN_STREETS`); they are not drawn as paid either, since only the press gives the hours.
+- Santa Cruz between 9 de Julio and España, north side (July 2026): the canal side, a yellow curb along the whole block and
+  no cars; the south side has parked cars. The build's never side (9 signs) is right.
