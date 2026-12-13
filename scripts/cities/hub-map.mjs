@@ -107,7 +107,7 @@ async function load(name, refresh) {
 
 // ---- the parchment style: the map's own colors (an <img> can't read the page's CSS) ---------------------------------
 const STYLE = { water: '#E3D8C2', land: '#FBF7EF', other: '#F3EDE0', coast: 'rgba(23,21,15,.5)', state: 'rgba(23,21,15,.2)' };
-const MAIN = new Set(['USA', 'CAN']);   // the two countries CURB maps; their neighbors are drawn a shade darker
+const MAIN = new Set(['USA', 'CAN', 'ARG']);   // the countries CURB maps; their neighbors are drawn a shade darker
 
 /** The /cities map as an SVG document. */
 export function mapSvg(land, states) {
@@ -145,9 +145,10 @@ export function mapSvg(land, states) {
 }
 
 // ---- the maps' zoomed out view: longitude and latitude, rounded, simplified -----------------------------------------
-// The window the zoomed out view can show (North America and its seas) and how far a simplified line may stray: 0.02°
-// is about 2 px at zoom 7, the closest the view is drawn.
-const GEO_WIN = [-140, 5, -50, 66], GEO_TOL = 0.02;
+// The window the zoomed out view can show (the Americas and their seas: South America since 2026-12-13, for the Argentine
+// cities in progress) and how far a simplified line may stray: 0.02° is about 2 px at zoom 7, the closest the view is drawn.
+// The file keeps its name, north-america.json.
+const GEO_WIN = [-140, -57, -30, 66], GEO_TOL = 0.02;
 /** { land: [[ring, hole...], ...], states: [line, ...] } with [lng, lat] rounded to 3 decimals. */
 export function mapGeo(land, states) {
   const r3 = (v) => Math.round(v * 1000) / 1000;

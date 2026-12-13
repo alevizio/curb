@@ -31,6 +31,11 @@ export const IN_PROGRESS = [
   { id: 'toronto', name: 'Toronto', region: 'Ontario', center: [43.6532, -79.3832], note: 'Being built now.' },
   { id: 'cambridge', name: 'Cambridge', region: 'Massachusetts', center: [42.3736, -71.1097], note: 'Built from the City\'s 2026 schedule. Being checked before it opens.' },
   { id: 'san-mateo', name: 'San Mateo', region: 'California', center: [37.563, -122.3255], note: 'Which streets have posted sweeping signs isn\'t known yet.' },
+  // owner, 2026-12-13: "In progress, with South America" (built as private previews, each City asked the same day)
+  { id: 'buenos-aires', name: 'Buenos Aires', region: 'Argentina', center: [-34.6037, -58.3816], note: 'Built. Waiting on the City\'s yes to use its curb data.' },
+  { id: 'mendoza', name: 'Mendoza', region: 'Argentina', center: [-32.8895, -68.8458], note: 'Paid parking downtown is built. Waiting on the City\'s data.' },
+  { id: 'mar-del-plata', name: 'Mar del Plata', region: 'Argentina', center: [-38.0055, -57.5426], note: 'Paid parking and the no parking streets are built. Being checked with the Municipio.' },
+  { id: 'cordoba', name: 'Córdoba', region: 'Argentina', center: [-31.4201, -64.1888], note: 'Paid parking and the left side rule downtown are built. Waiting on the City\'s data.' },
 ];
 
 export const isPublic = (id) => PUBLIC.includes(id);

@@ -3780,6 +3780,10 @@ const CITY_SOON=[
 /* soon:start */
 {"id":"cambridge","name":"Cambridge","region":"Massachusetts","center":[42.3736,-71.1097]},
 {"id":"san-mateo","name":"San Mateo","region":"California","center":[37.563,-122.3255]},
+{"id":"buenos-aires","name":"Buenos Aires","region":"Argentina","center":[-34.6037,-58.3816]},
+{"id":"mendoza","name":"Mendoza","region":"Argentina","center":[-32.8895,-68.8458]},
+{"id":"mar-del-plata","name":"Mar del Plata","region":"Argentina","center":[-38.0055,-57.5426]},
+{"id":"cordoba","name":"Córdoba","region":"Argentina","center":[-31.4201,-64.1888]},
 /* soon:end */
 ];
 // Whether a point is inside a map's outline, a ring of [lat, lng] (CITY_MAPS `area`, from city.json)
@@ -4109,10 +4113,10 @@ function drawOutlines(){
   if(EMBED||map.getZoom()>OUTLINE_ZOOM){ if(outlines&&map.hasLayer(outlines))map.removeLayer(outlines); return; }
   if(outlines){ if(!map.hasLayer(outlines))outlines.addTo(map); return; }
   if(outlinesP)return;
-  outlinesP=fetch('/basemap/north-america.json?v=1').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(g=>{
+  outlinesP=fetch('/basemap/north-america.json?v=2').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(g=>{
     const o={pane:'outlines',interactive:false}, ll=r=>r.map(([lo,la])=>[la,lo]);
     outlines=L.layerGroup([
-      L.rectangle([[5,-140],[66,-50]],{...o,stroke:false,fillColor:'#E3D8C2',fillOpacity:1}),
+      L.rectangle([[-80,-140],[66,-20]],{...o,stroke:false,fillColor:'#E3D8C2',fillOpacity:1}),   // the sea, past the outlines' window (hub-map.mjs GEO_WIN)
       L.polygon(g.land.map(p=>p.map(ll)),{...o,color:'#17150F',opacity:.45,weight:1,fillColor:'#FBF7EF',fillOpacity:1}),
       L.polyline(g.states.map(ll),{...o,color:'#17150F',opacity:.2,weight:1}),
     ]);
