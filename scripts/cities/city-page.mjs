@@ -30,6 +30,7 @@ const tpl = (s) => esc(s).replace(/`/g, '&#96;').replace(/\$\{/g, '$&#123;');   
 // miss a city added since (or lib/city.js's last change).
 const ver = (f) => createHash('sha1').update(fs.readFileSync(ROOT + f)).digest('hex').slice(0, 8);
 const CONFIGS_V = ver('lib/city-configs.js'), CITY_V = ver('lib/city.js'), FR_V = ver('lib/i18n-fr.js'), WINTER_V = ver('lib/winter-ui.js');
+const ES_V = fs.existsSync(ROOT + 'lib/i18n-es.js') ? ver('lib/i18n-es.js') : '';
 const SNOW_V = ver('lib/snow-ui.js') + ver('lib/snow-core.js').slice(0, 4);
 // The basemap (scripts/cities/basemap-city.mjs): the parchment style, drawn live by MapLibre from the city's one vector file.
 const BASEMAPS = fs.existsSync(ROOT + 'basemap/cities/index.json') ? JSON.parse(fs.readFileSync(ROOT + 'basemap/cities/index.json', 'utf8')) : {};
@@ -37,7 +38,7 @@ const STYLE_V = fs.existsSync(ROOT + 'basemap/cities/style.json') ? ver('basemap
 const MAPLIBRE = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.js';
 const PMTILES = 'https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js';
 const MAPLIBRE_LEAFLET = 'https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js';
-// A city in Canada reads the bottom bar's temperature in Celsius (owner, 2026-11-11); every other city in Fahrenheit.
+// A city in Canada reads the bottom bar's temperature in Celsius (owner, 2026-11-11), and Buenos Aires; every other city in Fahrenheit.
 const CANADA = new Set(['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Nova Scotia', 'Ontario',
   'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Northwest Territories', 'Nunavut', 'Yukon']);
 
@@ -70,6 +71,12 @@ function cityPage(id) {
     [words.afterpass, c.words_fr.afterpass], [words.dataNotes, c.words_fr.dataNotes],
     // a winter rule's own words (city.json winter, words_fr.winter): its name, and a per night rule's sentences (lib/winter-ui.js)
     ...winterFr(c)].filter(([en, f]) => en && f) : [];
+  // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js.
+  const spanish = !french && (c.languages || []).includes('es') && c.words_es && ES_V;
+  const esWords = spanish ? [[words.rule, c.words_es.rule], [' Tap where you parked for the rules.', ' Tocá la cuadra donde estacionaste para ver las reglas.'],
+    [`You're on ${c.name}'s map.`, `Estás en el mapa de ${c.name}.`], [`${c.name} neighborhoods`, `Barrios de ${c.name}`],
+    ...(pub ? [[' Built on the City\'s open data.', ' Hecho con los datos abiertos de la Ciudad.']] : []),
+    [words.afterpass, c.words_es.afterpass], [words.dataNotes, c.words_es.dataNotes]].filter(([en, e]) => en && e) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;
@@ -203,11 +210,12 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       `<script src="/lib/sweep-core.js?v=8"></script>\n<script>window.CURB_CITY=${js(id)};</script>\n<script src="/lib/city-configs.js?v=${CONFIGS_V}"></script>\n<script src="/lib/city.js?v=${CITY_V}"></script>`
       + (winter ? `\n<script src="/lib/winter-ui.js?v=${WINTER_V}"></script>` : '')
       + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')});</script>` : '')
+      + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')});</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
-    ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
+    ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french || spanish ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></span>
-          <span class="im-tx"><b>Français</b><small>Voir la carte en français</small></span>
+          <span class="im-tx">${french ? '<b>Français</b><small>Voir la carte en français</small>' : '<b>Español</b><small>Ver el mapa en español</small>'}</span>
         </button>
 ` : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
     ['retry it like the time core', "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');}",
@@ -413,7 +421,7 @@ if(CAN_HOVER){
 }
 `],
     ['weather', 'latitude=37.7749&longitude=-122.4194', `latitude=${c.center[0]}&longitude=${c.center[1]}`],
-    ...(CANADA.has(c.region) ? [['Celsius', '&temperature_unit=fahrenheit', '']] : []),   // the weather service's unit when none is asked for
+    ...(CANADA.has(c.region) || c.region === 'Argentina' ? [['Celsius', '&temperature_unit=fahrenheit', '']] : []),   // the weather service's unit when none is asked for
     ['blocks per weekday', /const DAY_BLOCKS=\[[^\]]*\];/, `const DAY_BLOCKS=${JSON.stringify(perDay)};`],
     ['day heads-up words', /function dayHeadsUp\(v\)\{[\s\S]*?\n\}\n/, `function dayHeadsUp(v){
   const n=DAY_BLOCKS[v]; if(n==null||!n)return;

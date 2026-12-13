@@ -457,6 +457,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
     border-radius:7px;padding:4px 9px;white-space:nowrap}
   .hmeter .metico{width:14px;height:14px}
   .verdict.now .head{color:var(--red-text)} .verdict.soon .head{color:var(--amber-text)} .verdict.ok .head{color:var(--green-text)}
+  .verdict.never .head{color:var(--ink-soft)} .verdict.nostop .head{color:var(--ink)}
   .where{font-size:15px;font-weight:700;margin:8px 0 2px;display:flex;align-items:center;gap:8px}
   .where .blk{color:var(--ink-soft);font-weight:600}
   .where .wtxt{flex:1;min-width:0;overflow-wrap:break-word}
@@ -717,6 +718,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .leaflet-tooltip.curbtip::before{display:none}
   .curbtip .tip-head{font-family:'Anton',sans-serif;font-size:17px;line-height:1;text-transform:uppercase;margin-bottom:4px}
   .curbtip.now .tip-head{color:var(--red-text)} .curbtip.soon .tip-head{color:var(--amber-text)} .curbtip.ok .tip-head{color:var(--green-text)}
+  .curbtip.never .tip-head{color:var(--ink-soft)} .curbtip.nostop .tip-head{color:var(--ink)}
   .curbtip .tip-where{font-size:12px;font-weight:700}
   .curbtip .tip-where .blk{color:var(--ink-soft);font-weight:600}
   .curbtip .tip-side{font-size:11.5px;font-weight:600;color:var(--ink-soft);margin-top:3px}
@@ -1627,6 +1629,14 @@ function seasonFor(rows,ns){
 // lib/winter-ui.js words on its winter page): the sheet and the hover card say "no parking" where they would say sweeping.
 // San Francisco's and Boston's rows never carry it.
 const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;
+// Buenos Aires (city.json `kinds`, lib/city.js): a side the City says is free all day, or never allowed (no stopping either),
+// is one row carrying its kind, with no next time. Its own color and words (owner pick 2026-12-13, look A): green free, gray
+// never, ink no stopping. San Francisco's and the other cities' rows never carry a kind.
+const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;
+const KIND={free:{rank:2,head:'All day',kicker:'Free parking',v:'Free all day',badge:'FREE',fact:'Free',cls:'ok'},
+  never:{rank:1,head:'Any time',kicker:'No parking',v:'No parking, any time',badge:'NO PARKING',fact:'Never',cls:'never'},
+  nostop:{rank:1,head:'Any time',kicker:'No parking or stopping',v:'No parking or stopping, any time',badge:'NO STOPPING',fact:'No stopping',cls:'nostop'}};
+const kindColor=k=>getCSS(k==='free'?'--green':k==='never'?'--gray':'--ink');
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
 function offsetLine(latlngs, meters, sign){
@@ -1751,7 +1761,7 @@ function overviewStyle(b,ow){
   // the day chip: weekday rows of that day, plus a holiday schedule whose next sweep falls on it this week (sweepsOnDay)
   if(dayFilter!=null){rules=rules.filter(r=>sweepsOnDay(r,dayFilter));if(!rules.length)return null;}
   let rank=0,color=getCSS('--gray');
-  rules.forEach(r=>{const st=statusFor(nextSweep(r));if(st.rank>rank){rank=st.rank;color=st.color;}});
+  rules.forEach(r=>{const st=r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:statusFor(nextSweep(r));if(st.rank>rank){rank=st.rank;color=st.color;}});
   const cls=rank>=5?'red':rank>=4?'amber':rank>=2?'green':'gray';
   if(cls!=='gray'&&!statusOn[cls])return null;  // gray always shows; colored statuses respect the legend
   return {color,weight:ow,opacity:.8};
@@ -2003,6 +2013,7 @@ async function fillRange(cnn){
 // order used to win, so a Tue+Fri side could say "Park until Fri" (and arm Fri) when Tue came first.
 const sideKeyOf=r=>r.blockside||r.cnnrightleft||'C';
 function sideNext(rows){
+  const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};
   let best=null,bestRow=rows.find(r=>!isHolidayRow(r))||rows[0],rank=0,color=getCSS('--gray');
   rows.forEach(r=>{const ns=nextSweep(r);const st=statusFor(ns); if(st.rank>rank||(st.rank===rank&&ns&&best&&+ns.start<+best.start)){rank=st.rank;color=st.color;best=ns;bestRow=r}});
   return {best,bestRow,rank,color};
@@ -2038,9 +2049,10 @@ function drawSegments(rows){
       // must never arm a reminder for the wrong sweep (multi-day blocks are common). A side's holiday schedule
       // counts on the weekday its next sweep falls, within the coming week (lib/sweep-core.js sweepsOnDay).
       if(dayFilter!=null&&!s.rows.some(r=>sweepsOnDay(r,dayFilter)))return;
-      const {best,bestRow,rank,color}=sideNext(s.rows);
+      const {best,bestRow,rank,color,kind}=sideNext(s.rows);
       const ll=offsetLine(center, off, signs[s.key]);
-      const side={key:s.key, blockside:s.blockside, rows:s.rows, row:bestRow, ns:best, color, latlngs:ll, mid:ll[Math.floor(ll.length/2)]};
+      const side={key:s.key, blockside:s.blockside, rows:s.rows, row:bestRow, ns:best, color, kind, latlngs:ll, mid:ll[Math.floor(ll.length/2)]};
+      const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);
       group.sides.push(side);
       segCacheAll.push({group, side});  // routes layer reads this — color toggles never starve it
       // status filter (legend): a visibility lens for the CURB LINES only —
@@ -2052,11 +2064,11 @@ function drawSegments(rows){
       const hit=L.polyline(ll,{color:'#000',opacity:0,weight:16}).on('click',click).addTo(segLayer);
       if(CAN_HOVER){
         hit.bindTooltip(()=>previewHtml(group,side),
-          {sticky:true,direction:'top',offset:[0,-12],opacity:1,className:'curbtip '+verdictClass(side.ns)});
+          {sticky:true,direction:'top',offset:[0,-12],opacity:1,className:'curbtip '+tipCls()});
         // content re-renders per open with a fresh Date, but className is frozen at bind
         // time — re-sync the verdict color class so the headline can't go stale.
         hit.on('tooltipopen',e=>{const el=e.tooltip.getElement();
-          if(el){el.classList.remove('now','soon','ok');el.classList.add(verdictClass(side.ns));}});
+          if(el){el.classList.remove('now','soon','ok','never','nostop');el.classList.add(tipCls());}});
         hit.on('mouseover',()=>vis.setStyle({weight:9,opacity:1}));
         hit.on('mouseout',()=>vis.setStyle({weight:5,opacity:.95}));
       }
@@ -2119,6 +2131,9 @@ function verdictClass(ns){
   return hrs<3?'now':hrs<24?'soon':'ok';
 }
 function previewHtml(group, side){
+  if(side.kind)return `<div class="tip-head">${KIND[side.kind].v}</div>
+    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
+    <div class="tip-side">${side.blockside||'Curbside'}</div>`;
   const ns=side.ns, now=new Date(), so=seasonFor(side.rows,ns);
   const r=side.row||side.rows[0];  // the rule that produced ns — rows[0] can be a different weekday
   const ban=isBanRow(r);
@@ -2212,10 +2227,15 @@ function openSheet(group, activeKey){
   else{head=sweepWords(ns,now).head;}  // "Tue 9AM", or "Mon night" for a sweep starting before 6 AM
   // past its season's break: "No sweeping until" / "April" / "next Mon 4/5"
   const _season=seasonFor(active.rows,ns); if(_season){kicker='No sweeping until';head=_season.month;}
+  const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
   const sidesHtml=others.map(s=>{
+    const k=s.kind||sideKind(s.rows);
+    if(k)return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
+      <div class="badge"><div class="d">24 H</div><div class="t"></div><div class="sc">${KIND[k].badge}</div></div>
+      <div class="smeta"><div class="nm">${s.blockside||'Curbside'}</div><div class="nx ${k==='free'?'green':''}">${KIND[k].v}</div></div></div>`;
     const r=s.row||s.rows[0]; const ban=isBanRow(r); const rp=relPhrase(s.ns,ban), so=seasonFor(s.rows,s.ns);
     const weeks=[r.week1,r.week2,r.week3,r.week4,r.week5].map(x=>String(x)==="1");
     const allW=weeks.every(Boolean);
@@ -2224,7 +2244,7 @@ function openSheet(group, activeKey){
     const day=dayTag(r), hol=isHolidayRow(r), hr=hol?null:s.rows.find(isHolidayRow);
     const e=enfFor(group.cnn, normDay(r.weekday));
     const sw=swpFor(group.cnn, normDay(r.weekday));
-    return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${s.blockside||'other'} side">
+    return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
       <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">${ban?'NO PARKING':'STREET CLEANING'}</div></div>
       <div class="smeta">
         <div class="nm">${s.blockside||'Curbside'}${hol?' · holiday schedule':allW?' · every week':''}</div>
@@ -2307,17 +2327,19 @@ function openSheet(group, activeKey){
   }
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
-  else if(_cfg&&_cfg.fine)_facts.push(['Fine',_cfg.fine,'']);
+  else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0];
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
+  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
   if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
+  else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',KIND[_otherKind].fact,_otherKind==='free'?'green':'']);
   const factsHtml=_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'';
   const calPref=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
   // Crowdsourced "Correct a Sign": opens the repo's existing wrong-data issue FORM with this block's
   // context pre-filled (block + what CURB shows), so the reporter just adds the sign + a photo. The
   // form auto-applies the "data" label.
-  const _repSched = ns ? `${ns.holiday?'Holidays':DAYLBL[ns.dow]} ${fmtHour(ns.fromH)} to ${fmtHour(ns.toH)}` : 'no posted street-sweeping';
-  const _repBlock = (group.corridor||'')+(group.limits?' · '+fmtLimits(group.limits):'')+((active&&active.blockside)?' ('+active.blockside+' side)':'')+(group.cnn?'  ·  curb.guide/b/'+group.cnn:'');
+  const _repSched = ns ? `${ns.holiday?'Holidays':DAYLBL[ns.dow]} ${fmtHour(ns.fromH)} to ${fmtHour(ns.toH)}` : _kind ? KIND[_kind].v : 'no posted street-sweeping';
+  const _repBlock = (group.corridor||'')+(group.limits?' · '+fmtLimits(group.limits):'')+((active&&active.blockside)?' ('+active.blockside.replace(/ side$/i,'')+' side)':'')+(group.cnn?'  ·  curb.guide/b/'+group.cnn:'');
   const _report = `https://github.com/alevizio/curb/issues/new?template=wrong-data.yml&block=${encodeURIComponent(_repBlock)}&app=${encodeURIComponent(_repSched)}`;
   document.getElementById('sheetBody').innerHTML=`
     <div class="peek" id="peekBox">
@@ -2481,7 +2503,7 @@ function openSheet(group, activeKey){
       // a sweep starting before 7 AM gets one push around 9 PM the evening before, not a 30 min heads-up
       // (alertAnchors / lib/notify-core.js); and the tip never covers a toast that arrived in the meantime
       const night=!!(active.ns&&alertAnchors(active.ns.start).night), shown=document.getElementById('toast').textContent;
-      const tip="That's this curb's verdict. 🔔 Sweep alerts pings you "+(night?"around 9 PM the evening before it starts.":"~30 min before the truck.");
+      const tip="That's this curb's verdict. 🔔 Sweep alerts pings you "+(night?"around 9 PM the evening before it starts.":_ban?"~30 min before the no parking starts.":"~30 min before the truck.");
       setTimeout(()=>{ if(document.getElementById('toast').textContent===shown) toast(tip); },800);
     }
   }catch(_){}
@@ -4270,6 +4292,10 @@ function closeDayMenu(){const m=document.getElementById('dayMenu');if(!m||m.hidd
   const menu=document.getElementById('dayMenu'), btn=document.getElementById('dayBtn'), row=document.querySelector('.dayrow');
   if(row&&menu)menu.appendChild(row);
   if(!row||row.style.display==='none')btn.hidden=true;  // a city page with nothing swept has no day lens
+  // Buenos Aires (city.json kinds): the two curb kinds that never change join the legend (not toggles), and the day lens
+  // goes: a day chip would hide every free and never side, which carry no weekday
+  const _kc=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
+  if(_kc&&_kc.kinds){if(leg)leg.insertAdjacentHTML('beforeend','<span class="lst on"><i style="background:var(--gray)"></i>Never</span><span class="lst on"><i style="background:var(--ink)"></i>No stopping</span>');btn.hidden=true;}
   btn.onclick=e=>{e.stopPropagation();if(menu.hidden){menu.hidden=false;btn.setAttribute('aria-expanded','true');}else closeDayMenu();};
   menu.addEventListener('click',e=>{if(e.target.closest('.dchip,.datechip'))setTimeout(closeDayMenu,120);});
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))closeDayMenu();});

@@ -183,3 +183,25 @@ and the address range, or taken from the centerline file.
   second kind of window, Spanish for the interface and the alerts, fines that are not a fixed amount.
 - The working files of this research are large and are not in the repo. The layer can be downloaded
   again from the map server in two minutes.
+
+## Local preview (13 December 2026)
+
+Built on the owner's pick "Ask + build locally": `scripts/cities/buenos-aires.mjs` writes `data/buenos-aires/`, and the page
+is generated like every other city, but it stays on one Mac until the City answers the permission email (sent to BA Data
+on 13 December 2026). It is not in `scripts/cities/public.mjs`, and nothing built from the curb layer is pushed.
+
+- **Placement.** The curb lines go on block sides by geometry (the Santa Monica and Glendale code): 4,613 of 4,644 km
+  placed, 27,523 blocks, 53,194 sides (25,671 blocks with both sides, 1,852 with one). The layer's "derecho" and
+  "izquierdo" follow the direction of traffic, so on a street numbered against the traffic (Gorriti, DECRECIENTE) the
+  right side is the even one. Geometry gets this right without reading the field; the 2020 file's parity column did not.
+- **Four kinds of curb** (owner pick, look A): free all day in green, the avenue rule by the clock (red while it
+  applies, amber the evening before, green otherwise), never in gray, never and no stopping either in black. A free side
+  is kept as a side with no rules, so it is told apart from a side the layer leaves out. city.json `kinds` turns this on
+  (lib/city.js gives each free or never side one row with its kind; index.html `KIND`); no other city has it.
+- **Holidays.** National holidays and the City's own ("especial ... Ciudad Autónoma de Buenos Aires") stop the avenue
+  rule. Days the national list calls "no laborable", the tourist ones included, are kept as business days until the City
+  says otherwise: showing the rule on a day it is off costs a move, hiding it on a day it is on costs a tow. 2027 is
+  derived by Ley 27.399 (the same rule gives 2026's official list exactly) until argentina.gob.ar posts the file.
+- **Spanish.** lib/i18n-es.js, rioplatense (voseo), 24 hour times, wired like Montréal's French.
+- **Not in the preview:** paid parking (Blinkay; the layer's tariff field is unreliable), Spanish push alerts, the share
+  card, the /buenos-aires/about page.

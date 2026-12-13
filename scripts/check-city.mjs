@@ -95,7 +95,7 @@ try {
   // a no parking rule that is not a sweep (flag 32: Chicago's winter overnight ban, 2026-12-01) reads "no parking" on the sheet
   // and the hover card, never as a sweep nor its season; a winter page (Toronto) words its own
   const ban = city.winter ? null : await p.evaluate(async () => {
-    for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => r.flags & 32)) return { c: String(b.c), m: PLACE.midpoint(b.g) };
+    for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => (r.flags & 32) && !r.kind)) return { c: String(b.c), m: PLACE.midpoint(b.g) };   // a timed ban, not a never side
     return null;
   });
   if (ban) {
@@ -106,6 +106,24 @@ try {
       return { facts: el('.facts'), sched: el('.asched'), peek: el('.peek'), tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, ban);
     check(!!b && /\bNo parking\b/i.test(b.facts) && !/\bSweeps\b/i.test(b.facts) && /· no parking\b/.test(b.sched) && /· no parking /.test(b.tip)
       && !/No sweeping until|Sweeping now/i.test(b.peek + ' ' + b.tip), `a no parking rule reads "no parking" (${b && b.sched})`);
+  }
+
+  // Buenos Aires (city.json kinds): a side free all day and a side never allowed each open with their own words and color,
+  // no countdown, no alerts
+  if (city.kinds) {
+    for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i]]) {
+      const at = await p.evaluate(async (k) => {
+        for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => r.kind === k)) return { c: String(b.c), m: PLACE.midpoint(b.g) };
+        return null;
+      }, kind);
+      if (!at) { check(false, `a ${kind} side exists`); continue; }
+      await p.evaluate((q) => map.setView([q.m[1], q.m[0]], 17, { animate: false }), at);
+      await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c), { timeout: 30000, polling: 250 }, at).catch(() => {});
+      const v = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.kind === q.k); if (!o) return null;
+        openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
+        return { verdict: el('.verdict'), color: o.side.color, alerts: !!document.getElementById('alertBtn') }; }, { c: at.c, k: kind });
+      check(!!v && words.test(v.verdict) && !v.alerts, `a ${kind} side reads its own words, with no alerts (${v && v.verdict})`);
+    }
   }
 
   // calendar time zone and a saved alert: on a curb with a coming rule. A city whose every rule follows the City's
