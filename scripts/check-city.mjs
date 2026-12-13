@@ -110,8 +110,22 @@ try {
 
   // calendar time zone and a saved alert: on a curb with a coming rule. A city whose every rule follows the City's
   // declaration (Calgary's and Winnipeg's snow routes) has none while it waits; its declared checks below cover both.
-  const coming = await p.evaluate(() => segCache.some((x) => x.side.ns));
+  let coming = await p.evaluate(() => segCache.some((x) => x.side.ns));
+  // none in view: go to a block elsewhere in the city with a rule coming within nextSweep's reach. None anywhere (Saint
+  // Paul between seasons) leaves nothing to test.
+  if (!coming && !(city.winter && city.winter.declared)) {
+    const far = await p.evaluate(async () => {
+      for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => !r.kind && nextSweep(r))) return { c: String(b.c), m: PLACE.midpoint(b.g) };
+      return null;
+    });
+    if (far) {
+      await p.evaluate((q) => map.setView([q.m[1], q.m[0]], 17, { animate: false }), far);
+      await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c && x.side.ns), { timeout: 30000, polling: 250 }, far).catch(() => {});
+      coming = true;
+    }
+  }
   if (!coming && city.winter && city.winter.declared) console.log('skip the calendar and alert checks: every rule waits on the City\'s declaration (checked below)');
+  else if (!coming) console.log('skip the calendar and alert checks: no side in the city has a rule coming within the next 70 days');
   else {
   const gcal = await p.evaluate(() => { let u = ''; const o = window.open; window.open = (x) => { u = x; }; try { const s = segCache.find((x) => x.side.ns); if (s) openGoogleCal('Test St', 'A to B', s.side.ns); } finally { window.open = o; } return u; });
   check(gcal.includes('ctz=' + encodeURIComponent(city.tz)) || gcal.includes('ctz=' + city.tz), `the calendar link uses ${city.tz}`);
