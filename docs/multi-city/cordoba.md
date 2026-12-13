@@ -125,3 +125,16 @@ City's map layers state no license).
    bans; what the "arterias de estacionamiento prohibido" polygons mean (both sides, all hours).
 4. Whether municipal days off make paid parking free.
 5. Through an access to information request: parking fines and tows with date, time and place, anonymized.
+
+## Street View checks (13 December 2026)
+
+Read in Google Street View, imagery dated on each line.
+
+- Av. Colón between Jujuy and Sucre (January 2024): traffic runs east. Cars park along the left (north) curb; the right
+  curb is painted yellow and empty, the bus side. The left side rule got both sides wrong here, so avenues and boulevards
+  (`AVENUE`: Avenida, Bulevar, Boulevard) are left out of it: 2,437 sides no longer drawn from the rule. Their paid traces
+  and the corridors still are.
+- 27 de Abril between Belgrano and Ayacucho (March 2026): a no parking sign on the north curb at the start of the block and
+  a red curb along the plaza on the south side. The corridor reading (both sides, all day) holds here.
+- Nicolás Avellaneda between Isabel la Católica and Emilio Castelar (August 2026): two way traffic, cars on both curbs. The
+  build's untagged way (both sides free) is right here.

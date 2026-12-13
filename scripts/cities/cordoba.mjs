@@ -60,6 +60,13 @@ const osmFile = ([s, w, n, e]) => `osm/${s}_${w}_${n}_${e}.json`;
 
 const LAT0 = -31.42, LON0 = -64.19, KX = Math.cos(LAT0 * Math.PI / 180) * 111320, KY = 110950;
 export const xy = ([lon, lat]) => [(lon - LON0) * KX, (lat - LAT0) * KY];
+// Avenues and boulevards are left out of the left side rule (neither side drawn from it; their paid traces and the
+// corridors still are). Street View of Av. Colón downtown (January 2024): traffic runs east, cars park along the left
+// (north) curb and the right curb is painted yellow and empty, the bus side. Ordenanza 9981 art. 75 allows signed left
+// parking on roadways over 9 m, and the City's left-only paid traces are mostly on avenues, so on them the rule guesses
+// both sides wrong too often to draw.
+export const AVENUE = /^(avenida|bulevar|boulevard)\b/i;
+
 export function len(c) {
   let s = 0;
   for (let i = 1; i < c.length; i++) { const a = xy(c[i - 1]), b = xy(c[i]); s += Math.hypot(b[0] - a[0], b[1] - a[1]); }
@@ -381,7 +388,7 @@ async function main() {
   const bannedPolys = banned.flatMap((f) => polysOf(f.geometry));
 
   // 4. sides
-  const counts = { free: 0, paid: 0, never: 0 }, why = { leftRule: 0, corridor: 0, paidOnLeft: 0, paidInCorridor: 0, paidOnTwoWay: 0 };
+  const counts = { free: 0, paid: 0, never: 0 }, why = { leftRule: 0, corridor: 0, paidOnLeft: 0, paidInCorridor: 0, paidOnTwoWay: 0, avenueLeftOut: 0 };
   const lengthBy = { oneWay: 0, twoWayTagged: 0, twoWayUntagged: 0 }, out = [];
   for (const p of pieces) {
     const L = len(p.coords);
@@ -396,9 +403,11 @@ async function main() {
         return [lr, label, PAID_RULES];
       }
       if (corridor) { why.corridor++; return [lr, label, NEVER_RULES]; }
+      if (AVENUE.test(p.name)) { why.avenueLeftOut++; return null; }
       if (rules.length) why.leftRule++;
       return [lr, label, rules];
-    });
+    }).filter(Boolean);
+    if (!d.length) continue;
     for (const [, , rules] of d) counts[kindOf(rules)]++;
     const [a, z] = ends.get(p) || ['', ''];
     const hood = barrioName(hoodAt(midpoint(p.coords), barrios, 'nombre'));
@@ -429,11 +438,8 @@ async function main() {
     portal: 'https://cordoba.gob.ar/constatadores-urbanos/',
     kinds: true,   // free, paid and never sides are kept and drawn (lib/city.js, index.html KIND)
     languages: ['es', 'en'],
-    // The paid card's facts and line (index.html hard-codes Buenos Aires's today; see docs/multi-city/cordoba.md)
-    paid: { facts: [['Mon to Fri', '8 AM to 8 PM'], ['Saturday', '8 AM to 2 PM']],
-      note: 'Free on Sundays and holidays · pay in the SEMM Cba app or with the QR code on the block\'s sign',
-      facts_es: [['Lun. a vie.', '8 a 20 h'], ['Sábado', '8 a 14 h']],
-      note_es: 'Gratis domingos y feriados · pagás con la app SEMM Cba o con el QR del cartel de la cuadra' },
+    // the line under the paid card's hours (index.html; the hours come from each side's rules)
+    paidNote: 'Free on Sundays and holidays · pay in the SEMM Cba app or with the QR code on the block\'s sign',
     sources: [
       { name: 'Zonas de estacionamiento medido y controlado, trazas (Municipalidad de Córdoba, geoportal map on its parking page)',
         url: SOURCES.traces.url, page: SOURCES.traces.page,
@@ -458,6 +464,7 @@ async function main() {
       from: 'con el Código de Tránsito y el mapa de la Municipalidad', no: 'PROHIBIDO<br>ESTACIONAR', days: 'MANO IZQUIERDA', time: '', tow: '',
       plate: 'Estacioná a la <em>derecha</em>' },
     words_es: {
+      paidNote: 'Gratis domingos y feriados · pagás con la app SEMM Cba o con el QR del cartel de la cuadra',
       rule: 'Se estaciona del lado derecho, según el sentido de circulación. En una calle de una sola mano, la mano izquierda es prohibido estacionar salvo que un cartel lo permita. Estacionamiento medido en el centro: lunes a viernes de 8 a 20 h y sábados de 8 a 14 h.',
       afterpass: 'Multa: de 5 a 15 UEM si estacionás donde no se puede, y te puede llevar la grúa. Sin pagar en zona de estacionamiento medido: de 2 a 4 UEM.',
       dataNotes: 'Las manos pagas y las calles del centro donde no se puede estacionar salen del mapa de la Municipalidad; el resto sigue la regla de la mano izquierda del Código de Tránsito, con el sentido de circulación de OpenStreetMap. Las esquinas, las paradas de colectivo, las entradas de garaje y los carteles especiales no están en los datos: siempre manda el cartel.',
@@ -476,7 +483,7 @@ async function main() {
         unassignedExamples: m.unassigned.slice(0, 8), weakSides: { sides: weakPaid.sides, m: Math.round(weakPaid.m) } },
       sides: paidSides.size, onLeftOfOneWay: why.paidOnLeft, onTwoWay: why.paidOnTwoWay, inNoParkingCorridor: why.paidInCorridor,
       hours: 'Monday to Friday 8 to 20, Saturday 8 to 14, free on Sundays and holidays (Ordenanza 13645 art. 3)' },
-    out: { blocks: out.length, sides, byKind: counts, neverBy: { leftSideRule: why.leftRule, noParkingCorridor: why.corridor } },
+    out: { blocks: out.length, sides, byKind: counts, neverBy: { leftSideRule: why.leftRule, noParkingCorridor: why.corridor }, avenueSidesLeftOut: why.avenueLeftOut },
     holidays: { kept: Object.keys(holidays).length, rule: 'inamovible, trasladable and "especial" naming Córdoba; no laborable and tourist days stay paid', derived2027: true },
   };
   fs.mkdirSync(OUT, { recursive: true });

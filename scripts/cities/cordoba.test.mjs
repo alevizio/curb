@@ -1,6 +1,6 @@
 // Tests for the Córdoba build (scripts/cities/cordoba.mjs): the left side rule, paid hours, the City's traces, holidays.
 import { describe, it, expect } from 'vitest';
-import { direction, skipWay, baseSides, skipTrace, splitWays, placeTraces, shareInside, barrioName, holidaysCordoba,
+import { AVENUE, direction, skipWay, baseSides, skipTrace, splitWays, placeTraces, shareInside, barrioName, holidaysCordoba,
   NEVER_RULES, PAID_RULES, xy } from './cordoba.mjs';
 import { FLAG, kindOf } from './buenos-aires.mjs';
 
@@ -154,4 +154,9 @@ describe('holidaysCordoba', () => {
   it('refuses a file that is not the year\'s list', () => {
     expect(() => holidaysCordoba(file([item('2026-01-01', 'inamovible', 'Año Nuevo')]))).toThrow(/expected/);
   });
+});
+
+describe('avenues and boulevards stay out of the left side rule (Street View, Av. Colón)', () => {
+  it.each(['Avenida Colón', 'Bulevar Mitre', 'Boulevard Arturo Illia'])('%s is an avenue', (n) => expect(AVENUE.test(n)).toBe(true));
+  it.each(['Oncativo', 'Caseros', 'Pasaje Avenida', '27 de Abril'])('%s is not', (n) => expect(AVENUE.test(n)).toBe(false));
 });
