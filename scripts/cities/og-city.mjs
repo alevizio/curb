@@ -124,6 +124,10 @@ function card(id) {
     .replace(/<div class="s-days">[^<]*<\/div>/, `<div class="s-days">${og.days}</div>`)
     .replace(/<div class="s-time">[\s\S]*?<\/div>\n/, og.time ? `<div class="s-time">${og.time}</div>\n` : '')
     .replace('<div class="s-tow">TOW ZONE</div>', og.tow ? `<div class="s-tow">${og.tow}</div>` : '')
+    // the line under the sign's title and its season are the city's too (a paid sign isn't "STREET CLEANING", and
+    // Mar del Plata's summer hours aren't "APRIL TO NOV"): og.what and og.season, left out when not given
+    .replace(/<div class="s-what">[^<]*<\/div>/, og.what ? `<div class="s-what">${og.what}</div>` : '')
+    .replace(/<div class="s-sub">[^<]*<\/div>/, og.season ? `<div class="s-sub">${og.season}</div>` : '')
     .replace(/<div class="t"[^>]*>[\s\S]*?<\/div>/, `<div class="t"${fit(og.plate.replace(/<[^>]+>/g, ''), 19, 19)}>${og.plate}</div>`);
   if (/Boston/.test(out.replace(/template-boston/g, ''))) throw new Error(`og-city ${id}: the card still says Boston`);
   const tmp = `${ROOT}og/.card-${id}.html`;
