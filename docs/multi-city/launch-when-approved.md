@@ -40,9 +40,11 @@ On a Mac with this repo, from main:
 
 ## Decisions waiting for launch (not code)
 
-- **/cities is a map of North America.** The Argentine pins would fall off it, and its lists go by state or
-  province. It needs a South America inset or a second map, and an "Argentina" group (`scripts/cities/hub-map.mjs`,
-  `cities.html` through city-pages.mjs).
+- **/cities' picture is North America.** Since 13 December the four Argentine cities are in progress (`IN_PROGRESS` in
+  `scripts/cities/public.mjs`): a dashed "soon" pin each on every map zoomed out, whose outlines now reach South America, and
+  a line under "Coming next" on /cities. The /cities picture pins only public cities and stops at the US and southern Canada,
+  so the first Argentine city to go public needs a South America inset or a second picture there
+  (`scripts/cities/hub-map.mjs`), and the list an "Argentina" group. Going public drops a city from "Coming next" by itself.
 - **The /<id>/about pages** are written for street sweeping (city-pages.mjs). The Argentine cities need them in their
   own terms: paid parking, no parking sides, the left side rule, in Spanish.
 - **about.html** (by hand) counts the cities and lists them by state.
