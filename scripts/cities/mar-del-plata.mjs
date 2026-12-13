@@ -653,7 +653,7 @@ async function main() {
     bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map(r6)),
     holidays, holidaysSource: 'https://www.argentina.gob.ar/feriados', holidayRule: 'all',
     // no `fine`: the page shows it on no parking sides too, and the fine for parking where it is banned (provincial traffic
-    // law, set by the municipal court) was not found; the paid parking fine is in words.afterpass
+    // law, set by the municipal court) was not found; the paid parking fine is in paidAfterpass, shown on paid sides only
     tow: 'sometimes',
     agency: 'Municipalidad de General Pueyrredon, Subsecretaría de Transporte y Tránsito',
     scheduleUrl: 'https://www.mardelplata.gob.ar/estacionamientodigital',
@@ -672,10 +672,11 @@ async function main() {
     // the paid card (index.html): its rows, since the hours change with the season, and the line under them
     paidFacts: [['Mon to Sat', '8 AM to 8 PM'], ['16 Dec to 15 Mar', '8 AM to 11 PM']],
     paidNote: 'Free on Sundays and holidays · pay in the SEM Mobile app or at a shop',
+    paidAfterpass: 'Not paying: 30 hours of parking if you pay within 24 hours, then 100 to 150 hours at the municipal court.',
     words: {
       what: 'parking rules', tagline: 'paid parking and no parking, curb by curb',
       rule: 'Downtown, between Buenos Aires, España, Colón and 25 de Mayo, parking is paid Monday to Saturday, 8 to 20, and 8 to 23 from 16 December to 15 March. Some streets ban parking from 7 to 24 or all day.',
-      afterpass: 'Not paying: 30 hours of parking if you pay within 24 hours, then 100 to 150 hours at the municipal court. Free on Sundays and holidays.',
+      afterpass: 'No parking applies every day, holidays too.',   // on the no parking sides; paid sides read paidAfterpass
       dataNotes: 'The paid zone is drawn from the ordinance\'s boundary streets on the Municipio\'s street map, and the no parking streets from the ordinance\'s list (updated April 2026). Outside downtown the map shows only those streets. Signs, loading zones, bus stops and garage entrances are not in the data: the posted sign always has the final word.',
       alerts: 'Alerts work on the no parking streets.',
     },
@@ -684,7 +685,8 @@ async function main() {
       plate: 'Gratis hasta <em>lun. 8 h</em>' },
     words_es: {
       rule: 'En el centro, entre Buenos Aires, España, Colón y 25 de Mayo, el estacionamiento es medido de lunes a sábados de 8 a 20, y de 8 a 23 del 16 de diciembre al 15 de marzo. En algunas calles está prohibido estacionar de 7 a 24 o todo el día.',
-      afterpass: 'Si no pagás: 30 horas de estacionamiento si pagás dentro de las 24 horas, y después de 100 a 150 horas en el Juzgado de Faltas. Domingos y feriados es libre.',
+      afterpass: 'La prohibición rige todos los días, feriados incluidos.',
+      paidAfterpass: 'Si no pagás: 30 horas de estacionamiento si pagás dentro de las 24 horas, y después de 100 a 150 horas en el Juzgado de Faltas.',
       dataNotes: 'La zona del medido sale de las calles que la limitan según la ordenanza, dibujada sobre el callejero del Municipio, y las calles con prohibición, de la lista de la ordenanza (actualizada en abril de 2026). Fuera del centro el mapa muestra solo esas calles. Los carteles, las zonas de carga y descarga, las paradas de colectivo y las entradas de garaje no están en los datos: siempre manda el cartel.',
       alerts: 'Las alertas funcionan en las calles con prohibición.',
       paidFacts: [['Lun. a sáb.', '8 a 20 h'], ['16/12 al 15/3', '8 a 23 h']],

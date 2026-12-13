@@ -76,7 +76,7 @@ function cityPage(id) {
   const esWords = spanish ? [[words.rule, c.words_es.rule], [' Tap where you parked for the rules.', ' Tocá la cuadra donde estacionaste para ver las reglas.'],
     [`You're on ${c.name}'s map.`, `Estás en el mapa de ${c.name}.`], [`${c.name} neighborhoods`, `Barrios de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Hecho con los datos abiertos de la Ciudad.']] : []),
-    [words.afterpass, c.words_es.afterpass], [words.dataNotes, c.words_es.dataNotes], [c.paidNote, c.words_es.paidNote],
+    [words.afterpass, c.words_es.afterpass], [words.dataNotes, c.words_es.dataNotes], [c.paidNote, c.words_es.paidNote], [c.paidAfterpass, c.words_es.paidAfterpass],
     // the paid card's season facts, label and hours pair by pair
     ...(c.paidFacts || []).flatMap((f, i) => f.map((en, j) => [en, ((c.words_es.paidFacts || [])[i] || [])[j]]))].filter(([en, e]) => en && e) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
@@ -311,7 +311,11 @@ function freqLabel(weeks){`],
     // ---- the block sheet ----------------------------------------------------------------------------
     ['season and fine instead of the SF re-park rule',
       "${_soon?`<div class=\"afterpass\">Once the sweeper has passed, you can re-park here, even before the posted window ends. <a href=\"https://www.sfmta.com/getting-around/drive-park/how-avoid-parking-tickets\" target=\"_blank\" rel=\"noopener\">SFMTA rule ↗</a></div>`:''}",
-      (bans ? '<div class="afterpass">' : "<div class=\"afterpass\">${PLACE.seasonText(_ar&&_ar.months)?'Swept '+PLACE.seasonText(_ar.months)+'. ':''}") + tpl(words.afterpass || (c.fine ? `Usually a ${c.fine} ticket.` : '')) + '</div>'],
+      (bans ? '<div class="afterpass">' : "<div class=\"afterpass\">${PLACE.seasonText(_ar&&_ar.months)?'Swept '+PLACE.seasonText(_ar.months)+'. ':''}")
+        // a city with paid sides can give them their own line (city.json paidAfterpass: Mar del Plata's fine for not
+        // paying), so its no parking sides don't read about paying
+        + (c.paidAfterpass ? "${_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:`' + tpl(words.afterpass || '') + '`}'
+          : tpl(words.afterpass || (c.fine ? `Usually a ${c.fine} ticket.` : ''))) + '</div>'],
     ['data notes', /<p>\$\{ae\?'"Ticketed" times[\s\S]*?Schedules live from DataSF\.<\/p>/,
       `<p>${tpl(words.dataNotes || `Sweeping schedules come from ${name}'s open data.`)} ${words.alerts ? tpl(words.alerts) : `${sweeps ? 'Sweep alerts' : 'Alerts'} and calendar reminders run on ${tpl(name)} time: ${sweeps ? 'an overnight sweep gets' : 'a night your side closes gets'} one alert around 9 PM the evening before.`}</p>`],
     // ---- sweep alerts: the shared sender, each spot with its city (lib/cities.js) --------------------------------

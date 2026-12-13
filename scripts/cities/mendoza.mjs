@@ -602,10 +602,11 @@ async function main() {
     ],
     ...(LEFT_SIDE ? { credit: '© OpenStreetMap contributors', creditUrl: 'https://www.openstreetmap.org/copyright' } : {}),
     paidNote: 'Free on Sundays and holidays · pay with a parking card, or the SEM Mendoza app in the digital zones',   // the paid card's line (index.html)
+    paidAfterpass: 'With the card, 2 hours at most in one place.',   // under it, on paid sides only (city-page.mjs)
     words: {
       what: 'parking rules', tagline: LEFT_SIDE ? 'the paid and no parking sides of every block' : 'the paid parking side of every block downtown',
       rule: 'Paid parking downtown: Monday to Friday 8 to 20 and Saturday 8 to 13 with the card; the digital zone runs to midnight, to 2 on Fridays and Saturdays. On a one way street you can\'t park on the left side unless a sign allows it.',
-      afterpass: 'Pay with the SEM Mendoza app or a parking card; with the card, 2 hours at most in one place. Free on holidays. A car parked where it is not allowed can be towed.',
+      afterpass: 'A car parked where it is not allowed can be towed.',   // on the no parking sides; paid sides read paidAfterpass
       dataNotes: 'Paid blocks come from the City\'s paid parking map (2024) and its decrees for the digital zones, with today\'s hours. '
         + (LEFT_SIDE ? 'The left side of one way streets is gray by provincial law (Ley 9024, art. 53), with the direction of traffic from OpenStreetMap. Other sides'
           : 'A few sides are gray where two or more of the City\'s no parking signs cover the block. Every other side')
@@ -616,7 +617,8 @@ async function main() {
       plate: 'Gratis hasta <em>lun. 8 h</em>' },
     words_es: {
       rule: 'Estacionamiento medido en el centro: con tarjeta, de lunes a viernes de 8 a 20 y los sábados de 8 a 13; en la zona digital, hasta las 24, y hasta las 2 los viernes y sábados. En una calle de una sola mano no podés estacionar del lado izquierdo, salvo que un cartel lo permita.',
-      afterpass: 'Pagás con la app SEM Mendoza o con la tarjeta; con tarjeta, hasta 2 horas en el mismo lugar. Los feriados es libre. Si estacionás donde no se puede, te puede llevar la grúa.',
+      afterpass: 'Si estacionás donde no se puede, te puede llevar la grúa.',
+      paidAfterpass: 'Con tarjeta, hasta 2 horas en el mismo lugar.',
       paidNote: 'Gratis domingos y feriados · pagás con tarjeta, o con la app SEM Mendoza en la zona digital',
       dataNotes: 'Las cuadras con estacionamiento medido salen del mapa de la Ciudad (2024) y de sus decretos para la zona digital, con los horarios de hoy. '
         + (LEFT_SIDE ? 'El lado izquierdo de las calles de una mano va en gris por la ley provincial de tránsito (Ley 9024, art. 53), con el sentido de circulación de OpenStreetMap.'
