@@ -1649,6 +1649,9 @@ function paidHours(row){
   for(const [d,w] of by){const g=out[out.length-1]; if(g&&g.w===w&&(g.to+1)%7===d)g.to=d; else out.push({from:d,to:d,w});}
   return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);
 }
+// the other side's badge: the first paid day's hours on a 24 h clock ("8 TO 20", Mendoza's digital zone "8 TO 24")
+function paidBadge(row){const rs=((row&&row.kindRules)||[]),d=[1,2,3,4,5,6,0].find(x=>rs.some(r=>normDay(r.weekday)===x)),w=rs.filter(r=>normDay(r.weekday)===d);
+  return w.length?String(w[0].fromhour)+' TO '+String(w[w.length-1].tohour):'PAID';}
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
 function offsetLine(latlngs, meters, sign){
@@ -2248,7 +2251,7 @@ function openSheet(group, activeKey){
   const sidesHtml=others.map(s=>{
     const k=s.kind||sideKind(s.rows);
     if(k)return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
-      <div class="badge"><div class="d">${k==='paid'?'8 TO 20':'24 H'}</div><div class="t"></div><div class="sc">${KIND[k].badge}</div></div>
+      <div class="badge"><div class="d">${k==='paid'?paidBadge(s.rows[0]):'24 H'}</div><div class="t"></div><div class="sc">${KIND[k].badge}</div></div>
       <div class="smeta"><div class="nm">${s.blockside||'Curbside'}</div><div class="nx ${k==='free'?'green':''}">${KIND[k].v}</div></div></div>`;
     const r=s.row||s.rows[0]; const ban=isBanRow(r); const rp=relPhrase(s.ns,ban), so=seasonFor(s.rows,s.ns);
     const weeks=[r.week1,r.week2,r.week3,r.week4,r.week5].map(x=>String(x)==="1");
