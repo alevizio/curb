@@ -390,7 +390,14 @@ async function main() {
   // 4. sides
   const counts = { free: 0, paid: 0, never: 0 }, why = { leftRule: 0, corridor: 0, paidOnLeft: 0, paidInCorridor: 0, paidOnTwoWay: 0, avenueLeftOut: 0 };
   const lengthBy = { oneWay: 0, twoWayTagged: 0, twoWayUntagged: 0 }, out = [];
+  // a block OSM leaves untagged on a street it tags one way elsewhere is probably one way too: its left side would read
+  // free where the rule bans parking. Left out (neither side from the rule) until the City sends directions; Street View
+  // checks in docs/multi-city/cordoba.md.
+  const oneWayNames = new Set(pieces.filter((p) => p.dir && p.name).map((p) => p.name));
+  const gaps = { leftOut: 0, sides: 0, samples: [] };
   for (const p of pieces) {
+    const gap = !p.tagged && !!p.name && oneWayNames.has(p.name) && !AVENUE.test(p.name);   // avenues are left out already
+    if (gap) { gaps.leftOut++; const m = midpoint(p.coords); gaps.samples.push({ s: p.name, l: (ends.get(p) || []).join(' - '), at: [r6(m[1]), r6(m[0])], d: Math.hypot(m[0] + 64.1855, m[1] + 31.4165) }); }   // degrees from the center, to sort the samples
     const L = len(p.coords);
     lengthBy[p.dir ? 'oneWay' : p.tagged ? 'twoWayTagged' : 'twoWayUntagged'] += L;
     const corridor = bannedPolys.length && shareInside(p.coords, bannedPolys) >= 0.6;
@@ -404,6 +411,7 @@ async function main() {
       }
       if (corridor) { why.corridor++; return [lr, label, NEVER_RULES]; }
       if (AVENUE.test(p.name)) { why.avenueLeftOut++; return null; }
+      if (gap) { gaps.sides++; return null; }
       if (rules.length) why.leftRule++;
       return [lr, label, rules];
     }).filter(Boolean);
@@ -483,7 +491,8 @@ async function main() {
         unassignedExamples: m.unassigned.slice(0, 8), weakSides: { sides: weakPaid.sides, m: Math.round(weakPaid.m) } },
       sides: paidSides.size, onLeftOfOneWay: why.paidOnLeft, onTwoWay: why.paidOnTwoWay, inNoParkingCorridor: why.paidInCorridor,
       hours: 'Monday to Friday 8 to 20, Saturday 8 to 14, free on Sundays and holidays (Ordenanza 13645 art. 3)' },
-    out: { blocks: out.length, sides, byKind: counts, neverBy: { leftSideRule: why.leftRule, noParkingCorridor: why.corridor }, avenueSidesLeftOut: why.avenueLeftOut },
+    out: { blocks: out.length, sides, byKind: counts, neverBy: { leftSideRule: why.leftRule, noParkingCorridor: why.corridor }, avenueSidesLeftOut: why.avenueLeftOut,
+      oneWayGaps: { blocks: gaps.leftOut, sidesLeftOut: gaps.sides, nearestCenter: gaps.samples.sort((x, y) => x.d - y.d).slice(0, 15).map(({ d, ...x }) => x) } },
     holidays: { kept: Object.keys(holidays).length, rule: 'inamovible, trasladable and "especial" naming Córdoba; no laborable and tourist days stay paid', derived2027: true },
   };
   fs.mkdirSync(OUT, { recursive: true });

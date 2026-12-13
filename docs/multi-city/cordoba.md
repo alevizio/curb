@@ -138,3 +138,9 @@ Read in Google Street View, imagery dated on each line.
   a red curb along the plaza on the south side. The corridor reading (both sides, all day) holds here.
 - Nicolás Avellaneda between Isabel la Católica and Emilio Castelar (August 2026): two way traffic, cars on both curbs. The
   build's untagged way (both sides free) is right here.
+- Untagged blocks on one way streets (13 December): OpenStreetMap tags most of a street one way but leaves some blocks
+  untagged, and an untagged block read two way, so its left side showed free. 1,116 such blocks (not avenues) are now left
+  out, 2,209 sides, until the City sends directions. Checked in Street View: 12 de Octubre between Juan Lavalleja and
+  Eusebio Marcilla (June 2024) has both curbs painted yellow and no cars, so "free on both sides" was wrong; Diagonal
+  Eugenio Garzón at Belgrano (April 2018) has a no entry sign at the corner, so it is one way; Rivera Indarte near
+  Ulasdislao Eguía (July 2026) is unclear. Painted curbs are in no data the build reads.
