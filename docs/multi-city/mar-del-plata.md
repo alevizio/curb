@@ -155,3 +155,11 @@ address) or for the paid parking office; the Municipio's zone page links a "Cons
   written for Buenos Aires in index.html, and lib/i18n-es.js has no words for the new lines. See the build report.
 - `data/` is not committed: the Callejero and OpenStreetMap are ODbL, and the owner decides when a derived database
   is published.
+
+## Street View checks (13 December 2026)
+
+- España between Rivadavia and Belgrano (January 2025): no medido sign in view on either curb. The northwest (outer) curb
+  in front of 1850 is painted yellow with bollards along a work site; the southeast curb has parked cars and a garage's P
+  sign. Inconclusive for the boundary question; it waits on the Municipio.
+- San Martín between Mitre and Hipólito Yrigoyen: Google has no drive-by imagery there (only photos inside the
+  Cathedral), which fits a pedestrian street. Kept out of the map.
