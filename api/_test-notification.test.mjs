@@ -1,6 +1,7 @@
 // The "send me a test" endpoint must be unmistakably a test and never make a false day claim, and the
 // service worker must keep only act-now pushes on screen.
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import '../lib/fixtures/city-buenos-aires.mjs';   // Buenos Aires's config, while its data stays out of the repo
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
