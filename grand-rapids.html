@@ -227,6 +227,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .legend2{position:fixed;left:12px;bottom:calc(45px + env(safe-area-inset-bottom));z-index:600;  /* bottom edge lines up with the zoom pill */
     background:rgba(242,236,223,.95);border:2px solid var(--ink);border-radius:14px;box-shadow:var(--shadow);
     padding:6px 8px;display:flex;flex-direction:column;gap:1px}
+  .lst[hidden]{display:none}
   .lst{display:flex;align-items:center;gap:7px;border:0;background:transparent;font:inherit;font-size:11px;
     font-weight:700;color:var(--ink);cursor:pointer;padding:4px 4px;border-radius:6px;white-space:nowrap}
   .lst i{width:20px;height:6px;border-radius:4px;flex:none}
@@ -4311,7 +4312,12 @@ function closeDayMenu(){const m=document.getElementById('dayMenu');if(!m||m.hidd
   // Buenos Aires (city.json kinds): the two curb kinds that never change join the legend (not toggles), and the day lens
   // goes: a day chip would hide every free and never side, which carry no weekday
   const _kc=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
-  if(_kc&&_kc.kinds){if(leg)leg.insertAdjacentHTML('beforeend','<span class="lst on"><i style="background:var(--meter)"></i>Paid</span><span class="lst on"><i style="background:var(--gray)"></i>Never</span><span class="lst on"><i style="background:var(--ink)"></i>No stopping</span>');btn.hidden=true;}
+  if(_kc&&_kc.kinds){if(leg)leg.insertAdjacentHTML('beforeend','<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span><span class="lst on" data-kind="never"><i style="background:var(--gray)"></i>Never</span><span class="lst on" data-kind="nostop"><i style="background:var(--ink)"></i>No stopping</span>');btn.hidden=true;
+    // only what this city draws, once its blocks are in (Mendoza: no free side and nothing timed, so no Clear, Soon or Now)
+    if(leg&&window.PLACE)PLACE.load().then(bs=>{const has=new Set();for(const b of bs)for(const r of PLACE.rowsOf(b))has.add(r.kind||'timed');
+      const show={green:has.has('free')||has.has('timed'),amber:has.has('timed'),red:has.has('timed')};
+      leg.querySelectorAll('[data-st]').forEach(e=>{if(e.dataset.st in show)e.hidden=!show[e.dataset.st];});
+      leg.querySelectorAll('[data-kind]').forEach(e=>{e.hidden=!has.has(e.dataset.kind);});}).catch(()=>{});}
   btn.onclick=e=>{e.stopPropagation();if(menu.hidden){menu.hidden=false;btn.setAttribute('aria-expanded','true');}else closeDayMenu();};
   menu.addEventListener('click',e=>{if(e.target.closest('.dchip,.datechip'))setTimeout(closeDayMenu,120);});
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))closeDayMenu();});
