@@ -30,7 +30,10 @@ On a Mac with this repo, from main:
    that file lists, in order:
    `node scripts/cities/configs.mjs && node scripts/cities/city-page.mjs && node scripts/cities/boston-page.mjs && node scripts/cities/city-pages.mjs && node scripts/cities/city-hoods.mjs && npm run build:hoodpages`
    then `node scripts/cities/og-city.mjs <id>` and `npm run build:llms`.
-4. Check it: `npm test`, then with `npm run dev` running, `node scripts/check-city.mjs <id> http://localhost:3077` and
+4. Check it: `npm test`. Mendoza, Mar del Plata and Córdoba have no parking rules (flag 32), so their id joins `BANS` in
+   `lib/notify-core.test.mjs` once their alert wording has been read in both languages, as Buenos Aires's did; until then
+   that test fails for them on purpose. While a preview's data sits uncommitted in a checkout, that test and the preview
+   check in `scripts/cities/launch.test.mjs` fail there too: run the suite on a clean checkout. Then with `npm run dev` running, `node scripts/check-city.mjs <id> http://localhost:3077` and
    the verify.yml checks. A city with no free sides (Mendoza, Mar del Plata) fails "a free side exists", and one with no
    sides that take alerts (Mendoza, Córdoba) fails the calendar and alert checks: both by design.
 5. Commit `data/<id>/`, the pmtiles, the generated pages and files, then push to main.
