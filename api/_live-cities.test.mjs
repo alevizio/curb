@@ -2,9 +2,9 @@
 // has, and that its list and name folding stay in step with the public list and the issue filer.
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { LIVE, PLACES, liveCity } from './_live-cities.js';
+import { LIVE, PLACES, liveCity, nearRegion } from './_live-cities.js';
 import { PUBLIC } from '../scripts/cities/public.mjs';
-import { regionCode, cityKey } from '../scripts/cities/city-requests.mjs';
+import { regionCode, cityKey, PLACES as REGIONS } from '../scripts/cities/city-requests.mjs';
 
 const id = (city, region) => liveCity(city, region)?.id ?? null;
 
@@ -125,5 +125,22 @@ describe('liveCity', () => {
     expect(id('West Sacramento', 'CA')).toBeNull();
     expect(id('Portland', 'Oregon')).toBeNull();
     expect(id('')).toBeNull();
+  });
+  it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
+    expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
+    expect(id('Los angeles, Califirnia')).toBe('los-angeles');
+    expect(id('Boston', 'Massachusets')).toBe('boston');
+    expect(id('Paterson', 'New Jersy')).toBe('paterson');
+    expect(id('Montreal', 'Quebc')).toBe('montreal');
+    expect(id('Glendale', 'Arizona')).toBeNull();
+    expect(id('Glendale', 'Califxyzia')).toBeNull();
+    expect(id('Paterson', 'NY')).toBeNull();
+  });
+  it('no real state or province is close enough to pass for a live city\'s', () => {
+    const fold = (s) => s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+    const live = [...new Set(LIVE.map((c) => fold(c.region)))];
+    for (const name of Object.values(REGIONS).map(fold)) {
+      for (const r of live) if (name !== r) expect(nearRegion(name, r), `${name} ~ ${r}`).toBe(false);
+    }
   });
 });

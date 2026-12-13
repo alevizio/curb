@@ -26,7 +26,7 @@ const COLD_START_MS = 2 * 3600e3;   // with no memory (first run, lost cache): t
 const OVERLAP_MS = 3600e3;      // each read starts an hour before the newest request seen (late writes); ids skip repeats
 
 // US states, DC and the Canadian provinces and territories, by name and by postal code → the code
-const PLACES = {
+export const PLACES = {
   AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut', DE: 'Delaware',
   FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa', KS: 'Kansas', KY: 'Kentucky',
   LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan', MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri',

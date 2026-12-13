@@ -85,7 +85,22 @@ export const PLACES = Object.entries(COMMUNITIES).flatMap(([id, { map, places }]
 });
 const FINDABLE = [...LIVE, ...PLACES];   // a city's own name wins over a community's
 
-const isRegion = (p, c) => p === plain(c.region) || p === c.code.toLowerCase();
+// A state or province typed a letter or two off ("Los angeles, Califirnia", 2026-12-13, issue #80, filed as a request for
+// a city CURB has): 5 letters or more and one edit from the city's own name, two from 8 letters. No real state or province
+// is that close to a live city's (the test holds it), so Glendale, Arizona stays a request.
+function within(a, b, k) {
+  if (Math.abs(a.length - b.length) > k) return false;
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    for (let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    if (Math.min(...cur) > k) return false;
+    prev = cur;
+  }
+  return prev[b.length] <= k;
+}
+export const nearRegion = (typed, name) => typed.length >= 5 && within(typed, name, typed.length >= 8 ? 2 : 1);
+const isRegion = (p, c) => p === plain(c.region) || p === c.code.toLowerCase() || nearRegion(p, plain(c.region));
 const isCountry = (p, c) => COUNTRY_US.has(p) || (p === 'canada' && CANADA.has(c.code));
 // The typed state, province or country words agree with the city's: none typed (or only its country), or one of them is
 // its state or province, by name or code.
