@@ -377,7 +377,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   A city whose city.json lists `languages: ['fr','en']` and `words_fr` (Montréal) also gets lib/i18n-fr.js: the page,
   built in English, is translated to French as it renders (a dictionary for fixed text, pattern rules for the times,
   dates, countdowns, sides and weeks it builds, the city's own sentences as phrases), and the ⓘ menu's language item
-  switches (localStorage `curbLang`, else the browser's language). Push alerts follow the page (owner pick 2026-12-08, "Build
+  switches (localStorage `curbLang`, else French unless the browser's first language is English: owner pick 2026-12-13,
+  "Same rule, ship now", the Spanish pages' rule; never the IP). Push alerts follow the page (owner pick 2026-12-08, "Build
   French alerts"): every save from a page showing French (`<html lang="fr">`) carries `lang: 'fr'` (api/_spot.js keeps only that
   value; a save from the English page drops it), and lib/notify-core.js words that watch's pushes in French (COPY_FR, vous, times
   as i18n-fr.js writes them, the per night words from city.json words_fr.winter through lib/city-configs.js, the web button "J’ai
