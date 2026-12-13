@@ -1643,17 +1643,15 @@ const paidNext=row=>((row&&row.kindRules)||[]).map(r=>nextSweep(r)).filter(Boole
 // A paid side's hours from its own rules: days with the same windows grouped, Monday first ("Mon to Fri" · "8AM to 8PM",
 // "Saturday" · "8AM to 1PM"; Mendoza's "Mon to Sat" · "8:30AM to 1:30PM, 4:30PM to 9PM")
 const WEEKDAY_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WK3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
-// a paid side's rules by day, Monday first, days without any left out (shared by paidHours and paidBadge)
-const paidDays=row=>[1,2,3,4,5,6,0].map(d=>[d,((row&&row.kindRules)||[]).filter(r=>normDay(r.weekday)===d)]).filter(([,w])=>w.length);
 function paidHours(row){
-  const by=paidDays(row).map(([d,w])=>[d,w.map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]);
+  const by=[1,2,3,4,5,6,0].map(d=>[d,((row&&row.kindRules)||[]).filter(r=>normDay(r.weekday)===d).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
   const out=[];
   for(const [d,w] of by){const g=out[out.length-1]; if(g&&g.w===w&&(g.to+1)%7===d)g.to=d; else out.push({from:d,to:d,w});}
   return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);
 }
-// the other side's badge: the first paid day's hours on a 24 h clock ("8 TO 20", Mendoza's digital zone "8 TO 24")
-function paidBadge(row){const [,w]=paidDays(row)[0]||[];
-  return w?String(w[0].fromhour)+' TO '+String(w[w.length-1].tohour):'PAID';}
+// the other side's badge: its next paid window on a 24 h clock ("8 TO 20"; Mar del Plata's summer "8 TO 23")
+const h24=h=>Math.floor(h)+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'');
+function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
 function offsetLine(latlngs, meters, sign){
@@ -2310,7 +2308,9 @@ function openSheet(group, activeKey){
   // a sweep by the side's holiday schedule says so where the weekly frequency would be
   // a no parking rule says so where the frequency would be: "Tue 3 to 7 AM · no parking every night, December to March"
   const _banSeason=_ban&&_ar.months&&window.PLACE?PLACE.seasonText(_ar.months):null;
-  const _banWords=!_ban?'':'no parking'+(!_ar.dates&&new Set(active.rows.filter(r=>isBanRow(r)&&!r.dates).map(r=>normDay(r.weekday))).size===7?' every night':'')+(_banSeason?', '+_banSeason:'');
+  // a ban on all seven days: "every night" (Chicago 3 to 7 AM), "every day" when it starts in the day (Mar del Plata 7 AM to midnight)
+  const _banRows=active.rows.filter(r=>isBanRow(r)&&!r.dates);
+  const _banWords=!_ban?'':'no parking'+(!_ar.dates&&new Set(_banRows.map(r=>normDay(r.weekday))).size===7?(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night'):'')+(_banSeason?', '+_banSeason:'');
   const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:freqLabel(_aw)}${_season?' · no sweeping until '+_season.month:_arp.rel?' · '+_arp.rel:''}</div>`:'';
   // The "park after the sweeper passes" rule — most useful when a sweep is active now or imminent (within 24h).
   const _soon=ns&&((now>=ns.start&&now<ns.end)||(ns.start-now)<864e5);
@@ -2346,7 +2346,8 @@ function openSheet(group, activeKey){
   }
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
-  else if(_kind==='paid'){_facts.push(...paidHours(active.rows[0]).map(([l,v])=>[l,v,'']));}
+  // city.json paidFacts when the hours change with the season (Mar del Plata), else the side's own rules
+  else if(_kind==='paid'){_facts.push(...((_cfg&&_cfg.paidFacts)||paidHours(active.rows[0])).map(([l,v])=>[l,v,'']));}
   else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0];
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
