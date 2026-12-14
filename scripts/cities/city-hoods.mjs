@@ -319,7 +319,7 @@ export function buildCity(id) {
   const ticket = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : '';
   // a city of kinds of curb has free sides too: its blocks are on the map, each side with its rule and hours (Austin's
   // "parking rules" made "have a parking rules rule")
-  const has = c.kinds ? 'are on the map' : `have a ${esc(term)} rule`, sideHours = c.kinds ? 'rule and hours' : 'days and hours';
+  const has = c.kinds ? 'are on the map' : `have ${/^[aeiou]/i.test(term) ? 'an' : 'a'} ${esc(term)} rule`, sideHours = c.kinds ? 'rule and hours' : 'days and hours';
   const areas = hoods.length ? [...hoods, ...(rest.length ? [{ kind: 'other', name: 'Other streets', slug: 'other-streets', blocks: rest, small }] : [])]
     : [{ kind: 'every', name: 'Every street', slug: '', blocks: all }];
   const near = nearbyOf(hoods);
@@ -453,12 +453,14 @@ ${nearby.length ? `
   function partsOf(area) {
     const streets = streetsOf(area.blocks);
     const base = area.kind === 'every' ? index : `${index}/${area.slug}`, stem = area.kind === 'every' ? `${index}/streets` : base;
-    // "A to C", or as many letters as tell two parts apart where one letter runs on: "Ba to Bl", "Bo to Bz"
+    // "A to C", or as many letters as tell two parts apart where one letter runs on: "Ba to Bl", "Bo to Bz"; a numbered
+    // street by its whole number, "25 to 55" (Rochester's 1st to 60th streets fill five parts, which letters named "25", "6 to C")
+    const numOf = (key) => (/^\d+/.exec(key) || [''])[0];
     const label = (chunks) => chunks.map((ch, i) => {
       const first = ch[0].key, last = ch[ch.length - 1].key, prev = chunks[i - 1], next = chunks[i + 1];
-      const from = i === 0 ? initialOf(first) : prefixOf(first, 1 + common(prev[prev.length - 1].key, first));
-      const to = next ? prefixOf(last, 1 + common(last, next[0].key)) : initialOf(last);
-      return { from, to: /^\d/.test(to) && /^\d/.test(from) && to.length === 1 ? from : to };
+      const from = i === 0 ? initialOf(first) : numOf(first) || prefixOf(first, 1 + common(prev[prev.length - 1].key, first));
+      const to = next ? numOf(last) || prefixOf(last, 1 + common(last, next[0].key)) : initialOf(last);
+      return { from, to };
     });
     const make = (chunks) => label(chunks).map((l, i) => ({ ...l, streets: chunks[i], path: i === 0 ? base : `${stem}-${slugOf(l.from)}-${slugOf(l.to)}`.replace(/-(\w+)-\1$/, '-$1') }));
     const snap = new Set(taken), reset = () => { taken.clear(); for (const t of snap) taken.add(t); };
