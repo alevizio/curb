@@ -1,14 +1,16 @@
 #!/usr/bin/env node
-// The North America outlines behind curb.guide/cities and under every map's zoomed out view, drawn from Natural Earth
-// (public domain, naturalearthdata.com), self-hosted: no tile service.
-//   basemap/north-america.svg   the /cities map (scripts/cities/city-pages.mjs puts a pin on it per city): land, the Great
-//                               Lakes, country and state lines in the parchment style, an Albers projection of the
-//                               contiguous US and southern Canada
-//   basemap/north-america.json  the same outlines in longitude and latitude, simplified, for the maps' zoomed out view
-//                               (index.html loads it once a map is zoomed out past its city)
+// The outlines behind curb.guide/cities and under every map's zoomed out view, a set per continent (CONTINENTS below),
+// drawn from Natural Earth (public domain, naturalearthdata.com), self-hosted: no tile service.
+//   basemap/<continent>.svg   a /cities map (scripts/cities/city-pages.mjs puts a pin on it per city there): land, lakes,
+//                             country and state lines in the parchment style, an Albers projection framed on the cities
+//   basemap/<continent>.json  the same outlines in longitude and latitude, simplified, for the maps' zoomed out view
+//                             (index.html CONTINENTS loads a continent's once a map is zoomed out past its city and a map or
+//                             a "soon" pin is on that continent)
+// north-america: the contiguous US and southern Canada, and the Americas for the zoomed out view. europe (owner, 2026-12-14:
+// "/cities gets a map per continent"): western Europe, shown on /cities and drawn under the maps from its first public city.
 // The Natural Earth files are cached in private/cache/natural-earth/ (gitignored): fetched when missing, again with --refresh.
 // Run: node scripts/cities/hub-map.mjs [--refresh], then scripts/cities/city-pages.mjs (the hub's ?v= follows the SVG).
-// When north-america.json changes, bump its ?v= in index.html (basemap/ is cached for 30 days) and rebuild the city pages.
+// When a <continent>.json changes, bump its ?v= in index.html (basemap/ is cached for 30 days) and rebuild the city pages.
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -17,31 +19,61 @@ const CACHE = ROOT + 'private/cache/natural-earth/';
 const NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/';
 const FILES = { land: 'ne_50m_admin_0_countries_lakes', states: 'ne_50m_admin_1_states_provinces_lines' };
 
-// ---- the /cities map: Albers equal area (the USGS parallels), framed on the contiguous US and southern Canada ----
-const D = Math.PI / 180, P1 = 29.5 * D, P2 = 45.5 * D, LAT0 = 37.5 * D, LNG0 = -96 * D;
-const N = (Math.sin(P1) + Math.sin(P2)) / 2, C = Math.cos(P1) ** 2 + 2 * N * Math.sin(P1), RHO0 = Math.sqrt(C - 2 * N * Math.sin(LAT0)) / N;
-function albers(lng, lat) {
-  const rho = Math.sqrt(C - 2 * N * Math.sin(lat * D)) / N, t = N * (lng * D - LNG0);
-  return [rho * Math.sin(t), RHO0 - rho * Math.cos(t)];
-}
-// The frame: every point of this box of longitude and latitude, projected, fits the picture. North to 54.5 since
-// 2026-12-08, when Edmonton (53.5) went public: at 50.5 its pin fell off the top.
-const BOX = { west: -125.5, east: -65.5, south: 23.5, north: 54.5 };
+// ---- a /cities map: Albers equal area, framed so every point of a box of longitude and latitude, projected, fits ----
+const D = Math.PI / 180;
 export const W = 1000;
-const edge = [];
-for (let i = 0; i <= 60; i++) {
-  const lng = BOX.west + ((BOX.east - BOX.west) * i) / 60, lat = BOX.south + ((BOX.north - BOX.south) * i) / 60;
-  edge.push(albers(lng, BOX.south), albers(lng, BOX.north), albers(BOX.west, lat), albers(BOX.east, lat));
+/** A picture W pixels wide: its height H and project(lng, lat), a point in its pixels (0..W, 0..H; north is up).
+ *  p1, p2: the standard parallels; lat0, lng0: the origin (lng0 is the meridian drawn straight up). */
+function albersMap({ p1, p2, lat0, lng0, box }) {
+  const P1 = p1 * D, P2 = p2 * D, LAT0 = lat0 * D, LNG0 = lng0 * D;
+  const N = (Math.sin(P1) + Math.sin(P2)) / 2, C = Math.cos(P1) ** 2 + 2 * N * Math.sin(P1), RHO0 = Math.sqrt(C - 2 * N * Math.sin(LAT0)) / N;
+  const albers = (lng, lat) => {
+    const rho = Math.sqrt(C - 2 * N * Math.sin(lat * D)) / N, t = N * (lng * D - LNG0);
+    return [rho * Math.sin(t), RHO0 - rho * Math.cos(t)];
+  };
+  const edge = [];
+  for (let i = 0; i <= 60; i++) {
+    const lng = box.west + ((box.east - box.west) * i) / 60, lat = box.south + ((box.north - box.south) * i) / 60;
+    edge.push(albers(lng, box.south), albers(lng, box.north), albers(box.west, lat), albers(box.east, lat));
+  }
+  const X0 = Math.min(...edge.map((p) => p[0])), X1 = Math.max(...edge.map((p) => p[0]));
+  const Y0 = Math.min(...edge.map((p) => p[1])), Y1 = Math.max(...edge.map((p) => p[1]));
+  const K = W / (X1 - X0), H = Math.round((Y1 - Y0) * K);
+  return { H, project: (lng, lat) => { const [x, y] = albers(lng, lat); return [(x - X0) * K, H - (y - Y0) * K]; } };
 }
-const X0 = Math.min(...edge.map((p) => p[0])), X1 = Math.max(...edge.map((p) => p[0]));
-const Y0 = Math.min(...edge.map((p) => p[1])), Y1 = Math.max(...edge.map((p) => p[1]));
-const K = W / (X1 - X0);
-export const H = Math.round((Y1 - Y0) * K);
-/** Longitude and latitude to a point of the /cities map, in its pixels (0..W, 0..H; north is up). */
-export function project(lng, lat) {
-  const [x, y] = albers(lng, lat);
-  return [(x - X0) * K, H - (y - Y0) * K];
+
+/* The continents. `map`: the /cities picture. North America: the USGS parallels, framed on the contiguous US and southern
+   Canada (north to 54.5 since 2026-12-08, when Edmonton, 53.5, went public: at 50.5 its pin fell off the top). Europe: the
+   parallels a sixth of the frame in from its edges, the middle meridian straight up, framed on western Europe from Lisbon
+   to Copenhagen (the cities queued on 2026-12-14 are in Spain, the UK and France; Stockholm or Warsaw need it wider).
+   `main`: the countries CURB maps there (Natural Earth's ADM0_A3), drawn a shade lighter than their neighbors, with their
+   state and province lines (Natural Earth's 1:50m lines cover none of Europe's: europe.json's `states` is empty).
+   `win`: what the zoomed out view's outlines cover, [west, south, east, north] (index.html CONTINENTS: the same windows),
+   and `skip` the countries left to another continent's outlines (Greenland is the Americas'). */
+export const CONTINENTS = {
+  'north-america': {
+    map: albersMap({ p1: 29.5, p2: 45.5, lat0: 37.5, lng0: -96, box: { west: -125.5, east: -65.5, south: 23.5, north: 54.5 } }),
+    main: ['USA', 'CAN', 'ARG'],
+    // the Americas and their seas (South America since 2026-12-13, for the Argentine cities in progress); the file keeps
+    // its name, north-america.json
+    win: [-140, -57, -30, 66], skip: [],
+    alt: 'A map of the United States and southern Canada with a pin on every city CURB maps.',
+  },
+  europe: {
+    map: albersMap({ p1: 39, p2: 53, lat0: 46, lng0: 4.5, box: { west: -11, east: 20, south: 35, north: 57 } }),
+    main: ['ESP', 'GBR', 'FRA'],
+    // Iceland to the Urals' foothills, the Canary Islands to the North Cape
+    win: [-25, 27, 45, 72], skip: ['GRL'],
+    alt: 'A map of western Europe with a pin on every city CURB maps there.',
+  },
+};
+/** The continent a point is on, for its /cities picture: the one whose window holds it, else North America. */
+export function continentOf(lng, lat) {
+  return Object.keys(CONTINENTS).find((k) => { const [w, s, e, n] = CONTINENTS[k].win; return lng >= w && lng <= e && lat >= s && lat <= n; })
+    || 'north-america';
 }
+// North America's picture, as city-pages.mjs and its tests have always read it
+export const { H, project } = CONTINENTS['north-america'].map;
 
 // ---- geometry helpers ----------------------------------------------------------------------------------------------
 // Douglas-Peucker on [x, y] points (any units), keeping both ends.
@@ -107,10 +139,10 @@ async function load(name, refresh) {
 
 // ---- the parchment style: the map's own colors (an <img> can't read the page's CSS) ---------------------------------
 const STYLE = { water: '#E3D8C2', land: '#FBF7EF', other: '#F3EDE0', coast: 'rgba(23,21,15,.5)', state: 'rgba(23,21,15,.2)' };
-const MAIN = new Set(['USA', 'CAN', 'ARG']);   // the countries CURB maps; their neighbors are drawn a shade darker
 
-/** The /cities map as an SVG document. */
-export function mapSvg(land, states) {
+/** A continent's /cities map as an SVG document (North America's by default). */
+export function mapSvg(land, states, continent = 'north-america') {
+  const { map: { H, project }, main } = CONTINENTS[continent], MAIN = new Set(main);
   const win = [-4, -4, W + 4, H + 4], fmt = (v) => Math.round(v * 10) / 10;
   // relative steps between the ROUNDED points, so rounding never adds up along a long coastline
   const path = (rs, closed) => rs.map((r) => 'M' + r.map(([x, y], i) => {
@@ -145,23 +177,26 @@ export function mapSvg(land, states) {
 }
 
 // ---- the maps' zoomed out view: longitude and latitude, rounded, simplified -----------------------------------------
-// The window the zoomed out view can show (the Americas and their seas: South America since 2026-12-13, for the Argentine
-// cities in progress) and how far a simplified line may stray: 0.02° is about 2 px at zoom 7, the closest the view is drawn.
-// The file keeps its name, north-america.json.
-const GEO_WIN = [-140, -57, -30, 66], GEO_TOL = 0.02;
-/** { land: [[ring, hole...], ...], states: [line, ...] } with [lng, lat] rounded to 3 decimals. */
-export function mapGeo(land, states) {
+// Each continent's window (CONTINENTS `win`), and how far a simplified line may stray: 0.02° is about 2 px at zoom 7, the
+// closest the view is drawn.
+const GEO_TOL = 0.02;
+/** { land: [[ring, hole...], ...], states: [line, ...] } with [lng, lat] rounded to 3 decimals (North America's by default). */
+export function mapGeo(land, states, continent = 'north-america') {
+  const { win: GEO_WIN, main, skip } = CONTINENTS[continent], MAIN = new Set(main);
   const r3 = (v) => Math.round(v * 1000) / 1000;
   const fix = (r) => r.map(([x, y]) => [r3(x), r3(y)]);
   const out = { land: [], states: [] };
-  for (const f of land.features) for (const poly of rings(f.geometry)) {
-    const kept = [];
-    for (const ring of poly) {
-      const r = simplify(clipRing(ring.map((p) => [p[0], p[1]]), GEO_WIN), GEO_TOL);
-      if (r.length > 2 && Math.abs(area(r)) > 0.02) kept.push(fix(r));
-      else if (!kept.length) break;   // an outer ring too small (or outside) takes its holes with it
+  for (const f of land.features) {
+    if (skip.includes(f.properties.ADM0_A3)) continue;
+    for (const poly of rings(f.geometry)) {
+      const kept = [];
+      for (const ring of poly) {
+        const r = simplify(clipRing(ring.map((p) => [p[0], p[1]]), GEO_WIN), GEO_TOL);
+        if (r.length > 2 && Math.abs(area(r)) > 0.02) kept.push(fix(r));
+        else if (!kept.length) break;   // an outer ring too small (or outside) takes its holes with it
+      }
+      if (kept.length) out.land.push(kept);
     }
-    if (kept.length) out.land.push(kept);
   }
   for (const f of states.features) {
     if (!MAIN.has(f.properties.ADM0_A3)) continue;
@@ -176,10 +211,12 @@ export function mapGeo(land, states) {
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const refresh = process.argv.includes('--refresh');
   const land = await load(FILES.land, refresh), states = await load(FILES.states, refresh);
-  const svg = mapSvg(land, states), geo = mapGeo(land, states);
-  fs.writeFileSync(ROOT + 'basemap/north-america.svg', svg);
-  fs.writeFileSync(ROOT + 'basemap/north-america.json', JSON.stringify({
-    _meta: { source: 'Natural Earth 1:50m (public domain): admin 0 countries without boundary lakes, admin 1 state and province lines', by: 'scripts/cities/hub-map.mjs' },
-    ...geo }) + '\n');
-  console.error(`[hub-map] wrote basemap/north-america.svg (${W}x${H}, ${Math.round(svg.length / 1024)} KB) and basemap/north-america.json (${Math.round(fs.statSync(ROOT + 'basemap/north-america.json').size / 1024)} KB)`);
+  for (const k of Object.keys(CONTINENTS)) {
+    const svg = mapSvg(land, states, k), geo = mapGeo(land, states, k);
+    fs.writeFileSync(`${ROOT}basemap/${k}.svg`, svg);
+    fs.writeFileSync(`${ROOT}basemap/${k}.json`, JSON.stringify({
+      _meta: { source: 'Natural Earth 1:50m (public domain): admin 0 countries without boundary lakes, admin 1 state and province lines', by: 'scripts/cities/hub-map.mjs' },
+      ...geo }) + '\n');
+    console.error(`[hub-map] wrote basemap/${k}.svg (${W}x${CONTINENTS[k].map.H}, ${Math.round(svg.length / 1024)} KB) and basemap/${k}.json (${Math.round(fs.statSync(`${ROOT}basemap/${k}.json`).size / 1024)} KB)`);
+  }
 }
