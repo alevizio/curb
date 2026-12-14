@@ -19,7 +19,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import '../../lib/city-configs.js';
-import { isPublic, seoWords, jsonLd } from './public.mjs';
+import { isPublic, seoWords, jsonLd, fahrenheit } from './public.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const src = fs.readFileSync(ROOT + 'index.html', 'utf8');
@@ -38,9 +38,6 @@ const STYLE_V = fs.existsSync(ROOT + 'basemap/cities/style.json') ? ver('basemap
 const MAPLIBRE = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/maplibre-gl.js';
 const PMTILES = 'https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js';
 const MAPLIBRE_LEAFLET = 'https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js';
-// A city in Canada reads the bottom bar's temperature in Celsius (owner, 2026-11-11), and Buenos Aires; every other city in Fahrenheit.
-const CANADA = new Set(['Alberta', 'British Columbia', 'Manitoba', 'New Brunswick', 'Newfoundland and Labrador', 'Nova Scotia', 'Ontario',
-  'Prince Edward Island', 'Quebec', 'Saskatchewan', 'Northwest Territories', 'Nunavut', 'Yukon']);
 
 // The French of a winter rule's own words, as phrases: [english, french] from city.json winter and words_fr.winter
 function winterFr(c) {
@@ -437,7 +434,8 @@ if(CAN_HOVER){
 }
 `],
     ['weather', 'latitude=37.7749&longitude=-122.4194', `latitude=${c.center[0]}&longitude=${c.center[1]}`],
-    ...(CANADA.has(c.region) || c.region === 'Argentina' ? [['Celsius', '&temperature_unit=fahrenheit', '']] : []),   // the weather service's unit when none is asked for
+    // Fahrenheit in the US, Celsius everywhere else (public.mjs fahrenheit): the weather service's unit when none is asked for
+    ...(fahrenheit(c) ? [] : [['Celsius', '&temperature_unit=fahrenheit', '']]),
     ['blocks per weekday', /const DAY_BLOCKS=\[[^\]]*\];/, `const DAY_BLOCKS=${JSON.stringify(perDay)};`],
     ['day heads-up words', /function dayHeadsUp\(v\)\{[\s\S]*?\n\}\n/, `function dayHeadsUp(v){
   const n=DAY_BLOCKS[v]; if(n==null||!n)return;

@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { PUBLIC, BOSTON, IN_PROGRESS, seoWords, ruleTerm, signFirst } from './public.mjs';
+import { PUBLIC, BOSTON, IN_PROGRESS, seoWords, ruleTerm, signFirst, fahrenheit } from './public.mjs';
 import { cityFacts, aboutPage, hubPage } from './city-pages.mjs';
 import { hoodLinks } from './city-hoods.mjs';
 import { project, W, H, CONTINENTS, continentOf } from './hub-map.mjs';
@@ -71,6 +71,10 @@ describe('the weather in the bottom bar', () => {
       expect(asked, id).toBe(`latitude=${c.center[0]}&longitude=${c.center[1]}&current=temperature_2m,weather_code${celsius ? '' : '&temperature_unit=fahrenheit'}`);
     }
     expect(home).toContain('latitude=37.7749&longitude=-122.4194&current=temperature_2m,weather_code&temperature_unit=fahrenheit');
+  });
+  it('is in Fahrenheit in the US alone: Celsius in Canada, Argentina and Europe (scripts/cities/public.mjs fahrenheit)', () => {
+    for (const region of ['California', 'New York', 'District of Columbia', 'Texas', 'Minnesota']) expect(fahrenheit({ region }), region).toBe(true);
+    for (const region of ['Quebec', 'Ontario', 'Alberta', 'Argentina', 'Spain', 'France', 'United Kingdom']) expect(fahrenheit({ region }), region).toBe(false);
   });
 });
 

@@ -60,6 +60,15 @@ export const isPublic = (id) => PUBLIC.includes(id);
  *  box (data/boston/segments.json), which also holds Cambridge and Brookline; Somerville's own, smaller box wins there. */
 export const BOSTON = { id: 'boston', name: 'Boston', region: 'Massachusetts', center: [42.3550, -71.0656], bounds: [[42.24, -71.18], [42.40, -70.99]] };
 
+// The US states and DC (a city's city.json `region`): a city there reads the bottom bar's temperature in Fahrenheit, every
+// other city in Celsius (Canada since 2026-11-11, owner; Argentina; Europe)
+const US_STATES = new Set(['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware',
+  'District of Columbia', 'Florida', 'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana',
+  'Maine', 'Maryland', 'Massachusetts', 'Michigan', 'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada',
+  'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina', 'North Dakota', 'Ohio', 'Oklahoma', 'Oregon',
+  'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah', 'Vermont', 'Virginia',
+  'Washington', 'West Virginia', 'Wisconsin', 'Wyoming']);
+export const fahrenheit = (c) => US_STATES.has(c.region);
 /** Whether a city's map is about street sweeping (every city so far) or another rule (Milwaukee: words.what). */
 export const sweepsIn = (c) => !(c.words && c.words.what && c.words.what !== 'street sweeping');
 /** The words people search for a city's rule, from its own facts: Milwaukee's "night parking" (words.what), "alternate side
