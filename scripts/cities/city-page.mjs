@@ -115,9 +115,12 @@ function cityPage(id) {
   // chips: they filter sweeps by weekday.
   const what = words.what || 'street sweeping', sweeps = what === 'street sweeping';
   const What = what.replace(/\b\w/g, (ch) => ch.toUpperCase()), Cap = what.charAt(0).toUpperCase() + what.slice(1);
-  const noRule = sweeps ? 'No street-sweeping schedule here' : `No ${what} rule here`;
   // A public city: indexed, with its own title, description and JSON-LD; a preview says so.
   const seo = seoWords(c), mapWord = pub ? 'map' : 'preview';
+  // The words for an empty area. A city of kinds of curb (city.json `kinds`: Austin) draws only the curbs its data lists, so
+  // a blank street there is one the data leaves out, never a free one.
+  const empty = c.kinds ? 'No data for these streets. Blank doesn\'t mean free: the posted sign wins.'
+    : `${sweeps ? 'No street-sweeping schedule here' : `No ${what} rule here`}. This ${mapWord} covers ${name}.`;
   const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: `CURB ${name}`, url,
     applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isAccessibleForFree: true,
@@ -263,7 +266,7 @@ function addCityBasemap(){
   if(map.hasLayer(overviewLayer)){ovrDrawTok++;map.removeLayer(overviewLayer);}
   hint.style.opacity='0';hint.style.visibility='hidden';
   lastRows=data; segBounds=b;
-  if(!data.length&&!noCovToasted){noCovToasted=true; toast(${js(`${noRule}. This ${mapWord} covers ${name}.`)});}
+  if(!data.length&&!noCovToasted){noCovToasted=true; toast(${js(empty)});}
   drawSegments(data);
   tryPendingOpen();
 }
@@ -357,7 +360,7 @@ function freqLabel(weeks){`],
     ['the little car from the file', /async function carRows\(cnn\)\{[\s\S]*?\n\}\n/,
       'async function carRows(cnn){\n  return (await PLACE.load()).filter(b=>String(b.c)===String(cnn)).flatMap(PLACE.rowsOf);\n}\n'],
     ['the little car: the city\'s ids', "if(!/^(1|[a-k])$/.test(v||'')||!b||!/^\\d{1,12}$/.test(b))return;", "if(!/^(1|[a-k])$/.test(v||'')||!b||!/^[A-Za-z0-9_.:-]{1,40}$/.test(b))return;"],
-    ['outside the city', "'No street-sweeping data here. CURB covers San Francisco.'", js(`${noRule}. This ${mapWord} covers ${name}.`)],
+    ['outside the city', "'No street-sweeping data here. CURB covers San Francisco.'", js(empty)],
     ['the city is the city', 'L.latLngBounds([[37.685,-122.56],[37.84,-122.34]])', 'L.latLngBounds(PLACE.BOUNDS)'],
     ['outside words', "You're outside San Francisco, and this map only covers San Francisco.", `You're outside ${name}, and this ${mapWord} only covers ${name}.`],
     ['one tap opens a block', "map.on('click',e=>{ userPicked(); if(ovMode){map.flyTo(e.latlng,17,{duration:.6});return;} placeYou(e.latlng.lat,e.latlng.lng,false);});",
