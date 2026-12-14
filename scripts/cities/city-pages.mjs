@@ -17,6 +17,8 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import '../../lib/sweep-core.js';
+import '../../lib/city.js';
 import { PUBLIC, IN_PROGRESS, BOSTON, ruleTerm, sweepsIn, seoWords, jsonLd } from './public.mjs';
 import { project, W as MAP_W, H as MAP_H } from './hub-map.mjs';
 // city-hoods.mjs imports this file's page frame too; neither reads the other's exports until a page is built
@@ -63,7 +65,25 @@ export function cityFacts(id) {
   const term = ruleTerm(c), sweeps = sweepsIn(c);
   const covers = [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) ? ['Winter rules'] : [])];  // not twice (Toronto's winter parking)
   return { id, c, name: c.name, region: c.region || '', blocks: seg.b.length, sides, generated: String(seg._meta.generated).slice(0, 10),
-    term, sweeps, covers, nonWinter, flagged, season, listed: [...listed].sort(), path: '/' + id, about: `/${id}/about` };
+    term, sweeps, covers, nonWinter, flagged, season, listed: [...listed].sort(), path: '/' + id, about: `/${id}/about`,
+    kinds: c.kinds ? kindsOf(c, seg) : null };
+}
+
+// A city of kinds of curb (city.json `kinds`: Austin): its sides by kind as its map reads them (lib/city.js), paid in its hours,
+// no parking at set hours, never open, or free, and whether its paid and its no parking rules stop on holidays ('stop', 'run'
+// or 'mixed'; null without such rules).
+function kindsOf(c, seg) {
+  const place = globalThis.makeCity(c), n = { paid: 0, hours: 0, never: 0, free: 0 }, hol = { paid: new Set(), ban: new Set() };
+  for (const b of seg.b) {
+    const kind = new Map(place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));
+    for (const [side, , rules] of b.d) {
+      const k = kind.get(side);
+      n[k === 'nostop' ? 'never' : k || 'hours']++;
+      for (const r of rules) if (r[5] & 128) hol.paid.add(!!(r[5] & 1)); else if (r[5] & 32) hol.ban.add(!!(r[5] & 1));
+    }
+  }
+  const mode = (s) => (!s.size ? null : s.size > 1 ? 'mixed' : s.has(true) ? 'run' : 'stop');
+  return { ...n, paidHol: mode(hol.paid), banHol: mode(hol.ban) };
 }
 
 // Boston's entry on the hub. Built by hand (boston-page.mjs, boston-pages.mjs), it has no city.json: its place and name come
@@ -208,6 +228,26 @@ const TODAY_SCRIPT = (tz, hol, t) => `<script>
   e.textContent=s; e.hidden=false;
 })();
 </script>`;
+// A city of kinds of curb: what a holiday stops, from its rules' flags (city.json words.holidays says it in the City's terms
+// instead), and "Do you pay to park today?" for any day, with the words the page's script says for today.
+const kindsHolidays = (K, owner) => [
+  { stop: `Paid curbs are free on the ${owner}'s holidays.`, run: 'Paid curbs charge on holidays too.', mixed: `Most paid curbs are free on the ${owner}'s holidays.` }[K.paidHol],
+  { stop: 'No parking hours stop on them.', run: 'No parking hours still apply on them.', mixed: 'Some no parking hours still apply on them.' }[K.banHol]].filter(Boolean).join(' ');
+const kindsHolidayLine = (K, owner) => `${kindsHolidays(K, owner)} CURB's colors and alerts already know.`.trim();
+function kindsToday(K, owner) {
+  const holiday = [{ stop: 'paid curbs are free.', run: 'paid curbs charge as usual.', mixed: 'most paid curbs are free.' }[K.paidHol],
+    { stop: 'No parking hours are off too.', run: 'No parking hours still apply.', mixed: 'Some no parking hours still apply.' }[K.banHol]].filter(Boolean).join(' ');
+  return { answer: `At a paid curb, in the hours it posts: tap your curb on the map for them. ${kindsHolidays(K, owner)}`,
+    data: { holiday, day: 'paid curbs charge in their posted hours. Tap your curb on the map for its hours.' } };
+}
+const KINDS_TODAY_SCRIPT = (tz, hol, t) => `<script>
+(function(){
+  var e=document.getElementById('today'); if(!e)return;
+  var H=${jsonLd(hol)}, T=${jsonLd(t)}, tz=${JSON.stringify(tz)}, now=new Date(), iso=now.toLocaleDateString('en-CA',{timeZone:tz});
+  e.textContent=H[iso]?'Today is '+H[iso]+': '+T.holiday:'Today, '+now.toLocaleDateString('en-US',{timeZone:tz,weekday:'long',month:'long',day:'numeric'})+', is not a holiday: '+T.day;
+  e.hidden=false;
+})();
+</script>`;
 // ---- the landing page's neighborhoods (every city's, and San Francisco's) -----------------------------------------------------
 // The ones with the most blocks as cards, then every one A to Z behind a toggle: a city has up to 258 (Calgary), and a phone
 // shouldn't scroll through all of them to reach the holidays. All of them stay linked from the page.
@@ -262,7 +302,9 @@ const readable = (u) => typeof u === 'string' && /^https:/.test(u) && !/\/rest\/
 export const portalOf = (c) => c.portal || (c.sources || []).flatMap((x) => [x.page, x.url]).find(readable) || c.scheduleUrl || '';
 
 export function aboutPage(f) {
-  const { c, name, term, sweeps } = f, words = c.words || {};
+  // K: a city of kinds of curb (paid, no parking hours, never, free: Austin), whose page says where and when you pay, what a
+  // holiday stops and that a blank street isn't free, in the same frame and order
+  const { c, name, term, sweeps, kinds: K } = f, words = c.words || {};
   const Term = cap(term), url = `https://curb.guide${f.about}`;
   const fine = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : `CURB doesn't have the amount of a ticket here yet${c.tow === 'yes' ? ', but the car can be towed' : ''}.`;
   const owner = /\bCounty\b/.test(name) ? 'County' : /^Borough of\b/.test(c.agency || '') ? 'Borough' : 'City';
@@ -278,28 +320,37 @@ export function aboutPage(f) {
     ? `Yes. Tap your curb on the map, then turn on alerts. ${esc(words.alerts)} On iPhone, add the map to your Home Screen first.`
     : sweeps
     ? `Yes. Tap your curb on the map, then <b>Sweep alerts</b>: a push the evening before and 30 minutes before it starts, on ${esc(name)} time, or put it in your calendar. An overnight sweep gets one alert around 9 PM the evening before. On iPhone, add the map to your Home Screen first.`
+    : K
+    ? `Yes, for a side with no parking hours. Tap your curb on the map, then turn on alerts: a push the evening before and 30 minutes before they start, on ${esc(name)} time, or put them in your calendar. Paid and free sides have none. On iPhone, add the map to your Home Screen first.`
     : `Yes. Tap your curb on the map, then turn on alerts: a push around 9 PM on the nights your side closes, on ${esc(name)} time, or put them in your calendar. On iPhone, add the map to your Home Screen first.`;
   const seo = seoWords(c);
   // a holiday changes nothing where every rule runs on holidays too (Toronto's winter rules): no holiday table there
   const showHolidays = holidays.length > 0 && (f.sweeps || !f.nonWinter || f.flagged < f.nonWinter);
   // what people search: "<city> street sweeping schedule" (Search Console, Oct 23 to Nov 29 2026: these pages showed up
   // thousands of times at about position 8 and were clicked about 1% of the time under "<City> <Term>: Rules, Fines...")
-  const title = [`${name} ${seo.Term} Schedule and Rules | CURB`, `${name} ${seo.Term} Schedule | CURB`, `${name} ${seo.Term} | CURB`]
+  const title = (K ? [`${name} Street Parking Rules and Hours | CURB`, `${name} Parking Rules | CURB`]
+    : [`${name} ${seo.Term} Schedule and Rules | CURB`, `${name} ${seo.Term} Schedule | CURB`, `${name} ${seo.Term} | CURB`])
     .find((t) => t.length <= 60) || `${name} | CURB`;
   const years = [...new Set(holidays.map(([iso]) => iso.slice(0, 4)))].join(' and ');
   const tow = c.tow === 'yes' ? ' and tow' : '';
   const ticket = c.fine ? (/^\$/.test(c.fine) ? `the ${c.fine} ticket` : `the ticket (${c.fine})`) + tow : tow && 'the ticket and tow';
-  const parts = [`when your side ${sweeps ? 'is swept' : 'closes'}`, ticket, showHolidays && years && `the ${years} holidays`].filter(Boolean);
-  const description = `${cap(term)} in ${name}, block by block: ${parts.join(', ')}, and free alerts before it starts.`;
-  const line = holidayLine(f);
-  const today = sweeps && f.nonWinter ? todayFacts(f, owner) : null;
-  // the questions people ask, answered on the page and as FAQ structured data (search and AI answers read it)
+  const parts = [...(K ? [K.paid && 'where and when you pay', (K.hours || K.never) && 'no parking hours', 'fines'] : [`when your side ${sweeps ? 'is swept' : 'closes'}`, ticket]),
+    showHolidays && years && `the ${years} holidays`].filter(Boolean);
+  const description = `${cap(term)} in ${name}, block by block: ${parts.join(', ')}, and free alerts${K ? '' : ' before it starts'}.`;
+  const line = K ? words.holidays || kindsHolidayLine(K, owner) : holidayLine(f);
+  const today = sweeps && f.nonWinter ? todayFacts(f, owner) : K && K.paid ? kindsToday(K, owner) : null;
+  // a kinds city's fineNote is its whole list of fines (Austin: meters, no parking and permits, who tows), not a footnote
+  const fines = K && c.fineNote ? `${c.fineNote}.` : `${fine}${c.fineNote ? ` ${c.fineNote}.` : ''}`;
+  // the questions people ask, answered on the page and as FAQ structured data (search and AI answers read it). A kinds city
+  // asks its own too (city.json words.faq: [question, answer] pairs in the City's terms), after how it works.
   const qas = [
-    today && [`Is there ${term} today?`, esc(today.answer)],
-    [`How does ${term} work in ${name}?`, esc(words.rule || '')],
-    ['When does it apply?', esc(words.afterpass || '')],
-    showHolidays && line && [`Is there ${term} on holidays?`, `${esc(line)} <a href="#holidays">The ${owner}'s holidays&nbsp;↓</a>`],
-    ['What does a ticket cost?', `${esc(fine)}${c.fineNote ? ' ' + esc(c.fineNote) + '.' : ''}${c.fineSource ? ` <a href="${esc(c.fineSource)}" rel="noopener">The ${owner}'s page&nbsp;↗</a>` : ''}`],
+    today && [K ? `Do you pay to park in ${name} today?` : `Is there ${term} today?`, esc(today.answer)],
+    [`How does ${K ? 'parking' : term} work in ${name}?`, esc(words.rule || '')],
+    ...(K ? [...(words.faq || []).map(([q, a]) => [q, esc(a)]),
+      ['Is a blank street free?', `No. The map draws only the curbs in ${words.source ? esc(words.source) : `the ${owner}'s data`}. A street it leaves blank is one the data leaves out. Read its signs: the posted sign always wins.`]]
+      : [['When does it apply?', esc(words.afterpass || '')]]),
+    showHolidays && line && [K ? 'Is parking free on holidays?' : `Is there ${term} on holidays?`, `${esc(line)} <a href="#holidays">The ${owner}'s holidays&nbsp;↓</a>`],
+    ['What does a ticket cost?', `${esc(fines)}${c.fineSource ? ` <a href="${esc(c.fineSource)}" rel="noopener">The ${owner}'s page&nbsp;↗</a>` : ''}`],
     ['Can CURB remind me?', remind],
     ['Is CURB free?', `Yes. Free, with no account and no ads, and open source on <a href="https://github.com/alevizio/curb" rel="noopener">GitHub</a>. CURB started in San Francisco; the ${esc(name)} map is built on ${words.source ? esc(words.source) : `the ${owner}'s open data`}.`],
   ].filter((q) => q && q[1]);
@@ -313,8 +364,8 @@ export function aboutPage(f) {
   ] };
   const links = hoodLinks(f.id), hoods = links.hoods.length > 0;
   // a city where a holiday changes nothing, or with no holiday list, says so: every landing page has the section
-  const noTable = holidays.length ? `${cap(term)} rules run on holidays too, so a holiday changes nothing on the map.`
-    : `The ${owner} names no ${term} holidays, so CURB's colors and alerts keep the rules on holidays too. The posted sign has the final word.`;
+  const noTable = holidays.length ? `${K ? 'Every rule here runs' : `${cap(term)} rules run`} on holidays too, so a holiday changes nothing on the map.`
+    : `The ${owner} names no ${K ? '' : term + ' '}holidays, so CURB's colors and alerts keep the rules on holidays too. The posted sign has the final word.`;
   const body = `  <section class="wrap hero" style="grid-template-columns:1fr">
     <div>
       <nav class="crumbs rise d1" aria-label="Breadcrumb"><a href="/cities">Cities</a><span aria-hidden="true">›</span><span>${esc(name)}${f.region ? ', ' + esc(f.region) : ''}</span></nav>
@@ -331,7 +382,7 @@ export function aboutPage(f) {
   <section class="wrap">
     <div class="stats">
       <div class="stat"><b>${num(f.blocks)}</b><span>blocks on the map</span></div>
-      <div class="stat"><b>${num(f.sides)}</b><span>curb sides with a rule</span></div>
+      <div class="stat"><b>${num(f.sides)}</b><span>curb sides ${K ? 'on the map' : 'with a rule'}</span></div>
       <div class="stat"><b>${esc(c.fine || 'A ticket')}</b><span>${c.fine ? 'a ticket' : 'amount not published'}${c.tow === 'yes' ? ', and a tow' : c.tow === 'sometimes' ? ', sometimes a tow' : c.tow === 'no' ? ', no tow' : ''}</span></div>
       <div class="stat"><b>${esc(day(f.generated))}</b><span>when the map's data was built</span></div>
     </div>
@@ -348,7 +399,7 @@ export function aboutPage(f) {
     </div>
   </section>
 
-  ${hoodSection(links, `Each block with a rule${hoods ? ', by neighborhood,' : ','} with its cross streets and each side's days and hours: <a href="/${f.id}/n">${esc(name)} ${esc(term)} ${hoods ? 'by neighborhood' : 'street by street'}</a>.`)}
+  ${hoodSection(links, `Each block ${K ? 'on the map' : 'with a rule'}${hoods ? ', by neighborhood,' : ','} with its cross streets and each side's ${K ? 'rule and hours' : 'days and hours'}: <a href="/${f.id}/n">${esc(name)} ${esc(term)} ${hoods ? 'by neighborhood' : 'street by street'}</a>.`)}
 
   <section class="wrap sec" id="holidays">
     <div class="k">Holidays</div>
@@ -383,7 +434,7 @@ export function aboutPage(f) {
     if(r.dataset.iso<t)r.classList.add('past'); else if(!next){next=r;r.classList.add('next');}
   });
 })();
-</script>${today ? '\n' + TODAY_SCRIPT(c.tz, Object.fromEntries(holidays), today.data) : ''}`;
+</script>${today ? '\n' + (K ? KINDS_TODAY_SCRIPT : TODAY_SCRIPT)(c.tz, Object.fromEntries(holidays), today.data) : ''}`;
   return page({ path: f.about, title, description, image: `https://curb.guide/og-${f.id}.png?v=1`, body, ld, script, style: LANDING_CSS,
     city: { id: f.id, name, data: portalOf(c), hoods } });
 }

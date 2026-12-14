@@ -34,5 +34,16 @@ describe('a city\'s landing page', () => {
       expect(sec.includes('<details class="hall">'), id).toBe(links.hoods.length > GRID);
       expect(page.includes(' data-city-hoods="0"'), id).toBe(!links.hoods.length);
     });
+    // a city of kinds of curb (city.json `kinds`: Austin, public since 2026-12-14): the same frame, in its own terms
+    const c = JSON.parse(read(`data/${id}/city.json`));
+    if (c.kinds) it(`${id}: asks if you pay today and where, says a blank street isn't free and what a holiday stops, as FAQ data too`, () => {
+      const ld = JSON.parse(page.match(/<script type="application\/ld\+json">\n([^\n]+)\n<\/script>/)[1]);
+      const qs = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity.map((q) => q.name);
+      expect(qs.slice(0, 2)).toEqual([`Do you pay to park in ${c.name} today?`, `How does parking work in ${c.name}?`]);
+      for (const [q] of c.words.faq || []) expect(qs).toContain(q);
+      expect(qs).toEqual(expect.arrayContaining(['Is a blank street free?', 'Is parking free on holidays?', 'What does a ticket cost?']));
+      expect(page).toContain('<p class="today rise d2" id="today" hidden></p>');
+      expect(page).not.toMatch(/rules? rule|parking rules works?\b|sweep/i);
+    });
   }
 });
