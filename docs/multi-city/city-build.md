@@ -99,6 +99,11 @@ Keep `segments.json` under about 6 MB. If a city is bigger, say so in the report
 - `holidayRule`: `all` when a holiday cancels every sweep that day, `daytime` when overnight sweeps still run
   (Boston). A City that moves a sweep to a make-up day: say so in `words.afterpass` and the report.
 - `bounds` frames the City's streets, `center` and `zoom` the opening view (zoom 14 or 15, the busiest area).
+- `fine` is written the way English writes money, the sign first in any currency: "$72", "€100", "£80" (the pages, the
+  pushes and the French and Spanish layers turn it around where they must: "100 €"). A discount or a range goes in `fineNote`.
+- `region` is the state or province in the US and Canada, the country anywhere else ("Argentina", "Spain", "United Kingdom",
+  "France"): /cities groups the cards by it, and the weather reads Fahrenheit only in a US state. A city in Europe goes on
+  Europe's map by its `center` (see [europe.md](europe.md)).
 
 ## report.json
 

@@ -11,6 +11,7 @@ city we are looking at. Read this file first.
 | [city-build.md](city-build.md) | How each city after Boston is built: the files, segments.json and city.json, the rules for a build |
 | [boston.md](boston.md) | Boston: what the City publishes, the rules, the gaps, what to ask for |
 | [buenos-aires.md](buenos-aires.md) | Buenos Aires: how parking works there, the data, what a first version looks like |
+| [europe.md](europe.md) | Europe: the shared groundwork (its map on /cities, its outlines zoomed out, money, clocks) and what each European city still needs |
 
 ## Where each city stands
 
