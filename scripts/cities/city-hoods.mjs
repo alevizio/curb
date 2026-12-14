@@ -38,7 +38,7 @@ const num = (n) => Number(n).toLocaleString('en-US');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const plural = (n, w) => `${num(n)} ${w}${n === 1 ? '' : 's'}`;
 const andList = (xs) => (xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1]);
-const { hoursText, toHours, makeCity } = globalThis;
+const { hoursText, clockText, toHours, makeCity } = globalThis;
 const { seasonText, midpoint } = makeCity({ id: 'hoods', tz: 'UTC' });   // the city map's own words for seasons
 
 export const GENERATOR = 'scripts/cities/city-hoods.mjs';
@@ -126,6 +126,9 @@ export function sideText(rules, ctx) {
   for (const g of dated.values()) {
     const dates = [...g.dates].sort();
     if (dates.length <= LISTED) { out.push(`${g.flags & 32 ? 'No parking ' : ''}${hours(g.from, g.to)} on ${datesText(dates)}${marks(g.flags)}`); continue; }
+    // a weekly rule (city.json winter.weekly: Duluth): the City's weeks it closes the side, by their name on its calendar
+    const weekName = ctx.weekly && g.flags & 4 && ['odd', 'even'].find((k) => dates.every((d) => ctx.weekly[k].has(d)));
+    if (weekName) { out.push(`No parking in ${weekName.toUpperCase()} weeks (Sunday ${clockText(ctx.weekly.to)} to the next Sunday ${clockText(ctx.weekly.from)})${marks(g.flags)}`); continue; }
     // a long list: a side-switching rule (odd or even dates, by the evening's date where the city names nights so) or a ban
     const nights = ctx.evening ? dates.map((d) => shift(d, -1)) : dates;
     const odd = nights.map((d) => +d.slice(8, 10) % 2);
@@ -314,7 +317,9 @@ export function buildCity(id) {
   // routes) says them, and one in the city's window (Toronto, Winnipeg) reads as before
   const ctx = { cache: new Map(), evening: !!(c.winter && c.winter.night === 'evening'), declared: c.winter && c.winter.declared ? [c.winter.start, c.winter.end] : null,
     markTow: flags.some((f) => f & 2) && flags.some((f) => !(f & 2)), markHol: flags.some((f) => f & 1) && flags.some((f) => !(f & 1)),
-    place: c.kinds ? makeCity(c) : null };   // a city of kinds of curb: each side's kind, as its map reads it
+    place: c.kinds ? makeCity(c) : null,   // a city of kinds of curb: each side's kind, as its map reads it
+    // a weekly rule (Duluth): the calendar's switches by the week's name, and its changeover hours
+    weekly: c.winter && c.winter.weekly ? { odd: new Set(c.winter.weekly.odd), even: new Set(c.winter.weekly.even), from: c.winter.weekly.from, to: c.winter.weekly.to, end: c.winter.to } : null };
   const city = { id, name, data: portalOf(c), hoods: hoods.length > 0 }, image = `https://curb.guide/og-${id}.png?v=1`, home = `/${id}`, index = `/${id}/n`;
   const ticket = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : '';
   // a city of kinds of curb has free sides too: its blocks are on the map, each side with its rule and hours (Austin's
@@ -418,7 +423,7 @@ export function buildCity(id) {
   <section class="wrap sec" id="streets">
     <div class="k">Street by street</div>
     <h2>Every block, every side.</h2>
-    <p class="lede">Open a street for its blocks: the cross streets and house numbers, then each side's days and hours, as the data gives them.${ctx.evening ? ' A night goes by its date before midnight: an odd night starts on an odd date.' : ''}</p>
+    <p class="lede">Open a street for its blocks: the cross streets and house numbers, then each side's days and hours, as the data gives them.${ctx.evening ? ' A night goes by its date before midnight: an odd night starts on an odd date.' : ''}${ctx.weekly ? ` The City's calendar names each week ODD or EVEN, through ${esc(day(ctx.weekly.end))}: in an EVEN week the side with odd house numbers is closed, and the other way around. Sunday ${esc(hoursText(ctx.weekly.from, ctx.weekly.to))} both sides are fine.` : ''}</p>
     ${partsNav}
     ${az}
     <div class="streets">

@@ -448,8 +448,8 @@ if(CAN_HOVER){
 
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
-  // a declared rule (Toronto's snow routes): the toast when its alerts turn on says what they do
-  if (winter && c.winter.declared) edits.push(['declared: the alerts toast', 'function armedToast(spot){', 'function armedToast(spot){\n  if(window.WINTER){const t=WINTER.armedToast(spot);if(t)return toast(t);}']);
+  // a declared rule (Toronto's snow routes) or a weekly one (Duluth): the toast when its alerts turn on says what they do
+  if (winter && (c.winter.declared || c.winter.weekly)) edits.push(['declared: the alerts toast', 'function armedToast(spot){', 'function armedToast(spot){\n  if(window.WINTER){const t=WINTER.armedToast(spot);if(t)return toast(t);}']);
   // a rule the City calls night by night (city.json winter.nightly: Ottawa, Sherbrooke, Trois-Rivières) is a no parking rule,
   // not a sweep: the sheet's facts, its verdict during a window and its other side say "no parking", like flag 32
   if (winter && c.winter.nightly) edits.push(['per night: no parking words', 'const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;',
@@ -497,6 +497,25 @@ if(CAN_HOVER){
     ['winter: alerts panel line', '  else if(x&&x.armNs){const rp=relPhrase(x.armNs);', '  else if(x&&window.WINTER&&(when=WINTER.apNext(x,level))){}\n  else if(x&&x.armNs){const rp=relPhrase(x.armNs);'],
     ['winter: the plate', '    <button class="dchip" data-day="0">Sun</button>\n  </div>\n</div>',
       '    <button class="dchip" data-day="0">Sun</button>\n  </div>\n  <div class="wplate" id="wPlate" hidden></div>\n</div>'],
+  );
+  // a side closed for the week the City's calendar names (city.json winter.weekly: Duluth): lib/winter-ui.js also words the
+  // sheet's facts, the Share texts, the report prefill, the hover card's color and the car pill, which now reads the car's side's
+  // weekly rule (listed dates carry no weekday, so the pill skipped them). The page's own words would read one evening's window.
+  if (winter && c.winter.weekly) edits.push(
+    ['weekly: the facts', '  const factsHtml=(_facts.length?', '  if(WS&&WS.facts)_facts.splice(0,_facts.length,...WS.facts);\n  const factsHtml=(_facts.length?'],
+    ['weekly: the hover card\'s color', 'const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);', 'const tipCls=()=>kind?KIND[kind].cls:(window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns);'],
+    ['weekly: the citywide hover card\'s color', 'el.classList.add(verdictClass(side.ns));', 'el.classList.add((window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns));'],
+    ['weekly: share this block', "    const text=`${group.corridor||'This block'} (${fmtLimits(group.limits)}): sweeps ",
+      "    const text=window.WINTER&&WINTER.shareText(group,active)||`${group.corridor||'This block'} (${fmtLimits(group.limits)}): sweeps "],
+    ['weekly: share where I parked', "      +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');",
+      "      +((window.WINTER&&WINTER.shareText(group,active,'parked'))||(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:''));"],
+    ['weekly: the report prefill', '  const _repSched = ns ? ', "  const _repSched = window.WINTER&&WINTER.shareText(group,active,'report') ? WINTER.shareText(group,active,'report') : ns ? "],
+    ['weekly: the car pill reads the weekly rule', 'rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday)', 'rows:rows.filter(r=>sideKeyOf(r)===s.key&&(r.weekday||PLACE.isWinterRule(r)))'],
+    ['weekly: the car pill', '  if(!on||!ns){pill.hidden=true;return;}',
+      "  const _wp=on&&CARINFO.rows&&window.WINTER&&WINTER.carPill(CARINFO.rows);\n"
+      + "  if(_wp){pill.setAttribute('aria-label',(CAR.link?'The car':'Your car')+': '+_wp.t.toLowerCase()+', '+_wp.c+'. Open its side');\n"
+      + "    pill.innerHTML=`<span class=\"cp-main\">${carTop(0,carStyle())}<span class=\"cp-k\">${CAR.link?'The car':'Your car'}</span><span class=\"cp-t\">${_wp.t}</span><span class=\"cp-c ${_wp.cls}\">${_wp.c}</span></span>`;pill.hidden=false;return;}\n"
+      + '  if(!on||!ns){pill.hidden=true;return;}'],
   );
 
   let out = src;

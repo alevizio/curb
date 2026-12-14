@@ -229,8 +229,9 @@ try {
     await f.close();
   }
 
-  // a city with a winter rule (city.json winter: Madison): as the City's switch says today, then on an enforced night
-  if (city.winter && !city.winter.declared) {
+  // a city with a winter rule (city.json winter: Madison): as the City's switch says today, then on an enforced night (a weekly
+  // rule, Duluth's, is checked below)
+  if (city.winter && !city.winter.declared && !city.winter.weekly) {
     const sw = JSON.parse(readFileSync(new URL(`../data/${ID}/winter.json`, import.meta.url), 'utf8'));
     const winterPage = async (clock, status) => {
       const w = await b.newPage();
@@ -280,6 +281,62 @@ try {
     check(/Move by|Park until/i.test(s2.text) && /where you are/i.test(s2.text) && s2.cal && s2.spot && Date.parse(s2.spot.next) > clock,
       `winter on: the sheet says when to move, both sides tonight, alerts and calendar (${s2.text.slice(0, 70)})`);
     await w.close();
+  }
+
+  // a side closed for the week the City's calendar names (city.json winter.weekly: Duluth): a Wednesday at 10 AM and the Sunday
+  // changeover at 5 PM of the second week of December listed, on a block whose two sides switch, as the plate, the colors, the
+  // sheet and the alert say them; which side is the page's own answer (PLACE.weekAt, from the calendar's lists)
+  if (city.winter && city.winter.weekly) {
+    const K = city.winter.weekly, y = city.winter.from.slice(0, 4);
+    const sun = [...K.odd, ...K.even].sort().filter((d) => d >= `${y}-12-01`)[1];   // a switch Sunday: its week runs Monday to the next Sunday
+    const shift = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+    // the city's wall clock → an instant (Node's time zone data)
+    const wall = (iso, h) => { const [Y, M, Dd] = iso.split('-').map(Number), want = Date.UTC(Y, M - 1, Dd, h); let t = want;
+      for (let i = 0; i < 2; i++) { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: city.tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date(t)).map((x) => [x.type, x.value])); t += want - Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); } return t; };
+    const weekPage = async (clock) => {
+      const w = await b.newPage();
+      await w.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await w.setBypassServiceWorker(true);
+      w.on('pageerror', (e) => errors.push('weekly: ' + e.message));
+      await w.evaluateOnNewDocument((t) => {
+        try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {}
+        const D = Date, off = t - D.now(); class FD extends D { constructor(...a) { super(...(a.length ? a : [D.now() + off])); } static now() { return D.now() + off; } } window.Date = FD;
+      }, clock);
+      await w.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+      await w.waitForFunction(() => window.WINTER && !document.getElementById('wPlate').hidden, { timeout: 30000, polling: 250 }).catch(() => {});
+      const plate = await w.evaluate(() => document.getElementById('wPlate').innerText.replace(/\s+/g, ' ').trim());
+      // a block whose two sides each have the weekly rule, on different lists, at street zoom
+      const q = await w.evaluate(async () => { const bl = (await PLACE.load()).find((x) => x.n && x.d.length === 2 && x.d.every((d) => d[2].length === 1 && d[2][0][5] & 4) && x.d[0][2][0][6] !== x.d[1][2][0][6]);
+        const m = PLACE.midpoint(bl.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(bl.c); });
+      await w.waitForFunction((c) => !ovMode && segCache.filter((x) => String(x.group.cnn) === c).length === 2, { timeout: 30000, polling: 250 }, q).catch(() => {});
+      const v = await w.evaluate((c) => {
+        const name = { [getCSS('--red')]: 'red', [getCSS('--amber')]: 'amber', [getCSS('--green')]: 'green' }, wk = PLACE.weekAt();
+        return { week: wk, sides: segCache.filter((x) => String(x.group.cnn) === c).map((x) => {
+          openSheet(x.group, x.side.key);
+          return { parity: PLACE.winterSide(x.side.rows).parity, color: name[x.side.color] || x.side.color, text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
+            cal: !!document.getElementById('calBtn'), alert: !!document.getElementById('alertBtn'), next: sheetSpot && sheetSpot.nextSweepISO, rules: sheetSpot && (sheetSpot.rules || []).length };
+        }) };
+      }, q);
+      await w.close();
+      return { plate, ...v };
+    };
+    // Wednesday at 10 AM: this week's side on the plate, the closed side red "No parking until Sun 4 PM", the open one green "Park
+    // until Sun 8 PM", both with alerts and a calendar armed at the next 8 PM switch that closes them
+    const wed = await weekPage(wall(shift(sun, 3), 10));
+    const shut = wed.sides.find((s) => s.parity !== wed.week.park), open = wed.sides.find((s) => s.parity === wed.week.park);
+    check(wed.week.state === 'week' && new RegExp(`This week: park on the ${wed.week.park} side`, 'i').test(wed.plate) && /Switch Sun [A-Z][a-z]{2} \d+, 4 to 8 PM/i.test(wed.plate)
+      && !!shut && !!open && shut.color === 'red' && open.color === 'green',
+      `weekly, a Wednesday: the plate says this week's side (${wed.week.park}) and the switch, one side red and one green (${wed.plate.slice(0, 80)})`);
+    check(!!shut && /No parking until Sun 4 PM/i.test(shut.text) && !!open && /Park until Sun 8 PM/i.test(open.text) && /where you are/i.test(open.text)
+      && [shut, open].every((s) => s.alert && s.cal && s.rules === 1 && Date.parse(s.next) > wall(shift(sun, 3), 10)) && Date.parse(open.next) === wall(shift(sun, 7), 20),
+      `weekly, a Wednesday: the sheets say until Sunday 4 PM and 8 PM, alerts and calendar arm the next switch (${open && open.text.slice(0, 60)})`);
+    // the Sunday changeover at 5 PM: either side until 8 PM and the coming week's side on the plate; the closing side amber "Move by 8 PM tonight"
+    const chg = await weekPage(wall(shift(sun, 7), 17));
+    const closing = chg.sides.find((s) => s.parity === chg.week.park), coming = chg.sides.find((s) => s.parity !== chg.week.park);
+    check(chg.week.state === 'change' && /Either side until 8 PM/i.test(chg.plate) && new RegExp(`From 8 PM: park on the ${chg.week.next.park} side`, 'i').test(chg.plate)
+      && !!closing && closing.color === 'amber' && /Move by 8 PM tonight/i.test(closing.text) && !!coming && coming.color === 'green' && /Park until next Sun 8 PM/i.test(coming.text),
+      `weekly, the Sunday changeover: either side until 8 PM, the closing side amber, the coming week's side named (${chg.plate.slice(0, 80)})`);
   }
 
   // a declared rule (city.json winter.declared: Toronto's snow routes, both sides at all hours while the City's declaration
