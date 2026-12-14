@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Duluth, Minnesota for CURB: a LOCAL PREVIEW, not public (research in docs/multi-city/duluth.md).
+// Duluth, Minnesota for CURB (built 2026-12-14, public the same day with the weekly view: scripts/cities/public.mjs; research in
+// docs/multi-city/duluth.md).
 //
 // The rule, City Code Sec. 33-97.8 (alternate side parking), as the City's own summary of its ordinances quotes it: "Except
 // where signs direct otherwise, all vehicles parked on streets in Duluth must observe the alternate side parking program to
@@ -22,7 +23,8 @@
 //   4. The City's Pay By Plate zones (metered parking; no license stated): a side inside one is left out (its meters and
 //      signs direct otherwise). The City's Parking Permit Areas are only counted, for the report.
 //   5. OpenStreetMap address points (Overpass API, ODbL): house numbers along a block settle its odd side where TIGER has
-//      no ranges, and overrule TIGER where three or more houses disagree with it. Only the decision is kept.
+//      no ranges, and overrule TIGER where three or more houses disagree with it. Only the decision is kept, and that
+//      parity data is offered under the ODbL with credit (ODBL below, as Rochester's; owner 2026-12-14).
 //   6. The City's address points (no license stated): a CHECK only. Where they put the odd side across the street from the
 //      side decided above, the block is left out. Nothing from them is published.
 //
@@ -80,31 +82,25 @@ export const CALENDAR = {
   '2027-09': [[1, 5, 'ODD'], [6, 12, 'EVEN'], [13, 19, 'ODD'], [20, 26, 'EVEN'], [27, 30, 'ODD']],
   '2027-10': [[1, 3, 'ODD'], [4, 10, 'EVEN'], [11, 17, 'ODD'], [18, 24, 'EVEN'], [25, 31, 'ODD']],
 };
-// The Sunday changeover: both sides are legal from 4 PM to 8 PM; at 8 PM the coming week's side takes over.
-export const CHANGE = { from: 16, to: 20 };
+// The Sunday changeover: both sides are legal from 4 PM to 8 PM; at 8 PM the coming week's side takes over. The alert goes out
+// at 3 PM that Sunday, for a watched side that closes at 8 PM (owner pick 2026-12-14, "Weekly view").
+export const CHANGE = { from: 16, to: 20, alert: 15 };
 // Flags: 1 = holidays too (the code has no holiday exception and the calendar runs through them), 2 = towable (the City:
-// "a parking ticket and getting their vehicle towed"), 32 = a no parking rule, not a sweep.
-export const FLAGS = 35;
-/* A side closed for a week is three rules on listed dates (no shared view shows a week-long closure: see "The rule on the
-   page" in docs/multi-city/duluth.md): from 8 PM on the Sunday before (`<x>WeekEve`), all day Monday to Saturday
-   (`<x>Week`), and until 4 PM on the Sunday that ends it (`<x>WeekEnd`). The side with odd numbers closes in EVEN weeks
-   (cars park on the even side), the even side in ODD weeks. */
-export const rulesFor = (parity) => {
-  const k = parity === 'odd' ? 'evenWeek' : 'oddWeek';
-  return [[-1, CHANGE.to, 24, 0, 0, FLAGS, k + 'Eve'], [-1, 0, 24, 0, 0, FLAGS, k], [-1, 0, CHANGE.from, 0, 0, FLAGS, k + 'End']];
-};
+// "a parking ticket and getting their vehicle towed"), 4 = a side-switching rule, applied while data/duluth/winter.json says
+// the City enforces it (all year: written once, on).
+export const FLAGS = 7;
+/* A side's rule: closed from 8 PM on each Sunday of its list until 4 PM a week later (city.json winter.weekly, the weekly mode
+   of the winter view: lib/city.js weekAt and weekSide). The window [20, 24] is the closing's first evening, where the alerts and
+   the calendar arm it; the week comes from the mode. The side with odd numbers closes in EVEN weeks (cars park on the even
+   side), so it names the list `even`; the even side names `odd`. */
+export const rulesFor = (parity) => [[-1, CHANGE.to, 24, 0, 0, FLAGS, parity === 'odd' ? 'even' : 'odd']];
 
 // How the page shows the rule, for report.json (docs/multi-city/duluth.md, "The rule on the page")
 const PAGE = {
-  view: 'no parking rules on listed dates (flag 32), a day at a time; not the winter view',
-  why: 'the winter view (lib/winter-ui.js: Milwaukee, Rochester) names the side to park on by the date\'s parity (lib/city.js winterPark, lib/notify-core.js winterNightOf), so for Duluth\'s weekly calendar its plate and pushes would name the closed side three or four days a week; its windows are nightly. A rule on listed dates covers a day at most.',
-  rightAtEveryHour: ['which side is closed (red) and which is open (green)', 'the open side\'s "Park until Sun 8PM"', 'the closed side opening at 4 PM on its last Sunday', 'both sides legal Sunday 4 to 8 PM'],
-  notRight: ['the closed side reads "No parking until 12AM" and "Ends in" to midnight, each day (the red line under it says the week)',
-    'the schedule line, the facts and the other side\'s fact show one day\'s window',
-    'a watched side gets its Sunday 8 PM alerts, then a 9 PM push before each of the 7 days it stays closed',
-    'zoomed out, every block is red (one line a block, and one side is always closed)'],
-  proposedChange: 'a weekly mode of the winter view: city.json winter.week, the side to park on read from the calendar\'s lists, a plate for the week, "No parking until Sun 4 PM" and "Park until Sun 8 PM", one push per Sunday switch (docs/multi-city/duluth.md)',
-  winterUiDaytimeIssue: 'not hit: Duluth has no winter rule, so lib/winter-ui.js never loads on its page. In the winter view its windows would run all day, so every day from 6 AM would meet that miscount.',
+  view: 'the weekly mode of the winter view (city.json winter.weekly; lib/winter-ui.js, lib/notify-core.js weeklyPlan; owner pick 2026-12-14, "Weekly view")',
+  plate: 'this week\'s side from the calendar\'s lists ("This week: park on the even side", "Switch Sun Dec 20, 4 to 8 PM"); in the Sunday changeover "Either side until 8 PM" and the coming week\'s side',
+  sides: 'a side closed this week red, "No parking until Sun 4 PM"; the open side green, "Park until Sun 8 PM"; in the changeover the side that closes at 8 PM amber, "Move by 8 PM tonight"',
+  alerts: 'one push a week for a watched side, Sunday at 3 PM before it closes at 8 PM ("Switch to the even side by 8 PM tonight"); none on the other days',
 };
 
 export const CITY = { id: ID, name: 'Duluth', region: 'Minnesota', tz: 'America/Chicago', center: [46.8051, -92.0866], zoom: 15 };   // Endion and Chester Park, east of downtown: the most block sides near the center
@@ -117,6 +113,9 @@ const CODE_URL = 'https://library.municode.com/mn/duluth/codes/legislative_code'
 const SNOW_PAGE = 'https://duluthmn.gov/snow/';
 const WINTER_RULES_2024 = 'https://web.archive.org/web/20240615232723/https://duluthmn.gov/snow/winter-parking-rules/';
 const TIGER_PAGE = 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html';
+// OpenStreetMap's houses decide or confirm some blocks' odd side, so the parity data derives from an ODbL database: it is
+// offered under the ODbL, credited (owner, 2026-12-14: share-alike sources are fine). In segments.json _meta and report.json.
+export const ODBL = 'The odd and even sides (segments.json: each block\'s `o` and its rules\' "odd" or "even" list; report.json: parity) are partly derived from OpenStreetMap address points, © OpenStreetMap contributors, and that parity data is available under the Open Database License 1.0 (ODbL, https://opendatacommons.org/licenses/odbl/1-0/). Streets, cross streets and house number ranges: U.S. Census Bureau TIGER/Line 2026, not copyrighted.';
 const CITY_LATE = {
   holidaysSource: CAL_PAGE,
   holidayRule: 'all',
@@ -124,16 +123,16 @@ const CITY_LATE = {
   agency: 'City of Duluth Parking Services',
   scheduleUrl: CAL_PAGE,
   portal: CAL_PAGE,
-  credit: 'Streets and house number ranges from the U.S. Census Bureau (TIGER/Line 2026); some odd and even sides from OpenStreetMap',
+  credit: 'Streets and house number ranges from the U.S. Census Bureau (TIGER/Line 2026); some odd and even sides © OpenStreetMap contributors',
   creditUrl: TIGER_PAGE,
   words: {
     what: 'alternate side parking',
     tagline: 'each week\'s side of every street',
     source: 'the City\'s parking calendar',
     rule: 'All year, park on the side the City\'s calendar names for the week: odd house numbers in ODD weeks, even house numbers in EVEN weeks. Sunday from 4 to 8 PM both sides are fine; from 8 PM the other side closes for the week.',
-    afterpass: 'A closed side stays closed all week, Sunday 8 PM to the next Sunday 4 PM: this map counts it a day at a time. A $36 ticket, and the City can tow. Posted signs come first.',
+    afterpass: 'A closed side stays closed all week, from 8 PM Sunday to 4 PM the next Sunday. A $36 ticket, and the City can tow. A snow emergency moves cars to the plowed side, which this map doesn\'t show. Posted signs come first.',
     dataNotes: 'The weeks follow the City\'s alternate side parking calendar, on the streets the City\'s street map marks for it. Streets and house number ranges come from the U.S. Census Bureau\'s TIGER/Line files; where OpenStreetMap addresses showed the odd numbers on the other side, the houses decided. Metered curbs are left out.',
-    alerts: 'Alerts and calendar reminders run on Duluth time: before your side closes on Sunday at 8 PM, then once more for each day it stays closed.',
+    alerts: 'Alerts and calendar reminders run on Duluth time: one alert on the Sunday your side closes, at 3 PM, before the 8 PM switch.',
   },
   // the share card's sign (scripts/cities/og-city.mjs): the rule in the calendar's words, not a no parking rule's dates
   og: {
@@ -187,18 +186,18 @@ export function calendarWeeks(days = calendarDays()) {
   }
   return { weeks: out, disagreements };
 }
-// The date lists the rules name: for a week of each name, its Sunday before (closed from 8 PM), Monday to Saturday (all
-// day) and its Sunday (until 4 PM), each only within the calendar's own dates.
+// The two lists, the switches: the Sundays an ODD week begins on (at 8 PM; the even side, whose rule names `odd`, closes until
+// 4 PM the next Sunday) and the Sundays an EVEN week begins on, each only within the calendar's own dates
 export function weekLists(weeks = calendarWeeks().weeks, days = calendarDays()) {
-  const L = { oddWeekEve: [], oddWeek: [], oddWeekEnd: [], evenWeekEve: [], evenWeek: [], evenWeekEnd: [] };
-  for (const w of weeks) {
-    const k = w.park === 'ODD' ? 'oddWeek' : 'evenWeek';
-    const eve = shiftIso(w.monday, -1);
-    if (days.has(eve)) L[k + 'Eve'].push(eve);
-    for (let i = 0; i < 6; i++) { const iso = shiftIso(w.monday, i); if (days.has(iso)) L[k].push(iso); }
-    if (days.has(w.sunday)) L[k + 'End'].push(w.sunday);
-  }
+  const L = { odd: [], even: [] };
+  for (const w of weeks) { const eve = shiftIso(w.monday, -1); if (days.has(eve)) L[w.park === 'ODD' ? 'odd' : 'even'].push(eve); }
   return L;
+}
+// city.json `winter`: the calendar's first and last dates, the rules' window (each closing's first evening) and the weekly mode:
+// the changeover, the alert's hour and the switches (lib/city.js weekAt reads the week's side from them)
+export function winterOf(lists = weekLists(), days = calendarDays()) {
+  const all = [...days.keys()];
+  return { from: all[0], to: all[all.length - 1], start: CHANGE.to, end: 24, weekly: { ...CHANGE, odd: lists.odd, even: lists.even } };
 }
 
 // ---------- geometry (meters around Duluth) ------------------------------------------------------------------------------
@@ -577,10 +576,11 @@ async function build() {
   const days = calendarDays(), { weeks, disagreements } = calendarWeeks(days), lists = weekLists(weeks, days);
   fs.mkdirSync(OUT, { recursive: true });
   const body = JSON.stringify({
-    _meta: { city: ID, time_zone: CITY.tz, generated: new Date().toISOString(), sources: src, blocks: out.length, sides: sideCount.total,
+    _meta: { city: ID, time_zone: CITY.tz, generated: new Date().toISOString(), winter: true, sources: src, license: ODBL, blocks: out.length, sides: sideCount.total,
       format: 'b[] = {c: TIGER/Line edge TLID, s: street, l: cross streets, n: [lowest, highest house number] (TIGER ranges), o: the side with odd numbers (L|R), g: centerline [[lng,lat]], d: [[side L|R, compass label, rules]]}; '
-        + 'a side is closed the weeks the City\'s calendar names for the other side: rules [-1, 20, 24, 0, 0, 35, "<x>WeekEve"] (the Sunday before, from 8 PM), [-1, 0, 24, 0, 0, 35, "<x>Week"] (Monday to Saturday) and [-1, 0, 16, 0, 0, 35, "<x>WeekEnd"] (its Sunday, to 4 PM), '
-        + 'x = even on the odd side (it closes in EVEN weeks), odd on the even side; the lists are in `dates`. Flags 1 = holidays too, 2 = towable, 32 = no parking (not a sweep)' },
+        + 'rule = [-1, 20, 24, 0, 0, 7, "odd"|"even"]: closed from 8 PM on each Sunday of that list in `dates` until 4 PM the next Sunday (the weekly mode, city.json winter.weekly; [20, 24] is each closing\'s first evening). '
+        + 'The lists are the Sundays an ODD or EVEN week of the City\'s calendar begins on: the odd side names `even` (it closes in EVEN weeks), the even side `odd`. '
+        + 'Flags 1 = holidays too, 2 = towable, 4 = a side-switching rule, applied while data/duluth/winter.json says the City enforces it' },
     dates: lists,
     b: out });
   fs.writeFileSync(OUT + 'segments.json', body);
@@ -592,7 +592,7 @@ async function build() {
     calendar: { from: [...days.keys()][0], to: [...days.keys()].pop(), days: days.size, weeks: weeks.length,
       oddWeeks: weeks.filter((w) => w.park === 'ODD').length, evenWeeks: weeks.filter((w) => w.park === 'EVEN').length,
       lists: Object.fromEntries(Object.entries(lists).map(([k, v]) => [k, v.length])), disagreements,
-      note: 'typed by hand from the City\'s page; a week is Monday to Sunday and takes the name most of its days have; the weeks alternate. A disagreement is a day whose row names the other week (read by the week, as the code changes sides only on Sundays)' },
+      note: 'typed by hand from the City\'s page; a week is Monday to Sunday and takes the name most of its days have; the weeks alternate. A disagreement is a day whose row names the other week (read by the week, as the code changes sides only on Sundays). The lists are the Sundays each week begins on, at 8 PM' },
     input: { tigerEdges: edges.length, tigerRoadEdges: roads.length, tigerAddressRanges: addrRows.length, cityStreets: streets.length,
       cityStreetLines: cLines.length, cityAddressPoints: cityAddr.length, osmAddressPoints: points.length, payZones: payZones.length, permitAreas: permitAreas.length },
     streets: { roadEdgesInTheCity: report.edges.inCity, byClass: report.edges.byClass, leftOut: report.edges.leftOut, candidates: cand.length,
@@ -602,7 +602,7 @@ async function build() {
         note: `each TIGER block's samples (every 5 m) go to the nearest City street within ${MATCH_M} m running parallel; the block takes the AlternateSideParking value half of its samples share or more: Y blocks get the rule; N (signed otherwise) and blank (most arterials, county and state roads, private streets) don't` },
       cityStreetsByDesignation: streets.reduce((m, f) => { count(m, f.attributes.AlternateSideParking || 'blank'); return m; }, {}),
       note: 'a road edge counts when a point 8 m out from its middle, on either side, lies inside Duluth\'s city limits (TIGER places 2026); only the sides inside get a rule' },
-    parity: { bySource, sources,
+    parity: { license: ODBL, bySource, sources,
       sourceNote: 'every published block\'s odd side (and so each of its sides\' parity) by where it came from: "tiger" (TIGER\'s ranges on both sides, or on one side with the other parity across), "tiger, houses agree" (OpenStreetMap houses agree), "houses" (OpenStreetMap houses where TIGER has no numbers), "houses over tiger" (three or more houses against TIGER)',
       osm: { ...osmPlaced.st, blocksWithPoints: osmPlaced.votes.size },
       cityAddresses: { ...cityPlaced.st, blocksWithPoints: cityPlaced.votes.size, check: Object.fromEntries(Object.entries(cityCheck).sort()) },
@@ -624,7 +624,10 @@ async function build() {
   let w = 180, so = 90, e = -180, n = -90;
   for (const b of out) for (const [lo, la] of b.g) { if (lo < w) w = lo; if (lo > e) e = lo; if (la < so) so = la; if (la > n) n = la; }
   const r4 = (v) => Math.round(v * 1e4) / 1e4;
-  fs.writeFileSync(OUT + 'city.json', JSON.stringify({ ...CITY, bounds: [[r4(so), r4(w)], [r4(n), r4(e)]], holidays: HOLIDAYS, ...CITY_LATE, sources: src }, null, 1));
+  fs.writeFileSync(OUT + 'city.json', JSON.stringify({ ...CITY, bounds: [[r4(so), r4(w)], [r4(n), r4(e)]], holidays: HOLIDAYS, ...CITY_LATE, winter: winterOf(lists, days), sources: src }, null, 1));
+  // The switch (data/duluth/winter.json): on, from the calendar's first day, since the code applies every week of the year.
+  // Written once; flip it to paused (scripts/cities/winter.mjs duluth paused --reason "…") if the City ever stops enforcing.
+  if (!fs.existsSync(OUT + 'winter.json')) fs.writeFileSync(OUT + 'winter.json', JSON.stringify({ state: 'on', from: days.keys().next().value, at: '2026-11-01T05:00:00.000Z', reason: 'By City Code, every week of the year: the City\'s calendar names each week\'s side.' }, null, 1) + '\n');
   log(`calendar: ${days.size} days, ${weeks.length} weeks; disagreements ${JSON.stringify(disagreements)}`);
   log(`streets: ${cand.length} candidate blocks; City designation ${JSON.stringify(byDesignation)}; offsets p50 ${pct(0.5)} m, p90 ${pct(0.9)} m; names ${JSON.stringify(nameCheck)}`);
   log(`odd side: ${JSON.stringify(bySource)}; City check: ${JSON.stringify(cityCheck)}`);
