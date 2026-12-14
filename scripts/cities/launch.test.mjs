@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { PUBLIC, BOSTON, IN_PROGRESS, seoWords, ruleTerm } from './public.mjs';
 import { cityFacts, aboutPage, hubPage } from './city-pages.mjs';
 import { hoodLinks } from './city-hoods.mjs';
-import { project, W, H } from './hub-map.mjs';
+import { project, W, H, CONTINENTS, continentOf } from './hub-map.mjs';
 import { LIVE } from '../../api/_live-cities.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -154,6 +154,28 @@ describe('/cities', () => {
     expect(x / W).toBeLessThan(0.15); expect(y / H).toBeGreaterThan(0.3); expect(y / H).toBeLessThan(0.75);
     const [mx, my] = project(-73.5901, 45.5249);   // Montréal, top right, inside the frame
     expect(mx / W).toBeGreaterThan(0.7); expect(mx).toBeLessThan(W); expect(my).toBeGreaterThan(0);
+  });
+  it('shows no Europe while no city there is public: no section, no picture, no placeholder (owner, 2026-12-14)', () => {
+    expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'europe')).toEqual([]);
+    expect(hub).not.toContain('id="europe"');
+    expect(hub).not.toContain('europe.svg');
+    expect(hub).not.toContain('href="#europe"');
+  });
+  it('puts a European city on Europe\'s picture and its card under its country, never on North America\'s', () => {
+    const eu = { id: 'barcelona', name: 'Barcelona', region: 'Spain', c: { center: [41.3874, 2.1686], sources: [{ name: 'Open Data BCN', url: 'https://opendata-ajuntament.barcelona.cat/', license: 'CC BY 4.0' }] },
+      blocks: 10, sides: 20, generated: '2026-12-14', covers: ['Paid parking'], path: '/barcelona', about: '/barcelona/about' };
+    const page = hubPage([eu]), cut = (id) => page.slice(page.indexOf(`id="${id}"`), page.indexOf('</div>', page.indexOf(`id="${id}"`)));
+    expect(page).toContain('<section class="wrap sec" id="europe">');
+    expect(cut('eumap')).toMatch(/<img src="\/basemap\/europe\.svg\?v=[0-9a-f]{8}" width="1000" height="\d+" alt="A map of western Europe/);
+    expect(cut('eumap')).toMatch(/<a class="pin" href="\/barcelona" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Barcelona" aria-label="Barcelona, Spain: open the map">/);
+    expect(cut('namap')).not.toContain('/barcelona');
+    expect(cut('namap')).toContain('href="/boston"');
+    const [x, y] = CONTINENTS.europe.map.project(2.1686, 41.3874);   // Barcelona, on the Mediterranean, inside the frame
+    expect(x / W).toBeGreaterThan(0.3); expect(x / W).toBeLessThan(0.6); expect(y / CONTINENTS.europe.map.H).toBeGreaterThan(0.5); expect(y / CONTINENTS.europe.map.H).toBeLessThan(0.85);
+    expect(page.slice(page.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-spain">\s*<h3>Spain<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="barcelona">/);
+    expect(page.slice(0, page.indexOf('id="europe"'))).not.toContain('id="in-spain"');   // not among the states and provinces
+    expect(page).toContain('<a href="#europe">Europe</a></nav>');
+    expect(page).toContain("var box=document.getElementById('eumap'); if(!box)return;");   // its pins merge and label like North America's
   });
   it('has the request form, its honeypot, and says what becomes public', () => {
     expect(hub).toContain('<form class="reqform" id="reqform" action="/api/city-request" method="post" novalidate>');

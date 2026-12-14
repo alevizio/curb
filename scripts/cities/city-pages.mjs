@@ -6,8 +6,10 @@
 //                                    public city (scripts/cities/public.mjs), from data/<id>/city.json and segments.json.
 //   cities.html      (/cities)       Every city CURB maps: a map of North America with a pin per city
 //                                    (basemap/north-america.svg, scripts/cities/hub-map.mjs), the cities by state or province
-//                                    with what each covers, when its data was built and its sources, the cities in
-//                                    progress, and the form to request a city (POST /api/city-request).
+//                                    with what each covers, when its data was built and its sources, then Europe's map and
+//                                    its cities by country (basemap/europe.svg; only once a city there is public: owner,
+//                                    2026-12-14, "/cities gets a map per continent"), the cities in progress, and the form
+//                                    to request a city (POST /api/city-request).
 // Both take the About page's styles (about.html), as the Boston pages do, and site.js's nav and footer (a city page's
 // body names its city, so site.js shows that city's links). Also writes their rewrites in vercel.json.
 // A city's /<id>/about is its landing page (owner, 2026-11-30: "a landing page per city ... same structure for all cities"):
@@ -20,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import '../../lib/sweep-core.js';
 import '../../lib/city.js';
 import { PUBLIC, IN_PROGRESS, BOSTON, ruleTerm, sweepsIn, seoWords, jsonLd } from './public.mjs';
-import { project, W as MAP_W, H as MAP_H } from './hub-map.mjs';
+import { W as MAP_W, CONTINENTS, continentOf } from './hub-map.mjs';
 // city-hoods.mjs imports this file's page frame too; neither reads the other's exports until a page is built
 import { hoodLinks } from './city-hoods.mjs';
 
@@ -519,11 +521,9 @@ const HUB_CSS = `
   .fmsg.bad{background:rgba(193,18,31,.07);color:var(--red-text);border:2px solid var(--red)}
 `;
 
-const HUB_SCRIPT = `<script>
-/* The map's pins: a tap opens the city's map. Pins closer than a thumb merge into a numbered one that lists them; a pin's
-   name shows where it fits. Without this script every pin still works, some on top of others. */
-(function(){
-  var box=document.getElementById('namap'); if(!box)return;
+// The pins of one map on the page (#namap, North America's; #eumap, Europe's)
+const PIN_SCRIPT = (id) => `(function(){
+  var box=document.getElementById('${id}'); if(!box)return;
   var pins=[].slice.call(box.querySelectorAll('a.pin')), GAP=30, pop=null;
   function closePop(back){ if(pop){ pop.remove(); pop=null; if(back)back.focus(); } }
   function openPop(btn,list){
@@ -572,7 +572,11 @@ const HUB_SCRIPT = `<script>
   var t=0; window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(layout,120);});
   var img=box.querySelector('img'); if(img.complete)layout(); else img.addEventListener('load',layout);
 })();
-
+`;
+const hubScript = (maps) => `<script>
+/* The map's pins: a tap opens the city's map. Pins closer than a thumb merge into a numbered one that lists them; a pin's
+   name shows where it fits. Without this script every pin still works, some on top of others. */
+${maps.map(PIN_SCRIPT).join('')}
 /* Request a city: POST /api/city-request. The server checks everything again. */
 (function(){
   var f=document.getElementById('reqform'); if(!f)return;
@@ -616,13 +620,17 @@ export function hubPage(facts) {
   const count = all.length;
   // the pins: San Francisco first (CURB's first city), then the biggest maps, so a merged pin is named after the biggest
   const order = [all[0], ...built.sort((a, b) => b.blocks - a.blocks || a.name.localeCompare(b.name))];
-  const pins = order.map((x) => {
-    const center = x.id === 'sf' ? SF.center : x.c.center;
-    const [px, py] = project(center[1], center[0]);
-    return `<a class="pin${x.id === 'sf' ? ' home' : ''}" href="${x.path}" style="left:${(px / MAP_W * 100).toFixed(2)}%;top:${(py / MAP_H * 100).toFixed(2)}%" data-name="${esc(x.name)}" aria-label="${esc(x.name)}${x.region ? ', ' + esc(x.region) : ''}: open the map"><i></i><span>${esc(x.name)}</span></a>`;
-  }).join('\n      ');
-  const byRegion = all.reduce((m, x) => { (m[x.region] ||= []).push(x); return m; }, {});
-  const regions = Object.keys(byRegion).sort((a, b) => a.localeCompare(b));
+  // each city on its continent's picture (hub-map.mjs CONTINENTS), North America's unless it is in Europe
+  const centerOf = (x) => (x.id === 'sf' ? SF.center : x.c.center);
+  const on = (k) => (x) => continentOf(centerOf(x)[1], centerOf(x)[0]) === k;
+  const pinsOn = (k) => {
+    const { H: h, project } = CONTINENTS[k].map;
+    return order.filter(on(k)).map((x) => {
+      const [lat, lng] = centerOf(x), [px, py] = project(lng, lat);
+      return `<a class="pin${x.id === 'sf' ? ' home' : ''}" href="${x.path}" style="left:${(px / MAP_W * 100).toFixed(2)}%;top:${(py / h * 100).toFixed(2)}%" data-name="${esc(x.name)}" aria-label="${esc(x.name)}${x.region ? ', ' + esc(x.region) : ''}: open the map"><i></i><span>${esc(x.name)}</span></a>`;
+    }).join('\n      ');
+  };
+  const eu = all.filter(on('europe'));
   const card = (x) => {
     const srcs = x.id === 'sf' ? SF.sources : x.c.sources || [];
     const list = srcs.map((s) => { const href = linkOf(s);
@@ -634,12 +642,32 @@ export function hubPage(facts) {
           <details><summary>Sources (${srcs.length})</summary><ul>${list}</ul></details>
         </article>`;
   };
-  const listHtml = regions.map((r) => `<div class="region" id="${slug(r)}">
+  // the cards by state or province (in Europe by country): [region, its cities], A to Z
+  const regionsOf = (list) => {
+    const by = list.reduce((m, x) => { (m[x.region] ||= []).push(x); return m; }, {});
+    return Object.keys(by).sort((a, b) => a.localeCompare(b)).map((r) => [r, by[r]]);
+  };
+  const listOf = (regions) => regions.map(([r, xs]) => `<div class="region" id="${slug(r)}">
       <h3>${esc(r)}</h3>
       <div class="cgrid">
-        ${byRegion[r].sort((a, b) => (a.id === 'sf' ? -1 : b.id === 'sf' ? 1 : a.name.localeCompare(b.name))).map(card).join('\n        ')}
+        ${xs.sort((a, b) => (a.id === 'sf' ? -1 : b.id === 'sf' ? 1 : a.name.localeCompare(b.name))).map(card).join('\n        ')}
       </div>
     </div>`).join('\n    ');
+  const regions = regionsOf(all.filter(on('north-america')));
+  // Europe's map and cards, once a city there is public; none before (no placeholder: owner, 2026-12-14). Its map is as
+  // tall as North America's at full width.
+  const europe = eu.length ? `
+  <section class="wrap sec" id="europe">
+    <div class="k">Europe</div>
+    <h2>By country.</h2>
+    <div class="namap" id="eumap" style="margin-top:22px;max-width:680px">
+      <img src="/basemap/europe.svg?v=${ver('basemap/europe.svg')}" width="${MAP_W}" height="${CONTINENTS.europe.map.H}" alt="${esc(CONTINENTS.europe.alt)}">
+      ${pinsOn('europe')}
+    </div>
+    <p class="mapnote">Map outlines: Natural Earth (public domain).</p>
+    ${listOf(regionsOf(eu))}
+  </section>
+` : '';
   const next = IN_PROGRESS.filter((x) => !PUBLIC.includes(x.id));
   const title = `Street Sweeping Maps for ${count} Cities | CURB`;
   const description = `Street sweeping and parking rules for ${count} cities, block by block: San Francisco, Los Angeles, New York, Chicago, Montréal and more. Free, from the schedules each city publishes.`;
@@ -657,8 +685,8 @@ export function hubPage(facts) {
 
   <section class="wrap">
     <div class="namap" id="namap">
-      <img src="/basemap/north-america.svg?v=${ver('basemap/north-america.svg')}" width="${MAP_W}" height="${MAP_H}" alt="A map of the United States and southern Canada with a pin on every city CURB maps.">
-      ${pins}
+      <img src="/basemap/north-america.svg?v=${ver('basemap/north-america.svg')}" width="${MAP_W}" height="${CONTINENTS['north-america'].map.H}" alt="${esc(CONTINENTS['north-america'].alt)}">
+      ${pinsOn('north-america')}
     </div>
     <p class="mapnote">Map outlines: Natural Earth (public domain).</p>
   </section>
@@ -668,10 +696,10 @@ export function hubPage(facts) {
     <h2>By state and province.</h2>
     <p class="lede">Each map shows every curb with a rule, colored by what's next, with alerts before it starts. Its sources are
       under each city, and its page says how the rule works there.</p>
-    <nav class="jump" aria-label="States and provinces">${regions.map((r) => `<a href="#${slug(r)}">${esc(r)}</a>`).join('')}</nav>
-    ${listHtml}
+    <nav class="jump" aria-label="States and provinces">${regions.map(([r]) => `<a href="#${slug(r)}">${esc(r)}</a>`).join('')}${eu.length ? '<a href="#europe">Europe</a>' : ''}</nav>
+    ${listOf(regions)}
   </section>
-${next.length ? `
+${europe}${next.length ? `
   <section class="wrap sec" id="next">
     <div class="k">In progress</div>
     <h2>Coming next.</h2>
@@ -723,7 +751,7 @@ ${next.length ? `
       <noscript><p class="fnote">The form needs JavaScript. Or open an issue on <a href="https://github.com/alevizio/curb/issues" rel="noopener">GitHub</a>.</p></noscript>
     </form>
   </section>`;
-  return page({ path: '/cities', title, description, image: 'https://curb.guide/og.png?v=3', body, ld, script: HUB_SCRIPT, style: HUB_CSS });
+  return page({ path: '/cities', title, description, image: 'https://curb.guide/og.png?v=3', body, ld, script: hubScript(eu.length ? ['namap', 'eumap'] : ['namap']), style: HUB_CSS });
 }
 
 // ---- write ----------------------------------------------------------------------------------------------------------------
