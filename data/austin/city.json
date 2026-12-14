@@ -1,0 +1,131 @@
+{
+ "id": "austin",
+ "name": "Austin",
+ "region": "Texas",
+ "tz": "America/Chicago",
+ "center": [
+  30.2686,
+  -97.7428
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   30.1435,
+   -97.8864
+  ],
+  [
+   30.4591,
+   -97.6026
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-07-04": "Independence Day",
+  "2026-09-07": "Labor Day",
+  "2026-11-26": "Thanksgiving Day",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-07-04": "Independence Day",
+  "2027-09-06": "Labor Day",
+  "2027-11-25": "Thanksgiving Day",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.austintexas.gov/transportation-public-works/paid-parking",
+ "holidayRule": "all",
+ "fine": "$50",
+ "tow": "sometimes",
+ "fineSource": "https://www.austintexas.gov/municipal-court/charge-codes-and-fine-schedule-austin-municipal-court",
+ "fineNote": "Not paying at a meter is a $75 ticket, $50 if paid early. A no parking or residents' permit ticket is $50, $35 if paid early. Austin Police tow on Sixth Street from Red River to Brazos, Thursday to Sunday from 9 PM to 3 AM, and a car on a permit street without the permit may be towed",
+ "agency": "Austin Transportation and Public Works, Parking Enterprise",
+ "scheduleUrl": "https://www.austintexas.gov/transportation-public-works/paid-parking",
+ "kinds": true,
+ "sources": [
+  {
+   "name": "Parking Zones (Austin Transportation and Public Works)",
+   "url": "https://data.austintexas.gov/d/2342-grqa",
+   "license": "Public Domain",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Street Centerline (Austin Technology Services, 9-1-1 addressing)",
+   "url": "https://data.austintexas.gov/d/8hf2-pdmb",
+   "license": "Public Domain (no license in its metadata: the portal's terms)",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "City of Austin Open Data Portal terms of use",
+   "url": "https://data.austintexas.gov/stories/s/ranj-cccq",
+   "license": "City page",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Paid parking: downtown hours, meter holidays, the Park ATX app, Sixth Street towing",
+   "url": "https://www.austintexas.gov/transportation-public-works/paid-parking",
+   "license": "City page",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Ordinance 20250213-026, City Code ch. 12-3 and 12-5: meter holidays (§ 12-3-9), loading, customer service and passenger zones",
+   "url": "https://services.austintexas.gov/edims/document.cfm?id=448754",
+   "license": "City document",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Austin Municipal Court, charge codes and fine schedule (Active Statute Fee, 12/07/2026)",
+   "url": "https://www.austintexas.gov/municipal-court/charge-codes-and-fine-schedule-austin-municipal-court",
+   "license": "City page",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Parking regulations and tickets: who tows",
+   "url": "https://www.austintexas.gov/transportation-public-works/parking-regulations-and-tickets",
+   "license": "City page",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Residential Permit Parking program",
+   "url": "https://www.austintexas.gov/transportation-public-works/programs/residential-permit-parking-program",
+   "license": "City page",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Residential Permit Parking rules (effective 16 July 2025): permits, Hybrid zones, enforcement",
+   "url": "https://services.austintexas.gov/edims/document.cfm?id=455366",
+   "license": "City document",
+   "fetched": "2026-12-14"
+  }
+ ],
+ "credit": "Data from the City of Austin, Transportation and Public Works (data.austintexas.gov).",
+ "creditUrl": "https://data.austintexas.gov/d/2342-grqa",
+ "paidNote": "Pay at the pay station or in the Park ATX app · free on New Year's Day, July 4, Labor Day, Thanksgiving and Christmas",
+ "paidAfterpass": "Not paying: a $75 ticket, $50 if paid early. The pay station or the app shows how long you can stay.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the paid, permit and no parking curbs of central Austin",
+  "rule": "Most central Austin curbs are paid, at a pay station or in the Park ATX app, downtown until midnight Wednesday to Saturday. On residential permit streets, only cars with the area's permit may park in the posted hours.",
+  "afterpass": "No parking here includes residents' permit hours and loading, valet and accessible spaces: a car with the area's permit may stay. A no parking ticket is $50, $35 if paid early.",
+  "dataNotes": "The curbs come from the City's Parking Zones map, which covers downtown, the University area, East Austin, South Congress and the residential permit areas; each zone was put on the side of the City's street centerline it lies on, and a side shows the rule of most of its curb, hour by hour. Sides with time limits, and permit areas that are paid by day, are left out. A street the map leaves blank is missing from the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Austin time. They come before a side's no parking hours start, residents' permit and loading hours included. Paid and free sides have none.",
+  "holidays": "The City doesn't enforce its parking meters on these holidays (City Code § 12-3-9), and one on a weekend doesn't move to a weekday. Residents' permit hours and no parking signs still apply on them. CURB's colors and alerts already know.",
+  "faq": [
+   [
+    "Where and when do you pay?",
+    "Downtown, from I-35 to Lamar Boulevard and from Lady Bird Lake to 10th Street, you pay Monday and Tuesday 8 AM to 6 PM, Wednesday to Friday 8 AM to midnight, and Saturday 11 AM to midnight. Downtown is free on Sundays. South Congress is paid in the Park ATX app only, Monday to Saturday 8 AM to midnight and Sunday 1 PM to midnight. Other areas post their own hours, and the map shows each curb's. Pay at the pay station or in the app: either shows how long you can stay. A car with an accessible placard or plate parks at meters without paying."
+   ],
+   [
+    "What about residents' permit streets?",
+    "On a residential permit street, only cars with the area's permit may park in the posted hours. Guests use a visitor hangtag or a day pass. The map shows those hours as no parking, since for any other car that is what they are. A car without the permit can be ticketed or towed."
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Know where to<br>park in Austin",
+  "sub": "Austin parking rules, block by block: the paid, permit and no parking curbs of central Austin, with alerts.",
+  "from": "from Austin open data",
+  "no": "PAID PARKING",
+  "days": "MON TO SAT",
+  "time": "8 <small>A.M.</small> <span class=\"to\">to</span> 6 <small>P.M.</small>",
+  "tow": "",
+  "plate": "Free until <em>Mon 8 am</em>"
+ }
+}

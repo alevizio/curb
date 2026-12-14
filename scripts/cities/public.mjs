@@ -23,6 +23,8 @@ export const PUBLIC = [
   'culver-city',
   // owner, 2026-12-08: "All four now" (Edmonton with its own switch; Ottawa, Sherbrooke and Trois-Rivières with the night refresh)
   'edmonton', 'ottawa', 'sherbrooke', 'trois-rivieres',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it"; the City's Parking Zones are Public Domain
+  'austin',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

@@ -731,6 +731,22 @@
       "destination": "/trois-rivieres/n/:slug.html"
     },
     {
+      "source": "/austin",
+      "destination": "/austin.html"
+    },
+    {
+      "source": "/austin/about",
+      "destination": "/austin/about.html"
+    },
+    {
+      "source": "/austin/n",
+      "destination": "/austin/n/index.html"
+    },
+    {
+      "source": "/austin/n/:slug",
+      "destination": "/austin/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

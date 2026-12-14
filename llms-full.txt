@@ -17,6 +17,31 @@ Map: https://curb.guide/boston. Rules page: https://curb.guide/boston/about
 
 Street cleaning on posted days per street side, plus paid and permit curbs from the City's curb data.
 
+## Austin, Texas
+
+Map: https://curb.guide/austin. Rules page: https://curb.guide/austin/about. JSON: https://curb.guide/data/austin/city.json
+
+Parking rules. Most central Austin curbs are paid, at a pay station or in the Park ATX app, downtown until midnight Wednesday to Saturday. On residential permit streets, only cars with the area's permit may park in the posted hours.
+
+No parking here includes residents' permit hours and loading, valet and accessible spaces: a car with the area's permit may stay. A no parking ticket is $50, $35 if paid early.
+
+Fine: $50. Tow: sometimes.
+
+Austin Transportation and Public Works, Parking Enterprise holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Independence Day (Sun, Jul 4, 2027); Labor Day (Mon, Sep 6, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.austintexas.gov/transportation-public-works/paid-parking
+
+Sources:
+- Parking Zones (Austin Transportation and Public Works) (license: Public Domain): https://data.austintexas.gov/d/2342-grqa
+- Street Centerline (Austin Technology Services, 9-1-1 addressing) (license: Public Domain (no license in its metadata: the portal's terms)): https://data.austintexas.gov/d/8hf2-pdmb
+- City of Austin Open Data Portal terms of use (license: City page): https://data.austintexas.gov/stories/s/ranj-cccq
+- Paid parking: downtown hours, meter holidays, the Park ATX app, Sixth Street towing (license: City page): https://www.austintexas.gov/transportation-public-works/paid-parking
+- Ordinance 20250213-026, City Code ch. 12-3 and 12-5: meter holidays (§ 12-3-9), loading, customer service and passenger zones (license: City document): https://services.austintexas.gov/edims/document.cfm?id=448754
+- Austin Municipal Court, charge codes and fine schedule (Active Statute Fee, 12/07/2026) (license: City page): https://www.austintexas.gov/municipal-court/charge-codes-and-fine-schedule-austin-municipal-court
+- Parking regulations and tickets: who tows (license: City page): https://www.austintexas.gov/transportation-public-works/parking-regulations-and-tickets
+- Residential Permit Parking program (license: City page): https://www.austintexas.gov/transportation-public-works/programs/residential-permit-parking-program
+- Residential Permit Parking rules (effective 16 July 2025): permits, Hybrid zones, enforcement (license: City document): https://services.austintexas.gov/edims/document.cfm?id=455366
+
 ## Berkeley, California
 
 Map: https://curb.guide/berkeley. Rules page: https://curb.guide/berkeley/about. JSON: https://curb.guide/data/berkeley/city.json

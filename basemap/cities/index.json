@@ -1,4 +1,9 @@
 {
+  "austin": {
+    "build": "20261213",
+    "maxzoom": 13,
+    "bytes": 7996234
+  },
   "berkeley": {
     "build": "20261018",
     "maxzoom": 13,

@@ -1,0 +1,260 @@
+{
+ "generated": "2026-12-14T16:15:53.468Z",
+ "preview": true,
+ "in": {
+  "zoneLines": 5602,
+  "linesWithoutGeometry": 25,
+  "zones": 4834,
+  "streetSegments": 46955,
+  "types": {
+   "Paystation Zone": 1539,
+   "Unrestricted Parking": 713,
+   "No Parking": 1475,
+   "Customer Service Zone": 190,
+   "Residential Parking Permit": 674,
+   "Other": 51,
+   "Commercial Service Zone": 125,
+   "Marked ADA Zone": 198,
+   "Passenger Loading Zone": 47,
+   "Time Limited Parking": 61,
+   "Special Reserved": 58,
+   "Bicycle Parking Zone": 39,
+   "Mobile Pay": 309,
+   "Valet Parking Zone": 67,
+   "Reserved": 3,
+   "Bus Stop": 25,
+   "Police Only": 24,
+   "Pedicab Zone": 3,
+   "Parking Meter Zone": 1
+  }
+ },
+ "meaning": {
+  "rule": "What each PARKING_TYPE means for an ordinary car (USE in scripts/cities/austin.mjs); hours no line covers are free, the general rule, except in a zone with only partial \"Unrestricted Parking\"",
+  "USE": {
+   "Paystation Zone": "paid",
+   "Mobile Pay": "paid",
+   "Parking Meter Zone": "paid",
+   "Unrestricted Parking": "free",
+   "Time Limited Parking": "limited",
+   "No Parking": "no",
+   "Bus Stop": "no",
+   "Residential Parking Permit": "no",
+   "Commercial Service Zone": "no",
+   "Passenger Loading Zone": "no",
+   "Customer Service Zone": "no",
+   "Valet Parking Zone": "no",
+   "Special Reserved": "no",
+   "Reserved": "no",
+   "Police Only": "no",
+   "Pedicab Zone": "no",
+   "Bicycle Parking Zone": "no",
+   "Marked ADA Zone": "no",
+   "Other": "other"
+  }
+ },
+ "hours": {
+  "source": "HOURS_OF_OPERATION as written; DAY_HOUR_CONCATENATE where the text can't be read",
+  "textVsJson": {
+   "same": 5411,
+   "differ": 79,
+   "textOnly": 92,
+   "jsonOnly": 1,
+   "neither": 19,
+   "examples": [
+    "HAMPTON RD 3501 EC (Residential Parking Permit): \"Mon-Fri: 7AM-5PM\" vs [{\"days\": [\"mon\", \"tue\", \"wed\", \"thu\", \"fri\"], \"start_time\": \"08:00\", \"end_time\": \"14:30\"}]",
+    "HAMPTON RD 3501 WC (Residential Parking Permit): \"Mon-Fri: 7AM-5PM\" vs [{\"days\": [\"mon\", \"tue\", \"wed\", \"thu\", \"fri\"], \"start_time\": \"08:00\", \"end_time\": \"17:00\"}]",
+    "GENE JOHNSON ST 901 NC (No Parking): \"Mon-Sun: All Day\" vs [{\"days\":[\"mon\",\"tue\",\"wed\",\"thu\",\"fri\",\"sat\",\"sun\"],\"start_time\":\"07:00\",\"end_time\":\"19:00\"}]",
+    "STERZING ST 400 EC (Paystation Zone): \"Mon-Sat: 8AM-12MID\" vs [{\"days\":[\"mon\",\"tue\"],\"start_time\":\"08:00\",\"end_time\":\"18:00\"},{\"days\":[\"wed\",\"thu\",\"fri\"],\"start_time\":\"08:00\",\"end_ti",
+    "MUELLER BLVD 4627 EC (Mobile Pay): \"Mon-Wed: 10AM-8AM, Thur-Sat: 10AM-12MID\" vs [{\"days\": [\"mon\",\"tue\",\"wed\"], \"start_time\": \"10:00\", \"end_time\": \"20:00\"}] [{\"days\": [\"thu\",\"fri\",\"sat\"], \"start_time\":",
+    "W 9TH ST 1100 SC (Residential Parking Permit): \"Mon-Sat: 9AM-7PM\" vs [{\"days\": [\"mon\", \"tue\", \"wed\", \"thu\", \"fri\", \"sat\", \"sun\"], \"start_time\": \"09:00\", \"end_time\": \"19:00\"}]",
+    "E 22ND ST 1801 NC (Residential Parking Permit): \"Mon-Fri: 7AM-5PM\" vs [{\"days\": [\"mon\", \"tue\", \"wed\", \"thu\", \"fri\", \"sat\", \"sun\"], \"start_time\": \"08:00\", \"end_time\": \"22:00\"}]",
+    "LAFAYETTE AVE 3701 EC (Unrestricted Parking): \"Mon-Sun: 5PM-12PM\" vs [{\"days\":[\"mon\",\"tue\",\"wed\",\"thu\",\"fri\",\"sat\",\"sun\"],\"start_time\":\"12:00\",\"end_time\":\"17:00\"}]",
+    "LAFAYETTE AVE 3701 WC (Unrestricted Parking): \"Mon-Sun: 5PM-12PM\" vs [{\"days\":[\"mon\",\"tue\",\"wed\",\"thu\",\"fri\",\"sat\",\"sun\"],\"start_time\":\"12:00\",\"end_time\":\"17:00\"}]",
+    "JOHNSON ST 2300 SC (Residential Parking Permit): \"Mon-Sun: 10AM-10PM\" vs [{\"days\": [\"mon\",\"tue\",\"wed\",\"thu\",\"fri\",\"sat\",\"sun\"], \"start_time\": \"22:00\", \"end_time\": \"10:00\"}] ",
+    "W 10TH ST 2500 SC (Residential Parking Permit): \"Mon-Sun: 7AM-5PM\" vs [{\"days\": [\"mon\", \"tue\", \"wed\", \"thu\", \"fri\"], \"start_time\": \"07:00\", \"end_time\": \"17:00\"}]",
+    "W 10TH ST 2600 SC (Residential Parking Permit): \"Mon-Sun: 7AM-5PM\" vs [{\"days\": [\"mon\", \"tue\", \"wed\", \"thu\", \"fri\"], \"start_time\": \"07:00\", \"end_time\": \"17:00\"}]"
+   ]
+  }
+ },
+ "placement": {
+  "method": "Each zone on the segment its SEGMENT_ID names: every 2 m of its line to the nearest point of the centerline. Its side is where the line lies when 1.5 m or more off the centerline with 80% on one side, else the side its curb code (NC, SC, EC, WC) names by the centerline's direction there. A line 30 m or more away is a lot or a median, not a curb.",
+  "zones": {
+   "byLine": 4308,
+   "byLineAgainstCurbCode": 58,
+   "byCurbCode": 262,
+   "noSegment": 10,
+   "lotsOrFar": 175,
+   "sideUnknown": 3,
+   "noWeeklyHours": 18
+  },
+  "sideCodeCheck": "Of the 4366 zones placed by their line, 4308 lie on the side their curb code names; 58 lie on the other side (the line wins: examples below).",
+  "againstCode": [
+   "W 33RD ST 400 SC (Residential Parking Permit): on the right, 2.4 m off",
+   "LBJ WAY 1301 SC (Time Limited Parking): on the left, 3.4 m off",
+   "ART DILLY DR 1401 SC (No Parking): on the left, 2 m off",
+   "SACRAMENTO DR 500 SC (Residential Parking Permit): on the right, 5.4 m off",
+   "STEPHEN F AUSTIN DR 1600 NC (Mobile Pay): on the left, 6.5 m off",
+   "WINFLO DR 701 EC (Residential Parking Permit): on the left, 13.2 m off",
+   "FERNWOOD RD 1201 SC (Residential Parking Permit): on the left, 5 m off",
+   "SHAVANO DR 3900 SC (Unrestricted Parking): on the right, 5.2 m off",
+   "MALONE DR 3620 EC (Unrestricted Parking): on the left, 4.8 m off",
+   "CHALMERS AVE 1 WC (Unrestricted Parking): on the right, 9.4 m off",
+   "NASH HERNANDEZ SR RD 1601 SC (Unrestricted Parking): on the left, 2.8 m off",
+   "EAST AVE 1 NC (Unrestricted Parking): on the left, 8.4 m off",
+   "STRATFORD DR 2222 SC (No Parking): on the right, 4.1 m off",
+   "WHEELER ST 3101 EC (Unrestricted Parking): on the left, 6.2 m off",
+   "HEMPHILL PARK 3103 WC (Unrestricted Parking): on the right, 4.7 m off"
+  ],
+  "farExamples": [
+   "JACKSON AVE 3801 WC (No Parking, 58 m)",
+   "STECK AVE 3000 NC (No Parking, 287 m)",
+   "PARK LN 401 SC (No Parking, 30 m)",
+   "CANTERBURY ST 2401 SC (Marked ADA Zone, 43 m)",
+   "COMAL ST 31 EC (Unrestricted Parking, 55 m)",
+   "COMAL ST 31 WC (Unrestricted Parking, 62 m)",
+   "W MARY ST 300 SC (No Parking, 49 m)",
+   "ALDEN DR 1000 NC (Residential Parking Permit, 40 m)",
+   "MATTIE ST 4501 EC (Residential Parking Permit, 39 m)",
+   "WINFLO DR 701 EC (Residential Parking Permit, 45 m)"
+  ],
+  "noWeekExamples": [
+   "BROCKTON DR 2500 NC: Mobile Pay: event days only",
+   "BROCKTON DR 2500 WC: Mobile Pay: event days only",
+   "DONLEY DR 2000 SC: Paystation Zone: event days only",
+   "BEATRICE CV 2300 SC: Mobile Pay: event days only",
+   "METROPOLITAN DR 10101 EC: Mobile Pay: event days only",
+   "DELTA DR 10601 WC: Passenger Loading Zone: event days only",
+   "DELTA DR 10601 WC: No Parking: event days only",
+   "MC HALE CT 2500 NC: Mobile Pay: event days only",
+   "MC HALE CT 2500 SC: Mobile Pay: event days only",
+   "BOYER BLVD 10521 EC: Mobile Pay: event days only"
+  ],
+  "noSegmentExamples": [
+   "zone 56142 (Marked ADA Zone, segment none)",
+   "zone 50842 (Paystation Zone, segment none)",
+   "zone 55501 (Special Reserved, segment none)",
+   "zone 42307 (Marked ADA Zone, segment none)",
+   "zone 56092 (Paystation Zone, segment none)",
+   "zone 55401 (Special Reserved, segment none)",
+   "zone 56093 (Marked ADA Zone, segment none)",
+   "zone 56146 (Paystation Zone, segment none)",
+   "zone 55366 (Time Limited Parking, segment none)",
+   "zone 41651 (Marked ADA Zone, segment none)"
+  ]
+ },
+ "sides": {
+  "placed": 2740,
+  "drawn": 1868,
+  "skipped": 872,
+  "skippedWhy": {
+   "under half its curb in the data": 667,
+   "paid and no parking": 165,
+   "time limited": 27,
+   "other": 12,
+   "hours not in the data": 1
+  },
+  "skippedExamples": {
+   "under half its curb in the data": [
+    "Congress Ave (2018517 L, 47.8% of its curb): Paystation Zone, Marked ADA Zone",
+    "W 5th St (2041144 L, 36% of its curb): Paystation Zone, Mobile Pay, Commercial Service Zone",
+    "West Ave (2041165 R, 36.2% of its curb): Paystation Zone",
+    "W 4th St (2018762 L, 46% of its curb): Paystation Zone, Customer Service Zone",
+    "Congress Ave (2018517 R, 47.8% of its curb): Paystation Zone, Marked ADA Zone",
+    "San Jacinto Blvd (2018574 L, 38.5% of its curb): Paystation Zone, Customer Service Zone",
+    "Willow Springs Rd (2024207 L, 45.4% of its curb): Unrestricted Parking, Residential Parking Permit",
+    "Terrell Hill Dr (2023985 L, 48.9% of its curb): Unrestricted Parking, Residential Parking Permit"
+   ],
+   "paid and no parking": [
+    "W 4th St (2018762 R, 111.1% of its curb): Paystation Zone, Customer Service Zone, No Parking",
+    "Nueces St (2018695 R, 102% of its curb): Paystation Zone, Valet Parking Zone, Mobile Pay, No Parking",
+    "E Milton St (2022452 R, 107.1% of its curb): No Parking, Residential Parking Permit, Mobile Pay",
+    "W Annie St (2036112 R, 79.2% of its curb): No Parking, Paystation Zone, Residential Parking Permit, Mobile Pay",
+    "W 4th St (2018845 R, 75.1% of its curb): Marked ADA Zone, Paystation Zone, Commercial Service Zone",
+    "Park Ln (2041341 L, 82.1% of its curb): No Parking, Mobile Pay, Residential Parking Permit",
+    "Wilson St (2036115 R, 134.1% of its curb): Residential Parking Permit, Mobile Pay, No Parking",
+    "W Live Oak St (2041393 L, 90.4% of its curb): Residential Parking Permit, Mobile Pay, No Parking"
+   ],
+   "time limited": [
+    "Hampton Rd (2017076 L, 84.2% of its curb): Unrestricted Parking, Residential Parking Permit, Time Limited Parking",
+    "Shore District Dr (2041390 L, 55.5% of its curb): Time Limited Parking, Commercial Service Zone",
+    "West Dr (2016957 R, 76.4% of its curb): Time Limited Parking",
+    "LBJ Way (5811696 L, 55.5% of its curb): Time Limited Parking",
+    "E 6th St (2018797 L, 76.9% of its curb): Time Limited Parking, No Parking",
+    "Waller St (2019522 R, 203.4% of its curb): Time Limited Parking",
+    "E 6th St (2018816 R, 76.7% of its curb): Time Limited Parking, No Parking",
+    "E 6th St (2018816 L, 75% of its curb): Time Limited Parking, No Parking"
+   ],
+   "other": [
+    "West Ave (2017968 R, 69.3% of its curb): Paystation Zone, Customer Service Zone, Other",
+    "Philomena St (5135127 R, 158.7% of its curb): Paystation Zone, No Parking, Other",
+    "Pearl St (2017877 R, 95.9% of its curb): Other",
+    "Georgian Dr (2011288 L, 62.6% of its curb): Other",
+    "Parkfield Dr (2010643 R, 65.9% of its curb): Other",
+    "Scottish Woods Trl (2020932 R, 84.8% of its curb): Other",
+    "West Ave (2017900 R, 62.3% of its curb): Other",
+    "Georgian Dr (2011359 R, 50.7% of its curb): Other"
+   ],
+   "hours not in the data": [
+    "San Marcos St (2019399 L, 105.3% of its curb): Unrestricted Parking, No Parking"
+   ]
+  },
+  "coverRule": "A side is drawn when its zones cover 50% or more of its curb (the block's length less 15 m at each end, where the cross street and the corner take the curb)"
+ },
+ "out": {
+  "blocks": 1232,
+  "sides": 1868,
+  "bothSides": 636,
+  "rules": 10229,
+  "byKind": {
+   "paid": 675,
+   "never": 535,
+   "timed": 394,
+   "free": 264
+  },
+  "km": {
+   "paid": 55.8,
+   "never": 54.7,
+   "timed": 38.6,
+   "free": 27.1
+  },
+  "mainUse": {
+   "paid": {
+    "Paystation Zone": 605,
+    "Mobile Pay": 70
+   },
+   "timed": {
+    "Residential Parking Permit": 337,
+    "No Parking": 43,
+    "Customer Service Zone": 3,
+    "Special Reserved": 3,
+    "Commercial Service Zone": 4,
+    "Valet Parking Zone": 2,
+    "Bus Stop": 2
+   },
+   "never": {
+    "Bus Stop": 7,
+    "Marked ADA Zone": 6,
+    "No Parking": 388,
+    "Residential Parking Permit": 86,
+    "Customer Service Zone": 11,
+    "Valet Parking Zone": 14,
+    "Commercial Service Zone": 1,
+    "Passenger Loading Zone": 7,
+    "Bicycle Parking Zone": 1,
+    "Police Only": 6,
+    "Special Reserved": 8
+   },
+   "free": {
+    "Unrestricted Parking": 264
+   }
+  },
+  "segmentsMB": 0.42
+ },
+ "holidays": {
+  "kept": 10,
+  "source": "https://www.austintexas.gov/transportation-public-works/paid-parking",
+  "rule": "City Code § 12-3-9: meters are free on January 1, July 4, the first Monday in September, the last Thursday in November and December 25 (no day moves for a weekend). They stop the paid rules only; no parking, permit and loading hours run on holidays too (flag 1). 2028: the last Thursday in November is November 30, a week after Thanksgiving: ask the City which day."
+ },
+ "ticketCheck": "No parking citations with time and place were found on data.austintexas.gov (searched 14 December 2026), so no cross-check against tickets.",
+ "coverage": "The Parking Zones map covers central Austin: downtown, the University and West Campus, East Austin, South Congress and Bouldin, and the residential permit areas around them, with some zones further out. Streets outside it are not in the data: the page draws nothing there and never calls them free."
+}
