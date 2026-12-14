@@ -3844,6 +3844,17 @@ const CITY_SOON=[
 {"id":"cordoba","name":"Córdoba","region":"Argentina","center":[-31.4201,-64.1888]},
 /* soon:end */
 ];
+// Natural Earth's outlines under the zoomed out pins, a file a continent (scripts/cities/hub-map.mjs CONTINENTS): the
+// window each covers, [[south, west], [north, east]], and the sea drawn under it. A continent's are drawn once a map or a
+// "soon" pin is on it: the Americas' on every map, Europe's from its first public city (owner, 2026-12-14).
+const CONTINENTS=[
+  {id:'north-america',src:'/basemap/north-america.json?v=2',win:[[-57,-140],[66,-30]],sea:[[-80,-140],[66,-20]]},
+  {id:'europe',src:'/basemap/europe.json?v=1',win:[[27,-25],[72,45]],sea:[[27,-25],[72,45]]},
+];
+// The continent a point is on: the one whose window holds it, else null
+function continentAt(lat,lng){
+  return CONTINENTS.find(c=>lat>=c.win[0][0]&&lat<=c.win[1][0]&&lng>=c.win[0][1]&&lng<=c.win[1][1])||null;
+}
 // Whether a point is inside a map's outline, a ring of [lat, lng] (CITY_MAPS `area`, from city.json)
 function inArea(lat,lng,ring){
   let inside=false;
@@ -3870,8 +3881,12 @@ function mapAt(lat,lng,but){
 // A fix this coarse (an IP guess, a phone with Precise Location off) can't pick a city.
 const CITY_FIX_MAX=20000;
 // Outside every map, the view of all of them, their pins on the outlines (owner, 2026-11-30: "if city not found shouldnt
-// default to sf, should default to zoom out view of all the cities")
-function showAllCities(){ map.fitBounds(L.latLngBounds(CITY_MAPS.map(m=>m.center)).pad(.12),{animate:false}); }
+// default to sf, should default to zoom out view of all the cities"): the maps on the visitor's continent, every map when
+// it has none, never closer than zoom 6 (one map alone would fill the screen with its streets)
+function showAllCities(lat,lng){
+  const here=continentAt(lat,lng), near=here?CITY_MAPS.filter(m=>continentAt(...m.center)===here):[];
+  map.fitBounds(L.latLngBounds((near.length?near:CITY_MAPS).map(m=>m.center)).pad(.12),{animate:false,maxZoom:6});
+}
 // The welcome card's other cities (owner, 2026-11-30, "Cities first"): the five biggest maps, then the way to all of them
 (function welcomeCities(){
   const ul=document.getElementById('wcityList'); if(!ul)return;
@@ -3974,7 +3989,7 @@ function placeFix(p,quiet){
     if(there)toastLink("You're outside "+CITY_NAME[CITY]+", in "+there.name+".",there.path,'Open the '+there.name+' map');
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
-    else if(!mapAt(c.latitude,c.longitude)){ showAllCities(); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
+    else if(!mapAt(c.latitude,c.longitude)){ showAllCities(c.latitude,c.longitude); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
     else toast("You're outside Montréal, and this map only covers Montréal. Search a street or tap a curb.");
     return;
   }
@@ -4086,7 +4101,7 @@ const IS_BOT=navigator.webdriver===true||/(?:bot|crawler|spider)\/|\+https?:\/\/
     }
     if(m){ if(mine)placeFix(p,true); return; }
     track('first_visit_elsewhere');
-    if(mine)showAllCities();   // untouched: show every city CURB maps, not San Francisco
+    if(mine)showAllCities(c.latitude,c.longitude);   // untouched: show the cities CURB maps, not San Francisco
     toastLink("CURB isn't in your area yet.",'/cities','See the cities, or request yours');
   },()=>{},{enableHighAccuracy:true,timeout:20000,maximumAge:600000});
 })();
@@ -4161,8 +4176,8 @@ if(CAN_HOVER){
 /* ---------- the other maps, zoomed out (owner, 2026-10-20) ---------- */
 // Zoomed out past the city (the maps aren't bounded), a pin for every other map in CITY_MAPS; a tap opens it, and pins
 // closer than a thumb merge into a numbered one that lists them (a tap zoomed in on them, past the outlines, onto an empty
-// map: owner, 2026-11-30). Under them, at every zoom with pins, Natural Earth's outlines (basemap/north-america.json,
-// scripts/cities/hub-map.mjs, loaded the first time), so the pins sit on a map: a city's own basemap only covers its streets.
+// map: owner, 2026-11-30). Under them, at every zoom with pins, Natural Earth's outlines (CONTINENTS above: each continent
+// with a map or a "soon" pin, loaded the first time), so the pins sit on a map: a city's own basemap only covers its streets.
 const PIN_ZOOM=9, OUTLINE_ZOOM=PIN_ZOOM, PIN_GAP=34;
 let pinLayer=null, outlines=null, outlinesP=null, cityPop=null;
 map.createPane('outlines').style.zIndex=250;  // over the basemap (200), under the curbs (400)
@@ -4171,13 +4186,15 @@ function drawOutlines(){
   if(EMBED||map.getZoom()>OUTLINE_ZOOM){ if(outlines&&map.hasLayer(outlines))map.removeLayer(outlines); return; }
   if(outlines){ if(!map.hasLayer(outlines))outlines.addTo(map); return; }
   if(outlinesP)return;
-  outlinesP=fetch('/basemap/north-america.json?v=2').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}).then(g=>{
+  // in CONTINENTS' order, the Americas first: a later continent's sea may cover the edge of an earlier one's, never its land
+  const on=CONTINENTS.filter(c=>[...CITY_MAPS,...CITY_SOON].some(m=>continentAt(...m.center)===c));
+  outlinesP=Promise.all(on.map(c=>fetch(c.src).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}))).then(gs=>{
     const o={pane:'outlines',interactive:false}, ll=r=>r.map(([lo,la])=>[la,lo]);
-    outlines=L.layerGroup([
-      L.rectangle([[-80,-140],[66,-20]],{...o,stroke:false,fillColor:'#E3D8C2',fillOpacity:1}),   // the sea, past the outlines' window (hub-map.mjs GEO_WIN)
+    outlines=L.layerGroup(gs.flatMap((g,i)=>[
+      L.rectangle(on[i].sea,{...o,stroke:false,fillColor:'#E3D8C2',fillOpacity:1}),   // the sea, past the outlines' window (hub-map.mjs CONTINENTS win)
       L.polygon(g.land.map(p=>p.map(ll)),{...o,color:'#17150F',opacity:.45,weight:1,fillColor:'#FBF7EF',fillOpacity:1}),
-      L.polyline(g.states.map(ll),{...o,color:'#17150F',opacity:.2,weight:1}),
-    ]);
+      ...(g.states.length?[L.polyline(g.states.map(ll),{...o,color:'#17150F',opacity:.2,weight:1})]:[]),   // none in Europe's
+    ]));
     if(map.getZoom()<=OUTLINE_ZOOM)outlines.addTo(map);
   }).catch(e=>{outlinesP=null;console.warn('outlines:',e&&e.message);});
 }

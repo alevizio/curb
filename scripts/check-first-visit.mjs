@@ -2,7 +2,9 @@
 // for the location once, right away; inside a public city's bounds it opens that city's map, in San Francisco it stays
 // (centered on the visitor), outside every map it stays and offers the cities page; a later visit, a refusal, a crawler, an
 // automated browser and the iPhone app are never sent anywhere. Also the locate button: outside San Francisco but inside a
-// public city, its toast offers that city's map.
+// public city, its toast offers that city's map. And Europe (owner, 2026-12-14): while no city there is public, zoomed out
+// over it nothing changes; with a stand-in European city added to the page, its pin sits on Europe's outlines, a first visit
+// there opens it and one elsewhere in Europe is shown Europe's maps.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
@@ -12,7 +14,8 @@ const CHROME = process.env.CHROME_PATH || ['/Applications/Google Chrome.app/Cont
 const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1';
 const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30 }, hoboken: { latitude: 40.744, longitude: -74.0305, accuracy: 30 },
   sf: { latitude: 37.7596, longitude: -122.4148, accuracy: 20 }, miami: { latitude: 25.7617, longitude: -80.1918, accuracy: 40 },
-  boston: { latitude: 42.3601, longitude: -71.0589, accuracy: 20 }, oakland: { latitude: 37.8044, longitude: -122.2712, accuracy: 25 } };
+  boston: { latitude: 42.3601, longitude: -71.0589, accuracy: 20 }, oakland: { latitude: 37.8044, longitude: -122.2712, accuracy: 25 },
+  barcelona: { latitude: 41.3851, longitude: 2.1734, accuracy: 30 }, lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 } };
 
 const fails = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) fails.push(what); };
@@ -29,7 +32,8 @@ async function visit(who, tries = 3) {
   if (tries > 1) return visit(who, tries - 1);
   throw new Error('Leaflet never loaded from cdnjs, in three visits: nothing to check (' + v.errors.slice(0, 2).join(' | ') + ')');
 }
-async function visitOnce({ at, answer = 'allow', person = true, seen = false, app = false, path = '/' }) {
+// `html`: the page to serve for curb.guide/ and /barcelona instead of the site's (index.html with a European city added)
+async function visitOnce({ at, answer = 'allow', person = true, seen = false, app = false, path = '/', html = null }) {
   const ctx = await b.createBrowserContext();
   if (answer === 'allow') await ctx.overridePermissions(origin, ['geolocation']);
   const p = await ctx.newPage();
@@ -52,7 +56,14 @@ async function visitOnce({ at, answer = 'allow', person = true, seen = false, ap
   if (at) await p.setGeolocation(PLACES[at]);
   // the city pages' data is big (Chicago's is 20 MB): a check of where the visit lands doesn't need it
   await p.setRequestInterception(true);
-  p.on('request', (r) => (/\/data\/[a-z-]+\/segments\.json/.test(r.url()) ? r.respond({ status: 200, contentType: 'application/json', body: '{"b":[]}' }) : r.continue()));
+  const basemaps = [];   // the zoomed out view's outlines it fetched
+  p.on('request', (r) => {
+    const u = new URL(r.url());
+    if (/\/basemap\/[a-z-]+\.json$/.test(u.pathname)) basemaps.push(u.pathname + u.search);
+    if (/\/data\/[a-z-]+\/segments\.json/.test(u.pathname)) return r.respond({ status: 200, contentType: 'application/json', body: '{"b":[]}' });
+    if (html && r.isNavigationRequest() && u.origin === origin && ['/', '/barcelona'].includes(u.pathname)) return r.respond({ status: 200, contentType: 'text/html', body: html });
+    return r.continue();
+  });
   await p.goto(SITE + path, { waitUntil: 'load', timeout: 45000 });
   await new Promise((r) => setTimeout(r, 3500));
   // a visit that opens a city is a second page load: read once it has settled (on a slow runner it may still be loading)
@@ -67,8 +78,10 @@ async function visitOnce({ at, answer = 'allow', person = true, seen = false, ap
         noLeaflet: !window.L, center: window.L && window.map ? [map.getCenter().lat, map.getCenter().lng] : null, zoom: window.L && window.map ? map.getZoom() : null }));
     } catch (e) { if (!/context|navigat|detached/i.test(String(e && e.message))) throw e; await new Promise((r) => setTimeout(r, 1000)); }
   }
-  return { p, ctx, out: out || {}, errors };
+  return { p, ctx, out: out || {}, errors, basemaps };
 }
+const outlinePaths = (p) => p.evaluate(() => document.querySelectorAll('.leaflet-outlines-pane path').length);
+const pinNamed = (p, name) => p.evaluate((n) => [...document.querySelectorAll('.cpin span')].some((s) => s.textContent === n), name);
 
 try {
   let v = await visit({ at: 'chicago' });
@@ -158,6 +171,35 @@ try {
     check(new URL(v.p.url()).pathname === '/denver', `a tap on the Denver pin opens /denver (${new URL(v.p.url()).pathname})`);
   } else check(false, 'a Denver pin shows at zoom 8');
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
+  await v.ctx.close();
+
+  // Europe, while no city there is public: zoomed out over it, the Americas' outlines alone, as before (Europe's never fetched)
+  v = await visit({ at: 'sf', seen: true });
+  await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
+  await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
+  await new Promise((r) => setTimeout(r, 1000));
+  const paths = await outlinePaths(v.p);
+  check(paths === 3 && v.basemaps.join() === '/basemap/north-america.json?v=2', `zoomed out over Europe today: only the Americas' outlines (${paths} paths, fetched ${v.basemaps.join(', ')})`);
+  await v.ctx.close();
+
+  // a European city once public: a stand-in added to CITY_MAPS, as scripts/cities/configs.mjs writes one
+  const EU = { id: 'barcelona', name: 'Barcelona', region: 'Spain', path: '/barcelona', center: [41.3874, 2.1686], bounds: [[41.32, 2.05], [41.47, 2.23]] };
+  const home = await (await fetch(SITE + '/')).text(), withEU = home.replace('/* cities:end */', JSON.stringify(EU) + ',\n/* cities:end */');
+  check(withEU !== home, 'index.html has its cities:end marker, for the European stand-in');
+  v = await visit({ at: 'sf', seen: true, html: withEU });
+  await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
+  await v.p.waitForFunction(() => document.querySelectorAll('.leaflet-outlines-pane path').length >= 5 && [...document.querySelectorAll('.cpin span')].some((s) => s.textContent === 'Barcelona'), { timeout: 15000, polling: 250 }).catch(() => {});
+  const eu = { paths: await outlinePaths(v.p), pin: await pinNamed(v.p, 'Barcelona') };
+  check(eu.paths === 5 && eu.pin && v.basemaps.includes('/basemap/europe.json?v=1'), `with a European city, zoomed out over Europe: Europe's outlines and its pin (${eu.paths} paths, pin ${eu.pin}, fetched ${v.basemaps.join(', ')})`);
+  check(!v.errors.length, 'no page errors with a European city' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
+  await v.ctx.close();
+  v = await visit({ at: 'barcelona', html: withEU });
+  check(v.out.path === '/barcelona', `a first visit in Barcelona opens /barcelona (landed on ${v.out.path})`);
+  await v.ctx.close();
+  v = await visit({ at: 'lyon', html: withEU });
+  const [lat, lng] = v.out.center || [];
+  check(v.out.path === '/' && /isn't in your area yet/.test(v.out.toast) && v.out.zoom <= 6 && lat > 35 && lng > -11 && lng < 20,
+    `a first visit in Lyon stays and is shown Europe's maps, not North America's (zoom ${v.out.zoom}, center ${v.out.center}, "${v.out.toast}")`);
   await v.ctx.close();
 } finally { await b.close(); }
 if (fails.length) { console.error(`\n${fails.length} check(s) failed`); process.exit(1); }

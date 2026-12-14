@@ -5,6 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import vm from 'node:vm';
 import { PUBLIC, BOSTON, IN_PROGRESS, seoWords, ruleTerm } from './public.mjs';
 import { cityFacts, aboutPage, hubPage } from './city-pages.mjs';
 import { hoodLinks } from './city-hoods.mjs';
@@ -212,6 +213,19 @@ describe('the generated pages are current', () => {
       expect(block).toContain(JSON.stringify({ id, name: c.name, region: c.region, path: '/' + id, center: c.center, bounds: c.bounds, ...(c.area ? { area: c.area } : {}) }));
     }
     expect(home).toContain('const CITY_MAPS=[{"id":"sf","name":"San Francisco"');
+  });
+  it('index.html\'s outlines are hub-map.mjs\'s: the same continents, windows and files (owner, 2026-12-14: Europe\'s too)', () => {
+    const page = vm.runInNewContext('(' + home.match(/const CONTINENTS=(\[[\s\S]*?\n\]);/)[1] + ')');
+    expect(page.map((c) => c.id)).toEqual(Object.keys(CONTINENTS));
+    for (const c of page) {
+      const [w, s, e, n] = CONTINENTS[c.id].win;
+      expect(c.win, c.id).toEqual([[s, w], [n, e]]);
+      expect(c.src, c.id).toMatch(new RegExp(`^/basemap/${c.id}\\.json\\?v=\\d+$`));
+      expect(existsSync(`${ROOT}basemap/${c.id}.json`) && existsSync(`${ROOT}basemap/${c.id}.svg`), c.id).toBe(true);
+    }
+    expect(continentOf(2.1686, 41.3874)).toBe('europe');            // Barcelona
+    expect(continentOf(-58.3816, -34.6037)).toBe('north-america');   // Buenos Aires: the Americas' outlines
+    expect(continentOf(139.65, 35.68)).toBe('north-america');        // anywhere else: North America's picture, as before
   });
   it('index.html\'s CITY_SOON is every city in progress that isn\'t public yet, a "soon" pin each (scripts/cities/configs.mjs)', () => {
     const block = home.match(/\/\* soon:start \*\/\n([\s\S]*?)\/\* soon:end \*\//)[1];

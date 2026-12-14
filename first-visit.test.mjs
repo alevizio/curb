@@ -13,19 +13,28 @@ const slice = (from, to) => {
 };
 const MAPS = slice('const CITY_MAPS=[', 'const CITY_FIX_MAX=20000;');
 const FIRST = slice('const FIRST_VISIT=', '\n})();\n');
+const SHOW_ALL = slice('function showAllCities(', '\n}\n');
+// A European map, the way scripts/cities/configs.mjs writes a public city (none is public yet: owner, 2026-12-14)
+const EU = { id: 'barcelona', name: 'Barcelona', region: 'Spain', path: '/barcelona', center: [41.3874, 2.1686], bounds: [[41.32, 2.05], [41.47, 2.23]] };
+const WITH_EU = MAPS.replace('/* cities:end */', JSON.stringify(EU) + ',\n/* cities:end */');
 
 const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Mobile/15E148 Safari/604.1';
 const AT = { sf: [37.7596, -122.4148], chicago: [41.8818, -87.6278], hoboken: [40.744, -74.0305], newark: [40.7357, -74.1724], santaMonica: [34.0195, -118.4912],
   eastLA: [34.0239, -118.172], hollywood: [34.0928, -118.3287], montreal: [45.5017, -73.5673], boston: [42.3601, -71.0589], miami: [25.7617, -80.1918],
   berkeley: [37.8716, -122.2727], oakland: [37.8044, -122.2712], lodi: [40.8779, -74.0834],
-  culverCity: [34.0219, -118.3965], palms: [34.0222, -118.4045], marVista: [34.0024, -118.431] };
+  culverCity: [34.0219, -118.3965], palms: [34.0222, -118.4045], marVista: [34.0024, -118.431],
+  barcelona: [41.3851, 2.1734], lyon: [45.764, 4.8357], buenosAires: [-34.6037, -58.3816], tokyo: [35.6762, 139.6503] };
 
-function maps() { const g = {}; vm.createContext(g); vm.runInContext(MAPS + '\nthis.mapAt=mapAt; this.CITY_MAPS=CITY_MAPS;', g); return g; }
+function maps(src = MAPS) {
+  const g = {}; vm.createContext(g);
+  vm.runInContext(src + '\nthis.mapAt=mapAt; this.CITY_MAPS=CITY_MAPS; this.CITY_SOON=CITY_SOON; this.continentAt=continentAt;', g);
+  return g;
+}
 
 // One page load: storage, user agent and the answer to the prompt are the visitor's; what the page did is recorded.
 function visit({ at = 'chicago', answer = 'allow', accuracy = 30, store = {}, ua = PHONE, webdriver = false, app = false, path = '/', search = '', city = 'sf',
-  embed = false, moved = false, picked = false, storage = true } = {}) {
-  const did = { asked: [], replaced: null, toast: null, placed: null, tracked: [], allCities: false };
+  embed = false, moved = false, picked = false, storage = true, src = MAPS } = {}) {
+  const did = { asked: [], replaced: null, toast: null, placed: null, tracked: [], allCities: false, allAt: null };
   const localStorage = storage ? { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); } }
     : { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
   let dragHandler = null;
@@ -40,11 +49,20 @@ function visit({ at = 'chicago', answer = 'allow', accuracy = 30, store = {}, ua
     window: app ? { __curbNativeGeoInstalled: true } : {},
     location: { pathname: path, replace(p) { did.replaced = p; } },
     map: { once(ev, f) { dragHandler = f; }, off() {} },
-    showAllCities: () => { did.allCities = true; }, track: (e) => did.tracked.push(e), toastLink: (m, href, label) => { did.toast = { m, href, label }; }, placeFix: (p, quiet) => { did.placed = { p, quiet }; },
+    showAllCities: (lat, lng) => { did.allCities = true; did.allAt = [lat, lng]; }, track: (e) => did.tracked.push(e), toastLink: (m, href, label) => { did.toast = { m, href, label }; }, placeFix: (p, quiet) => { did.placed = { p, quiet }; },
   };
   vm.createContext(g);
-  vm.runInContext(MAPS + '\n' + FIRST, g);
+  vm.runInContext(src + '\n' + FIRST, g);
   return { did, store };
+}
+
+// The view of every map (index.html showAllCities) for a visitor at `at`: the centers it frames and its zoom cap
+function allView(at, src = MAPS) {
+  const seen = {};
+  const g = { L: { latLngBounds: (pts) => ({ pts, pad() { return this; } }) }, map: { fitBounds: (b, o) => { seen.ids = b.pts; seen.opts = o; } } };
+  vm.createContext(g);
+  vm.runInContext(src + '\n' + SHOW_ALL + '\nshowAllCities(' + AT[at].join(',') + ');\nthis.CITY_MAPS=CITY_MAPS;', g);
+  return { ids: g.CITY_MAPS.filter((m) => seen.ids.includes(m.center)).map((m) => m.id), opts: seen.opts, all: g.CITY_MAPS.length };
 }
 
 describe('the map at a point', () => {
@@ -73,6 +91,46 @@ describe('the map at a point', () => {
   it('places CURB doesn\'t map are none; a map can be left out', () => {
     expect(mapAt(...AT.miami)).toBe(null);
     expect(mapAt(...AT.oakland, 'oakland')).toBe(null);
+  });
+});
+
+describe('the continents (index.html CONTINENTS: Natural Earth\'s outlines under the zoomed out pins)', () => {
+  it('a point is on the continent whose window holds it, or none', () => {
+    const { continentAt } = maps();
+    expect(continentAt(...AT.chicago)?.id).toBe('north-america');
+    expect(continentAt(...AT.buenosAires)?.id).toBe('north-america');   // the Americas' outlines reach South America
+    expect(continentAt(...AT.barcelona)?.id).toBe('europe');
+    expect(continentAt(...AT.lyon)?.id).toBe('europe');
+    expect(continentAt(...AT.tokyo)).toBe(null);
+  });
+  it('no map and no "soon" pin is in Europe yet, so its outlines are never loaded (owner, 2026-12-14)', () => {
+    const { CITY_MAPS, CITY_SOON, continentAt } = maps();
+    expect([...CITY_MAPS, ...CITY_SOON].filter((m) => continentAt(...m.center)?.id !== 'north-america').map((m) => m.id)).toEqual([]);
+  });
+  it('outside every map, the view of every map; on a continent with maps, of those alone', () => {
+    // as today: every map, at any zoom fitBounds picks (never closer than 6)
+    for (const at of ['miami', 'lyon', 'tokyo']) { const v = allView(at); expect(v.ids.length, at).toBe(v.all); expect(v.opts).toEqual({ animate: false, maxZoom: 6 }); }
+    // with a public European city: a visitor in Europe sees its maps, one in Florida North America's, one in Japan every map
+    expect(allView('lyon', WITH_EU).ids).toEqual(['barcelona']);
+    const us = allView('miami', WITH_EU);
+    expect(us.ids).not.toContain('barcelona'); expect(us.ids.length).toBe(us.all - 1);
+    expect(allView('tokyo', WITH_EU).ids.length).toBe(allView('tokyo', WITH_EU).all);
+  });
+});
+
+describe('a European city, once public (none is yet: a stand-in added to CITY_MAPS)', () => {
+  it('its map is found by its bounds, and nothing else changes', () => {
+    const { mapAt } = maps(WITH_EU);
+    expect(mapAt(...AT.barcelona)?.id).toBe('barcelona');
+    expect(mapAt(...AT.lyon)).toBe(null);
+    expect(mapAt(...AT.chicago)?.id).toBe('chicago');
+  });
+  it('a first visit there opens it; one elsewhere in Europe stays and is shown Europe\'s maps', () => {
+    expect(visit({ at: 'barcelona', src: WITH_EU }).did.replaced).toBe('/barcelona');
+    const { did } = visit({ at: 'lyon', src: WITH_EU });
+    expect(did.replaced).toBe(null);
+    expect(did.allAt).toEqual(AT.lyon);   // showAllCities picks the visitor's continent from the fix
+    expect(did.toast).toEqual({ m: 'CURB isn\'t in your area yet.', href: '/cities', label: 'See the cities, or request yours' });
   });
 });
 
