@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-import { PUBLIC, BOSTON, IN_PROGRESS, seoWords, ruleTerm } from './public.mjs';
+import { PUBLIC, BOSTON, IN_PROGRESS, seoWords, ruleTerm, signFirst } from './public.mjs';
 import { cityFacts, aboutPage, hubPage } from './city-pages.mjs';
 import { hoodLinks } from './city-hoods.mjs';
 import { project, W, H, CONTINENTS, continentOf } from './hub-map.mjs';
@@ -241,6 +241,14 @@ describe('the generated pages are current', () => {
     expect(ruleTerm(json('data/philadelphia/city.json'))).toBe('street cleaning');
     expect(ruleTerm(json('data/milwaukee/city.json'))).toBe('night parking');
     expect(ruleTerm(json('data/oakland/city.json'))).toBe('street sweeping');
+  });
+  it('a fine in any currency reads "a €100 ticket", words "a ticket of up to $50" (a European city\'s fine, the sign first)', () => {
+    const said = (fine) => seoWords({ name: 'Barcelona', fine, words: { rule: 'Pay at the meter.' } }).description;
+    expect(said('€100')).toContain('A missed sweep is a €100 ticket.');
+    expect(said('£80')).toContain('a £80 ticket');
+    expect(said('$72.50')).toContain('a $72.50 ticket');
+    expect(said('up to $50')).toContain('a ticket of up to $50');
+    expect([signFirst('€100'), signFirst('100 €'), signFirst(''), signFirst(null)]).toEqual([true, false, false, false]);
   });
 });
 

@@ -71,6 +71,9 @@ export function ruleTerm(c) {
   if (/street cleaning/i.test(rule) && !/sweep/i.test(rule)) return 'street cleaning';
   return 'street sweeping';
 }
+/** Whether a fine (city.json `fine`) is an amount with its sign first, as English writes money in any currency ("$72", "€100",
+ *  "£80"), so it reads "a €100 ticket"; otherwise it is words ("a ticket of up to $50": Lodi's). */
+export const signFirst = (fine) => /^\p{Sc}/u.test(String(fine || ''));
 /** A public city page's title and description, from its city.json (the title drops its second half past 60 characters).
  *  A rule that isn't about sides uses the city's own words for what the map shows (Toronto: words.tagline). */
 export function seoWords(c) {
@@ -78,7 +81,7 @@ export function seoWords(c) {
   const tagline = !sweeps && c.words.tagline;
   const long = `${c.name} ${Term} Map: ${sweeps ? 'Schedules by Block' : 'Tonight\'s Side by Block'} | CURB`;
   const title = !tagline && long.length <= 60 ? long : `${c.name} ${Term} Map | CURB`;
-  const ticket = c.fine && (/^\$/.test(c.fine) ? `a ${c.fine} ticket` : `a ticket of ${c.fine}`);   // Lodi's "up to $50"
+  const ticket = c.fine && (signFirst(c.fine) ? `a ${c.fine} ticket` : `a ticket of ${c.fine}`);
   const fine = ticket && !tagline ? (sweeps ? `A missed sweep is ${ticket}. ` : `The wrong side is ${ticket}. `) : '';
   // where the schedule comes from: the City's open data, or city.json words.source (Lodi's "the Borough's parking code")
   const description = `${c.name} ${term}, block by block: ${sweeps ? 'every curb colored by its next sweep' : tagline || 'tonight\'s side of every street'}. ${fine}Free, with alerts, from ${(c.words && c.words.source) || 'the City\'s open data'}.`;

@@ -21,7 +21,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import '../../lib/sweep-core.js';
 import '../../lib/city.js';
-import { PUBLIC, IN_PROGRESS, BOSTON, ruleTerm, sweepsIn, seoWords, jsonLd } from './public.mjs';
+import { PUBLIC, IN_PROGRESS, BOSTON, ruleTerm, sweepsIn, seoWords, jsonLd, signFirst } from './public.mjs';
 import { W as MAP_W, CONTINENTS, continentOf } from './hub-map.mjs';
 // city-hoods.mjs imports this file's page frame too; neither reads the other's exports until a page is built
 import { hoodLinks } from './city-hoods.mjs';
@@ -337,7 +337,7 @@ export function aboutPage(f) {
     .find((t) => t.length <= 60) || `${name} | CURB`;
   const years = [...new Set(holidays.map(([iso]) => iso.slice(0, 4)))].join(' and ');
   const tow = c.tow === 'yes' ? ' and tow' : '';
-  const ticket = c.fine ? (/^\$/.test(c.fine) ? `the ${c.fine} ticket` : `the ticket (${c.fine})`) + tow : tow && 'the ticket and tow';
+  const ticket = c.fine ? (signFirst(c.fine) ? `the ${c.fine} ticket` : `the ticket (${c.fine})`) + tow : tow && 'the ticket and tow';
   const parts = [...(K ? [K.paid && 'where and when you pay', (K.hours || K.never) && 'no parking hours', 'fines'] : [`when your side ${sweeps ? 'is swept' : 'closes'}`, ticket]),
     showHolidays && years && `the ${years} holidays`].filter(Boolean);
   const description = `${cap(term)} in ${name}, block by block: ${parts.join(', ')}, and free alerts${K ? '' : ' before it starts'}.`;
