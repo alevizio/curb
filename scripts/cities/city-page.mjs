@@ -208,8 +208,8 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       credit ? `<p class="wfoot">Free, no account. <a href="${esc(c.creditUrl || portal)}" target="_blank" rel="noopener">${esc(credit.replace(/\.$/, ''))}</a>. The posted sign always wins.</p>`
         : `<p class="wfoot">Free, no account. Built on <a href="${esc(portal)}" target="_blank" rel="noopener">${source || `${esc(name)}'s open data`}</a>. The posted sign always wins.</p>`],
     // ---- scripts: the city's time core and data (lib/city.js) -----------------------------------------
-    ['load the city', '<script src="/lib/sweep-core.js?v=8"></script>',
-      `<script src="/lib/sweep-core.js?v=8"></script>\n<script>window.CURB_CITY=${js(id)};</script>\n<script src="/lib/city-configs.js?v=${CONFIGS_V}"></script>\n<script src="/lib/city.js?v=${CITY_V}"></script>`
+    ['load the city', '<script src="/lib/sweep-core.js?v=9"></script>',
+      `<script src="/lib/sweep-core.js?v=9"></script>\n<script>window.CURB_CITY=${js(id)};</script>\n<script src="/lib/city-configs.js?v=${CONFIGS_V}"></script>\n<script src="/lib/city.js?v=${CITY_V}"></script>`
       + (winter ? `\n<script src="/lib/winter-ui.js?v=${WINTER_V}"></script>` : '')
       + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')});</script>` : '')
       + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')});</script>` : '')
