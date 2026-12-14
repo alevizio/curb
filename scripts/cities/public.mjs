@@ -28,6 +28,9 @@ export const PUBLIC = [
   // owner, 2026-12-14: "as soon as we can build a city we build it and publish it"; the City's winter parking rule (Sec.
   // 11-6-49) on TIGER/Line (public domain) and OpenStreetMap (ODbL, credited)
   'rochester-mn',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it", with the weekly view the owner picked that
+  // day; the City's weekly calendar (Sec. 33-97.8) on TIGER/Line (public domain) and OpenStreetMap (ODbL, credited)
+  'duluth',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

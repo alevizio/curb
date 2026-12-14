@@ -34,6 +34,11 @@
     "maxzoom": 13,
     "bytes": 7918146
   },
+  "duluth": {
+    "build": "20261213",
+    "maxzoom": 13,
+    "bytes": 2353433
+  },
   "edmonton": {
     "build": "20261208",
     "maxzoom": 13,

@@ -763,6 +763,22 @@
       "destination": "/rochester-mn/n/:slug.html"
     },
     {
+      "source": "/duluth",
+      "destination": "/duluth.html"
+    },
+    {
+      "source": "/duluth/about",
+      "destination": "/duluth/about.html"
+    },
+    {
+      "source": "/duluth/n",
+      "destination": "/duluth/n/index.html"
+    },
+    {
+      "source": "/duluth/n/:slug",
+      "destination": "/duluth/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

@@ -142,6 +142,32 @@ Sources:
 - Sign inventory, December 2025 export (Signs_12022025) (license: not stated): https://opendata-geospatialdenver.hub.arcgis.com/
 - Statistical Neighborhoods (ODC_ADMN_NEIGHBORHOOD_A) (license: CC BY 3.0 (City of Denver Open Data Catalog)): https://opendata-geospatialdenver.hub.arcgis.com/
 
+## Duluth, Minnesota
+
+Map: https://curb.guide/duluth. Rules page: https://curb.guide/duluth/about. JSON: https://curb.guide/data/duluth/city.json
+
+Alternate side parking. All year, park on the side the City's calendar names for the week: odd house numbers in ODD weeks, even house numbers in EVEN weeks. Sunday from 4 to 8 PM both sides are fine; from 8 PM the other side closes for the week.
+
+A closed side stays closed all week, from 8 PM Sunday to 4 PM the next Sunday. A $36 ticket, and the City can tow. A snow emergency moves cars to the plowed side, which this map doesn't show. Posted signs come first.
+
+Fine: $36. Tow: sometimes.
+
+The City's own page: https://duluthmn.gov/parking/alternate-side-parking/
+
+Sources:
+- Alternate Side Parking calendar, City of Duluth (November 2026 to October 2027, typed into scripts/cities/duluth.mjs) (license: facts): https://duluthmn.gov/parking/alternate-side-parking/
+- Selected City Ordinances on Parking, Parks, Pets & Noise (2026): Sec. 33-97.8, Alternate side parking (license: facts): https://library.municode.com/mn/duluth/codes/legislative_code
+- On-Street Parking, City of Duluth ("in effect 24/7 year-round by default") (license: facts): https://duluthmn.gov/parking/on-street-parking/
+- Parking ticket fines, City of Duluth ("Alternate side (calendar parking) infraction", $36) (license: facts): https://duluthmn.gov/parking/parking-tickets/fines/
+- Snow Emergencies in Duluth, City of Duluth (license: facts): https://duluthmn.gov/snow/
+- Winter Parking Rules, City of Duluth (2024, archived): "risk receiving a parking ticket and getting their vehicle towed" (license: facts): https://web.archive.org/web/20240615232723/https://duluthmn.gov/snow/winter-parking-rules/
+- TIGER/Line Shapefiles 2026, St. Louis County: edges and address range features (U.S. Census Bureau) (license: Not copyrighted; free to use with credit to the U.S. Census Bureau (the files' use constraints)): https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+- TIGER/Line Shapefiles 2026, Minnesota places: Duluth's city limits (U.S. Census Bureau) (license: Not copyrighted; free to use with credit to the U.S. Census Bureau): https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+- OpenStreetMap address points (Overpass API), used to settle odd and even sides (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- One_Way_Street_Map, City of Duluth GIS Office: its AlternateSideParking field (Y / N) (license: No license stated; used only to choose which blocks get the rule, nothing published): https://www.arcgis.com/home/item.html?id=53f4feb657d740d9ae5a1d9d0b863856
+- Pay By Plate Zone and Parking Permit Areas, City of Duluth (license: No license stated; used only to leave out metered curbs (and count permit areas), nothing published): https://www.arcgis.com/home/item.html?id=c9f5f49e12b048a0972a5826a5a0fcdb
+- AddressPointsDuluth, City of Duluth GIS Office (license: No license stated; a check only, nothing published): https://www.arcgis.com/home/item.html?id=b1f0cdfa3d73495c96c7ac10f0d3fcc6
+
 ## Edmonton, Alberta
 
 Map: https://curb.guide/edmonton. Rules page: https://curb.guide/edmonton/about. JSON: https://curb.guide/data/edmonton/city.json
