@@ -105,7 +105,45 @@ try {
       openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
       return { facts: el('.facts'), sched: el('.asched'), peek: el('.peek'), tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, ban);
     check(!!b && /\bNo parking\b/i.test(b.facts) && !/\bSweeps\b/i.test(b.facts) && /· no parking\b/.test(b.sched) && /· no parking /.test(b.tip)
-      && !/No sweeping until|Sweeping now/i.test(b.peek + ' ' + b.tip), `a no parking rule reads "no parking" (${b && b.sched})`);
+      && !/No sweeping until|Sweeping now|Sweeping extended/i.test(b.peek + ' ' + b.tip), `a no parking rule reads "no parking" (${b && b.sched})`);
+  }
+
+  // a season the City swept past its posted dates (city.json extended: Chicago through Dec 17, 2026; owner pick 2026-12-14): at noon
+  // on its last day a swept side whose sweeping reads as over says "Sweeping extended to" / "Dec 17" / "watch for posted signs" in
+  // the verdict, "To" in the facts, on the other side's row and in the hover card; at noon the next day, the page's own words again
+  if (city.extended) {
+    // 18:00 UTC: midday on that date in every city CURB maps (UTC-3 to UTC-10), noon in Chicago in December
+    const [Y, M, D] = city.extended.until.split('-').map(Number), noon = (d) => Date.UTC(Y, M - 1, d, 18);
+    const day = new Date(Date.UTC(Y, M - 1, D)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+    const look = async (clock) => {
+      const w = await b.newPage();
+      await w.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await w.setBypassServiceWorker(true);
+      w.on('pageerror', (e) => errors.push('extended: ' + e.message));
+      await w.evaluateOnNewDocument((t) => {
+        try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {}
+        const D = Date, off = t - D.now(); class FD extends D { constructor(...a) { super(...(a.length ? a : [D.now() + off])); } static now() { return D.now() + off; } } window.Date = FD;
+      }, clock);
+      await w.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+      // a block of two swept sides with no no parking rule, at street zoom
+      const q = await w.evaluate(async () => { const bl = (await PLACE.load()).find((x) => x.d.length === 2 && x.d.every((d) => d[2].length && d[2].every((r) => !(r[5] & 32))));
+        const m = PLACE.midpoint(bl.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(bl.c); });
+      await w.waitForFunction((c) => !ovMode && segCache.filter((x) => String(x.group.cnn) === c).length === 2, { timeout: 30000, polling: 250 }, q).catch(() => {});
+      const v = await w.evaluate((c) => { const o = segCache.find((x) => String(x.group.cnn) === c); if (!o) return null;
+        openSheet(o.group, o.side.key); const el = (s) => document.querySelector('#sheetBody ' + s)?.innerText.replace(/\s+/g, ' ').trim() || '';
+        return { kicker: el('.verdict .kicker'), head: el('.verdict .head'), next: el('.verdict .vnext'), facts: el('.facts'), other: el('.sides'), peek: el('.peek'),
+          tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, q);
+      await w.close();
+      return v;
+    };
+    const on = await look(noon(D));
+    check(!!on && /^Sweeping extended to$/i.test(on.kicker) && on.head === day && /^watch for posted signs$/i.test(on.next) && new RegExp(`\\bTo ${day}\\b`, 'i').test(on.facts)
+      && new RegExp(`\\bOther side ${day}\\b`, 'i').test(on.facts) && new RegExp(`Sweeping extended to ${day} · watch for posted signs`, 'i').test(on.other)
+      && new RegExp(`^Sweeping extended to ${day} watch for posted signs`, 'i').test(on.tip),
+      `extended season, noon ${city.extended.until}: the sheet and hover card say it (${on && [on.kicker, on.head, on.next].join(' ')} · ${on && on.facts})`);
+    const after = await look(noon(D + 1));
+    check(!!after && !/Sweeping extended|watch for posted signs/i.test(after.peek + ' ' + after.other + ' ' + after.tip),
+      `extended season, noon the day after: the page's own words again (${after && [after.kicker, after.head].join(' ')})`);
   }
 
   // Buenos Aires (city.json kinds): a side free all day and a side never allowed each open with their own words and color,

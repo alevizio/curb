@@ -53,6 +53,10 @@
  "fineSource": "https://www.chicago.gov/city/en/depts/fin/provdrs/parking_and_redlightcitationadministration/supp_info/ParkingStandingandComplianceViolations.html",
  "agency": "Chicago Department of Streets and Sanitation",
  "scheduleUrl": "https://www.chicago.gov/city/en/depts/streets/provdrs/streets_san/svcs/street_sweeping2026.html",
+ "extended": {
+  "until": "2026-12-17",
+  "source": "https://chicago.suntimes.com/news/2026/11/19/chicago-extends-street-sweeping-to-week-before-christmas-as-leaves-linger-on-city-trees"
+ },
  "sources": [
   {
    "name": "Street Sweeping Zones - 2026 (Streets and Sanitation)",

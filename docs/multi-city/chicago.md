@@ -7,7 +7,10 @@ sweeping rule is a date list rule.
 ## How the rule works
 
 - **Season.** Street sweeping runs from April 1 "through the end of November or later, weather permitting" (the
-  City's 2026 release). The 2026 schedule's last date is November 20.
+  City's 2026 release). The 2026 schedule's last date is November 20. In 2026 the City extended posted sweeping through
+  December 17 in all 50 wards, under temporary signs ([Sun-Times, 2026-11-19](https://chicago.suntimes.com/news/2026/11/19/chicago-extends-street-sweeping-to-week-before-christmas-as-leaves-linger-on-city-trees));
+  the data has no dates for it, so `city.json` `extended` makes the map say "Sweeping extended to Dec 17 · watch for posted
+  signs" on every swept side until then (owner pick 2026-12-14).
 - **When.** Weekdays. The City's Sweeper Tracker page: "On weekdays, from 9am to 2pm, this Sweeper Tracker map will
   show real-time locations of city street sweepers." The bright orange signs carry the hours.
 - **Where.** The city is split into 838 ward sections. Each section is swept on two working days in a row, about

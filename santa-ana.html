@@ -1212,8 +1212,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=8"></script>
 <script>window.CURB_CITY="santa-ana";</script>
-<script src="/lib/city-configs.js?v=2f77f0ae"></script>
-<script src="/lib/city.js?v=ddc6fad5"></script>
+<script src="/lib/city-configs.js?v=31a2e384"></script>
+<script src="/lib/city.js?v=d4ca0d06"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -1616,10 +1616,17 @@ function relPhrase(ns,ban){
 // Never on a winter page: lib/winter-ui.js words those sides. Alerts and the calendar keep the sweep itself.
 // The card's IN and OTHER SIDE facts take a short month where the full one would crowd a 360 px phone ("Sept", "Dec");
 // March to July stay whole (owner, 2026-12-01). The verdict and the lines keep the full name.
+// A season the City swept past its posted dates (city.json `extended`, lib/city.js extendedFor; owner pick 2026-12-14 for
+// Chicago, swept through Dec 17 after its data ended Nov 20): until then, in the city's time, a side whose sweeping reads as
+// over (off season, or no date left) says "Sweeping extended to" / "Dec 17" / "watch for posted signs" in the same places,
+// "TO Dec 17" in the facts. From the next day the page's own words come back by themselves. Never in SF or Boston (no PLACE).
 const SEASON_SHORT={January:'Jan',February:'Feb',August:'Aug',September:'Sept',October:'Oct',November:'Nov',December:'Dec'};
 function seasonFor(rows,ns){
-  const o=!window.WINTER&&ns&&typeof offSeason==='function'?offSeason(rows||[],ns):null;
-  return o&&{month:o.month,short:SEASON_SHORT[o.month]||o.month,next:'next '+o.next,line:'No sweeping until '+o.month+' · next '+o.next};
+  if(window.WINTER)return null;
+  const x=window.PLACE&&PLACE.extendedFor?PLACE.extendedFor(rows||[],ns):null;
+  if(x)return {kicker:'Sweeping extended to',month:x.day,short:x.day,next:'watch for posted signs',fact:'To',sched:'sweeping extended to '+x.day+', watch for posted signs',line:'Sweeping extended to '+x.day+' · watch for posted signs'};
+  const o=ns&&typeof offSeason==='function'?offSeason(rows||[],ns):null;
+  return o&&{kicker:'No sweeping until',month:o.month,short:SEASON_SHORT[o.month]||o.month,next:'next '+o.next,fact:'In',sched:'no sweeping until '+o.month,line:'No sweeping until '+o.month+' · next '+o.next};
 }
 // A no parking rule that is not a sweep (flag 32: Chicago's winter overnight ban; Toronto's North York ban, which
 // lib/winter-ui.js words on its winter page): the sheet and the hover card say "no parking" where they would say sweeping.
@@ -2124,7 +2131,7 @@ function previewHtml(group, side){
   const ns=side.ns, now=new Date(), so=seasonFor(side.rows,ns);
   const r=side.row||side.rows[0];  // the rule that produced ns — rows[0] can be a different weekday
   const ban=isBanRow(r);
-  const head=!ns?'Posted sign':(now>=ns.start&&now<ns.end)?(ban?'No parking until '+fmtHour(ns.toH):'Sweeping now'):so?'No sweeping until '+so.month:sweepWords(ns,now).head;
+  const head=so?so.kicker+' '+so.month:!ns?'Posted sign':(now>=ns.start&&now<ns.end)?(ban?'No parking until '+fmtHour(ns.toH):'Sweeping now'):sweepWords(ns,now).head;
   const rp=relPhrase(ns,ban);
   const day=dayTag(r);
   const rpp=nearestRpp(side.mid);
@@ -2212,8 +2219,8 @@ function openSheet(group, activeKey){
   if(!ns){kicker='Schedule';head='Posted sign';}
   else if(now>=ns.start&&now<ns.end){if(_ban){kicker='No parking';head='Until '+fmtHour(ns.toH);}else{kicker='Restricted';head='Sweeping now';}}
   else{head=sweepWords(ns,now).head;}  // "Tue 9AM", or "Mon night" for a sweep starting before 6 AM
-  // past its season's break: "No sweeping until" / "April" / "next Mon 4/5"
-  const _season=seasonFor(active.rows,ns); if(_season){kicker='No sweeping until';head=_season.month;}
+  // past its season's break: "No sweeping until" / "April" / "next Mon 4/5" (while the City extends it: "Sweeping extended to" / "Dec 17")
+  const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
   if(_kind==='paid'){const pn=paidNext(active.rows[0]);
     if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}}
@@ -2283,7 +2290,7 @@ function openSheet(group, activeKey){
   // a ban on all seven days: "every night" (Chicago 3 to 7 AM), "every day" when it starts in the day (Mar del Plata 7 AM to midnight)
   const _banRows=active.rows.filter(r=>isBanRow(r)&&!r.dates);
   const _banWords=!_ban?'':'no parking'+(!_ar.dates&&new Set(_banRows.map(r=>normDay(r.weekday))).size===7?(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night'):'')+(_banSeason?', '+_banSeason:'');
-  const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · no sweeping until '+_season.month:_arp.rel?' · '+_arp.rel:''}</div>`:'';
+  const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · '+_season.sched:_arp.rel?' · '+_arp.rel:''}</div>`:'';
   // The "park after the sweeper passes" rule — most useful when a sweep is active now or imminent (within 24h).
   const _soon=ns&&((now>=ns.start&&now<ns.end)||(ns.start-now)<864e5);
   // City holiday heads-up (lib/sweep-core.js holidayNote): regular sweeps stop on every holiday, and a side with a
@@ -2313,15 +2320,16 @@ function openSheet(group, activeKey){
   if(ns){
     _facts.push([_ban?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
     if(_sweeping){const m=Math.max(1,Math.round((ns.end-now)/6e4));_facts.push(['Ends in',m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':''),'red']);}
-    else if(_season)_facts.push(['In',_season.short,_arp.cls]);
+    else if(_season)_facts.push([_season.fact,_season.short,_arp.cls]);
     else if(_arp.rel)_facts.push([/^in /.test(_arp.rel)?'In':'When',_arp.rel.replace(/^in /,''),_arp.cls]);
   }
+  else if(_season)_facts.push([_season.fact,_season.short,_arp.cls]);  // no date left, a season the City extended: "TO Dec 17"
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
   // city.json paidFacts when the hours change with the season (Mar del Plata), else the side's own rules
   else if(_kind==='paid'){_facts.push(...((_cfg&&_cfg.paidFacts)||paidHours(active.rows[0])).map(([l,v])=>[l,v,'']));}
   else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);
-  const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0];
+  const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
   const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
   if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
@@ -3563,8 +3571,8 @@ function updateCarPill(){
   if(!on||!ns){pill.hidden=true;return;}
   const sw=now>=ns.start&&now<ns.end, rp=relPhrase(ns), own=!CAR.link, by=sweepWords(ns,now).head, so=seasonFor(CARINFO.rows,ns);
   const h=hillFor(CARINFO.cnn,CARINFO.lr);
-  pill.setAttribute('aria-label',(own?'Your car':'The car')+': '+(sw?'sweeping now':so?'no sweeping until '+so.month+', '+so.next:'move by '+by+', '+rp.rel)+(h?'. '+h.strip.replace(/\u00a0/g,' '):'')+'. Open its side');
-  pill.innerHTML=`<span class="cp-main">${carTop(0,carStyle())}<span class="cp-k">${own?'Your car':'The car'}</span><span class="cp-t${so?' sn':''}">${sw?'Sweeping now':so?'No sweeping until '+so.month:'Move by '+by}</span><span class="cp-c ${rp.cls}">${sw?'now':so?so.next:rp.rel.replace(/^in /,'')}</span></span>`
+  pill.setAttribute('aria-label',(own?'Your car':'The car')+': '+(sw?'sweeping now':so?so.kicker.toLowerCase()+' '+so.month+', '+so.next:'move by '+by+', '+rp.rel)+(h?'. '+h.strip.replace(/\u00a0/g,' '):'')+'. Open its side');
+  pill.innerHTML=`<span class="cp-main">${carTop(0,carStyle())}<span class="cp-k">${own?'Your car':'The car'}</span><span class="cp-t${so?' sn':''}">${sw?'Sweeping now':so?so.kicker+' '+so.month:'Move by '+by}</span><span class="cp-c ${rp.cls}">${sw?'now':so?so.next:rp.rel.replace(/^in /,'')}</span></span>`
     +(h?`<span class="cp-hill">${hillPic(h)}<span>${h.strip}</span></span>`:'');
   pill.hidden=false;
 }

@@ -597,6 +597,11 @@ export async function main() {
     fine: '$60', tow: 'sometimes', fineSource: 'https://www.chicago.gov/city/en/depts/fin/provdrs/parking_and_redlightcitationadministration/supp_info/ParkingStandingandComplianceViolations.html',
     agency: 'Chicago Department of Streets and Sanitation',
     scheduleUrl: 'https://www.chicago.gov/city/en/depts/streets/provdrs/streets_san/svcs/street_sweeping2026.html',
+    // The City swept past its posted dates: through December 17, 2026, in all 50 wards, under temporary signs (owner pick
+    // 2026-12-14, "Swap the verdict"). Until then a side whose sweeping reads as over says "Sweeping extended to Dec 17 ·
+    // watch for posted signs" (lib/city.js extendedFor, index.html seasonFor); from December 18 the page's words come back
+    // by themselves. Drop it with the 2027 build.
+    extended: { until: '2026-12-17', source: 'https://chicago.suntimes.com/news/2026/11/19/chicago-extends-street-sweeping-to-week-before-christmas-as-leaves-linger-on-city-trees' },
     sources,
     words: {
       rule: 'Residential streets are swept ward section by ward section on two weekdays a month, April to November, between 9 AM and 2 PM; bright orange signs go up two days before.',

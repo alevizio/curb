@@ -143,6 +143,15 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   (Chicago's winter ban sides from April). The IN and OTHER SIDE facts take a short month for the long ones ("Sept", "Oct",
   "Nov", "Dec", "Jan", "Feb", "Aug"; March to July whole: index.html SEASON_SHORT, French "sept.", "déc."); the verdict and
   the lines keep the full name.
+  A season the City sweeps past its posted dates (owner pick 2026-12-14, "Swap the verdict": Chicago swept all 50 wards through
+  Dec 17, 2026, under temporary signs, after its data ended Nov 20): city.json `extended: { until, source }` (written by the city's
+  build, carried by configs.mjs, read by lib/city.js `extendedFor`). Through `until`, in the city's time, a side whose sweeping
+  reads as over, off season or with no date left (a Chicago side reads "Posted sign" once its last 2026 date has passed), says "Sweeping extended to" /
+  "Dec 17" / "watch for posted signs" in the verdict, "TO Dec 17" and "OTHER SIDE Dec 17" in the facts, and "Sweeping extended
+  to Dec 17 · watch for posted signs" on the other side's row and the hover card (an off-season side, which has a next sweep, also
+  on its schedule line, "· sweeping extended to Dec 17, watch for posted signs", and the car pill); the next day the page's own
+  words come back by themselves (no redeploy). A side whose next restriction is a no parking rule keeps its words; alerts are
+  unchanged. Drop it from the city's build after.
 - Temporary no-parking signs (owner pick 2026-12-01, Option A of the 30-Nov research, `lib/tow.js`, `towHtml` / `loadTow` in index.html): one
   line on SF's sheet under the block name, above the facts, when a permit is active on the block or starts within 3 days (SF time; signs
   go up 72 hours ahead). Amber with a warning sign for a posting with hours ("Temporary no parking · Wed Dec 2, 7 PM to 4 AM · east side",

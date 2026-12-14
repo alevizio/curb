@@ -11,7 +11,8 @@ import { fileURLToPath } from 'node:url';
 import { PUBLIC, BOSTON, IN_PROGRESS } from './public.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
-const KEEP = ['id', 'name', 'region', 'tz', 'center', 'zoom', 'bounds', 'holidays', 'holidayRule', 'cityHolidays', 'fine', 'tow', 'towSide', 'winter', 'kinds', 'paidNote', 'paidFacts'];   // kinds: Buenos Aires's free and never sides (lib/city.js)
+// extended: a season the City swept past its posted dates (Chicago to Dec 17, 2026), read by lib/city.js extendedFor
+const KEEP = ['id', 'name', 'region', 'tz', 'center', 'zoom', 'bounds', 'holidays', 'holidayRule', 'cityHolidays', 'fine', 'tow', 'towSide', 'winter', 'kinds', 'paidNote', 'paidFacts', 'extended'];   // kinds: Buenos Aires's free and never sides (lib/city.js)
 const ids = fs.readdirSync(ROOT + 'data', { withFileTypes: true })
   .filter((d) => d.isDirectory() && d.name !== 'boston' && fs.existsSync(`${ROOT}data/${d.name}/city.json`) && fs.existsSync(`${ROOT}data/${d.name}/segments.json`))
   .map((d) => d.name).sort();
