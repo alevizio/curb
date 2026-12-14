@@ -2,8 +2,10 @@
 
 Built 2026-12-14 by [city-build.md](city-build.md), on the model of Rochester's streets ([rochester-mn.md](rochester-mn.md)). Build:
 `node scripts/cities/duluth.mjs [--refresh]` (inputs cached in `private/cache/duluth/`), tests: `npx vitest run scripts/cities/duluth.test.mjs`.
-Output: `data/duluth/segments.json` (1.3 MB, 0.16 MB gzipped), `city.json`, `report.json`. A LOCAL PREVIEW: not in
-`scripts/cities/public.mjs`, nothing pushed.
+Output: `data/duluth/segments.json` (0.9 MB, 0.15 MB gzipped), `city.json`, `report.json`, and `winter.json` (the switch, written
+once: on). **Public since 2026-12-14** (`scripts/cities/public.mjs`; the owner: "as soon as we can build a city we build it and
+publish it"), with the weekly view the owner picked that day: see "Published" at the end. What follows to "## Size" is the
+research as written the day of the build, when the page counted a closed side a day at a time.
 
 ## Short version
 
@@ -172,13 +174,13 @@ miscount; the weekly mode above words its own times.
 
 ## Size
 
-`segments.json` is 1.3 MB (0.16 MB gzipped) for 2,985 blocks: every rule names one of six lists stored once (`oddWeek` and
-`evenWeek` 156 dates each, `oddWeekEve` 26, `oddWeekEnd` 27, `evenWeekEve` 26, `evenWeekEnd` 26). The basemap,
-`basemap/cities/duluth.pmtiles`, is 2.4 MB (Protomaps build 20261213, z0 to 13, cut by hand to -92.31, 46.64, -91.91, 46.89).
+`segments.json` is 0.9 MB (0.15 MB gzipped) for 2,985 blocks: every rule names one of two lists stored once, the switches (`odd`
+26 Sundays, `even` 26). It was 1.3 MB with the six day-at-a-time lists. The basemap, `basemap/cities/duluth.pmtiles`, is 2.4 MB
+(Protomaps build 20261213, z0 to 13, cut by hand to -92.31, 46.64, -91.91, 46.89).
 
 ## Gaps
 
-1. The page's words and alerts for a week-long closure (above; shared code).
+1. The page's words and alerts for a week-long closure (above; shared code): the weekly mode, built and published 2026-12-14.
 2. The 2,053 blocks the City's map leaves blank are not on the map, though the code covers every street not signed otherwise.
    Where a whole view has none, the page says "No alternate side parking rule here".
 3. 222 blocks with no house numbers in TIGER and no houses; 3 the City's addresses contradict; 4 mixed.
@@ -202,3 +204,49 @@ miscount; the weekly mode above words its own times.
 6. Could the street map (or its AlternateSideParking field) be published under an open license, for a free public map with
    credit?
 7. Could parking citations (date, time, block, violation) be published, for "when tickets usually land"?
+
+## Published (14 December 2026)
+
+- **The weekly view** (owner pick "Weekly view", 14 Dec): the weekly mode of the winter view, proposed above, built in shared code
+  (lib/city.js `weekAt` and `weekSide`, lib/winter-ui.js's weekly branch, lib/notify-core.js `weeklyPlan`; CLAUDE.md has the
+  mode). city.json `winter.weekly` = { from: 16, to: 20, alert: 15, odd, even }: the changeover, the alert's hour and the switches,
+  the Sundays an ODD or EVEN week begins on, from `CALENDAR`. Each side has one rule, `[-1, 20, 24, 0, 0, 7, "even"]` on the odd
+  side (flags 1 holidays too, 2 towable, 4 side-switching), naming the weeks it is closed; its window is each closing's first
+  evening, where its alert and calendar arm. `winter.json` is on from November 1, 2026 and stays on.
+- **The data** is the 14 Dec build, rebuilt from its cached inputs: the same 2,985 blocks and 5,953 sides, the rules on two lists
+  instead of six, and the license notes. OpenStreetMap's houses decide 2 published blocks' odd side and confirm 699 more, so
+  the parity data derives in part from an ODbL database, as in Rochester: city.json credits "© OpenStreetMap contributors"
+  (`credit` and the OpenStreetMap entry of `sources`), and segments.json `_meta.license` and report.json `parity.license` offer
+  that parity data under the ODbL 1.0. TIGER/Line is not copyrighted; the Census Bureau's credit is in the same line.
+- **The page**, read on a fake clock (E 5th St, N 16th to N 17th Ave E: the northwest curb has the odd numbers):
+  - Wed Dec 16, 10 AM (the EVEN week of Dec 14 to 20): the plate "Duluth · Alternate side / This week: park on the even side /
+    Switch Sun Dec 20, 4 to 8 PM"; the odd side red, "No parking until Sun 4 PM", the facts "This week Even side · Switch in 4
+    days · Fine $36 · Other side Open", the schedule line "no parking Sun Dec 13, 8 PM to Sun Dec 20, 4 PM"; the even side green,
+    "Park until Sun 8 PM". The legend's green reads "Park here this week".
+  - Sun Dec 20, 3:59 PM: "No parking until 4 PM today" and "Park until 8 PM tonight". From 4 PM to 7:59 PM, the changeover: the
+    plate "Duluth · Changeover / Either side until 8 PM / From 8 PM: park on the odd side"; the even side amber, "Move by 8 PM
+    tonight"; the odd side green, "Park until next Sun 8 PM". From 8 PM: "This week: park on the odd side / Switch Sun Dec 27",
+    the even side red, "No parking until next Sun 4 PM". Monday reads like any weekday.
+  - Sun Mar 14, 2027, the day the clocks spring forward: the changeover's 4 and 8 PM are CDT (that closing lasts 163 hours).
+  - The calendar's end: the last week ends at 4 PM Sun Oct 31, 2027; its changeover says "Duluth hasn't posted the next week",
+    and from 8 PM the plate says "No weeks listed" and the sides wait, dashed. The build test fails from October 1, 2027: type
+    the City's next calendar into `CALENDAR` before then.
+  - The citywide view draws quiet lines (one side of every block is always closed: the plate names it). The hover card, the car
+    pill, the alerts panel, the calendar and the Share texts say the same.
+- **Alerts** (lib/notify-core.js `weeklyPlan`): one push a week for a watched side, on the Sunday it closes, from 3 PM until five
+  minutes before the 8 PM switch: "Switch to the odd side by 8 PM tonight" / "E 5th St, even side: no parking from 8 PM tonight to
+  Sun Dec 27, 4 PM.", at every level and voice. None on the other days, none the weeks the side stays closed or opens, none while
+  the switch is off. Held by tests (every 15 minutes over three weeks, the Sundays the clocks change), and Duluth is the one city in
+  `WEEKLY`, the reviewed list in lib/notify-core.test.mjs. English only (the page is).
+- **The May 31, 2027 row** ("24th-31st: ODD", Monday to Monday) is still read by the code's Sunday switch: the EVEN week begins at
+  8 PM Sun May 30, so Memorial Day is EVEN. Question 1 above stays open.
+- **Street pages** (/duluth/n, every street in five parts, no neighborhoods): each side reads "No parking in EVEN weeks (Sunday 8 PM
+  to the next Sunday 4 PM)", and the page says how the City's calendar names the weeks. /duluth/about words the rule for a week.
+- **The page check**: `node scripts/check-city.mjs duluth <site>` passes, with its weekly checks (a Wednesday and the Sunday
+  changeover).
+- Committed with the public map: `data/duluth/`, `basemap/cities/duluth.pmtiles` and its line in `basemap/cities/index.json`, the
+  generated pages and files (`duluth.html`, `duluth/about.html`, `duluth/n/`, `manifest-duluth.json`, `og-duluth.png`,
+  `lib/city-configs.js`, `vercel.json`, the sitemaps, `llms.txt`), and /about and the README by hand (44 cities, Duluth under
+  Minnesota).
+- Still open, for a later email to the City: questions 1 to 7 above (May 31, the blank streets, permit areas, towing, a feed for
+  the calendar and snow emergencies, the street map's license, citations).
