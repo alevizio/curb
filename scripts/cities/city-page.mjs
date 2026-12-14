@@ -454,6 +454,10 @@ if(CAN_HOVER){
   // not a sweep: the sheet's facts, its verdict during a window and its other side say "no parking", like flag 32
   if (winter && c.winter.nightly) edits.push(['per night: no parking words', 'const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;',
     'const isBanRow=r=>!!r&&((Number(r.flags)&32)!==0||(Number(r.flags)&4)!==0);']);
+  // a side-switching rule (Madison, Milwaukee, Grand Rapids) is no sweep either: the sheet's first fact says "No parking", the
+  // word lib/winter-ui.js gives the rest of its sheet
+  if (winter && !c.winter.declared) edits.push(['side-switching: the no parking fact', "_facts.push([_ban?'No parking':'Sweeps',",
+    "_facts.push([_ban||PLACE.isWinterRule(active.row)?'No parking':'Sweeps',"]);
   if (snow) edits.push(
     ['snow: the card\'s line', '${towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}',
       '${(window.SNOW&&SNOW.line(group,active))||towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}'],

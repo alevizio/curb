@@ -2324,7 +2324,7 @@ function openSheet(group, activeKey){
 
   const _facts=[], _sweeping=!!ns&&now>=ns.start&&now<ns.end;
   if(ns){
-    _facts.push([_ban?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
+    _facts.push([_ban||PLACE.isWinterRule(active.row)?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
     if(_sweeping){const m=Math.max(1,Math.round((ns.end-now)/6e4));_facts.push(['Ends in',m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':''),'red']);}
     else if(_season)_facts.push([_season.fact,_season.short,_arp.cls]);
     else if(_arp.rel)_facts.push([/^in /.test(_arp.rel)?'In':'When',_arp.rel.replace(/^in /,''),_arp.cls]);
