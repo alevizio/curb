@@ -361,6 +361,8 @@ export function cityJson({ bounds, fetched }) {
       rule: 'Most central Austin curbs are paid at a pay station or in the Park ATX app, downtown until midnight Wednesday to Saturday; on residential permit streets only cars with the area\'s permit may park in the posted hours.',
       afterpass: 'No parking here includes residents\' permit hours and loading, valet and accessible spaces: a car with the area\'s permit may stay. A no parking ticket is $50, $35 if paid early.',
       dataNotes: 'The curbs come from the City\'s Parking Zones map, which covers downtown, the University area, East Austin, South Congress and the residential permit areas; each zone was put on the side of the City\'s street centerline it lies on, and a side shows the rule of most of its curb, hour by hour. Sides with time limits, and permit areas that are paid by day, are left out. A street the map leaves blank is not in the data, not free: the posted sign always wins.',
+      // the page's default speaks of nights a side closes (the winter cities): here alerts come before no parking hours
+      alerts: 'Alerts and calendar reminders run on Austin time and come before a side\'s no parking hours start (residents\' permits, loading, no parking); paid and free sides have none.',
     },
     og: { h1: 'Know where to<br>park in Austin', sub: 'Austin parking rules, block by block: the paid, permit and no parking curbs of central Austin, with alerts.',
       from: 'from Austin open data', no: 'PAID PARKING', days: 'MON TO SAT', time: '8 <small>A.M.</small> <span class="to">to</span> 6 <small>P.M.</small>',
