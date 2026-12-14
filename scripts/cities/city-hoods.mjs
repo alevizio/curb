@@ -120,7 +120,7 @@ export function sideText(rules, ctx) {
     let t = `${wk && one ? `${wk} ${DAY[g.dows[0]]}` : daysText(g.dows)} ${hours(g.from, g.to)}${wk && !one ? `, ${wk} weeks` : ''}`;
     const season = g.months ? seasonText(monthsOf(g.months)) : null;
     if (season) t += `, ${season}`;
-    if (g.flags & 32) t = `No parking ${t.charAt(0).toLowerCase()}${t.slice(1)}`;
+    if (g.flags & 32) t = `No parking ${t.replace(/^Every day/, 'every day')}`;
     out.push(t + marks(g.flags));
   }
   for (const g of dated.values()) {
@@ -156,8 +156,13 @@ function sideWords(rules, ctx) {
   const key = rules.map((r) => [...r.slice(0, 6), Array.isArray(r[6]) ? (r[6].length > LISTED ? listId(r[6]) : r[6].join(',')) : ''].join('|')).join(';');
   return ctx.cache.get(key) ?? ctx.cache.set(key, sideText(rules, ctx)).get(key);
 }
+// a side of a city of kinds of curb (city.json `kinds`), as its map says it (lib/city.js, index.html KIND): free all day, never
+// open, or paid in its hours; a side with no parking hours reads as any other
+const KIND_WORDS = { free: 'Free all day', never: 'No parking, any time', nostop: 'No parking or stopping, any time' };
+export const kindWords = (kind, rules, ctx) => KIND_WORDS[kind] || (kind === 'paid' ? `Paid ${sideWords(rules, ctx).replace(/^Every day/, 'every day')}` : sideWords(rules, ctx));
 function blockItem(b, ctx, withHood) {
-  const texts = b.d.map(([, label, rules]) => [label, sideWords(rules, ctx)]).filter(([, t]) => t);
+  const kinds = ctx.place && new Map(ctx.place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));
+  const texts = b.d.map(([lr, label, rules]) => [label, kinds ? kindWords(kinds.get(lr), rules, ctx) : sideWords(rules, ctx)]).filter(([, t]) => t);
   const same = texts.length === 2 && texts[0][1] === texts[1][1];
   const sides = same ? [['Both sides', texts[0][1]]] : texts.map(([label, t]) => [sideName(label), t]);
   const small = [numsOf(b), withHood && b.hood].filter(Boolean).join(' · ');
@@ -308,9 +313,13 @@ export function buildCity(id) {
   // declared: the city's window (winter.start/end), so a declared rule with its own hours (Calgary's 9 PM to 6 AM night
   // routes) says them, and one in the city's window (Toronto, Winnipeg) reads as before
   const ctx = { cache: new Map(), evening: !!(c.winter && c.winter.night === 'evening'), declared: c.winter && c.winter.declared ? [c.winter.start, c.winter.end] : null,
-    markTow: flags.some((f) => f & 2) && flags.some((f) => !(f & 2)), markHol: flags.some((f) => f & 1) && flags.some((f) => !(f & 1)) };
+    markTow: flags.some((f) => f & 2) && flags.some((f) => !(f & 2)), markHol: flags.some((f) => f & 1) && flags.some((f) => !(f & 1)),
+    place: c.kinds ? makeCity(c) : null };   // a city of kinds of curb: each side's kind, as its map reads it
   const city = { id, name, data: portalOf(c), hoods: hoods.length > 0 }, image = `https://curb.guide/og-${id}.png?v=1`, home = `/${id}`, index = `/${id}/n`;
   const ticket = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : '';
+  // a city of kinds of curb has free sides too: its blocks are on the map, each side with its rule and hours (Austin's
+  // "parking rules" made "have a parking rules rule")
+  const has = c.kinds ? 'are on the map' : `have a ${esc(term)} rule`, sideHours = c.kinds ? 'rule and hours' : 'days and hours';
   const areas = hoods.length ? [...hoods, ...(rest.length ? [{ kind: 'other', name: 'Other streets', slug: 'other-streets', blocks: rest, small }] : [])]
     : [{ kind: 'every', name: 'Every street', slug: '', blocks: all }];
   const near = nearbyOf(hoods);
@@ -318,7 +327,7 @@ export function buildCity(id) {
   const howBox = `<div class="how">
       ${c.words && c.words.rule ? `<p>${esc(c.words.rule)}</p>` : ''}
       ${c.words && c.words.afterpass ? `<p>${esc(c.words.afterpass)}</p>` : ''}
-      <p><a href="${home}/about">How ${esc(term)} works in ${esc(name)}</a>, with its holidays and every source.</p>
+      <p><a href="${home}/about">How ${esc(c.kinds ? 'parking' : term)} works in ${esc(name)}</a>, with its holidays and every source.</p>
     </div>`;
   const sourceNote = `<p class="note">Schedules from ${esc((c.words && c.words.source) || `${name}'s open data`)}, as CURB's map has them (built ${esc(day(generated))}).`
     + (src ? ` Neighborhoods: <a href="${esc(src.page || src.url || `${home}/about#data`)}" rel="noopener">${esc(src.name)}</a>, license: ${esc(src.license || 'not stated')}${bounds ? '; each block goes to the one holding the middle of its line (on a boundary street, either side)' : ''}.` : '')
@@ -372,8 +381,8 @@ export function buildCity(id) {
       [every ? `${name} ${term}, every street` : area.name, parts[0].path], ...(p > 0 ? [[`${areaCrumb}, streets ${range}`, path]] : [])]);
 
     const sub = other
-      ? `These blocks have a ${esc(term)} rule but no neighborhood page${area.small.length ? `: the data places them in no neighborhood, or in one with fewer than ${MIN_BLOCKS} of them (${esc(andList(area.small))})` : ': the data places them in no neighborhood'}. Every one is below, street by street.`
-      : `${plural(blocks.length, 'block')} on ${plural(nStreets, 'street')}${range ? ` (streets ${esc(range)})` : ''} in ${esc(place)} have a ${esc(term)} rule. Every one is below, street by street: the cross streets, then each side's days and hours.`;
+      ? `These blocks ${has} but ${c.kinds ? 'have ' : ''}no neighborhood page${area.small.length ? `: the data places them in no neighborhood, or in one with fewer than ${MIN_BLOCKS} of them (${esc(andList(area.small))})` : ': the data places them in no neighborhood'}. Every one is below, street by street.`
+      : `${plural(blocks.length, 'block')} on ${plural(nStreets, 'street')}${range ? ` (streets ${esc(range)})` : ''} in ${esc(place)} ${has}. Every one is below, street by street: the cross streets, then each side's ${sideHours}.`;
     const partsNav = split ? `<nav class="pills" aria-label="Streets by first letter">${parts.map((q, i) => `<a href="${q.path}"${i === p ? ' aria-current="page"' : ''}>Streets ${esc(q.from === q.to ? q.from : `${q.from} to ${q.to}`)}</a>`).join('')}</nav>` : '';
     const inits = [];
     const list = part.streets.map((st) => {
@@ -399,7 +408,7 @@ export function buildCity(id) {
 
   <section class="wrap">
     <div class="stats">
-      <div class="stat"><b>${num(blocks.length)}</b><span>blocks with a rule</span></div>
+      <div class="stat"><b>${num(blocks.length)}</b><span>blocks ${c.kinds ? 'on the map' : 'with a rule'}</span></div>
       <div class="stat"><b>${num(nStreets)}</b><span>streets</span></div>
       <div class="stat"><b>${num(nSides)}</b><span>curb sides</span></div>
       <div class="stat"><b>${esc(c.fine || 'A ticket')}</b><span>${c.fine ? 'a ticket' : 'amount not published'}${c.tow === 'yes' ? ', and a tow' : c.tow === 'sometimes' ? ', sometimes a tow' : ', no tow'}</span></div>
@@ -503,7 +512,7 @@ ${nearby.length ? `
     <div>
       ${crumbs([['Cities', '/cities'], [name, `${home}/about`], ['Neighborhoods', null]])}
       <h1 class="rise d1" style="margin-top:12px">${esc(name)} ${esc(term)} by neighborhood<span class="dot">.</span></h1>
-      <p class="sub rise d2" style="max-width:42em">${num(nBlocks)} blocks in ${esc(name)} have a ${esc(term)} rule. Pick a neighborhood for every street in it, block by block, with each side's days and hours. ${esc(ticket)}</p>
+      <p class="sub rise d2" style="max-width:42em">${num(nBlocks)} blocks in ${esc(name)} ${has}. Pick a neighborhood for every street in it, block by block, with each side's ${sideHours}. ${esc(ticket)}</p>
       <div class="ctas rise d3">
         <a class="btn" href="${home}">Open the map →</a>
         <a class="btn ghost" href="${home}/about">How it works</a>

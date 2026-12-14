@@ -173,7 +173,7 @@ function cityPage(id) {
       `<div class="im-sec" role="presentation">${esc(name)}</div>` + (pub ? `
         <a class="im-item" href="/${id}/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-          <span class="im-tx"><b>Rules &amp; holidays</b><small>How ${esc(seo.term)} works in ${esc(name)}</small></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How ${esc(c.kinds ? 'parking' : seo.term)} works in ${esc(name)}</small></span>
         </a>` : '') + (hoods.length ? `
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
@@ -361,6 +361,8 @@ function freqLabel(weeks){`],
       'async function carRows(cnn){\n  return (await PLACE.load()).filter(b=>String(b.c)===String(cnn)).flatMap(PLACE.rowsOf);\n}\n'],
     ['the little car: the city\'s ids', "if(!/^(1|[a-k])$/.test(v||'')||!b||!/^\\d{1,12}$/.test(b))return;", "if(!/^(1|[a-k])$/.test(v||'')||!b||!/^[A-Za-z0-9_.:-]{1,40}$/.test(b))return;"],
     ['outside the city', "'No street-sweeping data here. CURB covers San Francisco.'", js(empty)],
+    // a kinds city has no swept curbs, and its blank curb near a drawn one is just as unknown
+    ...(c.kinds ? [['no drawn curb near', "'No swept curb within 80 m. Tap your block on the map.'", js('No curb on the map within 80 m. Blank doesn\'t mean free: the posted sign wins.')]] : []),
     ['the city is the city', 'L.latLngBounds([[37.685,-122.56],[37.84,-122.34]])', 'L.latLngBounds(PLACE.BOUNDS)'],
     ['outside words', "You're outside San Francisco, and this map only covers San Francisco.", `You're outside ${name}, and this ${mapWord} only covers ${name}.`],
     ['one tap opens a block', "map.on('click',e=>{ userPicked(); if(ovMode){map.flyTo(e.latlng,17,{duration:.6});return;} placeYou(e.latlng.lat,e.latlng.lng,false);});",

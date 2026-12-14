@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PUBLIC } from './public.mjs';
-import { buildCity, sideText, MAX_BYTES, GENERATOR } from './city-hoods.mjs';
+import { buildCity, sideText, kindWords, MAX_BYTES, GENERATOR } from './city-hoods.mjs';
 import { cityDataDate } from '../lastmod.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -136,5 +136,17 @@ describe('a rule in plain words', () => {
     expect(sideText([[-1, 2, 7, 0, 0, 15, days]], { ...ctx, declared: [2, 7] })).toBe('No parking while a snowstorm is declared (snow route, both sides), Nov 1, 2026 to Apr 30, 2027');
     expect(sideText([[0, 3, 7, 31, 2055, 3]], { ...ctx, markTow: true, markHol: true })).toBe('Sun 3 to 7 AM, December to March, also on holidays, tow-away');
     expect(sideText([[0, 3, 7, 31, 2055, 3]], ctx)).toBe('Sun 3 to 7 AM, December to March');
+  });
+  it('keeps a weekday\'s capital after "No parking" (Austin\'s permit hours): only "Every day" is lowered', () => {
+    expect(sideText([1, 2, 3, 4, 5].map((d) => [d, 8, 16, 31, 0, 33]), ctx)).toBe('No parking Mon to Fri 8 AM to 4 PM');
+    expect(sideText([[0, 10, 24, 31, 0, 33]], ctx)).toBe('No parking Sun 10 AM to 12 AM');
+  });
+  it('says a side of a city of kinds of curb as its map does: free all day, never, or paid in its hours', () => {
+    const week = (from, to, flags) => [0, 1, 2, 3, 4, 5, 6].map((d) => [d, from, to, 31, 0, flags]);
+    expect(kindWords('free', [], ctx)).toBe('Free all day');
+    expect(kindWords('never', week(0, 24, 33), ctx)).toBe('No parking, any time');
+    expect(kindWords('paid', [[1, 8, 18, 31, 0, 128], [2, 8, 18, 31, 0, 128], [6, 11, 24, 31, 0, 128]], ctx)).toBe('Paid Mon and Tue 8 AM to 6 PM; Sat 11 AM to 12 AM');
+    expect(kindWords('paid', week(8, 24, 128), ctx)).toBe('Paid every day 8 AM to 12 AM');
+    expect(kindWords(undefined, [[1, 17, 8, 31, 0, 33]], ctx)).toBe('No parking Mon 5 PM to 8 AM');   // no parking hours read as any rule
   });
 });
