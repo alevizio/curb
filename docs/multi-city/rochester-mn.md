@@ -3,8 +3,9 @@
 Built 2026-12-14 by [city-build.md](city-build.md), on the model of Grand Rapids's odd/even rule ([grand-rapids.md](grand-rapids.md))
 and Madison's winter view ([madison.md](madison.md)). Build: `node scripts/cities/rochester-mn.mjs [--refresh]` (inputs cached in
 `private/cache/rochester-mn/`), tests: `npx vitest run scripts/cities/rochester-mn.test.mjs`. Output: `data/rochester-mn/segments.json`
-(1.6 MB, 0.3 MB gzipped), `city.json`, `report.json`, and `winter.json` (the switch, written once: on). A LOCAL PREVIEW: not in
-`scripts/cities/public.mjs`, nothing pushed. The id is `rochester-mn` (Rochester, New York is another city).
+(1.6 MB, 0.3 MB gzipped), `city.json`, `report.json`, and `winter.json` (the switch, written once: on). **Public since 2026-12-14**
+(`scripts/cities/public.mjs`; the owner: "as soon as we can build a city we build it and publish it"): see "Published" at the end.
+The id is `rochester-mn` (Rochester, New York is another city).
 
 ## Short version
 
@@ -19,10 +20,11 @@ and Madison's winter view ([madison.md](madison.md)). Build: `node scripts/citie
 - **The winter view, always on in its season** (as Grand Rapids): the plate names the side for the date, the side closed is red
   and the open one green. `winter.json` is on from 2026-11-01; flip it to `paused` when the City ends enforcement early (it did
   on March 5, 2024 and March 11, 2025).
-- **Not ready to publish yet**: from 6 AM to 3 PM the shared winter view words the next closing one night late ("Park until
-  2 AM tomorrow night" when it is 2 AM tonight). Grand Rapids, public since 2026-11-30, says the same today. The fix is in
-  shared code (below, "The rule on the page"). Also unverified: whether April 1 is in the season (the City's site banner says
-  March 31) and the fine (the fee schedule has no seasonal parking line).
+- **Was not ready on the day it was built**: from 6 AM to 3 PM the shared winter view worded the next closing one night late
+  ("Park until 2 AM tomorrow night" when it is 2 AM tonight), Grand Rapids's public page too. Fixed in main the same day
+  (lib/winter-ui.js, "a window that runs into the day words its next closing as tonight's"), before it went public. Still
+  unverified: whether April 1 is in the season (the City's site banner says March 31) and the fine (the fee schedule has no
+  seasonal parking line).
 
 ## How the rule works
 
@@ -88,7 +90,7 @@ What that means for the data:
 |---|---|---|
 | Streets and house number ranges | **TIGER/Line Shapefiles 2026**, Olmsted County (27109): EDGES and ADDRFEAT (U.S. Census Bureau) | 23,330 edges (19,141 roads), 12,440 address ranges. A block is one TIGER edge; its TLID is `c`. License: "not copyrighted ... free to use in a product or publication, however acknowledgement must be given to the U.S. Census Bureau" (the files' use constraints), so city.json carries a credit line |
 | City limits | **TIGER/Line 2026 places**, Minnesota: Rochester city (GEOID 2754880) | 17 rings |
-| Odd and even sides, where TIGER has none or disagrees | **OpenStreetMap** address points (Overpass API, 2026-12-14) | 8,138 points with a street and number; ODbL, credited in city.json. Only the side decision is kept, never an address |
+| Odd and even sides, where TIGER has none or disagrees | **OpenStreetMap** address points (Overpass API, 2026-12-14) | 8,138 points with a street and number; ODbL. Only the side decision is kept, never an address. Credited "© OpenStreetMap contributors" in city.json (`credit` and `sources`); the parity data derived from it is offered under the ODbL (`_meta.license` in segments.json, `parity.license` in report.json; owner, 2026-12-14: share-alike sources are fine) |
 | Metered and signed downtown curbs | **Downtown Parking Spaces** and **Downtown Parking Restriction Zones** (the City's Downtown Metered Parking map, services1.arcgis.com/zC7pGkrIoR451W0i) | 2,341 spaces (1,609 on a curb), 6 zones ("No Parking 2AM-6AM All Days", "No Parking 6AM-9AM Saturdays"). No license stated (a disclaimer: "reference only"); used only to leave curbs out |
 | Check of the odd side | **Olmsted County centerlines** (the County's AGOL open data, Olmsted_Transportation layer 1; E-911 address ranges) | 7,579 segments in Rochester. No license stated: the item carries a disclaimer only. It is also in the State's "Road Centerlines, Compiled from Opt-In Open Data Counties" (MnGeo; Olmsted opted in, no license named). A check only: nothing from it is published |
 | Tickets | Not published | |
@@ -144,6 +146,9 @@ The Madison model as Grand Rapids uses it (lib/winter-ui.js, design A, "tonight'
 - Alerts: one push around 9 PM the evening before a day the saved side closes ("Move to the even side tonight" / "6th Ave SW,
   odd side: no parking 2 AM to 3 PM."), checked in the page on a fake clock.
 
+What follows, to "## Size", is how the page read on the day of the build; both changes were made in main that day (lib/winter-ui.js
+and scripts/cities/city-page.mjs), and the page as published reads as "Published" says at the end.
+
 Checked on the page (a fake clock, 6th Ave SW between 1st St SW and 2nd St SW): at 4 PM and 9 PM on an odd date the plate says
 the next date's side and the closed side reads "Move by 2 AM tonight", right. At 3 AM, inside the window, right. **From 6 AM to
 3 PM the words are a night late** (the side named and the colors are right):
@@ -187,7 +192,7 @@ no sweep either and should read "No parking" as well.
 
 ## Gaps
 
-1. The daytime words, above (shared code; also Grand Rapids).
+1. The daytime words, above (shared code; also Grand Rapids): fixed in main on 2026-12-14, before publishing.
 2. Streets with parking on one side only are exempt, and no data says which they are: they show the rule on both sides. On the
    side posted no parking the map can say "OK to park". The sheet says posted signs come first.
 3. 1,396 blocks with no house numbers in TIGER and no houses (439 where the County has numbers); 33 where TIGER and the County
@@ -216,3 +221,42 @@ no sweep either and should read "No parking" as well.
 1. May the County's road centerlines (AGOL Open Data, Olmsted Transportation; the same data the County opted in to the State's
    open road centerlines) be reused in a free public map and app, with credit? Is there a license or credit line you prefer?
 2. The same for the neighborhood associations layer.
+
+## Published (14 December 2026)
+
+- **The data** is the 14 Dec build, rebuilt from its cached inputs: the same 5,298 blocks and 10,351 sides, plus the license notes.
+- **License.** OpenStreetMap's houses decide 24 blocks' odd side and confirm 786 more, so the parity data derives in part from an
+  ODbL database. city.json credits "© OpenStreetMap contributors" (`credit`, shown in the welcome card and the menu, and the
+  OpenStreetMap entry of `sources`), and segments.json `_meta.license` and report.json `parity.license` say that parity data is
+  available under the ODbL 1.0. TIGER/Line is not copyrighted; the Census Bureau's credit is in the same line.
+- **The page**, with lib/winter-ui.js as fixed in main (6th Ave SW, 1st St SW to 2nd St SW; the east curb has the even numbers),
+  read with the real config and block on a fake clock:
+  - Tue Dec 15 (odd), 1 AM: "Tonight · Mon Dec 14 into Tue Dec 15 · Park on the odd side · Tomorrow night: even side"; east
+    "Move by 2 AM tonight", west "Park until 2 AM tomorrow night".
+  - 7 AM and 2:59 PM: "Today · Tue Dec 15 · Park on the odd side · Tonight: even side"; east "No parking until 3 PM", west "Park
+    until 2 AM tonight" ("OK now, no parking 2 AM to 3 PM tonight").
+  - 3:01 PM and 11 PM: "Tonight · Tue Dec 15 into Wed Dec 16 · Park on the even side · Tomorrow night: odd side"; west "Move by
+    2 AM tonight", east "Park until 2 AM tomorrow night". Wed Dec 16 reads the same with the sides swapped.
+  - Nov 1 reads like any odd date, from 3 PM Oct 31 ("Tonight · Sat Oct 31 into Sun Nov 1 · Park on the odd side"; before
+    that, the plate says the rule starts Saturday night). Mar 31 and Apr 1 are both odd: the even side closes both days ("OK
+    again Thu night"), the plate says "Tomorrow night: either side" from 3 PM Mar 31 and "Tonight: either side" on Apr 1, and
+    from 3 PM Apr 1 both sides read "Winter rule · Over for this winter".
+- **Alerts** (lib/notify-core.js, flag 4): one push around 9 PM before each date the watched side closes, at every level and
+  voice: "Move to the odd side tonight" / "6th Ave SW, even side: no parking 2 AM to 3 PM." ("Move to the odd side by 2 AM"
+  after midnight), held by a test. On Sun Mar 14, 2027 there is no 2 AM and the window opens at 3 AM: that push read as a sweep
+  ("6th Ave SW (West) gets swept at 3 AM"), as did Toronto's North York ban, and a Winnipeg ban declared over that night sent a
+  push it shouldn't. Fixed in notify-core (`startsAt`). Rochester has no no parking (flag 32) and no declared rule, so the
+  reviewed lists in lib/notify-core.test.mjs (BANS, DECLARED) don't name it.
+- **Street pages** (/rochester-mn/n): no neighborhoods (the County's layer states no license), so every street, in eight parts.
+  Its numbered streets name their parts by number ("Streets 1 to 7", "25 to 59", "60 to C"; first characters had named them
+  "1", "25" and "6 to C"), and every city's street pages say "an alternate side parking rule" ("a alternate" before).
+- **The page check**: `node scripts/check-city.mjs rochester-mn <site>` passes (the citywide view draws all 5,298 blocks, street
+  zoom, the sheet, the winter plate, an address search, a shared link, the calendar's time zone, an alert's rules).
+- Committed with the public map: `data/rochester-mn/`, `basemap/cities/rochester-mn.pmtiles` (3.1 MB, Protomaps build
+  20261213, z0 to 13) and its line in `basemap/cities/index.json`, the generated pages and files (`rochester-mn.html`,
+  `rochester-mn/about.html`, `rochester-mn/n/`, `manifest-rochester-mn.json`, `og-rochester-mn.png`, `lib/city-configs.js`,
+  `vercel.json`, the sitemaps, `llms.txt`), and /about and the README by hand (43 cities, Rochester under Minnesota).
+- Still open, for a later email to the City: whether April 1 is in the season (the code: "ending April 1"; the site banner:
+  "November 1 to March 31"), and whether the $35 on-street violation is the seasonal parking ticket (questions 1 and 2 above).
+  "Request a city" answers a bare "Rochester", with no state, as this map (the rule for every live city's name); "Rochester,
+  NY" stays a request.
