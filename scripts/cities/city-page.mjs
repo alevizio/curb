@@ -181,7 +181,7 @@ function cityPage(id) {
         </button>` : '')],
     ['menu footer link', '<a href="https://datasf.org" target="_blank" rel="noopener">SF open data</a>', `<a href="${esc(portal)}" target="_blank" rel="noopener">${source ? source.charAt(0).toUpperCase() + source.slice(1) : `${esc(name)} open data`}</a>`],
     ['menu footer', 'Built on SF open data (DataSF). The posted sign is always the final word.',
-      `${credit ? esc(credit) : `Built on ${source || `${esc(name)} open data`}.`} The posted sign is always the final word.`],
+      `${credit ? esc(credit.replace(/\.?$/, '.')) : `Built on ${source || `${esc(name)} open data`}.`} The posted sign is always the final word.`],
     // no layers yet: SF's four tiles and its permit areas are hidden (their handlers are SF code), and so is the button
     // that opens them, which would open an empty panel (2026-11-11). The button over it for the saved car stays.
     ['no layers button', '<button class="layersbtn" id="layersBtn" aria-expanded="false"', '<button class="layersbtn" id="layersBtn" style="display:none" aria-expanded="false"'],
