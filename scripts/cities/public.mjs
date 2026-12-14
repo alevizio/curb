@@ -25,6 +25,9 @@ export const PUBLIC = [
   'edmonton', 'ottawa', 'sherbrooke', 'trois-rivieres',
   // owner, 2026-12-14: "as soon as we can build a city we build it and publish it"; the City's Parking Zones are Public Domain
   'austin',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it"; the City's winter parking rule (Sec.
+  // 11-6-49) on TIGER/Line (public domain) and OpenStreetMap (ODbL, credited)
+  'rochester-mn',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

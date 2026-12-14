@@ -140,6 +140,11 @@
     "maxzoom": 13,
     "bytes": 5091093
   },
+  "rochester-mn": {
+    "build": "20261213",
+    "maxzoom": 13,
+    "bytes": 3295930
+  },
   "sacramento": {
     "build": "20261018",
     "maxzoom": 13,

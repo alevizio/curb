@@ -1,0 +1,115 @@
+{
+ "id": "rochester-mn",
+ "name": "Rochester",
+ "region": "Minnesota",
+ "tz": "America/Chicago",
+ "center": [
+  44.031,
+  -92.47
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   43.8845,
+   -92.5734
+  ],
+  [
+   44.1082,
+   -92.389
+  ]
+ ],
+ "holidays": {},
+ "holidaysSource": "https://www.rochestermn.gov/news/posts/reminders-in-advance-of-anticipated-snow-event/",
+ "holidayRule": "all",
+ "fine": "$35",
+ "tow": "sometimes",
+ "fineSource": "https://media-002-us.cdn.govstack.com/rochestermn-us/media/auhfqac5/fee-schedule-test-final.pdf",
+ "agency": "City of Rochester Public Works (seasonal parking) and Rochester Police Department (parking enforcement)",
+ "scheduleUrl": "https://www.rochestermn.gov/streets-parking-transit/parking/winter-parking/",
+ "portal": "https://www.rochestermn.gov/streets-parking-transit/parking/winter-parking/",
+ "credit": "Streets and house number ranges from the U.S. Census Bureau (TIGER/Line 2026); some odd and even sides © OpenStreetMap contributors",
+ "creditUrl": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+ "words": {
+  "what": "alternate side parking",
+  "source": "the City's parking code",
+  "rule": "From November 1 to April 1, every day from 2 AM to 3 PM: on odd dates park on the side with odd house numbers, on even dates on the even side. From 3 PM to 2 AM either side is fine, so park for the next date before you leave the car overnight.",
+  "afterpass": "A $35 ticket, snow or not, and the City Code allows a tow. Posted signs come first: streets with parking on one side only and metered spaces don't follow this rule, and this map can't tell which streets allow one side only.",
+  "dataNotes": "The rule follows City Code Sec. 11-6-49 on every city street with house numbers. Streets and house number ranges come from the U.S. Census Bureau's TIGER/Line files; where OpenStreetMap addresses showed the odd numbers on the other side, the houses decided. Downtown's metered and signed curbs are left out.",
+  "alerts": "Alerts and calendar reminders run on Rochester time: a day your side closes at 2 AM gets one alert around 9 PM the evening before."
+ },
+ "winter": {
+  "from": "2026-11-01",
+  "to": "2027-04-01",
+  "start": 2,
+  "end": 15
+ },
+ "sources": [
+  {
+   "name": "TIGER/Line Shapefiles 2026, Olmsted County: edges and address range features (U.S. Census Bureau)",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "api": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_27109_edges.zip",
+   "license": "Not copyrighted; free to use with credit to the U.S. Census Bureau (the files' use constraints)",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "TIGER/Line Shapefiles 2026, Minnesota places: Rochester's city limits (U.S. Census Bureau)",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "api": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_27_place.zip",
+   "license": "Not copyrighted; free to use with credit to the U.S. Census Bureau",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "OpenStreetMap address points (Overpass API), used to settle odd and even sides",
+   "url": "https://www.openstreetmap.org/copyright",
+   "api": "https://overpass-api.de/api/interpreter",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Downtown Metered Parking map: Downtown Parking Spaces and Downtown Parking Restriction Zones (City of Rochester)",
+   "url": "https://experience.arcgis.com/experience/a4a7ac6330134b39b91507dda5a57738",
+   "api": "https://services1.arcgis.com/zC7pGkrIoR451W0i/arcgis/rest/services/Downtown_Parking_Spaces_ViewLayer/FeatureServer/0",
+   "license": "No license stated (a disclaimer: \"reference only\"); used only to leave out downtown's metered and signed curbs, nothing published",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Olmsted County centerlines, E-911 address ranges (County AGOL open data, Olmsted County Transportation)",
+   "url": "https://www.olmstedcounty.gov/business/building-development-gis/building-well-septic/about-gis-maps-addressing",
+   "api": "https://public.gis.olmstedcounty.gov/arcgis/rest/services/AGOL_Open_Data/Olmsted_Transportation/FeatureServer/1",
+   "license": "No license stated (a disclaimer only; also in the State's compilation of counties that opted in to share road centerlines openly); a check only, nothing published",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "City Code Sec. 11-6-49, Seasonal parking restrictions: paragraph (a) as amended in 2021 (the Council's agenda file)",
+   "url": "https://library.municode.com/mn/rochester/codes/code_of_ordinances?nodeId=PTIICOOR_TIT11TRVE_CH11-6PARE_S11-6-49SEPARE",
+   "page": "https://rochestercitymn.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=25420&MeetingID=4145",
+   "license": "facts",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Ordinance No. 4388 (2019): Sec. 11-6-49 (b) exemptions and (d) snow emergencies, Sec. 11-8-5 towing (the Council's agenda file)",
+   "url": "https://rochestercitymn.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=19827&MeetingID=3440",
+   "license": "facts",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Reminders in Advance of Anticipated Snow Event, City of Rochester, 2026-03-13 (\"in effect from 2 a.m. to 3 p.m. every day\")",
+   "url": "https://www.rochestermn.gov/news/posts/reminders-in-advance-of-anticipated-snow-event/",
+   "license": "facts",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Winter Parking, City of Rochester",
+   "url": "https://www.rochestermn.gov/streets-parking-transit/parking/winter-parking/",
+   "license": "facts",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "2026 Fee Schedule, City of Rochester (Parking Ticket - On-Street Violation)",
+   "url": "https://www.rochestermn.gov/council-administration/budget-finances/fee-schedule/",
+   "page": "https://media-002-us.cdn.govstack.com/rochestermn-us/media/auhfqac5/fee-schedule-test-final.pdf",
+   "license": "facts",
+   "fetched": "2026-12-14"
+  }
+ ]
+}

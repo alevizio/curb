@@ -747,6 +747,22 @@
       "destination": "/austin/n/:slug.html"
     },
     {
+      "source": "/rochester-mn",
+      "destination": "/rochester-mn.html"
+    },
+    {
+      "source": "/rochester-mn/about",
+      "destination": "/rochester-mn/about.html"
+    },
+    {
+      "source": "/rochester-mn/n",
+      "destination": "/rochester-mn/n/index.html"
+    },
+    {
+      "source": "/rochester-mn/n/:slug",
+      "destination": "/rochester-mn/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

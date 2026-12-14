@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Rochester, Minnesota for CURB: a LOCAL PREVIEW, not public (research in docs/multi-city/rochester-mn.md).
+// Rochester, Minnesota for CURB (built 2026-12-14, public the same day: scripts/cities/public.mjs; research in
+// docs/multi-city/rochester-mn.md).
 //
 // The rule, City Code Sec. 11-6-49 (Ord. 4388, 2019; season cut to November 1 to April 1 in 2021): on any street in the
 // city, every day from 2 AM to 3 PM, November 1 to April 1, cars park on the side with even house numbers on even dates and

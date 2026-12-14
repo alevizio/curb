@@ -1,0 +1,779 @@
+{
+ "generated": "2026-12-14T18:33:17.748Z",
+ "season": "2026-11-01 to 2027-04-01, 2 AM to 3 PM every day",
+ "dates": {
+  "odd": 78,
+  "even": 74
+ },
+ "input": {
+  "tigerEdges": 23330,
+  "tigerRoadEdges": 19141,
+  "tigerAddressRanges": 12440,
+  "osmAddressPoints": 8138,
+  "downtownSpaces": 2341,
+  "downtownZones": 6,
+  "countyCenterlines": 7579
+ },
+ "streets": {
+  "roadEdgesInTheCity": 9145,
+  "byClass": {
+   "S1100": 125,
+   "S1400": 8458,
+   "S1200": 203,
+   "S1740": 156,
+   "S1630": 131,
+   "S1500": 5,
+   "S1750": 54,
+   "S1780": 7,
+   "S1710": 6
+  },
+  "leftOut": {
+   "class S1100 (freeway)": 125,
+   "no street name (a driveway or service road)": 1355,
+   "class S1200 (highway or arterial)": 203,
+   "shorter than 12 m (a piece of an intersection)": 259,
+   "class S1740 (private road)": 156,
+   "class S1630 (ramp)": 131,
+   "class S1500 (vehicular trail)": 5,
+   "class S1750 (Census internal)": 54,
+   "class S1780 (parking lot road)": 7,
+   "class S1710 (walkway)": 6
+  },
+  "cityStreets": 6844,
+  "alongTheCityLine": 185,
+  "note": "a road edge counts when a point 8 m out from its middle, on either side, lies inside Rochester's city limits (TIGER places 2026); only the sides inside get a rule"
+ },
+ "parity": {
+  "license": "The odd and even sides (segments.json: each block's `o` and its rules' \"odd\" or \"even\" list; report.json: parity) are partly derived from OpenStreetMap address points, © OpenStreetMap contributors, and that parity data is available under the Open Database License 1.0 (ODbL, https://opendatacommons.org/licenses/odbl/1-0/). Streets, cross streets and house number ranges: U.S. Census Bureau TIGER/Line 2026, not copyrighted.",
+  "bySource": {
+   "tiger and houses disagree": 2,
+   "tiger, houses agree": 786,
+   "no house numbers": 1396,
+   "tiger": 4579,
+   "houses": 19,
+   "mixed numbers": 24,
+   "tiger and the County disagree": 33,
+   "houses over tiger": 5
+  },
+  "blocksPublished": {
+   "tiger": 4498,
+   "tiger, houses agree": 776,
+   "houses": 19,
+   "houses over tiger": 5
+  },
+  "decidedByHouses": [
+   {
+    "block": "656336833",
+    "street": "19th Ave NE",
+    "limits": "10th St NE - Cliff Ct",
+    "src": "houses"
+   },
+   {
+    "block": "624516532",
+    "street": "19th Ave NE",
+    "limits": "Cliff Ct - Oak Ct",
+    "src": "houses"
+   },
+   {
+    "block": "648165131",
+    "street": "23rd Ave SW",
+    "limits": "Fox Valley Pl SW - 9th St SW",
+    "src": "houses"
+   },
+   {
+    "block": "30566703",
+    "street": "34th Ct NW",
+    "limits": "49th St NW",
+    "src": "houses over tiger"
+   },
+   {
+    "block": "30567027",
+    "street": "35th Ave NW",
+    "limits": "49th St NW",
+    "src": "houses"
+   },
+   {
+    "block": "611717766",
+    "street": "43rd St NW",
+    "limits": "31st Ave NW - W Frontage Rd",
+    "src": "houses"
+   },
+   {
+    "block": "30567018",
+    "street": "50th St NW",
+    "limits": "36th Ave NW - 36 Pl NW",
+    "src": "houses"
+   },
+   {
+    "block": "655195485",
+    "street": "Avalon Cove Cir NW",
+    "limits": "",
+    "src": "houses"
+   },
+   {
+    "block": "612123237",
+    "street": "Avalon Cove Cir NW",
+    "limits": "",
+    "src": "houses"
+   },
+   {
+    "block": "627508693",
+    "street": "Beach View Ln SW",
+    "limits": "Beach Lake Rd SW",
+    "src": "houses"
+   },
+   {
+    "block": "627508570",
+    "street": "Cascade Beach Ln SW",
+    "limits": "Beach Lake Rd SW",
+    "src": "houses over tiger"
+   },
+   {
+    "block": "30550407",
+    "street": "Charles Ct NW",
+    "limits": "",
+    "src": "houses"
+   },
+   {
+    "block": "30550403",
+    "street": "Charles Ct NW",
+    "limits": "",
+    "src": "houses"
+   },
+   {
+    "block": "30550402",
+    "street": "Charles Ct NW",
+    "limits": "",
+    "src": "houses over tiger"
+   },
+   {
+    "block": "613723063",
+    "street": "Fox Knoll Dr SW",
+    "limits": "",
+    "src": "houses"
+   },
+   {
+    "block": "633613885",
+    "street": "Garden Ct SE",
+    "limits": "Fern Ave SE - Boulder Rd SE",
+    "src": "houses over tiger"
+   },
+   {
+    "block": "612122829",
+    "street": "Grandeville Rd SW",
+    "limits": "Grande Isle Ave SW",
+    "src": "houses"
+   },
+   {
+    "block": "30566867",
+    "street": "Leisure Ct NW",
+    "limits": "3rd Ave NW",
+    "src": "houses"
+   },
+   {
+    "block": "649076607",
+    "street": "Sandbar Ct NE",
+    "limits": "Penny Ln NE - Sunfish Pl NE",
+    "src": "houses"
+   },
+   {
+    "block": "611715176",
+    "street": "Skyline Dr SW",
+    "limits": "W United States Highway 52 Frontage Rd",
+    "src": "houses"
+   },
+   {
+    "block": "613695494",
+    "street": "Skyline Dr SW",
+    "limits": "Frontage Rd",
+    "src": "houses"
+   },
+   {
+    "block": "654233076",
+    "street": "Skyline Dr SW",
+    "limits": "Skyline Dr",
+    "src": "houses"
+   },
+   {
+    "block": "612121677",
+    "street": "Valleyhigh Dr NW",
+    "limits": "7th St NW - 14th St NW",
+    "src": "houses over tiger"
+   },
+   {
+    "block": "639218507",
+    "street": "Zumbro Dr NW",
+    "limits": "Riverwood Ln NW - Westridge Ln NW",
+    "src": "houses"
+   }
+  ],
+  "sourceNote": "every published block's odd side is TIGER's (its ranges on both sides, or on one side with the other parity across), checked by OpenStreetMap houses where \"tiger, houses agree\", except the blocks in decidedByHouses",
+  "osm": {
+   "points": 8138,
+   "placed": 5905,
+   "noSuchStreet": 642,
+   "notBesideABlock": 1591,
+   "notANumber": 0,
+   "blocksWithPoints": 1221
+  },
+  "countyCheck": {
+   "houses over tiger: County agrees": 4,
+   "houses over tiger: County no match": 1,
+   "houses: County agrees": 17,
+   "houses: County no match": 2,
+   "left out (mixed numbers): County has numbers": 14,
+   "left out (mixed numbers): County no match": 4,
+   "left out (mixed numbers): County none": 6,
+   "left out (no house numbers): County has numbers": 439,
+   "left out (no house numbers): County no match": 60,
+   "left out (no house numbers): County none": 897,
+   "left out (tiger and houses disagree): County has numbers": 2,
+   "left out (tiger and the County disagree): County has numbers": 33,
+   "tiger, houses agree: County agrees": 772,
+   "tiger, houses agree: County disagrees": 1,
+   "tiger, houses agree: County no match": 1,
+   "tiger, houses agree: County none": 12,
+   "tiger: County agrees": 3888,
+   "tiger: County no match": 101,
+   "tiger: County none": 590
+  },
+  "withheld": {
+   "blocks": 33,
+   "list": [
+    {
+     "block": "612114229",
+     "street": "40th Ave NW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "627544086",
+     "street": "Forest Knoll Pl SE",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "30554619",
+     "street": "33rd St SW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "600397519",
+     "street": "Sand Trap Rd SE",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "612135278",
+     "street": "45th Ave SW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "30571717",
+     "street": "Century Ct NE",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "30567545",
+     "street": "Valleyhigh Dr NW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "30553218",
+     "street": "Southtown Dr SW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "612118809",
+     "street": "Opportunity Rd NW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "654232412",
+     "street": "40 St NE",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "624732397",
+     "street": "Alberta Dr",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "30550904",
+     "street": "Valleyhigh Dr NW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "30554458",
+     "street": "23rd Ave SE",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "638531055",
+     "street": "Stoppel Ln SW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "651336462",
+     "street": "45th Ave SW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "612114172",
+     "street": "40th Ave NW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "655192154",
+     "street": "40th Ave NW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "30564180",
+     "street": "12th Ave NW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "612130562",
+     "street": "Autumn Woods Cir SW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "612121678",
+     "street": "Valleyhigh Dr NW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "30563274",
+     "street": "45th Ave NW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "612114227",
+     "street": "40th Ave NW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "612127926",
+     "street": "W United States Highway 63 Frontage Rd",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "640027210",
+     "street": "Ponderosa Dr SW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "30577358",
+     "street": "Scenic View Dr SW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "640027251",
+     "street": "W Circle Dr NW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "638922055",
+     "street": "70th St SW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "30572780",
+     "street": "45th Ave NW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "30566872",
+     "street": "Spyglass Ct NW",
+     "tiger": "L",
+     "county": "R"
+    },
+    {
+     "block": "30554593",
+     "street": "30th Ave SE",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "30563619",
+     "street": "Tuxedo Ln NW",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "617084479",
+     "street": "W United States Highway 63 Frontage Rd",
+     "tiger": "R",
+     "county": "L"
+    },
+    {
+     "block": "612126186",
+     "street": "Carriage Dr SW",
+     "tiger": "L",
+     "county": "R"
+    }
+   ]
+  },
+  "noNumbersInTigerButTheCountyHasThem": {
+   "blocks": 439,
+   "streets": {
+    "N Broadway Ave": 13,
+    "37th St NW": 11,
+    "S Broadway Ave": 9,
+    "Frontage Rd": 8,
+    "55th St NW": 8,
+    "Salem Rd SW": 7,
+    "Co Hwy 16": 7,
+    "Marion Rd SE": 6,
+    "Maine Ave SE": 5,
+    "E Center St": 5,
+    "Elton Hills Dr NW": 5,
+    "4th St SE": 5,
+    "W Circle Dr": 5,
+    "Airport View Dr SW": 4,
+    "25th St SE": 4,
+    "48th St SW": 4,
+    "Civic Center Dr NW": 4,
+    "Bandel Rd NW": 4,
+    "N Frtg Rd": 4,
+    "32nd Ave NW": 4,
+    "Heartland Dr NW": 4,
+    "17th St SE": 4,
+    "3rd Ave NW": 3,
+    "Shannon Oaks Blvd NE": 3,
+    "24th Ave SE": 3,
+    "Park Ln SE": 3,
+    "41st St NW": 3,
+    "7th St NE": 3,
+    "W Circle Dr NW": 3,
+    "17th Ave NW": 3,
+    "E Frontage Rd": 3,
+    "Pinewood Ridge Dr SE": 3,
+    "E River Rd NE": 3,
+    "18th Ave SW": 3,
+    "Oakridge Dr SW": 3,
+    "Northern Valley Dr NE": 3,
+    "36th Ave NW": 3,
+    "Odyssey Dr SW": 3,
+    "11th Ave SW": 3,
+    "Greenview Dr SW": 3,
+    "3rd Ave SE": 3,
+    "Overland Dr NW": 3,
+    "Starbust Dr SW": 2,
+    "Foxfield Dr NW": 2,
+    "6th Ave SW": 2,
+    "37th St NE": 2,
+    "23 Ave NW": 2,
+    "Main Ave SE": 2,
+    "Wilder Rd NW": 2,
+    "17th St NW": 2,
+    "Grande Woods Ave SW": 2,
+    "Woodlake Dr SE": 2,
+    "Helgerson Dr SW": 2,
+    "Prairie Vista Dr NW": 2,
+    "S Pointe Dr SW": 2,
+    "Skyline Dr SW": 2,
+    "40th Ave NW": 2,
+    "Sydnie Rd NW": 2,
+    "11th Ave NE": 2,
+    "4th Ave SE": 2,
+    "Viking Dr NW": 2,
+    "48th St NE": 2,
+    "10th St NW": 2,
+    "W Silver Lake Dr NE": 2,
+    "26th St NW": 2,
+    "Beach Lake Rd SW": 2,
+    "Fox Knoll Dr SW": 2,
+    "11th Ave SE": 2,
+    "50th St NW": 2,
+    "44 St NE": 2,
+    "Century Ridge Rd NE": 2,
+    "Stoppel Ln SW": 2,
+    "Orion St SW": 2,
+    "N Frontage Rd Hwy14 NW": 2,
+    "40 St NE": 2,
+    "10th Ave NE": 2,
+    "Pinewood Rd SE": 2,
+    "Noble Dr NW": 2,
+    "Forest Knoll Pl SE": 2,
+    "E Circle Dr": 2,
+    "9th St SE": 2,
+    "48th St NW": 2,
+    "Superior Dr NW": 2,
+    "Members Pkwy NW": 2,
+    "14th St SW": 2,
+    "16th Ave NW": 2,
+    "Forest Knoll Dr SE": 1,
+    "Salem Heights Ln SW": 1,
+    "Scanlan Ln NE": 1,
+    "47th Ave NW": 1,
+    "30th St SE": 1,
+    "14th St NW": 1,
+    "22nd St SW": 1,
+    "9th Ave NW": 1,
+    "52nd Ave NW": 1,
+    "27th St NE": 1,
+    "23rd Ave SE": 1,
+    "W United States Highway 52 Frontage Rd": 1,
+    "Ashland Dr NW": 1,
+    "Woodstone Dr SW": 1,
+    "Assiri Dr NW": 1,
+    "Artic Ln NW": 1,
+    "18th St SE": 1,
+    "Tiffany Cove Ln SW": 1,
+    "10th St NE": 1,
+    "Chateau Rd NW": 1,
+    "18th Ave NW": 1,
+    "16 1/4 St NE": 1,
+    "Rockport Ln SE": 1,
+    "Somerby Ct NW": 1,
+    "40th Ave SE": 1,
+    "9th Ave NE": 1,
+    "Kenosha Dr NW": 1,
+    "Eastgate Dr SE": 1,
+    "Meadow Cir SE": 1,
+    "Sandcherry Pl NW": 1,
+    "Rose Dr SE": 1,
+    "20th Ave SE": 1,
+    "Jordyn Rd NW": 1,
+    "Somersby Ct NW": 1,
+    "Mayowood Rd SW": 1,
+    "W Frontage Rd": 1,
+    "Wellner Dr": 1,
+    "16th Ave SE": 1,
+    "7th Ave SE": 1,
+    "19th St NW": 1,
+    "Technology Dr NW": 1,
+    "Lara St SE": 1,
+    "Apache Dr SW": 1,
+    "Gatehouse Dr NW": 1,
+    "Commerce Dr NW": 1,
+    "Assissi Heights Boundary": 1,
+    "Wellner Dr NE": 1,
+    "Granite Cir NW": 1,
+    "Penny Ln NE": 1,
+    "Silver Ridge Pl NW": 1,
+    "Regency Pines Pl NW": 1,
+    "Schumard Ct SE": 1,
+    "Pearl Ct SE": 1,
+    "14th Ave NE": 1,
+    "Grande Isle Ave SW": 1,
+    "King Arthur Rd NW": 1,
+    "16th St SE": 1,
+    "8th Street Ln NW": 1,
+    "23rd Ave SW": 1,
+    "10th Ave SE": 1,
+    "28th Ave NW": 1,
+    "Double Eagle Ave": 1,
+    "Aune Dr SE": 1,
+    "Salem Meadows Dr SW": 1,
+    "13th Ave SW": 1,
+    "Forest Hills Dr SW": 1,
+    "Century Valley Rd NE": 1,
+    "8 1/2 Ave NW": 1,
+    "7th St SW": 1,
+    "8th Ave SE": 1,
+    "Salem Point Dr SW": 1,
+    "3rd St NW": 1,
+    "7th Ave SW": 1,
+    "4th Ave NE": 1,
+    "Hart Ln SW": 1,
+    "5th Ave NW": 1,
+    "11th Ave NW": 1,
+    "Shetland Dr NW": 1,
+    "Silver Creek Rd NE": 1,
+    "Northern Hills Dr NE": 1,
+    "Civic Center Dr SE": 1,
+    "Cassidy Dr NE": 1,
+    "Fox Valley Dr SW": 1,
+    "Morris Rd NE": 1,
+    "Fairway Ridge Ln SW": 1,
+    "2nd St NW": 1,
+    "5th St NE": 1,
+    "10 1/4 St SE": 1,
+    "Teton Ct NE": 1,
+    "7th St NW": 1,
+    "Grand Isle Ave SW": 1,
+    "13th Ave NW": 1,
+    "Autumn Woods Cir SW": 1,
+    "8 1/2 St SE": 1,
+    "Circle Ct SW": 1,
+    "22 NW St": 1,
+    "Beaus Dr SE": 1,
+    "Marion Lane S E": 1,
+    "Instrument Dr NW": 1,
+    "13th St NW": 1,
+    "Coral Ct NE": 1,
+    "W River Rd NW": 1,
+    "6th Ave SE": 1,
+    "Canal Pl SE": 1,
+    "28 1/2 Ave NW": 1,
+    "26th Ave NW": 1,
+    "12th Ave NW": 1,
+    "13th Ave NE": 1,
+    "11th St NW": 1,
+    "Valleyhigh Dr NW": 1,
+    "White Pine Pl NW": 1,
+    "8th St NW": 1,
+    "28th St SE": 1,
+    "Commercial Dr SW": 1,
+    "28th St SW": 1,
+    "Garden Ct SE": 1,
+    "W Center St": 1,
+    "Villa Rd NW": 1,
+    "Sand Trap Rd SE": 1,
+    "5th Ave SE": 1,
+    "Saint Bridget Rd SE": 1,
+    "Stacy St SE": 1,
+    "29th Ave NW": 1,
+    "Carriage Dr SW": 1,
+    "10th St SW": 1,
+    "Brittany Ln NW": 1,
+    "Century Hills Dr NE": 1,
+    "34th Ave NW": 1,
+    "2nd St SW": 1,
+    "Georgetowne Pl NW": 1,
+    "6th St SE": 1,
+    "Coral Ridge Pl NE": 1,
+    "9th Ave SE": 1,
+    "15th Ave SE": 1,
+    "1st Ave NW": 1,
+    "43rd Ave NW": 1,
+    "Brrokstone Dr SE": 1,
+    "Schuster Ln NW": 1,
+    "King Arthur Dr NW": 1,
+    "Bamber Valley Rd SW": 1,
+    "60th Ave NW": 1,
+    "Enterprise Dr SW": 1,
+    "Maple Pl SW": 1,
+    "Arboretum Dr NW": 1,
+    "15th Ave NE": 1,
+    "18 1/2 Ave NW": 1,
+    "10th Ave SW": 1,
+    "28th St NW": 1,
+    "Towne Club Pkwy SE": 1,
+    "Harbor Heights Ct SE": 1,
+    "1st St SW": 1,
+    "25th St NW": 1,
+    "6th St NW": 1,
+    "Frontage Ave": 1,
+    "Queens Dr NW": 1,
+    "Air Commerce Dr SW": 1,
+    "Knollwood Dr SE": 1,
+    "20th St NW": 1,
+    "Lisa Ln NE": 1,
+    "40th St SW": 1,
+    "High Pointe Ln NW": 1
+   },
+   "note": "blocks left out because TIGER has no house numbers and no houses settle them, where the County's E-911 centerlines have numbers: the County's data, if it may be used, would add them"
+  },
+  "note": "odd side from TIGER's address ranges; OpenStreetMap houses (two or more, 85% agreeing) settle a block TIGER has no numbers for, and overrule TIGER with three or more; a TIGER side the County's E-911 ranges put across the street, with no houses to settle it, is left out. The County is a check only."
+ },
+ "dividedStreets": {
+  "medianSidesDropped": 180,
+  "streets": {
+   "Salem Rd SW": 21,
+   "37th St NW": 20,
+   "Civic Center Dr NW": 20,
+   "S Broadway Ave": 19,
+   "16th St SW": 16,
+   "Bamber Valley Rd SW": 12,
+   "E Circle Dr NE": 10,
+   "Towne Club Pkwy SE": 9,
+   "37th St NE": 7,
+   "48th St SW": 6,
+   "Wood Lake Dr SE": 5,
+   "W Circle Dr": 4,
+   "N Broadway Ave": 4,
+   "Badger Hills Dr NW": 4,
+   "E Circle Dr": 3,
+   "Overland Dr NW": 3,
+   "Bandel Rd NW": 2,
+   "Valleyhigh Dr NW": 2,
+   "W Circle Dr NW": 2,
+   "43rd Ave NW": 2,
+   "Pinewood Ridge Dr SE": 2,
+   "Stoppel Ln SW": 2,
+   "Stone Point Dr NE": 2,
+   "8 1/2 St SE": 2,
+   "14th St NE": 1
+  },
+  "note": "a block with another block of its street within 20 m running the other way has the median on that side"
+ },
+ "downtown": {
+  "spaces": 1609,
+  "onACityStreet": 1586,
+  "sidesWithSpaces": 204,
+  "sidesInZones": 43,
+  "byType": {
+   "Metered - 3 Hour Limit": 613,
+   "Passenger Commodity Loading Zone": 65,
+   "Metered - No Time Limit": 615,
+   "Authorized Vehicle Parking Only": 20,
+   "Truck Loading Only": 23,
+   "Disability Parking Only": 26,
+   "Passenger Loading Zone": 73,
+   "Metered - 3 Hour Limit (10 Min Free)": 101,
+   "Bus Loading Only": 41,
+   "Mayo Shuttle Loading Only": 8,
+   "Passenger Loading Zone/Cab Stand": 7,
+   "Transportation Loading Zone": 1,
+   "Shuttle Parking Only": 5,
+   "Cab Stand": 2,
+   "Truck or Passenger Loading Zone": 6,
+   "Passenger Loading Zone/Transportation Loading Zone": 3
+  },
+  "note": "the City's downtown curbside spaces (metered, loading, accessible, bus and others) put on the nearest block side within 25 m, and sides whose curb point lies in a downtown restriction zone (\"No Parking 2AM-6AM All Days\", \"No Parking 6AM-9AM Saturdays\"): left out, as the ordinance excludes metered spaces and streets with more restrictive rules"
+ },
+ "sides": {
+  "published": 10351,
+  "leftOut": {
+   "odd side unknown (tiger and houses disagree)": 4,
+   "odd side unknown (no house numbers)": 2610,
+   "a median (divided street)": 180,
+   "outside the city": 185,
+   "downtown: metered or signed spaces": 204,
+   "odd side unknown (mixed numbers)": 47,
+   "downtown zone: No Parking 2AM-6AM All Days": 43,
+   "odd side unknown (tiger and the County disagree)": 64
+  }
+ },
+ "notOnTheMap": {
+  "oneSideStreets": "Streets where parking is allowed on one side only are exempt (Sec. 11-6-49(b)); no data says which they are, so they show the rule.",
+  "postedRules": "Other posted restrictions (no parking zones, signed hours) win over this map.",
+  "snowEmergencies": "Declared snow emergencies (Sec. 11-8-3) add snow emergency route and downtown restrictions; the seasonal rule stays in effect.",
+  "tickets": "The City publishes no parking ticket data."
+ },
+ "output": {
+  "blocks": 5298,
+  "blockSides": 10351,
+  "bytes": 1677246,
+  "gzipBytes": 296844
+ }
+}

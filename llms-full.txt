@@ -542,6 +542,30 @@ Sources:
 - Street Centerlines (City of Riverside; only to drop private streets) (license: City of Riverside Open Data (no license stated)): https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/Riverside_Street_Centerline/FeatureServer/0
 - Neighborhoods (City of Riverside) (license: City of Riverside Open Data (no license stated)): https://services.arcgis.com/Fu2oOWg1Aw7azh41/arcgis/rest/services/RiversideNeighborhoods/FeatureServer/0
 
+## Rochester, Minnesota
+
+Map: https://curb.guide/rochester-mn. Rules page: https://curb.guide/rochester-mn/about. JSON: https://curb.guide/data/rochester-mn/city.json
+
+Alternate side parking. From November 1 to April 1, every day from 2 AM to 3 PM: on odd dates park on the side with odd house numbers, on even dates on the even side. From 3 PM to 2 AM either side is fine, so park for the next date before you leave the car overnight.
+
+A $35 ticket, snow or not, and the City Code allows a tow. Posted signs come first: streets with parking on one side only and metered spaces don't follow this rule, and this map can't tell which streets allow one side only.
+
+Fine: $35. Tow: sometimes.
+
+The City's own page: https://www.rochestermn.gov/streets-parking-transit/parking/winter-parking/
+
+Sources:
+- TIGER/Line Shapefiles 2026, Olmsted County: edges and address range features (U.S. Census Bureau) (license: Not copyrighted; free to use with credit to the U.S. Census Bureau (the files' use constraints)): https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+- TIGER/Line Shapefiles 2026, Minnesota places: Rochester's city limits (U.S. Census Bureau) (license: Not copyrighted; free to use with credit to the U.S. Census Bureau): https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+- OpenStreetMap address points (Overpass API), used to settle odd and even sides (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Downtown Metered Parking map: Downtown Parking Spaces and Downtown Parking Restriction Zones (City of Rochester) (license: No license stated (a disclaimer: "reference only"); used only to leave out downtown's metered and signed curbs, nothing published): https://experience.arcgis.com/experience/a4a7ac6330134b39b91507dda5a57738
+- Olmsted County centerlines, E-911 address ranges (County AGOL open data, Olmsted County Transportation) (license: No license stated (a disclaimer only; also in the State's compilation of counties that opted in to share road centerlines openly); a check only, nothing published): https://www.olmstedcounty.gov/business/building-development-gis/building-well-septic/about-gis-maps-addressing
+- City Code Sec. 11-6-49, Seasonal parking restrictions: paragraph (a) as amended in 2021 (the Council's agenda file) (license: facts): https://rochestercitymn.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=25420&MeetingID=4145
+- Ordinance No. 4388 (2019): Sec. 11-6-49 (b) exemptions and (d) snow emergencies, Sec. 11-8-5 towing (the Council's agenda file) (license: facts): https://rochestercitymn.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=19827&MeetingID=3440
+- Reminders in Advance of Anticipated Snow Event, City of Rochester, 2026-03-13 ("in effect from 2 a.m. to 3 p.m. every day") (license: facts): https://www.rochestermn.gov/news/posts/reminders-in-advance-of-anticipated-snow-event/
+- Winter Parking, City of Rochester (license: facts): https://www.rochestermn.gov/streets-parking-transit/parking/winter-parking/
+- 2026 Fee Schedule, City of Rochester (Parking Ticket - On-Street Violation) (license: facts): https://media-002-us.cdn.govstack.com/rochestermn-us/media/auhfqac5/fee-schedule-test-final.pdf
+
 ## Sacramento, California
 
 Map: https://curb.guide/sacramento. Rules page: https://curb.guide/sacramento/about. JSON: https://curb.guide/data/sacramento/city.json

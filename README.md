@@ -1,6 +1,6 @@
 # CURB
 
-**Street sweeping and parking maps for 42 cities in the US and Canada.** Live at **[curb.guide](https://curb.guide)**.
+**Street sweeping and parking maps for 43 cities in the US and Canada.** Live at **[curb.guide](https://curb.guide)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2F5BD0)](LICENSE)
 [![Live](https://img.shields.io/badge/live-curb.guide-1F9E5A)](https://curb.guide)
@@ -40,7 +40,7 @@ see [CONTRIBUTING.md](CONTRIBUTING.md) · Security: [SECURITY.md](SECURITY.md)
 - **Illinois:** [Chicago](https://curb.guide/chicago)
 - **Massachusetts:** [Boston](https://curb.guide/boston), [Everett](https://curb.guide/everett), [Malden](https://curb.guide/malden), [Revere](https://curb.guide/revere), [Somerville](https://curb.guide/somerville)
 - **Michigan:** [Grand Rapids](https://curb.guide/grand-rapids)
-- **Minnesota:** [Saint Paul](https://curb.guide/saint-paul)
+- **Minnesota:** [Rochester](https://curb.guide/rochester-mn), [Saint Paul](https://curb.guide/saint-paul)
 - **New Jersey:** [Hoboken](https://curb.guide/hoboken), [Lodi](https://curb.guide/lodi), [Paterson](https://curb.guide/paterson)
 - **New York:** [New York City](https://curb.guide/new-york)
 - **Pennsylvania:** [Philadelphia](https://curb.guide/philadelphia), [Pittsburgh](https://curb.guide/pittsburgh)
