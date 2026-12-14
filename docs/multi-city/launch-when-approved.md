@@ -45,7 +45,8 @@ On a Mac with this repo, from main:
   a line under "Coming next" on /cities. The /cities picture pins only public cities and stops at the US and southern Canada,
   so the first Argentine city to go public needs a South America inset or a second picture there
   (`scripts/cities/hub-map.mjs`), and the list an "Argentina" group. Going public drops a city from "Coming next" by itself.
-- **The /<id>/about pages** are written for street sweeping (city-pages.mjs). The Argentine cities need them in their
-  own terms: paid parking, no parking sides, the left side rule, in Spanish.
+- **The /<id>/about pages** of a kinds city (city-pages.mjs, since Austin went public on 14 December) keep every city's
+  frame in its own terms, from city.json: `words.faq` (its own questions and answers), `words.holidays` and `fineNote`.
+  The Argentine cities need those words, the left side rule among them, and the page in Spanish: it is English only.
 - **about.html** (by hand) counts the cities and lists them by state.
 - **The share text and the App Store listing** say "US and Canada".

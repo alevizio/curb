@@ -1,9 +1,10 @@
 # Austin
 
-A LOCAL PREVIEW built 14 December 2026 (`scripts/cities/austin.mjs` → `data/austin/`), following
-[city-build.md](city-build.md) and the paid curb pattern of [mendoza.md](mendoza.md) and [buenos-aires.md](buenos-aires.md)
-(city.json `kinds`). Not in `scripts/cities/public.mjs`, not pushed. Every number below is in `data/austin/report.json`.
-Anything marked "unverified" could not be confirmed that day. No people's names.
+Built 14 December 2026 (`scripts/cities/austin.mjs` → `data/austin/`), following [city-build.md](city-build.md) and the
+paid curb pattern of [mendoza.md](mendoza.md) and [buenos-aires.md](buenos-aires.md) (city.json `kinds`), and public the
+same day (`scripts/cities/public.mjs`; the owner: "as soon as we can build a city we build it and publish it", and the
+City's Parking Zones are Public Domain). Every number below is in `data/austin/report.json`. Anything marked "unverified"
+could not be confirmed that day. No people's names.
 
 ## Short version
 
@@ -145,6 +146,20 @@ hour (an "Unrestricted ... 12PM-7AM" beside a permit "7AM-12MID"), the stricter 
 - The page check (`scripts/check-city.mjs austin`) passes: the citywide view, street zoom, each kind's sheet, a no
   parking window with its alert, the calendar's time zone, an address search and a shared link.
 
+## Street View check (14 December 2026)
+
+Two sides read in Google Street View, one paid and one with permit hours. No contradiction found, and the data is
+unchanged.
+
+- **Colorado St, W 6th St to W 7th St** (block 2018710), east side, drawn as paid Monday and Tuesday 8 AM to 6 PM,
+  Wednesday to Friday 8 AM to midnight and Saturday 11 AM to midnight. At 604 Colorado St (March 2024), looking north,
+  the east curb has a PAY TO PARK sign with the Park ATX mark and cars parked along it: the side matches. The same post
+  carries a red NO PARKING / BUS ONLY sign for late nights (it reads like Thursday to Saturday 8:30 PM to 3 AM),
+  probably for part of the curb, which the map doesn't show: a rule on part of a side, like the 667 sides left out.
+- **Amy Cir, Brandi Ct to Austin Woods Dr** (block 2010279), east side, drawn as no parking Monday to Friday 8 AM to
+  4 PM (permit hours). At 4017 and 4018 Amy Cir (April 2024), no sign in view on that stretch in three views.
+  Inconclusive: the zone may be newer than the imagery, or its signs may sit at the block ends.
+
 ## What the map can and cannot say
 
 - It can say: this side is paid now, until midnight; free until Monday 8 AM; no parking from 8 AM to 5 PM on weekdays
@@ -192,15 +207,24 @@ Not made here (shared files change in one place, by the project owner):
   badge "PERMIT", the push "Permit parking from 8 AM tomorrow". Austin's 423 permit sides read "No parking" today.
 - **Time limits** on city pages (San Francisco's curb-limits already words them): "2 hr limit, 7 AM to 7 PM". It would
   draw the 27 time limited sides and could add the meters' limits to the paid card.
-- **The words for an empty area**: city-page.mjs builds "No ${what} rule here", which reads "No parking rules rule here"
-  for Austin and Mendoza. "No data for these streets. This preview covers central Austin." would say what's true.
 
-## Local preview (14 December 2026)
+Made when Austin went public (14 December):
+
+- **The words for an empty area**: a kinds city says "No data for these streets. Blank doesn't mean free: the posted sign
+  wins." (city-page.mjs built "No parking rules rule here"), and "No curb on the map within 80 m" near a blank curb.
+- **Its readable pages**: /austin/about keeps every city's frame in Austin's terms (city.json `words.faq`,
+  `words.holidays`, `fineNote`: where and when you pay, the meter holidays of City Code § 12-3-9, the fines and who tows,
+  permit streets, a blank street isn't free), and /austin/n says "Paid", "Free all day" and "No parking, any time".
+- **A window that ends at midnight** reads "7 AM to 12 AM", not "7 to 12 AM", and a whole day "all day" (lib/city.js
+  hoursText), on the street pages and in the pushes.
+
+## Build and publish (14 December 2026)
 
 - `node scripts/cities/austin.mjs` (add `--refresh` to fetch again; about 34 MB cached in `private/cache/austin/`,
-  gitignored), then `node scripts/cities/configs.mjs`, the basemap (`basemap/cities/austin.pmtiles`, 8.0 MB, cut by hand
-  with `pmtiles extract` from planet build 20261213 over the region `basemap-city.mjs` would use: z12 tiles around every
-  block, z0 to 13), `node scripts/cities/city-page.mjs austin`, `node scripts/cities/og-city.mjs austin`, and
-  `node scripts/check-city.mjs austin <site>`. Tests: `npx vitest run scripts/cities/austin.test.mjs`.
-- Not committed: `data/austin/`, `austin.html`, `manifest-austin.json`, `og-austin.png`, the basemap and the generated
-  files the pipeline touches (`lib/city-configs.js`, `vercel.json`, `basemap/cities/index.json`).
+  gitignored), then the basemap (`basemap/cities/austin.pmtiles`, 8.0 MB, cut by hand with `pmtiles extract` from planet
+  build 20261213 over the region `basemap-city.mjs` would use: z12 tiles around every block, z0 to 13), then the
+  generators in [launch-when-approved.md](launch-when-approved.md) step 3, `node scripts/cities/og-city.mjs austin` and
+  `npm run build:llms`, and `node scripts/check-city.mjs austin <site>`. Tests: `npx vitest run scripts/cities/austin.test.mjs`.
+- Committed with the public map: `data/austin/`, the basemap and its line in `basemap/cities/index.json`, and the
+  generated pages and files (`austin.html`, `austin/about.html`, `austin/n/`, `manifest-austin.json`, `og-austin.png`,
+  `lib/city-configs.js`, `vercel.json`, the sitemaps, `llms.txt`).
