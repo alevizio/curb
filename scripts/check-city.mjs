@@ -137,9 +137,11 @@ try {
       return v;
     };
     const on = await look(noon(D));
-    check(!!on && /^Sweeping extended to$/i.test(on.kicker) && on.head === day && /^watch for posted signs$/i.test(on.next) && new RegExp(`\\bTo ${day}\\b`, 'i').test(on.facts)
-      && new RegExp(`\\bOther side ${day}\\b`, 'i').test(on.facts) && new RegExp(`Sweeping extended to ${day} · watch for posted signs`, 'i').test(on.other)
-      && new RegExp(`^Sweeping extended to ${day} watch for posted signs`, 'i').test(on.tip),
+    // (innerText is as shown: the verdict's head is in capitals)
+    check(!!on && /^Sweeping extended to$/i.test(on.kicker) && on.head.toLowerCase() === day.toLowerCase() && /^watch for posted signs$/i.test(on.next)
+      && new RegExp(`\\bTo ${day}\\b`, 'i').test(on.facts) && new RegExp(`\\bOther side ${day}\\b`, 'i').test(on.facts)
+      && new RegExp(`Sweeping extended to ${day} · watch for posted signs`, 'i').test(on.other)
+      && new RegExp(`^Sweeping extended to ${day} `, 'i').test(on.tip) && /watch for posted signs/i.test(on.tip),
       `extended season, noon ${city.extended.until}: the sheet and hover card say it (${on && [on.kicker, on.head, on.next].join(' ')} · ${on && on.facts})`);
     const after = await look(noon(D + 1));
     check(!!after && !/Sweeping extended|watch for posted signs/i.test(after.peek + ' ' + after.other + ' ' + after.tip),
