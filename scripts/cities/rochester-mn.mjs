@@ -15,7 +15,7 @@
 //      out from the middle of its block is.
 //   3. OpenStreetMap address points (Overpass API, ODbL): house numbers along a block settle its odd side where TIGER has
 //      no ranges, and overrule TIGER where three or more houses disagree with it. Only the decision is kept, never an
-//      address.
+//      address, and that parity data is offered under the ODbL with credit (ODBL below, owner 2026-12-14).
 //   4. City of Rochester, Downtown Parking Spaces and Downtown Parking Restriction Zones (the City's Downtown Metered
 //      Parking map): curbs with meters or signed spaces, and the signed downtown zones, are left out (the ordinance
 //      excludes metered spaces and streets with more restrictive rules). Nothing from these layers is published.
@@ -77,6 +77,9 @@ const ORD_2019 = 'https://rochestercitymn.iqm2.com/Citizens/FileOpen.aspx?Type=4
 const ORD_2021 = 'https://rochestercitymn.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=25420&MeetingID=4145';
 const NEWS_2026 = 'https://www.rochestermn.gov/news/posts/reminders-in-advance-of-anticipated-snow-event/';
 const TIGER_PAGE = 'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html';
+// OpenStreetMap's houses decide or confirm some blocks' odd side, so the parity data derives from an ODbL database: it is
+// offered under the ODbL, credited (owner, 2026-12-14: share-alike sources are fine). In segments.json _meta and report.json.
+export const ODBL = 'The odd and even sides (segments.json: each block\'s `o` and its rules\' "odd" or "even" list; report.json: parity) are partly derived from OpenStreetMap address points, © OpenStreetMap contributors, and that parity data is available under the Open Database License 1.0 (ODbL, https://opendatacommons.org/licenses/odbl/1-0/). Streets, cross streets and house number ranges: U.S. Census Bureau TIGER/Line 2026, not copyrighted.';
 const CITY_LATE = {
   holidaysSource: NEWS_2026,
   holidayRule: 'all',
@@ -84,7 +87,7 @@ const CITY_LATE = {
   agency: 'City of Rochester Public Works (seasonal parking) and Rochester Police Department (parking enforcement)',
   scheduleUrl: WINTER_PAGE,
   portal: WINTER_PAGE,
-  credit: 'Streets and house number ranges from the U.S. Census Bureau (TIGER/Line 2026); some odd and even sides from OpenStreetMap',
+  credit: 'Streets and house number ranges from the U.S. Census Bureau (TIGER/Line 2026); some odd and even sides © OpenStreetMap contributors',
   creditUrl: TIGER_PAGE,
   words: {
     what: 'alternate side parking',
@@ -568,7 +571,7 @@ async function build() {
   const { odd, even } = seasonDates();
   fs.mkdirSync(OUT, { recursive: true });
   const body = JSON.stringify({
-    _meta: { city: ID, time_zone: CITY.tz, generated: new Date().toISOString(), winter: true, sources, blocks: out.length, sides: sideCount.total,
+    _meta: { city: ID, time_zone: CITY.tz, generated: new Date().toISOString(), winter: true, sources, license: ODBL, blocks: out.length, sides: sideCount.total,
       format: 'b[] = {c: TIGER/Line edge TLID, s: street, l: cross streets, n: [lowest, highest house number] (TIGER ranges), o: the side with odd numbers (L|R), g: centerline [[lng,lat]], d: [[side L|R, compass label, rules]]}; '
         + 'rule = [-1, 2, 15, 0, 0, 7, "odd"|"even"]: no parking 2 AM to 3 PM on the dates of that list in `dates` (the odd side closes on even dates, the even side on odd dates, November 1 to April 1); '
         + 'flags 1 = holidays too, 2 = towable, 4 = a side-switching rule, applied while data/rochester-mn/winter.json says the City enforces it' },
@@ -584,7 +587,7 @@ async function build() {
     streets: { roadEdgesInTheCity: report.edges.inCity, byClass: report.edges.byClass, leftOut: report.edges.leftOut, cityStreets: blocks.length,
       alongTheCityLine: report.sides.cityLine,
       note: 'a road edge counts when a point 8 m out from its middle, on either side, lies inside Rochester\'s city limits (TIGER places 2026); only the sides inside get a rule' },
-    parity: { bySource, blocksPublished: srcCount, decidedByHouses: byHouses,
+    parity: { license: ODBL, bySource, blocksPublished: srcCount, decidedByHouses: byHouses,
       sourceNote: 'every published block\'s odd side is TIGER\'s (its ranges on both sides, or on one side with the other parity across), checked by OpenStreetMap houses where "tiger, houses agree", except the blocks in decidedByHouses',
       osm: { ...osmStats, blocksWithPoints: votes.size },
       countyCheck: Object.fromEntries(Object.entries(countyCheck).sort()), withheld: { blocks: withheld.length, list: withheld },

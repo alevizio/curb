@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { describe, it, expect } from 'vitest';
 import {
-  WINTER, FLAGS, HOLIDAYS, MIN_BLOCK_M, ruleFor, seasonDates, streetKey, parity, oddFrom, tigerOdd, housesOdd, pointCount,
+  WINTER, FLAGS, HOLIDAYS, MIN_BLOCK_M, ODBL, ruleFor, seasonDates, streetKey, parity, oddFrom, tigerOdd, housesOdd, pointCount,
   decideOdd, unzip, dbf, shp, compass, sidePoint, lineLength, inRings,
 } from './rochester-mn.mjs';
 import '../../lib/sweep-core.js';
@@ -183,6 +183,14 @@ describe('data/rochester-mn/', () => {
     expect(city.sources.find((s) => /^Olmsted County centerlines/.test(s.name)).license).toMatch(/No license stated/);
     expect(sw).toMatchObject({ state: 'on', from: '2026-11-01' });
     for (const k of ['rule', 'afterpass', 'dataNotes', 'alerts']) expect(city.words[k]).not.toMatch(/[–—]/);
+  });
+  it.skipIf(!data || !city)('credits OpenStreetMap, and says the parity data derived from it is under the ODbL (owner, 2026-12-14)', () => {
+    expect(city.sources.find((s) => /^OpenStreetMap/.test(s.name)).license).toBe('ODbL 1.0, © OpenStreetMap contributors');
+    expect(city.credit).toMatch(/; some odd and even sides © OpenStreetMap contributors$/);
+    expect(ODBL).toMatch(/derived from OpenStreetMap address points, © OpenStreetMap contributors, and that parity data is available under the Open Database License/);
+    expect(data._meta.license).toBe(ODBL);
+    const report = JSON.parse(fs.readFileSync(new URL('../../data/rochester-mn/report.json', import.meta.url), 'utf8'));
+    expect(report.parity.license).toBe(ODBL);
   });
   it.skipIf(!data || !city || !sw)('the page reads it: the side for each date, 2 AM to 3 PM, and a side\'s next closing', () => {
     const P = globalThis.makeCity(city);
