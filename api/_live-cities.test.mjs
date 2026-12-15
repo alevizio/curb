@@ -135,6 +135,16 @@ describe('liveCity', () => {
     expect(id('Barcelona', 'Anzoátegui')).toBeNull();
     expect(id('Madrid', 'Spain')).toBeNull();
   });
+  it('Camden is found with its country or London, never by its name alone: Camden, New Jersey is a request like any other', () => {
+    for (const [city, region] of [['Camden', 'UK'], ['Camden', 'United Kingdom'], ['Camden', 'London'], ['Camden, London', ''], ['Camden London', ''],
+      ['Camden', 'England'], ['Camden, London, UK', ''], ['Camden', 'Greater London']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe('camden');
+    }
+    expect(id('Camden', '')).toBeNull();
+    expect(id('Camden', 'NJ')).toBeNull();
+    expect(id('Camden', 'New Jersey')).toBeNull();
+    expect(id('London', 'UK')).toBeNull();   // all of London is more than Camden
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');

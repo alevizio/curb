@@ -200,15 +200,20 @@ For the Council:
    suspension isn't approved?
 5. Street centrelines with the bays' road names, or USRNs on the bays, would place them without OpenStreetMap.
 
-## Before launch (not done here)
+## Launch (15 December 2026)
 
 - Done 15 December: the shared paid card on main (Barcelona, 24fe7c71), Camden's prices wired in (below), the launch commit.
-- The readable pages (`/camden/about`, `/camden/n`) are written at launch by `scripts/cities/city-pages.mjs` and `city-hoods.mjs`;
-  their shared shell already runs a British city's pages through `lib/i18n-gb.js` (gbHtml: "Thursday 1 January 2026", "a PCN",
-  "neighbourhood", a block a "section" since the pages count streets too) and the about page reads `words.owner` ("the Council's
-  page"). Read them once generated; the map page's head is British too.
-- The usual first European city work in europe.md: Request a city's country names, client error countries, About page and
-  llms.txt counts, the share card (`og` words are in city.json).
+- The readable pages (`/camden/about`, `/camden/n`), written at launch by `scripts/cities/city-pages.mjs` and `city-hoods.mjs`
+  through `lib/i18n-gb.js` (gbHtml: "Thursday 1 January 2026", "a PCN", "neighbourhood", a block a "section" since the pages
+  count streets too), the about page with `words.owner` ("the Council's page"): read once generated, British throughout. Two
+  fixes the launch test found: the kerb rule had turned CURB's own address into "kerb.guide" in the share tags (og:url,
+  og:image, twitter:image) of the map and the readable pages, and the British words made 14 neighbourhood pages' descriptions longer
+  than 160 characters after they were picked. The rule now leaves "curb.guide" alone, and a British page's description is
+  measured as it reads (city-hoods.mjs pickDesc).
+- The usual first city of a country (europe.md): Request a city answers "Camden" with "UK", "United Kingdom", "England",
+  "London" or "Greater London", never the name alone (Camden, New Jersey, stays a request like any other), nor "London" alone;
+  client errors count GB; /about, README and llms.txt count 48 cities in the US, Canada, Spain and the UK; the share card's
+  words are city.json's `og`.
 - The camden.gov.uk pages (holidays, suspensions, payment) sit behind a bot check that this build's tools may not pass: read them in
   a browser and confirm the holiday rule and the Christmas days above.
   READ 15-Dec-2026 in a browser (www.camden.gov.uk/parking-public-holidays, its Christmas and New Year table for 2026-27):

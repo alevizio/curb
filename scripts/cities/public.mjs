@@ -43,6 +43,10 @@ export const PUBLIC = [
   // card "Hours + price"; the City's regulated parking sections (Open Data BCN, CC BY 4.0, credit Ajuntament de Barcelona) on
   // OpenStreetMap (ODbL, credited)
   'barcelona',
+  // owner, 2026-12-15: Camden (London), Britain's first, in British English (its page, about pages and alerts) with the shared
+  // paid card's prices and no maximum stay; Camden Council's parking bays (OGL v3.0, credit Camden Council) on OpenStreetMap
+  // streets (ODbL, segments.json marked), its bay suspensions read live
+  'camden',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

@@ -414,6 +414,14 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   for byte). A paid head with no window coming says the side's own days (`paidDays`), never Buenos Aires's "Mon to Sat".
   Barcelona (public 2026-12-15): the Àrea Blava, the Àrea Verda and the residents-only curbs from the City's sections (Open Data
   BCN, CC BY 4.0) placed on OpenStreetMap streets (ODbL, segments.json marked), in Spain's Spanish. See docs/multi-city/barcelona.md.
+  British English works through lib/i18n-gb.js (city.json `languages: ['en-GB']`; lib/cities.js `gb`): the page as it renders, and at
+  build time the readable pages and the map page's head (gbHtml): "kerb" (never in "curb.guide"), "Pay by phone" for paid, "PCN",
+  "bank holiday", dates day first, "8.30am"; a readable page's description is measured as it reads (city-hoods.mjs pickDesc).
+  Pushes in British English (lib/notify-core.js COPY_GB, BAN_COPY_GB), with no language switch. Camden (London, public
+  2026-12-15): Camden Council's parking bays (OGL v3.0) placed on OpenStreetMap streets (ODbL, segments.json marked), prices in
+  the shared paid card and no maximum stay (owner, 2026-12-15), its bay suspensions read live like SF's temporary no parking
+  line (lib/camden-suspensions.js), and the bays the Council enforces on bank holidays held through them (flag 1 | 32). See
+  docs/multi-city/camden.md.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply

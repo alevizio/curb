@@ -68,11 +68,11 @@ export function staleDesktop(ua, now = Date.now()) {
   return +m[1] <= v0 + Math.floor((now - t0) / (28 * 864e5)) - 30;
 }
 
-// CURB's maps are all in the US, Canada and Spain (Barcelona, 2026-12-15), so an app event (a map load that failed, a block
-// that never opened, a locate) sent from anywhere else is not a driver on one of them: 90% of the scraper's reports came from
-// abroad. The country is the request's (Vercel's x-vercel-ip-country), only read here, never stored. Script errors count from
-// anywhere.
-const MAP_COUNTRIES = new Set(['US', 'CA', 'ES']);
+// CURB's maps are all in the US, Canada, Spain (Barcelona, 2026-12-15) and the UK (Camden, 2026-12-15), so an app event (a map
+// load that failed, a block that never opened, a locate) sent from anywhere else is not a driver on one of them: 90% of the
+// scraper's reports came from abroad. The country is the request's (Vercel's x-vercel-ip-country), only read here, never stored.
+// Script errors count from anywhere.
+const MAP_COUNTRIES = new Set(['US', 'CA', 'ES', 'GB']);
 // The browser's own push service failed (Chrome: "Registration failed - push service error", e.g. Brave with Google's
 // push messaging off, or a network that blocks it). The page tells the visitor; nothing in CURB can fix it.
 const PUSH_SERVICE = /push service (?:error|not available)/i;

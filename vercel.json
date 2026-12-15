@@ -831,6 +831,18 @@
       "destination": "/camden.html"
     },
     {
+      "source": "/camden/about",
+      "destination": "/camden/about.html"
+    },
+    {
+      "source": "/camden/n",
+      "destination": "/camden/n/index.html"
+    },
+    {
+      "source": "/camden/n/:slug",
+      "destination": "/camden/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

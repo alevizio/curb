@@ -127,6 +127,29 @@ Sources:
 - Snow route parking bans (the rule, the status card) (license: City page): https://www.calgary.ca/roads/conditions/snow-route-parking-bans.html
 - Calgary Parking, bylaws and fines (snow route: $80, $90, $120) (license: City page): https://www.calgaryparking.com/parking-enforcement/bylaws-fines.html
 
+## Camden, United Kingdom
+
+Map: https://curb.guide/camden. Rules page: https://curb.guide/camden/about. JSON: https://curb.guide/data/camden/city.json
+
+Parking rules. Most Camden streets are permit holders only in the zone's hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, park in a pay by phone bay or come back after the hours on the sign.
+
+Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.
+
+Fine: £160. Tow: sometimes.
+
+Camden Council, Parking Services holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); Early May bank holiday (Mon, May 4, 2026); Spring bank holiday (Mon, May 25, 2026); Summer bank holiday (Mon, Aug 31, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (substitute day) (Mon, Dec 28, 2026); New Year's Day (Fri, Jan 1, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); Early May bank holiday (Mon, May 3, 2027); Spring bank holiday (Mon, May 31, 2027); Summer bank holiday (Mon, Aug 30, 2027); Christmas Day (substitute day) (Mon, Dec 27, 2027); Boxing Day (substitute day) (Tue, Dec 28, 2027).
+
+The City's own page: https://www.camden.gov.uk/controlled-parking-zones
+
+Sources:
+- Parking Bays (Camden Council) (license: Open Government Licence v3.0): https://opendata.camden.gov.uk/d/7hiv-3r9k
+- Camden Controlled Parking Zones (Camden Council) (license: Open Government Licence v3.0): https://opendata.camden.gov.uk/d/vf6e-iymu
+- Camden Parking Suspensions (Camden Council), read live by the page (license: Open Government Licence v3.0): https://opendata.camden.gov.uk/d/av3b-8trg
+- Parking Services Penalty Charge Notices, current financial year (Camden Council): the cross-check (license: Open Government Licence v3.0): https://opendata.camden.gov.uk/d/4k7m-4gkk
+- Streets: OpenStreetMap contributors (Overpass API) (license: ODbL 1.0): https://www.openstreetmap.org/copyright
+- UK bank holidays, England and Wales (GOV.UK) (license: Open Government Licence v3.0): https://www.gov.uk/bank-holidays
+- London penalty charge levels from 7 April 2025 (Mayor's decision MD3328) (license: GLA page): https://www.london.gov.uk/md3328-london-councils-request-approval-increase-parking-and-traffic-enforcement-penalty-charges-and
+
 ## Chicago, Illinois
 
 Map: https://curb.guide/chicago. Rules page: https://curb.guide/chicago/about. JSON: https://curb.guide/data/chicago/city.json

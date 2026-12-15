@@ -25,13 +25,17 @@ const cityKey = (s) => plain(s).split(' ').map((w) => ({ st: 'saint', ste: 'sain
 const CODES = {
   Alberta: 'AB', California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Manitoba: 'MB', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
-  Spain: 'spain',
+  Spain: 'spain', 'United Kingdom': 'united kingdom',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
 // a European city's country in the languages people type it in, and the region its city.json (which names the country) doesn't
-const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp']) };
-const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'] };   // the province too
+const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp']),
+  'United Kingdom': new Set(['united kingdom', 'uk', 'gb', 'great britain', 'britain', 'england']) };
+const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'] };   // the province too
+// a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
+// or country, never by the name alone
+const NEEDS_REGION = new Set(['camden']);
 // other names people type for a live city
 const ALIASES = {
   sf: ['sf'],
@@ -121,7 +125,8 @@ export function liveCity(city, region = '') {
   // `tail`: words typed after the name with no comma. They must be the city's own state or country ("Paterson NJ"), so
   // "Oakland Park" is never Oakland.
   const find = (name, tail, parts) => FINDABLE.find((c) => c.keys.has(cityKey(name))
-    && (!tail || isRegion(tail, c) || isCountry(tail, c)) && regionAgrees(parts, c));
+    && (!tail || isRegion(tail, c) || isCountry(tail, c)) && regionAgrees(parts, c)
+    && (!NEEDS_REGION.has(c.id) || tail || parts.some(plain)));
   const [head, ...after] = String(city || '').split(',');
   const words = plain(head).split(' ');
   // the whole city field ("Washington, DC"), then the name before a comma, then before its last words

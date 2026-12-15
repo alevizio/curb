@@ -2,8 +2,8 @@
 // for the location once, right away; inside a public city's bounds it opens that city's map, in San Francisco it stays
 // (centered on the visitor), outside every map it stays and offers the cities page; a later visit, a refusal, a crawler, an
 // automated browser and the iPhone app are never sent anywhere. Also the locate button: outside San Francisco but inside a
-// public city, its toast offers that city's map. And Europe (owner, 2026-12-14; Barcelona public since 2026-12-15): zoomed out
-// over it, Barcelona's pin sits on Europe's outlines (never fetched while no map is there: the page with Barcelona taken out),
+// public city, its toast offers that city's map. And Europe (owner, 2026-12-14; Barcelona and Camden public since 2026-12-15):
+// zoomed out over it, Barcelona's pin sits on Europe's outlines (never fetched while no map is there: the page with both taken out),
 // a first visit there opens it and one elsewhere in Europe is shown Europe's maps.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
@@ -15,7 +15,7 @@ const PHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKi
 const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30 }, hoboken: { latitude: 40.744, longitude: -74.0305, accuracy: 30 },
   sf: { latitude: 37.7596, longitude: -122.4148, accuracy: 20 }, miami: { latitude: 25.7617, longitude: -80.1918, accuracy: 40 },
   boston: { latitude: 42.3601, longitude: -71.0589, accuracy: 20 }, oakland: { latitude: 37.8044, longitude: -122.2712, accuracy: 25 },
-  barcelona: { latitude: 41.3851, longitude: 2.1734, accuracy: 30 }, lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 } };
+  barcelona: { latitude: 41.3851, longitude: 2.1734, accuracy: 30 }, camden: { latitude: 51.5390, longitude: -0.1426, accuracy: 30 }, lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 } };
 
 const fails = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) fails.push(what); };
@@ -173,10 +173,10 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe with no map there (Barcelona taken out of CITY_MAPS): zoomed out over it, the Americas' outlines alone (Europe's
-  // never fetched)
-  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"barcelona"[^\n]*\n/m, '');
-  check(noEU !== home, 'index.html lists Barcelona in CITY_MAPS');
+  // Europe with no map there (Barcelona and Camden taken out of CITY_MAPS): zoomed out over it, the Americas' outlines alone
+  // (Europe's never fetched)
+  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden)"[^\n]*\n/gm, '');
+  check(home.split('\n').length - noEU.split('\n').length === 2, 'index.html lists Barcelona and Camden in CITY_MAPS');
   v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
@@ -195,6 +195,9 @@ try {
   await v.ctx.close();
   v = await visit({ at: 'barcelona' });
   check(v.out.path === '/barcelona', `a first visit in Barcelona opens /barcelona (landed on ${v.out.path})`);
+  await v.ctx.close();
+  v = await visit({ at: 'camden' });
+  check(v.out.path === '/camden', `a first visit in Camden opens /camden (landed on ${v.out.path})`);
   await v.ctx.close();
   v = await visit({ at: 'lyon' });
   const [lat, lng] = v.out.center || [];

@@ -29,7 +29,8 @@ describe('a city\'s landing page', () => {
       expect([...new Set(hrefs.filter((h) => h !== `/${id}/n`))].sort(), id).toEqual(want.filter((h) => h !== `/${id}/n`).sort());
       expect(hrefs, id).toContain(`/${id}/n`);
       // the cards: the ones with the most blocks (all of them up to GRID), the rest A to Z under them
-      const cards = [...sec.matchAll(/<a href="([^"]+)"><b>(?:[^<]|<wbr>)*<\/b><span>([\d,]+) blocks?<\/span><\/a>/g)];
+      // (a British city's pages call a block a "section": lib/i18n-gb.js gbHtml)
+      const cards = [...sec.matchAll(/<a href="([^"]+)"><b>(?:[^<]|<wbr>)*<\/b><span>([\d,]+) (?:blocks?|sections?)<\/span><\/a>/g)];
       expect(cards.length, id).toBe(links.hoods.length ? Math.min(GRID, links.hoods.length) : 1);
       expect(sec.includes('<details class="hall">'), id).toBe(links.hoods.length > GRID);
       expect(page.includes(' data-city-hoods="0"'), id).toBe(!links.hoods.length);

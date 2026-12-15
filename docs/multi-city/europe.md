@@ -62,6 +62,23 @@ Barcelona went public on 15 December ([barcelona.md](barcelona.md)). Of the need
 Still open: French of France, British English and the date order, the readable pages in Spanish or French, the forfait
 post-stationnement words, the owner word "the Council", and the other countries' names in Request a city.
 
+## Built with Camden (15 December 2026)
+
+Camden went public on 15 December ([camden.md](camden.md)). Done for every city since:
+
+| Need | Done in |
+|---|---|
+| British English, page, readable pages and pushes, for a city with city.json `languages: ['en-GB']`: "kerb", "Pay by phone", "PCN", "bank holiday", dates day first, "8.30am" | lib/i18n-gb.js (gb, gbHtml), lib/notify-core.js (COPY_GB, BAN_COPY_GB), lib/cities.js `gb`, city-page.mjs, city-pages.mjs |
+| The owner word: "the Council's page" | city.json `words.owner`, city-pages.mjs |
+| A permit side (flag 256) and live bay suspensions, shown like SF's temporary no parking line | city-page.mjs, lib/camden-suspensions.js (city.json `suspensions`) |
+| check-city's British check | scripts/check-city.mjs |
+| A readable page's description measured as it reads | city-hoods.mjs pickDesc |
+| Request a city's names for the UK ("UK", "England", "London"), and a city whose name another place shares answered only with its region (Camden, New Jersey) | api/_live-cities.js (COUNTRY_EU, REGION_EU, NEEDS_REGION) |
+| The client error country, the About page and llms.txt counting the UK | api/client-error.js, about.html, scripts/build-llms.mjs |
+
+Still open: French of France, the readable pages in Spanish or French, the forfait post-stationnement words, and the other
+countries' names in Request a city.
+
 ## What each city still needs
 
 Estimates are working time with tests, before review.

@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Camden Parking Rules Map (preview) | CURB</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Camden parking rules, street by street: the permit, pay by phone and loading bays of every street, from Camden Council's open data. A CURB preview.">
+<title>Camden Parking Rules Map | CURB</title>
+<meta name="description" content="Camden parking rules, street by street: the permit, pay by phone and loading bays of every street. Free, with alerts, from Camden Council's open data.">
 <link rel="canonical" href="https://curb.guide/camden">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Camden","url":"https://curb.guide/camden","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"isAccessibleForFree":true,"description":"Camden parking rules, block by block: the permit, pay by phone and loading bays of every street. Free, with alerts, from Camden Council's open data.","image":"https://curb.guide/og-camden.png?v=1","areaServed":{"@type":"City","name":"Camden, United Kingdom"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+</script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -1000,7 +1002,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<h1 class="srh">Camden parking rules map: the permit, pay by phone and loading bays of every street by block (a CURB preview)</h1>
+<h1 class="srh">Camden parking rules map: the permit, pay by phone and loading bays of every street on every block, with alerts</h1>
 <main id="map" aria-label="Camden parking map"></main>
 
 <div class="top">
@@ -1040,7 +1042,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>47 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>48 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1051,6 +1053,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-tx"><b>Support CURB</b><small>Keep it free &amp; ad-free</small></span>
         </a>
         <div class="im-sec" role="presentation">Camden</div>
+        <a class="im-item" href="/camden/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How parking works in Camden</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Parking rules by Camden neighborhood</small></span>
@@ -1140,17 +1146,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">47 cities</b>.</p>
-  <p>You're on Camden's map, <b>a preview</b>. Most Camden streets are permit holders only in the zone's hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, park in a pay by phone bay or come back after the hours on the sign. Tap where you parked for the rules.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">48 cities</b>.</p>
+  <p>You're on Camden's map. Most Camden streets are permit holders only in the zone's hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, park in a pay by phone bay or come back after the hours on the sign. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
-  <a class="wabout" href="/about">How it works →</a>
+  <a class="wabout" href="/camden/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Camden neighborhoods</summary><ul><li><a href="/camden?bbox=-0.1829,51.5419,-0.1509,51.5562" data-bbox="-0.1829,51.5419,-0.1509,51.5562">Belsize (CA-B)</a></li><li><a href="/camden?bbox=-0.1429,51.5178,-0.1222,51.5256" data-bbox="-0.1429,51.5178,-0.1222,51.5256">Bloomsbury (CA-E)</a></li><li><a href="/camden?bbox=-0.1374,51.5411,-0.1251,51.5488" data-bbox="-0.1374,51.5411,-0.1251,51.5488">Camden Square (CA-N)</a></li><li><a href="/camden?bbox=-0.1561,51.5323,-0.1355,51.5482" data-bbox="-0.1561,51.5323,-0.1355,51.5482">Camden Town (CA-F)</a></li><li><a href="/camden?bbox=-0.1500,51.5444,-0.1291,51.5582" data-bbox="-0.1500,51.5444,-0.1291,51.5582">East Kentish Town (CA-M)</a></li><li><a href="/camden?bbox=-0.1356,51.5371,-0.1295,51.5414" data-bbox="-0.1356,51.5371,-0.1295,51.5414">Elm Village (CA-X)</a></li><li><a href="/camden?bbox=-0.2108,51.5483,-0.1829,51.5592" data-bbox="-0.2108,51.5483,-0.1829,51.5592">Fortune Green and West End (CA-P)</a></li><li><a href="/camden?bbox=-0.1888,51.5503,-0.1591,51.5637" data-bbox="-0.1888,51.5503,-0.1591,51.5637">Hampstead (CA-H)</a></li><li><a href="/camden?bbox=-0.1604,51.5547,-0.1391,51.5716" data-bbox="-0.1604,51.5547,-0.1391,51.5716">Highgate (CA-U)</a></li><li><a href="/camden?bbox=-0.1344,51.5127,-0.1115,51.5208" data-bbox="-0.1344,51.5127,-0.1115,51.5208">Holborn and Covent Garden (CA-C)</a></li><li><a href="/camden?bbox=-0.1587,51.5458,-0.1410,51.5551" data-bbox="-0.1587,51.5458,-0.1410,51.5551">Kentish Town West (CA-L)</a></li><li><a href="/camden?bbox=-0.2135,51.5398,-0.1910,51.5565" data-bbox="-0.2135,51.5398,-0.1910,51.5565">Kilburn (CA-Q)</a></li><li><a href="/camden?bbox=-0.1955,51.5345,-0.1750,51.5455" data-bbox="-0.1955,51.5345,-0.1750,51.5455">Kilburn Priory (CA-K)</a></li><li><a href="/camden?bbox=-0.1360,51.5176,-0.1053,51.5309" data-bbox="-0.1360,51.5176,-0.1053,51.5309">King's Cross (CA-D)</a></li><li><a href="/camden?bbox=-0.1851,51.5622,-0.1793,51.5690" data-bbox="-0.1851,51.5622,-0.1793,51.5690">North End (CA-V)</a></li><li><a href="/camden?bbox=-0.1757,51.5358,-0.1474,51.5442" data-bbox="-0.1757,51.5358,-0.1474,51.5442">Primrose Hill (CA-J)</a></li><li><a href="/camden?bbox=-0.1969,51.5530,-0.1813,51.5630" data-bbox="-0.1969,51.5530,-0.1813,51.5630">Redington and Frognal (CA-S)</a></li><li><a href="/camden?bbox=-0.1483,51.5239,-0.1223,51.5457" data-bbox="-0.1483,51.5239,-0.1223,51.5457">Somers Town (CA-G)</a></li><li><a href="/camden?bbox=-0.1932,51.5406,-0.1778,51.5503" data-bbox="-0.1932,51.5406,-0.1778,51.5503">Swiss Cottage (CA-R)</a></li></ul></details>
+  <details class="whoods"><summary>Camden neighborhoods</summary><ul><li><a href="/camden?bbox=-0.1829,51.5419,-0.1509,51.5562" data-bbox="-0.1829,51.5419,-0.1509,51.5562">Belsize (CA-B)</a></li><li><a href="/camden?bbox=-0.1429,51.5178,-0.1222,51.5256" data-bbox="-0.1429,51.5178,-0.1222,51.5256">Bloomsbury (CA-E)</a></li><li><a href="/camden?bbox=-0.1374,51.5411,-0.1251,51.5488" data-bbox="-0.1374,51.5411,-0.1251,51.5488">Camden Square (CA-N)</a></li><li><a href="/camden?bbox=-0.1561,51.5323,-0.1355,51.5482" data-bbox="-0.1561,51.5323,-0.1355,51.5482">Camden Town (CA-F)</a></li><li><a href="/camden?bbox=-0.1500,51.5444,-0.1291,51.5582" data-bbox="-0.1500,51.5444,-0.1291,51.5582">East Kentish Town (CA-M)</a></li><li><a href="/camden?bbox=-0.1356,51.5371,-0.1295,51.5414" data-bbox="-0.1356,51.5371,-0.1295,51.5414">Elm Village (CA-X)</a></li><li><a href="/camden?bbox=-0.2108,51.5483,-0.1829,51.5592" data-bbox="-0.2108,51.5483,-0.1829,51.5592">Fortune Green and West End (CA-P)</a></li><li><a href="/camden?bbox=-0.1888,51.5503,-0.1591,51.5637" data-bbox="-0.1888,51.5503,-0.1591,51.5637">Hampstead (CA-H)</a></li><li><a href="/camden?bbox=-0.1604,51.5547,-0.1391,51.5716" data-bbox="-0.1604,51.5547,-0.1391,51.5716">Highgate (CA-U)</a></li><li><a href="/camden?bbox=-0.1344,51.5127,-0.1115,51.5208" data-bbox="-0.1344,51.5127,-0.1115,51.5208">Holborn and Covent Garden (CA-C)</a></li><li><a href="/camden?bbox=-0.1587,51.5458,-0.1410,51.5551" data-bbox="-0.1587,51.5458,-0.1410,51.5551">Kentish Town West (CA-L)</a></li><li><a href="/camden?bbox=-0.2135,51.5398,-0.1910,51.5565" data-bbox="-0.2135,51.5398,-0.1910,51.5565">Kilburn (CA-Q)</a></li><li><a href="/camden?bbox=-0.1955,51.5345,-0.1750,51.5455" data-bbox="-0.1955,51.5345,-0.1750,51.5455">Kilburn Priory (CA-K)</a></li><li><a href="/camden?bbox=-0.1360,51.5176,-0.1053,51.5309" data-bbox="-0.1360,51.5176,-0.1053,51.5309">King's Cross (CA-D)</a></li><li><a href="/camden?bbox=-0.1851,51.5622,-0.1793,51.5690" data-bbox="-0.1851,51.5622,-0.1793,51.5690">North End (CA-V)</a></li><li><a href="/camden?bbox=-0.1757,51.5358,-0.1474,51.5442" data-bbox="-0.1757,51.5358,-0.1474,51.5442">Primrose Hill (CA-J)</a></li><li><a href="/camden?bbox=-0.1969,51.5530,-0.1813,51.5630" data-bbox="-0.1969,51.5530,-0.1813,51.5630">Redington and Frognal (CA-S)</a></li><li><a href="/camden?bbox=-0.1483,51.5239,-0.1223,51.5457" data-bbox="-0.1483,51.5239,-0.1223,51.5457">Somers Town (CA-G)</a></li><li><a href="/camden?bbox=-0.1932,51.5406,-0.1778,51.5503" data-bbox="-0.1932,51.5406,-0.1778,51.5503">Swiss Cottage (CA-R)</a></li></ul></details><a class="whoodlink" href="/camden/n">Camden, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://opendata.camden.gov.uk/d/7hiv-3r9k" target="_blank" rel="noopener">Parking data from Camden Council, under the Open Government Licence v3.0. Streets © OpenStreetMap contributors (ODbL)</a>. The posted sign always wins.</p>
 </div>
 
@@ -1211,7 +1217,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="camden";</script>
-<script src="/lib/city-configs.js?v=143316ee"></script>
+<script src="/lib/city-configs.js?v=f1bde035"></script>
 <script src="/lib/city.js?v=c3f48348"></script>
 <script src="/lib/i18n-gb.js?v=a7d1dd2b"></script>
 <script>window.CURB_GB&&CURB_GB.startI18n([]);</script>
@@ -3843,6 +3849,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"somerville","name":"Somerville","region":"Massachusetts","path":"/somerville","center":[42.3876,-71.0995],"bounds":[[42.3733,-71.1346],[42.4174,-71.0776]]},
 {"id":"malden","name":"Malden","region":"Massachusetts","path":"/malden","center":[42.4265,-71.066],"bounds":[[42.4131,-71.0894],[42.4444,-71.0215]]},
 {"id":"syracuse","name":"Syracuse","region":"New York","path":"/syracuse","center":[43.04,-76.129],"bounds":[[42.9871,-76.1998],[43.0839,-76.0863]]},
+{"id":"camden","name":"Camden","region":"United Kingdom","path":"/camden","center":[51.5418,-0.1468],"bounds":[[51.5109,-0.2152],[51.5737,-0.1042]]},
 {"id":"santa-monica","name":"Santa Monica","region":"California","path":"/santa-monica","center":[34.011,-118.4654],"bounds":[[33.9958,-118.5172],[34.0519,-118.4468]]},
 {"id":"glendale","name":"Glendale","region":"California","path":"/glendale","center":[34.1469,-118.2469],"bounds":[[34.1173,-118.3065],[34.2234,-118.2261]]},
 {"id":"revere","name":"Revere","region":"Massachusetts","path":"/revere","center":[42.4085,-71.012],"bounds":[[42.392,-71.033],[42.4474,-70.9608]]},
@@ -4015,7 +4022,7 @@ function placeFix(p,quiet){
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
     else if(!mapAt(c.latitude,c.longitude)){ showAllCities(c.latitude,c.longitude); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
-    else toast("You're outside Camden, and this preview only covers Camden. Search a street or tap a curb.");
+    else toast("You're outside Camden, and this map only covers Camden. Search a street or tap a curb.");
     return;
   }
   if(!(acc>ACC_MAX)){  // unknown (null/0/NaN) is trusted, as before

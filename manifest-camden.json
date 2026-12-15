@@ -1,7 +1,7 @@
 {
-  "name": "CURB Camden (preview)",
+  "name": "CURB Camden",
   "short_name": "CURB Camden",
-  "description": "Camden parking rules, block by block. A preview on Camden Council's open data.",
+  "description": "Camden parking rules, block by block, from Camden Council's open data.",
   "start_url": "/camden",
   "scope": "/",
   "display": "standalone",

@@ -280,7 +280,9 @@ function pickTitle(tries, taken) {
   taken.add(t);
   return t;
 }
-const pickDesc = (tries) => tries.find((x) => x.length <= 160) || tries[tries.length - 1];
+// the first description that fits in 160 characters as it reads: a British city's pages go through lib/i18n-gb.js as they are
+// written (city-pages.mjs page), which makes them longer ("section by section", "a penalty charge notice")
+const pickDesc = (tries, british) => tries.find((x) => (british ? globalThis.CURB_GB.gbHtml(x) : x).length <= 160) || tries[tries.length - 1];
 
 // A city's blocks, each in its neighborhood (the data's own, or the boundary file's), and the neighborhoods that get a page:
 // each with MIN_BLOCKS or more, A to Z, with its page's slug. The rest go to "Other streets", or, when no neighborhood has a
@@ -323,6 +325,7 @@ export function hoodLinks(id) {
 export function buildCity(id) {
   const c = readJSON(`data/${id}/city.json`), seg = readJSON(`data/${id}/segments.json`);
   const name = c.name, term = ruleTerm(c), Term = term.replace(/\b\w/g, (ch) => ch.toUpperCase());
+  const british = (c.languages || []).includes('en-GB');
   const generated = cityDataDate(id);
   // the areas: each neighborhood with MIN_BLOCKS or more, then the rest ("Other streets"), or every street when none has
   const { all, bounds, hoods, rest, small } = areasOf(id, c, seg), src = hoodSource(c, bounds);
@@ -394,7 +397,7 @@ export function buildCity(id) {
     const description = pickDesc([
       `${lead}, block by block, with each side's days and hours.${c.fine ? ` A ticket is ${c.fine}.` : ''} Free map with alerts.`,
       `${lead}, block by block, with each side's days and hours. Free map with alerts.`,
-      `${lead}, with each side's days and hours.`]);
+      `${lead}, with each side's days and hours.`], british);
     const h1 = area.kind === 'hood' ? `${place} ${term}` : every ? `${name} ${term}, every street` : `${name} ${term}: other streets`;
     // the way here: Cities › <City> (its landing page) › Neighborhoods › <area> (› Streets D to K)
     const areaCrumb = every ? 'Every street' : area.name, up = every ? [] : [['Neighborhoods', index]], more = p > 0 ? [[`Streets ${range}`, path]] : [];
@@ -530,7 +533,7 @@ ${nearby.length ? `
     const nBlocks = all.length;
     const title = pickTitle([`${name} ${Term} by Neighborhood | CURB`, `${name} ${Term} by Neighborhood`, `${name} ${Term}: Neighborhoods | CURB`, `${name} Neighborhoods | CURB`], taken);
     const description = pickDesc([`${cap(term)} in ${name} by neighborhood: ${plural(hoods.length, 'neighborhood')}, ${num(nBlocks)} blocks, each street block by block with each side's days and hours. Free map with alerts.`,
-      `${cap(term)} in ${name} by neighborhood: ${num(nBlocks)} blocks, street by street, with each side's days and hours.`]);
+      `${cap(term)} in ${name} by neighborhood: ${num(nBlocks)} blocks, street by street, with each side's days and hours.`], british);
     const card = ({ area, parts }) => `<a href="${parts[0].path}"><b>${esc(area.name)}</b><span>${plural(area.blocks.length, 'block')} · ${plural(new Set(area.blocks.map((b) => b.s)).size, 'street')}</span></a>`;
     const otherArea = done.find((x) => x.area.kind === 'other');
     const body = `  <section class="wrap hero" style="grid-template-columns:1fr">
