@@ -25,8 +25,8 @@ the generators of [launch-when-approved.md](launch-when-approved.md)); the owner
 - Fine: **$50, $95 after 30 days** (City Code § 307-11, "Parking prohibited on bus routes during certain hours"; the 2026
   summonses are $50). Tow: the City couldn't confirm, so the page says nothing about towing.
 - Alternate parking (step two, branch build/buffalo-alt): **847 blocks** read from the City's 2026 tickets, each side closed
-  6 PM Monday to 6 PM Thursday or 6 PM Thursday to 6 PM Monday, in `data/buffalo/alternate.json`. No page reads it until the
-  shared half-week view lands. 14 signs read in Street View agree with it.
+  6 PM Monday to 6 PM Thursday or 6 PM Thursday to 6 PM Monday, on the map in the half-week view the owner picked, with a push at
+  5 PM the Monday or Thursday a watched side closes. 14 signs read in Street View agree with it. The bus route ban is unchanged.
 
 ## How the rule works
 
@@ -190,14 +190,16 @@ Options for the owner:
   evenings", without claiming the rule; no alerts. Small and honest, but tells a driver less.
 
 **Owner pick, 2026-12-14: A**, the half-week view: "BUFFALO · ALTERNATE PARKING", sides switch Monday and Thursday at 6 PM, and a
-push "Switch sides by 6 PM tonight" at 5 PM on Mondays and Thursdays. The view is shared code, built for Syracuse first; Buffalo's
-data waits for it.
+push "Switch sides by 6 PM tonight" at 5 PM on Mondays and Thursdays. Built on the cycle code Syracuse added (lib/city.js
+`cycleOf`, a third kind, 'half'): see "On the page" below.
 
 ### The half-week data
 
-Build: `node scripts/cities/buffalo-alternate.mjs` (it reads the caches `buffalo.mjs` fills), tests: `npx vitest run
-scripts/cities/buffalo-alternate.test.mjs`. Output: `data/buffalo/alternate.json`, **847 blocks** (210 KB, 41 KB gzipped). No
-page reads it yet, and the bus route ban (`segments.json`) is unchanged.
+Build: `node scripts/cities/buffalo-alternate.mjs` (it reads the caches `buffalo.mjs` fills), then `node scripts/cities/buffalo.mjs`,
+which folds it into `segments.json`; tests: `npx vitest run scripts/cities/buffalo-alternate.test.mjs scripts/cities/buffalo.test.mjs`.
+`data/buffalo/alternate.json` holds **847 blocks** (210 KB, 41 KB gzipped); in `segments.json` they are 845 blocks of their own
+plus Berkshire Ave's two, whose rules ride on the three bus blocks they run along (741, 9852, 745), so one sheet shows both rules.
+The bus route ban's 1,935 blocks and 277 mornings are byte for byte as before (`segments.json` grows to 709 KB, 111 KB gzipped).
 
 - **A block** is a TIGER edge (id "T<TLID>") with its street, cross streets, neighborhood, house numbers and odd side, and for
   each side its compass name and the half-week it is closed: `mon-thu` (6 PM Monday to 6 PM Thursday) or `thu-mon` (6 PM
@@ -259,6 +261,32 @@ Each sign stands on one side; the data gives the other side the other half-week.
 sign mid-block (the signs stand near the corners), and the East Side blocks tried in Lovejoy, Kaisertown and Kenfield showed none,
 so the sample leans north and south. `buffalo-alternate.test.mjs` holds the 14 clear readings against the data.
 
+### On the page
+
+The city's page gets the half-week view, the cycle model's third kind (city.json `winter.semiweekly` = { at: 18, alert: 17,
+days: [1, 4] }, `winter.from` 2026-12-10 to `winter.to` 2027-12-30; the switch, `data/buffalo/winter.json`, is on). A side closed
+from Monday names the list of Mondays (`[-1, 18, 24, 0, 0, 5, "mon"]`), the other the Thursdays (`"thu"`): flag 4 the
+side-switching rule, 1 holidays too, no tow flag.
+
+- **Plate**: "BUFFALO · ALTERNATE PARKING" / "Sides switch Mon and Thu at 6 PM" / "Next switch: Thu 6 PM" ("6 PM today" on a switch
+  day). No side for the whole city: each block's own.
+- **Sides**: the closed side red, "No parking until Thu 6 PM"; the open one green, "Park until Thu 6 PM"; never amber. The sheet's
+  facts: the switch's countdown, the $50 fine, the other side. Under them, "Side read from the City's tickets. The sign on your
+  block wins." (city.json `words.winterAfterpass`); a bus route side keeps its own line. The legend keeps the page's words ("Clear",
+  "Soon", "Now"), which the bus route sides share.
+- **Push**: one at 5 PM the Monday or Thursday a watched side closes, "Switch sides by 6 PM tonight" / "Lafayette Ave, north side:
+  no parking from 6 PM tonight to Thu Dec 17, 6 PM." A bus route watch keeps its 9 PM push.
+- **A side with both rules** (Berkshire Ave, Parkridge Ave to Bailey Ave, north side): the map ranks each rule and keeps the
+  stricter color (red while closed for alternate parking, the night ban's amber or red otherwise). The sheet keeps the page's own
+  verdict and line, the night ban's, while the side is open and the ban comes first, with "Even side · OK until Thu Dec 17, 6 PM,
+  then no parking to Mon Dec 21, 6 PM" under them; once the side closes, or closes first, the alternate verdict, its line, then the
+  ban's.
+- **Street pages and /buffalo/about**: "No parking from 6 PM Monday to 6 PM Thursday" on a street's sides; the about page answers
+  "How does alternate parking work in Buffalo?" (city.json `words.faq`). The title words still say winter parking: renaming the
+  page is the owner's call.
+- **Checks**: `scripts/check-city.mjs buffalo` reads a Tuesday at 10 AM, Thursday 5:55 and 6:05 PM, and Berkshire Ave on a
+  Tuesday and a Thursday evening; lib/winter-ui.test.mjs and lib/notify-core.test.mjs read the same words and pushes.
+
 ## Gaps
 
 1. The City's announced start, delays and early end: not in any data. The map says the ordinance's dates, November 15 to April 1.
@@ -276,6 +304,7 @@ so the sample leans north and south. `buffalo-alternate.test.mjs` holds the 14 c
 7. An alert carries 96 mornings (about three months); a watch whose map isn't reopened by then goes quiet.
 8. Alternate parking is read from the City's tickets, not a City list: a signed block with few tickets is blank, and a block whose
    signs changed can be wrong until the next year's tickets show it. The signs win.
+9. The alternate parking lists run to December 30, 2027: rebuild before then (`buffalo.test.mjs` fails a month ahead).
 
 ## Questions for the City (Open Data Buffalo, Parking Enforcement)
 
