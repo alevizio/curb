@@ -1,0 +1,555 @@
+{
+ "id": "stockholm",
+ "name": "Stockholm",
+ "region": "Sweden",
+ "tz": "Europe/Stockholm",
+ "center": [
+  59.3165,
+  18.0715
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   59.2291,
+   17.7939
+  ],
+  [
+   59.422,
+   18.1955
+  ]
+ ],
+ "languages": [
+  "sv",
+  "en"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Abrahamsberg",
+   "bbox": "17.9457,59.3295,17.9535,59.3366"
+  },
+  {
+   "name": "Akalla",
+   "bbox": "17.9036,59.4122,17.9250,59.4199"
+  },
+  {
+   "name": "Alvik",
+   "bbox": "17.9730,59.3266,17.9834,59.3331"
+  },
+  {
+   "name": "Aspudden",
+   "bbox": "17.9881,59.3051,18.0087,59.3098"
+  },
+  {
+   "name": "Bagarmossen",
+   "bbox": "18.1227,59.2712,18.1462,59.2803"
+  },
+  {
+   "name": "Bandhagen",
+   "bbox": "18.0394,59.2641,18.0606,59.2727"
+  },
+  {
+   "name": "Beckomberga",
+   "bbox": "17.8965,59.3544,17.9053,59.3660"
+  },
+  {
+   "name": "Björkhagen",
+   "bbox": "18.1068,59.2879,18.1216,59.2980"
+  },
+  {
+   "name": "Blackeberg",
+   "bbox": "17.8749,59.3427,17.8925,59.3524"
+  },
+  {
+   "name": "Bredäng",
+   "bbox": "17.9263,59.2909,17.9438,59.2983"
+  },
+  {
+   "name": "Bromma Kyrka",
+   "bbox": "17.9060,59.3505,17.9313,59.3576"
+  },
+  {
+   "name": "Bromsten",
+   "bbox": "17.9050,59.3699,17.9289,59.3865"
+  },
+  {
+   "name": "Bällsta",
+   "bbox": "17.9242,59.3624,17.9359,59.3682"
+  },
+  {
+   "name": "Eneby",
+   "bbox": "17.9059,59.3574,17.9180,59.3629"
+  },
+  {
+   "name": "Enskede Gård",
+   "bbox": "18.0605,59.2839,18.0795,59.2937"
+  },
+  {
+   "name": "Enskededalen",
+   "bbox": "18.0982,59.2773,18.1127,59.2855"
+  },
+  {
+   "name": "Enskedefältet",
+   "bbox": "18.0499,59.2827,18.0708,59.2929"
+  },
+  {
+   "name": "Fagersjö",
+   "bbox": "18.0489,59.2456,18.0715,59.2536"
+  },
+  {
+   "name": "Farsta",
+   "bbox": "18.0785,59.2389,18.1053,59.2513"
+  },
+  {
+   "name": "Farsta Strand",
+   "bbox": "18.0771,59.2319,18.1136,59.2386"
+  },
+  {
+   "name": "Flysta",
+   "bbox": "17.8919,59.3652,17.9115,59.3742"
+  },
+  {
+   "name": "Fredhäll",
+   "bbox": "17.9970,59.3276,18.0116,59.3319"
+  },
+  {
+   "name": "Fruängen",
+   "bbox": "17.9534,59.2806,17.9743,59.2886"
+  },
+  {
+   "name": "Gamla Enskede",
+   "bbox": "18.0734,59.2768,18.0981,59.2881"
+  },
+  {
+   "name": "Gamla Stan",
+   "bbox": "18.0647,59.3226,18.0743,59.3280"
+  },
+  {
+   "name": "Grimsta",
+   "bbox": "17.8536,59.3532,17.8809,59.3652"
+  },
+  {
+   "name": "Gröndal",
+   "bbox": "17.9888,59.3135,18.0162,59.3175"
+  },
+  {
+   "name": "Gubbängen",
+   "bbox": "18.0742,59.2600,18.0969,59.2662"
+  },
+  {
+   "name": "Hagsätra",
+   "bbox": "18.0030,59.2577,18.0243,59.2674"
+  },
+  {
+   "name": "Hammarbyhöjden",
+   "bbox": "18.0874,59.2901,18.1069,59.2997"
+  },
+  {
+   "name": "Herrängen",
+   "bbox": "17.9565,59.2695,17.9774,59.2794"
+  },
+  {
+   "name": "Hjorthagen",
+   "bbox": "18.0862,59.3524,18.1025,59.3605"
+  },
+  {
+   "name": "Husby",
+   "bbox": "17.9207,59.4057,17.9335,59.4128"
+  },
+  {
+   "name": "Hägersten",
+   "bbox": "17.9572,59.2965,17.9870,59.3068"
+  },
+  {
+   "name": "Hägerstensåsen",
+   "bbox": "17.9786,59.2917,17.9921,59.3022"
+  },
+  {
+   "name": "Hässelby Gård",
+   "bbox": "17.8291,59.3636,17.8538,59.3736"
+  },
+  {
+   "name": "Hässelby Strand",
+   "bbox": "17.8269,59.3579,17.8415,59.3653"
+  },
+  {
+   "name": "Hässelby Villastad",
+   "bbox": "17.7990,59.3655,17.8371,59.3949"
+  },
+  {
+   "name": "Högdalen",
+   "bbox": "18.0265,59.2595,18.0577,59.2676"
+  },
+  {
+   "name": "Höglandet",
+   "bbox": "17.9313,59.3201,17.9428,59.3277"
+  },
+  {
+   "name": "Hökarängen",
+   "bbox": "18.0726,59.2512,18.0980,59.2594"
+  },
+  {
+   "name": "Johanneshov",
+   "bbox": "18.0723,59.2875,18.0903,59.2986"
+  },
+  {
+   "name": "Kista",
+   "bbox": "17.9298,59.3961,17.9610,59.4115"
+  },
+  {
+   "name": "Kristineberg",
+   "bbox": "17.9980,59.3318,18.0175,59.3390"
+  },
+  {
+   "name": "Kungsholmen",
+   "bbox": "18.0214,59.3268,18.0527,59.3386"
+  },
+  {
+   "name": "Kälvesta",
+   "bbox": "17.8405,59.3798,17.8655,59.3859"
+  },
+  {
+   "name": "Kärrtorp",
+   "bbox": "18.1020,59.2808,18.1203,59.2884"
+  },
+  {
+   "name": "Ladugårdsgärdet",
+   "bbox": "18.0837,59.3395,18.1142,59.3488"
+  },
+  {
+   "name": "Larsboda",
+   "bbox": "18.0988,59.2353,18.1184,59.2415"
+  },
+  {
+   "name": "Liljeholmen",
+   "bbox": "18.0098,59.3021,18.0336,59.3145"
+  },
+  {
+   "name": "Lilla Essingen",
+   "bbox": "18.0009,59.3227,18.0091,59.3262"
+  },
+  {
+   "name": "Liseberg",
+   "bbox": "18.0221,59.2834,18.0300,59.2888"
+  },
+  {
+   "name": "Lunda",
+   "bbox": "17.8644,59.3880,17.8873,59.3953"
+  },
+  {
+   "name": "Långbro",
+   "bbox": "17.9780,59.2740,18.0002,59.2869"
+  },
+  {
+   "name": "Långsjö",
+   "bbox": "17.9720,59.2649,17.9895,59.2752"
+  },
+  {
+   "name": "Marieberg",
+   "bbox": "18.0093,59.3260,18.0275,59.3317"
+  },
+  {
+   "name": "Mariehäll",
+   "bbox": "17.9450,59.3581,17.9587,59.3657"
+  },
+  {
+   "name": "Midsommarkransen",
+   "bbox": "17.9923,59.2986,18.0151,59.3050"
+  },
+  {
+   "name": "Mälarhöjden",
+   "bbox": "17.9463,59.2907,17.9624,59.3031"
+  },
+  {
+   "name": "Nockeby",
+   "bbox": "17.9157,59.3235,17.9353,59.3319"
+  },
+  {
+   "name": "Nockebyhov",
+   "bbox": "17.9023,59.3291,17.9304,59.3359"
+  },
+  {
+   "name": "Norra Djurgården",
+   "bbox": "18.0522,59.3450,18.0740,59.3726"
+  },
+  {
+   "name": "Norra Ängby",
+   "bbox": "17.8891,59.3426,17.9232,59.3545"
+  },
+  {
+   "name": "Norrmalm",
+   "bbox": "18.0477,59.3293,18.0775,59.3398"
+  },
+  {
+   "name": "Nälsta",
+   "bbox": "17.8680,59.3670,17.8952,59.3785"
+  },
+  {
+   "name": "Olovslund",
+   "bbox": "17.9353,59.3265,17.9447,59.3327"
+  },
+  {
+   "name": "Reimersholme",
+   "bbox": "18.0178,59.3176,18.0255,59.3197"
+  },
+  {
+   "name": "Riksby",
+   "bbox": "17.9302,59.3369,17.9528,59.3455"
+  },
+  {
+   "name": "Rinkeby",
+   "bbox": "17.9232,59.3842,17.9380,59.3924"
+  },
+  {
+   "name": "Råcksta",
+   "bbox": "17.8760,59.3540,17.8919,59.3663"
+  },
+  {
+   "name": "Rågsved",
+   "bbox": "18.0166,59.2525,18.0371,59.2610"
+  },
+  {
+   "name": "Skarpnäcks Gård",
+   "bbox": "18.1107,59.2641,18.1446,59.2801"
+  },
+  {
+   "name": "Skrubba",
+   "bbox": "18.1897,59.2371,18.1935,59.2403"
+  },
+  {
+   "name": "Skärholmen",
+   "bbox": "17.8977,59.2740,17.9098,59.2814"
+  },
+  {
+   "name": "Sköndal",
+   "bbox": "18.1008,59.2503,18.1231,59.2637"
+  },
+  {
+   "name": "Smedslätten",
+   "bbox": "17.9606,59.3159,17.9749,59.3250"
+  },
+  {
+   "name": "Solberga",
+   "bbox": "17.9895,59.2785,18.0154,59.2915"
+  },
+  {
+   "name": "Solhem",
+   "bbox": "17.8693,59.3752,17.9055,59.3887"
+  },
+  {
+   "name": "Stadshagen",
+   "bbox": "18.0054,59.3320,18.0257,59.3405"
+  },
+  {
+   "name": "Stora Essingen",
+   "bbox": "17.9830,59.3180,17.9953,59.3249"
+  },
+  {
+   "name": "Stora Mossen",
+   "bbox": "17.9549,59.3291,17.9705,59.3354"
+  },
+  {
+   "name": "Stureby",
+   "bbox": "18.0412,59.2685,18.0630,59.2836"
+  },
+  {
+   "name": "Sundby",
+   "bbox": "17.9063,59.3622,17.9210,59.3767"
+  },
+  {
+   "name": "Svedmyra",
+   "bbox": "18.0648,59.2709,18.0770,59.2784"
+  },
+  {
+   "name": "Sätra",
+   "bbox": "17.8964,59.2837,17.9305,59.2931"
+  },
+  {
+   "name": "Södermalm",
+   "bbox": "18.0300,59.3063,18.0971,59.3207"
+  },
+  {
+   "name": "Södra Hammarbyhamnen",
+   "bbox": "18.0815,59.3007,18.1130,59.3125"
+  },
+  {
+   "name": "Södra Ängby",
+   "bbox": "17.8893,59.3379,17.9052,59.3453"
+  },
+  {
+   "name": "Tallkrogen",
+   "bbox": "18.0768,59.2664,18.0936,59.2755"
+  },
+  {
+   "name": "Tensta",
+   "bbox": "17.8977,59.3901,17.9148,59.3978"
+  },
+  {
+   "name": "Traneberg",
+   "bbox": "17.9761,59.3319,17.9930,59.3400"
+  },
+  {
+   "name": "Ulvsunda",
+   "bbox": "17.9555,59.3355,17.9770,59.3410"
+  },
+  {
+   "name": "Ulvsunda Industriområde",
+   "bbox": "17.9565,59.3420,17.9759,59.3548"
+  },
+  {
+   "name": "Vasastaden",
+   "bbox": "18.0302,59.3378,18.0632,59.3503"
+  },
+  {
+   "name": "Vinsta",
+   "bbox": "17.8417,59.3694,17.8645,59.3797"
+  },
+  {
+   "name": "Vårberg",
+   "bbox": "17.8718,59.2730,17.8932,59.2820"
+  },
+  {
+   "name": "Vällingby",
+   "bbox": "17.8624,59.3600,17.8835,59.3708"
+  },
+  {
+   "name": "Västberga",
+   "bbox": "17.9886,59.2905,18.0196,59.2993"
+  },
+  {
+   "name": "Västertorp",
+   "bbox": "17.9582,59.2900,17.9771,59.2960"
+  },
+  {
+   "name": "Åkeshov",
+   "bbox": "17.9261,59.3362,17.9371,59.3408"
+  },
+  {
+   "name": "Åkeslund",
+   "bbox": "17.9313,59.3325,17.9466,59.3376"
+  },
+  {
+   "name": "Ålsten",
+   "bbox": "17.9433,59.3180,17.9588,59.3284"
+  },
+  {
+   "name": "Årsta",
+   "bbox": "18.0330,59.2934,18.0709,59.3016"
+  },
+  {
+   "name": "Älvsjö",
+   "bbox": "17.9954,59.2687,18.0146,59.2782"
+  },
+  {
+   "name": "Äppelviken",
+   "bbox": "17.9629,59.3241,17.9807,59.3296"
+  },
+  {
+   "name": "Örby",
+   "bbox": "18.0199,59.2666,18.0416,59.2788"
+  },
+  {
+   "name": "Örby Slott",
+   "bbox": "18.0201,59.2756,18.0389,59.2849"
+  },
+  {
+   "name": "Östberga",
+   "bbox": "18.0274,59.2828,18.0431,59.2960"
+  },
+  {
+   "name": "Östermalm",
+   "bbox": "18.0639,59.3319,18.1026,59.3461"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "Nyårsdagen",
+  "2026-01-06": "Trettondedag jul",
+  "2026-04-03": "Långfredagen",
+  "2026-04-05": "Påskdagen",
+  "2026-04-06": "Annandag påsk",
+  "2026-05-01": "Första maj",
+  "2026-05-14": "Kristi himmelsfärdsdag",
+  "2026-06-06": "Sveriges nationaldag",
+  "2026-06-20": "Midsommardagen",
+  "2026-10-31": "Alla helgons dag",
+  "2026-12-25": "Juldagen",
+  "2026-12-26": "Annandag jul",
+  "2027-01-01": "Nyårsdagen",
+  "2027-01-06": "Trettondedag jul",
+  "2027-03-26": "Långfredagen",
+  "2027-03-28": "Påskdagen",
+  "2027-03-29": "Annandag påsk",
+  "2027-05-01": "Första maj",
+  "2027-05-06": "Kristi himmelsfärdsdag",
+  "2027-06-06": "Sveriges nationaldag",
+  "2027-06-26": "Midsommardagen",
+  "2027-11-06": "Alla helgons dag",
+  "2027-12-25": "Juldagen",
+  "2027-12-26": "Annandag jul"
+ },
+ "holidaysSource": "https://parkering.stockholm/parkeringsregler/parkering-pa-helger/",
+ "holidayRule": "all",
+ "fine": "SEK 1,100",
+ "tow": "sometimes",
+ "fineSource": "https://parkering.stockholm/felparkering/parkeringsanmarkning/",
+ "fineNote": "A car that blocks the work can also be moved: from SEK 2,750 to the City's pound, SEK 3,450 for a move at once",
+ "agency": "Stockholms stad, Trafikkontoret",
+ "scheduleUrl": "https://parkering.stockholm/en/parking-regulations/scheduled-street-maintenance/",
+ "sources": [
+  {
+   "name": "Servicedagar: the City of Stockholm's parking API (Trafikkontoret, LTF-Tolken)",
+   "url": "https://openparking.stockholm.se/Home/Parking",
+   "license": "Free to reuse, no licence (Stockholms stad)",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Streets: OpenStreetMap contributors (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Service time, fines and public holidays: the City's parking pages (parkering.stockholm)",
+   "url": "https://parkering.stockholm/parkeringsregler/servicetider/",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Service days from the City of Stockholm. Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://openparking.stockholm.se/Home/Parking",
+ "words": {
+  "source": "the City of Stockholm's open data",
+  "rule": "Each side of the street has its service time, when parking is banned for street cleaning: in the inner city one night a week, midnight to 6 AM, in the outer areas one weekday, 8 AM to 4 PM, often from November 1 to May 15.",
+  "afterpass": "Service time holds on holidays too. A parked car gets a SEK 1,100 fine, and can be moved.",
+  "when": "On the weekday and hours on the signs at the street, night or day; many outer streets only from November 1 to May 15. It holds on public holidays and the days before them too.",
+  "dataNotes": "Service times come from the City of Stockholm's parking data, one line per stretch of curb on the side it applies to. Each line was put on its side of the street, from OpenStreetMap's streets. A night from midnight is the night before: \"Tuesday night\" is Wednesday 0 to 6 AM.",
+  "alerts": "Alerts and calendar reminders run on Stockholm time: a service night gets one alert around 9 PM the evening before, a day gets one the evening before and one 30 minutes before.",
+  "holidays": "Service time holds on public holidays and the days before them too: the City says so, and CURB's colors and alerts keep it."
+ },
+ "words_sv": {
+  "rule": "Varje sida av gatan har sin servicetid, när det är parkeringsförbud för gatustädning: i innerstaden en natt i veckan, kl. 0–6, i ytterområdena en vardag, kl. 8–16, ofta från 1 november till 15 maj.",
+  "afterpass": "Servicetiden gäller även på helgdagar. En parkerad bil får en felparkeringsavgift på 1 100 kr och kan flyttas.",
+  "when": "Den veckodag och tid som står på vägmärkena vid gatan, natt eller dag; på många gator i ytterområdena bara 1 november–15 maj. Den gäller även på helgdagar och dagar före helgdag.",
+  "dataNotes": "Servicetiderna kommer från Stockholms stads parkeringsdata, en linje per sträcka på den sida där den gäller. Varje linje är lagd på sin sida av gatan, efter OpenStreetMaps gator. En natt från midnatt räknas som natten före: ”natten mot onsdag” är onsdag kl. 0–6.",
+  "alerts": "Aviseringar och kalenderpåminnelser följer Stockholmstid: en servicenatt ger en avisering runt kl. 21 kvällen före, en dag ger en kvällen före och en 30 minuter före.",
+  "holidays": "Servicetiden gäller även på helgdagar och dagar före helgdag: det säger staden, och CURB:s färger och aviseringar räknar med det.",
+  "source": "Stockholms stads öppna data",
+  "credit": "Servicetider från Stockholms stad. Gator © OpenStreetMaps bidragsgivare (ODbL).",
+  "fineNote": "En bil som står i vägen för arbetet kan också flyttas: från 2 750 kr till stadens uppställningsplats, 3 450 kr för en omgående flytt",
+  "pages": {
+   "Servicedagar: the City of Stockholm's parking API (Trafikkontoret, LTF-Tolken)": "Servicedagar: Stockholms stads parkerings-API (Trafikkontoret, LTF-Tolken)",
+   "Streets: OpenStreetMap contributors (Overpass API)": "Gator: OpenStreetMaps bidragsgivare (Overpass API)",
+   "Service time, fines and public holidays: the City's parking pages (parkering.stockholm)": "Servicetider, felparkeringsavgifter och helgdagar: stadens parkeringssidor (parkering.stockholm)"
+  }
+ },
+ "og": {
+  "h1": "Know where to<br>park in Stockholm",
+  "sub": "Stockholm service times, block by block: the night or day each side is cleaned, with alerts.",
+  "from": "from the City of Stockholm's open data",
+  "no": "NO PARKING",
+  "days": "WED NIGHT",
+  "time": "12 <small>AM</small> <span class=\"to\">to</span> 6 <small>AM</small>",
+  "tow": "",
+  "plate": "Park until <em>Tue night</em>"
+ }
+}

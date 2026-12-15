@@ -210,6 +210,11 @@
     "maxzoom": 13,
     "bytes": 5625314
   },
+  "stockholm": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 10570888
+  },
   "syracuse": {
     "build": "20261214",
     "maxzoom": 13,

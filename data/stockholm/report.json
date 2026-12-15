@@ -1,0 +1,277 @@
+{
+ "generated": "2026-12-15T08:36:32.535Z",
+ "preview": true,
+ "in": {
+  "lines": 12792,
+  "districts": 110,
+  "apiTimestamp": "2026-12-15T07:45:03.359Z",
+  "weekdays": {
+   "tisdag": 2663,
+   "torsdag": 2543,
+   "fredag": 2338,
+   "måndag": 2400,
+   "onsdag": 2848
+  },
+  "hours": {
+   "800-1600": 7332,
+   "0-600": 3297,
+   "900-1400": 1548,
+   "800-1200": 218,
+   "0-800": 116,
+   "200-800": 70,
+   "800-1000": 63,
+   "600-800": 22,
+   "1200-1800": 19,
+   "800-1100": 15,
+   "600-900": 13,
+   "100-700": 12,
+   "600-1400": 8,
+   "600-1000": 6,
+   "700-900": 6,
+   "900-1600": 6,
+   "700-1500": 5,
+   "900-1500": 4,
+   "600-1200": 4,
+   "600-1600": 4,
+   "0-700": 4,
+   "700-1900": 3,
+   "700-1600": 3,
+   "200-700": 3,
+   "1300-1600": 3,
+   "1500-1800": 1,
+   "800-1700": 1,
+   "800-1800": 1,
+   "700-1400": 1,
+   "1000-1600": 1,
+   "200-900": 1,
+   "1000-1400": 1,
+   "200-600": 1
+  },
+  "seasons": {
+   "1/11 to 15/5": 7617,
+   "all year": 4722,
+   "1/11 to 30/4": 190,
+   "1/5 to 31/10": 189,
+   "16/8 to 14/6": 37,
+   "1/12 to 15/5": 22,
+   "16/8 to 14/7": 2,
+   "1/11 to 15/4": 2,
+   "1/4 to 31/10": 2,
+   "1/9 to 30/4": 2,
+   "1/5 to 31/8": 2,
+   "12/12 to 15/5": 1,
+   "1/11 to 1/5": 1,
+   "1/11 to 30/6": 1,
+   "1/7 to 31/10": 1,
+   "1/11 to 31/3": 1
+  },
+  "oddEvenWeeks": {
+   "udda veckor": 99,
+   "jämna veckor": 96
+  },
+  "endingOrders": 6,
+  "placeTypes": {
+   "7": 6,
+   "P Avgift, boende": 6380,
+   "Reserverad p-plats motorcykel": 24,
+   "Avgiftsfri parkering": 1236,
+   "Reserverad p-plats motorcykel boende": 318,
+   "Reserverad p-plats motorcykel endast besök": 139,
+   "P-avgift endast besök": 1262,
+   "Tidsreglerat parkerings-/stoppförbud": 2999,
+   "(none)": 337,
+   "Reserverad p-plats buss": 61,
+   "Reserverad p-plats lastbil": 6,
+   "Reserverad p-plats cykel": 1,
+   "Reserverad p-plats utryckningsfordon": 4,
+   "Reserverad p-plats personbil": 18,
+   "-": 1
+  },
+  "osmWays": 31013,
+  "namedWays": 29853,
+  "blocks": 35610
+ },
+ "rule": "Every line is a service time (servicetid): parking banned on its weekday and hours, in its season. The City: \"Det gäller även om det är helgdag eller dag före helgdag\", so every rule carries flag 1 (not stopped by holidays). A night from 00:00 reads as the night before on the page.",
+ "placement": {
+  "method": "Each line, a point every 4 m, on the block of its street (OpenStreetMap, the same name) nearest to it within 30 m and inside the block's length; a line along several blocks is shared among them; on each, the side most of its points lie on and the stretch they cover.",
+  "lines": {
+   "placed": 11845,
+   "by": {
+    "name": 11702,
+    "spelling": 29,
+    "unnamed": 114
+   },
+   "skippedRule": 0,
+   "noStreet": 17,
+   "notPlaced": 930,
+   "notPlacedNote": "Most are a few metres long (a motorcycle or reserved bay) or lie past the end of the street OpenStreetMap draws"
+  },
+  "examples": {
+   "rule": [],
+   "noStreet": [
+    "Vallodlingsgatan (Hjorthagen)",
+    "Vallodlingsgatan (Hjorthagen)",
+    "(no street name) (Rågsved)",
+    "Fruängsplan (Fruängen)",
+    "Fruängsplan (Fruängen)",
+    "(no street name) (Fruängen)",
+    "(no street name) (Fruängen)",
+    "(no street name) (Råcksta)",
+    "(no street name) (Kärrtorp)",
+    "Kvickens väg (Farsta)",
+    "(no street name) (Fruängen)",
+    "(no street name) (Råcksta)",
+    "(no street name) (Vällingby)",
+    "(no street name) (Fruängen)",
+    "Fågeltorget (Aspudden)",
+    "Bromstens plan (Bromsten)",
+    "Bromstens Plan (Bromsten)"
+   ],
+   "notPlaced": [
+    "Asplundsvägen (Äppelviken, 0180 2025-04644)",
+    "Höglandstorget (Höglandet, 0180 2019-01386)",
+    "Beckomberga allé (Beckomberga, 0180 2021-05287)",
+    "Beckomberga allé (Beckomberga, 0180 2021-05287)",
+    "Beckomberga Allé (Beckomberga, 0180 2021-05287)",
+    "Beckomberga Allé (Beckomberga, 0180 2021-05287)",
+    "Hästholmsvägen (Södra Hammarbyhamnen, 0180 2019-01731)",
+    "Runiusgatan (Fredhäll, 0180 2019-05372)",
+    "Runiusgatan (Fredhäll, 0180 2019-05372)",
+    "Lindetorpsvägen (Enskede Gård, 0180 2019-05263)",
+    "undefined (Beckomberga, 0180 2021-05287)",
+    "Bergviksvägen (Smedslätten, 0180 2021-04212)",
+    "Erik Dahlbergsgatan (Ladugårdsgärdet, 0180 2024-00802)",
+    "Erik Dahlbergsgatan (Ladugårdsgärdet, 0180 2023-02059)",
+    "Gotlandsgatan (Södermalm, 0180 2024-02044)",
+    "Professorsslingan (Norra Djurgården, 0180 2019-05242)",
+    "Bergviksvägen (Ålsten, 0180 2021-04212)",
+    "Värstavägen (Solhem, 0180 2012-01510)",
+    "Starrängsringen (Ladugårdsgärdet, 0180 2019-02033)",
+    "Bellmansgatan (Södermalm, 0180 2019-01869)"
+   ]
+  },
+  "noStreetByName": [
+   [
+    "(no street name)",
+    9
+   ],
+   [
+    "Vallodlingsgatan",
+    2
+   ],
+   [
+    "Fruängsplan",
+    2
+   ],
+   [
+    "Kvickens väg",
+    1
+   ],
+   [
+    "Fågeltorget",
+    1
+   ],
+   [
+    "Bromstens plan",
+    1
+   ],
+   [
+    "Bromstens Plan",
+    1
+   ]
+  ],
+  "linesOverBlocks": {
+   "1": 11387,
+   "2": 376,
+   "3": 54,
+   "4": 17,
+   "5": 11
+  },
+  "sideSplit": "110 placements with over 20% of their points on the other side of the block's line"
+ },
+ "sides": {
+  "placed": 8803,
+  "kept": 8803,
+  "mixed": 209,
+  "subsumed": 10,
+  "ruleCover": "a rule is kept on a side where its lines cover 15 m of curb or 25% of the side's lines",
+  "droppedRules": 28,
+  "droppedExamples": [
+   "Astrakangatan (o5493325-207267053 R): 2|8|16|3103|11-01/05-15|| over 5.3 of 202.8 m (Avgiftsfri parkering)",
+   "Astrakangatan (o5493325-207267053 R): 5|8|16|3103|11-01/05-15|| over 6 of 202.8 m (Tidsreglerat parkerings-/stoppförbud)",
+   "Hagagatan (o467123406-467123415 R): 2|9|14|0||| over 8.6 of 157.1 m (Reserverad p-plats motorcykel boende)",
+   "Lågskärsvägen (o1069219381-1735748193 L): 2|8|16|3103|11-01/05-15|| over 5.4 of 75.8 m (P-avgift endast besök)",
+   "Larsbodavägen (o257791104-1192372508 R): 1|8|16|3103|11-01/05-15|| over 12.8 of 106.4 m (Tidsreglerat parkerings-/stoppförbud)",
+   "Toffelbacken (o262430750-2091867614 R): 2|8|18|3103|11-01/05-15|| over 13.4 of 129.3 m (Avgiftsfri parkering)",
+   "Stallarholmsvägen (o318920056-318921688 R): 4|0|6|0||| over 0.1 of 52.8 m (Avgiftsfri parkering)",
+   "Vittangigatan (o206347853-264525050 R): 2|8|16|3103|11-01/05-15|| over 6 of 352.7 m (P Avgift, boende)",
+   "Blåsutvägen (o249675029-249675047 R): 4|8|16|3103|11-01/05-15|| over 9.2 of 143.7 m (P Avgift, boende)",
+   "Runda vägen (o247654080-247654082 L): 5|8|16|3103|11-01/05-15|| over 10.4 of 141.9 m (P Avgift, boende)",
+   "Sirapsvägen (o254991296-254991310 L): 4|8|16|3103|11-01/05-15|| over 11.9 of 81.1 m (Avgiftsfri parkering)",
+   "Pelargatan (o249675069-1242325296 R): 4|8|16|3103|11-01/05-15|| over 15 of 195.3 m (P Avgift, boende)"
+  ]
+ },
+ "out": {
+  "blocks": 7544,
+  "sides": 8803,
+  "bothSides": 1259,
+  "rules": 9025,
+  "byHours": {
+   "0-6": 2128,
+   "9-14": 928,
+   "8-16": 5613,
+   "2-8": 36,
+   "6-14": 6,
+   "8-10": 46,
+   "7-14": 1,
+   "0-8": 65,
+   "6-9": 5,
+   "8-11": 10,
+   "8-12": 119,
+   "6-10": 4,
+   "12-18": 15,
+   "8-17": 1,
+   "1-7": 6,
+   "7-16": 2,
+   "7-15": 4,
+   "6-12": 3,
+   "2-9": 1,
+   "2-6": 1,
+   "7-9": 4,
+   "9-16": 2,
+   "2-7": 2,
+   "15-18": 1,
+   "6-8": 9,
+   "10-16": 1,
+   "6-16": 2,
+   "7-19": 2,
+   "9-15": 2,
+   "13-16": 3,
+   "0-7": 3
+  },
+  "seasonDays": 5787,
+  "listed": 117,
+  "dateLists": {
+   "tue-odd-m1008": "13 dates, 2027-05-11 to 2027-10-26",
+   "tue-even-m1008": "13 dates, 2027-05-04 to 2027-10-19",
+   "tue-even-m3087": "14 dates, 2026-12-22 to 2027-12-28",
+   "thu-odd-m1008": "13 dates, 2027-05-13 to 2027-10-28",
+   "thu-even-m1008": "13 dates, 2027-05-06 to 2027-10-21",
+   "wed-odd-m1008": "13 dates, 2027-05-12 to 2027-10-27",
+   "fri-even-m1008": "13 dates, 2027-05-07 to 2027-10-22",
+   "mon-even-m1008": "13 dates, 2027-05-03 to 2027-10-18",
+   "fri-odd-m1008": "13 dates, 2027-05-14 to 2027-10-29",
+   "wed-even-m1008": "13 dates, 2027-05-05 to 2027-10-20",
+   "wed-even-m3087": "14 dates, 2026-12-23 to 2027-12-29",
+   "wed-odd-m960": "9 dates, 2027-07-07 to 2027-10-27",
+   "mon-odd-m1008": "13 dates, 2027-05-10 to 2027-10-25"
+  },
+  "districts": 109,
+  "segmentsMB": 2.32
+ },
+ "holidays": {
+  "kept": 24,
+  "source": "https://parkering.stockholm/parkeringsregler/parkering-pa-helger/",
+  "rule": "Helgdagar (Sweden's public holidays, as the City's page lists them). They stop no service time: the City's service time page says the ban holds on holidays and the days before them too (PAGES.service). Listed so the about page can say so."
+ }
+}
