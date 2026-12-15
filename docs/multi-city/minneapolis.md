@@ -72,8 +72,10 @@ License: each layer's Access and Use Constraints, "To the extent possible under 
 copyright and related or neighboring rights to Open Data" (CC0 1.0), recorded in city.json `sources` and in the build
 script. The credit line (not required) names the layers.
 
-One thing for the owner: the Glenwood tags layer's schema lists personal fields beside each tag (names, plates, birth dates).
-The build never requests them (outFields are `Day` and the geometry only). The City may want to know its layer is public.
+One thing for the owner: the Glenwood tags layer's schema has personal fields beside each tag (names, plates, birth dates).
+Counted on 15 December without reading a value: Name and First_Name are blank on all 5,138 tags and Birth_Date holds one value
+for all of them, but Plate is filled (5,029 distinct plates), beside each tag's place and time. The build never requests them
+(outFields are `Day` and the geometry only). The City may want to know the plates are public.
 
 ## Placing the days on sides
 
@@ -215,4 +217,4 @@ per night cities' Vercel refresh (api/winter-refresh.js, every 15 minutes) is th
 - Two emergencies in the City's file at once, and GitHub's late runs (The switch, above).
 - Snow_Emergency_Routes changes weekly: rebuild before each season and after the City changes routes.
 - Questions for the City: is emergency-en.json meant to be read (and will its wording stay)? Is the Glenwood tags layer meant
-  to list personal fields? What is the snow emergency ticket's amount?
+  to show plates? What is the snow emergency ticket's amount?

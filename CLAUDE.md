@@ -475,7 +475,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   [-1, 21, 6, ...], and a declared rule whose hours differ from winter.start/end keeps them on the map, sheet, card, calendar and
   push (lib/winter-ui.js `ownHours`; winter.span words the plate). Toronto's and Winnipeg's rules carry their city's window.
   Winnipeg switches itself: .github/workflows/winter-switch.yml (scripts/cities/winter-switch.mjs, `contents: write`) reads
-  the City's Snow Parking Bans (mfzv-893p) every 30 minutes, November to April, and when `switchFromBans()` differs from
+  the City's Snow Parking Bans (mfzv-893p) every 15 minutes, November to April (dispatched by an Upstash QStash schedule, owner
+  pick 2026-12-15: GitHub's own schedule ran it about once every 11.5 hours; the request is in the workflow's header, the
+  schedule stays as the fallback; Edmonton and Minneapolis ride the same runs), and when `switchFromBans()` differs from
   data/winnipeg/winter.json, writes it, commits and pushes to main (never forced; one rebase on a race, else an email), and
   emails the owner. A hand flip is undone on its next run: disable the workflow to hold it. Residential and extended bans are
   only emailed (their shifts need a rebuild). See docs/multi-city/calgary.md and winnipeg.md.

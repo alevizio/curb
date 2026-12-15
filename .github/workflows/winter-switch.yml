@@ -16,6 +16,15 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run && 'wi
 # Minneapolis's snow emergency (data/minneapolis/winter.json; owner pick 2026-12-15, the Day counter) follows the banner the City puts
 # at the top of every page of minneapolismn.gov, its site-wide notices file: on from Day 1's date while the emergency's entries run
 # (declared, Day 1 from 9 PM, Day 2, Day 3), waiting once they run out or say no snow emergency is in effect.
+# Trigger: GitHub ran the schedule below about once every 11.5 hours (26 runs measured on 2026-12-15), far too late for a ban
+# declared at 6 PM, so the clock is an Upstash QStash schedule calling the GitHub API every 15 minutes, November to April (owner
+# pick 2026-12-15), like the monitor's:
+#   POST https://api.github.com/repos/alevizio/curb/actions/workflows/winter-switch.yml/dispatches
+#   headers: Upstash-Forward-Authorization: Bearer <the monitor's fine-grained PAT, this repo only, Actions: read+write>
+#            Upstash-Forward-Accept: application/vnd.github+json
+#            Content-Type: application/json   (GitHub answers 204 on success)
+#   body:    {"ref":"main","inputs":{"dry_run":"false"}}   (dry_run defaults to true, so a dispatch without it changes nothing)
+# The schedule below stays as the fallback; the concurrency group queues runs that overlap.
 on:
   schedule:
     - cron: '12,42 * * 11,12,1,2,3,4 *'
