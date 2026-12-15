@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T09:26:05.564Z",
+ "generated": "2026-12-15T09:20:53.922Z",
  "preview": true,
  "in": {
   "bays": 260373,
@@ -148,7 +148,7 @@
    }
   },
   "permitSides": 12,
-  "segmentsMB": 6.15
+  "segmentsMB": 5.95
  },
  "paidFacts": {
   "sides": 15187,

@@ -378,5 +378,6 @@ export async function fetchNwb(gme) {
 }
 
 export const r6 = (v) => Math.round(v * 1e6) / 1e6;
+export const r5 = (v) => Math.round(v * 1e5) / 1e5;   // about a metre: Amsterdam's line points, to keep its file under 6 MB
 export const r1 = (v) => Math.round(v * 10) / 10;
 export const tally = (arr, key) => arr.reduce((o, x) => { const k = key(x); o[k] = (o[k] || 0) + 1; return o; }, {});

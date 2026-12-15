@@ -72,12 +72,14 @@ Sources: the Nadere regels Parkeerverordening Amsterdam 2025 (version 1 July to 
   most of the open kerb is; drawn when its bays cover 40% of its kerb.
 - **Rules**: paid runs flagged 128 (stopped by holidays), with their price at rule[7] (segments.json `paid`: "€6.98", or ["€3.01",
   "€5.37"]) and, on the holidays priced as Sundays, the side's Sunday windows as listed rules (flag 129, the dates in segments.json
-  `dates.sundays`); signed hours flagged 32 | 1 (permit holders 32 | 256 | 1); a side restricted at every hour the never kind.
+  `dates.sundays`); signed hours flagged 32 | 1 (permit holders 32 | 256 | 1); a side restricted at every hour the never kind, which the
+  page words as permit holders only at every hour where its rules carry 256 (city-page.mjs's permit edits).
 
 ## Result (15 December 2026)
 
-11,220 blocks, 16,565 sides (5,345 blocks with both): paid 15,187 (971.6 km of kerb), never 804, timed 8, free 566. 103,621 rules;
-`segments.json` is 6.15 MB (1.0 MB gzipped), a little over city-build.md's 6 MB: the price at each paid rule added 0.2 MB. Prices on the
+11,220 blocks, 16,565 sides (5,345 blocks with both): paid 15,187 (971.6 km of kerb), never 804 (12 of them permit holders at every
+hour, "Altijd alleen vergunninghouders"), timed 8, free 566. 103,621 rules; `segments.json` is 5.95 MB, under city-build.md's 6 MB:
+the lines' points to 5 decimals (about a metre), not 6, saved the 0.2 MB the paid card's prices added. Prices on the
 card: €1.72 (5,977 sides), €5.37 (3,573), €6.98 (2,279), €3.01 (1,694), €4.19 (1,021), €8.05 (440), €1.29 (165), a few spans.
 `scripts/check-city.mjs amsterdam` passes, with the Dutch checks.
 

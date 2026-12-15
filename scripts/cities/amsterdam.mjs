@@ -21,7 +21,7 @@ import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ST, SLOTS, windowSlots, frame, ringOf, inPolygon, bboxOf, covered, cover, MIN_COVER, normName, blocksOf, blockGrid, placeBays, sideWeek, rulesOf,
   pricedRules, priceTable, sidePrices,
-  sideLabel, holidaysNL, fetchJson, fetchNwb, NWB_WFS, r6, r1, tally } from './dutch-curbs.mjs';
+  sideLabel, holidaysNL, fetchJson, fetchNwb, NWB_WFS, r5, r1, tally } from './dutch-curbs.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = ROOT + 'data/amsterdam/';
@@ -361,7 +361,8 @@ async function main() {
       return [lr, sideLabel(b.coords, lr, F), sd[lr].rules]; });
     const hood = Object.entries(dt).sort((p, q) => q[1] - p[1])[0]?.[0] || '';
     out.push({ c: 'n' + id, s: b.name, l: b.ends.filter(Boolean).join(' - '), ...(hood ? { h: hood } : {}), ...(b.n ? { n: b.n } : {}), ...(b.o ? { o: b.o } : {}),
-      g: b.coords.map(([lo, la]) => [r6(lo), r6(la)]), d });
+      // its line to 5 decimals (about a metre), points that round onto the one before dropped: the file stays under 6 MB
+      g: b.coords.map(([lo, la]) => [r5(lo), r5(la)]).filter((q, i, a) => !i || q[0] !== a[i - 1][0] || q[1] !== a[i - 1][1]), d });
   }
   out.sort((x, y) => x.c.localeCompare(y.c, 'en', { numeric: true }));
   const sideCount = Object.values(kinds).reduce((t, v) => t + v, 0);
