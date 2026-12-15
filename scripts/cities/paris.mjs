@@ -103,7 +103,8 @@ export function sideRule(len, zone) {
 // ---------- build ------------------------------------------------------------------------------------------------------------
 
 const xy = projector(48.8566, 2.3522);   // metres around the Hôtel de Ville
-const ARR = (n) => `${n}${n === 1 ? 'er' : 'e'} arrondissement`;
+// (the placements number the Bois de Vincennes 21 and the Bois de Boulogne 22: they are in the 12e and the 16e)
+const ARR = (n) => { const a = { 21: 12, 22: 16 }[n] || n; return `${a}${a === 1 ? 'er' : 'e'} arrondissement`; };
 
 async function main() {
   const refresh = process.argv.includes('--refresh');
