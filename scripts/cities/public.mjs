@@ -90,6 +90,13 @@ export const PUBLIC = [
   // Miljöparkering lines (CC0, credit "Malmö stad"; the City pointed us to them on 15 December), a ban once a month on a date, on
   // OpenStreetMap streets (ODbL, segments.json marked); 11 of 11 signs read in Street View agree (malmo.md)
   'malmo',
+  // owner, 2026-12-14: translate before launch (its turn after Malmö, 2026-12-15): Geneva, Switzerland's first, in Switzerland's French
+  // (page and alerts; English a tap away) with the shared paid card, its Blue Zone a kind of its own (rule flag 512: free with the
+  // parking disc, Monday to Saturday 8 to 19, the macaron zone on its card) in its own cerulean, on the map and on the share card's
+  // sign (owner pick 2026-12-15, "Launch with blue"); the Canton's map of street parking (SITG, access level A, credited with its
+  // extraction date) on OpenStreetMap streets (ODbL, segments.json marked); the free white zones whose disc limit holds at any hour
+  // left out until a time limit kind exists
+  'geneva',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

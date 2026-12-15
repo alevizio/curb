@@ -18,7 +18,7 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Lisbon | EMEL's paid and residents' lines, on OpenStreetMap streets | CC BY-SA; streets ODbL (marked) | Portugal's Portuguese (built and public 15 December: [lisbon.md](lisbon.md)) |
 | Copenhagen | every stretch of legal street parking by side, the paid zones' prices, residents' licence zones, the Kommune's centerlines | CC BY 4.0 ("Indeholder data fra data.kk.dk") | Danish (built and public 15 December: [copenhagen.md](copenhagen.md); its 3 hour zones wait on a time limit kind) |
 | Malmö | miljöparkering, a ban a few hours once a month on a date, every curb with one, on OpenStreetMap streets | CC0 (credit Malmö stad); streets ODbL (marked) | Swedish, in the City's word miljöparkering (built and public 15 December: [malmo.md](malmo.md)) |
-| Geneva | every run of marked spaces (SITG, Office cantonal des transports), on OpenStreetMap streets | SITG terms of use, level A (free use, the source and its date credited); streets ODbL (marked) | Switzerland's French (a local preview, 15 December: [geneva.md](geneva.md)) |
+| Geneva | every run of marked spaces (SITG, Office cantonal des transports), on OpenStreetMap streets | SITG terms of use, level A (free use, the source and its date credited); streets ODbL (marked) | Switzerland's French (built and public 15 December: [geneva.md](geneva.md); its free white zones with a disc limit around the clock wait on a time limit kind) |
 
 The owner's decisions of 14 December: /cities gets a map per continent; a city in a language CURB lacks is translated
 before it goes public; share-alike sources are fine, with the data files marked.
@@ -170,18 +170,21 @@ Still open: the 3 hour zones (a time limit kind, decision 12) and a native reade
 Still open: a native reader's pass over Malmö's words, its paid hours and residents' zones (not in the dataset), and the two slips in
 the City's data to ask about (malmo.md, Open questions).
 
-## Built with Geneva (a local preview, 15 December 2026)
+## Built with Geneva (public 15 December 2026)
 
 | Need | Done in |
 |---|---|
 | Switzerland's French, a dialect over France's a city picks with city.json `languages: ['fr-CH', 'en']`: France's words, the clock as the Canton writes it ("8h–19h", "11h30"), no space before : ; ! ?, francs "CHF 2.80 l’heure", the stay as the signs give it ("90 minutes maximum"), the Blue Zone and its disc; France's and Québec's French unchanged (3,959 strings read the same before and after) | lib/i18n-fr.js (EXACT_CH, RULES_CH, TYPESET_CH), city-page.mjs, configs.mjs (pushes in France's French, `dialect: 'fr-FR'`) |
 | The Blue Zone, a kind of its own (rule flag 512): Basel's, from build/basel (lib/city.js cherry-picked as is; city-page.mjs's edits and city-hoods.mjs's words ported), so whichever of the two launches second rebases onto it | lib/city.js, city-page.mjs, city-hoods.mjs |
+| The share card's sign in its city's own color (city.json og.sign): the Blue Zone's cerulean, as on the map (owner pick 15 December, "Launch with blue") | og-city.mjs |
 | A free side's own line under its facts (city.json `freeAfterpass`), where words.afterpass is a no parking side's | city-page.mjs |
 | An address with its number after the street in Switzerland ("Rue de Lausanne 12"), as Spain, Italy and Denmark | city-page.mjs `numberLast` |
 | check-city's Blue Zone side and Swiss French checks | scripts/check-city.mjs |
+| Its data named as the Canton's, never the City's (city.json words.source, words.owner, agency), and the SITG's source line saying the map is made from its data, with the extraction date; the readable page counts and names the Blue Zone | scripts/cities/geneva.mjs, city-pages.mjs `kindsOf` |
+| Switzerland on /cities' Europe picture, Request a city's names (Genève, Genf, Ginevra, by Switzerland or the canton) and app events from Switzerland | hub-map.mjs, api/_live-cities.js, api/client-error.js |
 
-Still open for its launch: Switzerland on Europe's picture, Request a city's Swiss names, app events from Switzerland, the About page and
-llms.txt (geneva.md, "Before launch").
+Still open: the free white zones with a disc limit around the clock (664 sides: a time limit at any hour, a view the page lacks), the
+paid hours read on a meter, and a native reader's pass over the Swiss French.
 
 ## What each city still needs
 

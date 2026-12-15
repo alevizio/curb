@@ -385,6 +385,33 @@ Sources:
 - Rioni: the Comune di Firenze's neighborhoods (license: CC BY 4.0): https://www.dati.gov.it/view-dataset/dataset?id=rioni
 - Odd and even days, working days and holidays: Alia's street cleaning pages (AliaEstra) (license: Operator page): https://aliaestra.it/ambiente/raccolta-e-pulizia-strade/pulizia-strade
 
+## Geneva, Switzerland
+
+Map: https://curb.guide/geneva. Rules page: https://curb.guide/geneva/about. JSON: https://curb.guide/data/geneva/city.json
+
+Parking rules. Most of Geneva's street parking is the Blue Zone: one hour with the parking disc, Monday to Saturday 8 AM to 7 PM, free at night, on Sundays and on public holidays, and no limit with the macaron for its sector. Paid white zones cost CHF 2.80 an hour in the Ville de Genève and CHF 1.50 elsewhere, Monday to Saturday 8 AM to 7 PM, up to their posted stay. Yellow spaces are reserved, for loading or for the users their sign names.
+
+Yellow spaces are reserved: for loading (a yellow box or a yellow line with crosses, where stopping to load or to let passengers out is allowed) or for the users their sign names. A car may not park there, day or night: a CHF 40 fixed fine.
+
+Fine: CHF 40. Tow: sometimes.
+
+État de Genève holidays in CURB's data: Nouvel An (Thu, Jan 1, 2026); Vendredi-Saint (Fri, Apr 3, 2026); Lundi de Pâques (Mon, Apr 6, 2026); Jeudi de l'Ascension (Thu, May 14, 2026); Lundi de Pentecôte (Mon, May 25, 2026); Fête nationale (Sat, Aug 1, 2026); Jeûne genevois (Thu, Sep 10, 2026); Noël (Fri, Dec 25, 2026); Restauration de la République (Thu, Dec 31, 2026); Nouvel An (Fri, Jan 1, 2027); Vendredi-Saint (Fri, Mar 26, 2027); Lundi de Pâques (Mon, Mar 29, 2027); Jeudi de l'Ascension (Thu, May 6, 2027); Lundi de Pentecôte (Mon, May 17, 2027); Fête nationale (Sun, Aug 1, 2027); Jeûne genevois (Thu, Sep 9, 2027); Noël (Sat, Dec 25, 2027); Restauration de la République (Fri, Dec 31, 2027).
+
+The City's own page: https://www.ge.ch/stationner-geneve
+
+Sources:
+- Stationnement sur la voie publique (SITG, Office cantonal des transports) (license: SITG terms of use, access level A (free use, commercial included, with the source): map made from data of the Portail des données SITG (État de Genève), extracted on 15.12.2026): https://sitg.ge.ch/donnees/otc-stationnement-v-publique
+- Communes genevoises (SITG) (license: SITG terms of use, access level A): https://sitg.ge.ch/donnees/cad-commune
+- Zones de parcage avec macaron (SITG, Office cantonal des transports) (license: SITG terms of use, access level A): https://sitg.ge.ch/jeudonnees/otc-macaron
+- OpenStreetMap streets (the blocks the lines are placed on) (license: ODbL 1.0, © OpenStreetMap contributors; data/geneva/segments.json is offered under the ODbL): https://www.openstreetmap.org/copyright
+- Zones blanches et zones bleues: hours, tariffs and the disc (Fondation des Parkings) (license: Foundation page): https://www.geneve-parking.ch/fr/zones-blanches-et-zones-bleues
+- Stationnement et places de parking à Genève (Ville de Genève) (license: City page): https://www.geneve.ch/themes/mobilite-transport/stationnement-places-parking-geneve
+- Stationner à Genève: yellow boxes (ge.ch) (license: Canton page): https://www.ge.ch/stationner-geneve
+- RaLCR (rsGE H 1 05.01), art. 5: the hourly tariff (license: Cantonal law): https://silgeneve.ch/legis/program/books/rsg/htm/rsg_h1_05p01.htm
+- Ordonnance sur la signalisation routière (OSR), art. 48a: the Blue Zone and the disc (license: Federal law): https://www.fedlex.admin.ch/eli/cc/1979/1961_1961_1961/fr
+- Ordonnance sur les amendes d'ordre (OAO), annex 1: the fixed fines (license: Federal law): https://www.fedlex.admin.ch/eli/cc/2019/93/fr
+- Jours fériés officiels (ge.ch) (license: Canton page): https://www.ge.ch/vacances-scolaires-jours-feries/jours-feries-officiels
+
 ## Gent, Belgium
 
 Map: https://curb.guide/gent. Rules page: https://curb.guide/gent/about. JSON: https://curb.guide/data/gent/city.json

@@ -26,7 +26,7 @@ const CODES = {
   Alberta: 'AB', California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Manitoba: 'MB', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
   Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium', France: 'france',
-  Italy: 'italy', Portugal: 'portugal', Denmark: 'denmark',
+  Italy: 'italy', Portugal: 'portugal', Denmark: 'denmark', Switzerland: 'switzerland',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
@@ -39,7 +39,8 @@ const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp'])
   France: new Set(['france', 'fr', 'fra', 'frankreich', 'francia']),
   Italy: new Set(['italy', 'italia', 'it', 'ita', 'italien', 'italie']),
   Portugal: new Set(['portugal', 'pt', 'prt']),
-  Denmark: new Set(['denmark', 'danmark', 'dk', 'dnk', 'danemark', 'dinamarca', 'danimarca']) };
+  Denmark: new Set(['denmark', 'danmark', 'dk', 'dnk', 'danemark', 'dinamarca', 'danimarca']),
+  Switzerland: new Set(['switzerland', 'suisse', 'schweiz', 'svizzera', 'svizra', 'ch', 'che', 'suiza', 'suica', 'zwitserland']) };
 // the province too; London for Camden, and Stockholm's county, "Stockholms län"
 const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'],
   stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
@@ -62,7 +63,10 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   copenhagen: ['hovedstaden', 'region hovedstaden', 'capital region', 'capital region of denmark', 'københavn', 'kobenhavn', 'copenhagen',
     'greater copenhagen', 'storkøbenhavn', 'storkobenhavn'],
   // its county and region, Skåne, in Swedish (folded: "Skåne län" is "skane lan") and English
-  malmo: ['skane', 'skane lan', 'region skane', 'skane county', 'scania'] };
+  malmo: ['skane', 'skane lan', 'region skane', 'skane county', 'scania'],
+  // the Canton (the République et canton de Genève) in French, English, German and Italian, and its code
+  geneva: ['geneve', 'geneva', 'canton de geneve', 'canton of geneva', 'republique et canton de geneve', 'genf', 'kanton genf', 'ginevra',
+    'cantone di ginevra', 'ge'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);
@@ -85,6 +89,8 @@ const ALIASES = {
   copenhagen: ['københavn', 'kobenhavn', 'kopenhagen', 'copenhague', 'copenhaga', 'copenaghen', 'kopenhamn'],
   // in Danish and Norwegian, and its ö typed "oe" ("Malmo" is its own name folded)
   malmo: ['malmø', 'malmoe'],
+  // in French (Genève, typed with or without its accent), German, Italian, Spanish and Portuguese
+  geneva: ['geneve', 'genf', 'ginevra', 'ginebra', 'genebra'],
 };
 
 export const LIVE = [

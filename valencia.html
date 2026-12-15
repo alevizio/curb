@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>62 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>63 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1151,7 +1151,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">62 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">63 cities</b>.</p>
   <p>You're on Valencia's map. Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1222,8 +1222,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="valencia";</script>
-<script src="/lib/city-configs.js?v=9351b3b2"></script>
-<script src="/lib/city.js?v=c7d3a345"></script>
+<script src="/lib/city-configs.js?v=086fd042"></script>
+<script src="/lib/city.js?v=e8d375cb"></script>
 <script src="/lib/i18n-es.js?v=b66de441"></script>
 <script>window.CURB_ES&&CURB_ES.startI18n([["Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet.","La ORA de Valencia pinta sus aceras por colores. En la zona azul todos pagan en el parquímetro, 2 horas como máximo, de lunes a sábado de 9 a 14 h y de 16 a 20 h; fuera de ese horario y en los festivos es gratis. La zona verde es solo para residentes, a todas horas. La zona naranja, de pago para el resto en su horario y solo para residentes el resto del tiempo, todavía no está en este mapa."],[" Tap where you parked for the rules."," Toca el tramo donde aparcaste para ver sus reglas."],["You're on Valencia's map.","Estás en el mapa de Valencia."],["Valencia neighborhoods","Barrios de Valencia"],[" Built on the City's open data."," Hecho con los datos abiertos del Ayuntamiento."],["Zona Verde: residents only, at every hour of every day.","Zona Verde: solo residentes, a todas horas, todos los días."],["The curbs come from the colour of the ORA's road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA's bays are most of its marked parking. The orange zone, motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free.","Las aceras salen del color de las marcas viales de la ORA (València Open Data), cada trazo en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra el color de la ORA donde sus plazas son la mayor parte de las pintadas. La zona naranja y las plazas de motos, carga y descarga y movilidad reducida no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis."],["Pay at the meter or in a parking app with your plate · 2 hours at most","Paga en el parquímetro o con una app de aparcamiento con tu matrícula · 2 horas como máximo"],["The sign and the meter win.","La señal y el parquímetro mandan."],["Blue zone sides are paid, not closed: they have no alerts. Green zone sides are residents only at every hour.","Las aceras de zona azul son de pago, no se cierran: no tienen alertas. Las de zona verde son solo para residentes a todas horas."],["the ORA's blue and green zone curbs","la zona azul y la zona verde de la ORA"],["Data: Ajuntament de València, València Open Data (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)","Datos: Ajuntament de València, València Open Data (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)"],["Zona Azul (visitors)","Zona Azul (visitantes)"]],'es-ES');</script>
 <script src="/lib/curb-timer.js?v=3"></script>
@@ -3853,6 +3853,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"gent","name":"Gent","region":"Belgium","path":"/gent","center":[51.0543,3.7232],"bounds":[[50.9939,3.6393],[51.1599,3.8184]]},
 {"id":"san-diego","name":"San Diego","region":"California","path":"/san-diego","center":[32.7172,-117.16],"bounds":[[32.5438,-117.2815],[33.0529,-116.9278]]},
 {"id":"duluth","name":"Duluth","region":"Minnesota","path":"/duluth","center":[46.8051,-92.0866],"bounds":[[46.6541,-92.2779],[46.8805,-91.9257]]},
+{"id":"geneva","name":"Geneva","region":"Switzerland","path":"/geneva","center":[46.2017,6.1466],"bounds":[[46.139251,5.965679],[46.3116,6.265323]]},
 {"id":"strasbourg","name":"Strasbourg","region":"France","path":"/strasbourg","center":[48.5833,7.7458],"bounds":[[48.522112,7.687372],[48.627224,7.805125]]},
 {"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.8261,-78.912],[42.9644,-78.799]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},

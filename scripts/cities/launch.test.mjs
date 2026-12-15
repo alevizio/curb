@@ -63,18 +63,18 @@ describe('a public city', () => {
 });
 
 describe('the weather in the bottom bar', () => {
-  it('is the city\'s own, in Celsius in Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal and Denmark and Fahrenheit in the US (owner, 2026-11-11)', () => {
+  it('is the city\'s own, in Celsius in Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal, Denmark and Switzerland and Fahrenheit in the US (owner, 2026-11-11)', () => {
     for (const id of PUBLIC) {
       const page = read(`${id}.html`), c = json(`data/${id}/city.json`);
       const asked = page.match(/api\.open-meteo\.com\/v1\/forecast\?([^']+)'/)[1];
-      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom', 'Sweden', 'Netherlands', 'Belgium', 'France', 'Italy', 'Portugal', 'Denmark'].includes(c.region);   // Canada by province, and Europe's countries
+      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom', 'Sweden', 'Netherlands', 'Belgium', 'France', 'Italy', 'Portugal', 'Denmark', 'Switzerland'].includes(c.region);   // Canada by province, and Europe's countries
       expect(asked, id).toBe(`latitude=${c.center[0]}&longitude=${c.center[1]}&current=temperature_2m,weather_code${celsius ? '' : '&temperature_unit=fahrenheit'}`);
     }
     expect(home).toContain('latitude=37.7749&longitude=-122.4194&current=temperature_2m,weather_code&temperature_unit=fahrenheit');
   });
   it('is in Fahrenheit in the US alone: Celsius in Canada, Argentina and Europe (scripts/cities/public.mjs fahrenheit)', () => {
     for (const region of ['California', 'New York', 'District of Columbia', 'Texas', 'Minnesota']) expect(fahrenheit({ region }), region).toBe(true);
-    for (const region of ['Quebec', 'Ontario', 'Alberta', 'Argentina', 'Spain', 'France', 'United Kingdom', 'Italy', 'Portugal', 'Denmark']) expect(fahrenheit({ region }), region).toBe(false);
+    for (const region of ['Quebec', 'Ontario', 'Alberta', 'Argentina', 'Spain', 'France', 'United Kingdom', 'Italy', 'Portugal', 'Denmark', 'Switzerland']) expect(fahrenheit({ region }), region).toBe(false);
   });
 });
 
@@ -175,9 +175,9 @@ describe('/cities', () => {
     const [mx, my] = project(-73.5901, 45.5249);   // Montréal, top right, inside the frame
     expect(mx / W).toBeGreaterThan(0.7); expect(mx).toBeLessThan(W); expect(my).toBeGreaterThan(0);
   });
-  it('shows Europe once a city there is public (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen and Malmö, 2026-12-15): its section, picture, pins and countries (owner, 2026-12-14)', () => {
+  it('shows Europe once a city there is public (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö and Geneva, 2026-12-15): its section, picture, pins and countries (owner, 2026-12-14)', () => {
     expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'europe'))
-      .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo']);
+      .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva']);
     expect(hub).toContain('<section class="wrap sec" id="europe">');
     expect(hub).toMatch(/<img src="\/basemap\/europe\.svg\?v=[0-9a-f]{8}"/);
     expect(hub).toContain('<a href="#europe">Europe</a></nav>');
@@ -189,7 +189,7 @@ describe('/cities', () => {
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-sweden">\s*<h3>Sweden<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="malmo">/);
     const sweden = hub.slice(hub.indexOf('id="in-sweden"'), hub.indexOf('<div class="region"', hub.indexOf('id="in-sweden"')));
     expect([...sweden.matchAll(/<article class="ccard" id="([a-z-]+)">/g)].map((m) => m[1])).toEqual(['malmo', 'stockholm']);   // Malmö beside Stockholm
-    for (const [id, name] of [['amsterdam', 'Amsterdam'], ['den-haag', 'Den Haag'], ['gent', 'Gent'], ['strasbourg', 'Strasbourg'], ['rennes', 'Rennes'], ['paris', 'Paris'], ['brussels', 'Brussels'], ['florence', 'Florence'], ['lisbon', 'Lisbon'], ['copenhagen', 'Copenhagen'], ['malmo', 'Malmö']]) {
+    for (const [id, name] of [['amsterdam', 'Amsterdam'], ['den-haag', 'Den Haag'], ['gent', 'Gent'], ['strasbourg', 'Strasbourg'], ['rennes', 'Rennes'], ['paris', 'Paris'], ['brussels', 'Brussels'], ['florence', 'Florence'], ['lisbon', 'Lisbon'], ['copenhagen', 'Copenhagen'], ['malmo', 'Malmö'], ['geneva', 'Geneva']]) {
       expect(hub).toMatch(new RegExp(`<a class="pin" href="/${id}" style="left:\\d+\\.\\d\\d%;top:\\d+\\.\\d\\d%" data-name="${name}"`));
     }
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-netherlands">\s*<h3>Netherlands<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="(amsterdam|den-haag)">/);
@@ -205,6 +205,7 @@ describe('/cities', () => {
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-italy">\s*<h3>Italy<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="florence">/);
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-portugal">\s*<h3>Portugal<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="lisbon">/);
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-denmark">\s*<h3>Denmark<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="copenhagen">/);
+    expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-switzerland">\s*<h3>Switzerland<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="geneva">/);
   });
   it('puts a European city on Europe\'s picture and its card under its country, never on North America\'s', () => {
     const eu = { id: 'barcelona', name: 'Barcelona', region: 'Spain', c: { center: [41.3874, 2.1686], sources: [{ name: 'Open Data BCN', url: 'https://opendata-ajuntament.barcelona.cat/', license: 'CC BY 4.0' }] },

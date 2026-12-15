@@ -44,8 +44,8 @@
  "tow": "sometimes",
  "fineSource": "https://www.fedlex.admin.ch/eli/cc/2019/93/fr",
  "fineNote": "No parking disc, the meter not paid, or parked in a yellow space: a CHF 40 fixed fine (amende d'ordre). Overstaying: CHF 40 up to 2 hours over, CHF 60 up to 4, CHF 100 up to 10",
- "agency": "Office cantonal des transports (État de Genève)",
- "scheduleUrl": "https://www.geneve-parking.ch/fr/zones-blanches-et-zones-bleues",
+ "agency": "État de Genève",
+ "scheduleUrl": "https://www.ge.ch/stationner-geneve",
  "portal": "https://sitg.ge.ch/donnees/otc-stationnement-v-publique",
  "currency": "CHF",
  "kinds": true,
@@ -57,7 +57,7 @@
   {
    "name": "Stationnement sur la voie publique (SITG, Office cantonal des transports)",
    "url": "https://sitg.ge.ch/donnees/otc-stationnement-v-publique",
-   "license": "SITG terms of use, access level A (free use, commercial included, with the source): Portail des données SITG (État de Genève), extracted on 15.12.2026",
+   "license": "SITG terms of use, access level A (free use, commercial included, with the source): map made from data of the Portail des données SITG (État de Genève), extracted on 15.12.2026",
    "fetched": "2026-12-15"
   },
   {

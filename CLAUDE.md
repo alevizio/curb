@@ -435,6 +435,20 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   January 2027), Paris's rules after the 2026 DVD 114 vote (1 March 2027). A page in another language than English gives the
   verdict headline room above an accented capital (city-page.mjs, `html:not([lang^="en"])`). See docs/multi-city/strasbourg.md,
   rennes.md and paris.md.
+  Switzerland's French is the layer's third dialect (city.json `languages: ['fr-CH', 'en']`, city-page.mjs starting the layer with
+  `'fr-CH'`; Geneva, public since 2026-12-15): France's words written as the Canton writes them ("8h–19h", "11h30", no space before
+  : ; ! ?, "CHF 2.80 l’heure · 90 minutes maximum", "Zone bleue", "Disque de stationnement"), EXACT_CH, RULES_CH and TYPESET_CH
+  applied after France's tables, so France's and Québec's French never change; pushes in France's French (configs.mjs `dialect:
+  'fr-FR'`). The Blue Zone is a kind of its own (rule flag 512, Basel's design: lib/city.js `kindOf` 'disc'): free with the parking
+  disc in its hours, worded and drawn like a paid side ("Parking disc / Until 7PM", the paid card with its longest stay and the side's
+  macaron zone, segments.json `paid` ZB keys) in its own cerulean, #0B8FCF (city-page.mjs's Blue Zone edits, only on a page with such
+  sides), city.json `discAfterpass` under its facts and `freeAfterpass` under a free side's; the readable pages name it (city-hoods.mjs,
+  city-pages.mjs), and the share card's sign is that cerulean too (city.json og.sign, og-city.mjs; owner pick 2026-12-15, "Launch with
+  blue"). A city in Switzerland takes an address with the number last ("Rue de Lausanne 12"). Geneva: the Canton's map of
+  street parking (SITG, access level A, credited "Portail des données SITG (État de Genève)" with its extraction date: city.json
+  `credit`, words.source) on OpenStreetMap streets (ODbL, segments.json marked); the free white zones whose disc limit holds at any
+  hour (664 sides) left out until a time limit kind exists, the paid hours (Monday to Saturday 8 to 19) as a summary of the Fondation
+  des Parkings' 2021 directive gives them, not yet read on a meter. See docs/multi-city/geneva.md.
   British English works through lib/i18n-gb.js (city.json `languages: ['en-GB']`; lib/cities.js `gb`): the page as it renders, and at
   build time the readable pages and the map page's head (gbHtml): "kerb" (never in "curb.guide"), "Pay by phone" for paid, "PCN",
   "bank holiday", dates day first, "8.30am"; a readable page's description is measured as it reads (city-hoods.mjs pickDesc).

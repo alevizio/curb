@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Geneva (République et canton de Genève, Switzerland) for CURB: the blue zone, paid, free and no parking curbs, side by side
-// (research in docs/multi-city/geneva.md). Builds data/geneva/ from:
+// Geneva (République et canton de Genève, Switzerland) for CURB, public since 2026-12-15: the blue zone, paid, free and no parking
+// curbs, side by side (research in docs/multi-city/geneva.md). Builds data/geneva/ from:
 //
 //   1. "Stationnement sur la voie publique" (SITG OTC_STATIONNEMENT_V_PUBLIQUE, Office cantonal des transports; access level A,
 //      "Accès libre"): a line along each run of marked spaces on the public road in the canton's urban communes, with its type
@@ -301,12 +301,13 @@ async function main() {
     // the about page's answer to "What does a ticket cost?" (a kinds city's fineNote is its whole list of fines): Ordonnance sur
     // les amendes d'ordre, annex 1, items 200, 202.1, 203.3 and 256
     fineNote: 'No parking disc, the meter not paid, or parked in a yellow space: a CHF 40 fixed fine (amende d\'ordre). Overstaying: CHF 40 up to 2 hours over, CHF 60 up to 4, CHF 100 up to 10',
-    agency: 'Office cantonal des transports (État de Genève)', scheduleUrl: PAGES.zones,
+    // the Canton, whose holidays and parking page the readable pages link (the curbs' office, the OCT, is in the sources)
+    agency: 'État de Genève', scheduleUrl: PAGES.canton,
     portal: SOURCES.lines.page, currency: 'CHF',
     kinds: true,   // blue zone, paid, free and never sides (lib/city.js, index.html KIND)
     languages: ['fr-CH', 'en'],
     sources: [
-      { name: 'Stationnement sur la voie publique (SITG, Office cantonal des transports)', url: SOURCES.lines.page, license: `SITG terms of use, access level A (free use, commercial included, with the source): Portail des données SITG (État de Genève), extracted on ${dmy}`, fetched: extracted },
+      { name: 'Stationnement sur la voie publique (SITG, Office cantonal des transports)', url: SOURCES.lines.page, license: `SITG terms of use, access level A (free use, commercial included, with the source): map made from data of the Portail des données SITG (État de Genève), extracted on ${dmy}`, fetched: extracted },
       { name: 'Communes genevoises (SITG)', url: SOURCES.communes.page, license: 'SITG terms of use, access level A', fetched: fetched(SOURCES.communes.file) },
       { name: 'Zones de parcage avec macaron (SITG, Office cantonal des transports)', url: SOURCES.macaron.page, license: 'SITG terms of use, access level A', fetched: fetched(SOURCES.macaron.file) },
       { name: 'OpenStreetMap streets (the blocks the lines are placed on)', url: 'https://www.openstreetmap.org/copyright', license: 'ODbL 1.0, © OpenStreetMap contributors; data/geneva/segments.json is offered under the ODbL', derived: true, fetched: fetched(SOURCES.osm.file) },

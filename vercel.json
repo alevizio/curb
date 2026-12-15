@@ -1071,6 +1071,18 @@
       "destination": "/geneva.html"
     },
     {
+      "source": "/geneva/about",
+      "destination": "/geneva/about.html"
+    },
+    {
+      "source": "/geneva/n",
+      "destination": "/geneva/n/index.html"
+    },
+    {
+      "source": "/geneva/n/:slug",
+      "destination": "/geneva/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

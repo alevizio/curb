@@ -242,6 +242,16 @@ describe('liveCity', () => {
     }
     expect(id('Lund', 'Skåne')).toBeNull();
   });
+  it('Geneva is found as Genève, Genf or Ginevra, by Switzerland or its canton, and never for an American Geneva', () => {
+    for (const [city, region] of [['Geneva', ''], ['Genève', ''], ['Geneve', ''], ['Geneva', 'Switzerland'], ['Geneva, Switzerland', ''], ['Geneva Switzerland', ''],
+      ['Genève', 'Suisse'], ['Genf', 'Schweiz'], ['Ginevra', 'Svizzera'], ['Geneva', 'CH'], ['Geneva', 'GE'], ['Genève', 'Canton de Genève']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('geneva') ? 'geneva' : null);
+    }
+    for (const [city, region] of [['Geneva', 'IL'], ['Geneva', 'New York'], ['Geneva, NY', ''], ['Geneva', 'Ohio'], ['Geneva', 'Alabama'], ['Lake Geneva', 'WI']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Lausanne', 'Switzerland')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');

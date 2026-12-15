@@ -1,7 +1,7 @@
 # Geneva (République et canton de Genève, Switzerland)
 
 Built 15 December 2026 (`scripts/cities/geneva.mjs` → `data/geneva/`), following [city-build.md](city-build.md) and the European
-groundwork of [europe.md](europe.md). A **local preview**: not in `scripts/cities/public.mjs`. In Switzerland's French (lib/i18n-fr.js
+groundwork of [europe.md](europe.md). **Public since 15 December 2026** (`scripts/cities/public.mjs`). In Switzerland's French (lib/i18n-fr.js
 `'fr-CH'`) and English. Build: `node scripts/cities/geneva.mjs [--refresh]` (inputs cached in `private/cache/geneva/`), tests: `npx vitest run
 scripts/cities/geneva.test.mjs lib/i18n-fr-ch.test.mjs`. Every number below is in `data/geneva/report.json`. No people's names.
 
@@ -218,14 +218,20 @@ geneva-paid-fr.png, geneva-paid-en.png.
    and "Habitant / nuit" mean.
 3. Whether a "Gratuit 60 min" line can be a white zone with a 1 hour disc limit (around the clock) rather than the Blue Zone.
 
-## Before launch
+## The launch (15 December 2026)
 
-- The owner's calls: the Blue Zone kind (Basel's design, on both branches; whichever launches second rebases onto it) and whether the free
-  white zones with a disc limit around the clock get a view (664 sides).
-- Switzerland on Europe's picture (`scripts/cities/hub-map.mjs` CONTINENTS Europe `main`, then hub-map.mjs and city-pages.mjs), Request a
-  city's names (Genève, Genf, Ginevra, Suisse, Schweiz, Svizzera: api/_live-cities.js) and app events from Switzerland (api/client-error.js),
-  the About page's and llms.txt's countries, as each first city of a country has done.
-- The readable pages (/geneva/about, /geneva/n) are English, as France's.
+- curb.guide/geneva is indexed, with the French share card ("Sachez où vous parquer à Genève", a "ZONE BLEUE, LUNDI AU SAMEDI, 8–19 H"
+  sign, "avec les données du Canton (SITG)"); its description, menu link and manifest say "the Canton of Geneva's open data (SITG)"
+  (city.json words.source), its readable pages the Canton's holidays and parking page (words.owner, agency "État de Genève"), and the
+  SITG's source line, on /geneva/about, /cities and in llms-full.txt, "map made from data of the Portail des données SITG (État de
+  Genève), extracted on <date>" (terms 5.3.1 and 5.3.2).
+- Switzerland on Europe's picture (`scripts/cities/hub-map.mjs` CONTINENTS Europe `main`) and its own group on /cities, Request a city's
+  names (Genève, Genf, Ginevra, Ginebra, by Switzerland, Suisse, Schweiz, Svizzera or the canton, never for an American Geneva:
+  api/_live-cities.js), app events from Switzerland (api/client-error.js), the About page, the README and llms.txt.
+- The readable pages (/geneva/about, /geneva/n) are English, as France's; /geneva/about names the Blue Zone (city-pages.mjs counts its
+  sides).
+- Still open: the free white zones with a disc limit around the clock (664 sides, left out until a time limit kind exists), the paid
+  hours read on a meter (Questions for the Canton, 1), and a native reader's pass over the Swiss French.
 
 ## Build
 
