@@ -14,6 +14,7 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Amsterdam, Den Haag | every bay, RDW's paid areas, on the national road file (NWB) | CC0 | Dutch (public 15 December: [amsterdam.md](amsterdam.md), [den-haag.md](den-haag.md)) |
 | Gent | every bay and the City's road segments; temporary bans read live | Modellicentie Gratis Hergebruik (credit Stad Gent) | Dutch, Belgium's words (public 15 December: [gent.md](gent.md)) |
 | Brussels (the Brussels-Capital Region) | every parking space and the rule table (parking.brussels), on OpenStreetMap streets | CC BY 4.0 (credit parking.brussels); streets ODbL (marked) | French, Belgium's Dutch and English (built and public 15 December: [brussels.md](brussels.md)) |
+| Florence | street cleaning days (Alia, by the Comune), on the data's own segments, both sides | CC BY-NC-SA 4.0 per the Comune, CC BY 4.0 per dati.gov.it (the file marked share-alike) | Italian (a preview, 15 December: [florence.md](florence.md)) |
 
 The owner's decisions of 14 December: /cities gets a map per continent; a city in a language CURB lacks is translated
 before it goes public; share-alike sources are fine, with the data files marked.
