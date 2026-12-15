@@ -202,6 +202,9 @@ async function main() {
     portal: PORTAL, currency: 'EUR',
     kinds: true,   // paid, free and delivery sides (lib/city.js, index.html KIND)
     languages: ['fr-FR', 'en'],
+    // when the rules were last read against the City's pages, and what the 2026 DVD 114 vote (15 to 18 December 2026) did to them:
+    // null until someone checks; a test fails from 1 March 2027 while it is (paris.test.mjs)
+    rulesChecked: { on: '2026-12-15', dvd114: null },
     sources: [
       { name: 'Stationnement sur voie publique - emplacements (opendata.paris.fr)', url: SOURCES.placements.page, license: 'ODbL 1.0, Ville de Paris; data/paris/segments.json is offered under the ODbL', derived: true, fetched: fetched(SOURCES.placements.file) },
       { name: 'OpenStreetMap streets (the blocks the placements are placed on)', url: 'https://www.openstreetmap.org/copyright', license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched(SOURCES.osm.file) },

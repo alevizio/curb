@@ -57,3 +57,14 @@ describe('the built data', () => {
     expect(city.words_fr.paidAfterpass).toMatch(/75 € dans les arrondissements 1 à 11, 50 € dans les 12 à 20/);
   });
 });
+
+// The draft deliberation 2026 DVD 114 (Conseil de Paris, 15 to 18 December 2026) would bring a 4 hour limit and a new grid from 5 April
+// 2027 and paid hours from 8 AM from 1 July 2027. From 1 March 2027 this fails until city.json rulesChecked.dvd114 says what the vote
+// decided and the build carries it (paris.md says how), as Den Haag's summer hours are guarded.
+describe('Paris after the 2026 DVD 114 vote', () => {
+  it('has its rules checked against the vote by 1 March 2027', () => {
+    const city = JSON.parse(fs.readFileSync(new URL('../../data/paris/city.json', import.meta.url), 'utf8'));
+    const due = Date.now() >= Date.parse('2027-03-01T00:00:00+01:00');
+    expect(!due || !!(city.rulesChecked && city.rulesChecked.dvd114), 'check Paris\'s rules after the 2026 DVD 114 vote, then set rulesChecked.dvd114 and rebuild').toBe(true);
+  });
+});

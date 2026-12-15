@@ -56,6 +56,10 @@
   "fr-FR",
   "en"
  ],
+ "rulesChecked": {
+  "on": "2026-12-15",
+  "dvd114": null
+ },
  "sources": [
   {
    "name": "Stationnement sur voie publique - emplacements (opendata.paris.fr)",
