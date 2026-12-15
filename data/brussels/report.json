@@ -1,0 +1,554 @@
+{
+ "generated": "2026-12-15T12:27:57.060Z",
+ "preview": true,
+ "in": {
+  "spaces": 259537,
+  "evp": 270662,
+  "byZone": {
+   "0": 34303,
+   "1": 1891,
+   "2": 735,
+   "3": 39680,
+   "4": 126895,
+   "5": 55536,
+   "9": 144,
+   "91": 353
+  },
+  "byUse": {
+   "paid": 161052,
+   "no": 9648,
+   "other": 1066,
+   "limited": 54024,
+   "free": 33552,
+   "permit": 195
+  },
+  "reserved": {
+   "disabled drivers": 5006,
+   "delivery": 1106,
+   "electric charging": 1081,
+   "zone E1": 623,
+   "delivery zone": 579,
+   "diplomats": 406,
+   "buses": 275,
+   "car sharing": 264,
+   "other": 249,
+   "taxis": 149,
+   "police": 111,
+   "kiss & ride": 108,
+   "30 minute zone": 84,
+   "motorcycles": 81,
+   "kiss & ride zone": 42,
+   "bicycles": 41,
+   "trucks": 29,
+   "shop & go zone": 24,
+   "coach drop-off": 12,
+   "coach overnight": 5,
+   "truck zone": 4,
+   "coach waiting": 4,
+   "60 minute zone": 3
+  },
+  "ruleRows": 94,
+  "codes": 80,
+  "eventRowsLeftOut": 8,
+  "streetSides": 30756,
+  "spacesWithAStreetSide": 258966,
+  "osmWays": 49777,
+  "blocks": 44943
+ },
+ "meaning": "A space for a car without a residents' card: paid in its zone's hours (red, orange, grey, green: the rule table's Payable and Payable except permit rows), free where the code is FREE, a parking disc in a blue zone (a time limit: not drawn), residents only in a residents' zone (Resident reserved), no parking in a truck zone and in every reserved space (typres: deliveries, disabled drivers, taxis, diplomats, police, buses, motorcycles, bicycles, kiss & ride, charging, car sharing, coaches), a time limit in a 30 or 60 minute or shop & go zone (not drawn), unknown for \"Zone E1\" and \"Autre\". Event rows (match and concert days) are left out.",
+ "rules": {
+  "PB19A90": [
+   "« Resident reserved » zone (Reserved): 1234560 0-24"
+  ],
+  "PB19A41": [
+   "Blue zone (week) (Disk): 12345 9-18"
+  ],
+  "PB19A40": [
+   "Blue zone (Disk): 123456 9-18"
+  ],
+  "PB19A31": [
+   "Green zone (Payable except permit): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB19A30": [
+   "Green zone (week) (Payable except permit): 12345 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB19A10": [
+   "Orange zone (Payable): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"max\":120,\"zone\":\"Orange zone\"}"
+  ],
+  "PB18A90": [
+   "« Resident reserved » zone (Reserved): 1234560 0-24"
+  ],
+  "PB18A41": [
+   "Blue zone (Disk): 123456 9-18"
+  ],
+  "PB18A40": [
+   "Blue zone (week) (Disk): 12345 9-18"
+  ],
+  "PB18A30": [
+   "Green zone (Payable except permit): 12345 9-18 {\"rate\":[\"€1.80\",\"€3.50\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB18A20": [
+   "Grey zone (Payable except permit): 123456 9-18 {\"rate\":[\"€3.50\",\"€5.30\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB18A10": [
+   "Orange zone (Payable): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.50\"],\"max\":120,\"zone\":\"Orange zone\"}"
+  ],
+  "PB17A42": [
+   "Blue zone (Disk): 123456 9-18"
+  ],
+  "PB17A40": [
+   "Blue zone (Disk): 123456 9-18"
+  ],
+  "PB16A40": [
+   "Blue zone (Disk): 123456 9-18"
+  ],
+  "PB16A30": [
+   "Green zone (Payable except permit): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB16A10": [
+   "Orange zone (Payable): 1234560 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"max\":120,\"zone\":\"Orange zone\"}"
+  ],
+  "PB15A32": [
+   "Green zone (Payable except permit): 1234560 0-24"
+  ],
+  "PB15A31": [
+   "Green zone (Payable except permit): 1234560 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB15A30": [
+   "Green zone (Payable except permit): 123456 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB15A02": [
+   "Green zone (Payable except permit): 1234560 18-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}",
+   "Red zone (Payable): 1234560 9-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB15A01": [
+   "Green zone (Payable except permit): 6 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}",
+   "Green zone (week) (Payable except permit): 12345 13-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}",
+   "Red zone (Payable): 12345 9-13 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB15A00": [
+   "Green zone (Payable except permit): 123456 18-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}",
+   "Red zone (Payable): 123456 9-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB14A30": [
+   "Green zone (Payable except permit): 123456 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB14A00": [
+   "Red zone (Payable): 123456 9-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB13A30": [
+   "Green zone (Payable except permit): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB13A21": [
+   "Grey zone (Payable except permit): 123456 9-21 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB13A20": [
+   "Grey zone (Payable except permit): 123456 9-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB13A01": [
+   "Red zone (Payable): 123456 9-21 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB13A00": [
+   "Red zone (Payable): 123456 9-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB12A90": [
+   "« Resident reserved » zone (Reserved): 1234560 0-24"
+  ],
+  "PB12A20": [
+   "Grey zone (Payable except permit): 123456 9-21 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB12A00": [
+   "Red zone (Payable): 123456 9-21 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB11A30": [
+   "Green zone (Payable except permit): 123456 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB10A41": [
+   "Blue zone (Disk): 12345 9-20"
+  ],
+  "PB10A40": [
+   "Blue zone (Disk): 123456 9-20"
+  ],
+  "PB10A30": [
+   "Green zone (Payable except permit): 123456 9-20 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB10A20": [
+   "Grey zone (Payable except permit): 123456 9-20 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB10A10": [
+   "Orange zone (Payable): 123456 9-20 {\"rate\":[\"€1.80\",\"€3.70\"],\"max\":120,\"zone\":\"Orange zone\"}"
+  ],
+  "PB09A40": [
+   "Blue zone (Disk): 123456 9-18"
+  ],
+  "PB09A30": [
+   "Green zone (Payable except permit): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB09A20": [
+   "Grey zone (Payable except permit): 123456 9-21 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB09A00": [
+   "Red zone (Payable): 123456 9-19 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB08A91": [
+   "Truck zone (Reserved): 1234560 0-24"
+  ],
+  "PB08A41": [
+   "Blue zone (Reserved): 123456 9-20"
+  ],
+  "PB08A30": [
+   "Green zone (Payable except permit): 123456 9-20 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB07A31": [
+   "Green zone (Payable except permit): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB07A30": [
+   "Green zone (Payable except permit): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB07A10": [
+   "Orange zone (Payable): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"max\":120,\"zone\":\"Orange zone\"}"
+  ],
+  "PB06A40": [
+   "Blue zone (Disk): 123456 9-21"
+  ],
+  "PB06A32": [
+   "Green zone (Payable except permit): 123456 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB06A31": [
+   "Green zone (Payable except permit): 123456 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB06A30": [
+   "Green zone (Payable except permit): 12345 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB06A10": [
+   "Orange zone (Payable): 123456 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"max\":120,\"zone\":\"Orange zone\"}"
+  ],
+  "PB06A00": [
+   "Red zone (Payable): 123456 9-21 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB05A31": [
+   "Green zone (Payable except permit): 123456 9-19 {\"rate\":\"€2.20\",\"max\":270,\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB05A30": [
+   "Green zone (Payable except permit): 123456 9-19 {\"rate\":\"€2.20\",\"max\":270,\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB05A01": [
+   "Red zone (Payable): 1234560 8-19 {\"rate\":\"€2.20\",\"max\":30,\"zone\":\"Red zone\"}"
+  ],
+  "PB05A00": [
+   "Red zone (Payable): 123456 9-19 {\"rate\":\"€2.20\",\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB04A92": [
+   "- (Reserved): 1234560 0-24"
+  ],
+  "PB04A91": [
+   "Truck zone (Reserved): 1234560 0-24"
+  ],
+  "PB04A40": [
+   "Blue zone (Disk): 123456 9-21"
+  ],
+  "PB04A31": [
+   "Green zone (Payable except permit): 123456 9-19 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB04A30": [
+   "Green zone (Payable except permit): 123456 9-21 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB04A22": [
+   "Grey zone (Payable except permit): 123456 9-19 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB04A21": [
+   "Grey zone (Payable except permit): 123456 9-21 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB04A20": [
+   "Grey zone (Payable except permit): 1234560 9-21 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB04A00": [
+   "Red zone (Payable): 123456 10-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB03A30": [
+   "Green zone (Payable except permit): 123456 9-20 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB02A41": [
+   "Blue zone (weekend) (Disk): 60 8.5-19.5",
+   "Blue zone (week) (Disk): 12345 15.5-19.5"
+  ],
+  "PB02A40": [
+   "Blue zone (Disk): 123456 9-18"
+  ],
+  "PB01A41": [
+   "Blue zone (Disk): 123456 9-18"
+  ],
+  "PB01A40": [
+   "Blue zone (Disk): 123456 9-18"
+  ],
+  "PB01A32": [
+   "Green zone (Payable except permit): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB01A31": [
+   "Green zone (Payable except permit): 1234560 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB01A30": [
+   "Green zone (Payable except permit): 123456 9-18 {\"rate\":[\"€1.80\",\"€3.70\"],\"zone\":\"Green zone (free with a residents' card)\"}"
+  ],
+  "PB01A20": [
+   "Grey zone (Payable except permit): 123456 9-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":270,\"zone\":\"Grey zone (free with a residents' card)\"}"
+  ],
+  "PB01A02": [
+   "Red zone (Payable): 123456 9-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB01A01": [
+   "Red zone (Payable): 1234560 9-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ],
+  "PB01A00": [
+   "Red zone (Payable): 123456 9-18 {\"rate\":[\"€3.60\",\"€5.60\"],\"max\":120,\"zone\":\"Red zone\"}"
+  ]
+ },
+ "placement": {
+  "method": "Each space on the OSM block nearest to it within 30 m whose name (French, Dutch, or OSM's other names) is its street side's, along it (not past its ends); its side is the side its street side's line lies on along that block (the line runs along its own side of the street), else the side the space lies on.",
+  "placed": 251140,
+  "byTheirStreetSidesLine": 12840,
+  "unplaced": 8397,
+  "share": 0.968,
+  "unplacedStreets": {
+   "Nom inconnu": 2682,
+   "": 284,
+   "boulevard du midi": 168,
+   "Avenue Van Overbeke": 160,
+   "Parc de Woluwe (Chalet Tennis)": 139,
+   "rue joseph lombaert": 121,
+   "Avenue du Stade": 119,
+   "Chemin de l'Ecureuil": 103,
+   "avenue du stade": 82,
+   "Rue Maurice Utrillo": 82,
+   "Rue Joseph Lombaert": 77,
+   "avenue llya Prigogine": 64,
+   "places des barricardes": 61,
+   "(street side 22079 not listed)": 56,
+   "rue jules cocky": 53,
+   "Avenue des Anciens Combattants": 46,
+   "Parc du Cinquantenaire": 45,
+   "Avenue Eugène Plasky": 45,
+   "Chaussée de Saint-Job": 44,
+   "av du stade": 43,
+   "Parvis de la Basilique": 43,
+   "Parking - Avenue Maxe Smal": 43,
+   "Rue des Bûcherons": 41,
+   "joseph lombaert": 37,
+   "Toison d'OR": 36
+  },
+  "distanceFromCenterline": {
+   "p10": 2.2,
+   "median": 3.5,
+   "p90": 5.8
+  },
+  "sideFit": {
+   "spacesWithALineSide": 248109,
+   "onTheirLineSide": 245184,
+   "share": 0.988,
+   "note": "a space lies on the same side of the OSM centerline as its own street side's line"
+  },
+  "parityFit": {
+   "blocks": 3521,
+   "clear": 3437,
+   "conflict": 36,
+   "note": "blocks with numbers on both sides: clear = one side odd and the other even (the odd side, o), conflict = both sides the same parity"
+  }
+ },
+ "sides": {
+  "placed": 22715,
+  "drawn": 14997,
+  "skipped": 7696,
+  "skippedWhy": {
+   "spaces cover under 40% of its kerb": 3754,
+   "a time limit (parking disc)": 3744,
+   "bays of an unknown rule": 198
+  },
+  "skippedExamples": {
+   "spaces cover under 40% of its kerb": [
+    "Rue du Duc (141833034-1836234280 R, 2 spaces, 24.7% of its kerb): Green zone (week) (Payable except permit)",
+    "Rue Georges et Jacques Martin (255308174-141833034 R, 5 spaces, 24% of its kerb): Green zone (week) (Payable except permit)",
+    "Rue de la Duchesse (201720701-201720705 R, 9 spaces, 38.9% of its kerb): Green zone (week) (Payable except permit)",
+    "Chaussée de Charleroi (7379168412-30117073 R, 3 spaces, 24.8% of its kerb): delivery, Grey zone (Payable except permit)",
+    "Rue de l'Aqueduc (30117075-27269248 L, 13 spaces, 38.1% of its kerb): Grey zone (Payable except permit)",
+    "Chaussée de Charleroi (26841193-488617526 R, 5 spaces, 31.4% of its kerb): Grey zone (Payable except permit)"
+   ],
+   "a time limit (parking disc)": [
+    "Rue de la Cambre (141833083-141833036 L, 6 spaces, 96% of its kerb): Blue zone (week) (Disk)",
+    "Rue de la Cambre (335650527-141833083 L, 3 spaces, 140.1% of its kerb): Blue zone (week) (Disk)",
+    "Rue de la Cambre (11412795737-335650527 L, 3 spaces, 86.3% of its kerb): Blue zone (week) (Disk)",
+    "Rue du Duc (5133424314-5133424315 R, 3 spaces, 104.8% of its kerb): Blue zone (week) (Disk)",
+    "Avenue de Broqueville (5133424315-13949679401 R, 6 spaces, 42.8% of its kerb): Blue zone (week) (Disk)",
+    "Avenue de Broqueville (13949679401-9100073 R, 8 spaces, 43.4% of its kerb): Blue zone (week) (Disk)"
+   ],
+   "bays of an unknown rule": [
+    "Avenue du Ramier (146071527-3089383648 L, 15 spaces, 114.6% of its kerb): zone E1",
+    "Avenue du Ramier (146059673-146071527 L, 13 spaces, 96.6% of its kerb): zone E1",
+    "Avenue du Ramier (146059673-146071527 R, 14 spaces, 101.9% of its kerb): zone E1",
+    "Avenue du Ramier (146071527-3089383648 R, 15 spaces, 113.8% of its kerb): zone E1",
+    "Rue Henri Vandersaenen (141787832-141787834 L, 7 spaces, 69% of its kerb): Blue zone (Disk), zone E1",
+    "Avenue des Paradisiers (141769849-250516466 R, 11 spaces, 70.2% of its kerb): zone E1"
+   ]
+  },
+  "coverRule": "A side is drawn when its spaces (5 m a car length) cover 40% or more of its kerb (the block less 10 m at each end)"
+ },
+ "out": {
+  "blocks": 10369,
+  "unnamedLeftOut": 20,
+  "sides": 14997,
+  "bothSides": 4628,
+  "rules": 79968,
+  "byKind": {
+   "paid": 12479,
+   "never": 602,
+   "timed": 0,
+   "free": 1916
+  },
+  "mainUse": {
+   "paid": {
+    "Green zone (week) (Payable except permit)": 64,
+    "Grey zone (Payable except permit)": 2979,
+    "Red zone (Payable)": 121,
+    "Green zone (Payable except permit)": 9227,
+    "Orange zone (Payable)": 61,
+    "disabled drivers": 25,
+    "delivery": 2
+   },
+   "never": {
+    "Green zone (Payable except permit)": 110,
+    "Grey zone (Payable except permit)": 55,
+    "delivery": 65,
+    "motorcycles": 4,
+    "diplomats": 21,
+    "Blue zone (Disk)": 13,
+    "buses": 38,
+    "electric charging": 24,
+    "free": 8,
+    "disabled drivers": 78,
+    "kiss & ride": 7,
+    "delivery zone": 44,
+    "kiss & ride zone": 5,
+    "car sharing": 24,
+    "taxis": 41,
+    "coach drop-off": 2,
+    "« Resident reserved » zone (Reserved)": 15,
+    "Blue zone (week) (Disk)": 2,
+    "Red zone (Payable)": 3,
+    "police": 19,
+    "trucks": 10,
+    "truck zone": 1,
+    "coach overnight": 1,
+    "Truck zone (Reserved)": 10,
+    "coach waiting": 1,
+    "Orange zone (Payable)": 1
+   },
+   "free": {
+    "Blue zone (Disk)": 2,
+    "free": 1911,
+    "disabled drivers": 3
+   }
+  },
+  "segmentsMB": 5.34
+ },
+ "paidFacts": {
+  "sides": 12498,
+  "zones": {
+   "Green zone (week) (Payable except permit)": 65,
+   "Grey zone (Payable except permit)": 2993,
+   "Red zone (Payable)": 122,
+   "Green zone (Payable except permit)": 9256,
+   "Orange zone (Payable)": 62
+  },
+  "entries": {
+   "p1": {
+    "rate": [
+     "€1.80",
+     "€3.70"
+    ],
+    "zone": "Green zone (free with a residents' card)"
+   },
+   "p2": {
+    "rate": [
+     "€3.60",
+     "€5.60"
+    ],
+    "max": 270,
+    "zone": "Grey zone (free with a residents' card)"
+   },
+   "p3": {
+    "rate": [
+     "€3.60",
+     "€5.60"
+    ],
+    "max": 120,
+    "zone": "Red zone"
+   },
+   "p4": {
+    "rate": [
+     "€3.50",
+     "€5.30"
+    ],
+    "max": 270,
+    "zone": "Grey zone (free with a residents' card)"
+   },
+   "p5": {
+    "rate": [
+     "€1.80",
+     "€3.50"
+    ],
+    "max": 120,
+    "zone": "Orange zone"
+   },
+   "p6": {
+    "rate": [
+     "€1.80",
+     "€3.50"
+    ],
+    "zone": "Green zone (free with a residents' card)"
+   },
+   "p7": {
+    "rate": [
+     "€1.80",
+     "€3.70"
+    ],
+    "max": 120,
+    "zone": "Orange zone"
+   },
+   "p8": {
+    "rate": "€2.20",
+    "max": 270,
+    "zone": "Green zone (free with a residents' card)"
+   },
+   "p9": {
+    "rate": "€2.20",
+    "max": 120,
+    "zone": "Red zone"
+   }
+  },
+  "source": "https://parking.brussels/fr/zones-de-stationnement"
+ },
+ "holidays": {
+  "kept": {
+   "2026-01-01": "New Year's Day",
+   "2026-04-06": "Easter Monday",
+   "2026-05-01": "Labour Day",
+   "2026-05-14": "Ascension Day",
+   "2026-05-25": "Whit Monday",
+   "2026-07-21": "Belgian National Day",
+   "2026-08-15": "Assumption Day",
+   "2026-11-01": "All Saints' Day",
+   "2026-11-11": "Armistice Day",
+   "2026-12-25": "Christmas Day",
+   "2027-01-01": "New Year's Day",
+   "2027-03-29": "Easter Monday",
+   "2027-05-01": "Labour Day",
+   "2027-05-06": "Ascension Day",
+   "2027-05-17": "Whit Monday",
+   "2027-07-21": "Belgian National Day",
+   "2027-08-15": "Assumption Day",
+   "2027-11-01": "All Saints' Day",
+   "2027-11-11": "Armistice Day",
+   "2027-12-25": "Christmas Day"
+  },
+  "rule": "Belgium's ten legal public holidays stop the paid hours of zones paid Monday to Saturday; zones paid every day of the week (flag 1) are paid on them too, as the City of Brussels's regulation has its 7/7 grey zone."
+ }
+}

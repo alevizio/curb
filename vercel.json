@@ -987,6 +987,10 @@
       "destination": "/paris/n/:slug.html"
     },
     {
+      "source": "/brussels",
+      "destination": "/brussels.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },
