@@ -793,7 +793,7 @@ if(CAN_HOVER){
     ['Danish: the words helper', 'function downloadICS(street,block,ns){', "const _dat=t=>window.CURB_DA?CURB_DA.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
-  // a kind of side with a fine of its own (city.json kindFines: Brisbane's no stopping sides, "$345–$518", a yellow line's or a
+  // a kind of side with a fine of its own (city.json kindFines: Brisbane's no stopping sides, "$345 to $518", a yellow line's or a
   // clearway's at all times, where its fine, $518, is a clearway's in its hours)
   if (c.kindFines) edits.push(['a kind\'s own fine', "else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);",
     `else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&${JSON.stringify(c.kindFines).replace(/</g, '\\u003c')}[_kind])||_cfg.fine,'']);`]);

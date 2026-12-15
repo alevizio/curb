@@ -502,7 +502,11 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   tables): "8:30am" (owner pick 2026-12-15; the separator is CURB_GB.CLOCK_SEP, which lib/notify-core.js reads too), "Metered
   parking", a "fine", "public holiday", towed, "suburb", "Ute"; a city's own words as phrases (city.json words_au.phrases: Brisbane's
   "Clearway" for its no parking windows) on the page and its readable pages (city-pages.mjs britishOf), and in its pushes
-  (words_au.ban, "tow away" where city.json tow is 'yes': lib/cities.js au). See docs/multi-city/brisbane.md.
+  (words_au.ban, "tow away" where city.json tow is 'yes': lib/cities.js au). Brisbane (public since 2026-12-15, owner: data + licence +
+  gates = publish): Brisbane City Council's clearways, no stopping yellow lines and meters (CC BY 4.0) on OpenStreetMap streets (ODbL,
+  segments.json marked), each clearway at its own signs' hours (the Council's sign register: the Clearways layer's hours disagree on
+  about one line in five), holidays by Queensland Road Rules s 318(3) (a sign naming days is off on public holidays); a no stopping
+  side's own fine and line (city.json kindFines, noStopAfterpass: city-page.mjs). See docs/multi-city/brisbane.md.
   Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, public since
   2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
   as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a

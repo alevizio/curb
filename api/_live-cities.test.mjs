@@ -252,6 +252,15 @@ describe('liveCity', () => {
     }
     expect(id('Lausanne', 'Switzerland')).toBeNull();
   });
+  it('Brisbane is found by Australia or Queensland, and never for Brisbane, California', () => {
+    for (const [city, region] of [['Brisbane', ''], ['Brisbane', 'Australia'], ['Brisbane, Australia', ''], ['Brisbane QLD', ''], ['Brisbane', 'Queensland'],
+      ['Brisbane', 'QLD'], ['Brissie', ''], ['Brisbane', 'AU']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('brisbane') ? 'brisbane' : null);
+    }
+    for (const [city, region] of [['Brisbane', 'CA'], ['Brisbane', 'California'], ['Brisbane, CA', '']]) expect(id(city, region), `${city} | ${region}`).toBeNull();
+    expect(id('Sydney', 'Australia')).toBeNull();
+    expect(id('Gold Coast', 'Queensland')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');

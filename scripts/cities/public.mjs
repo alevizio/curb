@@ -97,6 +97,11 @@ export const PUBLIC = [
   // extraction date) on OpenStreetMap streets (ODbL, segments.json marked); the free white zones whose disc limit holds at any hour
   // left out until a time limit kind exists
   'geneva',
+  // owner, 2026-12-15: data + licence + gates = publish (Street View 11 of 11): Brisbane, Australia's first and the first outside
+  // Europe and the Americas, in Australian English (page, readable pages and alerts; "Clearway", "8:30am"); Brisbane City Council's
+  // clearways, no stopping yellow lines and meters (CC BY 4.0, monthly, credited), each clearway at its own signs' hours from the
+  // Council's sign register, on OpenStreetMap streets (ODbL, segments.json marked); Oceania's map on /cities
+  'brisbane',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

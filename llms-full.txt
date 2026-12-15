@@ -105,6 +105,33 @@ Sources:
 - Street Sweep Status (Public Works GIS): street centerline with house number ranges (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/PublicWorks/PubWorks/MapServer/28
 - Addresses (City GIS portal), house number and street only, to tell the odd side (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/Public/GISportal/MapServer/0
 
+## Brisbane, Australia
+
+Map: https://curb.guide/brisbane. Rules page: https://curb.guide/brisbane/about. JSON: https://curb.guide/data/brisbane/city.json
+
+Parking rules. Brisbane's main roads are clearways in the peaks, usually 7 to 9am and 4 to 7pm on weekdays: no stopping, and cars are towed. Yellow lines along the kerb mean no stopping at any time. Meters charge in the CBD and the inner suburbs, mostly 7am to 7pm on weekdays, with 15 minutes free.
+
+Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee. On public holidays a clearway sign that names its days doesn't apply.
+
+Fine: Stopping in a clearway: $518, and the car can be towed (you pay the tow company's release fee). Stopping in a no stopping zone or on a yellow line: $345, and it can be towed. Not paying a meter or staying past the time paid: $129. Fines are due within 28 days. Tow: yes.
+
+Brisbane City Council holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Australia Day (Mon, Jan 26, 2026); Good Friday (Fri, Apr 3, 2026); The day after Good Friday (Sat, Apr 4, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Anzac Day (Sat, Apr 25, 2026); Labour Day (Mon, May 4, 2026); Royal Queensland Show (Ekka) (Wed, Aug 12, 2026); King's Birthday (Mon, Oct 5, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); Boxing Day (additional day) (Mon, Dec 28, 2026); New Year's Day (Fri, Jan 1, 2027); Australia Day (Tue, Jan 26, 2027); Good Friday (Fri, Mar 26, 2027); The day after Good Friday (Sat, Mar 27, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Anzac Day (Mon, Apr 26, 2027); Labour Day (Mon, May 3, 2027); Royal Queensland Show (Ekka) (Wed, Aug 11, 2027); King's Birthday (Mon, Oct 4, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027); Christmas Day (additional day) (Mon, Dec 27, 2027); Boxing Day (additional day) (Tue, Dec 28, 2027).
+
+The City's own page: https://www.brisbane.qld.gov.au/transport-and-parking/parking/street-parking-rules-and-signs
+
+Sources:
+- Parking: Clearways (Brisbane City Council) (license: CC BY 4.0, © Brisbane City Council): https://data.brisbane.qld.gov.au/explore/dataset/parking-clearways/
+- Parking: Line locations, the no stopping yellow lines (Brisbane City Council) (license: CC BY 4.0, © Brisbane City Council): https://data.brisbane.qld.gov.au/explore/dataset/parking-line-locations/
+- Meter locations (Brisbane City Council) (license: CC BY 4.0, © Brisbane City Council): https://data.brisbane.qld.gov.au/explore/dataset/brisbane-parking-meters/
+- Parking: Sign locations, the clearway signs each clearway's hours are checked against (Brisbane City Council) (license: CC BY 4.0, © Brisbane City Council): https://data.brisbane.qld.gov.au/explore/dataset/parking-sign-locations/
+- OpenStreetMap streets (the blocks the lines are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Street parking rules and signs: clearways, no stopping, yellow lines (Brisbane City Council) (license: Council page): https://www.brisbane.qld.gov.au/transport-and-parking/parking/street-parking-rules-and-signs
+- Parking meters and fees: zones, rates, free 15 minutes (Brisbane City Council) (license: Council page): https://www.brisbane.qld.gov.au/transport-and-parking/parking/parking-meters-and-fees
+- Parking tickets and fines: penalty units from 1 July 2026 (Brisbane City Council) (license: Council page): https://www.brisbane.qld.gov.au/transport-and-parking/parking/parking-tickets-and-fines
+- Towed and seized vehicles (Brisbane City Council) (license: Council page): https://www.brisbane.qld.gov.au/transport-and-parking/parking/towed-and-seized-vehicles
+- Queensland's Road Rules (Transport Operations, Road Use Management, Regulation 2009), s 318: signs on public holidays (license: Law): https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-12-11/sl-2009-0194
+- Queensland public holidays, 2026 and 2027 (qld.gov.au) (license: Queensland Government page): https://www.qld.gov.au/recreation/travel/holidays/public
+
 ## Brussels, Belgium
 
 Map: https://curb.guide/brussels. Rules page: https://curb.guide/brussels/about. JSON: https://curb.guide/data/brussels/city.json

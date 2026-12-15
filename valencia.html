@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>63 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>64 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1151,7 +1151,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">63 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">64 cities</b>.</p>
   <p>You're on Valencia's map. Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The orange zone is paid for visitors in its hours, 2 hours at most, and for residents only the rest of the time. The green zone is for residents only, at every hour. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1222,7 +1222,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="valencia";</script>
-<script src="/lib/city-configs.js?v=04bf0c2a"></script>
+<script src="/lib/city-configs.js?v=0ad86812"></script>
 <script src="/lib/city.js?v=e8d375cb"></script>
 <script src="/lib/i18n-es.js?v=6ca40a18"></script>
 <script>window.CURB_ES&&CURB_ES.startI18n([["Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The orange zone is paid for visitors in its hours, 2 hours at most, and for residents only the rest of the time. The green zone is for residents only, at every hour.","La ORA de Valencia pinta sus aceras por colores. En la zona azul todos pagan en el parquímetro, 2 horas como máximo, de lunes a sábado de 9 a 14 h y de 16 a 20 h; fuera de ese horario y en los festivos es gratis. La zona naranja es de pago para los visitantes en su horario, 2 horas como máximo, y solo para residentes el resto del tiempo. La zona verde es solo para residentes, a todas horas."],[" Tap where you parked for the rules."," Toca el tramo donde aparcaste para ver sus reglas."],["You're on Valencia's map.","Estás en el mapa de Valencia."],["Valencia neighborhoods","Barrios de Valencia"],[" Built on the City's open data."," Hecho con los datos abiertos del Ayuntamiento."],["Zona Verde: residents only, at every hour of every day.","Zona Verde: solo residentes, a todas horas, todos los días."],["The curbs come from the colour of the ORA's road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA's bays are most of its marked parking. Motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free.","Las aceras salen del color de las marcas viales de la ORA (València Open Data), cada trazo en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra el color de la ORA donde sus plazas son la mayor parte de las pintadas. Las plazas de motos, carga y descarga y movilidad reducida no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis."],["Pay at the meter or in a parking app with your plate · 2 hours at most","Paga en el parquímetro o con una app de aparcamiento con tu matrícula · 2 horas como máximo"],["The sign and the meter win.","La señal y el parquímetro mandan."],["Zona Naranja: outside these hours, nights, Sundays and holidays included, only residents with the ORA's card may park.","Zona Naranja: fuera de este horario, noches, domingos y festivos incluidos, solo pueden aparcar los residentes con la tarjeta de la ORA."],["Blue zone sides are paid, not closed: they have no alerts. An orange zone side's alerts warn before its residents-only hours begin. Green zone sides are residents only at every hour.","Las aceras de zona azul son de pago, no se cierran: no tienen alertas. Las alertas de una acera de zona naranja te avisan antes de que empiecen sus horas solo para residentes. Las de zona verde son solo para residentes a todas horas."],["the ORA's blue, orange and green zone curbs","la zona azul, la naranja y la verde de la ORA"],["Data: Ajuntament de València, València Open Data (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)","Datos: Ajuntament de València, València Open Data (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)"],["Zona Azul (visitors)","Zona Azul (visitantes)"],["Zona Naranja (visitors)","Zona Naranja (visitantes)"],["Permit holders only until","Solo residentes hasta"],["Permit only","Residentes"]],'es-ES');</script>
@@ -3871,6 +3871,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"toronto","name":"Toronto","region":"Ontario","path":"/toronto","center":[43.6588,-79.3925],"bounds":[[43.5865,-79.6393],[43.8555,-79.1219]]},
 {"id":"amsterdam","name":"Amsterdam","region":"Netherlands","path":"/amsterdam","center":[52.3667,4.886],"bounds":[[52.2872,4.7626],[52.4265,5.0586]]},
 {"id":"denver","name":"Denver","region":"Colorado","path":"/denver","center":[39.745,-104.95],"bounds":[[39.6144,-105.1099],[39.9141,-104.5997]]},
+{"id":"brisbane","name":"Brisbane","region":"Australia","path":"/brisbane","center":[-27.4698,153.0251],"bounds":[[-27.6598,152.807],[-27.2885,153.1929]]},
 {"id":"oakland","name":"Oakland","region":"California","path":"/oakland","center":[37.8135,-122.2555],"bounds":[[37.72554,-122.303556],[37.853888,-122.138676]]},
 {"id":"madrid","name":"Madrid","region":"Spain","path":"/madrid","center":[40.4265,-3.7005],"bounds":[[40.378036,-3.742326],[40.489555,-3.641305]]},
 {"id":"la-county","name":"Unincorporated LA County","region":"California","path":"/la-county","center":[34.0352,-118.1598],"bounds":[[33.84663,-118.25645],[34.21669,-117.83765]]},
@@ -3936,10 +3937,12 @@ const CITY_SOON=[
 ];
 // Natural Earth's outlines under the zoomed out pins, a file a continent (scripts/cities/hub-map.mjs CONTINENTS): the
 // window each covers, [[south, west], [north, east]], and the sea drawn under it. A continent's are drawn once a map or a
-// "soon" pin is on it: the Americas' on every map, Europe's from its first public city (owner, 2026-12-14).
+// "soon" pin is on it: the Americas' on every map, Europe's from its first public city (owner, 2026-12-14), Oceania's from
+// Brisbane's (2026-12-15).
 const CONTINENTS=[
   {id:'north-america',src:'/basemap/north-america.json?v=2',win:[[-57,-140],[66,-30]],sea:[[-80,-140],[66,-20]]},
   {id:'europe',src:'/basemap/europe.json?v=1',win:[[27,-25],[72,45]],sea:[[27,-25],[72,45]]},
+  {id:'oceania',src:'/basemap/oceania.json?v=1',win:[[-50,105],[-5,180]],sea:[[-50,105],[-5,180]]},
 ];
 // The continent a point is on: the one whose window holds it, else null
 function continentAt(lat,lng){

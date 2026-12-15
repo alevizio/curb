@@ -63,18 +63,18 @@ describe('a public city', () => {
 });
 
 describe('the weather in the bottom bar', () => {
-  it('is the city\'s own, in Celsius in Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal, Denmark and Switzerland and Fahrenheit in the US (owner, 2026-11-11)', () => {
+  it('is the city\'s own, in Celsius in Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal, Denmark, Switzerland and Australia and Fahrenheit in the US (owner, 2026-11-11)', () => {
     for (const id of PUBLIC) {
       const page = read(`${id}.html`), c = json(`data/${id}/city.json`);
       const asked = page.match(/api\.open-meteo\.com\/v1\/forecast\?([^']+)'/)[1];
-      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom', 'Sweden', 'Netherlands', 'Belgium', 'France', 'Italy', 'Portugal', 'Denmark', 'Switzerland'].includes(c.region);   // Canada by province, and Europe's countries
+      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom', 'Sweden', 'Netherlands', 'Belgium', 'France', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Australia'].includes(c.region);   // Canada by province, Europe's countries and Australia
       expect(asked, id).toBe(`latitude=${c.center[0]}&longitude=${c.center[1]}&current=temperature_2m,weather_code${celsius ? '' : '&temperature_unit=fahrenheit'}`);
     }
     expect(home).toContain('latitude=37.7749&longitude=-122.4194&current=temperature_2m,weather_code&temperature_unit=fahrenheit');
   });
-  it('is in Fahrenheit in the US alone: Celsius in Canada, Argentina and Europe (scripts/cities/public.mjs fahrenheit)', () => {
+  it('is in Fahrenheit in the US alone: Celsius in Canada, Argentina, Europe and Australia (scripts/cities/public.mjs fahrenheit)', () => {
     for (const region of ['California', 'New York', 'District of Columbia', 'Texas', 'Minnesota']) expect(fahrenheit({ region }), region).toBe(true);
-    for (const region of ['Quebec', 'Ontario', 'Alberta', 'Argentina', 'Spain', 'France', 'United Kingdom', 'Italy', 'Portugal', 'Denmark', 'Switzerland']) expect(fahrenheit({ region }), region).toBe(false);
+    for (const region of ['Quebec', 'Ontario', 'Alberta', 'Argentina', 'Spain', 'France', 'United Kingdom', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Australia']) expect(fahrenheit({ region }), region).toBe(false);
   });
 });
 
@@ -180,7 +180,7 @@ describe('/cities', () => {
       .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva']);
     expect(hub).toContain('<section class="wrap sec" id="europe">');
     expect(hub).toMatch(/<img src="\/basemap\/europe\.svg\?v=[0-9a-f]{8}"/);
-    expect(hub).toContain('<a href="#europe">Europe</a></nav>');
+    expect(hub).toContain('<a href="#europe">Europe</a><a href="#oceania">Oceania</a></nav>');
     expect(hub).toMatch(/<a class="pin" href="\/barcelona" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Barcelona"/);
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-spain">\s*<h3>Spain<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="barcelona">/);
     expect(hub).toMatch(/<a class="pin" href="\/camden" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Camden"/);
@@ -222,6 +222,15 @@ describe('/cities', () => {
     expect(page.slice(0, page.indexOf('id="europe"'))).not.toContain('id="in-spain"');   // not among the states and provinces
     expect(page).toContain('<a href="#europe">Europe</a></nav>');
     expect(page).toContain("var box=document.getElementById('eumap'); if(!box)return;");   // its pins merge and label like North America's
+  });
+  it('shows Oceania once a city there is public (Brisbane, 2026-12-15): its section, picture, pin and country', () => {
+    expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'oceania')).toEqual(['brisbane']);
+    expect(hub).toContain('<section class="wrap sec" id="oceania">');
+    expect(hub).toMatch(/<img src="\/basemap\/oceania\.svg\?v=[0-9a-f]{8}"/);
+    expect(hub).toContain('<a href="#europe">Europe</a><a href="#oceania">Oceania</a></nav>');
+    expect(hub).toMatch(/<a class="pin" href="\/brisbane" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Brisbane"/);
+    expect(hub.slice(hub.indexOf('id="oceania"'))).toMatch(/<div class="region" id="in-australia">\s*<h3>Australia<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="brisbane">/);
+    expect(hub.slice(hub.indexOf('id="namap"'), hub.indexOf('id="europe"'))).not.toContain('href="/brisbane"');
   });
   it('puts an Australian city on Oceania\'s picture and its card under its country (Brisbane, the first outside Europe and the Americas, 2026-12-15)', () => {
     const au = { id: 'brisbane', name: 'Brisbane', region: 'Australia', c: { center: [-27.4698, 153.0251], sources: [{ name: 'Parking — Clearways', url: 'https://data.brisbane.qld.gov.au/', license: 'CC BY 4.0' }] },

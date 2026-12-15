@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Brisbane (Queensland, Australia) for CURB, built 2026-12-15 as a preview (research in docs/multi-city/brisbane.md), CURB's
+// Brisbane (Queensland, Australia) for CURB, public since 2026-12-15 (research in docs/multi-city/brisbane.md), CURB's
 // first city in Australia, in Australian English (lib/i18n-gb.js, 'en-AU'). Builds data/brisbane/ from Brisbane City Council's
 // open data (data.brisbane.qld.gov.au, Opendatasoft, CC BY 4.0, "© Brisbane City Council"):
 //
@@ -560,22 +560,22 @@ export function cityJson({ bounds, neighborhoods = [], fetched }) {
     // the clearway's fine (3 penalty units, from 1 July 2026 $172.70 each, rounded down): the sheet's facts on a clearway side
     fine: '$518', tow: 'yes', fineSource: PAGES.fines,
     // a no stopping side's: 2 units on a yellow line or a no stopping sign, 3 in a clearway at all times (scripts/cities/city-page.mjs)
-    kindFines: { nostop: '$345–$518' },
+    kindFines: { nostop: '$345 to $518' },
     fineNote: 'Stopping in a clearway: $518, and the car can be towed (you pay the tow company\'s release fee). Stopping in a no stopping zone or on a yellow line: $345, and it can be towed. Not paying a meter or staying past the time paid: $129. Fines are due within 28 days',
     agency: 'Brisbane City Council', scheduleUrl: PAGES.signs,
     portal: PORTAL, currency: 'AUD',
     kinds: true,   // no stopping and metered sides (lib/city.js, index.html KIND)
     sources: [
-      { name: 'Parking — Clearways (Brisbane City Council)', url: SOURCES.clearways.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.clearways },
-      { name: 'Parking — Line locations: the no stopping yellow lines (Brisbane City Council)', url: SOURCES.lines.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.lines },
+      { name: 'Parking: Clearways (Brisbane City Council)', url: SOURCES.clearways.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.clearways },
+      { name: 'Parking: Line locations, the no stopping yellow lines (Brisbane City Council)', url: SOURCES.lines.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.lines },
       { name: 'Meter locations (Brisbane City Council)', url: SOURCES.meters.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.meters },
-      { name: 'Parking — Sign locations: the clearway signs each clearway\'s hours are checked against (Brisbane City Council)', url: SOURCES.signs.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.signs },
+      { name: 'Parking: Sign locations, the clearway signs each clearway\'s hours are checked against (Brisbane City Council)', url: SOURCES.signs.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.signs },
       { name: 'OpenStreetMap streets (the blocks the lines are placed on)', url: SOURCES.osm.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.osm },
       { name: 'Street parking rules and signs: clearways, no stopping, yellow lines (Brisbane City Council)', url: PAGES.signs, license: 'Council page', fetched: read },
       { name: 'Parking meters and fees: zones, rates, free 15 minutes (Brisbane City Council)', url: PAGES.meters, license: 'Council page', fetched: read },
       { name: 'Parking tickets and fines: penalty units from 1 July 2026 (Brisbane City Council)', url: PAGES.fines, license: 'Council page', fetched: read },
       { name: 'Towed and seized vehicles (Brisbane City Council)', url: PAGES.towed, license: 'Council page', fetched: read },
-      { name: 'Transport Operations (Road Use Management—Road Rules) Regulation 2009, s 318: signs on public holidays', url: PAGES.roadRules, license: 'Law', fetched: read },
+      { name: 'Queensland\'s Road Rules (Transport Operations, Road Use Management, Regulation 2009), s 318: signs on public holidays', url: PAGES.roadRules, license: 'Law', fetched: read },
       { name: 'Queensland public holidays, 2026 and 2027 (qld.gov.au)', url: PAGES.holidays, license: 'Queensland Government page', fetched: read },
     ],
     credit: 'Parking data © Brisbane City Council (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL).',

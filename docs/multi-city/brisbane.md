@@ -3,13 +3,14 @@
 Built 15 December 2026 (`scripts/cities/brisbane.mjs` → `data/brisbane/`), following [city-build.md](city-build.md), Lisbon's way of
 cutting a block where its kerbs' rules begin and end ([lisbon.md](lisbon.md)) and the kinds Geneva, Copenhagen, Valencia and Amsterdam
 use. CURB's first city in Australia, and the first outside Europe and the Americas, in Australian English (`lib/i18n-gb.js`, `'en-AU'`).
-**A local preview**: not in `scripts/cities/public.mjs`. Every number below is in `data/brisbane/report.json`. No people's names.
+**Public since 15 December 2026** (`scripts/cities/public.mjs`; owner: data + licence + gates = publish, Street View 11 of 11). Every
+number below is in `data/brisbane/report.json`. No people's names.
 
 ## Short version
 
 - **What is on the map**: 12,657 kerb sides on 8,448 blocks (10,466 blocks and pieces; 3,521 blocks cut where a rule begins or ends):
   - **No stopping at any time**, 11,196 sides: 10,942 yellow edge lines and 254 clearways "AT ALL TIMES", drawn in the no stopping ink
-    ("No stopping at any time", fine "$345–$518", tow away, no alerts).
+    ("No stopping at any time", fine "$345 to $518", tow away, no alerts).
   - **Clearway hours**, 659 sides: no stopping in the hours on the signs, tow away (rules flagged 2 | 32), drawn and alerted like any
     side with no parking hours, and worded "Clearway" on the page and in the pushes ("Clearway / Until 9am", "Clearway from 7am
     tomorrow", "… clearway 7am to 9am, tow away. Move your car before then.").
@@ -75,7 +76,7 @@ day first dates and CURB's own name as Britain has them. A city's own words come
 "Clearway" wherever the page says "No parking", since its only no parking windows are clearways). The readable pages go through the same
 dialect (`city-pages.mjs britishOf`). Pushes (`lib/notify-core.js`, `lib/cities.js au`): the clock from `CURB_GB.CLOCK_SEP`, the City's
 word for its no parking rule (`words_au.ban`, "Clearway") and "tow away" where the City tows (city.json `tow: 'yes'`). No language switch.
-City-page edits added for any city: `kindFines` (a kind's own fine: Brisbane's no stopping sides "$345–$518") and `noStopAfterpass` (a no
+City-page edits added for any city: `kindFines` (a kind's own fine: Brisbane's no stopping sides "$345 to $518") and `noStopAfterpass` (a no
 stopping side's own line); every other page is byte for byte as before.
 
 ## Oceania on /cities
@@ -136,13 +137,15 @@ For the Council (not written to):
    Street): which is current?
 2. 13 clearway lines carry no hours ("NO TIME DATA AVAILABLE", blank).
 
-## Launch (when the owner sequences it)
+## Launch (15 December 2026)
 
-`brisbane` into `scripts/cities/public.mjs` PUBLIC, then the generators in [launch-when-approved.md](launch-when-approved.md)'s order
+`brisbane` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s order
 (configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node scripts/cities/og-city.mjs
-brisbane` (city.json og: a CLEARWAY / MON – FRI / 7–9 AM / TOW AWAY sign), `npm run build:llms`; Oceania on /cities and the first visit come
-with it. Also: Australia in Request a city's names (api/_live-cities.js) and the client error countries (api/client-error.js), the README's
-and /about's city count, and the pages regenerated from index.html (they carry its CONTINENTS).
+brisbane` (the share card: a CLEARWAY / MON – FRI / 7–9 AM / TOW AWAY sign, "from Brisbane City Council open data") and `npm run
+build:llms`, with: Oceania's map on /cities with Brisbane's pin and its card under Australia, the maps' zoomed out outlines over
+Australia and New Zealand, a first visit in Brisbane opening it (one elsewhere in Australia shown Oceania's maps), Request a city's
+names (Brisbane by Australia or Queensland, never Brisbane, California: api/_live-cities.js), app events from Australia
+(api/client-error.js), and the README's and /about's 64 cities. Both open questions above go to the owner after the launch.
 
 ## Build
 

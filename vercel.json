@@ -1087,6 +1087,18 @@
       "destination": "/brisbane.html"
     },
     {
+      "source": "/brisbane/about",
+      "destination": "/brisbane/about.html"
+    },
+    {
+      "source": "/brisbane/n",
+      "destination": "/brisbane/n/index.html"
+    },
+    {
+      "source": "/brisbane/n/:slug",
+      "destination": "/brisbane/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

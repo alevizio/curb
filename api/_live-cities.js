@@ -26,11 +26,12 @@ const CODES = {
   Alberta: 'AB', California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Manitoba: 'MB', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
   Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium', France: 'france',
-  Italy: 'italy', Portugal: 'portugal', Denmark: 'denmark', Switzerland: 'switzerland',
+  Italy: 'italy', Portugal: 'portugal', Denmark: 'denmark', Switzerland: 'switzerland', Australia: 'australia',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
-// a European city's country in the languages people type it in, and the region its city.json (which names the country) doesn't
+// a country outside the US and Canada in the languages people type it in (Europe's, Australia), and the region its city.json (which
+// names the country) doesn't
 const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp']),
   'United Kingdom': new Set(['united kingdom', 'uk', 'gb', 'great britain', 'britain', 'england']),
   Sweden: new Set(['sweden', 'sverige', 'se', 'swe']),
@@ -40,7 +41,8 @@ const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp'])
   Italy: new Set(['italy', 'italia', 'it', 'ita', 'italien', 'italie']),
   Portugal: new Set(['portugal', 'pt', 'prt']),
   Denmark: new Set(['denmark', 'danmark', 'dk', 'dnk', 'danemark', 'dinamarca', 'danimarca']),
-  Switzerland: new Set(['switzerland', 'suisse', 'schweiz', 'svizzera', 'svizra', 'ch', 'che', 'suiza', 'suica', 'zwitserland']) };
+  Switzerland: new Set(['switzerland', 'suisse', 'schweiz', 'svizzera', 'svizra', 'ch', 'che', 'suiza', 'suica', 'zwitserland']),
+  Australia: new Set(['australia', 'au', 'aus', 'australie', 'australien']) };
 // the province too; London for Camden, and Stockholm's county, "Stockholms län"
 const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'],
   stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
@@ -66,7 +68,9 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   malmo: ['skane', 'skane lan', 'region skane', 'skane county', 'scania'],
   // the Canton (the République et canton de Genève) in French, English, German and Italian, and its code
   geneva: ['geneve', 'geneva', 'canton de geneve', 'canton of geneva', 'republique et canton de geneve', 'genf', 'kanton genf', 'ginevra',
-    'cantone di ginevra', 'ge'] };
+    'cantone di ginevra', 'ge'],
+  // its state, Queensland, by name and code, and South East Queensland (never "CA": Brisbane, California is a request like any other)
+  brisbane: ['queensland', 'qld', 'south east queensland', 'seq', 'brisbane'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);
@@ -91,6 +95,8 @@ const ALIASES = {
   malmo: ['malmø', 'malmoe'],
   // in French (Genève, typed with or without its accent), German, Italian, Spanish and Portuguese
   geneva: ['geneve', 'genf', 'ginevra', 'ginebra', 'genebra'],
+  // as Australians shorten it
+  brisbane: ['brissie'],
 };
 
 export const LIVE = [

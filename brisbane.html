@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Brisbane Parking Rules Map (preview) | CURB</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Brisbane parking rules, street by street: the clearways, no stopping lines and meters of every street, from Brisbane City Council's open data. A CURB preview.">
+<title>Brisbane Parking Rules Map | CURB</title>
+<meta name="description" content="Brisbane parking rules, street by street: the clearways, no stopping lines and meters of every street. Free, with alerts, from Brisbane City Council's open data.">
 <link rel="canonical" href="https://curb.guide/brisbane">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Brisbane","url":"https://curb.guide/brisbane","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"isAccessibleForFree":true,"description":"Brisbane parking rules, block by block: the clearways, no stopping lines and meters of every street. Free, with alerts, from Brisbane City Council's open data.","image":"https://curb.guide/og-brisbane.png?v=1","areaServed":{"@type":"City","name":"Brisbane, Australia"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+</script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -1000,7 +1002,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<h1 class="srh">Brisbane parking rules map: the clearways, no stopping lines and meters of every street by block (a CURB preview)</h1>
+<h1 class="srh">Brisbane parking rules map: the clearways, no stopping lines and meters of every street on every block, with alerts</h1>
 <main id="map" aria-label="Brisbane parking map"></main>
 
 <div class="top">
@@ -1040,7 +1042,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>63 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>64 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1051,6 +1053,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-tx"><b>Support CURB</b><small>Keep it free &amp; ad-free</small></span>
         </a>
         <div class="im-sec" role="presentation">Brisbane</div>
+        <a class="im-item" href="/brisbane/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How parking works in Brisbane</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Parking rules by Brisbane neighborhood</small></span>
@@ -1140,17 +1146,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">63 cities</b>.</p>
-  <p>You're on Brisbane's map, <b>a preview</b>. Brisbane's main roads are clearways in the peaks, usually 7 to 9am and 4 to 7pm on weekdays: no stopping, and cars are towed. Yellow lines along the kerb mean no stopping at any time. Meters charge in the CBD and the inner suburbs, mostly 7am to 7pm on weekdays, with 15 minutes free. Tap where you parked for the rules.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">64 cities</b>.</p>
+  <p>You're on Brisbane's map. Brisbane's main roads are clearways in the peaks, usually 7 to 9am and 4 to 7pm on weekdays: no stopping, and cars are towed. Yellow lines along the kerb mean no stopping at any time. Meters charge in the CBD and the inner suburbs, mostly 7am to 7pm on weekdays, with 15 minutes free. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
-  <a class="wabout" href="/about">How it works →</a>
+  <a class="wabout" href="/brisbane/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Brisbane neighborhoods</summary><ul><li><a href="/brisbane?bbox=153.0252,-27.5228,153.0387,-27.5012" data-bbox="153.0252,-27.5228,153.0387,-27.5012">Annerley</a></li><li><a href="/brisbane?bbox=152.9694,-27.4505,153.0010,-27.4375" data-bbox="152.9694,-27.4505,153.0010,-27.4375">Ashgrove</a></li><li><a href="/brisbane?bbox=153.0300,-27.4529,153.0422,-27.4349" data-bbox="153.0300,-27.4529,153.0422,-27.4349">Bowen Hills</a></li><li><a href="/brisbane?bbox=153.0201,-27.3328,153.0481,-27.3106" data-bbox="153.0201,-27.3328,153.0481,-27.3106">Bracken Ridge</a></li><li><a href="/brisbane?bbox=153.0126,-27.4768,153.0332,-27.4617" data-bbox="153.0126,-27.4768,153.0332,-27.4617">Brisbane City</a></li><li><a href="/brisbane?bbox=153.0218,-27.3933,153.0382,-27.3760" data-bbox="153.0218,-27.3933,153.0382,-27.3760">Chermside</a></li><li><a href="/brisbane?bbox=153.0507,-27.5136,153.0755,-27.4877" data-bbox="153.0507,-27.5136,153.0755,-27.4877">Coorparoo</a></li><li><a href="/brisbane?bbox=153.0296,-27.4621,153.0412,-27.4501" data-bbox="153.0296,-27.4621,153.0412,-27.4501">Fortitude Valley</a></li><li><a href="/brisbane?bbox=153.0487,-27.4450,153.0881,-27.4337" data-bbox="153.0487,-27.4450,153.0881,-27.4337">Hamilton</a></li><li><a href="/brisbane?bbox=152.9600,-27.5115,152.9839,-27.4932" data-bbox="152.9600,-27.5115,152.9839,-27.4932">Indooroopilly</a></li><li><a href="/brisbane?bbox=153.0069,-27.4570,153.0176,-27.4432" data-bbox="153.0069,-27.4570,153.0176,-27.4432">Kelvin Grove</a></li><li><a href="/brisbane?bbox=152.9996,-27.4746,153.0100,-27.4634" data-bbox="152.9996,-27.4746,153.0100,-27.4634">Milton</a></li><li><a href="/brisbane?bbox=153.0128,-27.5438,153.0323,-27.5230" data-bbox="153.0128,-27.5438,153.0323,-27.5230">Moorooka</a></li><li><a href="/brisbane?bbox=152.9597,-27.5716,152.9855,-27.5490" data-bbox="152.9597,-27.5716,152.9855,-27.5490">Oxley</a></li><li><a href="/brisbane?bbox=152.9943,-27.4582,153.0125,-27.4479" data-bbox="152.9943,-27.4582,153.0125,-27.4479">Red Hill</a></li><li><a href="/brisbane?bbox=153.0095,-27.4888,153.0309,-27.4707" data-bbox="153.0095,-27.4888,153.0309,-27.4707">South Brisbane</a></li><li><a href="/brisbane?bbox=153.0198,-27.4654,153.0304,-27.4541" data-bbox="153.0198,-27.4654,153.0304,-27.4541">Spring Hill</a></li><li><a href="/brisbane?bbox=152.9911,-27.5055,153.0180,-27.4916" data-bbox="152.9911,-27.5055,153.0180,-27.4916">St Lucia</a></li><li><a href="/brisbane?bbox=152.9742,-27.5007,152.9918,-27.4890" data-bbox="152.9742,-27.5007,152.9918,-27.4890">Taringa</a></li><li><a href="/brisbane?bbox=152.9746,-27.4915,152.9967,-27.4734" data-bbox="152.9746,-27.4915,152.9967,-27.4734">Toowong</a></li><li><a href="/brisbane?bbox=153.0676,-27.5663,153.0914,-27.5458" data-bbox="153.0676,-27.5663,153.0914,-27.5458">Upper Mount Gravatt</a></li><li><a href="/brisbane?bbox=152.9106,-27.6064,152.9429,-27.5691" data-bbox="152.9106,-27.6064,152.9429,-27.5691">Wacol</a></li><li><a href="/brisbane?bbox=152.9990,-27.4897,153.0136,-27.4761" data-bbox="152.9990,-27.4897,153.0136,-27.4761">West End</a></li><li><a href="/brisbane?bbox=153.0273,-27.5009,153.0477,-27.4857" data-bbox="153.0273,-27.5009,153.0477,-27.4857">Woolloongabba</a></li></ul></details>
+  <details class="whoods"><summary>Brisbane neighborhoods</summary><ul><li><a href="/brisbane?bbox=153.0252,-27.5228,153.0387,-27.5012" data-bbox="153.0252,-27.5228,153.0387,-27.5012">Annerley</a></li><li><a href="/brisbane?bbox=152.9694,-27.4505,153.0010,-27.4375" data-bbox="152.9694,-27.4505,153.0010,-27.4375">Ashgrove</a></li><li><a href="/brisbane?bbox=153.0300,-27.4529,153.0422,-27.4349" data-bbox="153.0300,-27.4529,153.0422,-27.4349">Bowen Hills</a></li><li><a href="/brisbane?bbox=153.0201,-27.3328,153.0481,-27.3106" data-bbox="153.0201,-27.3328,153.0481,-27.3106">Bracken Ridge</a></li><li><a href="/brisbane?bbox=153.0126,-27.4768,153.0332,-27.4617" data-bbox="153.0126,-27.4768,153.0332,-27.4617">Brisbane City</a></li><li><a href="/brisbane?bbox=153.0218,-27.3933,153.0382,-27.3760" data-bbox="153.0218,-27.3933,153.0382,-27.3760">Chermside</a></li><li><a href="/brisbane?bbox=153.0507,-27.5136,153.0755,-27.4877" data-bbox="153.0507,-27.5136,153.0755,-27.4877">Coorparoo</a></li><li><a href="/brisbane?bbox=153.0296,-27.4621,153.0412,-27.4501" data-bbox="153.0296,-27.4621,153.0412,-27.4501">Fortitude Valley</a></li><li><a href="/brisbane?bbox=153.0487,-27.4450,153.0881,-27.4337" data-bbox="153.0487,-27.4450,153.0881,-27.4337">Hamilton</a></li><li><a href="/brisbane?bbox=152.9600,-27.5115,152.9839,-27.4932" data-bbox="152.9600,-27.5115,152.9839,-27.4932">Indooroopilly</a></li><li><a href="/brisbane?bbox=153.0069,-27.4570,153.0176,-27.4432" data-bbox="153.0069,-27.4570,153.0176,-27.4432">Kelvin Grove</a></li><li><a href="/brisbane?bbox=152.9996,-27.4746,153.0100,-27.4634" data-bbox="152.9996,-27.4746,153.0100,-27.4634">Milton</a></li><li><a href="/brisbane?bbox=153.0128,-27.5438,153.0323,-27.5230" data-bbox="153.0128,-27.5438,153.0323,-27.5230">Moorooka</a></li><li><a href="/brisbane?bbox=152.9597,-27.5716,152.9855,-27.5490" data-bbox="152.9597,-27.5716,152.9855,-27.5490">Oxley</a></li><li><a href="/brisbane?bbox=152.9943,-27.4582,153.0125,-27.4479" data-bbox="152.9943,-27.4582,153.0125,-27.4479">Red Hill</a></li><li><a href="/brisbane?bbox=153.0095,-27.4888,153.0309,-27.4707" data-bbox="153.0095,-27.4888,153.0309,-27.4707">South Brisbane</a></li><li><a href="/brisbane?bbox=153.0198,-27.4654,153.0304,-27.4541" data-bbox="153.0198,-27.4654,153.0304,-27.4541">Spring Hill</a></li><li><a href="/brisbane?bbox=152.9911,-27.5055,153.0180,-27.4916" data-bbox="152.9911,-27.5055,153.0180,-27.4916">St Lucia</a></li><li><a href="/brisbane?bbox=152.9742,-27.5007,152.9918,-27.4890" data-bbox="152.9742,-27.5007,152.9918,-27.4890">Taringa</a></li><li><a href="/brisbane?bbox=152.9746,-27.4915,152.9967,-27.4734" data-bbox="152.9746,-27.4915,152.9967,-27.4734">Toowong</a></li><li><a href="/brisbane?bbox=153.0676,-27.5663,153.0914,-27.5458" data-bbox="153.0676,-27.5663,153.0914,-27.5458">Upper Mount Gravatt</a></li><li><a href="/brisbane?bbox=152.9106,-27.6064,152.9429,-27.5691" data-bbox="152.9106,-27.6064,152.9429,-27.5691">Wacol</a></li><li><a href="/brisbane?bbox=152.9990,-27.4897,153.0136,-27.4761" data-bbox="152.9990,-27.4897,153.0136,-27.4761">West End</a></li><li><a href="/brisbane?bbox=153.0273,-27.5009,153.0477,-27.4857" data-bbox="153.0273,-27.5009,153.0477,-27.4857">Woolloongabba</a></li></ul></details><a class="whoodlink" href="/brisbane/n">Brisbane, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://data.brisbane.qld.gov.au/explore/dataset/parking-clearways/" target="_blank" rel="noopener">Parking data © Brisbane City Council (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL)</a>. The posted sign always wins.</p>
 </div>
 
@@ -1211,7 +1217,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="brisbane";</script>
-<script src="/lib/city-configs.js?v=1281d37f"></script>
+<script src="/lib/city-configs.js?v=0ad86812"></script>
 <script src="/lib/city.js?v=e8d375cb"></script>
 <script src="/lib/i18n-gb.js?v=bd3c9b7a"></script>
 <script>window.CURB_GB&&CURB_GB.startI18n([["No parking","Clearway"],["no parking","clearway"],["NO PARKING","CLEARWAY"]],{dialect:'en-AU'});</script>
@@ -2356,7 +2362,7 @@ function openSheet(group, activeKey){
   const _pcard=_kind==='paid'?paidCard(active.rows[0],paidNext(active.rows[0])):'';
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
   else if(_kind==='paid'){if(!_pcard)_facts.push(...((_cfg&&_cfg.paidFacts)||paidHours(active.rows[0])).map(([l,v])=>[l,v,'']));}
-  else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&{"nostop":"$345–$518"}[_kind])||_cfg.fine,'']);
+  else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&{"nostop":"$345 to $518"}[_kind])||_cfg.fine,'']);
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
   const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
@@ -3819,6 +3825,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"toronto","name":"Toronto","region":"Ontario","path":"/toronto","center":[43.6588,-79.3925],"bounds":[[43.5865,-79.6393],[43.8555,-79.1219]]},
 {"id":"amsterdam","name":"Amsterdam","region":"Netherlands","path":"/amsterdam","center":[52.3667,4.886],"bounds":[[52.2872,4.7626],[52.4265,5.0586]]},
 {"id":"denver","name":"Denver","region":"Colorado","path":"/denver","center":[39.745,-104.95],"bounds":[[39.6144,-105.1099],[39.9141,-104.5997]]},
+{"id":"brisbane","name":"Brisbane","region":"Australia","path":"/brisbane","center":[-27.4698,153.0251],"bounds":[[-27.6598,152.807],[-27.2885,153.1929]]},
 {"id":"oakland","name":"Oakland","region":"California","path":"/oakland","center":[37.8135,-122.2555],"bounds":[[37.72554,-122.303556],[37.853888,-122.138676]]},
 {"id":"madrid","name":"Madrid","region":"Spain","path":"/madrid","center":[40.4265,-3.7005],"bounds":[[40.378036,-3.742326],[40.489555,-3.641305]]},
 {"id":"la-county","name":"Unincorporated LA County","region":"California","path":"/la-county","center":[34.0352,-118.1598],"bounds":[[33.84663,-118.25645],[34.21669,-117.83765]]},
@@ -4030,7 +4037,7 @@ function placeFix(p,quiet){
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
     else if(!mapAt(c.latitude,c.longitude)){ showAllCities(c.latitude,c.longitude); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
-    else toast("You're outside Brisbane, and this preview only covers Brisbane. Search a street or tap a curb.");
+    else toast("You're outside Brisbane, and this map only covers Brisbane. Search a street or tap a curb.");
     return;
   }
   if(!(acc>ACC_MAX)){  // unknown (null/0/NaN) is trusted, as before

@@ -105,7 +105,7 @@ describe('the continents (index.html CONTINENTS: Natural Earth\'s outlines under
   });
   it('Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö and Geneva are the maps in Europe, and no "soon" pin is there, so its outlines load for them alone (2026-12-15)', () => {
     const { CITY_MAPS, CITY_SOON, continentAt } = maps();
-    expect([...CITY_MAPS, ...CITY_SOON].filter((m) => continentAt(...m.center)?.id !== 'north-america').map((m) => m.id))
+    expect([...CITY_MAPS, ...CITY_SOON].filter((m) => continentAt(...m.center)?.id === 'europe').map((m) => m.id))
       .toEqual(['brussels', 'amsterdam', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'florence', 'copenhagen', 'barcelona', 'gent', 'geneva', 'strasbourg', 'camden', 'malmo', 'rennes', 'valencia']);   // biggest map first (Brussels's blue zones and Copenhagen's 3 hour zones, 2026-12-15)
   });
   it('outside every map, the view of every map; on a continent with maps, of those alone', () => {
@@ -113,8 +113,8 @@ describe('the continents (index.html CONTINENTS: Natural Earth\'s outlines under
     // (never closer than 6)
     expect(allView('lyon').ids).toEqual(['brussels', 'amsterdam', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'florence', 'copenhagen', 'barcelona', 'gent', 'geneva', 'strasbourg', 'camden', 'malmo', 'rennes', 'valencia']);
     const us = allView('miami');
-    for (const id of ['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva']) expect(us.ids).not.toContain(id);
-    expect(us.ids.length).toBe(us.all - 17);
+    for (const id of ['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva', 'brisbane']) expect(us.ids).not.toContain(id);
+    expect(us.ids.length).toBe(us.all - 18);
     const jp = allView('tokyo');
     expect(jp.ids.length).toBe(jp.all);
     for (const v of [us, jp]) expect(v.opts).toEqual({ animate: false, maxZoom: 6 });
@@ -236,26 +236,21 @@ describe('never asked, never sent anywhere', () => {
   });
 });
 
-// Brisbane (2026-12-15), the first map outside Europe and the Americas, a preview until it joins scripts/cities/public.mjs: index.html
-// with its CITY_MAPS line added (the one scripts/cities/configs.mjs writes for it) stands in for the page at its launch
-describe('Oceania, with Brisbane as configs.mjs will list it', () => {
-  const c = JSON.parse(readFileSync(new URL('./data/brisbane/city.json', import.meta.url), 'utf8'));
-  const line = JSON.stringify({ id: c.id, name: c.name, region: c.region, path: '/' + c.id, center: c.center, bounds: c.bounds }) + ',\n';
-  const WITH = MAPS.replace('/* cities:start */\n', '/* cities:start */\n' + line);
-  it('Australia is on Oceania\'s outlines (index.html CONTINENTS), and Brisbane is not public yet', () => {
-    const { continentAt, CITY_MAPS } = maps();
+// Brisbane (public 2026-12-15), the first map outside Europe and the Americas, on Oceania's outlines
+describe('Oceania (Brisbane, public since 2026-12-15)', () => {
+  it('Australia is on Oceania\'s outlines (index.html CONTINENTS), and Brisbane is its one map', () => {
+    const { continentAt, CITY_MAPS, mapAt } = maps();
     expect(continentAt(...AT.brisbane)?.id).toBe('oceania');
     expect(continentAt(...AT.sydney)?.id).toBe('oceania');
-    expect(CITY_MAPS.map((m) => m.id)).not.toContain('brisbane');
-    expect(visit({ at: 'brisbane' }).did.replaced).toBe(null);   // today: no map there
+    expect(CITY_MAPS.filter((m) => continentAt(...m.center)?.id === 'oceania').map((m) => m.id)).toEqual(['brisbane']);
+    expect(mapAt(...AT.brisbane)?.id).toBe('brisbane');
   });
   it('a first visit in Brisbane opens it; one elsewhere in Australia stays and is shown Oceania\'s maps', () => {
-    expect(maps(WITH).mapAt(...AT.brisbane)?.id).toBe('brisbane');
-    expect(visit({ at: 'brisbane', src: WITH }).did.replaced).toBe('/brisbane');
-    const sydney = visit({ at: 'sydney', src: WITH });
+    expect(visit({ at: 'brisbane' }).did.replaced).toBe('/brisbane');
+    const sydney = visit({ at: 'sydney' });
     expect(sydney.did.replaced).toBe(null);
     expect(sydney.did.allCities).toBe(true);
-    expect(allView('sydney', WITH).ids).toEqual(['brisbane']);
-    expect(allView('lyon', WITH).ids).not.toContain('brisbane');
+    expect(allView('sydney').ids).toEqual(['brisbane']);
+    expect(allView('lyon').ids).not.toContain('brisbane');
   });
 });

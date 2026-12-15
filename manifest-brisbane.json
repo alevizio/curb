@@ -1,7 +1,7 @@
 {
-  "name": "CURB Brisbane (preview)",
+  "name": "CURB Brisbane",
   "short_name": "CURB Brisban",
-  "description": "Brisbane parking rules, block by block. A preview on Brisbane City Council's open data.",
+  "description": "Brisbane parking rules, block by block, from Brisbane City Council's open data.",
   "start_url": "/brisbane",
   "scope": "/",
   "display": "standalone",

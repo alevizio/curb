@@ -133,7 +133,7 @@ describe('the built data', () => {
   it.runIf(built)('city.json: Australia, Australian English, the clearway\'s fine and tow, Clearway as its word for no parking', () => {
     const c = read('city.json');
     expect(c).toMatchObject({ id: 'brisbane', region: 'Australia', tz: 'Australia/Brisbane', languages: ['en-AU'], kinds: true, currency: 'AUD',
-      fine: '$518', tow: 'yes', holidayRule: 'all', kindFines: { nostop: '$345–$518' } });
+      fine: '$518', tow: 'yes', holidayRule: 'all', kindFines: { nostop: '$345 to $518' } });
     expect(c.words_au.ban).toBe('Clearway');
     expect(c.holidays['2026-08-12']).toMatch(/Ekka/);
     expect(c.sources.filter((s) => /Brisbane City Council/.test(s.license))).toHaveLength(4);

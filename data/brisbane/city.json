@@ -154,7 +154,7 @@
  "tow": "yes",
  "fineSource": "https://www.brisbane.qld.gov.au/transport-and-parking/parking/parking-tickets-and-fines",
  "kindFines": {
-  "nostop": "$345–$518"
+  "nostop": "$345 to $518"
  },
  "fineNote": "Stopping in a clearway: $518, and the car can be towed (you pay the tow company's release fee). Stopping in a no stopping zone or on a yellow line: $345, and it can be towed. Not paying a meter or staying past the time paid: $129. Fines are due within 28 days",
  "agency": "Brisbane City Council",
@@ -164,14 +164,14 @@
  "kinds": true,
  "sources": [
   {
-   "name": "Parking — Clearways (Brisbane City Council)",
+   "name": "Parking: Clearways (Brisbane City Council)",
    "url": "https://data.brisbane.qld.gov.au/explore/dataset/parking-clearways/",
    "license": "CC BY 4.0, © Brisbane City Council",
    "derived": true,
    "fetched": "2026-12-15"
   },
   {
-   "name": "Parking — Line locations: the no stopping yellow lines (Brisbane City Council)",
+   "name": "Parking: Line locations, the no stopping yellow lines (Brisbane City Council)",
    "url": "https://data.brisbane.qld.gov.au/explore/dataset/parking-line-locations/",
    "license": "CC BY 4.0, © Brisbane City Council",
    "derived": true,
@@ -185,7 +185,7 @@
    "fetched": "2026-12-15"
   },
   {
-   "name": "Parking — Sign locations: the clearway signs each clearway's hours are checked against (Brisbane City Council)",
+   "name": "Parking: Sign locations, the clearway signs each clearway's hours are checked against (Brisbane City Council)",
    "url": "https://data.brisbane.qld.gov.au/explore/dataset/parking-sign-locations/",
    "license": "CC BY 4.0, © Brisbane City Council",
    "derived": true,
@@ -223,7 +223,7 @@
    "fetched": "2026-12-15"
   },
   {
-   "name": "Transport Operations (Road Use Management—Road Rules) Regulation 2009, s 318: signs on public holidays",
+   "name": "Queensland's Road Rules (Transport Operations, Road Use Management, Regulation 2009), s 318: signs on public holidays",
    "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-12-11/sl-2009-0194",
    "license": "Law",
    "fetched": "2026-12-15"
