@@ -75,10 +75,10 @@ export function cityFacts(id) {
 }
 
 // A city of kinds of curb (city.json `kinds`: Austin): its sides by kind as its map reads them (lib/city.js), paid in its hours,
-// no parking at set hours, never open, or free, and whether its paid and its no parking rules stop on holidays ('stop', 'run'
-// or 'mixed'; null without such rules).
+// Blue Zone (free with a parking disc in its hours: Geneva's), no parking at set hours, never open, or free, and whether its
+// paid and its no parking rules stop on holidays ('stop', 'run' or 'mixed'; null without such rules).
 function kindsOf(c, seg) {
-  const place = globalThis.makeCity(c), n = { paid: 0, hours: 0, never: 0, free: 0 }, hol = { paid: new Set(), ban: new Set() };
+  const place = globalThis.makeCity(c), n = { paid: 0, disc: 0, hours: 0, never: 0, free: 0 }, hol = { paid: new Set(), ban: new Set() };
   for (const b of wholeBlocks(seg.b)) {
     const kind = new Map(place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));
     for (const [side, , rules] of b.d) {
@@ -426,7 +426,7 @@ export function aboutPage(f) {
   const years = [...new Set(holidays.map(([iso]) => iso.slice(0, 4)))].join(' and ');
   const tow = c.tow === 'yes' ? ' and tow' : '';
   const ticket = c.fine ? (signFirst(c.fine) ? `the ${c.fine} ticket` : `the ticket (${c.fine})`) + tow : tow && 'the ticket and tow';
-  const parts = [...(K ? [K.paid && 'where and when you pay', (K.hours || K.never) && 'no parking hours', 'fines'] : [`when your side ${sweeps ? 'is swept' : 'closes'}`, ticket]),
+  const parts = [...(K ? [K.disc && 'the Blue Zone', K.paid && 'where and when you pay', (K.hours || K.never) && 'no parking hours', 'fines'] : [`when your side ${sweeps ? 'is swept' : 'closes'}`, ticket]),
     showHolidays && years && `the ${years} holidays`].filter(Boolean);
   const description = `${cap(term)} in ${name}, block by block: ${parts.join(', ')}, and free alerts${K ? '' : ' before it starts'}.`;
   // city.json words.holidays says it in the City's terms (Austin's, Barcelona's paid curbs; Stockholm's service time, which the City

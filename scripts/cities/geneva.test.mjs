@@ -3,6 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { useOf, sideRule, discRules, discEntry, paidRules, neverRules, paidKey, paidEntry, inCity, FLAG, genevaHolidays, jeune, streetName } from './geneva.mjs';
+import { cityFacts, aboutPage } from './city-pages.mjs';
 
 describe('the Canton\'s words', () => {
   it('reads each line\'s type: what a car without a macaron may do there', () => {
@@ -91,5 +92,10 @@ describe('the built data', () => {
     expect(city.words_fr.credit).toMatch(/^Carte réalisée sur la base de données du Portail des données SITG \(État de Genève\), extraites le \d{2}\.\d{2}\.\d{4}\./);
     expect(city.words_fr.zones[seg.paid.ZBK.zone]).toBe('Zone bleue, zone macaron K (Grand-Pré) : sans limite de temps avec ce macaron');
     expect(Object.keys(city.holidays)).toHaveLength(18);
+  });
+  it('has a readable page that counts its Blue Zone sides and names the Blue Zone first in its description', () => {
+    const f = cityFacts('geneva');
+    expect(f.kinds.disc).toBe(seg.b.reduce((n, b) => n + b.d.filter(([, , rules]) => rules.length && rules.every((r) => r[5] & FLAG.DISC)).length, 0));
+    expect(aboutPage(f)).toContain('<meta name="description" content="Parking rules in Geneva, block by block: the Blue Zone, where and when you pay, ');
   });
 });
