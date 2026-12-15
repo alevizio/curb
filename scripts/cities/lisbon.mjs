@@ -384,7 +384,7 @@ async function main() {
       if (!here.length) continue;
       const g = sliceLine(xy, b.coords, p, q);
       out.push({ c: `${id}.${++n}`, ...base, g: g.map(([lo, la]) => [r6(lo), r6(la)]),
-        d: here.map(([lr, v]) => [lr, compass(xy, g, lr) + ' side', v.rules]) });
+        d: here.map(([lr, v]) => [lr, compass(xy, b.coords, lr) + ' side', v.rules]) });   // the block's own word for the side, on every piece
     }
   }
   out.sort((x, y) => x.c.localeCompare(y.c, 'en', { numeric: true }));

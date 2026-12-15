@@ -92,6 +92,23 @@ export const IN_PROGRESS = [
 
 export const isPublic = (id) => PUBLIC.includes(id);
 
+/** A city's blocks as the readable pages count and list them: a block its map cut into pieces (Lisbon's `<block>.1`, `.2`, each
+ *  with the sides drawn along it: scripts/cities/lisbon.mjs) is one block again, its sides joined (a side's rules are the same on
+ *  every piece). Every other city's blocks pass through unchanged. */
+export function wholeBlocks(blocks) {
+  const out = [], cut = new Map();
+  for (const b of blocks) {
+    const id = /^(.+)\.\d+$/.exec(String(b.c))?.[1];
+    if (!id) { out.push(b); continue; }
+    let w = cut.get(id);
+    if (!w) { w = { ...b, c: id, g: [], d: [] }; cut.set(id, w); out.push(w); }
+    w.g.push(...b.g);
+    for (const side of b.d) if (!w.d.some((x) => x[0] === side[0])) w.d.push(side);
+  }
+  for (const w of cut.values()) w.d.sort((x, y) => x[0].localeCompare(y[0]));
+  return out;
+}
+
 /** Boston's entry among the maps: what a built city's city.json says, kept here by hand. The bounds are its swept blocks'
  *  box (data/boston/segments.json), which also holds Cambridge and Brookline; Somerville's own, smaller box wins there. */
 export const BOSTON = { id: 'boston', name: 'Boston', region: 'Massachusetts', center: [42.3550, -71.0656], bounds: [[42.24, -71.18], [42.40, -70.99]] };

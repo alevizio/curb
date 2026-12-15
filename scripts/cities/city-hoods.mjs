@@ -27,7 +27,7 @@ import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import '../../lib/sweep-core.js';
 import '../../lib/city.js';
-import { PUBLIC, ruleTerm, jsonLd } from './public.mjs';
+import { PUBLIC, ruleTerm, jsonLd, wholeBlocks } from './public.mjs';
 import { page, TOW, portalOf, day } from './city-pages.mjs';
 import { cityDataDate } from '../lastmod.mjs';
 
@@ -297,7 +297,7 @@ const pickDesc = (tries, british) => tries.find((x) => (british ? globalThis.CUR
 // page, every street is on /<id>/n. Shared by the pages below and the landing page's grid (hoodLinks).
 function areasOf(id, c, seg) {
   const lists = seg.dates || {}, bounds = boundaries(id);
-  const all = seg.b.map((b) => ({ ...b, d: b.d.map(([lr, label, rules]) => [lr, label, rules.map((r) => (typeof r[6] === 'string' ? [...r.slice(0, 6), lists[r[6]] || []] : r))]),
+  const all = wholeBlocks(seg.b).map((b) => ({ ...b, d: b.d.map(([lr, label, rules]) => [lr, label, rules.map((r) => (typeof r[6] === 'string' ? [...r.slice(0, 6), lists[r[6]] || []] : r))]),
     mid: midpoint(b.g) }));
   for (const b of all) b.hood = bounds ? bounds.of(b) : b.h || '';
   const known = new Map((c.neighborhoods || []).map((h) => [h.name, h.bbox]));

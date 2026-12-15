@@ -2,6 +2,7 @@
 // and the built data's shape.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
+import { wholeBlocks } from './public.mjs';
 import { hoursOf, tariffOf, useOf, paidRules, residentRules, paidEntry, paidKey, sideRule, holidaysOf, nameKey, spansOf, sideSpans, cutsOf, sliceLine,
   TARIFFS, DAILY, PRICES_CHECKED, FLAG } from './lisbon.mjs';
 
@@ -99,6 +100,15 @@ describe('a side drawn only along its lines', () => {
     expect(cutsOf(120, [[0, 40], [0, 120]])).toEqual([0, 40, 120]);
     expect(cutsOf(100, [[0, 50], [52, 100]])).toEqual([0, 50, 100]);
     expect(cutsOf(4, [[0, 2]])).toEqual([0, 4]);
+  });
+  it('reads as one block again on the readable pages, its sides joined (scripts/cities/public.mjs wholeBlocks)', () => {
+    const rule = [[1, 9, 19, 31, 0, FLAG.PAID, 0, 'k']];
+    const blocks = wholeBlocks([{ c: '1-2', d: [['L', 'North side', rule]], g: [[0, 0], [1, 0]] },
+      { c: '3-4.1', s: 'Rua A', d: [['L', 'North side', rule], ['R', 'South side', rule]], g: [[0, 0], [1, 0]] },
+      { c: '3-4.2', s: 'Rua A', d: [['R', 'South side', rule]], g: [[1, 0], [2, 0]] }]);
+    expect(blocks.map((b) => b.c)).toEqual(['1-2', '3-4']);
+    expect(blocks[1].d.map((x) => x[0])).toEqual(['L', 'R']);
+    expect(blocks[1].g).toEqual([[0, 0], [1, 0], [1, 0], [2, 0]]);
   });
   it('takes the part of a line between two distances along it', () => {
     expect(sliceLine((p) => p, [[0, 0], [10, 0], [10, 10]], 5, 15)).toEqual([[5, 0], [10, 0], [10, 5]]);

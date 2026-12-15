@@ -22,7 +22,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import '../../lib/sweep-core.js';
 import '../../lib/city.js';
 import '../../lib/i18n-gb.js';
-import { PUBLIC, IN_PROGRESS, BOSTON, ruleTerm, sweepsIn, seoWords, jsonLd, signFirst } from './public.mjs';
+import { PUBLIC, IN_PROGRESS, BOSTON, ruleTerm, sweepsIn, seoWords, jsonLd, signFirst, wholeBlocks } from './public.mjs';
 import { W as MAP_W, CONTINENTS, continentOf } from './hub-map.mjs';
 // city-hoods.mjs imports this file's page frame too; neither reads the other's exports until a page is built
 import { hoodLinks } from './city-hoods.mjs';
@@ -44,12 +44,12 @@ const slug = (s) => 'in-' + String(s).toLowerCase().normalize('NFKD').replace(/[
 
 // ---- each public city's facts, from its build ----------------------------------------------------------------------------
 export function cityFacts(id) {
-  const c = read(`data/${id}/city.json`), seg = read(`data/${id}/segments.json`);
+  const c = read(`data/${id}/city.json`), seg = read(`data/${id}/segments.json`), blocks = wholeBlocks(seg.b);
   // for the "today" answer: season = the months a weekly or monthly rule runs (4095 = all year, 0 = no such rule); listed =
   // every date a rule on listed dates runs (Chicago's sweeps, Norfolk's, Saint Paul's fall sweep)
   let sides = 0, nonWinter = 0, flagged = 0, winterish = false, season = 0;
   const listed = new Set();
-  for (const b of seg.b) {
+  for (const b of blocks) {
     sides += b.d.length;
     for (const [, , rules] of b.d) {
       const winterHours = new Set();
@@ -69,7 +69,7 @@ export function cityFacts(id) {
   // not twice (Toronto's winter parking), and not for a rule that switches on a cycle all year (Duluth's alternate side parking,
   // Syracuse's odd/even)
   const covers = [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) && !(c.winter && (c.winter.weekly || c.winter.daily)) ? ['Winter rules'] : [])];   // Buffalo's half weeks keep it: its bus route ban
-  return { id, c, name: c.name, region: c.region || '', blocks: seg.b.length, sides, generated: String(seg._meta.generated).slice(0, 10),
+  return { id, c, name: c.name, region: c.region || '', blocks: blocks.length, sides, generated: String(seg._meta.generated).slice(0, 10),
     term, sweeps, covers, nonWinter, flagged, season, listed: [...listed].sort(), path: '/' + id, about: `/${id}/about`,
     kinds: c.kinds ? kindsOf(c, seg) : null };
 }
@@ -79,7 +79,7 @@ export function cityFacts(id) {
 // or 'mixed'; null without such rules).
 function kindsOf(c, seg) {
   const place = globalThis.makeCity(c), n = { paid: 0, hours: 0, never: 0, free: 0 }, hol = { paid: new Set(), ban: new Set() };
-  for (const b of seg.b) {
+  for (const b of wholeBlocks(seg.b)) {
     const kind = new Map(place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));
     for (const [side, , rules] of b.d) {
       const k = kind.get(side);
