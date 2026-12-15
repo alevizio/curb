@@ -38,6 +38,9 @@ for (const id of ids) {
   if ((c.languages || []).some((l) => l === 'fr-FR' || l === 'fr-BE' || l === 'fr-CH')) configs[id].dialect = 'fr-FR';
   // a British city (city.json languages: ['en-GB'], Camden): its pushes in British English (lib/cities.js gb, lib/notify-core.js)
   if ((c.languages || []).includes('en-GB')) configs[id].lang = 'en-GB';
+  // an Australian city (city.json languages: ['en-AU'], Brisbane): its pushes in Australian English, its no parking rule in its
+  // own word (city.json words_au.ban: "Clearway")
+  if ((c.languages || []).includes('en-AU')) { configs[id].lang = 'en-AU'; if (c.words_au && c.words_au.ban) configs[id].words_au = { ban: c.words_au.ban }; }
   // a Flemish city (city.json languages 'nl-BE': Gent): a Dutch watch's pushes in Belgium's words (lib/notify-core.js); a city in
   // French and Dutch (Brussels) keeps France's for its French watches
   if ((c.languages || []).includes('nl-BE') && !configs[id].dialect) configs[id].dialect = 'nl-BE';

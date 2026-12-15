@@ -28,7 +28,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import '../../lib/sweep-core.js';
 import '../../lib/city.js';
 import { PUBLIC, ruleTerm, jsonLd, wholeBlocks } from './public.mjs';
-import { page, TOW, portalOf, day } from './city-pages.mjs';
+import { page, TOW, portalOf, day, britishOf } from './city-pages.mjs';
 import { cityDataDate } from '../lastmod.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -328,7 +328,7 @@ function pickTitle(tries, taken) {
 }
 // the first description that fits in 160 characters as it reads: a British city's pages go through lib/i18n-gb.js as they are
 // written (city-pages.mjs page), which makes them longer ("section by section", "a penalty charge notice")
-const pickDesc = (tries, british) => tries.find((x) => (british ? globalThis.CURB_GB.gbHtml(x) : x).length <= 160) || tries[tries.length - 1];
+const pickDesc = (tries, british) => tries.find((x) => (british ? globalThis.CURB_GB.gbHtml(x, british) : x).length <= 160) || tries[tries.length - 1];
 
 // A city's blocks, each in its neighborhood (the data's own, or the boundary file's), and the neighborhoods that get a page:
 // each with MIN_BLOCKS or more, A to Z, with its page's slug. The rest go to "Other streets", or, when no neighborhood has a
@@ -371,7 +371,7 @@ export function hoodLinks(id) {
 export function buildCity(id) {
   const c = readJSON(`data/${id}/city.json`), seg = readJSON(`data/${id}/segments.json`);
   const name = c.name, term = ruleTerm(c), Term = term.replace(/\b\w/g, (ch) => ch.toUpperCase());
-  const british = (c.languages || []).includes('en-GB');
+  const british = britishOf(id);   // a British or Australian city: its dialect's options for lib/i18n-gb.js gbHtml, else null
   const generated = cityDataDate(id);
   // the areas: each neighborhood with MIN_BLOCKS or more, then the rest ("Other streets"), or every street when none has
   const { all, bounds, hoods, rest, small } = areasOf(id, c, seg), src = hoodSource(c, bounds);

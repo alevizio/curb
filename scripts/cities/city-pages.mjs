@@ -213,10 +213,12 @@ function dutchLayer(id) {
 }
 // A British city's readable pages (city.json languages 'en-GB': Camden) in British English, as its map is: the text and the
 // attributes people read go through lib/i18n-gb.js (gbHtml) as the page is written
-const britishCity = (id) => { try { return (JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8')).languages || []).includes('en-GB'); } catch { return false; } };
+// (an Australian city's, 'en-AU': Brisbane, in its dialect, with its own words, city.json words_au.phrases)
+export const britishOf = (id) => { try { const c = JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8')), l = c.languages || [];
+  return l.includes('en-AU') ? { dialect: 'en-AU', phrases: (c.words_au && c.words_au.phrases) || [] } : l.includes('en-GB') ? {} : null; } catch { return null; } };
 export function page(o) {
-  const html = pageHtml(o);
-  return o.city && britishCity(o.city.id) ? globalThis.CURB_GB.gbHtml(html) : html;
+  const html = pageHtml(o), gb = o.city && britishOf(o.city.id);
+  return gb ? globalThis.CURB_GB.gbHtml(html, gb) : html;
 }
 function pageHtml({ path, title, description, image, body, ld, city = null, script = '', style = '', generator = 'scripts/cities/city-pages.mjs' }) {
   const sv = city && swedishOf(city.id);
