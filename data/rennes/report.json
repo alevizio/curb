@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T10:57:28.800Z",
+ "generated": "2026-12-15T11:06:04.770Z",
  "in": {
   "lines": 429,
   "linesByZone": {
@@ -73,22 +73,22 @@
   ]
  },
  "sides": {
-  "drawn": 1915,
+  "drawn": 1143,
   "how": {
-   "bays": 1109,
-   "bothFromLine": 766,
-   "baysNoLine": 40
+   "zoneFromLine": 1103,
+   "zoneFromBays": 40,
+   "lineOnlyBlocksLeftOut": 383
   },
   "byZone": {
-   "verte": 1607,
-   "rouge": 308
+   "verte": 980,
+   "rouge": 163
   }
  },
  "out": {
-  "blocks": 1165,
-  "sides": 1915,
-  "bothSides": 750,
-  "noStreetName": 6
+  "blocks": 780,
+  "sides": 1143,
+  "bothSides": 363,
+  "noStreetName": 0
  },
  "rates": {
   "rouge": "€2.40 to €14.40 an hour (the first slice, the dearest), 4 h at most; FPS €41.60",

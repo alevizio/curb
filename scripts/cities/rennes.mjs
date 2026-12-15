@@ -130,18 +130,19 @@ async function main() {
     bySide.get(k)[colour] = (bySide.get(k)[colour] || 0) + len;
   }
 
-  // 3. sides: a block a paid line covers half of (or 30 m of) is paid; its sides are those its bays lie on, else both. A block
-  // with bays and no line (a line without geometry, a street the lines miss) keeps its bays' sides.
-  const sides = new Map(), how = { bays: 0, bothFromLine: 0, baysNoLine: 0 };
+  // 3. sides: those a 2024 paid bay backs (owner, 15 December 2026, after Street View: a paid line says a street is paid, not which
+  // side has parking, and both sides of a line with no bay read a quay's river side and a garden gate as paid). The zone is the
+  // line's where a line covers half the block (or 30 m), else the bays'. A street paid since the bays file stays blank.
+  const sides = new Map(), how = { zoneFromLine: 0, zoneFromBays: 0, lineOnlyBlocksLeftOut: 0 };
   const colourOfLen = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0][0];
-  for (const [id, byColour] of covered) {
-    const b = blockById.get(id), cov = Object.values(byColour).reduce((s, v) => s + v, 0);
-    if (cov < Math.min(30, 0.5 * b.len)) continue;
-    const colour = colourOfLen(byColour), mine = ['L', 'R'].filter((lr) => bySide.has(id + '|' + lr));
-    if (mine.length) { for (const lr of mine) { sides.set(id + '|' + lr, colour); how.bays++; } }
-    else for (const lr of ['L', 'R']) { sides.set(id + '|' + lr, colour); how.bothFromLine++; }
+  const lineZone = (id) => { const c = covered.get(id), b = blockById.get(id); if (!c) return null;
+    return Object.values(c).reduce((s, v) => s + v, 0) >= Math.min(30, 0.5 * b.len) ? colourOfLen(c) : null; };
+  for (const [k, byColour] of bySide) {
+    if (Object.values(byColour).reduce((s, v) => s + v, 0) < 5) continue;
+    const zone = lineZone(k.split('|')[0]);
+    sides.set(k, zone || colourOfLen(byColour)); how[zone ? 'zoneFromLine' : 'zoneFromBays']++;
   }
-  for (const [k, byColour] of bySide) if (!sides.has(k) && Object.values(byColour).reduce((s, v) => s + v, 0) >= 5) { sides.set(k, colourOfLen(byColour)); how.baysNoLine++; }
+  for (const id of covered.keys()) if (lineZone(id) && !bySide.has(id + '|L') && !bySide.has(id + '|R')) how.lineOnlyBlocksLeftOut++;
 
   // 4. blocks out
   const cross = crossNames(blocks), byBlock = new Map();
@@ -194,7 +195,7 @@ async function main() {
       what: 'parking rules', tagline: 'the paid curbs',
       rule: 'Rennes\'s paid parking runs Monday to Saturday, 9 AM to noon and 2 PM to 7 PM, in two zones: red in the center (4 hours at most) and green around it (8 hours). It\'s free from noon to 2 PM, on Sundays and on public holidays.',
       afterpass: 'The posted sign wins.',
-      dataNotes: 'The paid streets come from Rennes Métropole\'s paid parking lines and bays (data.rennesmetropole.fr), placed on OpenStreetMap streets: a side is paid where the City\'s 2024 bays lie, or both sides of a street made paid since. A street the map leaves blank is not in the data, not free.',
+      dataNotes: 'The paid streets come from Rennes Métropole\'s paid parking lines and bays (data.rennesmetropole.fr), placed on OpenStreetMap streets: a side is paid where the City\'s 2024 bays lie. A street made paid since, or one the map leaves blank, is not in the data, not free.',
       alerts: 'Paid sides have no alerts. The map and calendar run on Rennes time.',
       holidays: 'Paid parking is free on France\'s public holidays.',
     },
@@ -206,7 +207,7 @@ async function main() {
       afterpass: 'Le panneau sur place a raison.',
       paidAfterpass: 'Sans paiement : forfait post-stationnement (FPS) de 41,60 € en zone rouge, 26,20 € en zone verte, moins ce que vous avez payé.',
       paidNote: 'Payez à l’horodateur avec votre plaque d’immatriculation ou avec l’app EasyPark · gratuit de 12 h à 14 h',
-      dataNotes: 'Les rues payantes viennent des lignes et des emplacements de stationnement payant de Rennes Métropole (data.rennesmetropole.fr), placés sur les rues d’OpenStreetMap : un côté est payant là où se trouvent les emplacements de 2024, ou les deux côtés d’une rue devenue payante depuis. Une rue que la carte laisse en blanc n’est pas dans les données : elle n’est pas gratuite pour autant.',
+      dataNotes: 'Les rues payantes viennent des lignes et des emplacements de stationnement payant de Rennes Métropole (data.rennesmetropole.fr), placés sur les rues d’OpenStreetMap : un côté est payant là où se trouvent les emplacements de 2024. Une rue devenue payante depuis, ou que la carte laisse en blanc, n’est pas dans les données : elle n’est pas gratuite pour autant.',
       alerts: 'Les côtés payants n’ont pas d’alertes. La carte et le calendrier suivent l’heure de Rennes.',
       tagline: 'les rues payantes',
       credit: 'Données : Rennes Métropole (ODbL). Rues : © les contributeurs d’OpenStreetMap (ODbL)',

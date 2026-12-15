@@ -29,7 +29,7 @@ describe('the built data', () => {
   it('marks segments.json as a derived database under the ODbL, every side paid', () => {
     expect(seg._meta.license).toMatch(/^ODbL 1\.0/);
     expect(seg.b.every((b) => b.d.every(([, , rules]) => rules.length === 12 && rules.every((r) => r[5] === FLAG.PAID)))).toBe(true);
-    expect(seg.b.length).toBeGreaterThan(1000);
+    expect(seg.b.length).toBeGreaterThan(700);   // the sides a 2024 paid bay backs only (rennes.md)
   });
   it('speaks France\'s French, with France\'s holidays and the FPS by zone', () => {
     expect(city.languages).toEqual(['fr-FR', 'en']);
