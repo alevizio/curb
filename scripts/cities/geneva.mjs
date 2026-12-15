@@ -284,6 +284,8 @@ async function main() {
   const creditFr = `Carte réalisée sur la base de données du Portail des données SITG (État de Genève), extraites le ${dmy}. Rues : © les contributeurs d’OpenStreetMap (ODbL)`;
   const words = {
     what: 'parking rules', tagline: 'the Blue Zone, paid, free and no parking curbs', hood: 'commune',
+    // the Canton's data and holidays, never the City's (the page's description, menu link and manifest; the readable pages)
+    source: 'the Canton of Geneva\'s open data (SITG)', owner: 'Canton',
     rule: 'Most of Geneva\'s street parking is the Blue Zone: one hour with the parking disc, Monday to Saturday 8 AM to 7 PM, free at night, on Sundays and on public holidays, and no limit with the macaron for its sector. Paid white zones cost CHF 2.80 an hour in the Ville de Genève and CHF 1.50 elsewhere, Monday to Saturday 8 AM to 7 PM, up to their posted stay. Yellow spaces are reserved, for loading or for the users their sign names.',
     afterpass: 'Yellow spaces are reserved: for loading (a yellow box or a yellow line with crosses, where stopping to load or to let passengers out is allowed) or for the users their sign names. A car may not park there, day or night: a CHF 40 fixed fine.',
     dataNotes: 'The curbs come from the Canton\'s map of public street parking (SITG, Office cantonal des transports), each line placed on the side of the OpenStreetMap street it runs along; a side shows the type of most of its curb. Free white zones whose disc limit holds at any hour, reserved spaces (two wheels, coaches, car sharing, charging, residents at night) and anything else are left out, and a street the map leaves blank is not in the data, not free.',
@@ -347,8 +349,8 @@ async function main() {
         [`You're on ${NAME.en}'s map,`, `You're on ${NAME.fr}'s map,`], [`outside ${NAME.en},`, `outside ${NAME.fr},`], [`only covers ${NAME.en}.`, `only covers ${NAME.fr}.`],
         [`No matching ${NAME.en} street`, `No matching ${NAME.fr} street`], [`${NAME.en} parking rules map`, `${NAME.fr} parking rules map`],
         [`${NAME.en} parking map`, `${NAME.fr} parking map`], [`${NAME.en}'s rules & data sources`, `${NAME.fr}'s rules & data sources`],
-        [`${NAME.en} open data`, `${NAME.fr} open data`],
-        [' Built on the City\'s open data.', ' Fait avec les données du Canton (SITG).'],
+        // the menu's link to the data (words.source, its first letter capitalized)
+        ['The Canton of Geneva\'s open data (SITG)', 'Les données ouvertes du Canton de Genève (SITG)'],
       ],
     },
   };

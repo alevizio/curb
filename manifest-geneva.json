@@ -1,7 +1,7 @@
 {
   "name": "CURB Geneva (preview)",
   "short_name": "CURB Geneva",
-  "description": "Geneva parking rules, block by block. A preview on the City's open data.",
+  "description": "Geneva parking rules, block by block. A preview on the Canton of Geneva's open data (SITG).",
   "start_url": "/geneva",
   "scope": "/",
   "display": "standalone",

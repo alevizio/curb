@@ -90,6 +90,9 @@ describe('the built data', () => {
     expect([city.fine, city.currency, city.region, city.tz]).toEqual(['CHF 40', 'CHF', 'Switzerland', 'Europe/Zurich']);
     expect(city.credit).toMatch(/^Map made from data of the Portail des données SITG \(État de Genève\), extracted on \d{2}\.\d{2}\.\d{4}\./);
     expect(city.words_fr.credit).toMatch(/^Carte réalisée sur la base de données du Portail des données SITG \(État de Genève\), extraites le \d{2}\.\d{2}\.\d{4}\./);
+    // the Canton's data and holidays, never the City's (the page's description and menu, the readable pages)
+    expect([city.words.source, city.words.owner]).toEqual(['the Canton of Geneva\'s open data (SITG)', 'Canton']);
+    expect(city.words_fr.phrases).toContainEqual(['The Canton of Geneva\'s open data (SITG)', 'Les données ouvertes du Canton de Genève (SITG)']);
     expect(city.words_fr.zones[seg.paid.ZBK.zone]).toBe('Zone bleue, zone macaron K (Grand-Pré) : sans limite de temps avec ce macaron');
     expect(Object.keys(city.holidays)).toHaveLength(18);
   });
