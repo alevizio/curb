@@ -16573,6 +16573,18 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://curb.guide/valencia/n/el-mercat</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://curb.guide/valencia/n/el-pilar</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://curb.guide/valencia/n/el-pla-del-remei</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>

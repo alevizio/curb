@@ -19,8 +19,9 @@
 //   Azul     everyone pays at the meter, 2 hours at most, Monday to Saturday 9 to 14 and 16 to 20 (Saturdays 9 to 14 only on
 //            twelve streets); free outside those hours and on holidays                                → paid (flag 128)
 //   Verde    residents only, "24h los 365 días del año"                                              → never (flag 1|32, all week)
-//   Naranja  paid, 2 hours at most, in its rotation hours; residents only the rest of the time, nights, Sundays and holidays
-//            included: a side both paid and closed to visitors, which CURB's page can't show yet → left out (report.json)
+//   Naranja  paid, 2 hours at most, in its rotation hours (Ciutat Vella Monday to Friday 9 to 20, the others 9 to 19; Saturday 9
+//            to 15); residents only the rest of the time, nights, Sundays and holidays included    → paid (flag 128), then
+//            residents only (flag 1|32|256): the page's "paid, then residents only" view (orangeRules)
 //   Blanco   motorcycle and reduced mobility bays; Amarillo: loading                                    → not drawn
 // A side takes the colour that marks most of its curb a car may use; see sideRule.
 //
@@ -28,6 +29,7 @@
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { blocksOf, crossNames } from './barcelona.mjs';
+import { lenOf } from './france.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = ROOT + 'data/valencia/';
@@ -111,7 +113,7 @@ export const LOCAL = { '2026-01-22': 'Sant Vicent Màrtir', '2026-04-13': 'Sant 
 
 // ---------- rules ----------------------------------------------------------------------------------------------
 
-export const FLAG = { NOT_SUSPENDED: 1, NO_PARKING: 32, PAID: 128 };
+export const FLAG = { NOT_SUSPENDED: 1, NO_PARKING: 32, PAID: 128, PERMIT: 256 };
 const MON_SAT = [1, 2, 3, 4, 5, 6], MON_FRI = [1, 2, 3, 4, 5], ALL = [0, 1, 2, 3, 4, 5, 6];
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[’'·.]/g, ' ').replace(/[^A-Z0-9]+/g, ' ').trim();
 /**
@@ -131,12 +133,63 @@ export function blueRules(street, rate) {
 }
 /** A green side: residents only at every hour of every day, holidays included (the never kind). */
 export const GREEN_RULES = ALL.map((d) => [d, 0, 24, 31, 0, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING]);
+/**
+ * A side paid in set hours and for residents only at every other hour (owner pick 2026-12-15, "Build the view": the orange zone):
+ * the residents' hours around its paid rules ([day, from, to], to before from ending the next morning), as permit rules (flag 1 |
+ * 32 | 256: "Permit holders only", which a holiday doesn't stop), day by day: each stretch between two paid windows cut at
+ * midnight (Monday 8 PM to midnight, Tuesday to 9 AM; Saturday 3 PM to midnight, Sunday, Monday to 9 AM), so the page finds the
+ * one it is in after midnight too (lib/sweep-core.js nextSweep looks from today). A holiday stops the paid rules, so on a holiday their hours are the
+ * residents' too: one rule on the holidays' dates per paid window, its list named by the days it falls on (`hol12345` for a
+ * weekday's, `hol6` for a Saturday's; `holidayLists` fills them).
+ */
+export function residentsAround(paid) {
+  const RES = FLAG.NOT_SUSPENDED | FLAG.NO_PARKING | FLAG.PERMIT, WEEK = 168, at = (d, h) => d * 24 + h;
+  const spans = paid.map(([d, f, t]) => [at(d, f), t > f ? at(d, t) : at(d + 1, t)]).sort((a, b) => a[0] - b[0]);
+  const out = [];
+  spans.forEach(([, end], i) => {
+    let s = end;
+    const e = i + 1 < spans.length ? spans[i + 1][0] : spans[0][0] + WEEK;
+    while (s < e) {
+      const d = Math.floor(s / 24) % 7, h = s % 24, midnight = (Math.floor(s / 24) + 1) * 24;
+      if (e <= midnight) { out.push([d, h, e - midnight + 24, 31, 0, RES]); break; }
+      out.push([d, h, 24, 31, 0, RES]);
+      s = midnight;
+    }
+  });
+  const shapes = new Map();
+  for (const [d, f, t] of paid) { const k = f + '-' + t; if (!shapes.has(k)) shapes.set(k, { f, t, days: [] }); shapes.get(k).days.push(d); }
+  for (const { f, t, days } of shapes.values()) out.push([-1, f, t, 0, 0, RES, 'hol' + [...new Set(days)].sort().join('')]);
+  return out;
+}
+/** The `dates` lists the holiday rules name: each list's holidays, those that fall on its days ("hol12345": Monday to Friday). */
+export function holidayLists(holidays, keys) {
+  return Object.fromEntries([...keys].sort().map((k) => [k, Object.keys(holidays).sort()
+    .filter((iso) => k.slice(3).includes(String(new Date(iso + 'T12:00:00Z').getUTCDay())))]));
+}
+/** The orange zone's rotation hours (ora-valencia.es, "Horarios y tarifas" and its FAQ): Monday to Friday 9 to 20 in Ciutat Vella
+ *  (district 1), 9 to 19 in Russafa, El Botànic, La Roqueta and La Petxina; Saturday 9 to 15. */
+export const orangeEnd = (district) => (String(district) === '1' ? 20 : 19);
+/** An orange side shows only where its orange bays mark a quarter of the block's curb (less 20 m of corners, at least half of it)
+ *  or 30 m (Lisbon's rule for a side's lines, scripts/cities/lisbon.mjs MIN_SHARE and MIN_OWN): on Street View, Gran Via de Ferran
+ *  el Catòlic's 6 m of orange strokes at its corner drew 107 m of curb that is a bike lane, Carrer de les Garrigues's 21 m drew 127
+ *  m of motorcycle bays. Its verdict is "residents only" at night: it says so only where the paint does. */
+export const ORANGE_SHARE = 0.25, ORANGE_OWN = 30;
+export const orangeEnough = (metres, blockLen) => metres >= ORANGE_OWN || metres >= ORANGE_SHARE * Math.max(blockLen - 20, blockLen / 2);
+/** An orange side: paid in its rotation hours (flag 128, the rate `naranja`), holidays off, then residents only every other hour
+ *  (residentsAround). */
+export function orangeRules(end) {
+  const paid = [...MON_FRI.map((d) => [d, 9, end, 31, 0, FLAG.PAID, 0, 'naranja']), [6, 9, 15, 31, 0, FLAG.PAID, 0, 'naranja']];
+  return [...paid, ...residentsAround(paid)];
+}
 /** The ORA's two blue rates (Ordenanza Fiscal, art. 6.2; ora-valencia.es): the centre's three districts and the rest of the city.
  *  The card says the first hour's price ("1 hora: 1,00 €"; 2 hours cost 1,70 €) and the longest stay, 2 hours. */
 export const CENTRO = new Set(['1', '2', '3']);   // Ciutat Vella, L'Eixample, Extramurs (coddistrit)
 export const PAID = {
   centro: { rate: '€1.00', max: 120, zone: 'Zona Azul (visitors)' },
   general: { rate: '€0.80', max: 120, zone: 'Zona Azul (visitors)' },
+  // the orange zone, everyone but its residents (Ordenanza Fiscal; ora-valencia.es: 1.10 € up to 25 minutes, 2.10 € the hour,
+  // 3.30 € for 2 hours, the most)
+  naranja: { rate: '€2.10', max: 120, zone: 'Zona Naranja (visitors)' },
 };
 
 // ---------- names ----------------------------------------------------------------------------------------------
@@ -365,11 +418,19 @@ async function main() {
     if (c.skip) { skipped.push({ side: k, why: c.skip }); continue; }
     if (c.mixed) mixed.push(k);
     const street = (list.find((p) => p.named) || list[0]).s.street;
-    if (c.colour === 'Naranja') { orange.push({ side: k, street, metres: Math.round(c.metres) }); continue; }
     if (c.colour === 'Verde') { sideOut.set(k, { colour: 'Verde', rules: GREEN_RULES, list }); continue; }
-    const mine = list.filter((p) => kindOf(p.s.grupo, p.s.color) === 'Azul');
+    // the district where the side's own strokes lie: the blue rate, the orange zone's hours
+    const mine = list.filter((p) => kindOf(p.s.grupo, p.s.color) === c.colour);
     const mid = [mine.reduce((t, p) => t + p.s.m[0], 0) / mine.length, mine.reduce((t, p) => t + p.s.m[1], 0) / mine.length];
-    const d = areaAt(districts, [mid[0] / KX + LON0, mid[1] / KY + LAT0]), rate = d && CENTRO.has(String(d.properties.coddistrit)) ? 'centro' : 'general';
+    const d = areaAt(districts, [mid[0] / KX + LON0, mid[1] / KY + LAT0]), district = d ? String(d.properties.coddistrit) : '';
+    if (c.colour === 'Naranja') {
+      if (!orangeEnough(c.metres, lenOf(list[0].block.coords.map(xy)))) { skipped.push({ side: k, why: 'orange bays along under a quarter of the curb and under 30 m' }); continue; }
+      const end = orangeEnd(district);
+      orange.push({ side: k, street, metres: Math.round(c.metres), end });
+      sideOut.set(k, { colour: 'Naranja', rules: orangeRules(end), street, list });
+      continue;
+    }
+    const rate = CENTRO.has(district) ? 'centro' : 'general';
     sideOut.set(k, { colour: 'Azul', rules: blueRules(street, rate), rate, street, list });
   }
 
@@ -378,7 +439,7 @@ async function main() {
   const byBlock = new Map();
   for (const [k, v] of sideOut) { const [id, lr] = k.split('|'); if (!byBlock.has(id)) byBlock.set(id, []); byBlock.get(id).push([lr, v]); }
   const blockById = new Map(blocks.map((b) => [b.id, b]));
-  const out = [], counts = { paid: 0, never: 0 }, byRate = {}, satMorning = [];
+  const out = [], counts = { paid: 0, never: 0, paidThenResidents: 0 }, byRate = {}, satMorning = [];
   let noName = 0;
   for (const [id, sides] of byBlock) {
     const b = blockById.get(id);
@@ -390,7 +451,8 @@ async function main() {
       ...(barrio ? { h: barrioName(barrio.properties.nombre) } : {}),
       g: b.coords.map(([lo, la]) => [r6(lo), r6(la)]),
       d: sides.sort((x, y) => x[0].localeCompare(y[0])).map(([lr, v]) => {
-        if (v.colour === 'Azul') { counts.paid++; byRate[v.rate] = (byRate[v.rate] || 0) + 1; if (v.rules.length === 11) satMorning.push(`${name} (${lr})`); } else counts.never++;
+        if (v.colour === 'Azul') { counts.paid++; byRate[v.rate] = (byRate[v.rate] || 0) + 1; if (v.rules.length === 11) satMorning.push(`${name} (${lr})`); }
+        else if (v.colour === 'Naranja') counts.paidThenResidents++; else counts.never++;
         return [lr, compass(b.coords, lr) + ' side', v.rules];
       }) });
   }
@@ -405,11 +467,14 @@ async function main() {
   const generated = new Date().toISOString();
   const fetched = (file) => new Date(fs.statSync(CACHE + file).mtimeMs).toISOString().slice(0, 10);
   const sides = out.reduce((s, x) => s + x.d.length, 0);
+  // the orange sides' holiday rules name their dates' lists (residentsAround)
+  const lists = new Set(out.flatMap((x) => x.d.flatMap(([, , rules]) => rules.map((r) => r[6]).filter((k) => typeof k === 'string'))));
   const seg = {
-    _meta: { generated, format: 'CURB city segments (docs/multi-city/city-build.md); blue zone sides (paid, flag 128, the rate named by rule[7] in `paid`) and green zone sides (residents only at every hour: never, flag 1|32); the orange zone is left out; a side not listed is unknown',
+    _meta: { generated, format: 'CURB city segments (docs/multi-city/city-build.md); blue zone sides (paid, flag 128, the rate named by rule[7] in `paid`), orange zone sides (paid in its hours, flag 128, then residents only: permit rules flagged 1|32|256 at every other hour, and on the holidays of `dates`) and green zone sides (residents only at every hour: never, flag 1|32); a side not listed is unknown',
       license: 'ODbL 1.0: a derived database of OpenStreetMap (© OpenStreetMap contributors, https://www.openstreetmap.org/copyright), the blocks and their lines; the parking colours are the Ajuntament de València\'s (València Open Data, CC BY 4.0)',
       sources: [SOURCES.ora.pageOra, SOURCES.ora.page, SOURCES.districts.page, SOURCES.barrios.page, 'https://www.openstreetmap.org/copyright'] },
     paid: PAID,
+    dates: holidayLists(holidays, lists),
     b: out,
   };
   const city = {
@@ -422,7 +487,7 @@ async function main() {
     agency: 'Ajuntament de València (the ORA)',
     scheduleUrl: PAGES.hours,
     portal: 'https://opendata.vlci.valencia.es/', currency: 'EUR',
-    kinds: true,   // paid sides and never sides (lib/city.js, index.html KIND)
+    kinds: true,   // paid sides and never sides (lib/city.js, index.html KIND); the orange sides, paid then residents only, are rules
     languages: ['es-ES', 'en'],
     sources: [
       { name: 'Aparcamientos ORA and Señalización Horizontal (the ORA\'s road markings and the ordinary bays beside them), València Open Data', url: SOURCES.ora.pageOra, license: 'CC BY 4.0, Ajuntament de València', fetched: fetched(SOURCES.ora.file) },
@@ -436,16 +501,18 @@ async function main() {
     creditUrl: 'https://opendata.vlci.valencia.es/',
     paidNote: 'Pay at the meter or in a parking app with your plate · 2 hours at most',
     paidAfterpass: 'The sign and the meter win.',
+    // the line under an orange side's card, in its paid hours and outside them (scripts/cities/city-page.mjs, the mixed edits)
+    mixedAfterpass: 'Zona Naranja: outside these hours, nights, Sundays and holidays included, only residents with the ORA\'s card may park.',
     words: {
-      what: 'parking rules', tagline: 'the ORA\'s blue and green zone curbs',
-      rule: 'Valencia\'s ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet.',
+      what: 'parking rules', tagline: 'the ORA\'s blue, orange and green zone curbs',
+      rule: 'Valencia\'s ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The orange zone is paid for visitors in its hours, 2 hours at most, and for residents only the rest of the time. The green zone is for residents only, at every hour.',
       afterpass: 'Zona Verde: residents only, at every hour of every day.',
-      dataNotes: 'The curbs come from the colour of the ORA\'s road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA\'s bays are most of its marked parking. The orange zone, motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free.',
-      alerts: 'Blue zone sides are paid, not closed: they have no alerts. Green zone sides are residents only at every hour.',
-      holidays: 'The blue zone is free on Spain\'s, the Comunitat Valenciana\'s and the City\'s holidays, 14 a year. The green zone stays residents only.',
+      dataNotes: 'The curbs come from the colour of the ORA\'s road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA\'s bays are most of its marked parking. Motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free.',
+      alerts: 'Blue zone sides are paid, not closed: they have no alerts. An orange zone side\'s alerts warn before its residents-only hours begin. Green zone sides are residents only at every hour.',
+      holidays: 'The blue zone is free on Spain\'s, the Comunitat Valenciana\'s and the City\'s holidays, 14 a year, and the orange zone is for residents only all day. The green zone stays residents only.',
       faq: [
-        ['Where and when do you pay?', 'In the ORA\'s blue zone, Monday to Saturday from 9 AM to 2 PM and from 4 PM to 8 PM (on a dozen streets, Saturdays 9 AM to 2 PM only). It is free outside those hours, on Sundays and on holidays.'],
-        ['How much is it?', 'In the blue zone €1.00 the first hour in Ciutat Vella, L\'Eixample and Extramurs, €0.80 elsewhere; 2 hours cost €1.70 or €1.50, the most you can stay. A ticket can be cancelled at the meter for €4.'],
+        ['Where and when do you pay?', 'In the ORA\'s blue zone, Monday to Saturday from 9 AM to 2 PM and from 4 PM to 8 PM (on a dozen streets, Saturdays 9 AM to 2 PM only); it is free outside those hours, on Sundays and on holidays. In the orange zone, Monday to Friday from 9 AM to 8 PM in Ciutat Vella and to 7 PM in Russafa, El Botànic, La Roqueta and La Petxina, Saturday from 9 AM to 3 PM; outside those hours it is for residents only.'],
+        ['How much is it?', 'In the blue zone €1.00 the first hour in Ciutat Vella, L\'Eixample and Extramurs, €0.80 elsewhere; 2 hours cost €1.70 or €1.50, the most you can stay. In the orange zone €2.10 the first hour, €3.30 for 2 hours. A ticket can be cancelled at the meter for €4.'],
         ['Can anyone park in the green and orange zones?', 'The green zone is for residents with a card, at every hour. The orange zone is paid for everyone else in its hours (€2.10 the first hour, 2 hours at most) and residents only the rest of the time, nights, Sundays and holidays included.'],
       ],
     },
@@ -453,15 +520,19 @@ async function main() {
       from: 'con datos del Ayuntamiento', no: 'ZONA<br>AZUL', days: 'LUNES A SÁBADO', time: '9 <span class="to">a</span> 20 <small>H</small>', tow: '',
       plate: 'De pago <em>hasta 20 h</em>' },
     words_es: {
-      rule: 'La ORA de Valencia pinta sus aceras por colores. En la zona azul todos pagan en el parquímetro, 2 horas como máximo, de lunes a sábado de 9 a 14 h y de 16 a 20 h; fuera de ese horario y en los festivos es gratis. La zona verde es solo para residentes, a todas horas. La zona naranja, de pago para el resto en su horario y solo para residentes el resto del tiempo, todavía no está en este mapa.',
+      rule: 'La ORA de Valencia pinta sus aceras por colores. En la zona azul todos pagan en el parquímetro, 2 horas como máximo, de lunes a sábado de 9 a 14 h y de 16 a 20 h; fuera de ese horario y en los festivos es gratis. La zona naranja es de pago para los visitantes en su horario, 2 horas como máximo, y solo para residentes el resto del tiempo. La zona verde es solo para residentes, a todas horas.',
       afterpass: 'Zona Verde: solo residentes, a todas horas, todos los días.',
       paidAfterpass: 'La señal y el parquímetro mandan.',
       paidNote: 'Paga en el parquímetro o con una app de aparcamiento con tu matrícula · 2 horas como máximo',
-      dataNotes: 'Las aceras salen del color de las marcas viales de la ORA (València Open Data), cada trazo en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra el color de la ORA donde sus plazas son la mayor parte de las pintadas. La zona naranja y las plazas de motos, carga y descarga y movilidad reducida no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis.',
-      zones: { 'Zona Azul (visitors)': 'Zona Azul (visitantes)' },
-      tagline: 'la zona azul y la zona verde de la ORA',
-      alerts: 'Las aceras de zona azul son de pago, no se cierran: no tienen alertas. Las de zona verde son solo para residentes a todas horas.',
+      mixedAfterpass: 'Zona Naranja: fuera de este horario, noches, domingos y festivos incluidos, solo pueden aparcar los residentes con la tarjeta de la ORA.',
+      dataNotes: 'Las aceras salen del color de las marcas viales de la ORA (València Open Data), cada trazo en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra el color de la ORA donde sus plazas son la mayor parte de las pintadas. Las plazas de motos, carga y descarga y movilidad reducida no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis.',
+      zones: { 'Zona Azul (visitors)': 'Zona Azul (visitantes)', 'Zona Naranja (visitors)': 'Zona Naranja (visitantes)' },
+      tagline: 'la zona azul, la naranja y la verde de la ORA',
+      alerts: 'Las aceras de zona azul son de pago, no se cierran: no tienen alertas. Las alertas de una acera de zona naranja te avisan antes de que empiecen sus horas solo para residentes. Las de zona verde son solo para residentes a todas horas.',
       credit: 'Datos: Ajuntament de València, València Open Data (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)',
+      // the page's words for a permit rule in Spain's Spanish, as the ORA says its residents' hours: the orange zone's verdict
+      // outside its paid hours ("Solo residentes hasta / lun. 9 h") and the other side's fact (scripts/cities/city-page.mjs)
+      phrases: [['Permit holders only until', 'Solo residentes hasta'], ['Permit only', 'Residentes']],
     },
   };
   const dist = placed.map((p) => p.d).sort((x, y) => x - y), q = (f) => Math.round(dist[Math.floor(f * (dist.length - 1))] * 10) / 10;
@@ -474,7 +545,9 @@ async function main() {
       withinOneAndAHalfMetres: placed.filter((p) => p.d < 1.5).length },
     sides: { withStrokes: bySide.size, drawn: sideOut.size, skipped: skipped.length, skippedWhy: tally(skipped, (s) => s.why), byKind: counts, blueByRate: byRate,
       mixedColours: mixed.length, mixedExamples: mixed.slice(0, 8), saturdayMorningOnly: satMorning.length, saturdayMorningExamples: satMorning.slice(0, 8),
-      orangeLeftOut: { sides: orange.length, metres: orange.reduce((t, o) => t + o.metres, 0), why: 'paid in its rotation hours and residents only the rest of the time: one side both paid and closed to visitors, which the page has no view for yet (the owner\'s call)', examples: orange.slice(0, 10).map((o) => `${o.street} (${o.side})`) } },
+      orange: { sides: orange.length, metres: orange.reduce((t, o) => t + o.metres, 0), byEnd: tally(orange, (o) => `Monday to Friday 9 to ${o.end}, Saturday 9 to 15`),
+        rule: 'paid in its rotation hours (flag 128, 2 hours at most), residents only every other hour and on holidays (permit rules, flag 1|32|256): the page\'s "paid, then residents only" view',
+        examples: orange.slice(0, 10).map((o) => `${o.street} (${o.side})`) } },
     out: { blocks: out.length, sides, bothSides: out.filter((x) => x.d.length === 2).length, noStreetName: noName, noBarrio: out.filter((x) => !x.h).length },
     rates: Object.fromEntries(Object.entries(PAID).map(([k, v]) => [k, `${v.rate} the first hour, ${v.max / 60} hours at most`])),
     holidays: { count: Object.keys(holidays).length, source: [SOURCES.boe2026.url, SOURCES.boe2027.url, PAGES.local2027] },
@@ -483,7 +556,7 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify(seg));
   fs.writeFileSync(OUT + 'city.json', JSON.stringify(city, null, 1) + '\n');
   fs.writeFileSync(OUT + 'report.json', JSON.stringify(report, null, 1) + '\n');
-  log(`${out.length} blocks, ${sides} sides (paid ${counts.paid}, green ${counts.never}; orange left out ${orange.length}), ${placed.length} of ${strokes.length} strokes placed,`,
+  log(`${out.length} blocks, ${sides} sides (paid ${counts.paid}, orange ${counts.paidThenResidents}, green ${counts.never}), ${placed.length} of ${strokes.length} strokes placed,`,
     `segments.json ${(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2)} MB`);
 }
 

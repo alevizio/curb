@@ -1241,7 +1241,7 @@ Sources:
 
 Map: https://curb.guide/valencia. Rules page: https://curb.guide/valencia/about. JSON: https://curb.guide/data/valencia/city.json
 
-Parking rules. Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet.
+Parking rules. Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The orange zone is paid for visitors in its hours, 2 hours at most, and for residents only the rest of the time. The green zone is for residents only, at every hour.
 
 Zona Verde: residents only, at every hour of every day.
 

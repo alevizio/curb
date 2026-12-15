@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T11:02:37.170Z",
+ "generated": "2026-12-15T18:02:33.447Z",
  "in": {
   "strokes": 33423,
   "byColour": {
@@ -37,17 +37,19 @@
  },
  "sides": {
   "withStrokes": 1279,
-  "drawn": 596,
-  "skipped": 410,
+  "drawn": 854,
+  "skipped": 425,
   "skippedWhy": {
    "no bay a car may use": 270,
    "ordinary white bays, outside the ORA, are most of its curb": 73,
    "its bays lie on the street's centerline: the side can't be told": 53,
-   "motorcycle, reduced mobility or loading bays are most of the curb": 14
+   "motorcycle, reduced mobility or loading bays are most of the curb": 14,
+   "orange bays along under a quarter of the curb and under 30 m": 15
   },
   "byKind": {
    "paid": 513,
-   "never": 83
+   "never": 83,
+   "paidThenResidents": 258
   },
   "blueByRate": {
    "general": 241,
@@ -74,10 +76,14 @@
    "Carrer de Linares (R)",
    "Carrer de Linares (L)"
   ],
-  "orangeLeftOut": {
-   "sides": 273,
-   "metres": 14080,
-   "why": "paid in its rotation hours and residents only the rest of the time: one side both paid and closed to visitors, which the page has no view for yet (the owner's call)",
+  "orange": {
+   "sides": 258,
+   "metres": 13867,
+   "byEnd": {
+    "Monday to Friday 9 to 19, Saturday 9 to 15": 192,
+    "Monday to Friday 9 to 20, Saturday 9 to 15": 66
+   },
+   "rule": "paid in its rotation hours (flag 128, 2 hours at most), residents only every other hour and on holidays (permit rules, flag 1|32|256): the page's \"paid, then residents only\" view",
    "examples": [
     "CASTELLON (13448045576-34853536|L)",
     "PADRE HUERFANOS (87934426-85470153|L)",
@@ -93,15 +99,16 @@
   }
  },
  "out": {
-  "blocks": 472,
-  "sides": 596,
-  "bothSides": 124,
+  "blocks": 646,
+  "sides": 854,
+  "bothSides": 208,
   "noStreetName": 0,
   "noBarrio": 0
  },
  "rates": {
   "centro": "€1.00 the first hour, 2 hours at most",
-  "general": "€0.80 the first hour, 2 hours at most"
+  "general": "€0.80 the first hour, 2 hours at most",
+  "naranja": "€2.10 the first hour, 2 hours at most"
  },
  "holidays": {
   "count": 28,

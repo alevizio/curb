@@ -105,22 +105,23 @@
  "creditUrl": "https://opendata.vlci.valencia.es/",
  "paidNote": "Pay at the meter or in a parking app with your plate · 2 hours at most",
  "paidAfterpass": "The sign and the meter win.",
+ "mixedAfterpass": "Zona Naranja: outside these hours, nights, Sundays and holidays included, only residents with the ORA's card may park.",
  "words": {
   "what": "parking rules",
-  "tagline": "the ORA's blue and green zone curbs",
-  "rule": "Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet.",
+  "tagline": "the ORA's blue, orange and green zone curbs",
+  "rule": "Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The orange zone is paid for visitors in its hours, 2 hours at most, and for residents only the rest of the time. The green zone is for residents only, at every hour.",
   "afterpass": "Zona Verde: residents only, at every hour of every day.",
-  "dataNotes": "The curbs come from the colour of the ORA's road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA's bays are most of its marked parking. The orange zone, motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free.",
-  "alerts": "Blue zone sides are paid, not closed: they have no alerts. Green zone sides are residents only at every hour.",
-  "holidays": "The blue zone is free on Spain's, the Comunitat Valenciana's and the City's holidays, 14 a year. The green zone stays residents only.",
+  "dataNotes": "The curbs come from the colour of the ORA's road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA's bays are most of its marked parking. Motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free.",
+  "alerts": "Blue zone sides are paid, not closed: they have no alerts. An orange zone side's alerts warn before its residents-only hours begin. Green zone sides are residents only at every hour.",
+  "holidays": "The blue zone is free on Spain's, the Comunitat Valenciana's and the City's holidays, 14 a year, and the orange zone is for residents only all day. The green zone stays residents only.",
   "faq": [
    [
     "Where and when do you pay?",
-    "In the ORA's blue zone, Monday to Saturday from 9 AM to 2 PM and from 4 PM to 8 PM (on a dozen streets, Saturdays 9 AM to 2 PM only). It is free outside those hours, on Sundays and on holidays."
+    "In the ORA's blue zone, Monday to Saturday from 9 AM to 2 PM and from 4 PM to 8 PM (on a dozen streets, Saturdays 9 AM to 2 PM only); it is free outside those hours, on Sundays and on holidays. In the orange zone, Monday to Friday from 9 AM to 8 PM in Ciutat Vella and to 7 PM in Russafa, El Botànic, La Roqueta and La Petxina, Saturday from 9 AM to 3 PM; outside those hours it is for residents only."
    ],
    [
     "How much is it?",
-    "In the blue zone €1.00 the first hour in Ciutat Vella, L'Eixample and Extramurs, €0.80 elsewhere; 2 hours cost €1.70 or €1.50, the most you can stay. A ticket can be cancelled at the meter for €4."
+    "In the blue zone €1.00 the first hour in Ciutat Vella, L'Eixample and Extramurs, €0.80 elsewhere; 2 hours cost €1.70 or €1.50, the most you can stay. In the orange zone €2.10 the first hour, €3.30 for 2 hours. A ticket can be cancelled at the meter for €4."
    ],
    [
     "Can anyone park in the green and orange zones?",
@@ -140,16 +141,28 @@
   "plate": "De pago <em>hasta 20 h</em>"
  },
  "words_es": {
-  "rule": "La ORA de Valencia pinta sus aceras por colores. En la zona azul todos pagan en el parquímetro, 2 horas como máximo, de lunes a sábado de 9 a 14 h y de 16 a 20 h; fuera de ese horario y en los festivos es gratis. La zona verde es solo para residentes, a todas horas. La zona naranja, de pago para el resto en su horario y solo para residentes el resto del tiempo, todavía no está en este mapa.",
+  "rule": "La ORA de Valencia pinta sus aceras por colores. En la zona azul todos pagan en el parquímetro, 2 horas como máximo, de lunes a sábado de 9 a 14 h y de 16 a 20 h; fuera de ese horario y en los festivos es gratis. La zona naranja es de pago para los visitantes en su horario, 2 horas como máximo, y solo para residentes el resto del tiempo. La zona verde es solo para residentes, a todas horas.",
   "afterpass": "Zona Verde: solo residentes, a todas horas, todos los días.",
   "paidAfterpass": "La señal y el parquímetro mandan.",
   "paidNote": "Paga en el parquímetro o con una app de aparcamiento con tu matrícula · 2 horas como máximo",
-  "dataNotes": "Las aceras salen del color de las marcas viales de la ORA (València Open Data), cada trazo en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra el color de la ORA donde sus plazas son la mayor parte de las pintadas. La zona naranja y las plazas de motos, carga y descarga y movilidad reducida no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis.",
+  "mixedAfterpass": "Zona Naranja: fuera de este horario, noches, domingos y festivos incluidos, solo pueden aparcar los residentes con la tarjeta de la ORA.",
+  "dataNotes": "Las aceras salen del color de las marcas viales de la ORA (València Open Data), cada trazo en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra el color de la ORA donde sus plazas son la mayor parte de las pintadas. Las plazas de motos, carga y descarga y movilidad reducida no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis.",
   "zones": {
-   "Zona Azul (visitors)": "Zona Azul (visitantes)"
+   "Zona Azul (visitors)": "Zona Azul (visitantes)",
+   "Zona Naranja (visitors)": "Zona Naranja (visitantes)"
   },
-  "tagline": "la zona azul y la zona verde de la ORA",
-  "alerts": "Las aceras de zona azul son de pago, no se cierran: no tienen alertas. Las de zona verde son solo para residentes a todas horas.",
-  "credit": "Datos: Ajuntament de València, València Open Data (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)"
+  "tagline": "la zona azul, la naranja y la verde de la ORA",
+  "alerts": "Las aceras de zona azul son de pago, no se cierran: no tienen alertas. Las alertas de una acera de zona naranja te avisan antes de que empiecen sus horas solo para residentes. Las de zona verde son solo para residentes a todas horas.",
+  "credit": "Datos: Ajuntament de València, València Open Data (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)",
+  "phrases": [
+   [
+    "Permit holders only until",
+    "Solo residentes hasta"
+   ],
+   [
+    "Permit only",
+    "Residentes"
+   ]
+  ]
  }
 }

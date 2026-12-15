@@ -5,10 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Valencia Parking Rules Map | CURB</title>
-<meta name="description" content="Valencia parking rules, block by block: the ORA's blue and green zone curbs. Free, with alerts, from the City's open data.">
+<meta name="description" content="Valencia parking rules, block by block: the ORA's blue, orange and green zone curbs. Free, with alerts, from the City's open data.">
 <link rel="canonical" href="https://curb.guide/valencia">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Valencia","url":"https://curb.guide/valencia","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isAccessibleForFree":true,"description":"Valencia parking rules, block by block: the ORA's blue and green zone curbs. Free, with alerts, from the City's open data.","image":"https://curb.guide/og-valencia.png?v=1","areaServed":{"@type":"City","name":"Valencia, Spain"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Valencia","url":"https://curb.guide/valencia","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isAccessibleForFree":true,"description":"Valencia parking rules, block by block: the ORA's blue, orange and green zone curbs. Free, with alerts, from the City's open data.","image":"https://curb.guide/og-valencia.png?v=1","areaServed":{"@type":"City","name":"Valencia, Spain"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
 </script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
@@ -1003,7 +1003,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>
 </head>
 <body>
-<h1 class="srh">Valencia parking rules map: the ORA's blue and green zone curbs on every block, with alerts</h1>
+<h1 class="srh">Valencia parking rules map: the ORA's blue, orange and green zone curbs on every block, with alerts</h1>
 <main id="map" aria-label="Valencia parking map"></main>
 
 <div class="top">
@@ -1152,7 +1152,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
   <p class="wlead">Street sweeping maps for <b class="ncities">63 cities</b>.</p>
-  <p>You're on Valencia's map. Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet. Tap where you parked for the rules.</p>
+  <p>You're on Valencia's map. Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The orange zone is paid for visitors in its hours, 2 hours at most, and for residents only the rest of the time. The green zone is for residents only, at every hour. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
@@ -1161,7 +1161,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   <button class="btn-go" id="welcomeGo">Show me the map</button>
   <a class="wabout" href="/valencia/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Valencia neighborhoods</summary><ul><li><a href="/valencia?bbox=-0.3898,39.4607,-0.3799,39.4669" data-bbox="-0.3898,39.4607,-0.3799,39.4669">Arrancapins</a></li><li><a href="/valencia?bbox=-0.3634,39.4849,-0.3603,39.4889" data-bbox="-0.3634,39.4849,-0.3603,39.4889">Benimaclet</a></li><li><a href="/valencia?bbox=-0.3565,39.4648,-0.3496,39.4670" data-bbox="-0.3565,39.4648,-0.3496,39.4670">Camí Fondo</a></li><li><a href="/valencia?bbox=-0.3924,39.4796,-0.3869,39.4860" data-bbox="-0.3924,39.4796,-0.3869,39.4860">Campanar</a></li><li><a href="/valencia?bbox=-0.3591,39.4526,-0.3552,39.4561" data-bbox="-0.3591,39.4526,-0.3552,39.4561">Ciutat de les Arts i de les Ciències</a></li><li><a href="/valencia?bbox=-0.3650,39.4763,-0.3566,39.4804" data-bbox="-0.3650,39.4763,-0.3566,39.4804">Ciutat Universitària</a></li><li><a href="/valencia?bbox=-0.3878,39.4728,-0.3840,39.4761" data-bbox="-0.3878,39.4728,-0.3840,39.4761">El Botànic</a></li><li><a href="/valencia?bbox=-0.3840,39.4770,-0.3801,39.4811" data-bbox="-0.3840,39.4770,-0.3801,39.4811">El Carme</a></li><li><a href="/valencia?bbox=-0.3386,39.4600,-0.3342,39.4617" data-bbox="-0.3386,39.4600,-0.3342,39.4617">El Grau</a></li><li><a href="/valencia?bbox=-0.3795,39.4742,-0.3777,39.4759" data-bbox="-0.3795,39.4742,-0.3777,39.4759">El Mercat</a></li><li><a href="/valencia?bbox=-0.3737,39.4667,-0.3653,39.4713" data-bbox="-0.3737,39.4667,-0.3653,39.4713">El Pla del Remei</a></li><li><a href="/valencia?bbox=-0.3664,39.4739,-0.3584,39.4794" data-bbox="-0.3664,39.4739,-0.3584,39.4794">Exposició</a></li><li><a href="/valencia?bbox=-0.3944,39.4505,-0.3924,39.4542" data-bbox="-0.3944,39.4505,-0.3924,39.4542">Favara</a></li><li><a href="/valencia?bbox=-0.3485,39.4615,-0.3415,39.4645" data-bbox="-0.3485,39.4615,-0.3415,39.4645">La Creu del Grau</a></li><li><a href="/valencia?bbox=-0.3715,39.4626,-0.3612,39.4687" data-bbox="-0.3715,39.4626,-0.3612,39.4687">La Gran Via</a></li><li><a href="/valencia?bbox=-0.3956,39.4710,-0.3882,39.4774" data-bbox="-0.3956,39.4710,-0.3882,39.4774">La Petxina</a></li><li><a href="/valencia?bbox=-0.3885,39.4584,-0.3840,39.4623" data-bbox="-0.3885,39.4584,-0.3840,39.4623">La Raïosa</a></li><li><a href="/valencia?bbox=-0.3827,39.4634,-0.3778,39.4692" data-bbox="-0.3827,39.4634,-0.3778,39.4692">La Roqueta</a></li><li><a href="/valencia?bbox=-0.3745,39.4718,-0.3712,39.4739" data-bbox="-0.3745,39.4718,-0.3712,39.4739">La Xerea</a></li><li><a href="/valencia?bbox=-0.3621,39.4644,-0.3540,39.4763" data-bbox="-0.3621,39.4644,-0.3540,39.4763">Mestalla</a></li><li><a href="/valencia?bbox=-0.4011,39.4671,-0.3905,39.4743" data-bbox="-0.4011,39.4671,-0.3905,39.4743">Nou Moles</a></li><li><a href="/valencia?bbox=-0.3499,39.4554,-0.3442,39.4581" data-bbox="-0.3499,39.4554,-0.3442,39.4581">Penya-roja</a></li><li><a href="/valencia?bbox=-0.3788,39.4577,-0.3643,39.4648" data-bbox="-0.3788,39.4577,-0.3643,39.4648">Russafa</a></li><li><a href="/valencia?bbox=-0.3730,39.4808,-0.3691,39.4848" data-bbox="-0.3730,39.4808,-0.3691,39.4848">Trinitat</a></li></ul></details><a class="whoodlink" href="/valencia/n">Valencia, street by street →</a>
+  <details class="whoods"><summary>Valencia neighborhoods</summary><ul><li><a href="/valencia?bbox=-0.3898,39.4607,-0.3799,39.4669" data-bbox="-0.3898,39.4607,-0.3799,39.4669">Arrancapins</a></li><li><a href="/valencia?bbox=-0.3634,39.4849,-0.3603,39.4889" data-bbox="-0.3634,39.4849,-0.3603,39.4889">Benimaclet</a></li><li><a href="/valencia?bbox=-0.3565,39.4648,-0.3496,39.4670" data-bbox="-0.3565,39.4648,-0.3496,39.4670">Camí Fondo</a></li><li><a href="/valencia?bbox=-0.3924,39.4796,-0.3869,39.4860" data-bbox="-0.3924,39.4796,-0.3869,39.4860">Campanar</a></li><li><a href="/valencia?bbox=-0.3591,39.4526,-0.3552,39.4561" data-bbox="-0.3591,39.4526,-0.3552,39.4561">Ciutat de les Arts i de les Ciències</a></li><li><a href="/valencia?bbox=-0.3650,39.4763,-0.3566,39.4804" data-bbox="-0.3650,39.4763,-0.3566,39.4804">Ciutat Universitària</a></li><li><a href="/valencia?bbox=-0.3877,39.4715,-0.3839,39.4785" data-bbox="-0.3877,39.4715,-0.3839,39.4785">El Botànic</a></li><li><a href="/valencia?bbox=-0.3838,39.4760,-0.3761,39.4808" data-bbox="-0.3838,39.4760,-0.3761,39.4808">El Carme</a></li><li><a href="/valencia?bbox=-0.3386,39.4600,-0.3342,39.4617" data-bbox="-0.3386,39.4600,-0.3342,39.4617">El Grau</a></li><li><a href="/valencia?bbox=-0.3803,39.4709,-0.3775,39.4759" data-bbox="-0.3803,39.4709,-0.3775,39.4759">El Mercat</a></li><li><a href="/valencia?bbox=-0.3841,39.4710,-0.3802,39.4753" data-bbox="-0.3841,39.4710,-0.3802,39.4753">El Pilar</a></li><li><a href="/valencia?bbox=-0.3737,39.4667,-0.3653,39.4713" data-bbox="-0.3737,39.4667,-0.3653,39.4713">El Pla del Remei</a></li><li><a href="/valencia?bbox=-0.3664,39.4739,-0.3584,39.4794" data-bbox="-0.3664,39.4739,-0.3584,39.4794">Exposició</a></li><li><a href="/valencia?bbox=-0.3944,39.4505,-0.3924,39.4542" data-bbox="-0.3944,39.4505,-0.3924,39.4542">Favara</a></li><li><a href="/valencia?bbox=-0.3485,39.4615,-0.3415,39.4645" data-bbox="-0.3485,39.4615,-0.3415,39.4645">La Creu del Grau</a></li><li><a href="/valencia?bbox=-0.3715,39.4626,-0.3612,39.4687" data-bbox="-0.3715,39.4626,-0.3612,39.4687">La Gran Via</a></li><li><a href="/valencia?bbox=-0.3948,39.4700,-0.3882,39.4772" data-bbox="-0.3948,39.4700,-0.3882,39.4772">La Petxina</a></li><li><a href="/valencia?bbox=-0.3885,39.4584,-0.3840,39.4623" data-bbox="-0.3885,39.4584,-0.3840,39.4623">La Raïosa</a></li><li><a href="/valencia?bbox=-0.3831,39.4635,-0.3778,39.4692" data-bbox="-0.3831,39.4635,-0.3778,39.4692">La Roqueta</a></li><li><a href="/valencia?bbox=-0.3745,39.4718,-0.3675,39.4739" data-bbox="-0.3745,39.4718,-0.3675,39.4739">La Xerea</a></li><li><a href="/valencia?bbox=-0.3621,39.4644,-0.3540,39.4763" data-bbox="-0.3621,39.4644,-0.3540,39.4763">Mestalla</a></li><li><a href="/valencia?bbox=-0.4011,39.4671,-0.3905,39.4743" data-bbox="-0.4011,39.4671,-0.3905,39.4743">Nou Moles</a></li><li><a href="/valencia?bbox=-0.3499,39.4554,-0.3442,39.4581" data-bbox="-0.3499,39.4554,-0.3442,39.4581">Penya-roja</a></li><li><a href="/valencia?bbox=-0.3786,39.4578,-0.3648,39.4656" data-bbox="-0.3786,39.4578,-0.3648,39.4656">Russafa</a></li><li><a href="/valencia?bbox=-0.3802,39.4690,-0.3741,39.4735" data-bbox="-0.3802,39.4690,-0.3741,39.4735">Sant Francesc</a></li><li><a href="/valencia?bbox=-0.3730,39.4808,-0.3691,39.4848" data-bbox="-0.3730,39.4808,-0.3691,39.4848">Trinitat</a></li></ul></details><a class="whoodlink" href="/valencia/n">Valencia, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://opendata.vlci.valencia.es/" target="_blank" rel="noopener">Data: Ajuntament de València, València Open Data (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)</a>. The posted sign always wins.</p>
 </div>
 
@@ -1225,7 +1225,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script src="/lib/city-configs.js?v=086fd042"></script>
 <script src="/lib/city.js?v=e8d375cb"></script>
 <script src="/lib/i18n-es.js?v=6ca40a18"></script>
-<script>window.CURB_ES&&CURB_ES.startI18n([["Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet.","La ORA de Valencia pinta sus aceras por colores. En la zona azul todos pagan en el parquímetro, 2 horas como máximo, de lunes a sábado de 9 a 14 h y de 16 a 20 h; fuera de ese horario y en los festivos es gratis. La zona verde es solo para residentes, a todas horas. La zona naranja, de pago para el resto en su horario y solo para residentes el resto del tiempo, todavía no está en este mapa."],[" Tap where you parked for the rules."," Toca el tramo donde aparcaste para ver sus reglas."],["You're on Valencia's map.","Estás en el mapa de Valencia."],["Valencia neighborhoods","Barrios de Valencia"],[" Built on the City's open data."," Hecho con los datos abiertos del Ayuntamiento."],["Zona Verde: residents only, at every hour of every day.","Zona Verde: solo residentes, a todas horas, todos los días."],["The curbs come from the colour of the ORA's road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA's bays are most of its marked parking. The orange zone, motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free.","Las aceras salen del color de las marcas viales de la ORA (València Open Data), cada trazo en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra el color de la ORA donde sus plazas son la mayor parte de las pintadas. La zona naranja y las plazas de motos, carga y descarga y movilidad reducida no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis."],["Pay at the meter or in a parking app with your plate · 2 hours at most","Paga en el parquímetro o con una app de aparcamiento con tu matrícula · 2 horas como máximo"],["The sign and the meter win.","La señal y el parquímetro mandan."],["Blue zone sides are paid, not closed: they have no alerts. Green zone sides are residents only at every hour.","Las aceras de zona azul son de pago, no se cierran: no tienen alertas. Las de zona verde son solo para residentes a todas horas."],["the ORA's blue and green zone curbs","la zona azul y la zona verde de la ORA"],["Data: Ajuntament de València, València Open Data (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)","Datos: Ajuntament de València, València Open Data (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)"],["Zona Azul (visitors)","Zona Azul (visitantes)"]],'es-ES');</script>
+<script>window.CURB_ES&&CURB_ES.startI18n([["Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The orange zone is paid for visitors in its hours, 2 hours at most, and for residents only the rest of the time. The green zone is for residents only, at every hour.","La ORA de Valencia pinta sus aceras por colores. En la zona azul todos pagan en el parquímetro, 2 horas como máximo, de lunes a sábado de 9 a 14 h y de 16 a 20 h; fuera de ese horario y en los festivos es gratis. La zona naranja es de pago para los visitantes en su horario, 2 horas como máximo, y solo para residentes el resto del tiempo. La zona verde es solo para residentes, a todas horas."],[" Tap where you parked for the rules."," Toca el tramo donde aparcaste para ver sus reglas."],["You're on Valencia's map.","Estás en el mapa de Valencia."],["Valencia neighborhoods","Barrios de Valencia"],[" Built on the City's open data."," Hecho con los datos abiertos del Ayuntamiento."],["Zona Verde: residents only, at every hour of every day.","Zona Verde: solo residentes, a todas horas, todos los días."],["The curbs come from the colour of the ORA's road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA's bays are most of its marked parking. Motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free.","Las aceras salen del color de las marcas viales de la ORA (València Open Data), cada trazo en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra el color de la ORA donde sus plazas son la mayor parte de las pintadas. Las plazas de motos, carga y descarga y movilidad reducida no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis."],["Pay at the meter or in a parking app with your plate · 2 hours at most","Paga en el parquímetro o con una app de aparcamiento con tu matrícula · 2 horas como máximo"],["The sign and the meter win.","La señal y el parquímetro mandan."],["Zona Naranja: outside these hours, nights, Sundays and holidays included, only residents with the ORA's card may park.","Zona Naranja: fuera de este horario, noches, domingos y festivos incluidos, solo pueden aparcar los residentes con la tarjeta de la ORA."],["Blue zone sides are paid, not closed: they have no alerts. An orange zone side's alerts warn before its residents-only hours begin. Green zone sides are residents only at every hour.","Las aceras de zona azul son de pago, no se cierran: no tienen alertas. Las alertas de una acera de zona naranja te avisan antes de que empiecen sus horas solo para residentes. Las de zona verde son solo para residentes a todas horas."],["the ORA's blue, orange and green zone curbs","la zona azul, la naranja y la verde de la ORA"],["Data: Ajuntament de València, València Open Data (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)","Datos: Ajuntament de València, València Open Data (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)"],["Zona Azul (visitors)","Zona Azul (visitantes)"],["Zona Naranja (visitors)","Zona Naranja (visitantes)"],["Permit holders only until","Solo residentes hasta"],["Permit only","Residentes"]],'es-ES');</script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -1613,7 +1613,7 @@ function statusFor(ns){
 function relPhrase(ns,ban){
   if(!ns)return {txt:'see posted sign',short:'see posted sign',rel:'',cls:'green'};
   const now=new Date();
-  if(now>=ns.start&&now<ns.end){const t=(ban?'No parking now':'Sweeping now')+' · until '+fmtHour(ns.toH);return {txt:t,short:t,rel:'now',cls:'red'};}
+  if(now>=ns.start&&now<ns.end){const t=(ban?(ban===true?'No parking':ban)+' now':'Sweeping now')+' · until '+fmtHour(ns.toH);return {txt:t,short:t,rel:'now',cls:'red'};}
   const hrs=(ns.start-now)/36e5;
   // Words from lib/sweep-core.js (sweepWords): SF calendar days, never hours/24, and a sweep starting before
   // 6 AM reads by its night, "Mon night 10/5 → Tue 12 to 2 AM · tonight" (day sweeps: "Tue 10/6, 9AM to 11AM")
@@ -1647,6 +1647,7 @@ const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;
 // Buenos Aires (city.json `kinds`, lib/city.js): a side the City says is free all day, or never allowed (no stopping either),
 // is one row carrying its kind, with no next time. Its own color and words (owner pick 2026-12-13, look A): green free, gray
 // never, ink no stopping. San Francisco's and the other cities' rows never carry a kind.
+const isPermitRow=r=>!!r&&(Number(r.flags)&256)!==0, banWord=r=>isPermitRow(r)?'Permit holders only':'No parking';
 const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;
 const KIND={free:{rank:2,head:'All day',kicker:'Free parking',v:'Free all day',badge:'FREE',fact:'Free',cls:'ok'},
   never:{rank:1,head:'Any time',kicker:'No parking',v:'No parking, any time',badge:'NO PARKING',fact:'Never',cls:'never'},
@@ -1692,6 +1693,37 @@ function paidCard(row,pn){
 // the other side's badge: its next paid window on a 24 h clock ("8 TO 20"; Mar del Plata's summer "8 TO 23")
 const h24=h=>Math.floor(h)+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'');
 function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}
+// a side paid in set hours and for permit holders only outside them (scripts/cities/city-page.mjs MIX_JS)
+function markMix(rows){
+  const by={};
+  for(const r of rows)if(!r.kind){const k=r.cnn+'|'+sideKeyOf(r);(by[k]=by[k]||[]).push(r);}
+  for(const k in by){const s=by[k],paid=s.filter(r=>r.flags&128);
+    if(paid.length&&s.some(r=>(r.flags&256)&&!(r.flags&128)))s.forEach(r=>{r.kindRules=paid;r.mix=s;});}
+  return rows;
+}
+if(window.PLACE){const ro=PLACE.rowsOf,ri=PLACE.rowsIn,ov=PLACE.overview;
+  PLACE.rowsOf=b=>markMix(ro(b));PLACE.rowsIn=(...a)=>markMix(ri(...a));PLACE.overview=bs=>{const o=ov(bs);o.forEach(x=>markMix(x.rules));return o;};}
+function mixNow(rows,now=new Date()){
+  const r0=rows&&rows[0],pn=r0&&r0.mix&&paidNext(r0); if(!pn)return null;
+  const on=now>=pn.start&&now<pn.end,res=rows.filter(r=>!(r.flags&128));
+  // the residents' window that ends first after t (the one on at t, else the next), and its row
+  const next=t=>{let w=null,row=null;for(const r of res){const n=nextSweep(r,t);if(n&&(!w||+n.start<+w.start)){w=n;row=r;}}return w&&{w,row};};
+  const c0=on?null:next(now),cur=c0&&+c0.w.start<=+now?c0:null;
+  let until=cur&&cur.w;
+  for(let i=0;until&&i<40;i++){const x=next(until.end);if(!x||+x.w.start>+until.end)break;until=x.w;}
+  const a=next(on?pn.end:until?until.end:now);
+  return {on,pn,cur,until,arm:a&&a.w,armRow:a?a.row:res[0]};
+}
+// outside its paid hours: "Permit holders only until Mon 9AM" in its residents' hours, to when they end (the verdict says it in
+// two lines); else "Park until Sat 7PM", when they begin (the other side's row, the hover card)
+const mixEnd=m=>sweepWords({...m.until,fromH:m.until.toH,start:m.until.end},new Date()).head;
+const mixUntil=m=>m.cur?'Permit holders only until '+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
+const mixRes=rows=>{const m=mixNow(rows);return !!(m&&m.cur);};
+// its color in the citywide view, from any of its rows: paid in its hours, red in the residents', else by the residents' hours
+// ahead, as any side's (worked out once a minute a side)
+function mixStatus(r){const P=r.kindRules,t=Math.floor(Date.now()/6e4);
+  if(P._t!==t){const m=mixNow(r.mix);P._t=t;P._st=!m?statusFor(null):m.on?{rank:KIND.paid.rank,color:kindColor('paid')}:m.cur?{rank:5,color:getCSS('--red')}:statusFor(m.arm);}
+  return P._st;}
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
 function offsetLine(latlngs, meters, sign){
@@ -1799,7 +1831,7 @@ function overviewStyle(b,ow){
   // the day chip: weekday rows of that day, plus a holiday schedule whose next sweep falls on it this week (sweepsOnDay)
   if(dayFilter!=null){rules=rules.filter(r=>sweepsOnDay(r,dayFilter));if(!rules.length)return null;}
   let rank=0,color=getCSS('--gray');
-  rules.forEach(r=>{const st=r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:statusFor(nextSweep(r));if(st.rank>rank){rank=st.rank;color=st.color;}});
+  rules.forEach(r=>{const st=r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:r.mix?mixStatus(r):statusFor(nextSweep(r));if(st.rank>rank){rank=st.rank;color=st.color;}});
   const cls=rank>=5?'red':rank>=4?'amber':rank>=2?'green':'gray';
   if(cls!=='gray'&&!statusOn[cls])return null;  // gray always shows; colored statuses respect the legend
   return {color,weight:ow,opacity:.8};
@@ -2044,6 +2076,7 @@ async function fillRange(cnn){
 // order used to win, so a Tue+Fri side could say "Park until Fri" (and arm Fri) when Tue came first.
 const sideKeyOf=r=>r.blockside||r.cnnrightleft||'C';
 function sideNext(rows){
+  const mx=mixNow(rows); if(mx)return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}:mx.cur?{best:{...mx.cur.w,end:mx.until.end},bestRow:mx.cur.row,rank:5,color:getCSS('--red')}:{best:mx.arm,bestRow:mx.armRow,...statusFor(mx.arm)};
   const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};
   let best=null,bestRow=rows.find(r=>!isHolidayRow(r))||rows[0],rank=0,color=getCSS('--gray');
   rows.forEach(r=>{const ns=nextSweep(r);const st=statusFor(ns); if(st.rank>rank||(st.rank===rank&&ns&&best&&+ns.start<+best.start)){rank=st.rank;color=st.color;best=ns;bestRow=r}});
@@ -2162,20 +2195,23 @@ function verdictClass(ns){
   return hrs<3?'now':hrs<24?'soon':'ok';
 }
 function previewHtml(group, side){
+  {const mx=mixNow(side.rows);if(mx)return `<div class="tip-head">${mx.on?KIND.paid.v:mixUntil(mx)}</div>
+    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
+    <div class="tip-side">${side.blockside||'Curbside'}</div>`;}
   if(side.kind)return `<div class="tip-head">${KIND[side.kind].v}</div>
     <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
     <div class="tip-side">${side.blockside||'Curbside'}</div>`;
   const ns=side.ns, now=new Date(), so=seasonFor(side.rows,ns);
   const r=side.row||side.rows[0];  // the rule that produced ns — rows[0] can be a different weekday
-  const ban=isBanRow(r);
-  const head=so?so.kicker+' '+so.month:!ns?'Posted sign':(now>=ns.start&&now<ns.end)?(ban?'No parking until '+fmtHour(ns.toH):'Sweeping now'):sweepWords(ns,now).head;
+  const ban=isBanRow(r)&&banWord(r);
+  const head=so?so.kicker+' '+so.month:!ns?'Posted sign':(now>=ns.start&&now<ns.end)?(ban?(ban===true?'No parking':ban)+' until '+fmtHour(ns.toH):'Sweeping now'):sweepWords(ns,now).head;
   const rp=relPhrase(ns,ban);
   const day=dayTag(r);
   const rpp=nearestRpp(side.mid);
   const e=enfFor(group.cnn, normDay(r.weekday));
   return `<div class="tip-head${so?' sn':''}">${head}</div>
     <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
-    <div class="tip-side">${side.blockside||'Curbside'} · ${ban?'no parking':'sweeps'} ${day} ${fmtHour(r.fromhour)} to ${fmtHour(r.tohour)}</div>
+    <div class="tip-side">${side.blockside||'Curbside'} · ${ban?(ban===true?'no parking':ban.toLowerCase()):'sweeps'} ${day} ${fmtHour(r.fromhour)} to ${fmtHour(r.tohour)}</div>
     <div class="tip-next ${rp.cls}">${so?so.next:rp.txt}</div>
     ${e?`<div class="tip-enf">${ICONS.target} Ticketed ~${fmtMin(e.avg)} · earliest ${fmtMin(e.lo)}</div>`:''}
     ${rpp?`<div class="tip-rpp">Permit Zone ${rpp.area}${rpp.hrlimit?' · '+rpp.hrlimit+'hr limit':''} · holders exempt</div>`:''}
@@ -2196,6 +2232,7 @@ const ICONS={
 // (the earliest after this window across the side's rules): drivers re-park right behind the sweeper and want
 // the reminder then. The buttons used to vanish for the whole window. The verdict still says "Sweeping now".
 function armFor(side, now){
+  const mx=mixNow(side.rows,now); if(mx)return {armNs:mx.arm,armRow:mx.armRow,sweepingNow:false};
   const ns=side.ns, sweepingNow=!!ns&&now>=ns.start&&now<ns.end;
   let armNs=ns, armRow=side.row||(side.rows&&side.rows[0]);
   if(sweepingNow){armNs=null;(side.rows||[armRow]).forEach(r=>{const n=nextSweep(r,ns.end);if(n&&(!armNs||+n.start<+armNs.start)){armNs=n;armRow=r;}});}
@@ -2213,7 +2250,7 @@ function alertSpotFor(group, side, armNs, armRow){
   // earliest next sweep across them each tick (the "forever-watch"). `rule` = the row that produced
   // `ns`, kept for back-compat; cnn+sideKey identify this curb (also the saved-alert key).
   const ruleOf=r=>({weekday:r.weekday,fromhour:r.fromhour,tohour:r.tohour,
-    week1:r.week1,week2:r.week2,week3:r.week3,week4:r.week4,week5:r.week5,holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&61?{flags:r.flags&61}:{})});
+    week1:r.week1,week2:r.week2,week3:r.week3,week4:r.week4,week5:r.week5,holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&317?{flags:r.flags&317}:{})});
   const r0=armRow;
   // the block's avg ticket time flavors the copy
   const _et=enfFor(group.cnn, r0&&normDay(r0.weekday));
@@ -2227,7 +2264,7 @@ function alertSpotFor(group, side, armNs, armRow){
     nextSweepISO: armNs.start.toISOString(), leadMinutes: 30, multi: 1, ...(CITY!=='sf'?{city:CITY}:{}),
     level: getAlertLevel(), voice: getAlertVoice(), ...(['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{}),
     ...(_et?{tip:fmtMin(_et.avg)}:{}),
-    ...(r0?{rule:ruleOf(r0), rules:(side.rows||[r0]).map(ruleOf), cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),
+    ...(r0?{rule:ruleOf(r0), rules:(side.rows||[r0]).filter(r=>!r.mix||!(r.flags&128)).map(ruleOf), cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),
     ...(!a.night&&+a.eve>Date.now()+6e5&&+a.eve<+armNs.start?{eveningISO:a.eve.toISOString()}:{}),
     ...(!a.night&&a.morn&&+a.morn>Date.now()+6e5?{morningISO:a.morn.toISOString()}:{})
   };
@@ -2254,22 +2291,26 @@ function openSheet(group, activeKey){
   let vClass=verdictClass(ns),kicker='Park until',head='';
   const _ban=isBanRow(active.row);  // the next restriction is a no parking rule, not a sweep (flag 32)
   if(!ns){kicker='Schedule';head='Posted sign';}
-  else if(now>=ns.start&&now<ns.end){if(_ban){kicker='No parking';head='Until '+fmtHour(ns.toH);}else{kicker='Restricted';head='Sweeping now';}}
+  else if(now>=ns.start&&now<ns.end){if(_ban){kicker=banWord(active.row);head='Until '+fmtHour(ns.toH);}else{kicker='Restricted';head='Sweeping now';}}
   else{head=sweepWords(ns,now).head;}  // "Tue 9AM", or "Mon night" for a sweep starting before 6 AM
   // past its season's break: "No sweeping until" / "April" / "next Mon 4/5" (while the City extends it: "Sweeping extended to" / "Dec 17")
   const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
   if(_kind==='paid'){const pn=paidNext(active.rows[0]);
     if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
+  // a side paid, then for permit holders only (mixNow): in its residents' hours, theirs until they end; a free hour reads as
+  // any side's before its next rule, "Park until" the residents' hours
+  const _mix=!!(active.rows[0]&&active.rows[0].mix);
+  if(_mix&&!_kind){const m=mixNow(active.rows,now);if(m&&m.cur){kicker='Permit holders only until';head=mixEnd(m);vClass='now';}}
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
   const sidesHtml=others.map(s=>{
-    const k=s.kind||sideKind(s.rows);
+    const k=s.kind||sideKind(s.rows)||(s.rows[0]&&s.rows[0].mix?'paid':null), mo=k==='paid'&&!s.kind&&s.rows[0].mix&&mixNow(s.rows);
     if(k)return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
       <div class="badge"><div class="d">${k==='paid'?paidBadge(s.rows[0]):'24 H'}</div><div class="t"></div><div class="sc">${KIND[k].badge}</div></div>
-      <div class="smeta"><div class="nm">${s.blockside||'Curbside'}</div><div class="nx ${k==='free'?'green':''}">${KIND[k].v}</div></div></div>`;
-    const r=s.row||s.rows[0]; const ban=isBanRow(r); const rp=relPhrase(s.ns,ban), so=seasonFor(s.rows,s.ns);
+      <div class="smeta"><div class="nm">${s.blockside||'Curbside'}</div><div class="nx ${k==='free'?'green':mo&&mo.cur?'red':''}">${mo?mixUntil(mo):KIND[k].v}</div></div></div>`;
+    const r=s.row||s.rows[0]; const ban=isBanRow(r)&&banWord(r); const rp=relPhrase(s.ns,ban), so=seasonFor(s.rows,s.ns);
     const weeks=[r.week1,r.week2,r.week3,r.week4,r.week5].map(x=>String(x)==="1");
     const allW=weeks.every(Boolean);
     const wkHtml=weeks.map((on,i)=>`<span class="wk ${on?'on':'off'}">${i+1}</span>`).join('');
@@ -2278,7 +2319,7 @@ function openSheet(group, activeKey){
     const e=enfFor(group.cnn, normDay(r.weekday));
     const sw=swpFor(group.cnn, normDay(r.weekday));
     return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
-      <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">${ban?'NO PARKING':'STREET CLEANING'}</div></div>
+      <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">${ban?(ban===true||!isPermitRow(r)?'NO PARKING':'PERMIT HOLDERS'):'STREET CLEANING'}</div></div>
       <div class="smeta">
         <div class="nm">${s.blockside||'Curbside'}${hol?' · holiday schedule':allW?' · every week':''}</div>
         <div class="nx ${rp.cls}${so?' sn':''}">${so?so.line:rp.short||rp.txt}</div>
@@ -2326,14 +2367,14 @@ function openSheet(group, activeKey){
   const _banSeason=_ban&&_ar.months&&window.PLACE?PLACE.seasonText(_ar.months):null;
   // a ban on all seven days: "every night" (Chicago 3 to 7 AM), "every day" when it starts in the day (Mar del Plata 7 AM to midnight)
   const _banRows=active.rows.filter(r=>isBanRow(r)&&!r.dates);
-  const _banWords=!_ban?'':'no parking'+(!_ar.dates&&new Set(_banRows.map(r=>normDay(r.weekday))).size===7?(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night'):'')+(_banSeason?', '+_banSeason:'');
-  const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · '+_season.sched:_arp.rel?' · '+_arp.rel:''}</div>`:'';
+  const _banWords=!_ban?'':banWord(_ar).toLowerCase()+(!_ar.dates&&new Set(_banRows.map(r=>normDay(r.weekday))).size===7?(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night'):'')+(_banSeason?', '+_banSeason:'');
+  const aSched=ns&&!_mix?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · '+_season.sched:_arp.rel?' · '+_arp.rel:''}</div>`:'';
   // The "park after the sweeper passes" rule — most useful when a sweep is active now or imminent (within 24h).
   const _soon=ns&&((now>=ns.start&&now<ns.end)||(ns.start-now)<864e5);
   // City holiday heads-up (lib/sweep-core.js holidayNote): regular sweeps stop on every holiday, and a side with a
   // posted holiday schedule is swept at those hours on the minor ones. A holiday before this side's next sweep says
   // "No street sweeping" only when nothing sweeps it that day, else "Holiday schedule" ("Regular sweeps off" once over).
-  const _hol=typeof holidayNote==='function'?holidayNote(active.rows||[],ns):null;
+  const _hol=typeof holidayNote==='function'&&!_mix?holidayNote(active.rows||[],ns):null;
   const _WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const _holS=_hol&&_hol.schedule, _holSched=_holS&&!(ns&&+_holS.start===+ns.start)?_holS:null;  // not already the line above
   // a night sweep names its night like every other line: "Sun night 10/11 → Mon 12 to 2 AM"
@@ -2354,8 +2395,8 @@ function openSheet(group, activeKey){
   const _holRow=_hr&&!(ns&&ns.holiday)&&!_holSched&&!_holNone?`<div class="holrow">${holSign(_hr)}<span>on city holidays, when regular sweeps stop</span></div>`:'';
 
   const _facts=[], _sweeping=!!ns&&now>=ns.start&&now<ns.end;
-  if(ns){
-    _facts.push([_ban?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
+  if(ns&&!_mix){
+    _facts.push([_ban?(isPermitRow(active.row)?'Permit only':'No parking'):'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
     if(_sweeping){const m=Math.max(1,Math.round((ns.end-now)/6e4));_facts.push(['Ends in',m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':''),'red']);}
     else if(_season)_facts.push([_season.fact,_season.short,_arp.cls]);
     else if(_arp.rel)_facts.push([/^in /.test(_arp.rel)?'In':'When',_arp.rel.replace(/^in /,''),_arp.cls]);
@@ -2364,15 +2405,15 @@ function openSheet(group, activeKey){
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   // the paid card's lines when the side's rules carry a rate (paidCard), else city.json paidFacts when the hours change with the
   // season (Mar del Plata), else the side's own rules
-  const _pcard=_kind==='paid'?paidCard(active.rows[0],paidNext(active.rows[0])):'';
+  const _pcard=_kind==='paid'||_mix?paidCard(active.rows[0],paidNext(active.rows[0])):'';
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
   else if(_kind==='paid'){if(!_pcard)_facts.push(...((_cfg&&_cfg.paidFacts)||paidHours(active.rows[0])).map(([l,v])=>[l,v,'']));}
   else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);
-  const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
+  const _other=others.filter(o=>o.ns&&!o.kind&&!mixRes(o.rows)).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
-  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
+  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)||(mixRes(o.rows)?'mix':null)).find(Boolean);
   if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
-  else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',KIND[_otherKind].fact,_otherKind==='free'?'green':'']);
+  else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',_otherKind==='mix'?'Permit only':KIND[_otherKind].fact,_otherKind==='free'?'green':_otherKind==='mix'?'red':'']);
   const factsHtml=_pcard+(_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'')
     +(_kind==='paid'&&_cfg&&_cfg.paidNote?`<div class="asched">${_cfg.paidNote}</div>`:'');   // city.json paidNote: when it's free, how to pay
   const calPref=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
@@ -2392,7 +2433,7 @@ function openSheet(group, activeKey){
     ${_holNote}
     <div id="hillStripSlot">${hillStrip(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     ${factsHtml}
-    <div class="afterpass">${_kind==='paid'?`The sign and the meter win.`:`Zona Verde: residents only, at every hour of every day.`}</div>
+    <div class="afterpass">${_mix?`${_kind==='paid'?`The sign and the meter win. `:''}Zona Naranja: outside these hours, nights, Sundays and holidays included, only residents with the ORA's card may park.`:_kind==='paid'?`The sign and the meter win.`:`Zona Verde: residents only, at every hour of every day.`}</div>
     ${canRemind?'<hr class="shdiv">':''}
     <div class="actions">
       ${canRemind?`<button class="btn ${alertOn?'on':''}" id="alertBtn">${alertOn?'✓ Alerts on':ICONS.bell+' Sweep alerts'}</button>`:''}
@@ -2412,7 +2453,7 @@ function openSheet(group, activeKey){
     <div id="hillSlot">${hillCard(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     <div id="tixSec" data-cnn="${group.cnn}" data-lr="${(_ar&&_ar.cnnrightleft)||''}">${tixSection(group.cnn,_ar&&_ar.cnnrightleft,!!ae)}</div>${enfHtml}
     ${rtHtml}
-    ${ns||others.length?'<h2 class="secl">Schedule</h2>':''}
+    ${(ns&&!_mix)||others.length?'<h2 class="secl">Schedule</h2>':''}
     ${aSched}
     ${_holRow}
     ${sidesBlock}
@@ -2437,7 +2478,7 @@ function openSheet(group, activeKey){
     </details>`:''}
     <details class="noted">
       <summary>The <b>posted sign</b> wins. Temporary signs &amp; holidays override. <b class="dn">Data notes ▸</b></summary>
-      <p>The curbs come from the colour of the ORA's road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA's bays are most of its marked parking. The orange zone, motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free. Blue zone sides are paid, not closed: they have no alerts. Green zone sides are residents only at every hour.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
+      <p>The curbs come from the colour of the ORA's road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA's bays are most of its marked parking. Motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free. Blue zone sides are paid, not closed: they have no alerts. An orange zone side's alerts warn before its residents-only hours begin. Green zone sides are residents only at every hour.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
     </details>
     <div class="signfix"><a href="${_report}" target="_blank" rel="noopener" id="signfixLink">Doesn't match the posted sign? <b>Report a fix →</b></a></div>`;
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then
@@ -3597,7 +3638,7 @@ async function drawCar(){
     CAR.marker=L.marker(mid.at,{keyboard:true,title:'Where you parked: '+(geom.corridor||'this block'),zIndexOffset:500,icon:carIcon()})
       .on('click',()=>{userPicked();showEveryCurb();openCurb(c.cnn,s.key);}).addTo(map);
     syncCarPick();
-    Object.assign(CARINFO,{rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday),lr:s.lr,cnn:String(c.cnn),key:s.key}); updateCarPill();
+    Object.assign(CARINFO,{rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday&&!r.mix),lr:s.lr,cnn:String(c.cnn),key:s.key}); updateCarPill();
   }catch(_){if(CAR.on===id)CAR.on='';}  // the next refresh tries again
 }
 // Option B (owner, 2026-11-09): the car's status under the search, from anywhere on the map: when to move it and how long
@@ -3609,7 +3650,7 @@ function updateCarPill(){
   let ns=null,nr=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start)){ns=n;nr=r;}});
   if(!on||!ns){pill.hidden=true;return;}
   const sw=now>=ns.start&&now<ns.end, rp=relPhrase(ns), own=!CAR.link, by=sweepWords(ns,now).head, so=seasonFor(CARINFO.rows,ns);
-  const h=hillFor(CARINFO.cnn,CARINFO.lr), nowW=isBanRow(nr)?'No parking now':'Sweeping now';
+  const h=hillFor(CARINFO.cnn,CARINFO.lr), nowW=isBanRow(nr)?banWord(nr)+' now':'Sweeping now';
   pill.setAttribute('aria-label',(own?'Your car':'The car')+': '+(sw?nowW.toLowerCase():so?so.kicker.toLowerCase()+' '+so.month+', '+so.next:'move by '+by+', '+rp.rel)+(h?'. '+h.strip.replace(/\u00a0/g,' '):'')+'. Open its side');
   pill.innerHTML=`<span class="cp-main">${carTop(0,carStyle())}<span class="cp-k">${own?'Your car':'The car'}</span><span class="cp-t${so?' sn':''}">${sw?nowW:so?so.kicker+' '+so.month:'Move by '+by}</span><span class="cp-c ${rp.cls}">${sw?'now':so?so.next:rp.rel.replace(/^in /,'')}</span></span>`
     +(h?`<span class="cp-hill">${hillPic(h)}<span>${h.strip}</span></span>`:'');
@@ -3875,9 +3916,9 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"norfolk","name":"Norfolk","region":"Virginia","path":"/norfolk","center":[36.8802,-76.2884],"bounds":[[36.8209,-76.3294],[36.9692,-76.1771]]},
 {"id":"culver-city","name":"Culver City","region":"California","path":"/culver-city","center":[34.0079,-118.4061],"bounds":[[33.9752,-118.4474],[34.0337,-118.3715]],"area":[[34.0119,-118.3732],[34.0115,-118.3796],[34.0126,-118.3852],[34.0097,-118.3873],[34.0017,-118.391],[34.0004,-118.3827],[33.9963,-118.384],[33.9965,-118.3851],[33.9935,-118.3861],[33.9922,-118.3836],[33.989,-118.3879],[33.9891,-118.3825],[33.9909,-118.3825],[33.9923,-118.379],[33.9888,-118.379],[33.9784,-118.3848],[33.9785,-118.3855],[33.9769,-118.3866],[33.9821,-118.3977],[33.9832,-118.3985],[33.9839,-118.3949],[33.9881,-118.3988],[33.9865,-118.4013],[33.9895,-118.4061],[33.9905,-118.4052],[33.9921,-118.4079],[33.993,-118.4059],[33.9947,-118.4051],[33.9958,-118.4028],[33.9991,-118.401],[33.9999,-118.4016],[34.0014,-118.4008],[34.0016,-118.3998],[34.0035,-118.4028],[33.9992,-118.4059],[34.0012,-118.4091],[34.0005,-118.4096],[34.0037,-118.4144],[34.0005,-118.4162],[33.9976,-118.4197],[33.9964,-118.4312],[33.9903,-118.4303],[33.9899,-118.4298],[33.9893,-118.4309],[33.9915,-118.4325],[33.9953,-118.4371],[33.9906,-118.447],[33.9933,-118.4484],[33.9943,-118.4447],[33.9954,-118.4434],[33.9936,-118.4425],[33.9997,-118.4304],[34.0001,-118.4307],[34.0013,-118.4284],[33.9981,-118.4259],[33.9987,-118.4203],[34.0007,-118.4182],[34.0044,-118.4211],[34.0066,-118.4174],[34.0091,-118.4194],[34.0088,-118.4201],[34.0104,-118.4214],[34.0186,-118.407],[34.0169,-118.4056],[34.02,-118.4004],[34.0211,-118.4013],[34.0215,-118.4006],[34.0209,-118.4002],[34.0213,-118.3995],[34.0208,-118.3991],[34.0218,-118.3975],[34.0229,-118.3984],[34.0294,-118.3872],[34.0289,-118.3864],[34.0302,-118.3842],[34.0324,-118.3759],[34.0351,-118.3696],[34.0299,-118.3719],[34.0304,-118.3736],[34.0286,-118.3762],[34.0262,-118.3771],[34.0259,-118.3765],[34.0239,-118.3769],[34.0214,-118.3779],[34.0208,-118.3814],[34.018,-118.378],[34.0183,-118.3728],[34.0151,-118.3742],[34.0119,-118.3732]]},
 {"id":"rennes","name":"Rennes","region":"France","path":"/rennes","center":[48.1113,-1.68],"bounds":[[48.092312,-1.707692],[48.131228,-1.655712]]},
+{"id":"valencia","name":"Valencia","region":"Spain","path":"/valencia","center":[39.4669,-0.3748],"bounds":[[39.450501,-0.401147],[39.490258,-0.334103]]},
 {"id":"sacramento","name":"Sacramento","region":"California","path":"/sacramento","center":[38.5785,-121.4688],"bounds":[[38.438,-121.5608],[38.6856,-121.3629]]},
 {"id":"lodi","name":"Lodi","region":"New Jersey","path":"/lodi","center":[40.8779,-74.0834],"bounds":[[40.8584,-74.1026],[40.8974,-74.0641]]},
-{"id":"valencia","name":"Valencia","region":"Spain","path":"/valencia","center":[39.4669,-0.3748],"bounds":[[39.450501,-0.401147],[39.490258,-0.334103]]},
 {"id":"hoboken","name":"Hoboken","region":"New Jersey","path":"/hoboken","center":[40.744,-74.0305],"bounds":[[40.7304,-74.0485],[40.763,-74.0178]]},
 /* cities:end */
 ];
@@ -4199,7 +4240,7 @@ function nearestSeg(lat,lng,cnnHint){
 }
 map.on('click',e=>{ userPicked(); placeYou(e.latlng.lat,e.latlng.lng,ovMode);});
 const ovSide=o=>{ const by={}; let side=null; (o.rules||[]).forEach(r=>{(by[sideKeyOf(r)]=by[sideKeyOf(r)]||[]).push(r);});
-  for(const k in by){ const {best,bestRow}=sideNext(by[k]); if(best&&(!side||+best.start<+side.ns.start))side={key:k,blockside:by[k][0].blockside,rows:by[k],row:bestRow,ns:best,mid:o.a}; }
+  for(const k in by){ const {best,bestRow}=sideNext(by[k]); if(best&&!by[k][0].mix&&(!side||+best.start<+side.ns.start))side={key:k,blockside:by[k][0].blockside,rows:by[k],row:bestRow,ns:best,mid:o.a}; }
   return side; };
 if(CAN_HOVER){
   let ovTip=null, ovOn=null, ovT=0;
@@ -4290,7 +4331,7 @@ map.whenReady(()=>{drawOutlines();drawCityPins();});
 let dayChips=[];
 // Approx citywide blocks swept per weekday (distinct cnn, yhqp-riqs, 2026-06-13).
 // Refresh if the sweep dataset changes materially; kept rounded so drift doesn't matter.
-const DAY_BLOCKS=[67,472,472,472,472,472,472];  // Sun..Sat, JS getDay order
+const DAY_BLOCKS=[242,646,646,646,646,646,646];  // Sun..Sat, JS getDay order
 const FULLDAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dayHeadsUp(v){
   const n=DAY_BLOCKS[v]; if(n==null||!n)return;
@@ -4396,8 +4437,8 @@ function closeDayMenu(){const m=document.getElementById('dayMenu');if(!m||m.hidd
   const _kc=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   if(_kc&&_kc.kinds){if(leg)leg.insertAdjacentHTML('beforeend','<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span><span class="lst on" data-kind="never"><i style="background:var(--gray)"></i>Never</span><span class="lst on" data-kind="nostop"><i style="background:var(--ink)"></i>No stopping</span>');btn.hidden=true;
     // only what this city draws, once its blocks are in (Mendoza: no free side and nothing timed, so no Clear, Soon or Now)
-    if(leg&&window.PLACE)PLACE.load().then(bs=>{const has=new Set();for(const b of bs)for(const r of PLACE.rowsOf(b))has.add(r.kind||'timed');
-      const show={green:has.has('free')||has.has('timed'),amber:has.has('timed'),red:has.has('timed')};
+    if(leg&&window.PLACE)PLACE.load().then(bs=>{const has=new Set();for(const b of bs)for(const r of PLACE.rowsOf(b))has.add(r.kind||(r.mix?'mix':'timed'));
+      const show={green:has.has('free')||has.has('timed'),amber:has.has('timed'),red:has.has('timed')||has.has('mix')};
       leg.querySelectorAll('[data-st]').forEach(e=>{if(e.dataset.st in show)e.hidden=!show[e.dataset.st];});
       leg.querySelectorAll('[data-kind]').forEach(e=>{e.hidden=!has.has(e.dataset.kind);});}).catch(()=>{});}
   btn.onclick=e=>{e.stopPropagation();if(menu.hidden){menu.hidden=false;btn.setAttribute('aria-expanded','true');}else closeDayMenu();};
@@ -4496,7 +4537,7 @@ function closeInfoMenu(){
   btn.onclick=()=>{const open=menu.hidden; if(open)paintAlertsMenu(); menu.hidden=!open; btn.setAttribute('aria-expanded',open);};
   document.getElementById('imGuide').onclick=()=>{closeInfoMenu();showWelcome();};
   document.getElementById('imShare').onclick=async()=>{closeInfoMenu();
-    const data={title:'CURB',text:"Valencia parking rules, block by block: the ORA's blue and green zone curbs.",url:"https://curb.guide/valencia"};
+    const data={title:'CURB',text:"Valencia parking rules, block by block: the ORA's blue, orange and green zone curbs.",url:"https://curb.guide/valencia"};
     try{ if(navigator.share)await navigator.share(data); else {await navigator.clipboard.writeText(data.url);toast('Link copied. Text it to a friend.');} track('app_shared'); }catch(_){}
   };
   document.addEventListener('click',e=>{ if(!menu.hidden&&!e.target.closest('.infowrap'))closeInfoMenu(); });
@@ -4709,7 +4750,7 @@ function renderSug(showEmpty){
   s.innerHTML=sugItems.length?sugItems.map((it,i)=>
     `<button class="sugi${i===sugIdx?' sel':''}" role="option" aria-selected="${i===sugIdx}" data-i="${i}">
       <i class="k ${it.kind==='addr'?'addr':'st'}"></i><span>${it.t}</span></button>`).join('')
-    :`<div class="sugi none">No matching Valencia street. Try an address like “Carrer de Fèlix Pizcueta”.</div>`;
+    :`<div class="sugi none">No matching Valencia street. Try an address like “Carrer de Sant Vicent Màrtir”.</div>`;
   s.hidden=false;
   document.getElementById('q').setAttribute('aria-expanded','true');
   s.querySelectorAll('button.sugi').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>pickSug(+b.dataset.i);});
