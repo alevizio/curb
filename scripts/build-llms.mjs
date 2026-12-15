@@ -23,6 +23,10 @@ export function cities() {
 }
 
 const fineWords = (c) => [c.fine ? `${c.fine} ticket` : '',c.tow === 'yes' ? 'tow' : c.tow === 'sometimes' ? 'tow on some streets' : ''].filter(Boolean).join(', ');
+// A city's fine as its rules page answers "What does a ticket cost?" (scripts/cities/city-pages.mjs aboutPage): a city of kinds
+// of curb (city.json kinds) lists its fines and charges in fineNote; any other city gives its amount (fine), with fineNote's
+// detail after it. Until 2026-12-15 only `fine` was read, so Barcelona, Brussels and Rennes read "Fine: not published".
+const fineOf = (c) => (c.kinds && c.fineNote ? c.fineNote : [c.fine, c.fineNote].filter(Boolean).join('. '));
 
 export function llms(list = cities()) {
   const n = list.length + 2;   // + San Francisco and Boston
@@ -76,14 +80,14 @@ these times block by block from about a million GPS located SFMTA citations.
 
 export function llmsFull(list = cities()) {
   const block = ({ id, c, name, region, term }) => {
-    const w = c.words || {};
+    const w = c.words || {}, fine = fineOf(c);
     const holidays = Object.entries(c.holidays || {}).sort(([a], [b]) => a.localeCompare(b));
     const src = (c.sources || []).map((s) => `- ${s.name}${s.license ? ` (license: ${s.license})` : ''}${s.page || s.url ? `: ${s.page || s.url}` : ''}`);
     return [`## ${name}, ${region}`, '',
       `Map: ${SITE}/${id}. Rules page: ${SITE}/${id}/about. JSON: ${SITE}/data/${id}/city.json`, '',
       `${cap(term)}. ${w.rule || ''}`.trim(),
       w.afterpass ? `\n${w.afterpass}` : '',
-      c.fine || c.tow ? `\nFine: ${c.fine || 'not published'}. Tow: ${c.tow || 'not stated'}.` : '',
+      fine || c.tow ? `\nFine: ${fine || 'not published'}. Tow: ${c.tow || 'not stated'}.` : '',
       holidays.length ? `\n${c.agency ? c.agency + ' holidays' : 'Holidays'} in CURB's data: ${holidays.map(([iso, h]) => `${h} (${longDay(iso)})`).join('; ')}.` : '',
       c.scheduleUrl ? `\nThe City's own page: ${c.scheduleUrl}` : '',
       src.length ? `\nSources:\n${src.join('\n')}` : '',

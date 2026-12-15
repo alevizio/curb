@@ -25,7 +25,7 @@ Parking rules. Almost every Amsterdam street is paid parking, around the clock i
 
 Loading, permit holders' and other signed bays: a car without the right to park there gets a €130 fine plus €9 costs, and can be towed.
 
-Fine: €139. Tow: sometimes.
+Fine: Parking in a permit holders' bay, a loading bay or a no parking spot: a €130 fine plus €9 administration costs; in a disabled bay €400. Not paying in a paid bay: a parking ticket (naheffingsaanslag) of €79.10 plus at least an hour's parking tax. Cars in a disabled or loading bay can be towed (€484 the first day). Tow: sometimes.
 
 Gemeente Amsterdam, Parkeren holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Easter Monday (Mon, Apr 6, 2026); King's Day (Mon, Apr 27, 2026); Liberation Day (Tue, May 5, 2026); Ascension Day (Thu, May 14, 2026); Whit Monday (Mon, May 25, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Easter Monday (Mon, Mar 29, 2027); King's Day (Tue, Apr 27, 2027); Liberation Day (Wed, May 5, 2027); Ascension Day (Thu, May 6, 2027); Whit Monday (Mon, May 17, 2027); Christmas Day (Sat, Dec 25, 2027).
 
@@ -46,7 +46,7 @@ Parking rules. Most central Austin curbs are paid, at a pay station or in the Pa
 
 No parking here includes residents' permit hours and loading, valet and accessible spaces: a car with the area's permit may stay. A no parking ticket is $50, $35 if paid early.
 
-Fine: $50. Tow: sometimes.
+Fine: Not paying at a meter is a $75 ticket, $50 if paid early. A no parking or residents' permit ticket is $50, $35 if paid early. Austin Police tow on Sixth Street from Red River to Brazos, Thursday to Sunday from 9 PM to 3 AM, and a car on a permit street without the permit may be towed. Tow: sometimes.
 
 Austin Transportation and Public Works, Parking Enterprise holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Independence Day (Sat, Jul 4, 2026); Labor Day (Mon, Sep 7, 2026); Thanksgiving Day (Thu, Nov 26, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Independence Day (Sun, Jul 4, 2027); Labor Day (Mon, Sep 6, 2027); Thanksgiving Day (Thu, Nov 25, 2027); Christmas Day (Sat, Dec 25, 2027).
 
@@ -71,7 +71,7 @@ Parking rules. Most of Barcelona's curbs are the Àrea Verda, where residents of
 
 Àrea Verda for residents only: other cars can't park in its hours.
 
-Fine: not published. Tow: sometimes.
+Fine: A ticket for staying past the time on your ticket can be cancelled at the meter for €9 the same day. One for no ticket at all, or for a residents' space, can't. Tow: sometimes.
 
 Ajuntament de Barcelona, with Barcelona de Serveis Municipals (BSM) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Epiphany / Three Kings' Day (Tue, Jan 6, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); Labour Day (Fri, May 1, 2026); Whit Monday / Pentecost Monday (Mon, May 25, 2026); Sant Joan / Midsummer solstice (Wed, Jun 24, 2026); Assumption of Mary (Sat, Aug 15, 2026); Catalan National Day (Fri, Sep 11, 2026); Mare de Déu de la Mercè (Thu, Sep 24, 2026); National Day of Spain (Mon, Oct 12, 2026); Feast of the Immaculate Conception (Tue, Dec 8, 2026); Christmas (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Epiphany / Three Kings' Day (Wed, Jan 6, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); Labour Day (Sat, May 1, 2027); Whit Monday / Pentecost Monday (Mon, May 17, 2027); Sant Joan / Midsummer solstice (Thu, Jun 24, 2027); Catalan National Day (Sat, Sep 11, 2027); La Mercè (Fri, Sep 24, 2027); National Day of Spain (Tue, Oct 12, 2027); All Saints' Day (Mon, Nov 1, 2027); Spanish Constitution Day (Mon, Dec 6, 2027); Feast of the Immaculate Conception (Wed, Dec 8, 2027); Christmas (Sat, Dec 25, 2027).
 
@@ -113,7 +113,7 @@ Parking rules. Brussels's streets are paid by zone, Monday to Saturday from 9 AM
 
 Reserved spaces (deliveries, disabled drivers, taxis, car sharing, charging) are for them alone, at any hour: a delivery zone's flat fee is €100. Residents' spaces need a residents' card: without one, €25 to €50 a half day.
 
-Fine: not published. Tow: sometimes.
+Fine: Not paying, or staying too long: a flat fee (redevance forfaitaire) of €37 in a green or blue zone and €47 in a grey zone for each 4 h 30, €42 in a red or orange zone for each 2 hours; a residents' space without a residents' card: €25 to €50. Tow: sometimes.
 
 parking.brussels and the 19 communes holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Easter Monday (Mon, Apr 6, 2026); Labour Day (Fri, May 1, 2026); Ascension Day (Thu, May 14, 2026); Whit Monday (Mon, May 25, 2026); Belgian National Day (Tue, Jul 21, 2026); Assumption Day (Sat, Aug 15, 2026); All Saints' Day (Sun, Nov 1, 2026); Armistice Day (Wed, Nov 11, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Easter Monday (Mon, Mar 29, 2027); Labour Day (Sat, May 1, 2027); Ascension Day (Thu, May 6, 2027); Whit Monday (Mon, May 17, 2027); Belgian National Day (Wed, Jul 21, 2027); Assumption Day (Sun, Aug 15, 2027); All Saints' Day (Mon, Nov 1, 2027); Armistice Day (Thu, Nov 11, 2027); Christmas Day (Sat, Dec 25, 2027).
 
@@ -135,7 +135,7 @@ Alternate parking. On streets signed for alternate parking, one side is closed f
 
 Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance's dates.
 
-Fine: $50. Tow: not stated.
+Fine: $50. A ticket rises to $95 after 30 days unpaid. Tow: not stated.
 
 The City's own page: https://www.buffalony.gov/DocumentCenter/View/8062/NFTA-BUS-ROUTES-2026-TO-2027
 
@@ -178,7 +178,7 @@ Parking rules. Most Camden streets are permit holders only in the zone's hours, 
 
 Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.
 
-Fine: £160. Tow: sometimes.
+Fine: Camden is a band A borough: parking in a permit bay without a permit is a £160 penalty charge notice (PCN), £80 if paid within 14 days; not paying or overstaying in a pay by phone bay is £110, £55 within 14 days. A car in a suspended bay can be moved or removed to the car pound. Tow: sometimes.
 
 Camden Council, Parking Services holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); Early May bank holiday (Mon, May 4, 2026); Spring bank holiday (Mon, May 25, 2026); Summer bank holiday (Mon, Aug 31, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (substitute day) (Mon, Dec 28, 2026); New Year's Day (Fri, Jan 1, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); Early May bank holiday (Mon, May 3, 2027); Spring bank holiday (Mon, May 31, 2027); Summer bank holiday (Mon, Aug 30, 2027); Christmas Day (substitute day) (Mon, Dec 27, 2027); Boxing Day (substitute day) (Tue, Dec 28, 2027).
 
@@ -222,7 +222,7 @@ Parking rules. Copenhagen's four paid zones charge every hour of every day: by d
 
 No parking or stopping in the sign's hours, or a bay kept for others: a DKK 510 parking fine, DKK 1,020 in a disabled bay.
 
-Fine: DKK 510. Tow: sometimes.
+Fine: A parking fine (parkeringsafgift) is DKK 510, DKK 1,020 in a disabled bay or in front of a driveway, DKK 2,040 for a vehicle over 3,500 kg (2026). The police, and the City after three fines for the same offence, can have a car removed. Tow: sometimes.
 
 Københavns Kommune, Parkering holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Maundy Thursday (Thu, Apr 2, 2026); Good Friday (Fri, Apr 3, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Ascension Day (Thu, May 14, 2026); Whit Sunday (Sun, May 24, 2026); Whit Monday (Mon, May 25, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Maundy Thursday (Thu, Mar 25, 2027); Good Friday (Fri, Mar 26, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Ascension Day (Thu, May 6, 2027); Whit Sunday (Sun, May 16, 2027); Whit Monday (Mon, May 17, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027).
 
@@ -262,7 +262,7 @@ Parking rules. Most Den Haag streets are paid parking in their area's hours: Mon
 
 Loading, no parking and reserved spots: a car that may not park there gets a €130 fine plus €9 costs, and can be towed.
 
-Fine: €139. Tow: sometimes.
+Fine: Parking in a loading spot, a no parking or no stopping spot or a reserved spot: a €130 fine plus €9 administration costs; in a disabled spot €400. Not paying in a paid street: a parking ticket (naheffingsaanslag) of €82 plus the hour's rate. Wrongly parked cars can be towed (€306 the first day). Tow: sometimes.
 
 The City's own page: https://zoek.officielebekendmakingen.nl/gmb-2025-575489.html
 
@@ -373,7 +373,7 @@ Street cleaning. Each street has its street cleaning day, when parking is banned
 
 A ban on a weekday of the month ("2° martedì") is off on public holidays; one on odd or even dates or on a Sunday isn't. A parked car gets a €42 fine and is towed.
 
-Fine: €42. Tow: yes.
+Fine: €42. €29.40 if paid within 5 days; a towed car also pays the tow and the days at the City's pound (Via Allende). Tow: yes.
 
 Comune di Firenze and Alia holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Epiphany (Tue, Jan 6, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Liberation Day (Sat, Apr 25, 2026); Labour Day (Fri, May 1, 2026); Republic Day (Tue, Jun 2, 2026); San Giovanni, Florence's patron day (Wed, Jun 24, 2026); Ferragosto (Sat, Aug 15, 2026); St Francis of Assisi (Sun, Oct 4, 2026); All Saints' Day (Sun, Nov 1, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026); St Stephen's Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Epiphany (Wed, Jan 6, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Liberation Day (Sun, Apr 25, 2027); Labour Day (Sat, May 1, 2027); Republic Day (Wed, Jun 2, 2027); San Giovanni, Florence's patron day (Thu, Jun 24, 2027); Ferragosto (Sun, Aug 15, 2027); St Francis of Assisi (Mon, Oct 4, 2027); All Saints' Day (Mon, Nov 1, 2027); Immaculate Conception (Wed, Dec 8, 2027); Christmas Day (Sat, Dec 25, 2027); St Stephen's Day (Sun, Dec 26, 2027).
 
@@ -393,7 +393,7 @@ Parking rules. Most of Geneva's street parking is the Blue Zone: one hour with t
 
 Yellow spaces are reserved: for loading (a yellow box or a yellow line with crosses, where stopping to load or to let passengers out is allowed) or for the users their sign names. A car may not park there, day or night: a CHF 40 fixed fine.
 
-Fine: CHF 40. Tow: sometimes.
+Fine: No parking disc, the meter not paid, or parked in a yellow space: a CHF 40 fixed fine (amende d'ordre). Overstaying: CHF 40 up to 2 hours over, CHF 60 up to 4, CHF 100 up to 10. Tow: sometimes.
 
 État de Genève holidays in CURB's data: Nouvel An (Thu, Jan 1, 2026); Vendredi-Saint (Fri, Apr 3, 2026); Lundi de Pâques (Mon, Apr 6, 2026); Jeudi de l'Ascension (Thu, May 14, 2026); Lundi de Pentecôte (Mon, May 25, 2026); Fête nationale (Sat, Aug 1, 2026); Jeûne genevois (Thu, Sep 10, 2026); Noël (Fri, Dec 25, 2026); Restauration de la République (Thu, Dec 31, 2026); Nouvel An (Fri, Jan 1, 2027); Vendredi-Saint (Fri, Mar 26, 2027); Lundi de Pâques (Mon, Mar 29, 2027); Jeudi de l'Ascension (Thu, May 6, 2027); Lundi de Pentecôte (Mon, May 17, 2027); Fête nationale (Sun, Aug 1, 2027); Jeûne genevois (Thu, Sep 9, 2027); Noël (Sat, Dec 25, 2027); Restauration de la République (Fri, Dec 31, 2027).
 
@@ -420,7 +420,7 @@ Parking rules. Gent's streets are paid by zone: red and orange every day 9 AM to
 
 Residents' bays: without a residents' card, a €108 parking fee. Reserved bays: a €58 fine. Both are checked on Sundays and holidays too.
 
-Fine: €108. Tow: sometimes.
+Fine: A residents' bay without a residents' card: a €108 parking fee (retributie); a loading or other reserved bay: a €58 administrative fine (GAS), a disabled bay €116; not paying in a paid zone, or a blue zone without a disc: €48. Tow: sometimes.
 
 Stad Gent, Mobiliteitsbedrijf holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Easter Monday (Mon, Apr 6, 2026); Labour Day (Fri, May 1, 2026); Ascension Day (Thu, May 14, 2026); Whit Monday (Mon, May 25, 2026); Flemish Community Day (Sat, Jul 11, 2026); Belgian National Day (Tue, Jul 21, 2026); Assumption Day (Sat, Aug 15, 2026); All Saints' Day (Sun, Nov 1, 2026); Armistice Day (Wed, Nov 11, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Easter Monday (Mon, Mar 29, 2027); Labour Day (Sat, May 1, 2027); Ascension Day (Thu, May 6, 2027); Whit Monday (Mon, May 17, 2027); Flemish Community Day (Sun, Jul 11, 2027); Belgian National Day (Wed, Jul 21, 2027); Assumption Day (Sun, Aug 15, 2027); All Saints' Day (Mon, Nov 1, 2027); Armistice Day (Thu, Nov 11, 2027); Christmas Day (Sat, Dec 25, 2027).
 
@@ -501,7 +501,7 @@ Parking rules. Lisbon's street parking is run by EMEL: paid on weekdays, 9 AM to
 
 Residents only, at any hour: a car without the zone's EMEL resident permit gets a fine (coima) of €60 to €300, and can be towed.
 
-Fine: €60. Tow: sometimes.
+Fine: In a residents' space without the zone's permit: a fine (coima) of €60 to €300, and the car can be towed. Not paying at a paid curb, or staying past the time paid: €30 to €150; two hours past it, the car can be clamped (€87) or towed (€111, then €32 a day at the pound). Tow: sometimes.
 
 EMEL (Câmara Municipal de Lisboa) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Good Friday (Fri, Apr 3, 2026); Easter Sunday (Sun, Apr 5, 2026); Freedom Day (Sat, Apr 25, 2026); Labour Day (Fri, May 1, 2026); Corpus Christi (Thu, Jun 4, 2026); Portugal Day (Wed, Jun 10, 2026); St Anthony's Day (Sat, Jun 13, 2026); Assumption Day (Sat, Aug 15, 2026); Republic Day (Mon, Oct 5, 2026); All Saints' Day (Sun, Nov 1, 2026); Restoration of Independence (Tue, Dec 1, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Good Friday (Fri, Mar 26, 2027); Easter Sunday (Sun, Mar 28, 2027); Freedom Day (Sun, Apr 25, 2027); Labour Day (Sat, May 1, 2027); Corpus Christi (Thu, May 27, 2027); Portugal Day (Thu, Jun 10, 2027); St Anthony's Day (Sun, Jun 13, 2027); Assumption Day (Sun, Aug 15, 2027); Republic Day (Tue, Oct 5, 2027); All Saints' Day (Mon, Nov 1, 2027); Restoration of Independence (Wed, Dec 1, 2027); Immaculate Conception (Wed, Dec 8, 2027); Christmas Day (Sat, Dec 25, 2027).
 
@@ -582,7 +582,7 @@ Parking rules. Inside Madrid's SER area every space on the street is paid, Monda
 
 The sign and the meter win.
 
-Fine: €90. Tow: not stated.
+Fine: The SER's fine for no ticket, half if paid within 20 days. Up to an hour past your ticket can be paid at the meter for €4; overstaying longer is a €30 fine. Tow: not stated.
 
 Ayuntamiento de Madrid (Servicio de Estacionamiento Regulado) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Epiphany / Three Kings' Day (Tue, Jan 6, 2026); Maundy Thursday (Thu, Apr 2, 2026); Good Friday (Fri, Apr 3, 2026); Labour Day (Fri, May 1, 2026); Community of Madrid Day (Sat, May 2, 2026); San Isidro (Fri, May 15, 2026); Assumption of Mary (Sat, Aug 15, 2026); National Day of Spain (Mon, Oct 12, 2026); All Saints' Day (Monday after) (Mon, Nov 2, 2026); Our Lady of La Almudena (Mon, Nov 9, 2026); Constitution Day (Monday after) (Mon, Dec 7, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Epiphany / Three Kings' Day (Wed, Jan 6, 2027); Saint Joseph's Day (Fri, Mar 19, 2027); Maundy Thursday (Thu, Mar 25, 2027); Good Friday (Fri, Mar 26, 2027); Labour Day (Sat, May 1, 2027); San Isidro (Sat, May 15, 2027); Assumption of Mary (Monday after) (Mon, Aug 16, 2027); National Day of Spain (Tue, Oct 12, 2027); All Saints' Day (Mon, Nov 1, 2027); Our Lady of La Almudena (Tue, Nov 9, 2027); Constitution Day (Mon, Dec 6, 2027); Immaculate Conception (Wed, Dec 8, 2027); Christmas Day (Sat, Dec 25, 2027).
 
@@ -770,7 +770,7 @@ Parking rules. Paris's street parking is paid Monday to Saturday, 9 AM to 8 PM, 
 
 Delivery bay: for deliveries Monday to Saturday, 7 AM to 8 PM, any car may park outside those hours; a bay marked with a double yellow line is for deliveries at all times. Parking there is a €35 fine, and the car can be towed.
 
-Fine: €35. Tow: sometimes.
+Fine: Not paying at a paid curb: a forfait post-stationnement (FPS) of €75 in zone 1 and €50 in zone 2 (€225 and €150 for cars over 1.6 t, 2 t electric), 30% less if paid within 9 days. Parking in a delivery bay in its hours: a €35 fine, and the car can be towed. Tow: sometimes.
 
 Ville de Paris holidays in CURB's data: Jour de l’An (Thu, Jan 1, 2026); Lundi de Pâques (Mon, Apr 6, 2026); Fête du Travail (Fri, May 1, 2026); Victoire 1945 (Fri, May 8, 2026); Ascension (Thu, May 14, 2026); Lundi de Pentecôte (Mon, May 25, 2026); Fête nationale (Tue, Jul 14, 2026); Assomption (Sat, Aug 15, 2026); Toussaint (Sun, Nov 1, 2026); Armistice 1918 (Wed, Nov 11, 2026); Noël (Fri, Dec 25, 2026); Jour de l’An (Fri, Jan 1, 2027); Lundi de Pâques (Mon, Mar 29, 2027); Fête du Travail (Sat, May 1, 2027); Ascension (Thu, May 6, 2027); Victoire 1945 (Sat, May 8, 2027); Lundi de Pentecôte (Mon, May 17, 2027); Fête nationale (Wed, Jul 14, 2027); Assomption (Sun, Aug 15, 2027); Toussaint (Mon, Nov 1, 2027); Armistice 1918 (Thu, Nov 11, 2027); Noël (Sat, Dec 25, 2027).
 
@@ -849,7 +849,7 @@ Parking rules. Rennes's paid parking runs Monday to Saturday, 9 AM to noon and 2
 
 The posted sign wins.
 
-Fine: not published. Tow: sometimes.
+Fine: Not paying at a paid curb: a forfait post-stationnement (FPS) of €41.60 in the red zone and €26.20 in the green zone, less what you paid. Tow: sometimes.
 
 Ville de Rennes and Rennes Métropole holidays in CURB's data: Jour de l’An (Thu, Jan 1, 2026); Lundi de Pâques (Mon, Apr 6, 2026); Fête du Travail (Fri, May 1, 2026); Victoire 1945 (Fri, May 8, 2026); Ascension (Thu, May 14, 2026); Lundi de Pentecôte (Mon, May 25, 2026); Fête nationale (Tue, Jul 14, 2026); Assomption (Sat, Aug 15, 2026); Toussaint (Sun, Nov 1, 2026); Armistice 1918 (Wed, Nov 11, 2026); Noël (Fri, Dec 25, 2026); Jour de l’An (Fri, Jan 1, 2027); Lundi de Pâques (Mon, Mar 29, 2027); Fête du Travail (Sat, May 1, 2027); Ascension (Thu, May 6, 2027); Victoire 1945 (Sat, May 8, 2027); Lundi de Pentecôte (Mon, May 17, 2027); Fête nationale (Wed, Jul 14, 2027); Assomption (Sun, Aug 15, 2027); Toussaint (Mon, Nov 1, 2027); Armistice 1918 (Thu, Nov 11, 2027); Noël (Sat, Dec 25, 2027).
 
@@ -1115,7 +1115,7 @@ Street cleaning. Each side of the street has its service time, when parking is b
 
 Service time holds on holidays too. A parked car gets a SEK 1,100 fine, and can be moved.
 
-Fine: SEK 1,100. Tow: sometimes.
+Fine: SEK 1,100. A car that blocks the work can also be moved: from SEK 2,750 to the City's pound, SEK 3,450 for a move at once. Tow: sometimes.
 
 Stockholms stad, Trafikkontoret holidays in CURB's data: Nyårsdagen (Thu, Jan 1, 2026); Trettondedag jul (Tue, Jan 6, 2026); Långfredagen (Fri, Apr 3, 2026); Påskdagen (Sun, Apr 5, 2026); Annandag påsk (Mon, Apr 6, 2026); Första maj (Fri, May 1, 2026); Kristi himmelsfärdsdag (Thu, May 14, 2026); Sveriges nationaldag (Sat, Jun 6, 2026); Midsommardagen (Sat, Jun 20, 2026); Alla helgons dag (Sat, Oct 31, 2026); Juldagen (Fri, Dec 25, 2026); Annandag jul (Sat, Dec 26, 2026); Nyårsdagen (Fri, Jan 1, 2027); Trettondedag jul (Wed, Jan 6, 2027); Långfredagen (Fri, Mar 26, 2027); Påskdagen (Sun, Mar 28, 2027); Annandag påsk (Mon, Mar 29, 2027); Första maj (Sat, May 1, 2027); Kristi himmelsfärdsdag (Thu, May 6, 2027); Sveriges nationaldag (Sun, Jun 6, 2027); Midsommardagen (Sat, Jun 26, 2027); Alla helgons dag (Sat, Nov 6, 2027); Juldagen (Sat, Dec 25, 2027); Annandag jul (Sun, Dec 26, 2027).
 
@@ -1134,7 +1134,7 @@ Parking rules. Strasbourg's paid parking runs Monday to Saturday, 9 AM to 7 PM, 
 
 Delivery bay: for deliveries on working days, 7 AM to 7 PM; any car may park outside those hours. Parking there in them is a €35 fine (stationnement gênant), and the car can be towed.
 
-Fine: €35. Tow: sometimes.
+Fine: Not paying at a paid curb: a forfait post-stationnement (FPS) of €35, €17 if paid within the time on the notice. Parking in a delivery bay in its hours: a €35 fine, and the car can be towed. Tow: sometimes.
 
 Ville et Eurométropole de Strasbourg holidays in CURB's data: Jour de l’An (Thu, Jan 1, 2026); Vendredi saint (Fri, Apr 3, 2026); Lundi de Pâques (Mon, Apr 6, 2026); Fête du Travail (Fri, May 1, 2026); Victoire 1945 (Fri, May 8, 2026); Ascension (Thu, May 14, 2026); Lundi de Pentecôte (Mon, May 25, 2026); Fête nationale (Tue, Jul 14, 2026); Assomption (Sat, Aug 15, 2026); Toussaint (Sun, Nov 1, 2026); Armistice 1918 (Wed, Nov 11, 2026); Noël (Fri, Dec 25, 2026); Saint-Étienne (Sat, Dec 26, 2026); Jour de l’An (Fri, Jan 1, 2027); Vendredi saint (Fri, Mar 26, 2027); Lundi de Pâques (Mon, Mar 29, 2027); Fête du Travail (Sat, May 1, 2027); Ascension (Thu, May 6, 2027); Victoire 1945 (Sat, May 8, 2027); Lundi de Pentecôte (Mon, May 17, 2027); Fête nationale (Wed, Jul 14, 2027); Assomption (Sun, Aug 15, 2027); Toussaint (Mon, Nov 1, 2027); Armistice 1918 (Thu, Nov 11, 2027); Noël (Sat, Dec 25, 2027); Saint-Étienne (Sun, Dec 26, 2027).
 
@@ -1223,7 +1223,7 @@ Street sweeping. Posted streets are swept once a week, on the day and in the hou
 
 All year. On County holidays the sweeper skips, but the Sheriff still tickets during posted hours. About $60, no tow.
 
-Fine: $60. Tow: no.
+Fine: $60. $50 civil penalty for failure to obey signs (County Code 15.20.070, under which the Sheriff writes street sweeping tickets) plus $10 of court assessments (15.200.020). Tow: no.
 
 LA County Public Works (Road Maintenance) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); César Chávez Day (Tue, Mar 31, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Indigenous Peoples' Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); César Chávez Day (Wed, Mar 31, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Indigenous Peoples' Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
 
@@ -1241,6 +1241,8 @@ Map: https://curb.guide/valencia. Rules page: https://curb.guide/valencia/about.
 Parking rules. Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet.
 
 Zona Verde: residents only, at every hour of every day.
+
+Fine: A ticket can be cancelled at the meter for €4 (the ORA's "anulación de denuncia"). Tow: not stated.
 
 Ajuntament de València (the ORA) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Epiphany / Three Kings' Day (Tue, Jan 6, 2026); Sant Vicent Màrtir (Thu, Jan 22, 2026); Saint Joseph's Day (Thu, Mar 19, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); Sant Vicent Ferrer (Mon, Apr 13, 2026); Labour Day (Fri, May 1, 2026); Saint John's Day (Wed, Jun 24, 2026); Assumption of Mary (Sat, Aug 15, 2026); Valencian Community Day (Fri, Oct 9, 2026); National Day of Spain (Mon, Oct 12, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Epiphany / Three Kings' Day (Wed, Jan 6, 2027); Sant Vicent Màrtir (Fri, Jan 22, 2027); Saint Joseph's Day (Fri, Mar 19, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); Sant Vicent Ferrer (Mon, Apr 5, 2027); Labour Day (Sat, May 1, 2027); Valencian Community Day (Sat, Oct 9, 2027); National Day of Spain (Tue, Oct 12, 2027); All Saints' Day (Mon, Nov 1, 2027); Constitution Day (Mon, Dec 6, 2027); Immaculate Conception (Wed, Dec 8, 2027); Christmas Day (Sat, Dec 25, 2027).
 

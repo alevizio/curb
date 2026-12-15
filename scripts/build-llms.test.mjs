@@ -21,6 +21,19 @@ describe('llms.txt and llms-full.txt', () => {
     }
     expect(short).toContain(`maps for ${PUBLIC.length + 2} cities`);
   });
+  it('give each city\'s fine as its rules page does (city-pages.mjs aboutPage, "What does a ticket cost?", in Camden a penalty charge notice)', () => {
+    const full = llmsFull(list);
+    for (const { id, name, region } of list) {
+      const block = full.split(`\n## ${name}, ${region}\n`)[1].split('\n## ')[0];
+      const answer = fs.readFileSync(`${ROOT}${id}/about.html`, 'utf8').match(/<h3>What does a (?:ticket|penalty charge notice) cost\?<\/h3>\s*<p>([\s\S]*?)(?: <a |<\/p>)/)[1];
+      // a page with no amount says so, and so does the file; every amount a page names is in the file
+      if (/^CURB doesn't have the amount/.test(answer)) expect(block, id).not.toMatch(/^Fine: (?!not published)/m);
+      else {
+        expect(block, id).not.toContain('not published');
+        for (const amount of (answer.match(/(?:[$€£]|SEK |DKK )\d[\d.,]*/g) || []).map((a) => a.replace(/[.,]+$/, ''))) expect(block, `${id}: ${amount}`).toContain(amount);
+      }
+    }
+  });
   it('have no em or en dashes (but a license\'s own name, "Open Government Licence – Toronto")', () => {
     expect((llms(list) + llmsFull(list)).replace(/\(license: [^)]*\)/g, '')).not.toMatch(/[–—]/);
   });
