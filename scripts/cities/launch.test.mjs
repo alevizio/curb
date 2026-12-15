@@ -229,9 +229,10 @@ describe('/cities', () => {
 
 describe('the generated pages are current', () => {
   const facts = PUBLIC.map(cityFacts);
+  // One page per public city: 49 of them took 5.04 s on GitHub's runner (2026-12-15), so the 5 s default is too short.
   it('every <id>/about.html is what scripts/cities/city-pages.mjs writes now', () => {
     for (const f of facts) expect(read(`${f.id}/about.html`) === aboutPage(f), `${f.id}/about.html: run node scripts/cities/city-pages.mjs`).toBe(true);
-  });
+  }, 60_000);
   it('cities.html is what it writes now', () => {
     expect(hub === hubPage(facts), 'cities.html: run node scripts/cities/city-pages.mjs').toBe(true);
   });
