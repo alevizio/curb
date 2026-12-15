@@ -145,6 +145,15 @@ describe('liveCity', () => {
     expect(id('Camden', 'New Jersey')).toBeNull();
     expect(id('London', 'UK')).toBeNull();   // all of London is more than Camden
   });
+  it('Stockholm, a preview, is a request like any other; once public it is found by its country or county, in Swedish or English', () => {
+    const live = PUBLIC.includes('stockholm');
+    for (const [city, region] of [['Stockholm', ''], ['Stockholm', 'Sweden'], ['Stockholm', 'Sverige'], ['Stockholm, Sverige', ''], ['Stockholm', 'SE'],
+      ['Stockholm', 'Stockholms län'], ['Stockholm, Stockholm, Sweden', ''], ['Stockholm Sweden', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(live ? 'stockholm' : null);
+    }
+    expect(id('Stockholm', 'Wisconsin')).toBeNull();   // Stockholm, WI
+    expect(id('Göteborg', 'Sverige')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');
