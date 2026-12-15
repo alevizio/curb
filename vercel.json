@@ -1007,6 +1007,18 @@
       "destination": "/florence.html"
     },
     {
+      "source": "/florence/about",
+      "destination": "/florence/about.html"
+    },
+    {
+      "source": "/florence/n",
+      "destination": "/florence/n/index.html"
+    },
+    {
+      "source": "/florence/n/:slug",
+      "destination": "/florence/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

@@ -26,6 +26,7 @@ const CODES = {
   Alberta: 'AB', California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Manitoba: 'MB', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
   Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium', France: 'france',
+  Italy: 'italy',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
@@ -35,7 +36,8 @@ const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp'])
   Sweden: new Set(['sweden', 'sverige', 'se', 'swe']),
   Netherlands: new Set(['netherlands', 'the netherlands', 'nederland', 'holland', 'nl', 'nld', 'pays bas', 'niederlande']),
   Belgium: new Set(['belgium', 'belgie', 'belgique', 'belgien', 'be', 'bel']),
-  France: new Set(['france', 'fr', 'fra', 'frankreich', 'francia']) };
+  France: new Set(['france', 'fr', 'fra', 'frankreich', 'francia']),
+  Italy: new Set(['italy', 'italia', 'it', 'ita', 'italien', 'italie']) };
 // the province too; London for Camden, and Stockholm's county, "Stockholms län"
 const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'],
   stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
@@ -49,7 +51,9 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   valencia: ['comunitat valenciana', 'comunidad valenciana', 'valencian community', 'pais valencia', 'valencia'],
   madrid: ['comunidad de madrid', 'community of madrid', 'madrid'],
   // their départements and regions, Strasbourg's Alsace and Rennes's Brittany too
-  paris: ['paris', 'ile de france'], strasbourg: ['bas rhin', 'grand est', 'alsace'], rennes: ['ille et vilaine', 'bretagne', 'brittany'] };
+  paris: ['paris', 'ile de france'], strasbourg: ['bas rhin', 'grand est', 'alsace'], rennes: ['ille et vilaine', 'bretagne', 'brittany'],
+  // Tuscany in Italian and English, and its province, by name and code
+  florence: ['toscana', 'tuscany', 'firenze', 'fi'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);
@@ -66,6 +70,7 @@ const ALIASES = {
   gent: ['ghent', 'gand'],
   brussels: ['bruxelles', 'brussel', 'brussels capital region', 'region de bruxelles capitale', 'brussels hoofdstedelijk gewest'],   // French, Dutch, the Region
   strasbourg: ['strassburg', 'straßburg'],   // in German
+  florence: ['firenze', 'florenz', 'florencia'],   // in Italian, German and Spanish
 };
 
 export const LIVE = [

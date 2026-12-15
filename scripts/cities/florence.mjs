@@ -307,6 +307,11 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [] }) {
         'Comune di Firenze and Alia': 'Comune di Firenze e Alia',
       },
     },
+    // the share card (scripts/cities/og-city.mjs) in Italian, the page's own for most visitors: the commonest sign, the 1st Friday of
+    // the month 0 to 6, which the page names by its night
+    og: { h1: 'Scopri dove<br>parcheggiare<br>a Firenze', h1Size: 62, sub: 'La pulizia di ogni strada, lato per lato, di notte e di giorno, con gli avvisi.',
+      from: 'con gli open data del Comune di Firenze', no: 'DIVIETO<br>DI SOSTA', what: 'PULIZIA STRADA', days: '1° VENERDÌ DEL MESE',
+      time: '0.00 <span class="to">–</span> 6.00', tow: 'RIMOZIONE FORZATA', plate: 'Fino alla <em>notte tra gio e ven</em>' },
   };
 }
 

@@ -1,7 +1,7 @@
 # Florence (Firenze)
 
 Built 15 December 2026 (`scripts/cities/florence.mjs` → `data/florence/`), following [city-build.md](city-build.md) and the European
-groundwork of [europe.md](europe.md). CURB's first city in Italian, a **local preview** (not in `scripts/cities/public.mjs`). Every
+groundwork of [europe.md](europe.md). CURB's first city in Italian, **public since 15 December 2026** (`scripts/cities/public.mjs`). Every
 number below is in `data/florence/report.json` or the Comune's file. No people's names.
 
 ## Short version
@@ -161,13 +161,12 @@ For the Comune (none sent):
 
 ## Launch
 
-Not public. Its launch commit, when its turn comes: `florence` into `PUBLIC` in scripts/cities/public.mjs, then the generators in its
-order (configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`) and `npm run
-build:llms`; about.html's count and list by hand. With it: /cities' Europe picture holds Florence inside its frame (west -11 to east
-20, south 35: Italy is inside; add Italy to hub-map.mjs `main` so it draws as one of CURB's countries); Request a city's names for
-Italy ("Italia", "Firenze", "Toscana") and app events from Italy (api/_live-cities.js, api/client-error.js); the share card in
-Italian (city.json `og`, og-florence.png). After launch: a native reader's pass over lib/i18n-it.js and COPY_IT, paid parking
-(ZCS), and the yearly holiday notices.
+Public since 15 December 2026, the 59th city: `florence` in `PUBLIC` (scripts/cities/public.mjs), the generators in their order,
+/cities' Europe picture with Italy drawn as one of CURB's countries (hub-map.mjs `main`; the frame already reached Sicily and
+Puglia), Request a city's names for it ("Firenze", "Toscana", "Italia": api/_live-cities.js, never an American Florence), app events
+from Italy (api/client-error.js), and the share card in Italian (city.json `og`, og-florence.png: the commonest sign, "1° venerdì
+del mese 0.00-6.00"). Still to do: a native reader's pass over lib/i18n-it.js and COPY_IT, paid parking (ZCS), and the yearly
+holiday notices.
 
 ## Build
 

@@ -201,6 +201,17 @@ describe('liveCity', () => {
     expect(id('Paris', 'Ontario')).toBeNull();
     expect(id('Lyon', 'France')).toBeNull();
   });
+  it('Florence is found as Firenze, by Tuscany or Italy, and never for an American Florence', () => {
+    for (const [city, region] of [['Florence', ''], ['Firenze', ''], ['Florence', 'Italy'], ['Florence, Italia', ''], ['Florence Italy', ''], ['Firenze', 'Toscana'],
+      ['Florence', 'Tuscany'], ['Florence', 'FI'], ['Florenz', 'Italien'], ['Florencia', 'Italia']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('florence') ? 'florence' : null);
+    }
+    for (const [city, region] of [['Florence', 'SC'], ['Florence', 'Alabama'], ['Florence', 'Kentucky'], ['Florence, OR', ''], ['Florence', 'Arizona']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Florence Graham', 'CA')).toBe('la-county');   // the LA County community keeps its map
+    expect(id('Pisa', 'Italy')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');

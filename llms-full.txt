@@ -342,6 +342,26 @@ Sources:
 - MassGIS Roads (NG911 road centerlines) (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer
 - MassGIS Master Address Points (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer
 
+## Florence, Italy
+
+Map: https://curb.guide/florence. Rules page: https://curb.guide/florence/about. JSON: https://curb.guide/data/florence/city.json
+
+Street cleaning. Each street has its street cleaning day, when parking is banned on both sides: in most of the city one night or one morning a month, on a weekday of the month (the 1st Friday, the 2nd Tuesday), and inside the viali and in the Oltrarno one night every two weeks, on a weekday's odd or even dates.
+
+A ban on a weekday of the month ("2° martedì") is off on public holidays; one on odd or even dates or on a Sunday isn't. A parked car gets a €42 fine and is towed.
+
+Fine: €42. Tow: yes.
+
+Comune di Firenze and Alia holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Epiphany (Tue, Jan 6, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Liberation Day (Sat, Apr 25, 2026); Labour Day (Fri, May 1, 2026); Republic Day (Tue, Jun 2, 2026); San Giovanni, Florence's patron day (Wed, Jun 24, 2026); Ferragosto (Sat, Aug 15, 2026); St Francis of Assisi (Sun, Oct 4, 2026); All Saints' Day (Sun, Nov 1, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026); St Stephen's Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Epiphany (Wed, Jan 6, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Liberation Day (Sun, Apr 25, 2027); Labour Day (Sat, May 1, 2027); Republic Day (Wed, Jun 2, 2027); San Giovanni, Florence's patron day (Thu, Jun 24, 2027); Ferragosto (Sun, Aug 15, 2027); St Francis of Assisi (Mon, Oct 4, 2027); All Saints' Day (Mon, Nov 1, 2027); Immaculate Conception (Wed, Dec 8, 2027); Christmas Day (Sat, Dec 25, 2027); St Stephen's Day (Sun, Dec 26, 2027).
+
+The City's own page: https://aliaestra.it/ambiente/raccolta-e-pulizia-strade/pulizia-strade
+
+Sources:
+- Pulizia Strade: the street cleaning days of Alia (Plures), published weekly by the Comune di Firenze (license: CC BY-NC-SA 4.0): https://opendata.comune.fi.it/?q=metarepo/datasetinfo&id=pulizia-strade
+- Street graph: Città Metropolitana di Firenze (cross streets) (license: CC BY 4.0): https://www.dati.gov.it/view-dataset/dataset?id=grafo-stradale-citta-metropolitana-di-firenze1
+- Rioni: the Comune di Firenze's neighborhoods (license: CC BY 4.0): https://www.dati.gov.it/view-dataset/dataset?id=rioni
+- Odd and even days, working days and holidays: Alia's street cleaning pages (AliaEstra) (license: Operator page): https://aliaestra.it/ambiente/raccolta-e-pulizia-strade/pulizia-strade
+
 ## Gent, Belgium
 
 Map: https://curb.guide/gent. Rules page: https://curb.guide/gent/about. JSON: https://curb.guide/data/gent/city.json

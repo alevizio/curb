@@ -71,6 +71,10 @@ export const PUBLIC = [
   // alerts in the page's language) with the shared paid card; parking.brussels's spaces and rule table (CC BY 4.0, credited) on
   // OpenStreetMap streets (ODbL, segments.json marked); its blue (disc) zones left out
   'brussels',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it" (its turn after Brussels, 2026-12-15): Florence,
+  // in Italian, the Comune's street cleaning schedule (Alia's, CC BY-NC-SA 4.0, credited with the operator) on its own segments,
+  // both sides; "settimane dispari/pari" read as the weekday on odd or even dates (Alia's FAQ and lookup, the signs)
+  'florence',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

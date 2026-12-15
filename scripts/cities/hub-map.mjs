@@ -46,7 +46,8 @@ function albersMap({ p1, p2, lat0, lng0, box }) {
    Canada (north to 54.5 since 2026-12-08, when Edmonton, 53.5, went public: at 50.5 its pin fell off the top). Europe: the
    parallels a sixth of the frame in from its edges, the middle meridian straight up, framed on western Europe from Lisbon
    to Stockholm (north to 61 since 2026-12-15, for Stockholm, 59.3, and the Nordic cities queued after it, Gothenburg, Malmö
-   and Copenhagen: at 57 Stockholm's pin fell off the top and Gothenburg's sat on it; Warsaw would need it wider east).
+   and Copenhagen: at 57 Stockholm's pin fell off the top and Gothenburg's sat on it; Warsaw would need it wider east). Italy
+   is inside it to Sicily and Puglia (Florence, 2026-12-15).
    `main`: the countries CURB maps there (Natural Earth's ADM0_A3), drawn a shade lighter than their neighbors, with their
    state and province lines (Natural Earth's 1:50m lines cover none of Europe's: europe.json's `states` is empty).
    `win`: what the zoomed out view's outlines cover, [west, south, east, north] (index.html CONTINENTS: the same windows),
@@ -62,7 +63,7 @@ export const CONTINENTS = {
   },
   europe: {
     map: albersMap({ p1: 39.3, p2: 56.7, lat0: 48, lng0: 4.5, box: { west: -11, east: 20, south: 35, north: 61 } }),
-    main: ['ESP', 'GBR', 'FRA', 'SWE', 'DNK'],
+    main: ['ESP', 'GBR', 'FRA', 'SWE', 'DNK', 'ITA'],
     // Iceland to the Urals' foothills, the Canary Islands to the North Cape
     win: [-25, 27, 45, 72], skip: ['GRL'],
     alt: 'A map of western Europe with a pin on every city CURB maps there.',

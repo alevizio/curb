@@ -454,7 +454,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   occurrence's whole window ("Krukmakargatan (södra sidan): servicetid i natt kl. 0–6"), "Jag har flyttat bilen" on the web button.
   A season with days (segments.json rule[8], "11-01/05-15": lib/city.js `suspended`) is Stockholm's too. See
   docs/multi-city/stockholm.md.
-  Italian the same way through lib/i18n-it.js (city.json `languages: ['it','en']` + `words_it`; Florence, a preview since
+  Italian the same way through lib/i18n-it.js (city.json `languages: ['it','en']` + `words_it`; Florence, public since
   2026-12-15): the words of Florence's signs, the Comune and Alia (pulizia strada, divieto di sosta, rimozione, multa, festivi, "lato
   nord-ovest", "Rioni", "tu"), the 24 hour clock as the signs write it ("0–6", "13.30–18.30", "ore 21"), dates day first ("ven 25
   dic", "25/12"), a window from midnight named by its night, "notte tra gio e ven 25/12, ore 0–6", the street pages in the signs' words

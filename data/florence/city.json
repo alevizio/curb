@@ -595,5 +595,17 @@
    "Odd and even days, working days and holidays: Alia's street cleaning pages (AliaEstra)": "Giorni dispari e pari, feriali e festivi: le pagine di Alia sulla pulizia strade (AliaEstra)",
    "Comune di Firenze and Alia": "Comune di Firenze e Alia"
   }
+ },
+ "og": {
+  "h1": "Scopri dove<br>parcheggiare<br>a Firenze",
+  "h1Size": 62,
+  "sub": "La pulizia di ogni strada, lato per lato, di notte e di giorno, con gli avvisi.",
+  "from": "con gli open data del Comune di Firenze",
+  "no": "DIVIETO<br>DI SOSTA",
+  "what": "PULIZIA STRADA",
+  "days": "1° VENERDÌ DEL MESE",
+  "time": "0.00 <span class=\"to\">–</span> 6.00",
+  "tow": "RIMOZIONE FORZATA",
+  "plate": "Fino alla <em>notte tra gio e ven</em>"
  }
 }

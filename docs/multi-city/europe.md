@@ -14,7 +14,7 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Amsterdam, Den Haag | every bay, RDW's paid areas, on the national road file (NWB) | CC0 | Dutch (public 15 December: [amsterdam.md](amsterdam.md), [den-haag.md](den-haag.md)) |
 | Gent | every bay and the City's road segments; temporary bans read live | Modellicentie Gratis Hergebruik (credit Stad Gent) | Dutch, Belgium's words (public 15 December: [gent.md](gent.md)) |
 | Brussels (the Brussels-Capital Region) | every parking space and the rule table (parking.brussels), on OpenStreetMap streets | CC BY 4.0 (credit parking.brussels); streets ODbL (marked) | French, Belgium's Dutch and English (built and public 15 December: [brussels.md](brussels.md)) |
-| Florence | street cleaning days (Alia, by the Comune), on the data's own segments, both sides | CC BY-NC-SA 4.0 per the Comune, CC BY 4.0 per dati.gov.it (the file marked share-alike) | Italian (a preview, 15 December: [florence.md](florence.md)) |
+| Florence | street cleaning days (Alia, by the Comune), on the data's own segments, both sides | CC BY-NC-SA 4.0 per the Comune, CC BY 4.0 per dati.gov.it (the file marked share-alike) | Italian (built and public 15 December: [florence.md](florence.md)) |
 
 The owner's decisions of 14 December: /cities gets a map per continent; a city in a language CURB lacks is translated
 before it goes public; share-alike sources are fine, with the data files marked.
@@ -114,6 +114,18 @@ Still open: the readable pages in French (the owner's decision 6 of 16 December)
 Still open: the readable pages in French and Dutch (English, as France's), the blue (disc) zones, and the readable pages' Dutch
 layer for a city in French and Dutch (city-pages.mjs `dutchLayer` leaves Brussels's out, so they stay English rather than Dutch for
 everyone).
+
+## Built with Florence (public 15 December 2026)
+
+| Need | Done in |
+|---|---|
+| Italian for the map, the readable pages and the pushes, in the words of Florence's signs, the Comune and Alia | lib/i18n-it.js, city-page.mjs, city-pages.mjs `italianOf`, lib/notify-core.js `COPY_IT` |
+| A weekday on odd or even calendar dates ("venerdì dispari"), as listed dates | scripts/cities/florence.mjs `parityDates`, city-hoods.mjs |
+| Holidays by the sign: the working days symbol stops a ban on a weekday of the month, the odd and even and Sunday bans hold | florence.mjs (flag 1) |
+| An address with its number after the street ("Via Guelfa 20"), and where no block has house numbers the street instead of a guessed block | city-page.mjs `numberLast`, `addrMatch` |
+| Italy on /cities' Europe picture, Request a city's names (Firenze, Toscana, Italia) and app events from Italy | hub-map.mjs, api/_live-cities.js, api/client-error.js |
+
+Still open: a native reader's pass over the Italian, paid parking (the ZCS zones are open data) and Alia's yearly holiday notices.
 
 ## What each city still needs
 

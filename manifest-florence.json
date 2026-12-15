@@ -1,7 +1,7 @@
 {
-  "name": "CURB Florence (preview)",
+  "name": "CURB Florence",
   "short_name": "CURB Florenc",
-  "description": "Florence street sweeping, block by block. A preview on the Comune di Firenze's open data.",
+  "description": "Florence street cleaning, block by block, from the Comune di Firenze's open data.",
   "start_url": "/florence",
   "scope": "/",
   "display": "standalone",
