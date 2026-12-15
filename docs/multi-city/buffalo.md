@@ -24,6 +24,9 @@ the generators of [launch-when-approved.md](launch-when-approved.md)); the owner
   November 15 and April 1.
 - Fine: **$50, $95 after 30 days** (City Code § 307-11, "Parking prohibited on bus routes during certain hours"; the 2026
   summonses are $50). Tow: the City couldn't confirm, so the page says nothing about towing.
+- Alternate parking (step two, branch build/buffalo-alt): **847 blocks** read from the City's 2026 tickets, each side closed
+  6 PM Monday to 6 PM Thursday or 6 PM Thursday to 6 PM Monday, in `data/buffalo/alternate.json`. No page reads it until the
+  shared half-week view lands. 14 signs read in Street View agree with it.
 
 ## How the rule works
 
@@ -154,7 +157,7 @@ welcome key's "no parking soon" (every rule is a no parking rule).
 - **Share card**: "NO PARKING / EVERY NIGHT / 1:30 A.M. to 7 A.M." and "Move by 1:30 am" (city.json `og`).
 - Credit in the menu and the welcome card: "Data from Open Data Buffalo; cross streets from the U.S. Census Bureau (TIGER/Line 2026)".
 
-## Step two: alternate parking (research only)
+## Step two: alternate parking
 
 **The rule as found.** On designated, signed streets, one side is closed from 6 PM Monday to 6 PM Thursday and the other from 6 PM
 Thursday to 6 PM Monday, all year (the City's Department of Public Works moved the switch from Sunday and Wednesday at 4 PM in 2011:
@@ -186,6 +189,76 @@ Options for the owner:
 - **C. Show the evidence only.** On a block's sheet, "Alternate parking tickets here: 87 in 2026, mostly Monday and Thursday
   evenings", without claiming the rule; no alerts. Small and honest, but tells a driver less.
 
+**Owner pick, 2026-12-14: A**, the half-week view: "BUFFALO · ALTERNATE PARKING", sides switch Monday and Thursday at 6 PM, and a
+push "Switch sides by 6 PM tonight" at 5 PM on Mondays and Thursdays. The view is shared code, built for Syracuse first; Buffalo's
+data waits for it.
+
+### The half-week data
+
+Build: `node scripts/cities/buffalo-alternate.mjs` (it reads the caches `buffalo.mjs` fills), tests: `npx vitest run
+scripts/cities/buffalo-alternate.test.mjs`. Output: `data/buffalo/alternate.json`, **847 blocks** (210 KB, 41 KB gzipped). No
+page reads it yet, and the bus route ban (`segments.json`) is unchanged.
+
+- **A block** is a TIGER edge (id "T<TLID>") with its street, cross streets, neighborhood, house numbers and odd side, and for
+  each side its compass name and the half-week it is closed: `mon-thu` (6 PM Monday to 6 PM Thursday) or `thu-mon` (6 PM
+  Thursday to 6 PM Monday). `halfWeeks` gives both in Buffalo time; `k` the block's 2026 tickets and the share that fits.
+- **What puts a block in**: 5 or more 2026 ALTERNATE PARKING summonses beside it (through December 10), 90% of them on one side
+  (by house number) from Monday 6 PM to Thursday 6 PM and on the other from Thursday 6 PM to Monday 6 PM; under 90% of them on
+  weekdays from 9 AM to 4 PM; and more of its 6 to 10 PM tickets on Monday and Thursday evenings than on Sunday and Wednesday
+  ones, at least one.
+- **Odd side**: TIGER's address ranges and the City's ticketed addresses agree on 836 blocks; the addresses alone place 10,
+  TIGER alone 1.
+- **The result**: 624 blocks close the even side Monday to Thursday, 223 the odd side. 2 are also on a bus route, where both
+  rules apply.
+
+**Left out, and why** (of the 2,636 blocks with 2026 tickets):
+
+| Blocks | Why |
+|---|---|
+| 884 | Under 5 tickets: too few to read a pattern. |
+| 811 | Mixed: neither pairing of sides and half-weeks fits 90% of their tickets (the 9 to 4 winter rule, signs changed during the year, tickets written on the wrong side, or two rules on one block). |
+| 27 | A daytime rule: 90% or more of their tickets written on weekdays from 9 AM to 4 PM. Their signs post day hours, not the half-week (Loepere St: "NO PARKING 9AM-4PM TUE & THU"); when a side's days fall between Monday and Thursday, its tickets pass for a half-week. |
+| 20 | They switch on Sunday and Wednesday: more of their 6 to 10 PM tickets on Sunday and Wednesday evenings than on Monday and Thursday ones. Their signs name other days (Choate Ave at 276: "NO PARKING 6PM WED TO 6PM SUN"). |
+| 47 | No evening tickets on a switch night: they fit the half-week, but none of their tickets was written on a Monday or Thursday from 6 to 10 PM, when a half-week block's tickets cluster, so nothing shows they switch then. |
+
+The first count (941 clean, above) is these 847 plus the 27, the 20 and the 47.
+
+**Later work** (named, not built):
+
+1. **The Sunday and Wednesday blocks** (20): the same view with the switch on Wednesday and Sunday at 6 PM, per block, after a
+   Street View sample of their signs.
+2. **The daytime rule**: the 27 blocks with posted day hours, and the 9 AM to 4 PM winter restriction the City starts from
+   November 15 by announcement. Each side needs its days and hours, from the tickets or the signs; the winter one also needs the
+   City's start, which no data carries.
+
+### Street View checks (Google Street View, 2026-12-14; crops in ~/Documents/curb-next-cities/shots/buffalo-alt-sv*)
+
+- **First round**, on the 941 blocks before the two filters: 5 signs read. 3 agree: Delham Ave, Delaware Ave to Edge Park Ave,
+  north side "NO PARKING 6PM MON TO 6PM THU"; Columbus Ave, McKinley Pkwy to Abbott Rd, southeast side, the same; Sterling Ave,
+  Linden Ave to Hertel Ave, east side, faded, Thursday to Monday (tentatively). 2 don't: Loepere St (the day rule) and Choate Ave
+  at 276 (Wednesday to Sunday). 2 of 5 is more than 1 in 6, so the build stopped and the two filters were added: both blocks are
+  now left out, and the other 3 stay in.
+- **Second round**, on the 847, none of the first round's blocks: **12 signs read, all 12 agree**.
+
+| Block | Neighborhood | The sign |
+|---|---|---|
+| Arbour Ln, Hancock Ave to Eden St | South Park | south side: 6 PM Mon to 6 PM Thu |
+| Eden St, S Park Ave to McKinley Pkwy | South Park | south side: 6 PM Mon to 6 PM Thu |
+| Choate Ave, S Park Ave to Ithaca St | South Park | north side: 6 PM Thu to 6 PM Mon |
+| Rand Ave, Delaware Ave to Edge Park Ave | Parkside | north side: 6 PM Mon to 6 PM Thu |
+| Knox Ave, Delaware Ave to Edge Park Ave | Parkside | south side: 6 PM Thu to 6 PM Mon |
+| Wellington Rd, Linden Ave to Hertel Ave | North Park | east side: 6 PM Thu to 6 PM Mon |
+| W Utica St, Rhode Island St to Shields Ave | West Side | north side: 6 PM Mon to 6 PM Thu |
+| Massachusetts Ave, West Ave to Plymouth Ave | West Side | southeast side: 6 PM Thu to 6 PM Mon |
+| Cleveland Ave, Cleveburn Pl to Elmwood Ave | Elmwood Bidwell | south side: 6 PM Thu to 6 PM Mon |
+| Lafayette Ave, Horton Pl to Harvard Pl | Elmwood Bidwell | north side: 6 PM Mon to 6 PM Thu |
+| Lisbon Ave, Parkridge Ave to Comstock Ave | University Heights | north side: 6 PM Mon to 6 PM Thu |
+| Hagen St, Lang Ave to E Delavan Ave | Schiller Park | west side: 6 PM Mon to 6 PM Thu |
+
+Each sign stands on one side; the data gives the other side the other half-week. Finding 12 took about 40 blocks: most show no
+sign mid-block (the signs stand near the corners), and the East Side blocks tried in Lovejoy, Kaisertown and Kenfield showed none,
+so the sample leans north and south. `buffalo-alternate.test.mjs` holds the 14 clear readings against the data.
+
 ## Gaps
 
 1. The City's announced start, delays and early end: not in any data. The map says the ordinance's dates, November 15 to April 1.
@@ -201,6 +274,8 @@ Options for the owner:
    use TIGER TLIDs.
 6. Towing: unknown.
 7. An alert carries 96 mornings (about three months); a watch whose map isn't reopened by then goes quiet.
+8. Alternate parking is read from the City's tickets, not a City list: a signed block with few tickets is blank, and a block whose
+   signs changed can be wrong until the next year's tickets show it. The signs win.
 
 ## Questions for the City (Open Data Buffalo, Parking Enforcement)
 
