@@ -907,6 +907,10 @@
       "destination": "/gent/n/:slug.html"
     },
     {
+      "source": "/valencia",
+      "destination": "/valencia.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

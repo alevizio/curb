@@ -245,6 +245,11 @@
     "maxzoom": 13,
     "bytes": 2938414
   },
+  "valencia": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 2255672
+  },
   "washington-dc": {
     "build": "20261018",
     "maxzoom": 13,

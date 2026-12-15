@@ -1,0 +1,155 @@
+{
+ "id": "valencia",
+ "name": "Valencia",
+ "region": "Spain",
+ "tz": "Europe/Madrid",
+ "center": [
+  39.4669,
+  -0.3748
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   39.450501,
+   -0.401147
+  ],
+  [
+   39.490258,
+   -0.334103
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-06": "Epiphany / Three Kings' Day",
+  "2026-01-22": "Sant Vicent Màrtir",
+  "2026-03-19": "Saint Joseph's Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-13": "Sant Vicent Ferrer",
+  "2026-05-01": "Labour Day",
+  "2026-06-24": "Saint John's Day",
+  "2026-08-15": "Assumption of Mary",
+  "2026-10-09": "Valencian Community Day",
+  "2026-10-12": "National Day of Spain",
+  "2026-12-08": "Immaculate Conception",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-01-06": "Epiphany / Three Kings' Day",
+  "2027-01-22": "Sant Vicent Màrtir",
+  "2027-03-19": "Saint Joseph's Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-05": "Sant Vicent Ferrer",
+  "2027-05-01": "Labour Day",
+  "2027-10-09": "Valencian Community Day",
+  "2027-10-12": "National Day of Spain",
+  "2027-11-01": "All Saints' Day",
+  "2027-12-06": "Constitution Day",
+  "2027-12-08": "Immaculate Conception",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+ "holidayRule": "all",
+ "tow": null,
+ "fineSource": "https://ora-valencia.es/preguntas-frecuentes/",
+ "fineNote": "A ticket can be cancelled at the meter for €4 (the ORA's \"anulación de denuncia\")",
+ "agency": "Ajuntament de València (the ORA)",
+ "scheduleUrl": "https://ora-valencia.es/horarios-y-tarifas/",
+ "portal": "https://opendata.vlci.valencia.es/",
+ "currency": "EUR",
+ "kinds": true,
+ "languages": [
+  "es-ES",
+  "en"
+ ],
+ "sources": [
+  {
+   "name": "Aparcamientos ORA and Señalización Horizontal (the ORA's road markings and the ordinary bays beside them), València Open Data",
+   "url": "https://opendata.vlci.valencia.es/dataset/aparcaments-ora-aparcamientos-ora",
+   "license": "CC BY 4.0, Ajuntament de València",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Distritos and Barrios, València Open Data",
+   "url": "https://opendata.vlci.valencia.es/dataset/districtes-distritos",
+   "license": "CC BY 4.0, Ajuntament de València",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets (the blocks the ORA bays are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors; data/valencia/segments.json is offered under the ODbL",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "ORA València: horarios y tarifas, preguntas frecuentes",
+   "url": "https://ora-valencia.es/horarios-y-tarifas/",
+   "license": "The ORA service's page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Ordenanza Fiscal Reguladora de la Tasa por Estacionamiento de Vehículos en la Vía Pública",
+   "url": "https://sede.valencia.es/sede/descarga/doc/DOCUMENT_1_ORD0043_C",
+   "license": "City regulation",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Fiestas laborales 2026 and 2027 (BOE), and the City's local days",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+   "license": "Official gazette",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Data: Ajuntament de València, València Open Data (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)",
+ "creditUrl": "https://opendata.vlci.valencia.es/",
+ "paidNote": "Pay at the meter or in a parking app with your plate · 2 hours at most",
+ "paidAfterpass": "The sign and the meter win.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the ORA's blue and green zone curbs",
+  "rule": "Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet.",
+  "afterpass": "Zona Verde: residents only, at every hour of every day.",
+  "dataNotes": "The curbs come from the colour of the ORA's road markings (València Open Data), each stroke placed on the side of the OpenStreetMap street it lies along; a side shows its ORA colour where the ORA's bays are most of its marked parking. The orange zone, motorcycle, loading and reduced mobility bays are left out, and a street the map leaves blank is not in the data, not free.",
+  "alerts": "Blue zone sides are paid, not closed: they have no alerts. Green zone sides are residents only at every hour.",
+  "holidays": "The blue zone is free on Spain's, the Comunitat Valenciana's and the City's holidays, 14 a year. The green zone stays residents only.",
+  "faq": [
+   [
+    "Where and when do you pay?",
+    "In the ORA's blue zone, Monday to Saturday from 9 AM to 2 PM and from 4 PM to 8 PM (on a dozen streets, Saturdays 9 AM to 2 PM only). It is free outside those hours, on Sundays and on holidays."
+   ],
+   [
+    "How much is it?",
+    "In the blue zone €1.00 the first hour in Ciutat Vella, L'Eixample and Extramurs, €0.80 elsewhere; 2 hours cost €1.70 or €1.50, the most you can stay. A ticket can be cancelled at the meter for €4."
+   ],
+   [
+    "Can anyone park in the green and orange zones?",
+    "The green zone is for residents with a card, at every hour. The orange zone is paid for everyone else in its hours (€2.10 the first hour, 2 hours at most) and residents only the rest of the time, nights, Sundays and holidays included."
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Sabe dónde<br>aparcar en<br>Valencia",
+  "h1Size": 62,
+  "sub": "La zona azul y la zona verde de la ORA, calle por calle, con su horario y su precio.",
+  "from": "con datos del Ayuntamiento",
+  "no": "ZONA<br>AZUL",
+  "days": "LUNES A SÁBADO",
+  "time": "9 <span class=\"to\">a</span> 20 <small>H</small>",
+  "tow": "",
+  "plate": "De pago <em>hasta 20 h</em>"
+ },
+ "words_es": {
+  "rule": "La ORA de Valencia pinta sus aceras por colores. En la zona azul todos pagan en el parquímetro, 2 horas como máximo, de lunes a sábado de 9 a 14 h y de 16 a 20 h; fuera de ese horario y en los festivos es gratis. La zona verde es solo para residentes, a todas horas. La zona naranja, de pago para el resto en su horario y solo para residentes el resto del tiempo, todavía no está en este mapa.",
+  "afterpass": "Zona Verde: solo residentes, a todas horas, todos los días.",
+  "paidAfterpass": "La señal y el parquímetro mandan.",
+  "paidNote": "Paga en el parquímetro o con una app de aparcamiento con tu matrícula · 2 horas como máximo",
+  "dataNotes": "Las aceras salen del color de las marcas viales de la ORA (València Open Data), cada trazo en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra el color de la ORA donde sus plazas son la mayor parte de las pintadas. La zona naranja y las plazas de motos, carga y descarga y movilidad reducida no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis.",
+  "zones": {
+   "Zona Azul (visitors)": "Zona Azul (visitantes)"
+  },
+  "tagline": "la zona azul y la zona verde de la ORA",
+  "alerts": "Las aceras de zona azul son de pago, no se cierran: no tienen alertas. Las de zona verde son solo para residentes a todas horas.",
+  "credit": "Datos: Ajuntament de València, València Open Data (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)"
+ }
+}

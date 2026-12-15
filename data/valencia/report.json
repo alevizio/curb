@@ -1,0 +1,114 @@
+{
+ "generated": "2026-12-15T11:02:37.170Z",
+ "in": {
+  "strokes": 33423,
+  "byColour": {
+   "Amarillo": 1311,
+   "Azul": 14698,
+   "Naranja": 8924,
+   "Blanco": 6279,
+   "Verde": 2211
+  },
+  "byGroup": {
+   "ZigzagORACordon15": 903,
+   "EstacionamientoORA10": 26533,
+   "EstacionamientoORAMinus10": 1549,
+   "ZigzagORABateria15": 301,
+   "EstacionamientoORAMotos10": 4137
+  },
+  "osmWays": 14619,
+  "blocks": 19607,
+  "ordinaryWhiteStrokesAround": 188220,
+  "ordinaryWhiteStrokesOnOraSides": 5017
+ },
+ "placement": {
+  "placed": 33374,
+  "onTheirOwnStreet": 32070,
+  "unplaced": 49,
+  "unplacedStreets": {
+   "ARAGON": 49
+  },
+  "distanceFromCenterline": {
+   "p10": 0.9,
+   "median": 3,
+   "p90": 6.8
+  },
+  "withinOneAndAHalfMetres": 6865
+ },
+ "sides": {
+  "withStrokes": 1279,
+  "drawn": 596,
+  "skipped": 410,
+  "skippedWhy": {
+   "no bay a car may use": 270,
+   "ordinary white bays, outside the ORA, are most of its curb": 73,
+   "its bays lie on the street's centerline: the side can't be told": 53,
+   "motorcycle, reduced mobility or loading bays are most of the curb": 14
+  },
+  "byKind": {
+   "paid": 513,
+   "never": 83
+  },
+  "blueByRate": {
+   "general": 241,
+   "centro": 272
+  },
+  "mixedColours": 7,
+  "mixedExamples": [
+   "30886269-30886266|L",
+   "30886269-30886266|R",
+   "112818119-10876268475|L",
+   "34366748-34366747|L",
+   "10201623565-34366748|L",
+   "130037745-130037746|L",
+   "130037745-130037746|R"
+  ],
+  "saturdayMorningOnly": 44,
+  "saturdayMorningExamples": [
+   "Carrer de la Democràcia (L)",
+   "Carrer de Llorca (L)",
+   "Carrer de Llorca (L)",
+   "Carrer de Linares (L)",
+   "Carrer de Linares (R)",
+   "Carrer de Linares (L)",
+   "Carrer de Linares (R)",
+   "Carrer de Linares (L)"
+  ],
+  "orangeLeftOut": {
+   "sides": 273,
+   "metres": 14080,
+   "why": "paid in its rotation hours and residents only the rest of the time: one side both paid and closed to visitors, which the page has no view for yet (the owner's call)",
+   "examples": [
+    "CASTELLON (13448045576-34853536|L)",
+    "PADRE HUERFANOS (87934426-85470153|L)",
+    "ALEJANDRA SOLER (MESTRA) (83885140-83885141|R)",
+    "SAN DIONISIO (7556087509-83888922|L)",
+    "ALEJANDRA SOLER (MESTRA) (83885141-83882472|L)",
+    "REY DON JAIME (83891686-83891689|R)",
+    "VICENTE IBORRA (83884318-83891689|R)",
+    "PINTOR ZARIÑENA (83883026-83884317|R)",
+    "VIRGEN DE LA MISERICORDIA (83883026-30378556|L)",
+    "BOIX (79451073-79451211|R)"
+   ]
+  }
+ },
+ "out": {
+  "blocks": 472,
+  "sides": 596,
+  "bothSides": 124,
+  "noStreetName": 0,
+  "noBarrio": 0
+ },
+ "rates": {
+  "centro": "€1.00 the first hour, 2 hours at most",
+  "general": "€0.80 the first hour, 2 hours at most"
+ },
+ "holidays": {
+  "count": 28,
+  "source": [
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667",
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+   "https://www.valencia.es/cas/actualidad/-/content/fiestas-locales-val%C3%A8ncia-2027"
+  ]
+ }
+}
