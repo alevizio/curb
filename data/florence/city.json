@@ -1,0 +1,599 @@
+{
+ "id": "florence",
+ "name": "Florence",
+ "region": "Italy",
+ "tz": "Europe/Rome",
+ "currency": "EUR",
+ "center": [
+  43.7765,
+  11.2585
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   43.7312,
+   11.1551
+  ],
+  [
+   43.8232,
+   11.3279
+  ]
+ ],
+ "languages": [
+  "it",
+  "en"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Anconella",
+   "bbox": "11.2814,43.7622,11.3042,43.7656"
+  },
+  {
+   "name": "Badia a Ripoli",
+   "bbox": "11.2926,43.7509,11.3012,43.7568"
+  },
+  {
+   "name": "Bellariva",
+   "bbox": "11.2848,43.7662,11.2966,43.7693"
+  },
+  {
+   "name": "Bellosguardo",
+   "bbox": "11.2379,43.7595,11.2415,43.7663"
+  },
+  {
+   "name": "Brozzi",
+   "bbox": "11.1574,43.7928,11.1698,43.7961"
+  },
+  {
+   "name": "Brozzi Nord",
+   "bbox": "11.1595,43.7955,11.1798,43.7992"
+  },
+  {
+   "name": "Capo di Mondo",
+   "bbox": "11.2713,43.7698,11.2812,43.7757"
+  },
+  {
+   "name": "Carraia",
+   "bbox": "11.1983,43.7904,11.2134,43.7990"
+  },
+  {
+   "name": "Castello",
+   "bbox": "11.2209,43.8118,11.2329,43.8196"
+  },
+  {
+   "name": "Cintoia",
+   "bbox": "11.1899,43.7746,11.2005,43.7804"
+  },
+  {
+   "name": "Coverciano",
+   "bbox": "11.2937,43.7740,11.3020,43.7799"
+  },
+  {
+   "name": "Diacceto-Moccoli",
+   "bbox": "11.2884,43.7408,11.3045,43.7494"
+  },
+  {
+   "name": "Firenze Nova",
+   "bbox": "11.2304,43.7939,11.2371,43.8043"
+  },
+  {
+   "name": "Gavinana",
+   "bbox": "11.2780,43.7588,11.2899,43.7634"
+  },
+  {
+   "name": "Gli Artisti",
+   "bbox": "11.2685,43.7750,11.2754,43.7821"
+  },
+  {
+   "name": "I Bassi",
+   "bbox": "11.2020,43.7758,11.2155,43.7810"
+  },
+  {
+   "name": "I Ciompi",
+   "bbox": "11.2631,43.7708,11.2710,43.7781"
+  },
+  {
+   "name": "I Sette Santi",
+   "bbox": "11.2715,43.7777,11.2805,43.7844"
+  },
+  {
+   "name": "Il Bandino",
+   "bbox": "11.2848,43.7520,11.2932,43.7606"
+  },
+  {
+   "name": "Il Barco",
+   "bbox": "11.2070,43.7906,11.2207,43.7964"
+  },
+  {
+   "name": "Il Casone",
+   "bbox": "11.1955,43.7657,11.2034,43.7724"
+  },
+  {
+   "name": "Il Galluzzo",
+   "bbox": "11.2220,43.7351,11.2333,43.7393"
+  },
+  {
+   "name": "Il Guarlone",
+   "bbox": "11.2976,43.7688,11.3056,43.7725"
+  },
+  {
+   "name": "Il Lapo",
+   "bbox": "11.2722,43.7939,11.2790,43.8036"
+  },
+  {
+   "name": "Il Lippi",
+   "bbox": "11.2236,43.8026,11.2321,43.8085"
+  },
+  {
+   "name": "Il Macinante",
+   "bbox": "11.1828,43.7988,11.1929,43.8036"
+  },
+  {
+   "name": "Il Madonnone",
+   "bbox": "11.2763,43.7655,11.2851,43.7702"
+  },
+  {
+   "name": "Il Magnifico",
+   "bbox": "11.2522,43.7821,11.2615,43.7847"
+  },
+  {
+   "name": "Il Palagio degli Spini",
+   "bbox": "11.1937,43.7979,11.2040,43.8001"
+  },
+  {
+   "name": "Il Pignone",
+   "bbox": "11.2288,43.7678,11.2393,43.7756"
+  },
+  {
+   "name": "Il Poggetto",
+   "bbox": "11.2446,43.7928,11.2505,43.7991"
+  },
+  {
+   "name": "Il Romito",
+   "bbox": "11.2423,43.7841,11.2502,43.7921"
+  },
+  {
+   "name": "Il Salviatino",
+   "bbox": "11.2883,43.7797,11.3016,43.7849"
+  },
+  {
+   "name": "Il Sodo",
+   "bbox": "11.2301,43.8076,11.2389,43.8126"
+  },
+  {
+   "name": "Isolotto",
+   "bbox": "11.2147,43.7739,11.2240,43.7794"
+  },
+  {
+   "name": "L'Affrico",
+   "bbox": "11.2875,43.7750,11.2954,43.7813"
+  },
+  {
+   "name": "L'Arcovada",
+   "bbox": "11.2327,43.7867,11.2401,43.7934"
+  },
+  {
+   "name": "L'Argingrosso",
+   "bbox": "11.1910,43.7784,11.2018,43.7839"
+  },
+  {
+   "name": "L'Olmatello",
+   "bbox": "11.2157,43.7979,11.2230,43.8036"
+  },
+  {
+   "name": "La Casella",
+   "bbox": "11.1906,43.7720,11.1972,43.7760"
+  },
+  {
+   "name": "La Filarocca",
+   "bbox": "11.2778,43.7712,11.2871,43.7768"
+  },
+  {
+   "name": "La Nave a Brozzi",
+   "bbox": "11.1587,43.7892,11.1659,43.7934"
+  },
+  {
+   "name": "La Nave a Petriolo",
+   "bbox": "11.1799,43.7909,11.1980,43.7943"
+  },
+  {
+   "name": "La Nave di Rovezzano",
+   "bbox": "11.3033,43.7602,11.3116,43.7621"
+  },
+  {
+   "name": "La Rondinella",
+   "bbox": "11.2878,43.7721,11.2990,43.7754"
+  },
+  {
+   "name": "La Sala",
+   "bbox": "11.1704,43.7930,11.1791,43.7961"
+  },
+  {
+   "name": "La Torre degli Agli",
+   "bbox": "11.2112,43.7946,11.2237,43.7982"
+  },
+  {
+   "name": "La Vittoria",
+   "bbox": "11.2506,43.7841,11.2625,43.7874"
+  },
+  {
+   "name": "Lapietra-Trespiano",
+   "bbox": "11.2635,43.7885,11.2797,43.8105"
+  },
+  {
+   "name": "Le Carra",
+   "bbox": "11.2339,43.7781,11.2453,43.7838"
+  },
+  {
+   "name": "Le Cascine",
+   "bbox": "11.2165,43.7754,11.2389,43.7885"
+  },
+  {
+   "name": "Le Cure",
+   "bbox": "11.2626,43.7847,11.2733,43.7900"
+  },
+  {
+   "name": "Le Due Strade",
+   "bbox": "11.2332,43.7459,11.2435,43.7509"
+  },
+  {
+   "name": "Le Gore",
+   "bbox": "11.2407,43.8050,11.2454,43.8101"
+  },
+  {
+   "name": "Le Lame",
+   "bbox": "11.2907,43.7568,11.3000,43.7626"
+  },
+  {
+   "name": "Le Panche",
+   "bbox": "11.2351,43.7990,11.2413,43.8075"
+  },
+  {
+   "name": "Le Piagge",
+   "bbox": "11.1678,43.7900,11.1788,43.7932"
+  },
+  {
+   "name": "Le Sciabbie",
+   "bbox": "11.2217,43.7961,11.2311,43.8013"
+  },
+  {
+   "name": "Le Torri",
+   "bbox": "11.1989,43.7719,11.2103,43.7771"
+  },
+  {
+   "name": "Le Tre Pietre",
+   "bbox": "11.2334,43.8004,11.2370,43.8063"
+  },
+  {
+   "name": "Legnaia",
+   "bbox": "11.2092,43.7649,11.2201,43.7732"
+  },
+  {
+   "name": "Leopoldo",
+   "bbox": "11.2415,43.7894,11.2499,43.8097"
+  },
+  {
+   "name": "Macia",
+   "bbox": "11.2229,43.8004,11.2297,43.8029"
+  },
+  {
+   "name": "Mantignano",
+   "bbox": "11.1609,43.7657,11.2106,43.7851"
+  },
+  {
+   "name": "Marignolle",
+   "bbox": "11.1957,43.7342,11.2399,43.7683"
+  },
+  {
+   "name": "Monticelli",
+   "bbox": "11.2183,43.7696,11.2293,43.7754"
+  },
+  {
+   "name": "Montughi",
+   "bbox": "11.2473,43.7886,11.2627,43.8118"
+  },
+  {
+   "name": "Novoli",
+   "bbox": "11.2270,43.7896,11.2340,43.7958"
+  },
+  {
+   "name": "Ognissanti",
+   "bbox": "11.2378,43.7725,11.2478,43.7770"
+  },
+  {
+   "name": "Osmannoro",
+   "bbox": "11.1863,43.7990,11.1936,43.8033"
+  },
+  {
+   "name": "Peretola",
+   "bbox": "11.1951,43.7948,11.2025,43.7983"
+  },
+  {
+   "name": "Petriolo",
+   "bbox": "11.1875,43.7945,11.1953,43.7989"
+  },
+  {
+   "name": "Piagentina",
+   "bbox": "11.2699,43.7657,11.2791,43.7702"
+  },
+  {
+   "name": "Piana di Castello",
+   "bbox": "11.2003,43.7990,11.2227,43.8092"
+  },
+  {
+   "name": "Pitti",
+   "bbox": "11.2481,43.7632,11.2555,43.7683"
+  },
+  {
+   "name": "Polverosa",
+   "bbox": "11.2272,43.7845,11.2357,43.7892"
+  },
+  {
+   "name": "Ponte a Ema",
+   "bbox": "11.2904,43.7390,11.3049,43.7418"
+  },
+  {
+   "name": "Ponte alle Mosse",
+   "bbox": "11.2260,43.7818,11.2342,43.7863"
+  },
+  {
+   "name": "Ponte Rosso",
+   "bbox": "11.2613,43.7839,11.2662,43.7862"
+  },
+  {
+   "name": "Puccini",
+   "bbox": "11.2185,43.7848,11.2263,43.7880"
+  },
+  {
+   "name": "Quaracchi",
+   "bbox": "11.1793,43.7936,11.1874,43.7986"
+  },
+  {
+   "name": "Ricorboli",
+   "bbox": "11.2708,43.7610,11.2801,43.7641"
+  },
+  {
+   "name": "Rifredi",
+   "bbox": "11.2363,43.7933,11.2451,43.8001"
+  },
+  {
+   "name": "Rovezzano",
+   "bbox": "11.3059,43.7654,11.3141,43.7684"
+  },
+  {
+   "name": "Rovezzano Sud",
+   "bbox": "11.3087,43.7636,11.3234,43.7679"
+  },
+  {
+   "name": "San Domenico",
+   "bbox": "11.2740,43.7839,11.2959,43.7979"
+  },
+  {
+   "name": "San Donato",
+   "bbox": "11.2187,43.7872,11.2288,43.7927"
+  },
+  {
+   "name": "San Felice a Ema",
+   "bbox": "11.2337,43.7373,11.2425,43.7399"
+  },
+  {
+   "name": "San Frediano",
+   "bbox": "11.2393,43.7608,11.2462,43.7711"
+  },
+  {
+   "name": "San Gaggio",
+   "bbox": "11.2364,43.7503,11.2447,43.7571"
+  },
+  {
+   "name": "San Gervasio",
+   "bbox": "11.2776,43.7818,11.2881,43.7867"
+  },
+  {
+   "name": "San Giovanni",
+   "bbox": "11.2532,43.7743,11.2624,43.7837"
+  },
+  {
+   "name": "San Jacopino",
+   "bbox": "11.2342,43.7834,11.2422,43.7875"
+  },
+  {
+   "name": "San Lorenzo",
+   "bbox": "11.2452,43.7749,11.2544,43.7835"
+  },
+  {
+   "name": "San Lorenzo a Greve",
+   "bbox": "11.1904,43.7649,11.1968,43.7716"
+  },
+  {
+   "name": "San Marco Vecchio",
+   "bbox": "11.2697,43.7873,11.2760,43.7938"
+  },
+  {
+   "name": "San Miniato-Pian dei Giullari",
+   "bbox": "11.2406,43.7524,11.2772,43.7633"
+  },
+  {
+   "name": "San Niccolò",
+   "bbox": "11.2526,43.7622,11.2719,43.7673"
+  },
+  {
+   "name": "San Quirico",
+   "bbox": "11.2029,43.7656,11.2115,43.7726"
+  },
+  {
+   "name": "San Salvi",
+   "bbox": "11.2830,43.7702,11.2963,43.7745"
+  },
+  {
+   "name": "San Simone",
+   "bbox": "11.2614,43.7665,11.2701,43.7709"
+  },
+  {
+   "name": "Sant'Ambrogio",
+   "bbox": "11.2597,43.7733,11.2671,43.7801"
+  },
+  {
+   "name": "Sant'Andrea a Rovezzano",
+   "bbox": "11.3212,43.7679,11.3259,43.7697"
+  },
+  {
+   "name": "Santa Croce",
+   "bbox": "11.2591,43.7664,11.2678,43.7685"
+  },
+  {
+   "name": "Santa Maria Novella",
+   "bbox": "11.2438,43.7724,11.2515,43.7795"
+  },
+  {
+   "name": "Santa Trinita",
+   "bbox": "11.2368,43.7709,11.2476,43.7749"
+  },
+  {
+   "name": "Santissima Annunziata",
+   "bbox": "11.2577,43.7740,11.2650,43.7815"
+  },
+  {
+   "name": "Santo Spirito",
+   "bbox": "11.2423,43.7612,11.2488,43.7692"
+  },
+  {
+   "name": "Savonarola",
+   "bbox": "11.2632,43.7789,11.2708,43.7851"
+  },
+  {
+   "name": "Sentinelle",
+   "bbox": "11.3079,43.7604,11.3196,43.7626"
+  },
+  {
+   "name": "Serpiolle",
+   "bbox": "11.2206,43.8063,11.2458,43.8210"
+  },
+  {
+   "name": "Settignano",
+   "bbox": "11.3005,43.7708,11.3226,43.7830"
+  },
+  {
+   "name": "Soffiano",
+   "bbox": "11.2148,43.7645,11.2239,43.7698"
+  },
+  {
+   "name": "Sorgane",
+   "bbox": "11.3023,43.7495,11.3063,43.7556"
+  },
+  {
+   "name": "Stadio",
+   "bbox": "11.2785,43.7748,11.2882,43.7817"
+  },
+  {
+   "name": "Torcicoda",
+   "bbox": "11.2130,43.7731,11.2209,43.7762"
+  },
+  {
+   "name": "Ugnano",
+   "bbox": "11.1659,43.7799,11.1721,43.7836"
+  },
+  {
+   "name": "Varlungo",
+   "bbox": "11.2986,43.7646,11.3054,43.7688"
+  },
+  {
+   "name": "Viesseux",
+   "bbox": "11.2487,43.7868,11.2564,43.7913"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-06": "Epiphany",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-25": "Liberation Day",
+  "2026-05-01": "Labour Day",
+  "2026-06-02": "Republic Day",
+  "2026-06-24": "San Giovanni, Florence's patron day",
+  "2026-08-15": "Ferragosto",
+  "2026-10-04": "St Francis of Assisi",
+  "2026-11-01": "All Saints' Day",
+  "2026-12-08": "Immaculate Conception",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "St Stephen's Day",
+  "2027-01-01": "New Year's Day",
+  "2027-01-06": "Epiphany",
+  "2027-03-28": "Easter Sunday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-25": "Liberation Day",
+  "2027-05-01": "Labour Day",
+  "2027-06-02": "Republic Day",
+  "2027-06-24": "San Giovanni, Florence's patron day",
+  "2027-08-15": "Ferragosto",
+  "2027-10-04": "St Francis of Assisi",
+  "2027-11-01": "All Saints' Day",
+  "2027-12-08": "Immaculate Conception",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "St Stephen's Day"
+ },
+ "holidaysSource": "https://aliaestra.it/aiuto-e-guide/waste/pulizia-citt/spazzamento-strade/pulizia-strade-giorni-feriali-e-divieto-di-sosta",
+ "holidayRule": "all",
+ "fine": "€42",
+ "tow": "yes",
+ "fineSource": "https://aci.gov.it/codice-della-strada/art-7/",
+ "fineNote": "€29.40 if paid within 5 days; a towed car also pays the tow and the days at the City's pound (Via Allende)",
+ "agency": "Comune di Firenze and Alia",
+ "scheduleUrl": "https://aliaestra.it/ambiente/raccolta-e-pulizia-strade/pulizia-strade",
+ "sources": [
+  {
+   "name": "Pulizia Strade: the street cleaning days of Alia (Plures), published weekly by the Comune di Firenze",
+   "url": "https://opendata.comune.fi.it/?q=metarepo/datasetinfo&id=pulizia-strade",
+   "license": "CC BY-NC-SA 4.0",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Street graph: Città Metropolitana di Firenze (cross streets)",
+   "url": "https://www.dati.gov.it/view-dataset/dataset?id=grafo-stradale-citta-metropolitana-di-firenze1",
+   "license": "CC BY 4.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Rioni: the Comune di Firenze's neighborhoods",
+   "url": "https://www.dati.gov.it/view-dataset/dataset?id=rioni",
+   "license": "CC BY 4.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Odd and even days, working days and holidays: Alia's street cleaning pages (AliaEstra)",
+   "url": "https://aliaestra.it/ambiente/raccolta-e-pulizia-strade/pulizia-strade",
+   "license": "Operator page",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Street cleaning days: Alia, published by the Comune di Firenze (CC BY-NC-SA 4.0). Cross streets: Città Metropolitana di Firenze (CC BY 4.0).",
+ "creditUrl": "https://opendata.comune.fi.it/?q=metarepo/datasetinfo&id=pulizia-strade",
+ "words": {
+  "source": "the Comune di Firenze's open data",
+  "rule": "Each street has its street cleaning day, when parking is banned on both sides: in most of the city one night or one morning a month, on a weekday of the month (the 1st Friday, the 2nd Tuesday), and inside the viali and in the Oltrarno one night every two weeks, on a weekday's odd or even dates.",
+  "afterpass": "A ban on a weekday of the month (\"2° martedì\") is off on public holidays; one on odd or even dates or on a Sunday isn't. A parked car gets a €42 fine and is towed.",
+  "when": "On the weekday, the week of the month and the hours on the signs at the street (\"2° martedì del mese 13.30-18.30\"); inside the viali on odd or even dates (\"venerdì dispari 0.00-6.00\": the Fridays with an odd date).",
+  "dataNotes": "The cleaning days are Alia's, published every week by the Comune di Firenze for each street segment, with no side: the signs say the ban covers the whole roadway (\"in tutta la sede stradale\"), so both sides carry it. \"Venerdì dispari\" is a Friday with an odd date, as Alia explains it. A night from midnight is the night before: \"Thursday night\" is Friday 0 to 6 AM.",
+  "alerts": "Alerts and calendar reminders run on Florence time: a cleaning night gets one alert around 9 PM the evening before, a day gets one the evening before and one 30 minutes before.",
+  "holidays": "On public holidays, and on 24 June, San Giovanni, a ban on a weekday of the month (\"2° martedì del mese\") does not apply: its signs show the working days symbol. A ban on odd or even dates (\"venerdì dispari\") or on a Sunday applies on them too: its signs have no such symbol."
+ },
+ "words_it": {
+  "name": "Firenze",
+  "rule": "Ogni strada ha il suo giorno di pulizia, con divieto di sosta su entrambi i lati: in gran parte della città una notte o una mattina al mese, in un giorno della settimana del mese (il 1° venerdì, il 2° martedì), e dentro i viali e in Oltrarno una notte ogni due settimane, nei giorni dispari o pari.",
+  "afterpass": "Nei festivi il divieto di un giorno del mese (\"2° martedì\") non vale; quello dei giorni dispari o pari o della domenica sì. Un'auto in sosta prende una multa di 42 € e viene rimossa.",
+  "when": "Nel giorno, nella settimana del mese e negli orari scritti sui cartelli della strada (\"2° martedì del mese 13.30-18.30\"); dentro i viali nei giorni dispari o pari (\"venerdì dispari 0.00-6.00\": i venerdì con la data dispari).",
+  "dataNotes": "I giorni di pulizia sono quelli di Alia, pubblicati ogni settimana dal Comune di Firenze per ogni tratto di strada, senza il lato: i cartelli dicono che il divieto vale \"in tutta la sede stradale\", quindi vale su entrambi i lati. \"Venerdì dispari\" è un venerdì con la data dispari, come spiega Alia. Una notte da mezzanotte è la notte prima: la \"notte tra gio e ven\" è venerdì dalle 0 alle 6.",
+  "alerts": "Avvisi e promemoria seguono l'ora di Firenze: per una notte di pulizia arriva un avviso verso le 21 della sera prima, per un giorno uno la sera prima e uno 30 minuti prima.",
+  "holidays": "Nei giorni festivi, e il 24 giugno, San Giovanni, il divieto di un giorno del mese (\"2° martedì del mese\") non vale: i suoi cartelli hanno il simbolo dei giorni feriali. Il divieto dei giorni dispari o pari (\"venerdì dispari\") o della domenica vale anche nei festivi: i suoi cartelli non hanno il simbolo.",
+  "source": "gli open data del Comune di Firenze",
+  "credit": "Giorni di pulizia: Alia, pubblicati dal Comune di Firenze (CC BY-NC-SA 4.0). Incroci: Città Metropolitana di Firenze (CC BY 4.0).",
+  "fineNote": "29,40 € se pagata entro 5 giorni; un'auto rimossa paga anche il carro attrezzi e i giorni in depositeria (via Allende)",
+  "pages": {
+   "Pulizia Strade: the street cleaning days of Alia (Plures), published weekly by the Comune di Firenze": "Pulizia Strade: i giorni di pulizia di Alia (Plures), pubblicati ogni settimana dal Comune di Firenze",
+   "Street graph: Città Metropolitana di Firenze (cross streets)": "Grafo stradale: Città Metropolitana di Firenze (incroci)",
+   "Rioni: the Comune di Firenze's neighborhoods": "Rioni: i rioni del Comune di Firenze",
+   "Odd and even days, working days and holidays: Alia's street cleaning pages (AliaEstra)": "Giorni dispari e pari, feriali e festivi: le pagine di Alia sulla pulizia strade (AliaEstra)",
+   "Comune di Firenze and Alia": "Comune di Firenze e Alia"
+  }
+ }
+}

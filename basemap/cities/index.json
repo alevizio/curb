@@ -79,6 +79,11 @@
     "maxzoom": 13,
     "bytes": 5202992
   },
+  "florence": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 7455540
+  },
   "gent": {
     "build": "20261214",
     "maxzoom": 13,
