@@ -41,9 +41,10 @@ visit in Barcelona opening /barcelona and one in Lyon shown Europe's maps), and 
 tests next to their code.
 
 Making a European city public is the usual order (`public.mjs` header): its Europe section, outlines and first visit
-come with it. Widen hub-map.mjs's Europe frame (west -11 to east 20, south 35 to north 57) for a city outside it
-(Stockholm, Warsaw, northern Scotland) and add its country to `main`, then rerun hub-map.mjs and city-pages.mjs, as North
-America's was widened for Edmonton.
+come with it. Widen hub-map.mjs's Europe frame (west -11 to east 20, south 35 to north 61: north from 57 on 15 December, for
+Stockholm and the Nordic cities queued after it, Gothenburg, Malmö and Copenhagen, with Sweden and Denmark in `main`) for a
+city outside it (Warsaw, Helsinki, northern Norway) and add its country to `main`, then rerun hub-map.mjs and city-pages.mjs,
+as North America's was widened for Edmonton. Its outlines under the maps (`win`, europe.json) already reach the North Cape.
 
 ## Built with Barcelona (15 December 2026)
 

@@ -129,30 +129,35 @@ aviseringar … Nästa servicetid: natten mot ons 23/12."; the test push "Test �
 
 ## Open questions
 
-For the owner:
-1. **The readable pages are translated as they render**, so a search engine indexes them in English (as the map page's head, as for
-   Montréal). A static Swedish /stockholm/about with hreflang would rank in Swedish: worth it at launch?
-2. **Two service times on one side** (209 sides, different stretches of the curb): keep showing both (the stricter reading), or
-   split those blocks where the stretches change?
-3. **The /cities picture** stops at 57° N: Europe's frame needs widening to 60° (hub-map.mjs, as europe.md says) when Stockholm goes
-   public.
-4. "natten mot ons" for "Tue night": the Swedish idiom for that night; fine as the head of the sheet, or "tis natt"?
+Answered (15 December): the 209 sides with two service times keep the stricter reading; "natten mot ons" stays (Stockholm's
+signs say "natt mot onsdag"); the readable pages stay translated as they render, like Montréal's and Barcelona's (static Swedish
+pages with hreflang are on the owner's list); the native read and paid parking come after launch.
 
 For the City (none sent):
 1. Do service times stop on any day at all (Christmas, Midsommar), or always hold, as the page says?
 2. 930 short lines lie past the end of the street OpenStreetMap draws, or are a few metres long: is there a street centerline set
    (with the stretch's street name) the City can share?
 
-## Before launch (not done here)
+## Launch
 
-- The paid and allowed parking rules (`ptillaten`, taxa, boende), with the shared paid card now on main.
-- Widen Europe's /cities frame (above), and the first European city work in europe.md already done for Barcelona.
-- A native reader's pass over lib/i18n-sv.js and COPY_SV (the owner's "translate before launch" with no native check).
-- What is still English on the Swedish page: San Francisco's own layers and tickets (hidden on a city page), a kinds city's paid
-  and loading words (Stockholm has none yet), and the iPhone app's auto-save steps (San Francisco only). The messages for a
-  blocked location, notifications off in Settings, a save that failed and the timer's toasts read Swedish (the French and Spanish
-  pages leave those in English).
-- The share card (`og-stockholm.png`: `node scripts/cities/og-city.mjs stockholm`).
+Ready (15 December), none of it shown until Stockholm is public:
+- /cities' Europe picture reaches north to 61° (hub-map.mjs), with Sweden and Denmark drawn as CURB's countries: Stockholm's pin
+  lands top right, 7% under the top edge, with its label on a desktop and on a tap on a phone; Gothenburg, Malmö and Copenhagen
+  fit too (scripts/cities/launch.test.mjs). Barcelona's pin moves down the taller picture and reads as before.
+- The share card in Swedish (`og-stockholm.png`, city.json `og`): "Vet var du kan parkera i Stockholm", the sign "SERVICETID /
+  NATT MOT ONSDAG / 0–6", the plate "Parkera till natten mot ons".
+- Request a city knows Sweden ("Sverige", "SE") and Stockholm's county ("Stockholms län"): a request for Stockholm is answered
+  with its map once it is public (api/_live-cities.js), and app events from Sweden count (api/client-error.js).
+
+The launch commit (after rebasing onto main): `stockholm` into `PUBLIC` in scripts/cities/public.mjs, then the generators in its
+order (configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`) and `npm run
+build:llms`; about.html's count and list by hand; then `npm test`, check-city stockholm and the verify.yml checks.
+
+After launch: the paid and allowed parking rules (`ptillaten`, taxa, boende) on the shared paid card, and a native reader's pass
+over lib/i18n-sv.js and COPY_SV. Still English on the Swedish page: San Francisco's own layers and tickets (hidden on a city
+page), a kinds city's paid and loading words (Stockholm has none yet), and the iPhone app's auto-save steps (San Francisco
+only). The messages for a blocked location, notifications off in Settings, a save that failed and the timer's toasts read
+Swedish (the French and Spanish pages leave those in English).
 
 ## Build
 
