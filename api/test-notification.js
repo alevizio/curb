@@ -84,7 +84,7 @@ export default async function handler(req, res) {
         : r.key === 'winter' ? (fr ? 'Test · Quand la Ville l’annonce' : es ? 'Prueba · Cuando la Ciudad lo anuncie' : 'Test · When the City declares it')
         : fr ? `Test · ${LABEL_FR[r.key]} (${DAY_FR[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'fr')})`
         : es ? `Prueba · ${LABEL_ES[r.key]} (${DAY_ES[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'es')})`
-        : `Test · ${LABEL[r.key]} (${dayName(fireAt[r.key], city.tz)} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz)})`;
+        : `Test · ${LABEL[r.key]} (${dayName(fireAt[r.key], city.tz)} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, city.gb ? 'en-GB' : undefined)})`;
       return { key: r.key, tag: testTag(r.key), title, body: `${r.title}. ${r.body}`, urgent: r.urgent };
     });
 
