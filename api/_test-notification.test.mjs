@@ -83,6 +83,19 @@ describe('test push', () => {
     expect((await call({ which: 'eve', spot: { ...spot, lang: 'es-AR' } })).plan[0].title).toBe('Test · Night before (Mon 8 PM)');
   });
 
+  it('a Swedish watch (Stockholm, spot.lang sv) previews in Swedish: the label, the day and the window as the page writes them', async () => {
+    // Bergviksvägen, Tuesday 8 to 16 from 1 November to 15 May: Tue 22 Dec 2026, 8 AM in Stockholm
+    const rule = { weekday: 'tue', fromhour: '8', tohour: '16', week1: '1', week2: '1', week3: '1', week4: '1', week5: '1', holidays: '0', flags: 1,
+      months: [1, 2, 3, 4, 5, 11, 12], season: '11-01/05-15' };
+    const spot = { corridor: 'Bergviksvägen', blockside: 'Northeast side', city: 'stockholm', rules: [rule], nextSweepISO: '2026-12-22T07:00:00.000Z' };
+    const { plan } = await call({ which: 'all', level: 'normal', spot: { ...spot, lang: 'sv' } });
+    expect(plan.map((p) => [p.title, p.body])).toEqual([
+      ['Test · Kvällen före (mån kl. 20)', '🧹 Servicetid i morgon. Bergviksvägen (nordöstra sidan): servicetid kl.\u00a08–16. Flytta bilen i kväll och slipp stressen i morgon.'],
+      ['Test · 30 min före (tis kl. 7.30)', '🚗 Flytta bilen. Bergviksvägen (nordöstra sidan): servicetid om ~30\u00a0min. Här kommer p-boten snabbt.'],
+    ]);
+    expect((await call({ which: 'eve', spot })).plan[0].title).toBe('Test · Night before (Mon 8 PM)');   // English, as before
+  });
+
   it('with no future sweep, previews a demo sweep tomorrow at 9 AM (round, real-looking times)', async () => {
     const { plan } = await call({ which: 'lead', spot: { nextSweepISO: '2020-01-01T00:00:00Z' } });
     expect(plan[0].title).toBe('Test · 30 min before (Sun 8:30 AM)');

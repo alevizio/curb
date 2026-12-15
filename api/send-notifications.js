@@ -125,7 +125,8 @@ const MOVED_ACTIONS = [{ action: 'moved', title: 'I moved my car' }];
 // the app, in English
 const MOVED_ACTIONS_FR = [{ action: 'moved', title: 'J’ai déplacé mon auto' }];
 const MOVED_ACTIONS_ES = [{ action: 'moved', title: 'Ya moví el auto' }];
-const movedActions = (spot) => (spot.lang === 'fr' ? MOVED_ACTIONS_FR : spot.lang === 'es' ? MOVED_ACTIONS_ES : MOVED_ACTIONS);
+const MOVED_ACTIONS_SV = [{ action: 'moved', title: 'Jag har flyttat bilen' }];
+const movedActions = (spot) => (spot.lang === 'fr' ? MOVED_ACTIONS_FR : spot.lang === 'es' ? MOVED_ACTIONS_ES : spot.lang === 'sv' ? MOVED_ACTIONS_SV : MOVED_ACTIONS);
 const sweepPush = (due) => SWEEP_KEYS.includes(due.key);
 const movedData = (spot, car) => ({
   sweep: spot.nextSweepISO,

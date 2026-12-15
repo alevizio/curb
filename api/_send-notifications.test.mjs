@@ -602,6 +602,15 @@ describe('two watches on one device', () => {
     expect(got.aps).toMatchObject({ alert: { title: '🧹 Mañana pasa la barredora' }, category: 'curb-sweep' });
   });
 
+  it('a Swedish watch (spot.lang sv, saved from a page showing Swedish) gets its button in Swedish', async () => {
+    arm2({ ...north, lang: 'sv' }, south);
+    vi.setSystemTime(EVE);
+    await run(bearer());
+    const [sv, en] = send.mock.calls.map(([, p]) => JSON.parse(p));
+    expect(sv).toMatchObject({ title: '🧹 Servicetid i morgon', actions: [{ action: 'moved', title: 'Jag har flyttat bilen' }] });
+    expect(en).toMatchObject({ actions: [{ action: 'moved', title: 'I moved my car' }] });
+  });
+
   it('a muted sweep ("I moved my car") sends nothing more, and the next sweep alerts as usual', async () => {
     arm2(north, south);
     mem['curb:subs'][EP] = rec(EP, north, { moved: north.nextSweepISO });
