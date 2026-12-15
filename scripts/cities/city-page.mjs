@@ -671,6 +671,18 @@ if(CAN_HOVER){
   // <html lang>): the verdict headline gets room above an accented capital ("JUSQU’À", "MÅN", "ATÉ ÀS"), whose mark rose into the
   // kicker over it at Anton's line height. English pages carry no such rule, so they stay as they were (owner, 2026-12-15).
   if (french || spanish || swedish || dutch || italian || portuguese || danish) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
+  // A page with a language layer (British English too) whose city has no parking hours (rule flag 32): while they are on, the car
+  // pill and its label say the rule the car is under, "No parking now" ("Permit holders only now" for permit holders' hours), as
+  // the hover card and the other side's row do, so the layer words it as the sign does; "Sweeping now" is left to a sweep. English
+  // pages keep their pill as it was.
+  if ((french || spanish || swedish || dutch || italian || portuguese || danish || british) && bans) edits.push(
+    ['car pill: the rule it is under', '  let ns=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start))ns=n;});',
+      '  let ns=null,nr=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start)){ns=n;nr=r;}});'],
+    ['car pill: its words while the rule is on', '  const h=hillFor(CARINFO.cnn,CARINFO.lr);',
+      `  const h=hillFor(CARINFO.cnn,CARINFO.lr), nowW=isBanRow(nr)?${permits ? "banWord(nr)+' now'" : "'No parking now'"}:'Sweeping now';`],
+    ['car pill: its label\'s words', "(sw?'sweeping now':", '(sw?nowW.toLowerCase():'],
+    ['car pill: the words', "${sw?'Sweeping now':", '${sw?nowW:'],
+  );
   // a city whose paid sides all charge around the clock (Copenhagen's four zones, every hour of every day): the head says so, "Any
   // time", not the midnight its day's window ends at ("Until 12AM" reads as free after midnight), and the card's hours "Daily, all
   // day". A city with any other paid hours (Amsterdam's) keeps its page as it was.

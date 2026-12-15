@@ -533,6 +533,12 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   whose lines cover under 60% of its curb is drawn only along them (scripts/cities/lisbon.mjs `sideSpans`): its block is cut into
   pieces, ids `<block>.1`, `.2`, each carrying the sides drawn along it (one side draws on the centerline, the page's way). See
   docs/multi-city/lisbon.md.
+  A side inside its window reads in the page's language wherever it shows (2026-12-15, after French pages said "RESTRICTED / SWEEPING
+  NOW"): the verdict, the facts and schedule line, the other side's row, the hover card, the car pill and its label, the alerts toast
+  and the watch's pushes. sweep-window-words.test.mjs runs every language page (and Buenos Aires's and Brazil's dialects) in a VM, draws
+  a day and a night sweep and the city's no parking or permit hours inside their windows, lets the layer translate them and fails on
+  the window's English. On such a page whose city has no parking rules, the car pill says the rule the car is under ("No parking now",
+  "Permit holders only now"; city-page.mjs), never "Sweeping now"; English pages keep their pill as it was.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply
