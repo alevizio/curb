@@ -1,0 +1,218 @@
+{
+ "id": "camden",
+ "name": "Camden",
+ "region": "United Kingdom",
+ "tz": "Europe/London",
+ "center": [
+  51.5418,
+  -0.1468
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   51.5109,
+   -0.2152
+  ],
+  [
+   51.5737,
+   -0.1042
+  ]
+ ],
+ "languages": [
+  "en-GB"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Belsize (CA-B)",
+   "bbox": "-0.1829,51.5419,-0.1509,51.5562"
+  },
+  {
+   "name": "Bloomsbury (CA-E)",
+   "bbox": "-0.1429,51.5178,-0.1222,51.5256"
+  },
+  {
+   "name": "Camden Square (CA-N)",
+   "bbox": "-0.1374,51.5411,-0.1251,51.5488"
+  },
+  {
+   "name": "Camden Town (CA-F)",
+   "bbox": "-0.1561,51.5323,-0.1355,51.5482"
+  },
+  {
+   "name": "East Kentish Town (CA-M)",
+   "bbox": "-0.1500,51.5444,-0.1291,51.5582"
+  },
+  {
+   "name": "Elm Village (CA-X)",
+   "bbox": "-0.1356,51.5371,-0.1295,51.5414"
+  },
+  {
+   "name": "Fortune Green and West End (CA-P)",
+   "bbox": "-0.2108,51.5483,-0.1829,51.5592"
+  },
+  {
+   "name": "Hampstead (CA-H)",
+   "bbox": "-0.1888,51.5503,-0.1591,51.5637"
+  },
+  {
+   "name": "Highgate (CA-U)",
+   "bbox": "-0.1604,51.5547,-0.1391,51.5716"
+  },
+  {
+   "name": "Holborn and Covent Garden (CA-C)",
+   "bbox": "-0.1344,51.5127,-0.1115,51.5208"
+  },
+  {
+   "name": "Kentish Town West (CA-L)",
+   "bbox": "-0.1587,51.5458,-0.1410,51.5551"
+  },
+  {
+   "name": "Kilburn (CA-Q)",
+   "bbox": "-0.2135,51.5398,-0.1910,51.5565"
+  },
+  {
+   "name": "Kilburn Priory (CA-K)",
+   "bbox": "-0.1955,51.5345,-0.1750,51.5455"
+  },
+  {
+   "name": "King's Cross (CA-D)",
+   "bbox": "-0.1360,51.5176,-0.1053,51.5309"
+  },
+  {
+   "name": "North End (CA-V)",
+   "bbox": "-0.1851,51.5622,-0.1793,51.5690"
+  },
+  {
+   "name": "Primrose Hill (CA-J)",
+   "bbox": "-0.1757,51.5358,-0.1474,51.5442"
+  },
+  {
+   "name": "Redington and Frognal (CA-S)",
+   "bbox": "-0.1969,51.5530,-0.1813,51.5630"
+  },
+  {
+   "name": "Somers Town (CA-G)",
+   "bbox": "-0.1483,51.5239,-0.1223,51.5457"
+  },
+  {
+   "name": "Swiss Cottage (CA-R)",
+   "bbox": "-0.1932,51.5406,-0.1778,51.5503"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-06": "Easter Monday",
+  "2026-05-04": "Early May bank holiday",
+  "2026-05-25": "Spring bank holiday",
+  "2026-08-31": "Summer bank holiday",
+  "2026-12-25": "Christmas Day",
+  "2026-12-28": "Boxing Day (substitute day)",
+  "2027-01-01": "New Year's Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-29": "Easter Monday",
+  "2027-05-03": "Early May bank holiday",
+  "2027-05-31": "Spring bank holiday",
+  "2027-08-30": "Summer bank holiday",
+  "2027-12-27": "Christmas Day (substitute day)",
+  "2027-12-28": "Boxing Day (substitute day)"
+ },
+ "holidaysSource": "https://www.gov.uk/bank-holidays",
+ "holidayRule": "all",
+ "fine": "£160",
+ "tow": "sometimes",
+ "fineSource": "https://www.camden.gov.uk/changes-to-penalty-charge-fees",
+ "fineNote": "Camden is a band A borough: parking in a permit bay without a permit is a £160 penalty charge notice (PCN), £80 if paid within 14 days; not paying or overstaying in a pay and display bay is £110, £55 within 14 days. A car in a suspended bay can be moved or removed to the car pound",
+ "agency": "Camden Council, Parking Services",
+ "scheduleUrl": "https://www.camden.gov.uk/controlled-parking-zones",
+ "kinds": true,
+ "suspensions": {
+  "dataset": "av3b-8trg",
+  "page": "https://opendata.camden.gov.uk/d/av3b-8trg",
+  "license": "OGL v3.0"
+ },
+ "sources": [
+  {
+   "name": "Parking Bays (Camden Council)",
+   "url": "https://opendata.camden.gov.uk/d/7hiv-3r9k",
+   "license": "Open Government Licence v3.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Camden Controlled Parking Zones (Camden Council)",
+   "url": "https://opendata.camden.gov.uk/d/vf6e-iymu",
+   "license": "Open Government Licence v3.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Camden Parking Suspensions (Camden Council), read live by the page",
+   "url": "https://opendata.camden.gov.uk/d/av3b-8trg",
+   "license": "Open Government Licence v3.0",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Parking Services Penalty Charge Notices, current financial year (Camden Council): the cross-check",
+   "url": "https://opendata.camden.gov.uk/d/4k7m-4gkk",
+   "license": "Open Government Licence v3.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Streets: OpenStreetMap contributors (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "UK bank holidays, England and Wales (GOV.UK)",
+   "url": "https://www.gov.uk/bank-holidays",
+   "license": "Open Government Licence v3.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "London penalty charge levels from 7 April 2025 (Mayor's decision MD3328)",
+   "url": "https://www.london.gov.uk/md3328-london-councils-request-approval-increase-parking-and-traffic-enforcement-penalty-charges-and",
+   "license": "GLA page",
+   "fetched": "2026-12-14"
+  }
+ ],
+ "credit": "Parking data from Camden Council, under the Open Government Licence v3.0. Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://opendata.camden.gov.uk/d/7hiv-3r9k",
+ "paidNote": "Pay by phone, quoting the location number on the bay's sign · the sign gives the maximum stay",
+ "paidAfterpass": "Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. The bay's sign gives the maximum stay.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the permit, pay and display and loading bays of every street",
+  "owner": "Council",
+  "source": "Camden Council's open data",
+  "rule": "Most Camden streets are permit holders only in the zone's hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, pay by phone in a pay and display bay or come back after the hours on the sign.",
+  "afterpass": "Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.",
+  "dataNotes": "The bays come from Camden Council's parking bay data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. Yellow lines aren't in the data: a single yellow line follows the zone's hours on its entry sign, a double yellow line is no waiting at any time. A street the map leaves blank is missing from the data, not free.",
+  "alerts": "Alerts and calendar reminders run on London time. They come before a side's permit or loading hours start. Pay and display and free sides have none.",
+  "holidays": "The Council doesn't enforce permit, resident, shared use, pay and display and loading bays on bank holidays. Double yellow lines, loading bans, Blue Badge and car club bays still apply. CURB's colours and alerts already know.",
+  "faq": [
+   [
+    "Where can I park without a permit?",
+    "In a pay and display bay or a shared use bay, paying by phone with the location number on its sign, up to the maximum stay the sign gives. Outside a zone's hours, also in permit bays and on single yellow lines. Never on a double yellow line, in a Blue Badge, car club or electric charging bay."
+   ],
+   [
+    "What are the zones?",
+    "Camden is split into controlled parking zones (CPZ), CA-B Belsize to CA-X Elm Village. Each has its hours on the signs where you drive in; a bay's own sign can give other hours, and the bay's sign wins."
+   ],
+   [
+    "What is a bay suspension?",
+    "The Council suspends bays for removals, building and road works, filming and events, with yellow signs on the bay. CURB shows a suspension on the street's card while it's on or starts within 3 days. Parking in a suspended bay gets a penalty charge notice, and the car can be moved."
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Know where to<br>park in Camden",
+  "sub": "Camden parking rules, street by street: the permit, pay and display and loading bays, with alerts.",
+  "from": "from Camden Council open data",
+  "no": "PERMIT HOLDERS",
+  "days": "MON TO FRI",
+  "time": "8.30 <small>AM</small> <span class=\"to\">to</span> 6.30 <small>PM</small>",
+  "tow": "",
+  "plate": "Free until <em>Mon 8.30am</em>"
+ }
+}

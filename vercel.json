@@ -827,6 +827,10 @@
       "destination": "/barcelona/n/:slug.html"
     },
     {
+      "source": "/camden",
+      "destination": "/camden.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

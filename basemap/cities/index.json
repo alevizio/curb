@@ -29,6 +29,11 @@
     "maxzoom": 13,
     "bytes": 6553983
   },
+  "camden": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 12172695
+  },
   "chicago": {
     "build": "20261018",
     "maxzoom": 13,

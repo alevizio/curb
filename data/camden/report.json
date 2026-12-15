@@ -1,0 +1,376 @@
+{
+ "generated": "2026-12-15T05:54:05.333Z",
+ "preview": true,
+ "in": {
+  "bays": 8861,
+  "types": {
+   "disabled (blue badge)": 637,
+   "diplomatic": 16,
+   "doctor": 30,
+   "paid-for": 733,
+   "resident permit holders only": 2377,
+   "electric vehicle recharging": 282,
+   "permit holders only": 2994,
+   "loading": 203,
+   "paid-for (solo motorcycles only)": 322,
+   "free (buses)": 21,
+   "car club": 165,
+   "paid-for / resident permit holders": 149,
+   "trader": 11,
+   "taxi rank": 41,
+   "disabled (dedicated)": 139,
+   "ambulance": 19,
+   "paid-for (buses)": 7,
+   "free (bicycles)": 24,
+   "cycle hire": 49,
+   "police": 6,
+   "disabled (green permit)": 27,
+   "loading / resident permit holders": 8,
+   "loading / disabled (blue badge)": 10,
+   "trader / resident permit holders": 14,
+   "paid-for / permit holders": 135,
+   "loading / paid-for": 4,
+   "free (buses)  / loading": 1,
+   "trader / permit holders": 15,
+   "loading / parking": 3,
+   "trader / paid-for": 1,
+   "free": 3,
+   "dockless bike hire": 205,
+   "solo motorcycles": 12,
+   "permit holders ev charging only": 178,
+   "trader / permit holders / paid-for": 1,
+   "(off-street) protected permit holders only": 9,
+   "(off-street) permit holders only": 10
+  },
+  "zoneRows": 53,
+  "osmWays": 18037,
+  "namedWays": 17820,
+  "blocks": 15408,
+  "pcns": 90463,
+  "osmTimestamp": "2026-12-15T05:07:34Z"
+ },
+ "meaning": {
+  "rule": "What each restriction_type means for a car without a permit (USE in scripts/cities/camden.mjs); outside its hours a bay is free",
+  "USE": {
+   "permit holders only": "permit",
+   "resident permit holders only": "permit",
+   "(off-street) permit holders only": "permit",
+   "(off-street) protected permit holders only": "permit",
+   "paid-for": "paid",
+   "paid-for / permit holders": "paid",
+   "paid-for / resident permit holders": "paid",
+   "loading / paid-for": "paid",
+   "trader / paid-for": "paid",
+   "trader / permit holders / paid-for": "paid",
+   "loading": "loading",
+   "loading / resident permit holders": "loading",
+   "loading / disabled (blue badge)": "loading",
+   "disabled (blue badge)": "no",
+   "disabled (dedicated)": "no",
+   "disabled (green permit)": "no",
+   "electric vehicle recharging": "no",
+   "permit holders ev charging only": "no",
+   "car club": "no",
+   "dockless bike hire": "no",
+   "cycle hire": "no",
+   "taxi rank": "no",
+   "doctor": "no",
+   "ambulance": "no",
+   "diplomatic": "no",
+   "police": "no",
+   "trader": "no",
+   "trader / permit holders": "no",
+   "trader / resident permit holders": "no",
+   "free (bicycles)": "no",
+   "free (buses)": "no",
+   "paid-for (buses)": "no",
+   "free (buses)  / loading": "no",
+   "solo motorcycles": "moto",
+   "paid-for (solo motorcycles only)": "moto",
+   "free": "free",
+   "loading / parking": "other"
+  }
+ },
+ "hours": {
+  "unreadable": 0,
+  "examples": []
+ },
+ "placement": {
+  "method": "Each bay on the block of its road (OpenStreetMap, the same name) nearest to it within 30 m, along it (not past its ends); its side is where most points of its outline lie, its stretch of kerb from where they fall along the block.",
+  "bays": {
+   "placed": 8694,
+   "noBlock": 167
+  },
+  "noBlockExamples": [
+   "Frognal Rise (resident permit holders only)",
+   "Heath Street (paid-for)",
+   "Holly Place (resident permit holders only)",
+   "Holly Place (resident permit holders only)",
+   "Frognal Rise (car club)",
+   "Fitzroy Street (paid-for (solo motorcycles only))",
+   "Bloomsbury Square (resident permit holders only)",
+   "High Holborn (disabled (green permit))",
+   "Serle Street (taxi rank)",
+   "Brooke Street (taxi rank)",
+   "Bedford Row (resident permit holders only)",
+   "Dorrington Street (resident permit holders only)",
+   "Ormond Close (resident permit holders only)",
+   "Barbon Close (resident permit holders only)",
+   "Ormond Close (ambulance)"
+  ]
+ },
+ "sides": {
+  "placed": 3165,
+  "drawn": 2595,
+  "skipped": 570,
+  "skippedWhy": {
+   "bays cover under 40% of its kerb": 564,
+   "paid and restricted": 6
+  },
+  "skippedExamples": {
+   "bays cover under 40% of its kerb": [
+    "Mount Vernon (o25681341-8947290953 R, 4.6% of its kerb): resident permit holders only",
+    "Fitzjohn's Avenue (o357444720-1693138359 L, 17.9% of its kerb): resident permit holders only",
+    "Akenside Road (o1692355618-1692355652 L, 27.1% of its kerb): resident permit holders only",
+    "Arkwright Road (o25291127-1670708103 R, 36.9% of its kerb): resident permit holders only",
+    "Frognal (o1670708168-1670708180 R, 15.5% of its kerb): resident permit holders only",
+    "Frognal Lane (o1190640873-1670708168 R, 20.7% of its kerb): resident permit holders only",
+    "Langland Gardens (o25291126-1693138378 L, 31.6% of its kerb): resident permit holders only",
+    "Belsize Lane (o1692355549-1692355555 L, 14.5% of its kerb): resident permit holders only"
+   ],
+   "paid and restricted": [
+    "Nutley Terrace (o25291114-1692355580 R, 73.7% of its kerb): paid-for, car club, free (buses), resident permit holders only",
+    "Queen Square (o108905-25475740 R, 88.8% of its kerb): taxi rank, paid-for (solo motorcycles only), disabled (blue badge), paid-for, resident permit holders only, ambulance",
+    "Prince of Wales Road (o109202-25596043 L, 57.9% of its kerb): paid-for (solo motorcycles only), permit holders only, disabled (blue badge), doctor, paid-for",
+    "Belsize Lane (o1692355699-1693138269 R, 41.1% of its kerb): resident permit holders only, paid-for, free (buses)",
+    "Royal College Street (o152219-7346592971 R, 65% of its kerb): loading, resident permit holders only, paid-for",
+    "St. Pancras Way (o2592933733-10065602428 L, 97.6% of its kerb): loading, paid-for, resident permit holders only"
+   ]
+  },
+  "coverRule": "A side is drawn when its bays cover 40% or more of its kerb (the block's length less 10 m at each end, where the junction takes the kerb)"
+ },
+ "out": {
+  "blocks": 1711,
+  "sides": 2595,
+  "bothSides": 884,
+  "rules": 14822,
+  "byKind": {
+   "paid": 375,
+   "never": 209,
+   "timed": 2009,
+   "free": 2
+  },
+  "km": {
+   "paid": 15.9,
+   "never": 6.5,
+   "timed": 148.5,
+   "free": 0.2
+  },
+  "mainUse": {
+   "timed": {
+    "permit holders only": 983,
+    "resident permit holders only": 813,
+    "loading": 41,
+    "car club": 12,
+    "free (buses)": 3,
+    "disabled (blue badge)": 58,
+    "taxi rank": 7,
+    "doctor": 8,
+    "paid-for (buses)": 3,
+    "cycle hire": 3,
+    "free (bicycles)": 1,
+    "loading / resident permit holders": 4,
+    "trader / resident permit holders": 4,
+    "electric vehicle recharging": 15,
+    "trader": 3,
+    "police": 1,
+    "permit holders ev charging only": 14,
+    "disabled (dedicated)": 12,
+    "trader / permit holders": 6,
+    "dockless bike hire": 18
+   },
+   "paid": {
+    "paid-for / resident permit holders": 58,
+    "paid-for": 251,
+    "paid-for / permit holders": 65,
+    "loading / paid-for": 1
+   },
+   "never": {
+    "doctor": 1,
+    "disabled (blue badge)": 39,
+    "paid-for (solo motorcycles only)": 26,
+    "resident permit holders only": 36,
+    "car club": 10,
+    "ambulance": 3,
+    "free (bicycles)": 3,
+    "cycle hire": 19,
+    "taxi rank": 7,
+    "disabled (green permit)": 3,
+    "permit holders ev charging only": 3,
+    "loading / disabled (blue badge)": 3,
+    "disabled (dedicated)": 9,
+    "permit holders only": 10,
+    "loading": 15,
+    "electric vehicle recharging": 11,
+    "dockless bike hire": 10,
+    "diplomatic": 1
+   },
+   "free": {
+    "free": 2
+   }
+  },
+  "permitSides": 1918,
+  "segmentsMB": 0.85
+ },
+ "paidFacts": {
+  "sides": 375,
+  "stays": {
+   "2 hours": 320,
+   "1 hour": 38,
+   "4 hours": 16,
+   "30 minutes": 1
+  },
+  "tariffs": {
+   "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)": 156,
+   "EV: £5.10 / 1: £6.13 (AQ surcharge: Petrol: £1.53 / Diesel: £3.06) / 2: £7.95 (AQ surcharge: Petrol: £1.98 / Diesel: £3.98)": 126,
+   "EV: £7.00 / 1: £8.41 (AQ surcharge: Petrol: £2.10 / Diesel: £4.20) / 2: £10.92 (AQ surcharge: Petrol: £2.73 / Diesel: £5.46)": 93
+  },
+  "examples": [
+   {
+    "c": "o25609613-25609614",
+    "side": "R",
+    "stay": "2 hours",
+    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
+   },
+   {
+    "c": "o11610361-1670708180",
+    "side": "L",
+    "stay": "2 hours",
+    "tariff": "EV: £5.10 / 1: £6.13 (AQ surcharge: Petrol: £1.53 / Diesel: £3.06) / 2: £7.95 (AQ surcharge: Petrol: £1.98 / Diesel: £3.98)"
+   },
+   {
+    "c": "o1261487300-1670708259",
+    "side": "L",
+    "stay": "2 hours",
+    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
+   },
+   {
+    "c": "o26867190-7824436377",
+    "side": "R",
+    "stay": "2 hours",
+    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
+   },
+   {
+    "c": "o26867190-684494676",
+    "side": "R",
+    "stay": "2 hours",
+    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
+   }
+  ]
+ },
+ "holidays": {
+  "kept": 16,
+  "source": "https://www.gov.uk/bank-holidays",
+  "rule": "England and Wales bank holidays from GOV.UK. On them the Council doesn't enforce resident, permit, shared use, pay and display, business permit, doctors' and loading bays, nor single yellow lines without a loading ban; double yellow lines, loading bans, bus stops, Blue Badge and car club bays still apply (the Council's public holiday parking page as search engines quote it, 14 December 2026: read it before launch). Its PCNs agree (pcnCheck). 24 December is left out: the Council enforced these bays on 24 December 2025.",
+  "pcnCheck": {
+   "codes": "11, 05, 12, 16, 19 (pay and display, permit and shared use bays)",
+   "ordinaryWeekday": 443,
+   "bankHolidays": {
+    "2025-04-18": 0,
+    "2025-04-21": 0,
+    "2025-05-05": 1,
+    "2025-05-26": 2,
+    "2025-08-25": 0,
+    "2025-12-25": 0,
+    "2025-12-26": 1,
+    "2026-01-01": 0
+   },
+   "christmas": {
+    "2025-12-23": 410,
+    "2025-12-24": 218,
+    "2025-12-29": 390,
+    "2025-12-30": 276,
+    "2025-12-31": 258,
+    "2026-01-02": 357
+   },
+   "reading": "On the 8 bank holidays the Council wrote 4 such PCNs in all, against 443 on an ordinary weekday: it doesn't enforce these bays on bank holidays. On 24 December 2025 it wrote 218: Christmas Eve is enforced, so it is not a holiday here."
+  }
+ },
+ "ticketCheck": {
+  "source": "https://opendata.camden.gov.uk/d/4k7m-4gkk",
+  "period": "2026-04-01 to 2026-12-11",
+  "method": "PCNs with the officer's GPS fix: the nearest drawn block within 15 m, at the time written. permit = codes 12, 16, 19 (a permit or shared use bay: restricted if permit, paid or no parking then); paid = 11, 05 (paid then); loading = 25 (no parking then).",
+  "permit": {
+   "pcns": 39683,
+   "onDrawnBlock": 34147,
+   "bankHoliday": 3,
+   "sideRestricted": 28198,
+   "otherSideRestricted": 4891,
+   "bothFree": 1055,
+   "asTheSign": 25527,
+   "examples": [
+    "12R 2026-04-01T21:53 Wed on Denmark Street (o21665140-21665589 L)",
+    "12R 2026-04-02T13:29 Thu on Chalton Street (o25475206-3978839008 L)",
+    "16Q 2026-04-02T16:59 Thu on Highgate Road (o201054-25588240 L)",
+    "16Q 2026-04-04T08:45 Sat on Queen's Crescent (o227850-9012819349 L)",
+    "16Q 2026-04-04T08:45 Sat on Bassett Street (o25473319-29739878 R)",
+    "16 2026-04-04T08:46 Sat on Iverson Road (o405303202-1671182747 L)",
+    "12A 2026-04-04T08:49 Sat on Iverson Road (o405309927-1671182817 L)",
+    "16Q 2026-04-04T09:09 Sat on Allcroft Road (o732696444-13329491715 L)",
+    "16Q 2026-04-04T09:13 Sat on Allcroft Road (o732696444-13329491715 R)",
+    "16Q 2026-04-04T09:44 Sat on Bassett Street (o25473319-29739878 R)",
+    "12R 2026-04-04T13:13 Sat on Fairhazel Gardens (o702278195-2472018671 R)",
+    "12R 2026-04-04T15:11 Sat on Howitt Road (o25498638-1694551642 R)"
+   ],
+   "share": "96.9% written while the block reads restricted (82.6% on the side the fix lies), 3.1% while it reads free; 74.8% with a side of the bay's own kind then"
+  },
+  "paid": {
+   "pcns": 42201,
+   "onDrawnBlock": 34187,
+   "bankHoliday": 0,
+   "sideRestricted": 26288,
+   "otherSideRestricted": 7439,
+   "bothFree": 460,
+   "asTheSign": 17095,
+   "examples": [
+    "11U 2026-04-02T12:38 Thu on Highgate Road (o201054-25588240 L)",
+    "05 2026-04-02T13:08 Thu on Highgate Road (o201054-25588240 L)",
+    "05 2026-04-02T13:35 Thu on Highgate Road (o201054-25588240 L)",
+    "11 2026-04-02T15:54 Thu on Highgate Road (o201054-25588240 L)",
+    "11 2026-04-02T17:20 Thu on Highgate Road (o201054-25588240 L)",
+    "11 2026-04-04T15:05 Sat on Argyle Square (o107887-25500891 L)",
+    "05 2026-04-04T15:19 Sat on Howitt Road (o25498638-1694551642 R)",
+    "11 2026-04-04T16:13 Sat on Howitt Road (o25498638-1694551642 R)",
+    "05 2026-04-04T16:31 Sat on Howitt Road (o25498638-1694551642 R)",
+    "11 2026-04-04T16:40 Sat on Burghley Road (o25453859-248453417 R)",
+    "05 2026-04-04T16:47 Sat on Burghley Road (o25453859-248453417 R)",
+    "05 2026-04-04T16:50 Sat on Burghley Road (o25453859-248453417 R)"
+   ],
+   "share": "98.7% written while the block reads restricted (76.9% on the side the fix lies), 1.3% while it reads free; 50% with a side of the bay's own kind then"
+  },
+  "loading": {
+   "pcns": 4672,
+   "onDrawnBlock": 3486,
+   "bankHoliday": 0,
+   "sideRestricted": 2476,
+   "otherSideRestricted": 754,
+   "bothFree": 256,
+   "asTheSign": 1915,
+   "examples": [
+    "25 2026-04-02T13:48 Thu on Highgate Road (o201054-25588240 L)",
+    "25 2026-04-02T13:51 Thu on Highgate Road (o201054-25588240 L)",
+    "25 2026-04-05T09:47 Sun on Chester Road (o25416228-620812200 R)",
+    "25 2026-04-05T14:59 Sun on Millman Street (o11767210-734536096 L)",
+    "25 2026-04-07T12:20 Tue on Highgate West Hill (o4033050681-7927913532 R)",
+    "25 2026-04-10T12:16 Fri on Swain's Lane (o25525805-248231074 L)",
+    "25 2026-04-10T22:52 Fri on High Holborn (o26699561-6940326497 L)",
+    "25 2026-04-11T15:07 Sat on Plender Street (o152218-26618768 L)",
+    "25 2026-04-11T16:08 Sat on Princeton Street (o25503715-25503716 L)",
+    "25 2026-04-11T16:35 Sat on Princeton Street (o25503715-25503716 L)",
+    "25 2026-04-11T16:41 Sat on Princeton Street (o25503715-25503716 L)",
+    "25 2026-04-12T15:49 Sun on Hampstead Hill Gardens (o25454061-25498631 R)"
+   ],
+   "share": "92.7% written while the block reads restricted (71% on the side the fix lies), 7.3% while it reads free; 54.9% with a side of the bay's own kind then"
+  }
+ }
+}

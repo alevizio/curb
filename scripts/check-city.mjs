@@ -106,8 +106,10 @@ try {
     await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c), { timeout: 30000, polling: 250 }, ban).catch(() => {});
     const b = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.ns && isBanRow(x.side.row)); if (!o) return null;
       openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
-      return { facts: el('.facts'), sched: el('.asched'), peek: el('.peek'), tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, ban);
-    check(!!b && /\bNo parking\b/i.test(b.facts) && !/\bSweeps\b/i.test(b.facts) && /· no parking\b/.test(b.sched) && /· no parking /.test(b.tip)
+      return { permit: (Number(o.side.row.flags) & 256) !== 0, facts: el('.facts'), sched: el('.asched'), peek: el('.peek'), tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, ban);
+    // (a permit holders' rule, flag 256 in Camden, reads as its sign: "Permit only" in the facts, "· permit holders only")
+    const word = b && b.permit ? 'permit holders' : 'no parking', fact = b && b.permit ? 'Permit only' : 'No parking';
+    check(!!b && new RegExp(`\\b${fact}\\b`, 'i').test(b.facts) && !/\bSweeps\b/i.test(b.facts) && new RegExp(`· ${word}\\b`).test(b.sched) && new RegExp(`· ${word} `).test(b.tip)
       && !/No sweeping until|Sweeping now|Sweeping extended/i.test(b.peek + ' ' + b.tip), `a no parking rule reads "no parking" (${b && b.sched})`);
   }
 
@@ -286,6 +288,69 @@ try {
       && (spain ? !voseo.test(all) && /Busca una calle/.test(es.search) && /\b(aparcar|Aparcamiento|Acera|acera)\b/.test(all) : /Buscá una calle/.test(es.search)),
       `in Spanish the page reads ${spain ? 'Spain\'s' : 'Buenos Aires\'s'} Spanish (${sheets.filter(Boolean).map((t) => t.slice(0, 60)).join(' ¦ ')})`);
     await f.close();
+  }
+
+  // a British city (city.json languages ['en-GB'], Camden; lib/i18n-gb.js): the page in British English for everyone, its dates day
+  // first and its clock as UK signs write it ("Tue 15 Dec", "8.30am"), pounds and Celsius (the European checks of
+  // docs/multi-city/europe.md); a permit side worded as its sign ("Permit holders only") and its alert carrying the flag (256);
+  // the Council's bay suspensions on the street's card (city.json suspensions), from a fixture standing in for its live data
+  if ((city.languages || []).includes('en-GB')) {
+    const g = await b.newPage();
+    await g.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    g.on('pageerror', (e) => errors.push('en-GB: ' + e.message));
+    const weather = [];
+    g.on('request', (r) => { if (/open-meteo\.com/.test(r.url())) weather.push(r.url()); });
+    await g.evaluateOnNewDocument(() => { try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    // a suspension on the permit side's street, on now: the Council's live data answered by a fixture (no network)
+    let susp = null;
+    if (city.suspensions) {
+      await g.setRequestInterception(true);
+      g.on('request', (r) => {
+        if (!r.url().includes(`/resource/${city.suspensions.dataset}.json`) || !susp) return r.continue();
+        const now = new Date(), p = (n) => String(n).padStart(2, '0'), day = (t) => `${t.getUTCFullYear()}-${p(t.getUTCMonth() + 1)}-${p(t.getUTCDate())}`;
+        r.respond({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*', 'Last-Modified': now.toUTCString() },
+          body: JSON.stringify([{ suspension_reference: '900001', suspension_type: 'Permit Holders Only', suspension_reason: 'Domestic Removal', suspension_status: 'Suspended',
+            suspension_start_date: `${day(new Date(+now - 864e5))}T00:00:00.000`, suspension_end_date: `${day(new Date(+now + 864e5))}T23:59:00.000`,
+            location_description: 'Whole bay outside 10 to 14', road_name: susp.s, location_point: { type: 'Point', coordinates: susp.pt } }]) });
+      });
+    }
+    await g.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await g.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+    // a permit side with a coming permit window, a point 5 m off its line on its side (where its bays are), at street zoom
+    const q = await g.evaluate(async () => {
+      for (const bl of await PLACE.load()) for (const [lr, , rules] of bl.d) if (rules.some((r) => r[5] & 256) && PLACE.rowsOf(bl).some((r) => r.cnnrightleft === lr && nextSweep(r))) {
+        const m = PLACE.midpoint(bl.g), i = Math.max(1, bl.g.findIndex((x) => x === bl.g.reduce((a, c) => (Math.hypot(c[0] - m[0], c[1] - m[1]) < Math.hypot(a[0] - m[0], a[1] - m[1]) ? c : a))));
+        const [a, z] = [bl.g[Math.min(i, bl.g.length - 1) - 1], bl.g[Math.min(i, bl.g.length - 1)]], k = Math.cos(m[1] * Math.PI / 180);
+        const dx = (z[0] - a[0]) * k, dy = z[1] - a[1], n = Math.hypot(dx, dy) || 1, s = lr === 'L' ? 1 : -1;   // the left normal (-dy, dx)
+        return { c: String(bl.c), lr, s: bl.s, m, pt: [m[0] + (s * -dy / n) * 5 / 111320 / k, m[1] + (s * dx / n) * 5 / 111320] };
+      }
+      return null;
+    });
+    susp = q;
+    check(!!q, 'en-GB: a permit side with a coming window exists');
+    if (q) {
+      await g.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), q);
+      await g.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, q.c).catch(() => {});
+      const spot = await g.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.rows.some((r) => r.cnnrightleft === x.lr) && y.side.ns);
+        if (!o) return null; openSheet(o.group, o.side.key); const s = alertSpotFor(o.group, o.side, o.side.ns, o.side.row); return s && (s.rules || []).map((r) => r.flags || 0); }, q);
+      await g.waitForFunction(() => document.querySelector('#towSlot .tow'), { timeout: 20000, polling: 250 }).catch(() => {});
+      await g.evaluate(() => document.getElementById('towBtn')?.click());
+      await new Promise((r) => setTimeout(r, 600));
+      const v = await g.evaluate(() => ({ lang: document.documentElement.lang, item: !!document.getElementById('imLang'),
+        text: document.getElementById('sheetBody').textContent.replace(/\s+/g, ' ').trim(), sched: document.querySelector('#sheetBody .asched')?.textContent || '',
+        tow: document.getElementById('towSlot')?.textContent.replace(/\s+/g, ' ').trim() || '', bar: document.getElementById('barDate')?.textContent || '',
+        facts: [...document.querySelectorAll('#sheetBody .facts > div')].map((d) => [...d.children].map((x) => x.textContent).join(' ')) }));
+      check(v.lang === 'en-GB' && !v.item, `en-GB: the page says en-GB, with no language switch (${v.lang})`);
+      check(!/\d(:\d{2})? ?(AM|PM)\b|\b\d{1,2}\/\d{1,2}\b/.test(v.text + ' ' + v.bar) && /\d(\.\d{2})?(am|pm)\b|\bnoon\b|\bmidnight\b/.test(v.text)
+        && /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(v.bar),
+        `en-GB: dates day first and the clock as UK signs write it (${v.bar} · ${v.sched})`);
+      check(!/\bcurb|\bcolor|\bneighborhood|\bticket\b/.test(v.text) && v.facts.some((f) => /^PCN £\d/.test(f)), `en-GB: British words, the fine in pounds as a PCN (${v.facts.join(' · ')})`);
+      check(/permit holders only/i.test(v.sched) && !!spot && spot.some((f) => f & 256), `en-GB: a permit side says "permit holders only" and its alert keeps the flag (${v.sched}; flags ${spot})`);
+      if (city.suspensions) check(/^Bay suspended · now until (tomorrow|\w{3} \d{1,2} \w{3})\b/.test(v.tow) && /Source: Camden Council/.test(v.tow) && /Domestic Removal/.test(v.tow) && /The posted sign wins/.test(v.tow),
+        `en-GB: a suspension on the street shows on its card, with its details and source (${v.tow.slice(0, 70)})`);
+      check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `en-GB: the weather in Celsius (${weather.length} reads)`);
+    }
+    await g.close();
   }
 
   // a city with a winter rule (city.json winter: Madison): as the City's switch says today, then on an enforced night (a weekly

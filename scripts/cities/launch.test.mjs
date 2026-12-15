@@ -136,6 +136,21 @@ describe('a preview (any city built but not public yet)', () => {
   }
 });
 
+describe('a share-alike source (owner, 2026-12-14: "share alike", the data files marked)', () => {
+  // a city whose blocks are drawn from a share-alike source (city.json source `derived`: Camden's streets from OpenStreetMap)
+  // offers its segments.json under that licence and says so in its _meta, naming the licence and the source
+  const ALIKE = /ODbL|BY-SA|share.?alike/i;
+  for (const id of BUILT) {
+    const derived = (json(`data/${id}/city.json`).sources || []).filter((s) => s.derived && ALIKE.test(s.license || ''));
+    if (!derived.length) continue;
+    it(`${id}: segments.json carries the licence of ${derived.map((s) => s.license).join(', ')}`, () => {
+      const meta = json(`data/${id}/segments.json`)._meta || {};
+      for (const s of derived) expect(meta.license, id).toContain(s.license.match(ALIKE)[0]);
+      expect(meta.license).toMatch(/OpenStreetMap|contributors/);
+    });
+  }
+});
+
 describe('/cities', () => {
   it('is routed, in the sitemap, and lists San Francisco, Boston and every public city with its map and page', () => {
     expect(routed('/cities')).toEqual({ source: '/cities', destination: '/cities.html' });
