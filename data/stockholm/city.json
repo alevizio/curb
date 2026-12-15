@@ -543,13 +543,14 @@
   }
  },
  "og": {
-  "h1": "Know where to<br>park in Stockholm",
-  "sub": "Stockholm service times, block by block: the night or day each side is cleaned, with alerts.",
-  "from": "from the City of Stockholm's open data",
-  "no": "NO PARKING",
-  "days": "WED NIGHT",
-  "time": "12 <small>AM</small> <span class=\"to\">to</span> 6 <small>AM</small>",
+  "h1": "Vet var du<br>kan parkera i<br>Stockholm",
+  "h1Size": 62,
+  "sub": "Servicetiden på varje sida av gatan, natt som dag, med aviseringar.",
+  "from": "med data från Stockholms stad",
+  "no": "SERVICETID",
+  "days": "NATT MOT ONSDAG",
+  "time": "0–6",
   "tow": "",
-  "plate": "Park until <em>Tue night</em>"
+  "plate": "Parkera till <em>natten mot ons</em>"
  }
 }

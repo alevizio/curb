@@ -379,9 +379,12 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [] }) {
         'Service time, fines and public holidays: the City\'s parking pages (parkering.stockholm)': 'Servicetider, felparkeringsavgifter och helgdagar: stadens parkeringssidor (parkering.stockholm)',
       },
     },
-    og: { h1: 'Know where to<br>park in Stockholm', sub: 'Stockholm service times, block by block: the night or day each side is cleaned, with alerts.',
-      from: 'from the City of Stockholm\'s open data', no: 'NO PARKING', days: 'WED NIGHT', time: '12 <small>AM</small> <span class="to">to</span> 6 <small>AM</small>',
-      tow: '', plate: 'Park until <em>Tue night</em>' },
+    // the share card (scripts/cities/og-city.mjs) in Swedish, as Barcelona's is in Spanish: the inner city's sign as the signs speak
+    // ("natt mot onsdag", 0 to 6) and the page's verdict on the plate
+    // ("kan", not "får": the ring of a capital Å runs into the line above at the card's leading)
+    og: { h1: 'Vet var du<br>kan parkera i<br>Stockholm', h1Size: 62, sub: 'Servicetiden på varje sida av gatan, natt som dag, med aviseringar.',
+      from: 'med data från Stockholms stad', no: 'SERVICETID', days: 'NATT MOT ONSDAG', time: '0–6', tow: '',
+      plate: 'Parkera till <em>natten mot ons</em>' },
   };
 }
 
