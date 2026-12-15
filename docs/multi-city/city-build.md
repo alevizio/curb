@@ -82,7 +82,9 @@ A **rule** is one of:
   has no dates and no rate: `[2, 8, 16, 31, 3103, 1, 0, 0, "11-01/05-15"]`. lib/city.js treats a date outside it as out of season
   (no sweep, no alert, no holiday card), the sheet says "Swept November 1 to May 15", and a saved alert keeps it (api/_spot.js).
   Odd or even ISO weeks ("udda veckor") are listed dates ([stockholm.md](stockholm.md)), and so is a weekday on odd or even calendar
-  dates ("venerdì dispari", [florence.md](florence.md)).
+  dates ("venerdì dispari", [florence.md](florence.md)), and a day of the month ("Gäller den 24:e varje månad": one list per day, "d24",
+  from the first of the build's month, so the page never reads a month whose date is past as off season: [malmo.md](malmo.md); the
+  street pages say "on the 24th of every month").
 - `dates`: local dates `"YYYY-MM-DD"`, for cities that publish dates instead of a pattern (Chicago, Saint Paul,
   Norfolk). List every date the build knows, at least through the end of the current season. When thousands of sides
   share a list, store it once in the file's top level `dates: { name: [...] }` and name it in the rule.
@@ -117,11 +119,12 @@ Keep `segments.json` under about 6 MB. If a city is bigger, say so in the report
 - `languages` lists the page's languages besides English, each with its words for the city's own sentences: `['fr', 'en']` and
   `words_fr` (Montréal), `['es']` or `['es-ES']` and `words_es` (Buenos Aires, Barcelona), `['sv', 'en']` and `words_sv`
   (Stockholm: `rule`, `when`, `afterpass`, `dataNotes`, `alerts`, `holidays`, `source`, `credit`, `fineNote`, and `pages`, the
-  readable pages' own phrases such as its sources' names), `['it', 'en']` and `words_it` (Florence: the same keys, and `name`, the
-  city's name in Italian, "Firenze"), `['pt-PT', 'en']` (or Brazil's `'pt-BR'`) and `words_pt` (Lisbon: the same keys, `paidNote`,
-  `paidAfterpass`, `name` for its own name, "Lisboa", and `hood`, its word for a neighborhood), and `['da', 'en']` and `words_da`
-  (Copenhagen: the same keys, `paidNote`, `paidAfterpass`, and `zones`, the paid card's zone lines in Danish). Money outside euros,
-  pounds and dollars is written with its code first, as English does: "SEK 1,100", "DKK 510".
+  readable pages' own phrases such as its sources' names; Malmö adds `terms`, the City's word for its rule where the layer says
+  servicetid: miljöparkering, and `fact`, the card's short label for it: "Städning"), `['it', 'en']` and `words_it` (Florence: the
+  same keys, and `name`, the city's name in Italian, "Firenze"), `['pt-PT', 'en']` (or Brazil's `'pt-BR'`) and `words_pt` (Lisbon:
+  the same keys, `paidNote`, `paidAfterpass`, `name` for its own name, "Lisboa", and `hood`, its word for a neighborhood), and
+  `['da', 'en']` and `words_da` (Copenhagen: the same keys, `paidNote`, `paidAfterpass`, and `zones`, the paid card's zone lines in
+  Danish). Money outside euros, pounds and dollars is written with its code first, as English does: "SEK 1,100", "DKK 510".
 
 ## report.json
 

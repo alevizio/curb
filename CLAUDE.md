@@ -454,6 +454,13 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   occurrence's whole window ("Krukmakargatan (södra sidan): servicetid i natt kl. 0–6"), "Jag har flyttat bilen" on the web button.
   A season with days (segments.json rule[8], "11-01/05-15": lib/city.js `suspended`) is Stockholm's too. See
   docs/multi-city/stockholm.md.
+  Malmö (a local preview, 2026-12-15) speaks the same Swedish in its own word for its rule: city.json `words_sv.terms` (miljöparkering,
+  miljöparkeringen, miljöparkeringar, städdag where the layer says servicetid, servicetiden, servicetider, servicedag) goes to the
+  layer's startI18n `terms` (city-page.mjs, city-pages.mjs), which puts them in after every rule in the case written (the card's fact
+  label takes words_sv.fact, "Städning": "Miljöparkering" runs into the next column), and through
+  lib/city-configs.js to a Swedish watch's pushes (lib/notify-core.js `svTermed`). Its ban is once a month on a date ("8-12 Gäller den
+  24:e varje månad"), weekends and holidays included: rules on listed dates, one list per day ("d24"), worded on the street pages "8 AM
+  to 12 PM on the 24th of every month" (city-hoods.mjs `monthDay`; "8–12 den 24:e varje månad" in Swedish). See docs/multi-city/malmo.md.
   Italian the same way through lib/i18n-it.js (city.json `languages: ['it','en']` + `words_it`; Florence, public since
   2026-12-15): the words of Florence's signs, the Comune and Alia (pulizia strada, divieto di sosta, rimozione, multa, festivi, "lato
   nord-ovest", "Rioni", "tu"), the 24 hour clock as the signs write it ("0–6", "13.30–18.30", "ore 21"), dates day first ("ven 25
