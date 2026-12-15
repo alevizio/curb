@@ -2,6 +2,7 @@
 // service worker must keep only act-now pushes on screen.
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import '../lib/fixtures/city-buenos-aires.mjs';   // Buenos Aires's config, while its data stays out of the repo
+import '../lib/fixtures/city-swiss-german.mjs';   // a Swiss German city (Basel's id, Geneva's facts) while Basel stays on its branch
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
@@ -92,6 +93,18 @@ describe('test push', () => {
     expect(plan.map((p) => [p.title, p.body])).toEqual([
       ['Test · Kvällen före (mån kl. 20)', '🧹 Servicetid i morgon. Bergviksvägen (nordöstra sidan): servicetid kl.\u00a08–16. Flytta bilen i kväll och slipp stressen i morgon.'],
       ['Test · 30 min före (tis kl. 7.30)', '🚗 Flytta bilen. Bergviksvägen (nordöstra sidan): servicetid om ~30\u00a0min. Här kommer p-boten snabbt.'],
+    ]);
+    expect((await call({ which: 'eve', spot })).plan[0].title).toBe('Test · Night before (Mon 8 PM)');   // English, as before
+  });
+
+  it('a German watch (Basel, spot.lang de) previews in German: the label, the day and the hour as the page writes them, Switzerland\'s', async () => {
+    // a no parking rule Tuesday 7 AM to 8 PM (Basel's own sides have no alerts; the words are any German watch's): Tue 22 Dec 2026
+    const rule = { weekday: 'tue', fromhour: '7', tohour: '20', week1: '1', week2: '1', week3: '1', week4: '1', week5: '1', holidays: '0', flags: 32 };
+    const spot = { corridor: 'Steinenvorstadt', blockside: 'East side', city: 'basel', rules: [rule], nextSweepISO: '2026-12-22T06:00:00.000Z' };
+    const { plan } = await call({ which: 'all', level: 'normal', spot: { ...spot, lang: 'de' } });
+    expect(plan.map((p) => [p.title, p.body])).toEqual([
+      ['Test · Am Vorabend (Mo 20\u00a0Uhr)', 'Parkverbot morgen ab 7\u00a0Uhr. Steinenvorstadt (Ostseite): Parkverbot 7–20\u00a0Uhr. Fahr das Auto vorher weg. Es kann abgeschleppt werden.'],
+      ['Test · 30 Min. vorher (Di 6.30\u00a0Uhr)', '🚗 Auto wegfahren · ~30\u00a0Min. Steinenvorstadt (Ostseite): Parkverbot 7–20\u00a0Uhr.'],
     ]);
     expect((await call({ which: 'eve', spot })).plan[0].title).toBe('Test · Night before (Mon 8 PM)');   // English, as before
   });

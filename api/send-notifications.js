@@ -132,9 +132,10 @@ const MOVED_ACTIONS_IT = [{ action: 'moved', title: "Ho spostato l'auto" }];
 // a Portuguese watch's (spot.lang 'pt': Lisbon), in Portugal's words and Brazil's alike
 const MOVED_ACTIONS_PT = [{ action: 'moved', title: 'Já mudei o carro' }];
 const MOVED_ACTIONS_DA = [{ action: 'moved', title: 'Jeg har flyttet bilen' }];
+const MOVED_ACTIONS_DE = [{ action: 'moved', title: 'Auto weggefahren' }];   // a German watch's (lib/i18n-de.js: Basel)
 const movedActions = (spot) => (spot.lang === 'fr' ? (cityOf(spot).dialect === 'fr-FR' ? MOVED_ACTIONS_FR_FR : MOVED_ACTIONS_FR)
   : spot.lang === 'es' ? MOVED_ACTIONS_ES : spot.lang === 'sv' ? MOVED_ACTIONS_SV : spot.lang === 'it' ? MOVED_ACTIONS_IT
-  : spot.lang === 'pt' ? MOVED_ACTIONS_PT : spot.lang === 'da' ? MOVED_ACTIONS_DA : MOVED_ACTIONS);
+  : spot.lang === 'pt' ? MOVED_ACTIONS_PT : spot.lang === 'da' ? MOVED_ACTIONS_DA : spot.lang === 'de' ? MOVED_ACTIONS_DE : MOVED_ACTIONS);
 const sweepPush = (due) => SWEEP_KEYS.includes(due.key);
 const movedData = (spot, car) => ({
   sweep: spot.nextSweepISO,

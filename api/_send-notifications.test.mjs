@@ -611,6 +611,15 @@ describe('two watches on one device', () => {
     expect(en).toMatchObject({ actions: [{ action: 'moved', title: 'I moved my car' }] });
   });
 
+  it('a German watch (spot.lang de, saved from a page showing German) gets its button in German', async () => {
+    arm2({ ...north, lang: 'de' }, south);
+    vi.setSystemTime(EVE);
+    await run(bearer());
+    const [de, en] = send.mock.calls.map(([, p]) => JSON.parse(p));
+    expect(de).toMatchObject({ title: '🧹 Morgen Straßenreinigung', actions: [{ action: 'moved', title: 'Auto weggefahren' }] });   // Germany's words: San Francisco isn't Swiss
+    expect(en).toMatchObject({ actions: [{ action: 'moved', title: 'I moved my car' }] });
+  });
+
   it('a muted sweep ("I moved my car") sends nothing more, and the next sweep alerts as usual', async () => {
     arm2(north, south);
     mem['curb:subs'][EP] = rec(EP, north, { moved: north.nextSweepISO });
