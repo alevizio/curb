@@ -460,7 +460,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   vergunninghouders", "je"; Gent's page in Belgium's words (`{be:true}`: "betalend parkeren", "ma t.e.m. za", "alleen bewoners",
   "wagen") and a city's own word for its neighborhoods (`words_nl.hood`: Den Haag's "wijk"). Same switch and rule as French. Its
   readable pages load the layer (city-pages.mjs `dutchLayer`). Pages save `lang: 'nl'`; lib/notify-core.js words that watch from
-  COPY_NL and BAN_COPY_NL ("Parkeerverbod vanaf 9:00 morgen"; Belgium's "Verplaats je wagen" where the city's `dialect` is nl-BE).
+  COPY_NL and BAN_COPY_NL ("Parkeerverbod vanaf 9:00 morgen"; Belgium's "Verplaats je wagen" for a city whose region is Belgium).
   The three are built from each City's bays (scripts/cities/dutch-curbs.mjs: a side takes the rule of most of its bays, quarter hour
   by quarter hour) on the countries' own road files (NWB, Gent's segments), never OpenStreetMap; their prices fill the shared paid
   card. A side for permit holders at every hour (seven all-day rules flagged 1 | 32 | 256: Gent's residents' streets) is its own

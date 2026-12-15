@@ -593,10 +593,11 @@ if(CAN_HOVER){
   // a longest stay of hours and a half on the paid card (Brussels's grey zone, 4 h 30): "4½ hours max", not "270 min max"
   if (Object.values(data.paid || {}).some((p) => p.max > 60 && p.max % 60 === 30)) edits.push(['the longest stay in hours and a half', "(p.max%60?p.max+' min':",
     "(p.max>60&&p.max%60===30?Math.floor(p.max/60)+'½ hours':p.max%60?p.max+' min':"]);
-  // a page in three languages (Brussels): a watch, its test push, the parking timer and "I moved my car" carry the language the page
-  // shows, French or Dutch (lib/notify-core.js words its pushes in it); English carries none, as on every page
-  if (threeLangs) edits.push(['three languages: the page\'s language in what it saves', "['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{}",
-    "(window.CURB_LANG==='fr'||window.CURB_LANG==='nl')?{lang:window.CURB_LANG}:{}", 4]);
+  // Dutch (lib/i18n-nl.js sets <html lang> "nl", or "nl-BE" in Belgium): a watch, its test push, the parking timer and "I moved my
+  // car" carry 'nl', so lib/notify-core.js words their pushes in Dutch, as the French, Spanish and Swedish pages' do; a page in three
+  // languages (Brussels) carries 'fr' in French. English carries none, as on every page.
+  if (dutch) edits.push(['Dutch: the page\'s language in what it saves', "['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{}",
+    "((l)=>['fr','es','nl'].includes(l)?{lang:l}:{})((document.documentElement?.lang||'').slice(0,2))", 4]);
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines

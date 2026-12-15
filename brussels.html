@@ -2233,7 +2233,7 @@ function alertSpotFor(group, side, armNs, armRow){
   return {
     corridor: group.corridor||'', limits: group.limits||'', blockside: side.blockside||'',
     nextSweepISO: armNs.start.toISOString(), leadMinutes: 30, multi: 1, ...(CITY!=='sf'?{city:CITY}:{}),
-    level: getAlertLevel(), voice: getAlertVoice(), ...((window.CURB_LANG==='fr'||window.CURB_LANG==='nl')?{lang:window.CURB_LANG}:{}),
+    level: getAlertLevel(), voice: getAlertVoice(), ...(((l)=>['fr','es','nl'].includes(l)?{lang:l}:{})((document.documentElement?.lang||'').slice(0,2))),
     ...(_et?{tip:fmtMin(_et.avg)}:{}),
     ...(r0?{rule:ruleOf(r0), rules:(side.rows||[r0]).map(ruleOf), cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),
     ...(!a.night&&+a.eve>Date.now()+6e5&&+a.eve<+armNs.start?{eveningISO:a.eve.toISOString()}:{}),
@@ -3277,7 +3277,7 @@ function renderAlertsPanel(){
   const test=document.getElementById('apTest');
   if(test)test.onclick=e=>{
     const x=liveAlerts().map(a=>AP.sides[alertId(a)]).find(x=>x&&x.spot);
-    sendTestPush({...(x?x.spot:{}),level:getAlertLevel(),voice:getAlertVoice(),...((window.CURB_LANG==='fr'||window.CURB_LANG==='nl')?{lang:window.CURB_LANG}:{})},e.currentTarget);
+    sendTestPush({...(x?x.spot:{}),level:getAlertLevel(),voice:getAlertVoice(),...(((l)=>['fr','es','nl'].includes(l)?{lang:l}:{})((document.documentElement?.lang||'').slice(0,2)))},e.currentTarget);
   };
   apTimerWire();
   const all=document.getElementById('apAllOff'); if(all)all.onclick=()=>{AP.confirmAll=true;renderAlertsPanel();document.getElementById('apAllNo').focus();};
@@ -3472,7 +3472,7 @@ function timerFail(r){
 // Start a timer on `side` ending at `end` (ms), or move a running one there (+30 min, another curb: one per device)
 async function setTimer(side,end,how){
   if(TMR.busy)return;
-  const spot={kind:'timer',endsISO:new Date(end).toISOString(),...how,...sideOf({...(CITY!=='sf'?{city:CITY}:{}),...side}),...((window.CURB_LANG==='fr'||window.CURB_LANG==='nl')?{lang:window.CURB_LANG}:{})};
+  const spot={kind:'timer',endsISO:new Date(end).toISOString(),...how,...sideOf({...(CITY!=='sf'?{city:CITY}:{}),...side}),...(((l)=>['fr','es','nl'].includes(l)?{lang:l}:{})((document.documentElement?.lang||'').slice(0,2)))};
   const was=savedTimer(); TMR.busy=true; syncTimer();
   const r=await timerSend(spot);
   TMR.busy=false;
@@ -3755,7 +3755,7 @@ function movedWords(st,a,left,next){
 // its bridge with the side in the spot, which it forwards untouched to save-ios-subscription with its token.
 // → 'muted' | 'unmuted' | 'over' | 'not-found' | 'denied' | 'fail'
 async function movedSend(a,sweep,undo){
-  const spot={...sideOf(a),moved:true,sweep,...(undo?{undo:true}:{}),...((window.CURB_LANG==='fr'||window.CURB_LANG==='nl')?{lang:window.CURB_LANG}:{})};
+  const spot={...sideOf(a),moved:true,sweep,...(undo?{undo:true}:{}),...(((l)=>['fr','es','nl'].includes(l)?{lang:l}:{})((document.documentElement?.lang||'').slice(0,2)))};
   if(window.__curbNativePush){
     const r=await nativePush(spot);
     return r.ok?(undo?'unmuted':'muted'):/^save-failed:404\b/.test(r.message)?'not-found':nativeDenied(r.message)?'denied':'fail';
