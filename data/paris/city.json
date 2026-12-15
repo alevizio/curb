@@ -47,6 +47,7 @@
  "fine": "€35",
  "tow": "sometimes",
  "fineSource": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34212",
+ "fineNote": "Not paying at a paid curb: a forfait post-stationnement (FPS) of €75 in zone 1 and €50 in zone 2 (€225 and €150 for cars over 1.6 t, 2 t electric), 30% less if paid within 9 days. Parking in a delivery bay in its hours: a €35 fine, and the car can be towed",
  "agency": "Ville de Paris",
  "scheduleUrl": "https://www.paris.fr/pages/payer-son-stationnement-2129",
  "portal": "https://opendata.paris.fr/",

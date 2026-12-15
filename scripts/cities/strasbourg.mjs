@@ -234,6 +234,8 @@ async function main() {
     bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map(r6)),
     holidays, holidaysSource: PAGES.holidays, holidayRule: 'all',
     fine: '€35', tow: 'sometimes', fineSource: PAGES.fines,
+    // the about page's answer to "What does a ticket cost?" (a kinds city's fineNote is its whole list of fines)
+    fineNote: 'Not paying at a paid curb: a forfait post-stationnement (FPS) of €35, €17 if paid within the time on the notice. Parking in a delivery bay in its hours: a €35 fine, and the car can be towed',
     agency: 'Ville et Eurométropole de Strasbourg', scheduleUrl: PAGES.visitors,
     portal: PORTAL, currency: 'EUR',
     kinds: true,   // paid, free and delivery sides (lib/city.js, index.html KIND)

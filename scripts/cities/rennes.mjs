@@ -178,6 +178,8 @@ async function main() {
     bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map(r6)),
     holidays, holidaysSource: PAGES.holidays, holidayRule: 'all',
     tow: 'sometimes', fineSource: PAGES.pay,
+    // the about page's answer to "What does a ticket cost?" (a kinds city's fineNote is its whole list of fines)
+    fineNote: 'Not paying at a paid curb: a forfait post-stationnement (FPS) of €41.60 in the red zone and €26.20 in the green zone, less what you paid',
     agency: 'Ville de Rennes and Rennes Métropole', scheduleUrl: PAGES.zones,
     portal: PORTAL, currency: 'EUR',
     kinds: true,   // paid sides (lib/city.js, index.html KIND)

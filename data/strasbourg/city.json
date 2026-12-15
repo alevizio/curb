@@ -51,6 +51,7 @@
  "fine": "€35",
  "tow": "sometimes",
  "fineSource": "https://www.service-public.fr/particuliers/vosdroits/F34212",
+ "fineNote": "Not paying at a paid curb: a forfait post-stationnement (FPS) of €35, €17 if paid within the time on the notice. Parking in a delivery bay in its hours: a €35 fine, and the car can be towed",
  "agency": "Ville et Eurométropole de Strasbourg",
  "scheduleUrl": "https://www.strasbourg.eu/fr/stationnement-visiteur",
  "portal": "https://data.strasbourg.eu/",

@@ -46,6 +46,7 @@
  "holidayRule": "all",
  "tow": "sometimes",
  "fineSource": "https://transport.metropole.rennes.fr/payer-son-stationnement/",
+ "fineNote": "Not paying at a paid curb: a forfait post-stationnement (FPS) of €41.60 in the red zone and €26.20 in the green zone, less what you paid",
  "agency": "Ville de Rennes and Rennes Métropole",
  "scheduleUrl": "https://transport.metropole.rennes.fr/stationnement-rennes/",
  "portal": "https://data.rennesmetropole.fr/",
