@@ -74,14 +74,17 @@ function cityPage(id) {
   // A city in France lists 'fr-FR' (Strasbourg, Rennes, Paris) and gets France's French, the layer's other dialect ("voiture",
   // "garé", "stationnement payant"), with its own words as Spain's Spanish has (the paid card's zones and notes, the credit). A city
   // in Belgium lists 'fr-BE' (Brussels): France's French too, with Belgium's words where its signs differ ("réservé aux riverains",
-  // "redevance forfaitaire") as its own phrases (words_fr.phrases), first, so they win over the ones below.
-  const france = (c.languages || []).some((l) => l === 'fr-FR' || l === 'fr-BE');
+  // "redevance forfaitaire") as its own phrases (words_fr.phrases), first, so they win over the ones below. A city in Switzerland
+  // lists 'fr-CH' (Geneva) and gets the layer's Swiss dialect: France's words, Switzerland's way of writing them ("8h–19h", no
+  // space before ":" or "?", francs as "CHF 2.80"), the Blue Zone and its disc.
+  const france = (c.languages || []).some((l) => l === 'fr-FR' || l === 'fr-BE' || l === 'fr-CH');
+  const swiss = (c.languages || []).includes('fr-CH');
   const french = ((c.languages || []).includes('fr') || france) && c.words_fr;
   const F = c.words_fr || {};
   const frWords = french && france ? [...(F.phrases || []), [words.rule, F.rule], [' Tap where you parked for the rules.', ' Touchez la rue où vous êtes garé pour voir ses règles.'],
     [`You're on ${c.name}'s map.`, `Vous êtes sur la carte de ${c.name}.`], [`${c.name} neighborhoods`, `Les quartiers de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Fait avec les données ouvertes de la Ville.']] : []),
-    [words.afterpass, F.afterpass], [words.dataNotes, F.dataNotes], [c.paidNote, F.paidNote], [c.paidAfterpass, F.paidAfterpass],
+    [words.afterpass, F.afterpass], [words.dataNotes, F.dataNotes], [c.paidNote, F.paidNote], [c.paidAfterpass, F.paidAfterpass], [c.discAfterpass, F.discAfterpass], [c.freeAfterpass, F.freeAfterpass],
     [words.alerts, F.alerts], [words.tagline, F.tagline], [c.credit, F.credit], [c.fineNote, F.fineNote], [c.datedAfterpass, F.datedAfterpass],
     ...Object.entries(F.zones || {}),
     ...(c.paidFacts || []).flatMap((f, i) => f.map((en, j) => [en, ((F.paidFacts || [])[i] || [])[j]]))].filter(([en, f]) => en && f)
@@ -223,10 +226,10 @@ function cityPage(id) {
       return { name: n, bbox: [at(lo, 0.02), at(la, 0.02), at(lo, 0.98), at(la, 0.98)].map((v) => v.toFixed(4)).join(',') };
     });
   }
-  // An example address for the search hint: a numbered block of the street with the most blocks. Spain, Italy and Denmark write
-  // the number after the street ("Carrer de Mallorca, 401", "Via Guelfa, 20", "Istedgade 20"): a city there takes both orders in its
-  // search, and street words left out (lib/city.js looseKey) when the street as typed finds nothing.
-  const numberLast = c.region === 'Spain' || c.region === 'Italy' || c.region === 'Denmark';
+  // An example address for the search hint: a numbered block of the street with the most blocks. Spain, Italy, Denmark and Switzerland
+  // write the number after the street ("Carrer de Mallorca, 401", "Via Guelfa, 20", "Istedgade 20", "Rue de Lausanne 12"): a city there
+  // takes both orders in its search, and street words left out (lib/city.js looseKey) when the street as typed finds nothing.
+  const numberLast = c.region === 'Spain' || c.region === 'Italy' || c.region === 'Denmark' || c.region === 'Switzerland';
   const count = data.b.reduce((m, b) => (b.n ? m.set(b.s, (m.get(b.s) || 0) + 1) : m), new Map());
   const top = [...count.entries()].sort((a, b) => b[1] - a[1])[0];
   const ex = top ? data.b.find((b) => b.s === top[0] && b.n) : null;
@@ -366,7 +369,7 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
         + `document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang]');if(!b)return;try{localStorage.setItem('curbLang',b.getAttribute('data-lang'));}catch(_){}location.reload();});</script>`
         + `\n<style>html[lang="fr"] #imLangFr,html[lang^="nl"] #imLangNl,html[lang^="en"] #imLang,.im-sec>[lang]{display:none}`
         + `html[lang^="en"] .im-sec>[lang="en"],html[lang="fr"] .im-sec>[lang="fr"],html[lang^="nl"] .im-sec>[lang="nl"]{display:inline}</style>` : '')
-      + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&${threeLangs ? "CURB_LANG==='fr'&&" : ''}CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')}${france ? ",'fr-FR'" : ''});</script>` : '')
+      + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&${threeLangs ? "CURB_LANG==='fr'&&" : ''}CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')}${swiss ? ",'fr-CH'" : france ? ",'fr-FR'" : ''});</script>` : '')
       + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')}${spain ? ",'es-ES'" : ''});</script>` : '')
       + (british ? `\n<script src="/lib/i18n-gb.js?v=${GB_V}"></script>\n<script>window.CURB_GB&&CURB_GB.startI18n([]);</script>` : '')
       // (the City's own word for its rule, city.json words_sv.terms: Malmö's miljöparkering where the layer says servicetid, and
@@ -484,6 +487,8 @@ function freqLabel(weeks){`],
         + (c.paidAfterpass ? "${_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:'
           // a Blue Zone side's own line (city.json discAfterpass: Basel's disc and its fine)
           + (c.discAfterpass ? "_kind==='disc'?`" + tpl(c.discAfterpass) + '`:' : '')
+          // a free side's own line (city.json freeAfterpass: Geneva's, whose words.afterpass is its yellow boxes')
+          + (c.freeAfterpass ? "_kind==='free'?`" + tpl(c.freeAfterpass) + '`:' : '')
           // a side whose rules list dates gets the city's line for them (city.json datedAfterpass: Strasbourg's Christmas market)
           + (c.datedAfterpass ? "active.rows.some(r=>r.dates)?`" + tpl(c.datedAfterpass) + '`:' : '')
           + (c.noPermitAfterpass ? "_kind||!active.rows.some(r=>r.flags&256)?`" + tpl(c.noPermitAfterpass) + '`:' : '') + '`' + tpl(words.afterpass || '') + '`}'

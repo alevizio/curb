@@ -329,6 +329,51 @@ try {
     await f.close();
   }
 
+  // a city in Switzerland (city.json languages 'fr-CH': Geneva): France's words written as the Canton writes them, a paid side's card
+  // in francs ("CHF 2.80 l’heure · 90 minutes maximum"), a Blue Zone side and its disc ("Zone bleue", "Disque de stationnement",
+  // "1 heure maximum"), the clock "8h–19h", no space before ":" or "?", never Québec's words; the timer's save carries 'fr'
+  if (langs.includes('fr-CH')) {
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('fr-CH: ' + e.message));
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'fr'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await f.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+    const sheets = [];
+    for (const kind of ['paid', 'disc', 'never', 'free']) {
+      const at = await f.evaluate(async (k) => { for (const bl of await PLACE.load()) if (PLACE.rowsOf(bl).some((r) => r.kind === k)) return { c: String(bl.c), m: PLACE.midpoint(bl.g) }; return null; }, kind);
+      if (!at) { console.log(`skip the Swiss French ${kind} side: the city has none`); continue; }
+      await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
+      await f.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.kind === x.k); if (o) openSheet(o.group, o.side.key); }, { ...at, k: kind });
+      await new Promise((r) => setTimeout(r, 600));   // the layer translates as the sheet renders
+      sheets.push({ kind, ...(await f.evaluate(() => ({ text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
+        verdict: document.querySelector('#sheetBody .verdict')?.innerText.replace(/\s+/g, ' ').trim() || '',
+        card: document.querySelector('#sheetBody .pcard')?.innerText.replace(/\s+/g, ' ').trim() || '' }))) });
+    }
+    const saved = await f.evaluate(async () => { let spot = null; window.timerSend = async (x) => { spot = x; return 'ok'; };
+      const o = segCache.find((x) => x.side.kind) || segCache[0]; if (o) await setTimer({ ...o.side, cnn: o.group.cnn, corridor: o.group.corridor, limits: o.group.limits }, Date.now() + 36e5, { mins: 60 });
+      return spot ? spot.lang || '' : null; });
+    const ch = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' '),
+      legend: document.querySelector('.legend2')?.innerText.replace(/\s+/g, ' ') || '' }));
+    const all = sheets.map((x) => x.text).join(' ¦ ') + ' ' + ch.menu;
+    check(ch.lang === 'fr' && ch.item === 'English' && /Chercher une rue/.test(ch.search) && sheets.length > 0
+      && !/\b(Park until|Paid parking|Parking disc|Blue Zone|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar)\b/.test(all)
+      && !/\b(auto|stationné|bordures?|balai)\b/.test(all),
+      `in Swiss French the page reads French (${sheets.map((x) => x.text.slice(0, 60)).join(' ¦ ')})`);
+    // (the texts are read with their spaces made plain: innerText keeps a no-break space, \s takes it)
+    check(!/\d(:\d{2})? ?(AM|PM)\b/.test(all) && !/\d h\b/.test(all) && /\b\d{1,2}h\u2060?–\u2060?\d{1,2}h\b/.test(all) && !/ [:?!;](\s|$)/.test(all),
+      'in Swiss French: the clock "8h–19h" and no space before ":" or "?"');
+    const paid = sheets.find((x) => x.kind === 'paid'), disc = sheets.find((x) => x.kind === 'disc');
+    if (paid) check(/^CHF \d+\.\d{2}( à CHF \d+\.\d{2})? l’heure/.test(paid.card.replace(/^De /, '')) && /^(Stationnement payant Jusqu’à \d|Gratuit jusqu’à)/i.test(paid.verdict),
+      `in Swiss French: a paid side and its card's price in francs (${paid.verdict} · ${paid.card})`);
+    if (disc) check(/^(Disque de stationnement Jusqu’à \d|Gratuit jusqu’à)/i.test(disc.verdict) && /1 heure maximum/.test(disc.card) && /Zone bleue/.test(disc.card + ' ' + ch.legend),
+      `in Swiss French: a Blue Zone side, its disc and its hour (${disc.verdict} · ${disc.card})`);
+    check(saved === 'fr', `in Swiss French: the parking timer saves the page's language, so its push is French (${JSON.stringify(saved)})`);
+    await f.close();
+  }
+
   // a British city (city.json languages ['en-GB'], Camden; lib/i18n-gb.js): the page in British English for everyone, its dates day
   // first and its clock as UK signs write it ("Tue 15 Dec", "8.30am"), pounds and Celsius (the European checks of
   // docs/multi-city/europe.md); a permit side worded as its sign ("Permit holders only") and its alert carrying the flag (256);
