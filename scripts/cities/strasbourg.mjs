@@ -177,9 +177,11 @@ async function main() {
   const sideOut = new Map(), skipped = [];
   for (const [k, s] of bySide) {
     const colour = Object.entries(s.colours).sort((x, y) => y[1] - x[1])[0]?.[0] || null;
-    let r = sideRule(s.len, colour);
-    if (r.use === 'delivery' && (s.island || 0) * 2 >= s.len.delivery) r = { skip: 'a Grande-Île delivery bay: deliveries 6 to 11:30, then paid, a side CURB can\'t show yet', parking: true };
-    if (marketOn && (r.use || r.parking) && (s.onIsland || 0) * 2 >= s.all) r = { use: 'market', rules: marketRules() };
+    const own = sideRule(s.len, colour);
+    let r = own.use === 'delivery' && (s.island || 0) * 2 >= s.len.delivery
+      ? { skip: 'a Grande-Île delivery bay: deliveries 6 to 11:30, then paid, a side CURB can\'t show yet' } : own;
+    // the market's ban on a side cars use whose curb lies mostly on the Grande-Île, its delivery bays among them
+    if (marketOn && own.use && (s.onIsland || 0) * 2 >= s.all) r = { use: 'market', rules: marketRules() };
     if (r.skip) { skipped.push({ side: k, street: s.block.name, why: r.skip }); continue; }
     sideOut.set(k, { ...r, s });
   }

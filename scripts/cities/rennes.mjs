@@ -135,10 +135,13 @@ async function main() {
   // line's where a line covers half the block (or 30 m), else the bays'. A street paid since the bays file stays blank.
   const sides = new Map(), how = { zoneFromLine: 0, zoneFromBays: 0, lineOnlyBlocksLeftOut: 0 };
   const colourOfLen = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0][0];
-  const lineZone = (id) => { const c = covered.get(id), b = blockById.get(id); if (!c) return null;
-    return Object.values(c).reduce((s, v) => s + v, 0) >= Math.min(30, 0.5 * b.len) ? colourOfLen(c) : null; };
+  const total = (o) => Object.values(o).reduce((s, v) => s + v, 0);
+  const lineZone = (id) => {
+    const c = covered.get(id);
+    return c && total(c) >= Math.min(30, 0.5 * blockById.get(id).len) ? colourOfLen(c) : null;
+  };
   for (const [k, byColour] of bySide) {
-    if (Object.values(byColour).reduce((s, v) => s + v, 0) < 5) continue;
+    if (total(byColour) < 5) continue;
     const zone = lineZone(k.split('|')[0]);
     sides.set(k, zone || colourOfLen(byColour)); how[zone ? 'zoneFromLine' : 'zoneFromBays']++;
   }
