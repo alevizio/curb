@@ -6,7 +6,8 @@
 // (a city whose City calls each night, city.json winter.nightly: each kind of night, by zone or window, in English and French).
 // A city whose paid sides carry a rate (segments.json `paid`: Barcelona) shows the paid card's rate, hours and zone; a city that
 // offers Spanish reads Spanish, Spain's (tú, "aparcar", "acera") where city.json lists 'es-ES'; a city in Spain finds an address
-// written its way ("Carrer de Mallorca, 401"); a city in France ('fr-FR') reads France's French ("voiture", "9 h–19 h").
+// written its way ("Carrer de Mallorca, 401"); a city in France ('fr-FR') reads France's French ("voiture", "9 h–19 h"); a city in
+// Portugal ('pt-PT') reads Portugal's Portuguese ("estacionamento", "9h–19h", "0,85 €/hora").
 // Usage: node scripts/check-city.mjs <id> [site]   (default site http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
@@ -583,6 +584,53 @@ try {
         `three languages: a ${nav} browser reads ${want}, the menu offers the other two, a save carries ${JSON.stringify(v.saved)} (${v.html}, ${v.shown.join(' ')})`);
       await f.close();
     }
+  }
+
+  // a city that offers Portuguese (city.json languages 'pt-PT': Lisbon; lib/i18n-pt.js): the ⓘ menu switches language, and in
+  // Portuguese a paid side and a residents' side read Portugal's words (estacionamento, residentes, coima), dates day first ("ter. 15
+  // dez."), the 24 hour clock as the signs write it ("9h–19h", "até às 19h"), euros after the amount ("0,85 €/hora"), Celsius; the
+  // page saves lang 'pt' with what it saves, so the pushes are Portuguese too
+  const ptDialect = langs.find((l) => /^pt-(PT|BR)$/.test(l));
+  if (ptDialect) {
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('pt: ' + e.message));
+    const weather = [];
+    f.on('request', (r) => { if (/open-meteo\.com/.test(r.url())) weather.push(r.url()); });
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'pt'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await f.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+    const sheets = {};
+    for (const want of ['paid', 'residents']) {
+      const at = await f.evaluate(async (want) => { for (const bl of await PLACE.load()) for (const [lr, , rules] of bl.d) {
+        const paid = rules.length && rules.every((r) => r[5] & 128) && rules.some((r) => r[7]), res = rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 256));
+        if (want === 'paid' ? paid : res) return { c: String(bl.c), lr, m: PLACE.midpoint(bl.g) }; } return null; }, want);
+      if (!at) continue;
+      await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
+      await f.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.rows.some((r) => r.cnnrightleft === x.lr)); if (o) openSheet(o.group, o.side.key); }, at);
+      await new Promise((r) => setTimeout(r, 500));
+      sheets[want] = await f.evaluate(() => ({ text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
+        verdict: document.querySelector('#sheetBody .verdict')?.innerText.replace(/\s+/g, ' ').trim() || '', card: document.querySelector('#sheetBody .pcard')?.innerText.replace(/\s+/g, ' ').trim() || '' }));
+    }
+    const pt = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' '),
+      bar: document.getElementById('barDate')?.textContent || '',
+      // what a watch saved from this page carries: the save's own expression, as the page runs it
+      saves: /^pt\b/.test(document.documentElement.lang) && document.documentElement.outerHTML.includes("{lang:'pt'}") }));
+    const all = Object.values(sheets).map((x) => x.text).join(' ¦ ') + ' ' + pt.menu;
+    check(pt.lang === ptDialect && pt.item === 'English' && pt.search === 'Pesquisar uma rua…' && pt.saves
+      && !/\b(Park until|Paid parking|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar|Permit holders|any time|Schedule|until|tomorrow|tonight|today|posted sign|final word|no account|tariff|zone)\b/.test(all),
+      `in Portuguese the page reads Portuguese and saves lang 'pt' (${Object.values(sheets).map((x) => x.text.slice(0, 60)).join(' ¦ ')})`);
+    check(!/\d(:\d{2})? ?(AM|PM)\b|\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(all + ' ' + pt.bar) && /\b\d{1,2}h\b/.test(all)
+      && /\b(dom|seg|ter|qua|qui|sex|sáb)\. \d{1,2} (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\./.test(pt.bar),
+      `in Portuguese: dates day first and the 24 hour clock (${pt.bar})`);
+    if (sheets.paid) check(/^(De )?\d+,\d{2}( a \d+,\d{2})?\s€\/hora|bilhete diário/.test(sheets.paid.card) && /Estacionamento pago|Gratuito até/i.test(sheets.paid.verdict) && /Tarifa (verde|amarela|vermelha|castanha)/.test(sheets.paid.card),
+      `in Portuguese: the paid card's price, hours and tariff as Portugal writes them (${sheets.paid.card})`);
+    if (sheets.residents) check(/^só residentes sempre$/i.test(sheets.residents.verdict) && /coima de \d+\s€ a \d+\s€/i.test(sheets.residents.text),
+      `in Portuguese: a residents' side reads as theirs at every hour, with its fine (${sheets.residents.verdict})`);
+    check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `in Portuguese: the weather in Celsius (${weather.length} reads)`);
+    await f.close();
   }
 
   // a city with a winter rule (city.json winter: Madison): as the City's switch says today, then on an enforced night (a weekly

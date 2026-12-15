@@ -37,6 +37,7 @@ const GB_V = ver('lib/i18n-gb.js');
 const SV_V = ver('lib/i18n-sv.js');
 const NL_V = ver('lib/i18n-nl.js');
 const IT_V = ver('lib/i18n-it.js');
+const PT_V = ver('lib/i18n-pt.js');
 const SNOW_V = ver('lib/snow-ui.js') + ver('lib/snow-core.js').slice(0, 4);
 // The basemap (scripts/cities/basemap-city.mjs): the parchment style, drawn live by MapLibre from the city's one vector file.
 const BASEMAPS = fs.existsSync(ROOT + 'basemap/cities/index.json') ? JSON.parse(fs.readFileSync(ROOT + 'basemap/cities/index.json', 'utf8')) : {};
@@ -163,6 +164,21 @@ function cityPage(id) {
     [c.credit && c.credit.replace(/\.$/, ''), c.words_nl.credit && c.words_nl.credit.replace(/\.$/, '')],
     // the paid card's zones (segments.json `paid`: Gent's "Red zone"), as the City's signs name them
     ...Object.entries(c.words_nl.zones || {})].filter(([en, t]) => en && t) : [];
+  // A city that offers Portuguese (city.json languages 'pt-PT', or Brazil's 'pt-BR', + words_pt: Lisbon), the same way through
+  // lib/i18n-pt.js in its dialect; its share texts and calendar events are Portuguese too (CURB_PT.text, the edits below). The paid
+  // card's tariffs and zones ("Green tariff · zone 007") are the layer's own rules.
+  const ptDialect = (c.languages || []).find((l) => /^pt-(PT|BR)$/.test(l));
+  const portuguese = !french && !spanish && !swedish && !dutch && !!ptDialect && c.words_pt;
+  const P = c.words_pt || {};
+  const ptOpts = portuguese ? JSON.stringify({ dialect: ptDialect, ...(P.hood ? { hood: P.hood } : {}) }) : '';
+  const ptWords = portuguese ? [[words.rule, P.rule], [' Tap where you parked for the rules.', ' Toque onde estacionou para ver as regras.'],
+    [`You're on ${c.name}'s map.`, `Está no mapa de ${P.name || c.name}.`], [`You're on ${c.name}'s map,`, `Está no mapa de ${P.name || c.name},`],
+    ...(pub ? [[' Built on the City\'s open data.', ' Feito com os dados abertos da Câmara.']] : []),
+    [words.afterpass, P.afterpass], [words.dataNotes, P.dataNotes], [words.alerts, P.alerts], [words.tagline, P.tagline],
+    [c.paidNote, P.paidNote], [c.paidAfterpass, P.paidAfterpass], [c.fineNote, P.fineNote], [c.credit, P.credit], [credit0, (P.credit || '').replace(/\.$/, '')],
+    [words.source && `Built on ${words.source}.`, P.source && `Feito com ${P.source}.`], [words.source && cap1(words.source), P.source && cap1(P.source)], [words.source, P.source],
+    // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): Lisboa
+    [c.name, P.name]].filter(([en, x]) => en && x) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;
@@ -337,11 +353,13 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       + (swedish ? `\n<script src="/lib/i18n-sv.js?v=${SV_V}"></script>\n<script>window.CURB_SV&&CURB_SV.startI18n(${JSON.stringify(svWords).replace(/</g, '\\u003c')});</script>` : '')
       + (dutch ? `\n<script src="/lib/i18n-nl.js?v=${NL_V}"></script>\n<script>window.CURB_NL&&${threeLangs ? "CURB_LANG==='nl'&&" : ''}CURB_NL.startI18n(${JSON.stringify(nlWords).replace(/</g, '\\u003c')},${nlOpts});</script>` : '')
       + (italian ? `\n<script src="/lib/i18n-it.js?v=${IT_V}"></script>\n<script>window.CURB_IT&&CURB_IT.startI18n(${JSON.stringify(itWords).replace(/</g, '\\u003c')});</script>` : '')
+      + (portuguese ? `\n<script src="/lib/i18n-pt.js?v=${PT_V}"></script>\n<script>window.CURB_PT&&CURB_PT.startI18n(${JSON.stringify(ptWords).replace(/</g, '\\u003c')},${ptOpts});</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
     ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (threeLangs ? langItems
-      : french || spanish || swedish || dutch || italian ? langItem('imLang', '', french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>'
-        : italian ? '<b>Italiano</b><small>Vedi la mappa in italiano</small>' : dutch ? '<b>Nederlands</b><small>Bekijk de kaart in het Nederlands</small>' : '<b>Español</b><small>Ver el mapa en español</small>') : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
+      : french || spanish || swedish || dutch || italian || portuguese ? langItem('imLang', '', french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>'
+        : italian ? '<b>Italiano</b><small>Vedi la mappa in italiano</small>' : dutch ? '<b>Nederlands</b><small>Bekijk de kaart in het Nederlands</small>'
+        : portuguese ? '<b>Português</b><small>Ver o mapa em português</small>' : '<b>Español</b><small>Ver el mapa en español</small>') : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
     ['retry it like the time core', "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');}",
       "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');\nif(window.nextSweep&&!window.CITY_CONFIGS)again('script[src^=\"/lib/city-configs.js\"]');\nif(window.nextSweep&&!window.PLACE)again('script[src^=\"/lib/city.js\"]');}"],
     ['fail without it', 'if(!window.L||!window.nextSweep){', 'if(!window.L||!window.nextSweep||!window.PLACE){'],
@@ -593,6 +611,21 @@ if(CAN_HOVER){
       "    +'&details='+encodeURIComponent(_svt('Street sweeping starts. Move your car.')+'\\n'+_svt('Block:')+' '+block);"],
     ['Swedish: the words helper', 'function downloadICS(street,block,ns){', "const _svt=t=>window.CURB_SV?CURB_SV.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
+  // Portuguese (lib/i18n-pt.js): a watch, a test push, the parking timer and "I moved my car" saved from the Portuguese page say so
+  // (lang 'pt', whatever the page's dialect: lib/notify-core.js words them from the city's), and the texts that leave the page (the
+  // share sheet, a calendar event) are Portuguese while the page is, as Stockholm's are Swedish
+  if (portuguese) edits.push(
+    ['Portuguese: the page\'s language in what it saves', "...(['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{})",
+      "...(['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:/^pt\\b/.test(document.documentElement?.lang||'')?{lang:'pt'}:{})", 4],
+    ['Portuguese: the share text', 'async function shareOut(text,url,copied,event){\n  try{', 'async function shareOut(text,url,copied,event){\n  if(window.CURB_PT)text=CURB_PT.text(text);\n  try{'],
+    ['Portuguese: the calendar file', "    'SUMMARY:🧹 Move car: street sweeping ('+street+')','LOCATION:'+street+' · '+block,\n    'DESCRIPTION:Street sweeping starts now. Move your car. Block: '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Move your car in 30 min','END:VALARM',",
+      "    'SUMMARY:'+_ptt('🧹 Move car: street sweeping ('+street+')'),'LOCATION:'+street+' · '+block,\n    'DESCRIPTION:'+_ptt('Street sweeping starts now. Move your car.')+' '+_ptt('Block:')+' '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+_ptt('Move your car in 30 min'),'END:VALARM',"],
+    ['Portuguese: the Google calendar', "    +'&text='+encodeURIComponent('🧹 Move car: street sweeping ('+street+')')",
+      "    +'&text='+encodeURIComponent(_ptt('🧹 Move car: street sweeping ('+street+')'))"],
+    ['Portuguese: the Google calendar words', "    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\\nBlock: '+block);",
+      "    +'&details='+encodeURIComponent(_ptt('Street sweeping starts. Move your car.')+'\\n'+_ptt('Block:')+' '+block);"],
+    ['Portuguese: the words helper', 'function downloadICS(street,block,ns){', "const _ptt=t=>window.CURB_PT?CURB_PT.text(t):t;\nfunction downloadICS(street,block,ns){"],
+  );
   // France's French (lib/i18n-fr.js, 'fr-FR'): the texts that leave the page (the share sheet, a calendar event) are French
   // while the page is (CURB_FR.text), as Stockholm's are Swedish; Montréal's stay as they were
   if (french && france) edits.push(
@@ -605,10 +638,10 @@ if(CAN_HOVER){
       "    +'&details='+encodeURIComponent(_frt('Street sweeping starts. Move your car.')+'\\n'+_frt('Block:')+' '+block);"],
     ['France: the words helper', 'function downloadICS(street,block,ns){', "const _frt=t=>window.CURB_FR&&CURB_FR.text?CURB_FR.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
-  // A page shown in a language other than English (French, Spanish, Swedish, Dutch, Italian: the layer sets <html lang>): the
-  // verdict headline gets room above an accented capital ("JUSQU’À", "MÅN"), whose mark rose into the kicker over it at Anton's line
-  // height. English pages carry no such rule, so they stay as they were (owner, 2026-12-15).
-  if (french || spanish || swedish || dutch || italian) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
+  // A page shown in a language other than English (French, Spanish, Swedish, Dutch, Italian, Portuguese: the layer sets <html lang>):
+  // the verdict headline gets room above an accented capital ("JUSQU’À", "MÅN", "ATÉ ÀS"), whose mark rose into the kicker over it at
+  // Anton's line height. English pages carry no such rule, so they stay as they were (owner, 2026-12-15).
+  if (french || spanish || swedish || dutch || italian || portuguese) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
   // a longest stay of hours and a half on the paid card (Brussels's grey zone, 4 h 30): "4½ hours max", not "270 min max"
   if (Object.values(data.paid || {}).some((p) => p.max > 60 && p.max % 60 === 30)) edits.push(['the longest stay in hours and a half', "(p.max%60?p.max+' min':",
     "(p.max>60&&p.max%60===30?Math.floor(p.max/60)+'½ hours':p.max%60?p.max+' min':"]);
