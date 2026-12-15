@@ -92,9 +92,11 @@ countries' names in Request a city.
 | A paid card for a grid by duration (French cities): the first hour's price to the dearest hour's | scripts/cities/france.mjs `gridEntry`, `perHour` |
 | France's holidays, Alsace-Moselle's two more | scripts/cities/france.mjs `frenchHolidays` |
 | check-city's France check | scripts/check-city.mjs |
+| A dated no parking rule in the City's words, on the days it lists: Strasbourg's Christmas market on the Grande-Île, through 24 December | scripts/cities/strasbourg.mjs `MARKET`, segments.json `dates`, city.json `datedAfterpass`, city-page.mjs |
+| Room above an accented capital in the verdict headline ("JUSQU’À", "MÅN") on a page in another language than English | city-page.mjs |
+| Request a city's names for France, its départements and regions; app events from France (FR) | api/_live-cities.js, api/client-error.js |
 
-Still open: the readable pages in French (the owner's decision 6 of 16 December), Request a city's names for France ("France",
-"Paris, France", "Île-de-France", "Bas-Rhin", "Bretagne"), the client error country (FR) and the About page's count, at the first
+Still open: the readable pages in French (the owner's decision 6 of 16 December) and the About page's count, at the first
 French city's launch.
 
 ## What each city still needs

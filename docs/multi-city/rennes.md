@@ -3,7 +3,7 @@
 Built 15 December 2026 by [city-build.md](city-build.md), with France's French (lib/i18n-fr.js, `'fr-FR'`). A **local preview**:
 not in `scripts/cities/public.mjs`. Build: `node scripts/cities/rennes.mjs [--refresh]` (inputs cached in `private/cache/rennes/`),
 tests: `npx vitest run scripts/cities/rennes.test.mjs scripts/cities/france.test.mjs`. Output: `data/rennes/segments.json`
-(0.9 MB), `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
+(0.6 MB), `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
 
 ## Short version
 
@@ -12,12 +12,13 @@ tests: `npx vitest run scripts/cities/rennes.test.mjs scripts/cities/france.test
   same curbs (no curb is residents only). The paid area grew again on 16 November 2026 (Thabor, Saint-Martin).
 - **The data is Rennes Métropole's** (data.rennesmetropole.fr, ODbL): the paid streets (429 lines, 26 November 2026) and the paid
   bays' outlines (3,127, December 2024), placed on OpenStreetMap streets; `segments.json` is a derived database under the ODbL.
-- **1,915 sides on 1,165 blocks**: 1,607 green, 308 red. 1,109 sides come from the bays; 766 are both sides of a paid street with
-  no bay in the 2024 file (the streets made paid since, mostly); 40 from bays the lines miss.
-- **The City's 893 meters agree**: every meter with a drawn side within 25 m stands beside a paid side, 98.4% on the paid side
-  itself.
-- **Street View: not ready.** 2 of 6 conclusive checks disagree (a quay's river side, a 13 m block at a garden gate), both from
-  the both-sides-from-a-line rule. See the checks below and their fix.
+- **1,143 sides on 780 blocks, only those a 2024 paid bay backs** (owner, 15 December 2026): 980 green, 163 red. A street made
+  paid since the bays file (383 blocks, the 2025 and 2026 extensions mostly) stays blank until the City's bays or the lines'
+  side counts catch up.
+- **The City's 893 meters agree**: 784 have a drawn side within 25 m, every one of them paid (770 on the paid side itself); the
+  109 others stand on the streets left blank.
+- **Street View: 1 of 8 conclusive checks disagrees**, within the one in six: Rennes can launch. The first round (2 of 6, both
+  from drawing both sides of a paid line) is below, with the fix it led to.
 - **The paid card**: "€2.40 to €14.40 an hour · 4 hours max" (red), "€1.33 to €4.29 an hour · 8 hours max" (green), the hours
   "Mon to Sat, 9AM to 12PM, 2PM to 7PM", the zone. The City charges by the slice; the span runs from the first slice's rate to
   the dearest.
@@ -50,19 +51,37 @@ Sources, read 15 December 2026: Rennes Métropole's pages (payer son stationneme
 
 - The lines are cut into pieces of about 10 m and put on the nearest block running their way within 12 m: a block is paid when
   the lines cover half of it (or 30 m), in the line's zone.
-- Its sides: those its paid bays lie on (each bay on its street's block within 25 m, by which side of the line it lies; 3,072
-  of 3,127 placed), else both sides (a street made paid after the bays file). A block with bays and no line keeps its bays' sides.
+- Its sides: only those its paid bays lie on (each bay on its street's block within 25 m, by which side of the line it lies;
+  3,072 of 3,127 placed; 5 m of bays at least), in the line's zone where a line covers the block (1,103 sides), else the bays'
+  (40). A line with no bay beside it draws nothing: a line says a street is paid, not which side has parking.
 - Rules: Monday to Saturday 9 to 12 and 14 to 19, flag 128, naming the zone's rate. Sides are named by the compass.
 
 ## Result (15 December 2026)
 
-1,165 blocks, 1,915 sides (750 blocks with both). `scripts/check-city.mjs rennes` passes, French included. Meters: 891 of the
+780 blocks, 1,143 sides (363 blocks with both). `scripts/check-city.mjs rennes` passes, French included. Meters: 784 of the
 893 have a drawn side within 25 m, every one of them paid.
 
-## Street View checks (15 December 2026)
+## Street View checks, second round (15 December 2026): the bays' sides only
 
-Eleven sides, in Google Street View (sides 1 to 6 at one of the City's meters). **Over the limit: 2 of 6 conclusive checks
-disagree, more than the one in six that stops a city. Rennes is not ready.**
+Eight sides drawn from the bays, each at one of the City's meters, in Google Street View. **7 agree, 1 disagrees: within the
+one in six.**
+
+| Side | Imagery | What the street shows | Map | Verdict |
+|---|---|---|---|---|
+| Place Honoré Commeurec, northeast side | Apr 2025 | Painted bays, cars nose in along the bank's frontage, a "P" sign; a meter 13 m away at the square's corner | paid, red | agrees |
+| Rue Vaneau, west side | Sep 2026 | A meter with a "P" at no. 19, a short lay-by with a car | paid, green | agrees |
+| Boulevard de la Liberté, northeast side | Aug 2026 | A meter at no. 32 in use, painted bays with cars | paid, red | agrees |
+| Rue Capitaine Maignan, south side | Apr 2025 | A marked parking lane with a van and a car, a meter near the corner | paid, green | agrees |
+| Rue Ginguené, north side | Apr 2025 | Painted bays and a disabled bay, barriers in one; no meter on that curb in any capture (2010 to 2025) | paid, green | **disagrees** |
+| Avenue Sergent Maginot, north side | Aug 2026 | A solar meter in the median, a car in a marked lane | paid, green | agrees |
+| Rue Pierre Martin, north side | Apr 2025 | A solar meter on the north sidewalk, a cobbled lane with cars | paid, green | agrees |
+| Place du Parlement de Bretagne, east side | Apr 2025 | Cars along the garden's balustrade, a meter 10 m across | paid, red | agrees |
+
+Rue Ginguené's bays are paid in the City's file; with no meter in sight Street View can't confirm it, so it counts against.
+
+## Street View checks, first round (15 December 2026): both sides of a paid line
+
+Eleven sides (sides 1 to 6 at one of the City's meters). **2 of 6 conclusive checks disagreed, over the one in six.**
 
 | Side | Imagery | What the street shows | Map | Verdict |
 |---|---|---|---|---|
@@ -78,11 +97,9 @@ disagree, more than the one in six that stops a city. Rennes is not ready.**
 | Rue Edmond Rostand, northeast side | May 2022 | Bays both sides, no meter (before the extension) | paid, green | can't tell |
 | Rue d'Antrain (by no. 128), southeast side | Apr 2025 | A shop's car park aisle (OSM), no meter | paid, green | can't tell |
 
-Both disagreements are blocks drawn on **both sides from a paid line** with no 2024 bay on them (766 of the 1,915 sides): the
-line says the street is paid, not which side has parking. The fix, for the owner: draw only the bays' sides (1,149 sides, the
-2025 and 2026 extensions left blank until the City's bays file or the lines' side counts are updated), or keep the line-only
-blocks of 30 m or more and leave out quays; then check again. The meters agree with the sides drawn (above), but they stand on
-the paid side by construction where both sides are drawn.
+Both disagreements were blocks drawn on **both sides from a paid line** with no 2024 bay on them (766 of the 1,915 sides then):
+the line says the street is paid, not which side has parking. The owner's call: draw only the bays' sides, which the second
+round checked.
 
 ## What the page says, in France's French
 
@@ -103,7 +120,7 @@ Paid sides have no alerts; Rennes has no delivery or residents-only side on the 
 
 - It can say: this side is paid until noon, free until 2 PM, at about this rate, for at most 4 or 8 hours.
 - It cannot say: delivery bays (no citywide hours: each bay's sign), blue zones and stop-minute bays, disabled and car sharing
-  spaces; the 16 lines' side counts are not used (both sides are drawn on a street with no 2024 bay).
+  spaces; a street made paid after December 2024 (no bay in the file: blank); the 16 lines' side counts are not used.
 
 ## Questions for the City
 

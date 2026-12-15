@@ -13,7 +13,8 @@ in `report.json`. No people's names.
   paid zones most marked spaces are free. Delivery bays are for deliveries on working days, 7 AM to 7 PM.
 - **The data is the City's own, row by row** (data.strasbourg.eu, Licence Ouverte 2.0): a line along each row of marked parking
   with its use, placed on the side of the OpenStreetMap street it runs along (ODbL, so `segments.json` is marked).
-- **4,220 sides on 2,880 blocks**: 1,992 paid (362 red, 453 orange, 1,177 green), 2,114 free, 114 delivery.
+- **4,244 sides on 2,902 blocks**: 1,923 paid (293 red, 453 orange, 1,177 green), 2,114 free, 114 delivery, and 93 on the
+  Grande-Île that read no parking through 24 December, for the Christmas market (below).
 - **The paid card** (the owner's pick, "Hours + price"): "€3.50 to €9 an hour · 3 hours max", "Mon to Sat, 9AM to 7PM", "Red
   zone"; the grid goes by the duration, so the span runs from the first hour's price to the dearest hour's.
 - **Street View**: 8 of 9 conclusive checks agree (pay machines banded in the zone's colour, a delivery sign "les jours
@@ -57,11 +58,22 @@ service-public.fr (fines, holidays).
   as its reserved spaces or 20 m: paid Monday to Saturday 9 to 19 (flag 128, the zone's rate by colour), free (no rules),
   delivery Monday to Saturday 7 to 19 (no parking, flag 32). Left out: 95 blue zone sides (the time limit is on each sign), 624
   with no space a car may use, 27 of reserved spaces, and 24 Grande-Île delivery sides (below).
+- **The Christmas market** (strasbourg.eu, FAQ marché de Noël 2026): « Du vendredi 27 novembre au jeudi 24 décembre 2026 »,
+  parking « Interdit en voirie sur l'ensemble de la Grande-Île 24h/24 et 7j/7 », « Tout véhicule présent sur la voie publique
+  sans autorisation dans le périmètre de la Grande-Île pourra être mis en fourrière ». The Grande-Île is visitor zones 14 and 17
+  (residents' zones 3 and 2, the ones the FAQ's measures name). A build on or before 24 December gives every side whose curb
+  lies mostly in them (93: 69 red, and the 24 delivery sides otherwise left out) one rule instead of its own: no parking all day
+  on each of the 28 days, holidays too, towable (flags 1, 2 and 32), the days stored once in segments.json `dates.market`. Under
+  its facts the side reads the City's words (city.json `datedAfterpass`, shown on a side whose rules list dates): « Marché de
+  Noël : stationnement interdit en voirie sur l’ensemble de la Grande-Île, 24 h/24 et 7 j/7, jusqu’au jeudi 24 décembre. Tout
+  véhicule présent pourra être mis en fourrière. » After the 24th those sides have no rule left; a test
+  (strasbourg.test.mjs) fails from 25 December until Strasbourg is rebuilt, which gives them their own rules back.
 - Sides are named by the compass (the rows carry no house numbers).
 
 ## Result (15 December 2026)
 
-2,880 blocks, 4,220 sides (1,340 with both): paid 1,992 (green 1,177, orange 453, red 362), free 2,114, delivery 114.
+2,902 blocks, 4,244 sides (1,342 with both): paid 1,923 (green 1,177, orange 453, red 293), free 2,114, delivery 114, the
+Christmas market's 93.
 `scripts/check-city.mjs strasbourg` passes, French included.
 
 ## Street View checks (15 December 2026)
@@ -112,9 +124,9 @@ Déplacez votre voiture avant 7 h. Mise en fourrière possible."
 - It cannot say: blue zones, disabled, motorbike, car sharing and other reserved spaces, a mixed side's minority, house numbers.
 - **The Grande-Île** (visitor zones 14 and 17): its delivery bays are for deliveries 6 to 11:30, then paid parking 11:30 to 19
   (strasbourg.eu): a side paid at some hours and closed at others, which CURB's sides can't show yet. Those 24 sides are left out.
-- **The Christmas market**, 27 November to 24 December 2026: « Interdit en voirie sur l'ensemble de la Grande-Île 24h/24 et
-  7j/7 ». The map shows the Grande-Île's usual rule; a launch before 25 December should say so or wait.
+- **The Christmas market** ends on 24 December: rebuild then (a test fails from the 25th until it is done, above).
 - **4 January 2027**: the first 30 minutes become free once a day per car (council, 2 November 2026); the grid isn't published.
+  A test fails from that day until the paid entries carry them (`free: 30` on each, and the City's new grid in `GRIDS`).
 
 ## Questions for the City
 

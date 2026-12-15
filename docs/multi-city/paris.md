@@ -27,7 +27,12 @@ tariffs), deliberation 2024 DVD 43-1 (the grid), service-public.gouv.fr (fines, 
 1. **Hours**: « payant du lundi au samedi de 9h à 20h, hors dimanches et jours fériés, y compris au mois d'août »; « limité à 6
    heures consécutives sur le même emplacement ». Billed by the quarter hour.
 2. **Grid** (cars up to 1.6 t): zone 1 €6, 12, 24, 39, 57, 75 for 1 to 6 hours; zone 2 €4, 8, 16, 26, 38, 50. Heavier cars ×3
-   (since 1 October 2024). Electric cars up to 2 t park free. The card's span: the first hour's price to the dearest hour's.
+   (since 1 October 2024): « Ce tarif concerne les véhicules thermiques de plus de 1,6 tonnes et les véhicules basse émission
+   et électriques de plus de 2 tonnes. » The card's span: the first hour's price to the dearest hour's. Electric cars park free
+   only with a subscription: « Gratuit pour le titulaire d’un abonnement de stationnement basse émission ou 2-roues électrique,
+   pour un véhicule peu ou pas polluant éligible, immatriculé à Paris ou ailleurs » (paris.fr, payer son stationnement, « Mise à
+   jour le 11/12/2026 »). The card doesn't say "électrique jusqu’à 2 t : gratuit" (owner, 15 December 2026: quote it or drop it):
+   without the subscription an electric car pays.
 3. **FPS**: « Le montant du FPS correspond au tarif de la redevance pour 6 heures »: €75 in zone 1, €50 in zone 2 (€225 and €150
    for heavy cars), 30% less if paid within 9 days.
 4. **Residents**: €1.50 a day on « voies mixtes » in the 4 zones around their home; rotation streets are those « dans lesquelles
@@ -36,7 +41,8 @@ tariffs), deliberation 2024 DVD 43-1 (the grid), service-public.gouv.fr (fines, 
    (« double ligne jaune ») never. Parking there: €35 (gênant) and towing.
 6. **Holidays**: France's 11, `holidayRule: all`.
 7. **Pending**: deliberation 2026 DVD 114 (Conseil de Paris, 15 to 18 December 2026) would bring a 4 hour limit and a new grid
-   from 5 April 2027 and paid hours from 8 AM from 1 July 2027. Not built in.
+   from 5 April 2027 and paid hours from 8 AM from 1 July 2027. Not built in: city.json `rulesChecked.dvd114` stays null until
+   someone reads the vote into the build, and a test (paris.test.mjs) fails from 1 March 2027 while it is.
 
 ## What the City publishes
 
@@ -92,7 +98,7 @@ A zone 1 mixed side at 11 AM on a Wednesday:
     De 6,00 à 18,00 €/h · 6 h maximum
     Du lun. au sam., 9 h–20 h
     Zone 1, mixte : tarif résidentiel aussi
-    Payez à l’horodateur ou avec PayByPhone, EasyPark ou Indigo Neo · plus de 1,6 t (2 t en électrique) : tarif triple ; électrique jusqu’à 2 t : gratuit
+    Payez à l’horodateur ou avec PayByPhone, EasyPark ou Indigo Neo · plus de 1,6 t (2 t en électrique) : tarif triple
     Sans paiement : forfait post-stationnement (FPS) de 75 € dans les arrondissements 1 à 11, 50 € dans les 12 à 20, 30 % de moins s’il est payé sous 9 jours.
 
 A permanent delivery side: "STATIONNEMENT INTERDIT / EN PERMANENCE", "AMENDE 35 €". A periodic one's push the evening before:
@@ -104,8 +110,8 @@ A permanent delivery side: "STATIONNEMENT INTERDIT / EN PERMANENCE", "AMENDE 35 
 
 - It can say: this side is paid until 8 PM at about this rate for a car up to 1.6 t, mixed or rotation; a delivery bay's hours;
   a permanent delivery bay; free.
-- It cannot say: market days (182 sides left out; the markets file has no key to the placements), the heavy car and electric car
-  rates on the card (in its note), a mixed side's minority (a delivery bay on a paid side), motorbike and reserved spaces, the
+- It cannot say: market days (182 sides left out; the markets file has no key to the placements), the heavy car rate on the
+  card (in its note), the low emission subscription's free parking, a mixed side's minority (a delivery bay on a paid side), motorbike and reserved spaces, the
   periodic delivery bays whose own windows the file gives (141 on main axes, 9:30 to 16:30 and 19:30 to 7:30, undocumented: they
   read as the usual 7 to 20).
 

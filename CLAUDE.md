@@ -425,11 +425,16 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   dates day first, French spacing before : ; ! ?. EXACT_FR, ATTR_FR, PHRASES_FR, RULES_FR and KEYED_FR (shared rules worded
   otherwise, by key) go only through franceOf: Montréal's words never change. CURB_FR.text turns the share texts and calendar
   events French while the page is. Pushes: COPY_FR_FR in lib/notify-core.js (a 'fr' watch whose city's config carries `dialect:
-  'fr-FR'`), the web button "J’ai déplacé ma voiture". Strasbourg, Rennes and Paris (local previews, 2026-12-15; Rennes failed its
-  Street View check, 2 of 6, from drawing both sides of a paid line with no bay: rennes.md): the City's paid,
+  'fr-FR'`), the web button "J’ai déplacé ma voiture". Strasbourg, Rennes and Paris (local previews, 2026-12-15; Rennes draws only the
+  sides a 2024 paid bay backs: rennes.md): the City's paid,
   free and delivery curbs placed on OpenStreetMap streets (ODbL, segments.json marked), the paid card's span from the first hour's
   price to the dearest hour's (French grids go by duration), the FPS in paidAfterpass, holidays from scripts/cities/france.mjs
-  (Alsace-Moselle's two more in Strasbourg). See docs/multi-city/strasbourg.md, rennes.md and paris.md.
+  (Alsace-Moselle's two more in Strasbourg). A side whose rules list dates reads city.json `datedAfterpass` under its facts:
+  Strasbourg's Christmas market, the Grande-Île's sides no parking each day through 24 December when built on or before it (a
+  test fails from the 25th until it is rebuilt). Dated guards fail when a known change is due: Strasbourg's 30 free minutes (4
+  January 2027), Paris's rules after the 2026 DVD 114 vote (1 March 2027). A page in another language than English gives the
+  verdict headline room above an accented capital (city-page.mjs, `html:not([lang^="en"])`). See docs/multi-city/strasbourg.md,
+  rennes.md and paris.md.
   British English works through lib/i18n-gb.js (city.json `languages: ['en-GB']`; lib/cities.js `gb`): the page as it renders, and at
   build time the readable pages and the map page's head (gbHtml): "kerb" (never in "curb.guide"), "Pay by phone" for paid, "PCN",
   "bank holiday", dates day first, "8.30am"; a readable page's description is measured as it reads (city-hoods.mjs pickDesc).
