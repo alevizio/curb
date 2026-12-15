@@ -26,6 +26,7 @@ const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const src = fs.readFileSync(ROOT + 'index.html', 'utf8');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const js = (s) => JSON.stringify(String(s ?? ''));   // a JS string literal
+const sq = (s) => `'${String(s ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;   // a JS string literal in single quotes, as index.html's
 const tpl = (s) => esc(s).replace(/`/g, '&#96;').replace(/\$\{/g, '$&#123;');   // inside the page's template strings
 const cap1 = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 // The scripts' ?v= follows their content: the service worker serves a cached copy of the same URL first, which would
@@ -103,9 +104,16 @@ function cityPage(id) {
   const susp = c.suspensions ? c.suspensions.script || 'camden-suspensions' : '';
   // A city with permit holders' hours (rule flag 256, Camden): its no parking words are the sign's, "Permit holders only"
   const permits = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 256)));
-  // A Blue Zone (rule flag 512 on every rule of a side: Basel's, free with the parking disc for an hour, Monday to Saturday 8 to 19):
-  // a kind of its own, like a paid side, its disc hours as its kindRules (lib/city.js)
-  const disc = data.b.some((b) => b.d.some(([, , rules]) => rules.length && rules.every((r) => r[5] & 512)));
+  // A free, time limited side (rule flag 512 on every rule of a side: free up to a longest stay in its hours, unlimited outside them;
+  // Geneva's Blue Zone, an hour with the parking disc, Monday to Saturday 8 to 19, was the first): a kind of its own, like a paid
+  // side, its hours as its kindRules (lib/city.js 'disc'). Its name is the city's (city.json limit.name: Copenhagen's "Time limit",
+  // Brussels's "Blue zone"), "Blue Zone" without one.
+  const discSides = data.b.flatMap((b) => b.d.map(([, , rules]) => rules)).filter((rules) => rules.length && rules.every((r) => r[5] & 512));
+  const disc = discSides.length > 0;
+  const limitName = (c.limit && c.limit.name) || 'Blue Zone';
+  // (the other side's line and the hover card add the disc where every such side's entry asks for one: Geneva's says it as before)
+  const withDisc = !c.limit || discSides.every((rules) => rules.every((r) => data.paid?.[r[7]]?.disc));
+  const limitV = withDisc ? `${limitName}, with a parking disc` : limitName;
   // ...and a side for permit holders at every hour (seven all-day rules flagged 256: Gent's residents' streets), a kind of its own
   const permitKind = permits && data.b.some((b) => b.d.some(([, , rules]) => rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 256))));
   // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js; a city in
@@ -159,7 +167,7 @@ function cityPage(id) {
     [`${c.name} neighborhoods`, `Bydele i ${daw.name || c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Bygget på kommunens åbne data.']] : []),
     [words.afterpass, daw.afterpass], [words.dataNotes, daw.dataNotes], [words.alerts, daw.alerts], [credit0, (daw.credit || '').replace(/\.$/, '')],
-    [c.credit, daw.credit], [c.paidNote, daw.paidNote], [c.paidAfterpass, daw.paidAfterpass],
+    [c.credit, daw.credit], [c.paidNote, daw.paidNote], [c.paidAfterpass, daw.paidAfterpass], [c.discAfterpass, daw.discAfterpass],
     [words.source && `Built on ${words.source}.`, daw.source && `Bygget på ${daw.source}.`], [words.source && cap1(words.source), daw.source && cap1(daw.source)], [words.source, daw.source],
     [c.fineNote, daw.fineNote], ...Object.entries(daw.zones || {}),
     // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): København
@@ -182,7 +190,7 @@ function cityPage(id) {
     ...(pub ? [[' Built on the City\'s open data.', ' Gemaakt met de open data van de gemeente.']] : []),
     [words.afterpass, c.words_nl.afterpass], [words.dataNotes, c.words_nl.dataNotes], [words.alerts, c.words_nl.alerts],
     // the credit: in the menu with its period ("…. The posted sign is always the final word."), on the welcome card without
-    [c.paidNote, c.words_nl.paidNote], [c.paidAfterpass, c.words_nl.paidAfterpass], [c.credit, c.words_nl.credit],
+    [c.paidNote, c.words_nl.paidNote], [c.paidAfterpass, c.words_nl.paidAfterpass], [c.discAfterpass, c.words_nl.discAfterpass], [c.credit, c.words_nl.credit],
     [c.credit && c.credit.replace(/\.$/, ''), c.words_nl.credit && c.words_nl.credit.replace(/\.$/, '')],
     // the paid card's zones (segments.json `paid`: Gent's "Red zone"), as the City's signs name them
     ...Object.entries(c.words_nl.zones || {})].filter(([en, t]) => en && t) : [];
@@ -732,23 +740,6 @@ if(CAN_HOVER){
       "    +'&details='+encodeURIComponent(_dat('Street sweeping starts. Move your car.')+'\\n'+_dat('Block:')+' '+block);"],
     ['Danish: the words helper', 'function downloadICS(street,block,ns){', "const _dat=t=>window.CURB_DA?CURB_DA.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
-  // The Blue Zone (rule flag 512: Basel's): its own kind, worded and drawn like a paid side ("Parking disc / Until 7PM" while the disc
-  // is needed, "Free until / Mon 8AM" otherwise; the paid card with its longest stay and hours; the other side's badge "8 TO 19"), in
-  // its own blue (a cerulean, apart from the paid curbs' meter blue), with its line under the facts (city.json discAfterpass)
-  if (disc) edits.push(
-    ['Blue Zone: its words', "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}",
-      "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'},\n  disc:{rank:2,head:'',kicker:'Blue Zone',v:'Blue Zone, with a parking disc',badge:'BLUE ZONE',fact:'Blue Zone',cls:'disc'}"],
-    ['Blue Zone: its color', "k==='paid'?'--meter'", "k==='paid'?'--meter':k==='disc'?'--disc'"],
-    ['Blue Zone: its color on the page', '</head>', '<style>:root{--disc:#0B8FCF}.verdict.disc .head{color:var(--disc)}.curbtip.disc .tip-head{color:var(--disc)}</style>\n</head>'],
-    ['Blue Zone: the verdict', "  if(_kind==='paid'){const pn=paidNext(active.rows[0]);\n    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';",
-      "  if(_kind==='paid'||_kind==='disc'){const pn=paidNext(active.rows[0]);\n    if(pn&&now>=pn.start&&now<pn.end){kicker=_kind==='disc'?'Parking disc':'Paid parking';"],
-    ['Blue Zone: the other side\'s badge', "${k==='paid'?paidBadge(s.rows[0]):'24 H'}", "${k==='paid'||k==='disc'?paidBadge(s.rows[0]):'24 H'}"],
-    ['Blue Zone: the card', "const _pcard=_kind==='paid'?paidCard(", "const _pcard=_kind==='paid'||_kind==='disc'?paidCard("],
-    ['Blue Zone: its facts', "else if(_kind==='paid'){if(!_pcard)", "else if(_kind==='paid'||_kind==='disc'){if(!_pcard)"],
-    ['Blue Zone: the legend', '<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span>',
-      '<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span><span class="lst on" data-kind="disc"><i style="background:var(--disc)"></i>Blue Zone</span>'],
-    ['Blue Zone: the hover card\'s color', "el.classList.remove('now','soon','ok','never','nostop','paid')", "el.classList.remove('now','soon','ok','never','nostop','paid','disc')"],
-  );
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines
@@ -780,6 +771,57 @@ if(CAN_HOVER){
     ['permit: its words', "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}};",
       "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'},\n  permit:{rank:1,head:'Any time',kicker:'Permit holders only',v:'Permit holders only, any time',badge:'PERMIT HOLDERS',fact:'Permit only',cls:'never'}};"],
     ['permit: its color', "k==='never'?'--gray'", "k==='never'||k==='permit'?'--gray'"],
+  );
+  // The free, time limited kind (rule flag 512: Basel's design, Geneva's Blue Zone first): worded and drawn like a paid side, "Free
+  // until / Mon 8AM" outside its hours, the paid card with its longest stay and hours, the other side's badge "8 TO 19", in its own
+  // blue (a cerulean, apart from the paid curbs' meter blue, for every city), its line under the facts (city.json discAfterpass).
+  // (After the permit kind's words, which end the KIND table it adds to.) While the limit holds, Geneva, which has no city.json
+  // `limit`, keeps its words byte for byte (owner, 2026-12-15): "Parking disc / Until 7PM", the disc's hours. A city with `limit`
+  // says the stay instead (owner pick 2026-12-15, "Build it next"): "Free for 3 hours / Until 2:40PM", now plus the limit (the shorter
+  // where the next hours' limit is: one window after another), or the hours' next start when the stay outlasts them, "Until Wed
+  // 8AM", when the limit holds again; the card's "Parking disc · 3 hours max" where its entry has the disc; and the parking timer's
+  // first chip at that time ("3 hr limit"), the timer that was already there.
+  if (disc) edits.push(
+    ['Blue Zone: its words', "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}",
+      `paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'},\n  disc:{rank:2,head:'',kicker:${sq(limitName)},v:${sq(limitV)},badge:${sq(limitName.toUpperCase())},fact:${sq(limitName)},cls:'disc'}`],
+    ['Blue Zone: its color', "k==='paid'?'--meter'", "k==='paid'?'--meter':k==='disc'?'--disc'"],
+    ['Blue Zone: its color on the page', '</head>', '<style>:root{--disc:#0B8FCF}.verdict.disc .head{color:var(--disc)}.curbtip.disc .tip-head{color:var(--disc)}</style>\n</head>'],
+    ['Blue Zone: the verdict', "  if(_kind==='paid'){const pn=paidNext(active.rows[0]);\n    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';",
+      c.limit ? "  if(_kind==='paid'||_kind==='disc'){const pn=paidNext(active.rows[0]);\n    if(pn&&now>=pn.start&&now<pn.end&&_kind==='disc'){const st=limitStay(active.rows[0],pn,now);kicker=st.kicker;head=st.head;}\n    else if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';"
+        : "  if(_kind==='paid'||_kind==='disc'){const pn=paidNext(active.rows[0]);\n    if(pn&&now>=pn.start&&now<pn.end){kicker=_kind==='disc'?'Parking disc':'Paid parking';"],
+    ['Blue Zone: the other side\'s badge', "${k==='paid'?paidBadge(s.rows[0]):'24 H'}", "${k==='paid'||k==='disc'?paidBadge(s.rows[0]):'24 H'}"],
+    ['Blue Zone: the card', "const _pcard=_kind==='paid'?paidCard(", "const _pcard=_kind==='paid'||_kind==='disc'?paidCard("],
+    ['Blue Zone: its facts', "else if(_kind==='paid'){if(!_pcard)", "else if(_kind==='paid'||_kind==='disc'){if(!_pcard)"],
+    ['Blue Zone: the legend', '<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span>',
+      `<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span><span class="lst on" data-kind="disc"><i style="background:var(--disc)"></i>${esc(limitName)}</span>`],
+    ['Blue Zone: the hover card\'s color', "el.classList.remove('now','soon','ok','never','nostop','paid')", "el.classList.remove('now','soon','ok','never','nostop','paid','disc')"],
+  );
+  if (disc && c.limit) edits.push(
+    ['time limit: the stay', 'function paidBadge(row){', `// A time limited side's stay if parked now (city.json limit): now plus the limit while it runs out inside its hours (or the next
+// hours' shorter limit, one window after another), else the hours' next start, when the limit holds again; and its words, "Free for
+// 3 hours" over "Until 2:40PM" ("Until Wed 8AM")
+const limitMins=m=>m%60?m+' min':m/60+(m===60?' hour':' hours');
+const stayAt=(t,now)=>{const p=sfParts(new Date(t)),n=sfParts(now),h=fmtHour(p.h+p.mi/60);
+  return p.y===n.y&&p.mo===n.mo&&p.da===n.da?h:DAYLBL[new Date(Date.UTC(p.y,p.mo-1,p.da)).getUTCDay()]+' '+h;};
+function limitStay(row,pn,now){
+  const rules=(row&&row.kindRules)||[],maxOf=w=>+((w.rule&&w.rule.paid&&w.rule.paid.max)||0),m=maxOf(pn);let w=pn,end=+pn.end;
+  for(let i=0;i<21;i++){const t=+now+maxOf(w)*6e4;
+    if(t<+w.end){end=Math.max(t,+w.start);break;}
+    const nx=rules.map(r=>{const n=nextSweep(r,w.end);return n&&Object.assign(n,{rule:r});}).filter(n=>n&&+n.start>=+w.end).sort((a,b)=>a.start-b.start)[0];
+    if(!nx){end=+w.end;break;}
+    if(+nx.start>+w.end){end=+nx.start;break;}
+    w=nx;}
+  return {mins:m,at:end,kicker:m?'Free for '+limitMins(m):KIND.disc.kicker,head:'Until '+stayAt(end,now)};
+}
+// the parking timer's first chip on a time limited side in its hours: the stay's end, where the limit runs out within them
+function limitChip(row,now){const pn=row&&paidNext(row);if(!pn||now<+pn.start||now>=+pn.end)return null;
+  const st=limitStay(row,pn,new Date(now));return st.mins&&st.at===now+st.mins*6e4?{at:st.at,mins:st.mins,why:curbTimer.limitWords(st.mins)+' limit'}:null;}
+function paidBadge(row){`],
+    ['time limit: the card says the disc', "const price=[rate&&rate+' an hour',max].filter(Boolean).join(' · ');", "const price=[rate&&rate+' an hour',p.disc&&'Parking disc',max].filter(Boolean).join(' · ');"],
+    ['time limit: the timer knows the side', "lr:(_ar&&_ar.cnnrightleft)||'',sweep:_tsw&&+_tsw.start>Date.now()?+_tsw.start:null};",
+      "lr:(_ar&&_ar.cnnrightleft)||'',sweep:_tsw&&+_tsw.start>Date.now()?+_tsw.start:null,kindRow:_kind==='disc'?active.rows[0]:null};"],
+    ['time limit: the timer offers the limit', "const stop=CITY==='sf'&&LIMITS?curbTimer.hardStop(x,now,s.sweep):null;",
+      "const stop=CITY==='sf'&&LIMITS?curbTimer.hardStop(x,now,s.sweep):limitChip(s.kindRow,now);"],
   );
   // a declared rule (Toronto's snow routes) or one that switches on a cycle (Duluth's weeks, Syracuse's days): the toast when its
   // alerts turn on says what they do

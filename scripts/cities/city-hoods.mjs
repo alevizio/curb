@@ -196,12 +196,13 @@ function sideWords(rules, ctx) {
   return ctx.cache.get(key) ?? ctx.cache.set(key, sideText(rules, ctx)).get(key);
 }
 // a side of a city of kinds of curb (city.json `kinds`), as its map says it (lib/city.js, index.html KIND): free all day, never
-// open, or paid (or Blue Zone: Basel's, parked with a disc) in its hours; a side with no parking hours reads as any other
+// open, or paid (or time limited, by the city's name for it: city.json limit.name, Geneva's "Blue Zone") in its hours; a side with
+// no parking hours reads as any other
 const KIND_WORDS = { free: 'Free all day', never: 'No parking, any time', nostop: 'No parking or stopping, any time' };
 // (a never side whose rules are for permit holders, flag 256: Gent's residents' streets, as the map's permit kind says it)
 const permitAlways = (kind, rules) => kind === 'never' && rules.length > 0 && rules.every((r) => r[5] & 256);
 export const kindWords = (kind, rules, ctx) => (permitAlways(kind, rules) ? 'Permit holders only, any time' : KIND_WORDS[kind])
-  || (kind === 'paid' || kind === 'disc' ? `${kind === 'paid' ? 'Paid' : 'Blue Zone'} ${sideWords(rules, ctx).replace(/^Every day/, 'every day')}` : sideWords(rules, ctx));
+  || (kind === 'paid' || kind === 'disc' ? `${kind === 'paid' ? 'Paid' : ctx.limitName || 'Blue Zone'} ${sideWords(rules, ctx).replace(/^Every day/, 'every day')}` : sideWords(rules, ctx));
 function blockItem(b, ctx, withHood) {
   const kinds = ctx.place && new Map(ctx.place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));
   const texts = b.d.map(([lr, label, rules]) => [label, kinds ? kindWords(kinds.get(lr), rules, ctx) : sideWords(rules, ctx)]).filter(([, t]) => t);
@@ -360,6 +361,7 @@ export function buildCity(id) {
   const ctx = { cache: new Map(), evening: !!(c.winter && c.winter.night === 'evening'), declared: c.winter && c.winter.declared ? [c.winter.start, c.winter.end] : null,
     markTow: flags.some((f) => f & 2) && flags.some((f) => !(f & 2)), markHol: flags.some((f) => f & 1) && flags.some((f) => !(f & 1)),
     place: c.kinds ? makeCity(c) : null,   // a city of kinds of curb: each side's kind, as its map reads it
+    limitName: c.limit && c.limit.name,    // its time limited kind's name (Copenhagen's "Time limit"), else the Blue Zone's
     // a weekly rule (Duluth): the calendar's switches by the week's name, and its changeover hours
     weekly: c.winter && c.winter.weekly ? { odd: new Set(c.winter.weekly.odd), even: new Set(c.winter.weekly.even), from: c.winter.weekly.from, to: c.winter.weekly.to, end: c.winter.to } : null,
     // a daily rule (Syracuse): its switch hour and the season its seasonal signs give

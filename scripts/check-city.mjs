@@ -160,7 +160,10 @@ try {
   if (city.kinds) {
     for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i], ['permit', /^Permit holders only Any time$/i],
       // (a city whose paid sides charge around the clock, Copenhagen's: "Paid parking Any time", city-page.mjs)
-      ['paid', /^(Paid parking (Until \d|Any time)|Free until \w+ \d)/i], ['disc', /^(Parking disc Until \d|Free until \w+ \d)/i]]) {
+      ['paid', /^(Paid parking (Until \d|Any time)|Free until \w+ \d)/i],
+      // a time limited side (rule flag 512): Geneva's Blue Zone "Parking disc / Until 7PM"; a city whose city.json has `limit` says the
+      // stay, "Free for 3 hours / Until 2PM" or "Until Thu 8AM" (city-page.mjs); outside its hours "Free until / Mon 8AM"
+      ['disc', city.limit ? /^(Free for \d+ (hours?|min) Until \w|Free until \w+ \d)/i : /^(Parking disc Until \d|Free until \w+ \d)/i]]) {
       const at = await p.evaluate(async (k) => {
         // a side for permit holders at every hour (Gent's residents' streets) is a never row with flag 256 (lib/city.js), and its
         // own kind on the page (city-page.mjs's permit edits)
@@ -529,6 +532,43 @@ try {
       && !/\b(Park until|No sweeping until|every week|Other side|Sweep alerts|Calendar|Sweeps|tonight|tomorrow|then|AM|PM|1st|2nd|3rd|4th|5th)\b|\bin \d+ (days|hr)\b/.test(all),
       `in Italian the page reads Italian (${sheets.map((t) => t.slice(0, 70)).join(' ¦ ')})`);
     await f.close();
+  }
+
+  // a city whose time limited sides say the stay (city.json limit: Copenhagen's 3 hour zones, Brussels's blue zones): in each of its
+  // languages a side opens with "Free for 3 hours" over the stay's end while the limit holds ("Free until" outside its hours), its card
+  // says the disc and the limit, and it is drawn in the cerulean (the parking timer's chip: time-limit.test.mjs)
+  if (city.limit) {
+    const LIMIT_WORDS = {
+      en: [/^(Free for \d+ (hours?|min) Until \w|Free until \w+ \d)/i, /^Parking disc · \d+ (hours?|min) max$/],
+      da: [/^(Gratis i \d+ (timer|time|min\.) Til |Gratis til )/i, /^P-skive · maks\. \d+ (timer|time|min\.)$/],
+      fr: [/^(Gratuit pendant \d+ heures Jusqu’à |Gratuit jusqu’à )/i, /^Disque de stationnement · \d+ h maximum$/],
+      nl: [/^(\d+ uur gratis Tot |Gratis tot )/i, /^Parkeerschijf · max\. \d+ uur$/],
+    };
+    for (const lang of [...new Set(['en', ...langs.map((l) => l.slice(0, 2))])].filter((l) => LIMIT_WORDS[l])) {
+      const f = await b.newPage();
+      await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      f.on('pageerror', (e) => errors.push(`limit ${lang}: ${e.message}`));
+      await f.evaluateOnNewDocument((l) => { try { localStorage.setItem('curbLang', l); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} }, lang);
+      await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+      await f.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+      const at = await f.evaluate(async () => { for (const bl of await PLACE.load()) if (PLACE.rowsOf(bl).some((r) => r.kind === 'disc')) return { c: String(bl.c), m: PLACE.midpoint(bl.g) }; return null; });
+      if (!at) { check(false, `a time limited side to open (${lang})`); await f.close(); continue; }
+      await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
+      const v = await f.evaluate(async (c) => {
+        const o = segCache.find((y) => String(y.group.cnn) === c && y.side.kind === 'disc'); if (!o) return null;
+        openSheet(o.group, o.side.key);
+        await new Promise((r) => setTimeout(r, 600));   // the layer translates as the sheet renders
+        const el = (sel) => document.querySelector(sel)?.innerText.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\u2060/g, '').trim() || '';
+        const pn = paidNext(o.side.rows[0]), on = !!pn && Date.now() >= +pn.start && Date.now() < +pn.end;
+        return { verdict: el('#sheetBody .verdict'), price: el('#sheetBody .pcard .pprice'), on, color: o.side.color };
+      }, at.c);
+      const [verdict, price] = LIMIT_WORDS[lang];
+      check(!!v && verdict.test(v.verdict) && price.test(v.price) && (!v.on || /^(Free for|Gratis i|Gratuit pendant|\d+ uur gratis)/i.test(v.verdict)),
+        `a time limited side in ${lang}: the stay while the limit holds, the disc and the limit on its card (${v && [v.verdict, v.price].join(' · ')})`);
+      check(!!v && /#0b8fcf/i.test(v.color), `a time limited side in ${lang} is drawn in the cerulean, #0B8FCF (${v && v.color})`);
+      await f.close();
+    }
   }
 
   // a city that offers Danish (Copenhagen): a paid side's card in kroner ("6–45 kr. i timen", "Alle dage, hele døgnet", the zone and its
