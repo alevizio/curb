@@ -145,6 +145,11 @@
     "maxzoom": 13,
     "bytes": 5202992
   },
+  "malmo": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 3262144
+  },
   "milwaukee": {
     "build": "20261018",
     "maxzoom": 13,

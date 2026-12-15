@@ -1,0 +1,337 @@
+{
+ "id": "malmo",
+ "name": "Malmö",
+ "region": "Sweden",
+ "tz": "Europe/Stockholm",
+ "center": [
+  55.5935,
+  13.0035
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   55.5581,
+   12.9202
+  ],
+  [
+   55.6181,
+   13.0846
+  ]
+ ],
+ "languages": [
+  "sv",
+  "en"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Almhög",
+   "bbox": "13.0237,55.5735,13.0263,55.5772"
+  },
+  {
+   "name": "Almvik",
+   "bbox": "13.0048,55.5603,13.0089,55.5635"
+  },
+  {
+   "name": "Annelund",
+   "bbox": "13.0203,55.5882,13.0301,55.5904"
+  },
+  {
+   "name": "Annetorp",
+   "bbox": "12.9304,55.5801,12.9419,55.5816"
+  },
+  {
+   "name": "Augustenborg",
+   "bbox": "13.0193,55.5777,13.0274,55.5831"
+  },
+  {
+   "name": "Borgmästaregården",
+   "bbox": "12.9941,55.5805,12.9984,55.5863"
+  },
+  {
+   "name": "Dammfri",
+   "bbox": "12.9715,55.5905,12.9835,55.5936"
+  },
+  {
+   "name": "Davidshall",
+   "bbox": "12.9960,55.5969,12.9996,55.6004"
+  },
+  {
+   "name": "Ellstorp",
+   "bbox": "13.0297,55.6027,13.0332,55.6054"
+  },
+  {
+   "name": "Fridhem",
+   "bbox": "12.9589,55.5945,12.9705,55.6005"
+  },
+  {
+   "name": "Fågelbacken",
+   "bbox": "12.9835,55.5937,12.9911,55.5971"
+  },
+  {
+   "name": "Gamla Limhamn",
+   "bbox": "12.9244,55.5810,12.9472,55.5868"
+  },
+  {
+   "name": "Gamla staden",
+   "bbox": "12.9933,55.6027,13.0135,55.6081"
+  },
+  {
+   "name": "Gullviksborg",
+   "bbox": "13.0217,55.5660,13.0263,55.5681"
+  },
+  {
+   "name": "Heleneholm",
+   "bbox": "13.0059,55.5782,13.0108,55.5831"
+  },
+  {
+   "name": "Hermodsdal",
+   "bbox": "13.0161,55.5658,13.0215,55.5692"
+  },
+  {
+   "name": "Herrgården",
+   "bbox": "13.0458,55.5765,13.0541,55.5840"
+  },
+  {
+   "name": "Håkanstorp",
+   "bbox": "13.0385,55.5978,13.0425,55.6001"
+  },
+  {
+   "name": "Hästhagen",
+   "bbox": "12.9898,55.5959,12.9961,55.5990"
+  },
+  {
+   "name": "Katrinelund",
+   "bbox": "13.0316,55.5999,13.0352,55.6023"
+  },
+  {
+   "name": "Kirsebergsstaden",
+   "bbox": "13.0310,55.6067,13.0499,55.6119"
+  },
+  {
+   "name": "Kronborg",
+   "bbox": "12.9834,55.5886,12.9922,55.5944"
+  },
+  {
+   "name": "Kryddgården",
+   "bbox": "13.0513,55.5835,13.0555,55.5911"
+  },
+  {
+   "name": "Kvarnby",
+   "bbox": "13.0795,55.5820,13.0826,55.5840"
+  },
+  {
+   "name": "Lindängen",
+   "bbox": "13.0089,55.5602,13.0205,55.5631"
+  },
+  {
+   "name": "Lorensborg",
+   "bbox": "12.9769,55.5826,12.9850,55.5891"
+  },
+  {
+   "name": "Lugnet",
+   "bbox": "13.0024,55.5970,13.0053,55.6010"
+  },
+  {
+   "name": "Lönngården",
+   "bbox": "13.0189,55.5814,13.0265,55.5851"
+  },
+  {
+   "name": "Mellanheden",
+   "bbox": "12.9617,55.5871,12.9717,55.5934"
+  },
+  {
+   "name": "Möllevången",
+   "bbox": "13.0076,55.5884,13.0175,55.5967"
+  },
+  {
+   "name": "Norra Sofielund",
+   "bbox": "13.0150,55.5857,13.0203,55.5915"
+  },
+  {
+   "name": "Norra Sorgenfri",
+   "bbox": "13.0229,55.5939,13.0324,55.5962"
+  },
+  {
+   "name": "Nydala",
+   "bbox": "13.0157,55.5683,13.0223,55.5749"
+  },
+  {
+   "name": "Persborg",
+   "bbox": "13.0298,55.5797,13.0337,55.5842"
+  },
+  {
+   "name": "Ribersborg",
+   "bbox": "12.9702,55.5980,12.9828,55.6038"
+  },
+  {
+   "name": "Rostorp",
+   "bbox": "13.0404,55.6105,13.0484,55.6161"
+  },
+  {
+   "name": "Rådmansvången",
+   "bbox": "12.9982,55.5902,13.0089,55.5982"
+  },
+  {
+   "name": "Rönneholm",
+   "bbox": "12.9692,55.5935,12.9829,55.5984"
+  },
+  {
+   "name": "Rörsjöstaden",
+   "bbox": "13.0085,55.5997,13.0223,55.6056"
+  },
+  {
+   "name": "Sibbarp",
+   "bbox": "12.9222,55.5811,12.9283,55.5826"
+  },
+  {
+   "name": "Slussen",
+   "bbox": "13.0137,55.6061,13.0211,55.6090"
+  },
+  {
+   "name": "Sofielunds industriområde",
+   "bbox": "13.0195,55.5828,13.0284,55.5883"
+  },
+  {
+   "name": "Södra Sofielund",
+   "bbox": "13.0088,55.5812,13.0191,55.5857"
+  },
+  {
+   "name": "Törnrosen",
+   "bbox": "13.0302,55.5851,13.0360,55.5891"
+  },
+  {
+   "name": "Värnhem",
+   "bbox": "13.0170,55.5962,13.0262,55.6045"
+  },
+  {
+   "name": "Västervång",
+   "bbox": "12.9558,55.5915,12.9649,55.5966"
+  },
+  {
+   "name": "Västra Sorgenfri",
+   "bbox": "13.0103,55.5935,13.0208,55.6003"
+  },
+  {
+   "name": "Västra Söderkulla",
+   "bbox": "13.0041,55.5650,13.0115,55.5716"
+  },
+  {
+   "name": "Östervärn",
+   "bbox": "13.0182,55.6043,13.0288,55.6095"
+  },
+  {
+   "name": "Östra Sorgenfri",
+   "bbox": "13.0215,55.5907,13.0322,55.5950"
+  },
+  {
+   "name": "Östra Söderkulla",
+   "bbox": "13.0108,55.5659,13.0145,55.5689"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "Nyårsdagen",
+  "2026-01-06": "Trettondedag jul",
+  "2026-04-03": "Långfredagen",
+  "2026-04-05": "Påskdagen",
+  "2026-04-06": "Annandag påsk",
+  "2026-05-01": "Första maj",
+  "2026-05-14": "Kristi himmelsfärdsdag",
+  "2026-06-06": "Sveriges nationaldag",
+  "2026-06-20": "Midsommardagen",
+  "2026-10-31": "Alla helgons dag",
+  "2026-12-25": "Juldagen",
+  "2026-12-26": "Annandag jul",
+  "2027-01-01": "Nyårsdagen",
+  "2027-01-06": "Trettondedag jul",
+  "2027-03-26": "Långfredagen",
+  "2027-03-28": "Påskdagen",
+  "2027-03-29": "Annandag påsk",
+  "2027-05-01": "Första maj",
+  "2027-05-06": "Kristi himmelsfärdsdag",
+  "2027-06-06": "Sveriges nationaldag",
+  "2027-06-26": "Midsommardagen",
+  "2027-11-06": "Alla helgons dag",
+  "2027-12-25": "Juldagen",
+  "2027-12-26": "Annandag jul"
+ },
+ "holidaysSource": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Miljoparkering.html",
+ "holidayRule": "all",
+ "fine": "SEK 800",
+ "tow": "no",
+ "fineSource": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Parkeringsanmarkning.html",
+ "agency": "Malmö stad, Fastighets- och gatukontoret",
+ "scheduleUrl": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Miljoparkering.html",
+ "sources": [
+  {
+   "name": "Miljöparkering: the City of Malmö's open data (Fastighets- och gatukontoret)",
+   "url": "https://opendata.malmo.se/@malmo/miljoparkering",
+   "license": "CC0 1.0 (Malmö stad)",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Streets: OpenStreetMap contributors (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Delområden: the City of Malmö's open data (Stadsbyggnadskontoret)",
+   "url": "https://opendata.malmo.se/@malmo/delomraden",
+   "license": "CC0 1.0 (Malmö stad)",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Miljöparkering, fines and towing: the City's parking pages (malmo.se)",
+   "url": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Miljoparkering.html",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Cleaning days: Malmö stad. Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://opendata.malmo.se/@malmo/miljoparkering",
+ "words": {
+  "source": "the City of Malmö's open data",
+  "rule": "Once a month each side of the street has a few hours of no parking for street cleaning (miljöparkering): the date and hours on its sign, 8 AM to 12 PM, 12 to 4 PM or 6 to 10 PM.",
+  "afterpass": "Miljöparkering holds on weekends and holidays too. A parked car gets a SEK 800 fine.",
+  "when": "Once a month, on the date and hours on the sign at the street (\"the 24th of every month, 8 AM to 12 PM\"). It holds on weekends and public holidays too.",
+  "dataNotes": "Cleaning days come from the City of Malmö's open data (Miljöparkering), one line per stretch of curb on the side it applies to. Each line was put on its side of the street, from OpenStreetMap's streets.",
+  "alerts": "Alerts and calendar reminders run on Malmö time: a cleaning day gets one alert the evening before and one 30 minutes before.",
+  "holidays": "Miljöparkering holds on public holidays and weekends too: the City says so, and CURB's colors and alerts keep it."
+ },
+ "words_sv": {
+  "rule": "En gång i månaden har varje sida av gatan några timmar med parkeringsförbud så att gatan kan städas (miljöparkering): det datum och den tid som står på skylten, kl. 8–12, 12–16 eller 18–22.",
+  "afterpass": "Miljöparkeringen gäller även på helger och röda dagar. En parkerad bil får en felparkeringsavgift på 800 kr.",
+  "when": "En gång i månaden, det datum och den tid som står på vägmärket vid gatan (”8–12 Gäller den 24:e varje månad”). Den gäller även på helger och röda dagar.",
+  "dataNotes": "Städdagarna kommer från Malmö stads öppna data (Miljöparkering), en linje per sträcka på den sida där den gäller. Varje linje är lagd på sin sida av gatan, efter OpenStreetMaps gator.",
+  "alerts": "Aviseringar och kalenderpåminnelser följer svensk tid: en städdag ger en avisering kvällen före och en 30 minuter före.",
+  "holidays": "Miljöparkeringen gäller även på röda dagar och helger: det säger staden, och CURB:s färger och aviseringar räknar med det.",
+  "source": "Malmö stads öppna data",
+  "credit": "Städdagar: Malmö stad. Gator © OpenStreetMaps bidragsgivare (ODbL).",
+  "terms": {
+   "servicetid": "miljöparkering",
+   "servicetiden": "miljöparkeringen",
+   "servicetider": "miljöparkeringar",
+   "servicetiderna": "miljöparkeringen",
+   "servicedag": "städdag"
+  },
+  "fact": "Städning",
+  "pages": {
+   "Miljöparkering: the City of Malmö's open data (Fastighets- och gatukontoret)": "Miljöparkering: Malmö stads öppna data (Fastighets- och gatukontoret)",
+   "Streets: OpenStreetMap contributors (Overpass API)": "Gator: OpenStreetMaps bidragsgivare (Overpass API)",
+   "Delområden: the City of Malmö's open data (Stadsbyggnadskontoret)": "Delområden: Malmö stads öppna data (Stadsbyggnadskontoret)",
+   "Miljöparkering, fines and towing: the City's parking pages (malmo.se)": "Miljöparkering, felparkeringsavgifter och flytt av fordon: stadens parkeringssidor (malmo.se)"
+  }
+ },
+ "og": {
+  "h1": "Vet var du<br>kan parkera i<br>Malmö",
+  "h1Size": 62,
+  "sub": "Miljöparkeringen på varje sida av gatan, varje månad, med aviseringar.",
+  "from": "med data från Malmö stad",
+  "no": "MILJÖPARKERING",
+  "days": "DEN 24:E VARJE MÅNAD",
+  "time": "8–12",
+  "tow": "",
+  "plate": "Parkera till <em>den 24:e kl. 8</em>"
+ }
+}

@@ -1,0 +1,189 @@
+{
+ "generated": "2026-12-15T15:37:17.847Z",
+ "preview": true,
+ "in": {
+  "lines": 2280,
+  "timestamp": [
+   "20261214"
+  ],
+  "windows": {
+   "1200 - 1600": 567,
+   "0800 - 1200": 1113,
+   "1800 - 2200": 600
+  },
+  "days": {
+   "1": 44,
+   "2": 33,
+   "3": 53,
+   "4": 113,
+   "5": 39,
+   "6": 60,
+   "7": 154,
+   "8": 54,
+   "9": 113,
+   "10": 39,
+   "11": 98,
+   "12": 51,
+   "13": 65,
+   "14": 64,
+   "15": 59,
+   "16": 129,
+   "17": 146,
+   "18": 34,
+   "19": 70,
+   "20": 167,
+   "21": 77,
+   "22": 82,
+   "23": 121,
+   "24": 56,
+   "25": 39,
+   "26": 112,
+   "27": 26,
+   "28": 84,
+   "29": 13,
+   "30": 85
+  },
+  "kinds": {
+   "Förbud mot att parkera fordon": 113,
+   "Parkering, tidsbegränsad": 37,
+   "Parkering, service, avgift": 1502,
+   "Parkering, avgift": 600,
+   "Parkering, motorcykel": 2,
+   "Parkering, service": 26
+  },
+  "inForceSince": {
+   "2014": 1,
+   "2016": 15,
+   "2017": 2,
+   "2019": 75,
+   "2020": 2,
+   "2021": 567,
+   "2022": 543,
+   "2023": 399,
+   "2024": 139,
+   "2025": 175,
+   "2026": 355,
+   "(none)": 7
+  },
+  "osmWays": 13523,
+  "namedWays": 5464,
+  "otherRoads": 4688,
+  "blocks": 7527
+ },
+ "rule": "Every line is a miljöparkering: parking banned on its day of the month (1 to 30) at its hours. The City: \"Miljöparkering gäller även helger och röda dagar på platser där det aktuella vägmärket är uppsatt\", so every rule carries flag 1 (not stopped by holidays) and holds on weekends.",
+ "words": {
+  "agree": 2262,
+  "differ": 0,
+  "differExamples": [],
+  "noOneDay": 16,
+  "noOneDayExamples": [
+   "3938520: \"Parkering förbjuden klockan 12.00 - 16.00 den 11:e i månaden på den södra sidan markerade sträckan klockan 12.00 - 16.00 den 12:e i månaden på den norra sidan m\"",
+   "3938521: \"Parkering förbjuden klockan 12.00 - 16.00 den 11:e i månaden på den södra sidan markerade sträckan klockan 12.00 - 16.00 den 12:e i månaden på den norra sidan m\"",
+   "3938590: \"På markerad sträcka på Fågelbacksgatans norra sida enligt kartbild får fordon parkeras endast mot avgift vardagar utom vardag före sön- helgdag klockan 09.00 - \"",
+   "3939061: \"Parkering förbjuden klockan 08.00 - 12.00 den 16:e oktober.\"",
+   "3939062: \"Parkering förbjuden klockan 08.00 - 12.00 den 16:e oktober.\"",
+   "3939063: \"Parkering förbjuden klockan 08.00 - 12.00 den 16:e oktober.\"",
+   "3939064: \"Parkering förbjuden klockan 08.00 - 12.00 den 16:e oktober.\"",
+   "3939065: \"Parkering förbjuden klockan 08.00 - 12.00 den 16:e oktober.\"",
+   "3939066: \"Parkering förbjuden klockan 08.00 - 12.00 den 16:e oktober.\"",
+   "3939067: \"Parkering förbjuden klockan 08.00 - 12.00 den 16:e oktober.\"",
+   "3939068: \"Parkering förbjuden klockan 08.00 - 12.00 den 16:e oktober.\"",
+   "3939069: \"Parkering förbjuden klockan 08.00 - 12.00 den 16:e oktober.\"",
+   "3940373: \"Parkering förbjuden vardagar utom vardag före sön- helgdag klockan 09.00 - 18.00\"",
+   "3940728: \"Parkering förbjuden vardag före sön- helgdag klockan 08.00 - 15.00\"",
+   "3940729: \"Parkering förbjuden vardag före sön- helgdag klockan 08.00 - 15.00\"",
+   "3940730: \"Parkering förbjuden vardag före sön- helgdag klockan 08.00 - 15.00\""
+  ],
+  "bySide": [
+   "3938520 on Bennets väg's southwest side: day 11 of the month (the City's field: day 11)",
+   "3938521 on Bennets väg's northeast side: day 12 of the month (the City's field: day 11)"
+  ],
+  "note": "The City's fields (day, tid) against the order's own words (copy_value): a line whose words give one day and one window agrees or differs; some words give none (another paragraph of the order, or two days for two sides)"
+ },
+ "placement": {
+  "method": "Each line, every 4 m of it, on the nearest block line within 20 m that runs its way (within acos(0.8), santa-monica.mjs matchCurbs), on the side of it the line lies; named OpenStreetMap streets, and roads with no name or a car park's aisles, where a line lands and is left out.",
+  "metres": {
+   "sampled": 116703,
+   "placed": 116701,
+   "onOtherRoads": 1232
+  },
+  "linesMostlyUnplaced": 0,
+  "unplacedExamples": [],
+  "meanDistance": "4.4 m from the block line, length weighted (the lines lie on the curb)",
+  "skipped": 2,
+  "skippedExamples": [
+   "3939058: Parkering, motorcykel",
+   "3939115: Parkering, motorcykel"
+  ]
+ },
+ "sides": {
+  "kept": 1463,
+  "mixed": 18,
+  "ruleCover": "a side keeps a day where its lines cover 15 m of curb or 15% of the block (60% of a short one)",
+  "droppedDays": 67,
+  "droppedExamples": [
+   "Finlandsgatan (o313673443-1530766501 R): day 28|8|12 over 13.7 of 388.7 m",
+   "Lillbackegatan (o316306505-316306507 L): day 7|8|12 over 11.9 of 38.9 m",
+   "Järnvägsgatan (o313896730-313896731 R): day 13|8|12 over 13.2 of 46.7 m",
+   "Grönekullagatan (o312412438-312412439 R): day 22|8|12 over 8.1 of 127.7 m",
+   "Herrestadsgatan (o316609278-316609280 R): day 17|8|12 over 0.2 of 94.4 m",
+   "Major Nilssonsgatan (o316609235-2734375308 R): day 7|18|22 over 12.1 of 73.4 m",
+   "Skvadronsgatan (o303641885-316609258 R): day 3|12|16 over 8.8 of 25.2 m",
+   "Tessins väg (o316609945-316609956 R): day 4|12|16 over 0.9 of 21.6 m",
+   "Norra Klockspelsvägen (o312412447-312412448 L): day 22|8|12 over 4.6 of 281.5 m",
+   "Södra Klockspelsvägen (o312412448-313878361 L): day 30|8|12 over 0.2 of 353.3 m",
+   "Valborgsgatan (o316309966-1032948838 R): day 20|12|16 over 8.7 of 29 m",
+   "Gerlachsgatan (o331242402-501594338 R): day 23|8|12 over 3.9 of 64.2 m"
+  ]
+ },
+ "out": {
+  "blocks": 978,
+  "sides": 1463,
+  "bothSides": 485,
+  "rules": 1481,
+  "byHours": {
+   "18-22": 383,
+   "8-12": 732,
+   "12-16": 366
+  },
+  "dateLists": {
+   "d1": "13 dates, 2026-12-01 to 2027-12-01",
+   "d2": "13 dates, 2026-12-02 to 2027-12-02",
+   "d3": "13 dates, 2026-12-03 to 2027-12-03",
+   "d4": "13 dates, 2026-12-04 to 2027-12-04",
+   "d5": "13 dates, 2026-12-05 to 2027-12-05",
+   "d6": "13 dates, 2026-12-06 to 2027-12-06",
+   "d7": "13 dates, 2026-12-07 to 2027-12-07",
+   "d8": "13 dates, 2026-12-08 to 2027-12-08",
+   "d9": "13 dates, 2026-12-09 to 2027-12-09",
+   "d10": "13 dates, 2026-12-10 to 2027-12-10",
+   "d11": "13 dates, 2026-12-11 to 2027-12-11",
+   "d12": "13 dates, 2026-12-12 to 2027-12-12",
+   "d13": "13 dates, 2026-12-13 to 2027-12-13",
+   "d14": "13 dates, 2026-12-14 to 2027-12-14",
+   "d15": "13 dates, 2026-12-15 to 2027-12-15",
+   "d16": "13 dates, 2026-12-16 to 2027-12-16",
+   "d17": "13 dates, 2026-12-17 to 2027-12-17",
+   "d18": "13 dates, 2026-12-18 to 2027-12-18",
+   "d19": "13 dates, 2026-12-19 to 2027-12-19",
+   "d20": "13 dates, 2026-12-20 to 2027-12-20",
+   "d21": "13 dates, 2026-12-21 to 2027-12-21",
+   "d22": "13 dates, 2026-12-22 to 2027-12-22",
+   "d23": "13 dates, 2026-12-23 to 2027-12-23",
+   "d24": "13 dates, 2026-12-24 to 2027-12-24",
+   "d25": "13 dates, 2026-12-25 to 2027-12-25",
+   "d26": "13 dates, 2026-12-26 to 2027-12-26",
+   "d27": "13 dates, 2026-12-27 to 2027-12-27",
+   "d28": "13 dates, 2026-12-28 to 2027-12-28",
+   "d29": "12 dates, 2026-12-29 to 2027-12-29",
+   "d30": "12 dates, 2026-12-30 to 2027-12-30"
+  },
+  "neighborhoods": 51,
+  "segmentsMB": 0.29
+ },
+ "holidays": {
+  "kept": 24,
+  "source": "https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Miljoparkering.html",
+  "rule": "Helgdagar (Sweden's public holidays). They stop no miljöparkering: the City's page says it holds on weekends and red days too. Listed so the about page can say so."
+ }
+}

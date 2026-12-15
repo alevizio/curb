@@ -27,6 +27,9 @@ for (const id of ids) {
   // a winter rule's French words (city.json words_fr.winter: Sherbrooke, Trois-Rivières), which a French watch's pushes say
   // (lib/notify-core.js); the rest of words_fr is the page's alone (scripts/cities/city-page.mjs)
   if (c.words_fr && c.words_fr.winter) configs[id].words_fr = { winter: c.words_fr.winter };
+  // the City's own word for its rule in Swedish (city.json words_sv.terms: Malmö's miljöparkering where Stockholm says
+  // servicetid), which a Swedish watch's pushes say (lib/notify-core.js)
+  if (c.words_sv && c.words_sv.terms) configs[id].words_sv = { terms: c.words_sv.terms };
   // Spain's Spanish (city.json languages 'es-ES': Barcelona), which a Spanish watch's pushes say (lib/notify-core.js); the
   // page's own dialect comes from city-page.mjs
   if ((c.languages || []).includes('es-ES')) configs[id].dialect = 'es-ES';
