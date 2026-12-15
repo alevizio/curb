@@ -419,6 +419,17 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   residents only" view (owner's list); Madrid's SER spaces (CC BY 4.0) on their streets, the paid card's price a span by the car's
   environmental label (city.json paidNote says so). Both on OpenStreetMap streets (ODbL, segments.json marked). See
   docs/multi-city/valencia.md and madrid.md.
+  France's French is the French layer's other dialect (city.json `languages: ['fr-FR', 'en']`, city-page.mjs starting the layer with
+  `'fr-FR'`): "voiture", "garé", "stationnement payant", "aire de livraison", "forfait post-stationnement (FPS)" for not paying and
+  "amende" for the rest, "jours fériés", vous; the 24 hour clock as French signs write it ("9 h–19 h", word joiners hold the dash),
+  dates day first, French spacing before : ; ! ?. EXACT_FR, ATTR_FR, PHRASES_FR, RULES_FR and KEYED_FR (shared rules worded
+  otherwise, by key) go only through franceOf: Montréal's words never change. CURB_FR.text turns the share texts and calendar
+  events French while the page is. Pushes: COPY_FR_FR in lib/notify-core.js (a 'fr' watch whose city's config carries `dialect:
+  'fr-FR'`), the web button "J’ai déplacé ma voiture". Strasbourg, Rennes and Paris (local previews, 2026-12-15; Rennes failed its
+  Street View check, 2 of 6, from drawing both sides of a paid line with no bay: rennes.md): the City's paid,
+  free and delivery curbs placed on OpenStreetMap streets (ODbL, segments.json marked), the paid card's span from the first hour's
+  price to the dearest hour's (French grids go by duration), the FPS in paidAfterpass, holidays from scripts/cities/france.mjs
+  (Alsace-Moselle's two more in Strasbourg). See docs/multi-city/strasbourg.md, rennes.md and paris.md.
   British English works through lib/i18n-gb.js (city.json `languages: ['en-GB']`; lib/cities.js `gb`): the page as it renders, and at
   build time the readable pages and the map page's head (gbHtml): "kerb" (never in "curb.guide"), "Pay by phone" for paid, "PCN",
   "bank holiday", dates day first, "8.30am"; a readable page's description is measured as it reads (city-hoods.mjs pickDesc).

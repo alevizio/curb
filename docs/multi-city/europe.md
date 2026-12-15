@@ -83,6 +83,20 @@ Camden went public on 15 December ([camden.md](camden.md)). Done for every city 
 Still open: French of France, the readable pages in Spanish or French, the forfait post-stationnement words, and the other
 countries' names in Request a city.
 
+## Built with Strasbourg, Rennes and Paris (15 December 2026, local previews)
+
+| Need | Done in |
+|---|---|
+| France's French, page and pushes, a dialect a city picks with city.json `languages: ['fr-FR', 'en']`: "voiture", "stationnement payant", "aire de livraison", "FPS", "jours fériés", "9 h–19 h", French spacing; Montréal's words unchanged | lib/i18n-fr.js (EXACT_FR, RULES_FR, KEYED_FR, franceOf, CURB_FR.text), lib/notify-core.js (COPY_FR_FR), api/send-notifications.js, city-page.mjs |
+| The forfait post-stationnement words, under a paid side's facts | city.json `paidAfterpass` and `words_fr.paidAfterpass` |
+| A paid card for a grid by duration (French cities): the first hour's price to the dearest hour's | scripts/cities/france.mjs `gridEntry`, `perHour` |
+| France's holidays, Alsace-Moselle's two more | scripts/cities/france.mjs `frenchHolidays` |
+| check-city's France check | scripts/check-city.mjs |
+
+Still open: the readable pages in French (the owner's decision 6 of 16 December), Request a city's names for France ("France",
+"Paris, France", "Île-de-France", "Bas-Rhin", "Bretagne"), the client error country (FR) and the About page's count, at the first
+French city's launch.
+
 ## What each city still needs
 
 Estimates are working time with tests, before review.
