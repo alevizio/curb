@@ -212,7 +212,8 @@ async function main() {
   const fetched = (file) => new Date(fs.statSync(CACHE + file).mtimeMs).toISOString().slice(0, 10);
   const sides = out.reduce((n, x) => n + x.d.length, 0);
   const seg = {
-    _meta: { generated, format: 'CURB city segments (docs/multi-city/city-build.md); paid sides (flag 128, the rate named by rule[7] in `paid`), free sides (no rules) and delivery sides (no parking, flag 32); a side not listed is unknown',
+    _meta: { generated, format: 'CURB city segments (docs/multi-city/city-build.md); paid sides (flag 128, the rate named by rule[7] in `paid`), free sides (no rules) and delivery sides (no parking, flag 32)'
+      + (counts.market ? '; during the Christmas market, the Grande-Île\'s sides: no parking all day on each of `dates.market` (flags 1, 2, 32)' : '') + '; a side not listed is unknown',
       license: 'ODbL 1.0: a derived database of OpenStreetMap (© OpenStreetMap contributors, https://www.openstreetmap.org/copyright), the blocks and their lines; the parking rules are the Ville et Eurométropole de Strasbourg\'s (data.strasbourg.eu, Licence Ouverte 2.0)',
       sources: [SOURCES.rows.page, SOURCES.zones.page, 'https://www.openstreetmap.org/copyright'] },
     paid,
