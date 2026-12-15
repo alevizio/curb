@@ -326,7 +326,9 @@ async function main() {
     words,
     og: { h1: 'Sachez où<br>vous parquer<br>à Genève', h1Size: 60, sub: 'La zone bleue, les places payantes, gratuites et les cases jaunes de chaque rue, avec leurs horaires et leurs tarifs.',
       from: 'avec les données du Canton (SITG)', no: 'ZONE BLEUE', days: 'LUNDI AU SAMEDI', time: '8 <span class="to">–</span> 19 <small>H</small>', tow: '',
-      plate: 'Disque <em>1 heure</em>' },
+      plate: 'Disque <em>1 heure</em>',
+      // the sign in the Blue Zone's cerulean, as on the map (city-page.mjs --disc; owner pick 2026-12-15, "Launch with blue")
+      sign: '#0B8FCF' },
     words_fr: {
       rule: 'À Genève, la plupart des places sur la voie publique sont en zone bleue : une heure avec le disque de stationnement, du lundi au samedi de 8h à 19h, gratuit la nuit, le dimanche et les jours fériés, et sans limite avec le macaron de son secteur. Les zones blanches payantes coûtent CHF 2.80 l’heure en Ville de Genève et CHF 1.50 ailleurs, du lundi au samedi de 8h à 19h, jusqu’à la durée affichée. Les cases jaunes sont réservées, aux livraisons ou aux usagers qu’indique le panneau.',
       afterpass: 'Les cases jaunes sont réservées : aux livraisons (case jaune ou ligne jaune avec des croix, où l’arrêt pour charger, décharger ou laisser descendre des passagers est permis) ou aux usagers qu’indique le panneau. Une voiture ne peut pas y stationner, de jour comme de nuit : amende d’ordre de CHF 40.',

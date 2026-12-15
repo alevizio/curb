@@ -17,7 +17,8 @@ scripts/cities/geneva.test.mjs lib/i18n-fr-ch.test.mjs`. Every number below is i
 - **The Blue Zone is a kind of its own** (rule flag 512, Basel's, built on build/basel and brought here): "PARKING DISC / UNTIL 7PM"
   while the disc is needed, "FREE UNTIL / MON 8AM" otherwise, its card "1 hour max · Mon to Sat, 8AM to 7PM", and the macaron zone the
   side lies in (SITG OTC_MACARON: 2,775 of the 2,953 sides, 45 zones): "Blue Zone, macaron zone I (Jonction): no time limit with that
-  macaron". A cerulean apart from the paid curbs' blue.
+  macaron". A cerulean apart from the paid curbs' blue, on the map and on the share card's sign
+  (owner pick 2026-12-15, "Launch with blue").
 - **Left out**: 664 sides of free white zones whose disc limit (30 minutes to 15 hours) holds at any hour of any day (OSR art. 48a al. 2
   b): the page has no view for a limit around the clock. Also reserved spaces (two wheels, bikes, coaches, police, car sharing, charging,
   residents at night).

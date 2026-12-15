@@ -149,7 +149,8 @@
   "days": "LUNDI AU SAMEDI",
   "time": "8 <span class=\"to\">–</span> 19 <small>H</small>",
   "tow": "",
-  "plate": "Disque <em>1 heure</em>"
+  "plate": "Disque <em>1 heure</em>",
+  "sign": "#0B8FCF"
  },
  "words_fr": {
   "rule": "À Genève, la plupart des places sur la voie publique sont en zone bleue : une heure avec le disque de stationnement, du lundi au samedi de 8h à 19h, gratuit la nuit, le dimanche et les jours fériés, et sans limite avec le macaron de son secteur. Les zones blanches payantes coûtent CHF 2.80 l’heure en Ville de Genève et CHF 1.50 ailleurs, du lundi au samedi de 8h à 19h, jusqu’à la durée affichée. Les cases jaunes sont réservées, aux livraisons ou aux usagers qu’indique le panneau.",

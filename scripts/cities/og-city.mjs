@@ -129,6 +129,8 @@ function card(id) {
     .replace(/<div class="s-what">[^<]*<\/div>/, og.what ? `<div class="s-what">${og.what}</div>` : '')
     .replace(/<div class="s-sub">[^<]*<\/div>/, og.season ? `<div class="s-sub">${og.season}</div>` : '')
     .replace(/<div class="t"[^>]*>[\s\S]*?<\/div>/, `<div class="t"${fit(og.plate.replace(/<[^>]+>/g, ''), 19, 19)}>${og.plate}</div>`);
+  // a sign in its city's own color (og.sign: Geneva's Blue Zone in its map's cerulean; owner pick 2026-12-15, "Launch with blue")
+  if (og && og.sign) out = out.replace('--sign-red:#C1121F;', `--sign-red:${og.sign};`);
   if (/Boston/.test(out.replace(/template-boston/g, ''))) throw new Error(`og-city ${id}: the card still says Boston`);
   const tmp = `${ROOT}og/.card-${id}.html`;
   fs.writeFileSync(tmp, out);

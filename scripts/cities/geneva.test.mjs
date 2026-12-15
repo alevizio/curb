@@ -95,6 +95,7 @@ describe('the built data', () => {
     expect(city.words_fr.phrases).toContainEqual(['The Canton of Geneva\'s open data (SITG)', 'Les données ouvertes du Canton de Genève (SITG)']);
     expect(city.words_fr.zones[seg.paid.ZBK.zone]).toBe('Zone bleue, zone macaron K (Grand-Pré) : sans limite de temps avec ce macaron');
     expect(Object.keys(city.holidays)).toHaveLength(18);
+    expect(city.og.sign).toBe('#0B8FCF');   // the share card's sign in the map's Blue Zone cerulean (owner pick 2026-12-15)
   });
   it('has a readable page that counts its Blue Zone sides and names the Blue Zone first in its description', () => {
     const f = cityFacts('geneva');
