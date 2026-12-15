@@ -8,8 +8,10 @@
 //                             a "soon" pin is on that continent)
 // north-america: the contiguous US and southern Canada, and the Americas for the zoomed out view. europe (owner, 2026-12-14:
 // "/cities gets a map per continent"): western Europe, shown on /cities and drawn under the maps from its first public city.
+// oceania (owner, 2026-12-15, for Brisbane, the first city outside Europe and the Americas): Australia and New Zealand, the same way.
 // The Natural Earth files are cached in private/cache/natural-earth/ (gitignored): fetched when missing, again with --refresh.
-// Run: node scripts/cities/hub-map.mjs [--refresh], then scripts/cities/city-pages.mjs (the hub's ?v= follows the SVG).
+// Run: node scripts/cities/hub-map.mjs [continent ...] [--refresh] (every continent by default), then scripts/cities/city-pages.mjs
+// (the hub's ?v= follows the SVG).
 // When a <continent>.json changes, bump its ?v= in index.html (basemap/ is cached for 30 days) and rebuild the city pages.
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -67,6 +69,14 @@ export const CONTINENTS = {
     // Iceland to the Urals' foothills, the Canary Islands to the North Cape
     win: [-25, 27, 45, 72], skip: ['GRL'],
     alt: 'A map of western Europe with a pin on every city CURB maps there.',
+  },
+  // Australia's own parallels (the Geoscience Australia Albers, -18 and -36), framed on Australia and New Zealand from Cape York
+  // to Stewart Island; Australia in `main`, with its state lines. The zoomed out view's outlines run to the antimeridian.
+  oceania: {
+    map: albersMap({ p1: -18, p2: -36, lat0: -27, lng0: 147, box: { west: 112, east: 179, south: -47.5, north: -10 } }),
+    main: ['AUS'],
+    win: [105, -50, 180, -5], skip: [],
+    alt: 'A map of Australia and New Zealand with a pin on every city CURB maps there.',
   },
 };
 /** The continent a point is on, for its /cities picture: the one whose window holds it, else North America. */
@@ -213,7 +223,8 @@ export function mapGeo(land, states, continent = 'north-america') {
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const refresh = process.argv.includes('--refresh');
   const land = await load(FILES.land, refresh), states = await load(FILES.states, refresh);
-  for (const k of Object.keys(CONTINENTS)) {
+  const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
+  for (const k of Object.keys(CONTINENTS).filter((x) => !only.length || only.includes(x))) {
     const svg = mapSvg(land, states, k), geo = mapGeo(land, states, k);
     fs.writeFileSync(`${ROOT}basemap/${k}.svg`, svg);
     fs.writeFileSync(`${ROOT}basemap/${k}.json`, JSON.stringify({

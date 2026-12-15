@@ -223,6 +223,31 @@ describe('/cities', () => {
     expect(page).toContain('<a href="#europe">Europe</a></nav>');
     expect(page).toContain("var box=document.getElementById('eumap'); if(!box)return;");   // its pins merge and label like North America's
   });
+  it('puts an Australian city on Oceania\'s picture and its card under its country (Brisbane, the first outside Europe and the Americas, 2026-12-15)', () => {
+    const au = { id: 'brisbane', name: 'Brisbane', region: 'Australia', c: { center: [-27.4698, 153.0251], sources: [{ name: 'Parking — Clearways', url: 'https://data.brisbane.qld.gov.au/', license: 'CC BY 4.0' }] },
+      blocks: 10, sides: 20, generated: '2026-12-15', covers: ['Clearways'], path: '/brisbane', about: '/brisbane/about' };
+    const page = hubPage([au]), cut = (id) => page.slice(page.indexOf(`id="${id}"`), page.indexOf('</div>', page.indexOf(`id="${id}"`)));
+    expect(page).toContain('<section class="wrap sec" id="oceania">');
+    expect(page).not.toContain('id="europe"');
+    expect(cut('ocmap')).toMatch(/<img src="\/basemap\/oceania\.svg\?v=[0-9a-f]{8}" width="1000" height="\d+" alt="A map of Australia and New Zealand/);
+    expect(cut('ocmap')).toMatch(/<a class="pin" href="\/brisbane" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Brisbane" aria-label="Brisbane, Australia: open the map">/);
+    expect(cut('namap')).not.toContain('/brisbane');
+    expect(page.slice(page.indexOf('id="oceania"'))).toMatch(/<div class="region" id="in-australia">\s*<h3>Australia<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="brisbane">/);
+    expect(page).toContain('<a href="#oceania">Oceania</a></nav>');
+    expect(page).toContain("var box=document.getElementById('ocmap'); if(!box)return;");
+    // Brisbane, and the cities a later pass may add, inside the frame, clear of its edges; New Zealand on it too
+    const { H: OH, project: op } = CONTINENTS.oceania.map;
+    for (const [name, lng, lat] of [['Brisbane', 153.0251, -27.4698], ['Sydney', 151.2093, -33.8688], ['Melbourne', 144.9631, -37.8136], ['Perth', 115.8605, -31.9505],
+      ['Hobart', 147.3272, -42.8821], ['Darwin', 130.8456, -12.4634], ['Auckland', 174.7633, -36.8485]]) {
+      const [x, y] = op(lng, lat);
+      expect(continentOf(lng, lat), name).toBe('oceania');
+      expect(x / W, name).toBeGreaterThan(0.02); expect(x / W, name).toBeLessThan(0.95);
+      expect(y / OH, name).toBeGreaterThan(0.02); expect(y / OH, name).toBeLessThan(0.98);
+    }
+    // index.html's window for its outlines is hub-map.mjs's
+    const [w, s, e, n] = CONTINENTS.oceania.win;
+    expect(home).toContain(`{id:'oceania',src:'/basemap/oceania.json?v=1',win:[[${s},${w}],[${n},${e}]]`);
+  });
   it('fits Stockholm and the Nordic cities queued after it, Florence and Lisbon, on Europe\'s picture, clear of its edges (at 57° N Stockholm fell off the top)', () => {
     const { H: EH, project: ep } = CONTINENTS.europe.map;
     for (const [name, lng, lat] of [['Stockholm', 18.0686, 59.3293], ['Gothenburg', 11.9746, 57.7089], ['Malmö', 13.0038, 55.605], ['Copenhagen', 12.5683, 55.6761],

@@ -347,7 +347,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   "(preview)"). /cities (cities.html): a Natural Earth map of North America (basemap/north-america.svg, self-hosted, built
   by scripts/cities/hub-map.mjs, a picture per continent in its CONTINENTS) with a pin per city, the cities by state or
   province, Europe's map and its cities by country (basemap/europe.svg; written only once a European city is public: owner,
-  2026-12-14, "a map per continent"; docs/multi-city/europe.md), "In progress", and "Request a city":
+  2026-12-14, "a map per continent"; docs/multi-city/europe.md), Oceania's the same way (basemap/oceania.svg, Australia and New
+  Zealand, from Brisbane's launch: docs/multi-city/brisbane.md), "In progress", and "Request a city":
   POST /api/city-request (api/city-request.js: strict checks, a honeypot, one per IP a minute via claimSlot, 60 an hour,
   a capped Upstash list, no IP stored; bearer GET ?since= without emails; a request naming a city that already has a map,
   found by name and state in api/_live-cities.js, is answered with "<City> is already on CURB." and a link to its map,

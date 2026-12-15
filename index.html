@@ -3926,10 +3926,12 @@ const CITY_SOON=[
 ];
 // Natural Earth's outlines under the zoomed out pins, a file a continent (scripts/cities/hub-map.mjs CONTINENTS): the
 // window each covers, [[south, west], [north, east]], and the sea drawn under it. A continent's are drawn once a map or a
-// "soon" pin is on it: the Americas' on every map, Europe's from its first public city (owner, 2026-12-14).
+// "soon" pin is on it: the Americas' on every map, Europe's from its first public city (owner, 2026-12-14), Oceania's from
+// Brisbane's (2026-12-15).
 const CONTINENTS=[
   {id:'north-america',src:'/basemap/north-america.json?v=2',win:[[-57,-140],[66,-30]],sea:[[-80,-140],[66,-20]]},
   {id:'europe',src:'/basemap/europe.json?v=1',win:[[27,-25],[72,45]],sea:[[27,-25],[72,45]]},
+  {id:'oceania',src:'/basemap/oceania.json?v=1',win:[[-50,105],[-5,180]],sea:[[-50,105],[-5,180]]},
 ];
 // The continent a point is on: the one whose window holds it, else null
 function continentAt(lat,lng){
