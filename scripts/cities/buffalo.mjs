@@ -257,7 +257,7 @@ export function compass(c, side) {
 const lengthM = (P) => { let n = 0; for (let i = 1; i < P.length; i++) n += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); return n; };
 export const lineLength = (c) => lengthM(c.map(xy));
 // Halfway along a line in meters: the point and the line's direction there
-function middle(P) {
+export function middle(P) {
   let half = lengthM(P) / 2;
   for (let i = 1; i < P.length; i++) {
     const d = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
@@ -284,7 +284,7 @@ function samples(P, step = 5, trim = 4) {
   return out;
 }
 // A grid of line pieces (meters), to find the lines near a point: near(p) → [[x1, y1, x2, y2, line index], ...]
-function lineGrid(lines, reach, cellSize = 50) {
+export function lineGrid(lines, reach, cellSize = 50) {
   const grid = new Map(), cell = (v) => Math.floor(v / cellSize);
   lines.forEach((P, li) => {
     for (let i = 1; i < P.length; i++) {
@@ -301,7 +301,7 @@ function lineGrid(lines, reach, cellSize = 50) {
 }
 // Where a point (meters) falls along a piece: its distance, its position t (0 to 1 inside the piece), its side (L | R), and the
 // cosine between the piece and a direction
-function along([x1, y1, x2, y2], p) {
+export function along([x1, y1, x2, y2], p) {
   const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
   if (!l2) return null;
   const t = ((p[0] - x1) * dx + (p[1] - y1) * dy) / l2, tc = Math.max(0, Math.min(1, t));
@@ -343,7 +343,7 @@ async function fetchRetry(url, init = {}, tries = 5) {
     }
   }
 }
-async function cachedFile(name, url) {
+export async function cachedFile(name, url) {
   const f = CACHE + name;
   if (REFRESH || !fs.existsSync(f)) {
     log(`downloading ${url}…`);
@@ -353,7 +353,7 @@ async function cachedFile(name, url) {
   }
   return fs.readFileSync(f);
 }
-async function cachedJson(name, fetcher) {
+export async function cachedJson(name, fetcher) {
   const f = CACHE + name;
   if (!REFRESH && fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
   const v = await fetcher();
@@ -375,7 +375,7 @@ async function features(url, outFields, page = 1000) {
   }
 }
 // A Socrata query, page by page ($order keeps the pages stable)
-async function soql(params, page = 50000) {
+export async function soql(params, page = 50000) {
   const out = [];
   for (let off = 0; ; off += page) {
     const q = new URLSearchParams({ ...params, $limit: String(page), $offset: String(off) });
@@ -387,7 +387,7 @@ async function soql(params, page = 50000) {
   }
 }
 // A TIGER/Line shapefile in a zip: [{ a: attributes, g: parts }]
-function shapefile(zip, base) {
+export function shapefile(zip, base) {
   const z = unzip(zip);
   const rows = dbf(z[base + '.dbf']), geo = shp(z[base + '.shp']);
   if (rows.length !== geo.length) throw new Error(`${base}: ${rows.length} records but ${geo.length} shapes`);
@@ -406,15 +406,15 @@ export const MIN_BLOCK_M = 12;
 // A segment that runs along a longer one for this share of its length is the same curb drawn twice
 const SAME_CURB = 0.8;
 // An address the City placed this far from a block (its parcel, about 15 to 40 m off the centerline) is on that block
-const ADDRESS_M = 45;
+export const ADDRESS_M = 45;
 // Road classes (MTFCC) that are never a cross street: freeways, ramps, service drives, walkways, alleys, trails, private and
 // parking lot roads
-const NOT_A_CROSS_STREET = new Set(['S1100', 'S1630', 'S1640', 'S1710', 'S1720', 'S1730', 'S1740', 'S1750', 'S1780', 'S1820', 'S1830']);
+export const NOT_A_CROSS_STREET = new Set(['S1100', 'S1630', 'S1640', 'S1710', 'S1720', 'S1730', 'S1740', 'S1750', 'S1780', 'S1820', 'S1830']);
 const r6 = (v) => Math.round(v * 1e6) / 1e6;
 const share = (a, b) => (b ? Math.round(1000 * a / b) / 10 : null);
 const ex = (list, v, n = 8) => { if (list.length < n) list.push(v); };
 // "02:12:00AM" → minutes after midnight
-const minutesOf = (t) => { const m = /^(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)$/i.exec(String(t || '').trim()); return m ? ((+m[1] % 12) + (/PM/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
+export const minutesOf = (t) => { const m = /^(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)$/i.exec(String(t || '').trim()); return m ? ((+m[1] % 12) + (/PM/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
 
 async function build() {
   // 1. the layer
