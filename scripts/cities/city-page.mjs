@@ -561,6 +561,10 @@ if(CAN_HOVER){
       "    +'&details='+encodeURIComponent(_frt('Street sweeping starts. Move your car.')+'\\n'+_frt('Block:')+' '+block);"],
     ['France: the words helper', 'function downloadICS(street,block,ns){', "const _frt=t=>window.CURB_FR&&CURB_FR.text?CURB_FR.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
+  // A page shown in a language other than English (French, Spanish, Swedish, Dutch: the layer sets <html lang>): the verdict headline
+  // gets room above an accented capital ("JUSQU’À", "MÅN"), whose mark rose into the kicker over it at Anton's line height. English
+  // pages carry no such rule, so they stay as they were (owner, 2026-12-15).
+  if (french || spanish || swedish || dutch) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines
