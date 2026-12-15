@@ -144,6 +144,10 @@ export function sideText(rules, ctx) {
       const { at, days } = ctx.semiweekly, a = clockText(at), next = days[(days.indexOf(halfDays[0]) + 1) % days.length];
       out.push(`No parking from ${a} ${FULLDAY[halfDays[0]]} to ${a} ${FULLDAY[next]}${marks(g.flags)}`); continue;
     }
+    // a sweep on a weekday's odd or even dates (Florence's "venerdì dispari": the Fridays with an odd date), told by its days
+    const days = [...new Set(dates.map((d) => new Date(d + 'T12:00:00Z').getUTCDay()))];
+    const same = ['odd', 'even'].find((k) => dates.every((d) => +d.slice(8, 10) % 2 === (k === 'odd' ? 1 : 0)));
+    if (same && days.length < 7 && !(g.flags & (4 | 8 | 32))) { out.push(`${daysText(days)} on ${same} dates ${hours(g.from, g.to)}${marks(g.flags)}`); continue; }
     // a long list: a side-switching rule (odd or even dates, by the evening's date where the city names nights so) or a ban
     const nights = ctx.evening ? dates.map((d) => shift(d, -1)) : dates;
     const odd = nights.map((d) => +d.slice(8, 10) % 2);

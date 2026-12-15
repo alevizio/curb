@@ -1003,6 +1003,10 @@
       "destination": "/brussels/n/:slug.html"
     },
     {
+      "source": "/florence",
+      "destination": "/florence.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

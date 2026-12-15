@@ -448,6 +448,35 @@ try {
   // per uur" on the paid card), Celsius; Belgium's words on a Flemish page ("betalend parkeren", "alleen bewoners"); a permit side's
   // alert keeping its flag (256); and a city with its City's temporary bans (city.json suspensions: Gent) shows one on the street's
   // card, from a fixture standing in for the live data
+  // a city that offers Italian (Florence): the same, in Italian: a night by its night ("notte tra gio e ven"), the 24 hour clock,
+  // "Cerca una strada", and a saved alert carries the language its pushes are worded in
+  if (langs.includes('it')) {
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('it: ' + e.message));
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'it'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    const sheets = [];
+    for (const night of [true, false]) {
+      const q = await f.evaluate(async (n) => { const bl = await PLACE.load(); const x = bl.find((y) => y.d.some((d) => d[2].some((r) => r[0] >= 0 && !r[4] && (n ? r[1] === 0 : r[1] >= 8))));
+        if (!x) return null; const m = PLACE.midpoint(x.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(x.c); }, night);
+      if (!q) continue;
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c && x.side.ns), { timeout: 30000, polling: 250 }, q).catch(() => {});
+      sheets.push(await f.evaluate(async (c) => { const o = segCache.find((x) => String(x.group.cnn) === c && x.side.ns); if (!o) return '';
+        openSheet(o.group, o.side.key); await new Promise((r) => setTimeout(r, 500));
+        const s = alertSpotFor(o.group, o.side, o.side.ns, o.side.row);
+        return document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim() + ` [lang=${s && s.lang}]`; }, q));
+    }
+    const it = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' ') }));
+    const all = sheets.join(' ¦ ') + ' ' + it.menu;
+    check(it.lang === 'it' && it.item === 'English' && sheets.length === 2 && /notte tra (lun|mar|mer|gio|ven|sab|dom) e (lun|mar|mer|gio|ven|sab|dom)/i.test(sheets[0]) && /Parcheggia fino a|Pulizia/i.test(all)
+      && /Cerca una strada/.test(it.search) && sheets.every((t) => /\[lang=it\]$/.test(t))
+      && !/\b(Park until|No sweeping until|every week|Other side|Sweep alerts|Calendar|Sweeps|tonight|tomorrow|then|AM|PM|1st|2nd|3rd|4th|5th)\b|\bin \d+ (days|hr)\b/.test(all),
+      `in Italian the page reads Italian (${sheets.map((t) => t.slice(0, 70)).join(' ¦ ')})`);
+    await f.close();
+  }
+
   if (langs.some((l) => /^nl\b/.test(l))) {
     const be = langs.includes('nl-BE');
     const f = await b.newPage();
