@@ -1687,6 +1687,37 @@ function paidCard(row,pn){
 // the other side's badge: its next paid window on a 24 h clock ("8 TO 20"; Mar del Plata's summer "8 TO 23")
 const h24=h=>Math.floor(h)+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'');
 function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}
+// a side paid in set hours and no parking in others (scripts/cities/city-page.mjs MIX_JS)
+function markMix(rows){
+  const by={};
+  for(const r of rows)if(!r.kind){const k=r.cnn+'|'+sideKeyOf(r);(by[k]=by[k]||[]).push(r);}
+  for(const k in by){const s=by[k],paid=s.filter(r=>r.flags&128);
+    if(paid.length&&s.some(r=>(r.flags&32)&&!(r.flags&384)))s.forEach(r=>{r.kindRules=paid;r.mix=s;});}
+  return rows;
+}
+if(window.PLACE){const ro=PLACE.rowsOf,ri=PLACE.rowsIn,ov=PLACE.overview;
+  PLACE.rowsOf=b=>markMix(ro(b));PLACE.rowsIn=(...a)=>markMix(ri(...a));PLACE.overview=bs=>{const o=ov(bs);o.forEach(x=>markMix(x.rules));return o;};}
+function mixNow(rows,now=new Date()){
+  const r0=rows&&rows[0],pn=r0&&r0.mix&&paidNext(r0); if(!pn)return null;
+  const on=now>=pn.start&&now<pn.end,res=rows.filter(r=>!(r.flags&128));
+  // the residents' window that ends first after t (the one on at t, else the next), and its row
+  const next=t=>{let w=null,row=null;for(const r of res){const n=nextSweep(r,t);if(n&&(!w||+n.start<+w.start)){w=n;row=r;}}return w&&{w,row};};
+  const c0=on?null:next(now),cur=c0&&+c0.w.start<=+now?c0:null;
+  let until=cur&&cur.w;
+  for(let i=0;until&&i<40;i++){const x=next(until.end);if(!x||+x.w.start>+until.end)break;until=x.w;}
+  const a=next(on?pn.end:until?until.end:now);
+  return {on,pn,cur,until,arm:a&&a.w,armRow:a?a.row:res[0]};
+}
+// outside its paid hours: "Permit holders only until Mon 9AM" in its residents' hours, to when they end (the verdict says it in
+// two lines); else "Park until Sat 7PM", when they begin (the other side's row, the hover card)
+const mixEnd=m=>sweepWords({...m.until,fromH:m.until.toH,start:m.until.end},new Date()).head;
+const mixUntil=m=>m.cur?'No parking until '+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
+const mixRes=rows=>{const m=mixNow(rows);return !!(m&&m.cur);};
+// its color in the citywide view, from any of its rows: paid in its hours, red in the residents', else by the residents' hours
+// ahead, as any side's (worked out once a minute a side)
+function mixStatus(r){const P=r.kindRules,t=Math.floor(Date.now()/6e4);
+  if(P._t!==t){const m=mixNow(r.mix);P._t=t;P._st=!m?statusFor(null):m.on?{rank:KIND.paid.rank,color:kindColor('paid')}:m.cur?{rank:5,color:getCSS('--red')}:statusFor(m.arm);}
+  return P._st;}
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
 function offsetLine(latlngs, meters, sign){
@@ -1794,7 +1825,7 @@ function overviewStyle(b,ow){
   // the day chip: weekday rows of that day, plus a holiday schedule whose next sweep falls on it this week (sweepsOnDay)
   if(dayFilter!=null){rules=rules.filter(r=>sweepsOnDay(r,dayFilter));if(!rules.length)return null;}
   let rank=0,color=getCSS('--gray');
-  rules.forEach(r=>{const st=r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:statusFor(nextSweep(r));if(st.rank>rank){rank=st.rank;color=st.color;}});
+  rules.forEach(r=>{const st=r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:r.mix?mixStatus(r):statusFor(nextSweep(r));if(st.rank>rank){rank=st.rank;color=st.color;}});
   const cls=rank>=5?'red':rank>=4?'amber':rank>=2?'green':'gray';
   if(cls!=='gray'&&!statusOn[cls])return null;  // gray always shows; colored statuses respect the legend
   return {color,weight:ow,opacity:.8};
@@ -2039,6 +2070,7 @@ async function fillRange(cnn){
 // order used to win, so a Tue+Fri side could say "Park until Fri" (and arm Fri) when Tue came first.
 const sideKeyOf=r=>r.blockside||r.cnnrightleft||'C';
 function sideNext(rows){
+  const mx=mixNow(rows); if(mx)return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}:mx.cur?{best:{...mx.cur.w,end:mx.until.end},bestRow:mx.cur.row,rank:5,color:getCSS('--red')}:{best:mx.arm,bestRow:mx.armRow,...statusFor(mx.arm)};
   const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};
   let best=null,bestRow=rows.find(r=>!isHolidayRow(r))||rows[0],rank=0,color=getCSS('--gray');
   rows.forEach(r=>{const ns=nextSweep(r);const st=statusFor(ns); if(st.rank>rank||(st.rank===rank&&ns&&best&&+ns.start<+best.start)){rank=st.rank;color=st.color;best=ns;bestRow=r}});
@@ -2157,6 +2189,9 @@ function verdictClass(ns){
   return hrs<3?'now':hrs<24?'soon':'ok';
 }
 function previewHtml(group, side){
+  {const mx=mixNow(side.rows);if(mx)return `<div class="tip-head">${mx.on?KIND.paid.v:mixUntil(mx)}</div>
+    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
+    <div class="tip-side">${side.blockside||'Curbside'}</div>`;}
   if(side.kind)return `<div class="tip-head">${KIND[side.kind].v}</div>
     <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
     <div class="tip-side">${side.blockside||'Curbside'}</div>`;
@@ -2191,6 +2226,7 @@ const ICONS={
 // (the earliest after this window across the side's rules): drivers re-park right behind the sweeper and want
 // the reminder then. The buttons used to vanish for the whole window. The verdict still says "Sweeping now".
 function armFor(side, now){
+  const mx=mixNow(side.rows,now); if(mx)return {armNs:mx.arm,armRow:mx.armRow,sweepingNow:false};
   const ns=side.ns, sweepingNow=!!ns&&now>=ns.start&&now<ns.end;
   let armNs=ns, armRow=side.row||(side.rows&&side.rows[0]);
   if(sweepingNow){armNs=null;(side.rows||[armRow]).forEach(r=>{const n=nextSweep(r,ns.end);if(n&&(!armNs||+n.start<+armNs.start)){armNs=n;armRow=r;}});}
@@ -2222,7 +2258,7 @@ function alertSpotFor(group, side, armNs, armRow){
     nextSweepISO: armNs.start.toISOString(), leadMinutes: 30, multi: 1, ...(CITY!=='sf'?{city:CITY}:{}),
     level: getAlertLevel(), voice: getAlertVoice(), ...(['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{}),
     ...(_et?{tip:fmtMin(_et.avg)}:{}),
-    ...(r0?{rule:ruleOf(r0), rules:(side.rows||[r0]).map(ruleOf), cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),
+    ...(r0?{rule:ruleOf(r0), rules:(side.rows||[r0]).filter(r=>!r.mix||!(r.flags&128)).map(ruleOf), cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),
     ...(!a.night&&+a.eve>Date.now()+6e5&&+a.eve<+armNs.start?{eveningISO:a.eve.toISOString()}:{}),
     ...(!a.night&&a.morn&&+a.morn>Date.now()+6e5?{morningISO:a.morn.toISOString()}:{})
   };
@@ -2256,14 +2292,16 @@ function openSheet(group, activeKey){
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
   if(_kind==='paid'){const pn=paidNext(active.rows[0]);
     if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
+  // a side paid, then no parking (mixNow): outside its paid hours, its no parking hours read as any no parking side's
+  const _mix=!!(active.rows[0]&&active.rows[0].mix);
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
   const sidesHtml=others.map(s=>{
-    const k=s.kind||sideKind(s.rows);
+    const k=s.kind||sideKind(s.rows)||(s.rows[0]&&s.rows[0].mix?'paid':null), mo=k==='paid'&&!s.kind&&s.rows[0].mix&&mixNow(s.rows);
     if(k)return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
       <div class="badge"><div class="d">${k==='paid'?paidBadge(s.rows[0]):'24 H'}</div><div class="t"></div><div class="sc">${KIND[k].badge}</div></div>
-      <div class="smeta"><div class="nm">${s.blockside||'Curbside'}</div><div class="nx ${k==='free'?'green':''}">${KIND[k].v}</div></div></div>`;
+      <div class="smeta"><div class="nm">${s.blockside||'Curbside'}</div><div class="nx ${k==='free'?'green':mo&&mo.cur?'red':''}">${mo?mixUntil(mo):KIND[k].v}</div></div></div>`;
     const r=s.row||s.rows[0]; const ban=isBanRow(r); const rp=relPhrase(s.ns,ban), so=seasonFor(s.rows,s.ns);
     const weeks=[r.week1,r.week2,r.week3,r.week4,r.week5].map(x=>String(x)==="1");
     const allW=weeks.every(Boolean);
@@ -2359,15 +2397,15 @@ function openSheet(group, activeKey){
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   // the paid card's lines when the side's rules carry a rate (paidCard), else city.json paidFacts when the hours change with the
   // season (Mar del Plata), else the side's own rules
-  const _pcard=_kind==='paid'?paidCard(active.rows[0],paidNext(active.rows[0])):'';
+  const _pcard=_kind==='paid'||_mix?paidCard(active.rows[0],paidNext(active.rows[0])):'';
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
   else if(_kind==='paid'){if(!_pcard)_facts.push(...((_cfg&&_cfg.paidFacts)||paidHours(active.rows[0])).map(([l,v])=>[l,v,'']));}
   else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&{"nostop":"$345 to $518"}[_kind])||_cfg.fine,'']);
-  const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
+  const _other=others.filter(o=>o.ns&&!o.kind&&!mixRes(o.rows)).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
-  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
+  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)||(mixRes(o.rows)?'mix':null)).find(Boolean);
   if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
-  else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',KIND[_otherKind].fact,_otherKind==='free'?'green':'']);
+  else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',_otherKind==='mix'?'No parking':KIND[_otherKind].fact,_otherKind==='free'?'green':_otherKind==='mix'?'red':'']);
   const factsHtml=_pcard+(_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'')
     +(_kind==='paid'&&_cfg&&_cfg.paidNote?`<div class="asched">${_cfg.paidNote}</div>`:'');   // city.json paidNote: when it's free, how to pay
   const calPref=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
@@ -2387,7 +2425,7 @@ function openSheet(group, activeKey){
     ${_holNote}
     <div id="hillStripSlot">${hillStrip(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     ${factsHtml}
-    <div class="afterpass">${_kind==='paid'?`Not paying, or staying past the time paid: a $129 fine. On public holidays a sign that names its days doesn't apply.`:_kind==='nostop'?`No stopping at any time, public holidays too: a $345 fine on a yellow line, $518 in a clearway, and the car can be towed (you pay the tow company's release fee).`:`Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee. On public holidays a clearway sign that names its days doesn't apply, unless they are Mon to Sun.`}</div>
+    <div class="afterpass">${_mix?`${_kind==='paid'?`Not paying, or staying past the time paid: a $129 fine. On public holidays a sign that names its days doesn't apply. `:''}Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee.`:_kind==='paid'?`Not paying, or staying past the time paid: a $129 fine. On public holidays a sign that names its days doesn't apply.`:_kind==='nostop'?`No stopping at any time, public holidays too: a $345 fine on a yellow line, $518 in a clearway, and the car can be towed (you pay the tow company's release fee).`:`Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee. On public holidays a clearway sign that names its days doesn't apply, unless they are Mon to Sun.`}</div>
     ${canRemind?'<hr class="shdiv">':''}
     <div class="actions">
       ${canRemind?`<button class="btn ${alertOn?'on':''}" id="alertBtn">${alertOn?'✓ Alerts on':ICONS.bell+' Sweep alerts'}</button>`:''}
@@ -3592,7 +3630,7 @@ async function drawCar(){
     CAR.marker=L.marker(mid.at,{keyboard:true,title:'Where you parked: '+(geom.corridor||'this block'),zIndexOffset:500,icon:carIcon()})
       .on('click',()=>{userPicked();showEveryCurb();openCurb(c.cnn,s.key);}).addTo(map);
     syncCarPick();
-    Object.assign(CARINFO,{rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday),lr:s.lr,cnn:String(c.cnn),key:s.key}); updateCarPill();
+    Object.assign(CARINFO,{rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday&&!r.mix),lr:s.lr,cnn:String(c.cnn),key:s.key}); updateCarPill();
   }catch(_){if(CAR.on===id)CAR.on='';}  // the next refresh tries again
 }
 // Option B (owner, 2026-11-09): the car's status under the search, from anywhere on the map: when to move it and how long
@@ -4198,7 +4236,7 @@ function nearestSeg(lat,lng,cnnHint){
 }
 map.on('click',e=>{ userPicked(); placeYou(e.latlng.lat,e.latlng.lng,ovMode);});
 const ovSide=o=>{ const by={}; let side=null; (o.rules||[]).forEach(r=>{(by[sideKeyOf(r)]=by[sideKeyOf(r)]||[]).push(r);});
-  for(const k in by){ const {best,bestRow}=sideNext(by[k]); if(best&&(!side||+best.start<+side.ns.start))side={key:k,blockside:by[k][0].blockside,rows:by[k],row:bestRow,ns:best,mid:o.a}; }
+  for(const k in by){ const {best,bestRow}=sideNext(by[k]); if(best&&!by[k][0].mix&&(!side||+best.start<+side.ns.start))side={key:k,blockside:by[k][0].blockside,rows:by[k],row:bestRow,ns:best,mid:o.a}; }
   return side; };
 if(CAN_HOVER){
   let ovTip=null, ovOn=null, ovT=0;
@@ -4289,7 +4327,7 @@ map.whenReady(()=>{drawOutlines();drawCityPins();});
 let dayChips=[];
 // Approx citywide blocks swept per weekday (distinct cnn, yhqp-riqs, 2026-06-13).
 // Refresh if the sweep dataset changes materially; kept rounded so drift doesn't matter.
-const DAY_BLOCKS=[9650,10466,10466,10466,10466,10466,9702];  // Sun..Sat, JS getDay order
+const DAY_BLOCKS=[9664,10467,10467,10467,10467,10467,9714];  // Sun..Sat, JS getDay order
 const FULLDAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dayHeadsUp(v){
   const n=DAY_BLOCKS[v]; if(n==null||!n)return;
@@ -4395,8 +4433,8 @@ function closeDayMenu(){const m=document.getElementById('dayMenu');if(!m||m.hidd
   const _kc=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   if(_kc&&_kc.kinds){if(leg)leg.insertAdjacentHTML('beforeend','<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span><span class="lst on" data-kind="never"><i style="background:var(--gray)"></i>Never</span><span class="lst on" data-kind="nostop"><i style="background:var(--ink)"></i>No stopping</span>');btn.hidden=true;
     // only what this city draws, once its blocks are in (Mendoza: no free side and nothing timed, so no Clear, Soon or Now)
-    if(leg&&window.PLACE)PLACE.load().then(bs=>{const has=new Set();for(const b of bs)for(const r of PLACE.rowsOf(b))has.add(r.kind||'timed');
-      const show={green:has.has('free')||has.has('timed'),amber:has.has('timed'),red:has.has('timed')};
+    if(leg&&window.PLACE)PLACE.load().then(bs=>{const has=new Set();for(const b of bs)for(const r of PLACE.rowsOf(b))has.add(r.kind||(r.mix?'mix':'timed'));
+      const show={green:has.has('free')||has.has('timed'),amber:has.has('timed'),red:has.has('timed')||has.has('mix')};
       leg.querySelectorAll('[data-st]').forEach(e=>{if(e.dataset.st in show)e.hidden=!show[e.dataset.st];});
       leg.querySelectorAll('[data-kind]').forEach(e=>{e.hidden=!has.has(e.dataset.kind);});}).catch(()=>{});}
   btn.onclick=e=>{e.stopPropagation();if(menu.hidden){menu.hidden=false;btn.setAttribute('aria-expanded','true');}else closeDayMenu();};

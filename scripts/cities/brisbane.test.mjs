@@ -2,7 +2,7 @@
 // (data.brisbane.qld.gov.au, November and December 2026), Queensland's holidays, and the built data's shape.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { normText, hoursOf, clearwayOf, signTimes, ruleSig, clearwayRules, noStopRules, meterOf, paidEntry, meterRules, nameKey,
+import { normText, hoursOf, clearwayOf, signTimes, ruleSig, clearwayRules, noStopRules, meterOf, paidEntry, meterRules, meterClearway, nameKey,
   useSpans, holidaysOf, cityJson, FLAG, MIN_SPAN } from './brisbane.mjs';
 
 const MON_FRI = [1, 2, 3, 4, 5];
@@ -83,6 +83,18 @@ describe('the rules', () => {
     expect(meterOf(meter({ restrictions: 'CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY', operational_time: '9AM-4PM' })).other).toMatch(/^CLEARWAY/);
     expect(meterOf(meter({ restrictions: 'NONE' })).other).toBe('');
   });
+  it('a meter zone under a clearway in the peaks: the clearway read from its record, its paid hours around it', () => {
+    expect(meterClearway('CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY')).toEqual({ windows: [win(MON_FRI, 7, 9), win(MON_FRI, 16, 19)] });
+    expect(meterClearway('C/W 7-11AM,2-7PM MON-SAT TOWAWAY')).toEqual({ windows: [win([1, 2, 3, 4, 5, 6], 7, 11), win([1, 2, 3, 4, 5, 6], 14, 19)] });
+    expect(meterClearway('C/WAY 7-9AM & 4-7PM M-F TOWAWAY')).toEqual({ windows: [win(MON_FRI, 7, 9), win(MON_FRI, 16, 19)] });
+    // (another rule on the kerb, alone or beside the clearway: left out)
+    for (const t of ['BUS ZONE 4PM-7PM MON-FRI', 'NO STOPPING 7AM-9AM,4PM-6PM MON-FRI', 'C/WAY 7-9AM & 4-7PM M-F TOWAWAY, LZ 9AM-4PM M-F',
+      'C/WAY & N/S 7AM-7PM MON-FRI TOWAWAY', "CLEARWAY 7AM-9AM,4PM-7PM M-F T'AWAY,TAXI S&S", 'NONE']) expect(meterClearway(t), t).toBeNull();
+    const m = meterOf(meter({ operational_day: '7 DAYS', operational_time: '7AM-7PM,7PM-10PM(MON-FRI),7AM-7PM(SAT,SUN)', tar_rate_ah_we: 3.7 }));
+    const rules = meterRules(m, (e) => e.rate, meterClearway('CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY'));
+    expect(rules.filter((r) => r[0] === 3)).toEqual([[3, 9, 16, 31, 0, FLAG.PAID, 0, '$6.85'], [3, 19, 22, 31, 0, FLAG.PAID, 0, '$3.70']]);
+    expect(rules.filter((r) => r[0] === 6)).toEqual([[6, 7, 19, 31, 0, FLAG.PAID, 0, '$3.70']]);
+  });
 });
 
 describe('streets and kerbs', () => {
@@ -114,8 +126,8 @@ describe('Queensland\'s holidays in Brisbane (qld.gov.au)', () => {
 describe('the built data', () => {
   const read = (f) => JSON.parse(fs.readFileSync(new URL(`../../data/brisbane/${f}`, import.meta.url), 'utf8'));
   const built = fs.existsSync(new URL('../../data/brisbane/segments.json', import.meta.url));
-  it.runIf(built)('every side is no stopping, a clearway\'s hours or metered at a known rate', () => {
-    const seg = read('segments.json'), kinds = { nostop: 0, clearway: 0, paid: 0 };
+  it.runIf(built)('every side is no stopping, a clearway\'s hours, metered at a known rate, or both a meter and a clearway', () => {
+    const seg = read('segments.json'), kinds = { nostop: 0, clearway: 0, paid: 0, paidcw: 0 };
     expect(seg._meta.license).toMatch(/ODbL/);
     expect(seg._meta.license).toMatch(/Brisbane City Council/);
     const ids = seg.b.map((b) => b.c);
@@ -125,12 +137,19 @@ describe('the built data', () => {
       expect(label).toMatch(/^(North|South|East|West|Northeast|Northwest|Southeast|Southwest) side$/);
       if (JSON.stringify(rules) === JSON.stringify(noStopRules())) { kinds.nostop++; continue; }
       if (rules.every((r) => r[5] === FLAG.PAID)) { for (const r of rules) expect(seg.paid[r[7]], `${b.c} ${lr}`).toBeTruthy(); kinds.paid++; continue; }
-      for (const r of rules) expect([34, 35], `${b.c} ${lr}`).toContain(r[5]);
-      kinds.clearway++;
+      const paid = rules.filter((r) => r[5] === FLAG.PAID), cw = rules.filter((r) => r[5] !== FLAG.PAID);
+      for (const r of cw) expect([34, 35], `${b.c} ${lr}`).toContain(r[5]);
+      if (!paid.length) { kinds.clearway++; continue; }
+      // paid, then clearway: paid only outside the clearway's hours
+      for (const r of paid) expect(seg.paid[r[7]], `${b.c} ${lr}`).toBeTruthy();
+      const h = (x) => (typeof x === 'string' ? +x.split(':')[0] + +x.split(':')[1] / 60 : x);
+      for (const p of paid) for (const c of cw) if (p[0] === c[0]) expect(h(p[2]) <= h(c[1]) || h(p[1]) >= h(c[2]), `${b.c} ${lr}`).toBe(true);
+      kinds.paidcw++;
     }
     expect(kinds.nostop).toBeGreaterThan(8000);
     expect(kinds.clearway).toBeGreaterThan(400);
     expect(kinds.paid).toBeGreaterThan(600);
+    expect(kinds.paidcw).toBeGreaterThan(30);
   });
   it.runIf(built)('a clearway takes its signs\' hours: Merivale Street\'s south-west side is signed "AT ALL TIMES" (Street View, Nov 2024)', () => {
     const seg = read('segments.json');

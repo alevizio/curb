@@ -239,6 +239,7 @@
  "creditUrl": "https://data.brisbane.qld.gov.au/explore/dataset/parking-clearways/",
  "paidNote": "Pay at the meter (cashless, by number plate) or in the CellOPark or PayStay app · check the sign for its hours",
  "paidAfterpass": "Not paying, or staying past the time paid: a $129 fine. On public holidays a sign that names its days doesn't apply.",
+ "mixedAfterpass": "Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee.",
  "noStopAfterpass": "No stopping at any time, public holidays too: a $345 fine on a yellow line, $518 in a clearway, and the car can be towed (you pay the tow company's release fee).",
  "words": {
   "what": "parking rules",

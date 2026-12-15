@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T23:04:44.309Z",
+ "generated": "2026-12-15T22:51:12.464Z",
  "preview": true,
  "in": {
   "clearways": 648,
@@ -170,6 +170,7 @@
  "rules": {
   "nostop": "A yellow edge line (\"Yellow lines work the same way as full-time No stopping signs and apply at all times\", the Council's signs page) and a clearway \"AT ALL TIMES\": no stopping at any time, holidays too, tow away (seven all-day rules, flag 1 | 2 | 32 | 64)",
   "clearway": "A clearway with hours: no stopping in them, tow away (flag 2 | 32). Queensland Road Rules s 318(3): a sign naming days of the week (MON-FRI, MON-SAT) has no effect on a public holiday, so its rules stop on them; \"DAILY\", hours with no days and \"MON-SUN\" run on holidays too (flag 1: owner pick 2026-12-15, a sign for every day read as every day, the safer reading where a wrong \"free\" costs a tow; clearways only)",
+  "paidThenClearway": "A meter zone whose record names a clearway on its kerb and nothing else (\"CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY\"): its side paid around the clearway's hours (flag 128) and the clearway in them (flag 2 | 32), the hours its own clearway signs give where the Clearways layer draws one along the side, else the zone's record's. A zone naming a bus, loading, taxi or timed no stopping rule leaves its side out",
   "paid": "A meter zone: paid in its hours on its days (flag 128), the weekday rate before 7 PM on weekdays, the after hours rate in the evening and at weekends, its longest stay, zone, 15 free minutes, daily cap and pay by app only in the card. Every meter's hours name days, so public holidays stop them (s 318(3); the Council's meter page says nothing of holidays: the sign wins)",
   "leftOut": {
    "clearways": {
@@ -240,56 +241,76 @@
    "clearway under 25 m": 414,
    "yellow line under 25 m": 33590,
    "nostop under 25 m": 117,
-   "metered, with peak hour or other rules on the kerb": 109,
-   "a few metered bays on a long block": 26
+   "metered, with a bus, loading, taxi or timed no stopping rule on the kerb": 66,
+   "a few metered bays on a long block": 29
   },
   "skippedExamples": [
-   "Ann Street (12317670246-1787170416|R): metered, with peak hour or other rules on the kerb",
-   "Turbot Street (7111216705-4931797308|R): metered, with peak hour or other rules on the kerb",
-   "George Street (255340332-5899258415|L): metered, with peak hour or other rules on the kerb",
-   "Vulture Street (74812799-86871126|L): metered, with peak hour or other rules on the kerb",
-   "Wharf Street (47410542-289078511|R): metered, with peak hour or other rules on the kerb",
-   "Ann Street (12317670246-1787170416|L): metered, with peak hour or other rules on the kerb",
-   "George Street (11361805268-21592036|R): metered, with peak hour or other rules on the kerb",
-   "George Street (355846981-21544841|R): metered, with peak hour or other rules on the kerb",
-   "Ann Street (12317670257-21478917|L): metered, with peak hour or other rules on the kerb",
-   "Herschel Street (9063858072-26336000|L): metered, with peak hour or other rules on the kerb",
-   "Merivale Street (11843246587-26336139|R): metered, with peak hour or other rules on the kerb",
-   "Wickham Street (26335152-26335153|R): metered, with peak hour or other rules on the kerb",
-   "Wickham Street (201147921-10292375722|L): metered, with peak hour or other rules on the kerb",
-   "Alice Street (2429244416-13241689457|R): metered, with peak hour or other rules on the kerb",
-   "Alice Street (4753042170-1541831404|R): metered, with peak hour or other rules on the kerb"
+   "Turbot Street (7111216705-4931797308|R): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Wharf Street (47410542-289078511|R): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Ann Street (12317670246-1787170416|L): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "George Street (11361805268-21592036|R): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Herschel Street (9063858072-26336000|L): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Ann Street (12444174773-11361805268|R): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Elizabeth Street (13241689459-21478950|L): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Ann Street (1608600368-13429625028|R): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Ann Street (21478917-1608600368|R): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Wharf Street (73074311-12317670245|L): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Edward Street (1608600368-47410509|L): metered, with a bus, loading, taxi or timed no stopping rule on the kerb",
+   "Upper Edward Street (26335234-1852629924|L): a few metered bays on a long block",
+   "Upper Edward Street (26335234-1852629924|R): a few metered bays on a long block",
+   "Leichhardt Street (26335115-26335116|L): a few metered bays on a long block",
+   "Margaret Street (13207873626-9381203984|L): metered, with a bus, loading, taxi or timed no stopping rule on the kerb"
   ]
  },
+ "paidThenClearway": {
+  "sides": 40,
+  "zones": 46,
+  "from": {
+   "signs": 35,
+   "meters": 5
+  },
+  "signsAgree": 32,
+  "signsDiffer": [
+   "George Street (355846981-21544841|R): signs 12345 7-9, meter \"CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY\"",
+   "Ann Street (288428645-12317670245|R): signs 12345 14-19|12345 7-11, meter \"CLEARWAY 7AM-11AM,2PM-7PM MON-SAT TOWAWAY\"",
+   "Ipswich Road (1312962672-183922588|L): signs 12345 16-18|12345 7-9, meter \"CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY\""
+  ],
+  "leftOut": {
+   "sides": 66,
+   "zones": 70
+  },
+  "drawn": 46
+ },
  "out": {
-  "entries": 10466,
-  "blocks": 8448,
+  "entries": 10467,
+  "blocks": 8449,
   "cutBlocks": 3521,
-  "sides": 12657,
+  "sides": 12659,
   "nostop": 11196,
-  "clearway": 659,
+  "clearway": 615,
   "paid": 802,
+  "paidcw": 46,
   "nostopFrom": {
    "yellow": 10942,
    "clearway": 254
   },
   "paidKeys": 31,
   "clearwayHours": {
-   "12345 7-9": 114,
-   "12345 16-19": 121,
+   "12345 7-9": 111,
+   "12345 16-19": 110,
    "0123456 7-19h": 28,
    "0123456 6-19h": 24,
    "123456 7-19": 40,
    "123456 16-19": 4,
    "12345 7-19": 46,
-   "12345 16-19|12345 7-9": 143,
-   "123456 14-19|123456 7-11": 10,
-   "12345 14-19|12345 7-11": 13,
+   "12345 16-19|12345 7-9": 121,
+   "123456 14-19|123456 7-11": 9,
+   "12345 14-19|12345 7-11": 7,
    "12345 16-18": 8,
    "12345 15.5-19|12345 7-9.5": 6,
    "12345 6.5-9.5": 8,
    "12345 7-10": 11,
-   "12345 16-18|12345 7-9": 16,
+   "12345 16-18|12345 7-9": 15,
    "12345 15-19": 10,
    "12345 15.5-18.5": 4,
    "12345 15.5-18|12345 7-9": 4,
@@ -306,7 +327,7 @@
    "123456 15-19": 3
   },
   "suburbs": 24,
-  "segmentsMB": 4.04
+  "segmentsMB": 4.05
  },
  "holidays": {
   "kept": 27,

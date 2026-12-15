@@ -180,9 +180,16 @@ export function paidEntry(m, w) {
   return { ...(w.rate ? { rate: money(w.rate) } : {}), max: m.max, ...(zone ? { zone: zone[0].toUpperCase() + zone.slice(1) } : {}) };
 }
 export const paidKey = (e) => [e.rate || 'x', e.max, e.zone || ''].join('|');
-/** A meter zone's paid rules (flag 128, stopped by holidays), each naming its entry in the file's `paid` table by `keyOf`. */
-export const meterRules = (m, keyOf) => m.windows.flatMap((w) => w.days.map((d) => [d, hh(w.from), hh(w.to), 31, 0, FLAG.PAID, 0, keyOf(paidEntry(m, w))]))
+// a span of hours [from, to] less the windows `cut` ({ from, to }) → the pieces left
+const less = (span, cut) => cut.reduce((left, c) => left.flatMap(([a, z]) => [[a, Math.min(z, c.from)], [Math.max(a, c.to), z]].filter(([p, q]) => q > p)), [span]);
+/** A meter zone's paid rules (flag 128, stopped by holidays), each naming its entry in the file's `paid` table by `keyOf`; with a
+ *  clearway's hours `cw` ({ windows }), paid only around them, each day's paid hours less that day's clearway windows. */
+export const meterRules = (m, keyOf, cw = null) => m.windows.flatMap((w) => w.days.flatMap((d) => less([w.from, w.to], (cw ? cw.windows : []).filter((c) => c.days.includes(d)))
+  .map(([a, z]) => [d, hh(a), hh(z), 31, 0, FLAG.PAID, 0, keyOf(paidEntry(m, w))])))
   .sort((a, b) => (a[0] + 6) % 7 - (b[0] + 6) % 7 || parseFloat(a[1]) - parseFloat(b[1]));
+/** A meter zone's other kerb rule when it is a clearway and nothing else ("CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY", "C/W 7-11AM,2-7PM
+ *  MON-SAT TOWAWAY") → its { windows }; else null (a bus, loading, taxi or timed no stopping rule, alone or beside one). */
+export const meterClearway = (other) => { const m = /^(?:CLEARWAY|C\/WAY|C\/W)\s+(.+)$/.exec(normText(other)); return m ? hoursOf(m[1]) : null; };
 
 // ---------- street names --------------------------------------------------------------------------------------------------------
 
@@ -243,8 +250,9 @@ export function useSpans(stretches, len) {
   const own = kept.reduce((t, [a, b]) => t + b - a, 0);
   return own && own >= WHOLE * Math.max(len - 20, len / 2) ? [[0, len]] : kept;
 }
-// a stricter rule wins where two meet on a kerb: no stopping at any time, then a clearway's hours, then a meter
-export const RANK = { nostop: 3, clearway: 2, paid: 1 };
+// a stricter rule wins where two meet on a kerb: no stopping at any time, then a clearway's hours, then a meter; a meter under a
+// clearway (paid, then clearway) holds the clearway's hours too
+export const RANK = { nostop: 3, paidcw: 2.5, clearway: 2, paid: 1 };
 
 // ---------- Queensland's public holidays (qld.gov.au) -------------------------------------------------------------------------
 
@@ -363,8 +371,8 @@ async function main() {
     }
     return [...found];
   };
-  const cwWhy = [], cwRules = new Map(), cwCheck = { lines: { agree: 0, corrected: 0, unsigned: 0 }, metres: {}, examples: [] };
-  const useOf = (c) => { const key = c.always ? 'clearway, at all times' : ruleSig(c); if (!c.always) cwRules.set(key, clearwayRules(c)); return [c.always ? 'nostop' : 'clearway', key]; };
+  const cwWhy = [], cwRules = new Map(), cwHours = new Map(), cwCheck = { lines: { agree: 0, corrected: 0, unsigned: 0 }, metres: {}, examples: [] };
+  const useOf = (c) => { const key = c.always ? 'clearway, at all times' : ruleSig(c); if (!c.always) { cwRules.set(key, clearwayRules(c)); cwHours.set(key, c); } return [c.always ? 'nostop' : 'clearway', key]; };
   let cwPlaced = 0, cwLen = 0;
   for (const f of clearways) {
     const own = clearwayOf(f.properties.operational_time), cat = ws(f.properties.category);
@@ -424,10 +432,12 @@ async function main() {
   log(`meters: ${metersPlaced} placed, ${meterWhy.length} left out`);
 
   // 4. each side's rules along its kerb: per use, where it runs (useSpans); a metered side all along it when its zones' bays
-  // (6 m each) hold a quarter of its kerb or 30 m, unless a zone names another rule on the kerb (a clearway or no stopping in
-  // the peaks, a bus or loading zone): the page has no view for a kerb paid at some hours and no stopping at others, so such a
-  // kerb shows only a clearway the Clearways layer draws there, never the meter
-  const sideOut = new Map(), skipped = [];
+  // (6 m each) hold a quarter of its kerb or 30 m. A side whose zones name a clearway on the kerb and nothing else is paid, then
+  // clearway (owner pick 2026-12-15; the page's mixed view, scripts/cities/city-page.mjs): paid around the clearway's hours, the
+  // clearway in them, its hours its own clearway signs' where the Clearways layer draws one along it, else its meters' record's.
+  // A zone naming another rule (a bus or loading zone, timed no stopping, a taxi zone) leaves its side out: such a kerb shows
+  // only a clearway the Clearways layer draws there, never the meter
+  const sideOut = new Map(), skipped = [], peak = { sides: 0, zones: 0, from: { signs: 0, meters: 0 }, signsAgree: 0, signsDiffer: [], leftOut: { sides: 0, zones: 0 } };
   for (const [k, s] of bySide) {
     const b = blockById.get(k.split('|')[0]), entries = [];
     for (const [use, byRule] of Object.entries(s.uses)) {
@@ -439,10 +449,26 @@ async function main() {
     }
     if (s.meters.length) {
       const bays = s.meters.reduce((t, x) => t + x.bays, 0), main = s.meters.slice().sort((a, b) => b.bays - a.bays)[0];
-      const others = s.meters.filter((x) => x.m.other);
-      if (others.length) skipped.push({ side: k, street: b.name, why: 'metered, with peak hour or other rules on the kerb' });
-      else if (bays * 6 < 30 && bays * 6 < 0.25 * Math.max(b.len - 20, b.len / 2)) skipped.push({ side: k, street: b.name, why: 'a few metered bays on a long block' });
-      else entries.push({ use: 'paid', rk: JSON.stringify(main.rules), spans: [[0, b.len]], len: b.len, rules: main.rules, zones: s.meters.length });
+      const others = s.meters.filter((x) => x.m.other).sort((a, b) => b.bays - a.bays), cwText = others.map((x) => meterClearway(x.m.other));
+      const underCw = others.length > 0 && cwText.every(Boolean);
+      if (others.length && !underCw) {
+        skipped.push({ side: k, street: b.name, why: 'metered, with a bus, loading, taxi or timed no stopping rule on the kerb' });
+        peak.leftOut.sides++; peak.leftOut.zones += others.length;
+      } else if (bays * 6 < 30 && bays * 6 < 0.25 * Math.max(b.len - 20, b.len / 2)) skipped.push({ side: k, street: b.name, why: 'a few metered bays on a long block' });
+      else if (!underCw) entries.push({ use: 'paid', rk: JSON.stringify(main.rules), spans: [[0, b.len]], len: b.len, rules: main.rules, zones: s.meters.length });
+      else {
+        // its clearway's hours: the side's own clearway (its signs'), the one along most of it; else its meters' record's
+        const own = entries.filter((e) => e.use === 'clearway').sort((x, y) => y.len - x.len)[0], c = own ? cwHours.get(own.rk) : cwText[0];
+        const paidRules = meterRules(main.m, keyOf, c);
+        if (!paidRules.length) skipped.push({ side: k, street: b.name, why: 'metered only in its clearway\'s hours' });
+        else {
+          const rules = [...paidRules, ...clearwayRules(c)];
+          entries.push({ use: 'paidcw', rk: JSON.stringify(rules), spans: [[0, b.len]], len: b.len, rules, zones: s.meters.length });
+          peak.sides++; peak.zones += others.length; peak.from[own ? 'signs' : 'meters']++;
+          if (own && ruleSig(c) === ruleSig(cwText[0])) peak.signsAgree++;
+          else if (own) peak.signsDiffer.push(`${b.name} (${k}): signs ${ruleSig(c)}, meter "${others[0].m.other}"`);
+        }
+      }
     }
     // one rule per use: the one along most kerb
     const best = {};
@@ -455,7 +481,7 @@ async function main() {
   const cross = crossNames(blocks);
   const byBlock = new Map();
   for (const [k, v] of sideOut) { const [id, lr] = k.split('|'); if (!byBlock.has(id)) byBlock.set(id, []); byBlock.get(id).push([lr, v]); }
-  const out = [], counts = { nostop: 0, clearway: 0, paid: 0 }, nostopFrom = { yellow: 0, clearway: 0 }, sideRows = [];
+  const out = [], counts = { nostop: 0, clearway: 0, paid: 0, paidcw: 0 }, nostopFrom = { yellow: 0, clearway: 0 }, sideRows = [];
   let cutBlocks = 0, nSides = 0;
   const rulesFor = (e) => (e.use === 'nostop' ? noStopRules() : e.use === 'clearway' ? cwRules.get(e.rk) : e.rules);
   for (const [id, sides] of byBlock) {
@@ -493,7 +519,7 @@ async function main() {
     }
   }
   out.sort((x, y) => x.c.localeCompare(y.c, 'en', { numeric: true }));
-  log(`${out.length} blocks and pieces, ${nSides} sides: ${counts.nostop} no stopping (${nostopFrom.yellow} yellow lines, ${nostopFrom.clearway} clearways at all times), ${counts.clearway} clearway hours, ${counts.paid} metered; ${cutBlocks} blocks cut`);
+  log(`${out.length} blocks and pieces, ${nSides} sides: ${counts.nostop} no stopping (${nostopFrom.yellow} yellow lines, ${nostopFrom.clearway} clearways at all times), ${counts.clearway} clearway hours, ${counts.paid} metered, ${counts.paidcw} metered then clearway; ${cutBlocks} blocks cut`);
 
   // the welcome card's neighbourhoods: the suburbs, framed by their blocks (2nd to 98th percentile)
   const byHood = {};
@@ -513,7 +539,7 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, preview: true, sources: [SOURCES.clearways.page, SOURCES.lines.page, SOURCES.meters.page, SOURCES.signs.page, SOURCES.osm.page],
       license: 'A derived database of OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright) and of Brisbane City Council\'s parking data (data.brisbane.qld.gov.au, CC BY 4.0, © Brisbane City Council); this file is offered under the ODbL 1.0.',
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".N" a piece of it); no stopping sides (seven all-day rules, flag 1 | 2 | 32 | 64: a yellow line, a clearway at all times), clearway sides (their hours, flag 2 | 32, 1 more where the sign names no days or every day), metered sides (flag 128, holidays off; the rate named by rule[7] in `paid`); a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".N" a piece of it); no stopping sides (seven all-day rules, flag 1 | 2 | 32 | 64: a yellow line, a clearway at all times), clearway sides (their hours, flag 2 | 32, 1 more where the sign names no days or every day), metered sides (flag 128, holidays off; the rate named by rule[7] in `paid`), metered sides under a clearway in the peaks (its paid rules around the clearway\'s, then the clearway\'s); a side not listed is not in the data' },
     paid: Object.fromEntries(Object.entries(paid).filter(([k]) => usedPaid.has(k)).sort(([p], [q]) => p.localeCompare(q, 'en', { numeric: true }))),
     b: out }));
   const city = cityJson({ bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map((v) => +v.toFixed(4))),
@@ -527,6 +553,7 @@ async function main() {
     rules: {
       nostop: 'A yellow edge line ("Yellow lines work the same way as full-time No stopping signs and apply at all times", the Council\'s signs page) and a clearway "AT ALL TIMES": no stopping at any time, holidays too, tow away (seven all-day rules, flag 1 | 2 | 32 | 64)',
       clearway: 'A clearway with hours: no stopping in them, tow away (flag 2 | 32). Queensland Road Rules s 318(3): a sign naming days of the week (MON-FRI, MON-SAT) has no effect on a public holiday, so its rules stop on them; "DAILY", hours with no days and "MON-SUN" run on holidays too (flag 1: owner pick 2026-12-15, a sign for every day read as every day, the safer reading where a wrong "free" costs a tow; clearways only)',
+      paidThenClearway: 'A meter zone whose record names a clearway on its kerb and nothing else ("CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY"): its side paid around the clearway\'s hours (flag 128) and the clearway in them (flag 2 | 32), the hours its own clearway signs give where the Clearways layer draws one along the side, else the zone\'s record\'s. A zone naming a bus, loading, taxi or timed no stopping rule leaves its side out',
       paid: 'A meter zone: paid in its hours on its days (flag 128), the weekday rate before 7 PM on weekdays, the after hours rate in the evening and at weekends, its longest stay, zone, 15 free minutes, daily cap and pay by app only in the card. Every meter\'s hours name days, so public holidays stop them (s 318(3); the Council\'s meter page says nothing of holidays: the sign wins)',
       leftOut: { clearways: tally(cwWhy, (x) => x), meters: tally(meterWhy, (x) => x),
         signs: 'The 51,984 parking signs (time limits, permits, loading, bus and taxi zones, no stopping or no parking at set hours) wait on a second pass: a sign is a point, and its rule runs from it along the kerb the way its arrow points to the next sign',
@@ -539,6 +566,10 @@ async function main() {
       clearwayMetres: Math.round(cwPlaced), clearwayOfMetres: Math.round(cwLen), yellowMetres: Math.round(ysPlaced), yellowOfMetres: Math.round(ysLen), metersPlaced,
     },
     sides: { placed: bySide.size, skipped: tally(skipped, (x) => x.why), skippedExamples: skipped.filter((x) => !/under/.test(x.why)).slice(0, 15).map((x) => `${x.street} (${x.side}): ${x.why}`) },
+    // metered sides whose zones name a clearway on the kerb: paid, then clearway (their clearway's hours from its signs, else the
+    // meters' record; drawn where no stopping at any time doesn't win), and those whose zones name a bus, loading, taxi or timed no
+    // stopping rule, left out
+    paidThenClearway: { ...peak, signsDiffer: peak.signsDiffer.slice(0, 15), drawn: counts.paidcw },
     out: { entries: out.length, blocks: byBlock.size, cutBlocks, sides: nSides, ...counts, nostopFrom, paidKeys: Object.keys(paid).filter((k) => usedPaid.has(k)).length,
       clearwayHours: tally(sideRows.filter((x) => x.use === 'clearway'), (x) => x.rk), suburbs: neighborhoods.length,
       segmentsMB: +(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2) },
@@ -584,6 +615,9 @@ export function cityJson({ bounds, neighborhoods = [], fetched }) {
     creditUrl: SOURCES.clearways.page,
     paidNote: 'Pay at the meter (cashless, by number plate) or in the CellOPark or PayStay app · check the sign for its hours',
     paidAfterpass: 'Not paying, or staying past the time paid: a $129 fine. On public holidays a sign that names its days doesn\'t apply.',
+    // the line of a metered kerb under a clearway in the peaks (paid, then clearway: city-page.mjs's mixed edits), after paidAfterpass
+    // in its paid hours
+    mixedAfterpass: 'Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company\'s release fee.',
     // the line under a no stopping side's facts (a yellow line, a clearway at all times)
     noStopAfterpass: 'No stopping at any time, public holidays too: a $345 fine on a yellow line, $518 in a clearway, and the car can be towed (you pay the tow company\'s release fee).',
     words: {
