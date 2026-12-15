@@ -843,6 +843,10 @@
       "destination": "/camden/n/:slug.html"
     },
     {
+      "source": "/stockholm",
+      "destination": "/stockholm.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },
