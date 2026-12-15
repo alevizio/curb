@@ -547,6 +547,8 @@ function freqLabel(weeks){`],
           + (c.discAfterpass ? "_kind==='disc'?`" + tpl(c.discAfterpass) + '`:' : '')
           // a free side's own line (city.json freeAfterpass: Geneva's, whose words.afterpass is its yellow boxes')
           + (c.freeAfterpass ? "_kind==='free'?`" + tpl(c.freeAfterpass) + '`:' : '')
+          // a no stopping side's own line (city.json noStopAfterpass: Brisbane's yellow lines, whose words.afterpass is its clearways')
+          + (c.noStopAfterpass ? "_kind==='nostop'?`" + tpl(c.noStopAfterpass) + '`:' : '')
           // a side whose rules list dates gets the city's line for them (city.json datedAfterpass: Strasbourg's Christmas market)
           + (c.datedAfterpass ? "active.rows.some(r=>r.dates)?`" + tpl(c.datedAfterpass) + '`:' : '')
           + (c.noPermitAfterpass ? "_kind||!active.rows.some(r=>r.flags&256)?`" + tpl(c.noPermitAfterpass) + '`:' : '') + '`' + tpl(words.afterpass || '') + '`}'
@@ -791,6 +793,10 @@ if(CAN_HOVER){
     ['Danish: the words helper', 'function downloadICS(street,block,ns){', "const _dat=t=>window.CURB_DA?CURB_DA.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
+  // a kind of side with a fine of its own (city.json kindFines: Brisbane's no stopping sides, "$345–$518", a yellow line's or a
+  // clearway's at all times, where its fine, $518, is a clearway's in its hours)
+  if (c.kindFines) edits.push(['a kind\'s own fine', "else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);",
+    `else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&${JSON.stringify(c.kindFines).replace(/</g, '\\u003c')}[_kind])||_cfg.fine,'']);`]);
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines
   if (british) edits.push(['British English', '<html lang="en">', `<html lang="${aussie ? 'en-AU' : 'en-GB'}">`]);

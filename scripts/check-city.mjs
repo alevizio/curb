@@ -537,6 +537,64 @@ try {
     await g.close();
   }
 
+  // an Australian city (city.json languages ['en-AU'], Brisbane; lib/i18n-gb.js's dialect): the page in Australian English for everyone,
+  // dates day first and the clock as Brisbane writes it ("Wed 16 Dec", "7am", "8:30am"), dollars and Celsius; a clearway side, an hour
+  // into its window on a weekday, reads "Clearway / Until 9am" (city.json words_au.phrases) with its fine and tow line, a metered side
+  // "Metered parking" with its price, a no stopping side "No stopping at any time" with its own fine and line (kindFines, noStopAfterpass)
+  if ((city.languages || []).includes('en-AU')) {
+    const pick = await p.evaluate(async () => {
+      const blocks = await PLACE.load(), mid = (bl) => ({ c: String(bl.c), m: PLACE.midpoint(bl.g) });
+      const cw = blocks.find((bl) => bl.d.some(([, , rules]) => rules.length < 7 && rules.some((r) => (r[5] & 32) && r[0] === 3 && r[1] === 7)));
+      const paid = blocks.find((bl) => bl.d.some(([, , rules]) => rules.every((r) => r[5] & 128)));
+      const ns = blocks.find((bl) => bl.d.every(([, , rules]) => rules.length === 7 && rules.every((r) => r[5] & 64)));
+      return { cw: cw && mid(cw), paid: paid && mid(paid), ns: ns && mid(ns) };
+    });
+    check(!!(pick.cw && pick.paid && pick.ns), 'en-AU: a clearway from 7am on Wednesdays, a metered side and a no stopping side exist');
+    if (pick.cw && pick.paid && pick.ns) {
+      // Wednesday 8am in the city: an hour into a 7am clearway (the next Wednesday, so no holiday)
+      const wed = await p.evaluate(() => { const t = new Date(); for (let i = 0; i < 14; i++) { const d = new Date(+t + i * 864e5), q = sfParts(d);
+        if (new Date(Date.UTC(q.y, q.mo - 1, q.da)).getUTCDay() === 3 && i > 0) return +sfWallToInstant(q.y, q.mo, q.da, 8, 0); } return null; });
+      const g = await b.newPage();
+      await g.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await g.setBypassServiceWorker(true);
+      g.on('pageerror', (e) => errors.push('en-AU: ' + e.message));
+      const weather = [];
+      g.on('request', (r) => { if (/open-meteo\.com/.test(r.url())) weather.push(r.url()); });
+      await g.evaluateOnNewDocument((t) => {
+        try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {}
+        const D = Date, off = t - D.now(); class FD extends D { constructor(...a) { super(...(a.length ? a : [D.now() + off])); } static now() { return D.now() + off; } } window.Date = FD;
+      }, wed);
+      await g.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+      await g.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+      const sheet = async (q, pickSide) => {
+        await g.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), q);
+        await g.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, q.c).catch(() => {});
+        await g.evaluate((c, k) => { const o = segCache.find((x) => String(x.group.cnn) === c && (k === 'cw' ? x.side.ns && x.side.rows.some((r) => r.flags & 32) : k === 'paid' ? x.side.kind === 'paid' : x.side.kind === 'nostop'));
+          if (o) openSheet(o.group, o.side.key); }, q.c, pickSide);
+        await new Promise((r) => setTimeout(r, 600));   // the layer words the card as it renders
+        return g.evaluate(() => ({ lang: document.documentElement.lang, item: !!document.getElementById('imLang'), bar: document.getElementById('barDate')?.textContent || '',
+          text: document.getElementById('sheetBody').textContent.replace(/\s+/g, ' ').trim(), kicker: document.querySelector('#sheetBody .verdict .kicker')?.textContent || '',
+          head: document.querySelector('#sheetBody .verdict .head')?.textContent || '', pcard: document.querySelector('#sheetBody .pcard')?.textContent.replace(/\s+/g, ' ').trim() || '',
+          after: document.querySelector('#sheetBody .afterpass')?.textContent.replace(/\s+/g, ' ').trim() || '',
+          facts: [...document.querySelectorAll('#sheetBody .facts > div')].map((d) => [...d.children].map((x) => x.textContent).join(' ')) }));
+      };
+      const cw = await sheet(pick.cw, 'cw');
+      check(cw.lang === 'en-AU' && !cw.item, `en-AU: the page says en-AU, with no language switch (${cw.lang})`);
+      check(/^Clearway$/.test(cw.kicker) && /^Until \d{1,2}(:\d\d)?(am|pm)$/.test(cw.head) && cw.facts.some((f) => /^Fine \$518$/.test(f)) && cw.after === city.words.afterpass,
+        `en-AU: a clearway side in its window reads "Clearway / Until …", its fine and tow line (${cw.kicker} ${cw.head} · ${cw.facts.join(' · ')})`);
+      check(!/\d ?(AM|PM)\b|\b\d{1,2}\/\d{1,2}\b|\d\.\d\d(am|pm)/.test(cw.text + ' ' + cw.bar) && /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(cw.bar)
+        && !/\bcurb|\bcolor|\bneighborhood|\bticket\b|\bPCN\b|bank holiday|[Nn]o parking/.test(cw.text), `en-AU: Australian words, dates day first, the clock as "7am" (${cw.bar})`);
+      const paid = await sheet(pick.paid, 'paid');
+      check(/^(Metered parking|Free until)$/.test(paid.kicker) && /^\$\d+\.\d\d an hour · \d+ hours? max/.test(paid.pcard) && paid.after === city.paidAfterpass,
+        `en-AU: a metered side reads "Metered parking" and its price (${paid.kicker} · ${paid.pcard})`);
+      const ns = await sheet(pick.ns, 'ns');
+      check(/No stopping/i.test(ns.kicker) && ns.facts.some((f) => f === `Fine ${city.kindFines.nostop}`) && ns.after === city.noStopAfterpass,
+        `en-AU: a no stopping side reads "No stopping", its own fine and line (${ns.kicker} ${ns.head} · ${ns.facts.join(' · ')})`);
+      check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `en-AU: the weather in Celsius (${weather.length} reads)`);
+      await g.close();
+    }
+  }
+
   // a city that offers Swedish (Stockholm): the ⓘ menu switches language; in Swedish a night side and a day side read Swedish, a
   // night by its night ("natten mot ons"), the 24 hour clock, and a saved alert carries the language its pushes are worded in.
   // A city whose rules are all on listed dates (Malmö's day of the month) has its day side read; one with its own word for the

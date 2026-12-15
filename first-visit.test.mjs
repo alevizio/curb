@@ -22,7 +22,8 @@ const AT = { sf: [37.7596, -122.4148], chicago: [41.8818, -87.6278], hoboken: [4
   culverCity: [34.0219, -118.3965], palms: [34.0222, -118.4045], marVista: [34.0024, -118.431],
   barcelona: [41.3851, 2.1734], camden: [51.5390, -0.1426], stockholm: [59.3293, 18.0686], amsterdam: [52.3728, 4.8936], denHaag: [52.0799, 4.3113],
   gent: [51.0543, 3.7174], valencia: [39.4699, -0.3763], madrid: [40.4168, -3.7038], strasbourg: [48.5833, 7.7458], rennes: [48.1113, -1.68],
-  paris: [48.8606, 2.3376], brussels: [50.8467, 4.3525], florence: [43.7731, 11.256], lisbon: [38.7369, -9.1427], copenhagen: [55.6786, 12.5737], malmo: [55.605, 13.0038], geneva: [46.2044, 6.1432], lyon: [45.764, 4.8357], buenosAires: [-34.6037, -58.3816], tokyo: [35.6762, 139.6503] };
+  paris: [48.8606, 2.3376], brussels: [50.8467, 4.3525], florence: [43.7731, 11.256], lisbon: [38.7369, -9.1427], copenhagen: [55.6786, 12.5737], malmo: [55.605, 13.0038], geneva: [46.2044, 6.1432], lyon: [45.764, 4.8357], buenosAires: [-34.6037, -58.3816], tokyo: [35.6762, 139.6503],
+  brisbane: [-27.4698, 153.0251], sydney: [-33.8688, 151.2093] };
 
 function maps(src = MAPS) {
   const g = {}; vm.createContext(g);
@@ -232,5 +233,29 @@ describe('never asked, never sent anywhere', () => {
   });
   it('where storage can\'t remember the ask, it is never made', () => {
     quiet(visit({ storage: false }), 'blocked storage');
+  });
+});
+
+// Brisbane (2026-12-15), the first map outside Europe and the Americas, a preview until it joins scripts/cities/public.mjs: index.html
+// with its CITY_MAPS line added (the one scripts/cities/configs.mjs writes for it) stands in for the page at its launch
+describe('Oceania, with Brisbane as configs.mjs will list it', () => {
+  const c = JSON.parse(readFileSync(new URL('./data/brisbane/city.json', import.meta.url), 'utf8'));
+  const line = JSON.stringify({ id: c.id, name: c.name, region: c.region, path: '/' + c.id, center: c.center, bounds: c.bounds }) + ',\n';
+  const WITH = MAPS.replace('/* cities:start */\n', '/* cities:start */\n' + line);
+  it('Australia is on Oceania\'s outlines (index.html CONTINENTS), and Brisbane is not public yet', () => {
+    const { continentAt, CITY_MAPS } = maps();
+    expect(continentAt(...AT.brisbane)?.id).toBe('oceania');
+    expect(continentAt(...AT.sydney)?.id).toBe('oceania');
+    expect(CITY_MAPS.map((m) => m.id)).not.toContain('brisbane');
+    expect(visit({ at: 'brisbane' }).did.replaced).toBe(null);   // today: no map there
+  });
+  it('a first visit in Brisbane opens it; one elsewhere in Australia stays and is shown Oceania\'s maps', () => {
+    expect(maps(WITH).mapAt(...AT.brisbane)?.id).toBe('brisbane');
+    expect(visit({ at: 'brisbane', src: WITH }).did.replaced).toBe('/brisbane');
+    const sydney = visit({ at: 'sydney', src: WITH });
+    expect(sydney.did.replaced).toBe(null);
+    expect(sydney.did.allCities).toBe(true);
+    expect(allView('sydney', WITH).ids).toEqual(['brisbane']);
+    expect(allView('lyon', WITH).ids).not.toContain('brisbane');
   });
 });

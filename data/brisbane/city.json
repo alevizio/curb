@@ -1,0 +1,295 @@
+{
+ "id": "brisbane",
+ "name": "Brisbane",
+ "region": "Australia",
+ "tz": "Australia/Brisbane",
+ "center": [
+  -27.4698,
+  153.0251
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   -27.6598,
+   152.807
+  ],
+  [
+   -27.2885,
+   153.1929
+  ]
+ ],
+ "languages": [
+  "en-AU"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Annerley",
+   "bbox": "153.0252,-27.5228,153.0387,-27.5012"
+  },
+  {
+   "name": "Ashgrove",
+   "bbox": "152.9694,-27.4505,153.0010,-27.4375"
+  },
+  {
+   "name": "Bowen Hills",
+   "bbox": "153.0300,-27.4529,153.0422,-27.4349"
+  },
+  {
+   "name": "Bracken Ridge",
+   "bbox": "153.0201,-27.3328,153.0481,-27.3106"
+  },
+  {
+   "name": "Brisbane City",
+   "bbox": "153.0126,-27.4768,153.0332,-27.4617"
+  },
+  {
+   "name": "Chermside",
+   "bbox": "153.0218,-27.3933,153.0382,-27.3760"
+  },
+  {
+   "name": "Coorparoo",
+   "bbox": "153.0507,-27.5136,153.0755,-27.4877"
+  },
+  {
+   "name": "Fortitude Valley",
+   "bbox": "153.0296,-27.4621,153.0412,-27.4501"
+  },
+  {
+   "name": "Hamilton",
+   "bbox": "153.0487,-27.4450,153.0881,-27.4337"
+  },
+  {
+   "name": "Indooroopilly",
+   "bbox": "152.9600,-27.5115,152.9839,-27.4932"
+  },
+  {
+   "name": "Kelvin Grove",
+   "bbox": "153.0069,-27.4570,153.0176,-27.4432"
+  },
+  {
+   "name": "Milton",
+   "bbox": "152.9996,-27.4746,153.0100,-27.4634"
+  },
+  {
+   "name": "Moorooka",
+   "bbox": "153.0128,-27.5438,153.0323,-27.5230"
+  },
+  {
+   "name": "Oxley",
+   "bbox": "152.9597,-27.5716,152.9855,-27.5490"
+  },
+  {
+   "name": "Red Hill",
+   "bbox": "152.9943,-27.4582,153.0125,-27.4479"
+  },
+  {
+   "name": "South Brisbane",
+   "bbox": "153.0095,-27.4888,153.0309,-27.4707"
+  },
+  {
+   "name": "Spring Hill",
+   "bbox": "153.0198,-27.4654,153.0304,-27.4541"
+  },
+  {
+   "name": "St Lucia",
+   "bbox": "152.9911,-27.5055,153.0180,-27.4916"
+  },
+  {
+   "name": "Taringa",
+   "bbox": "152.9742,-27.5007,152.9918,-27.4890"
+  },
+  {
+   "name": "Toowong",
+   "bbox": "152.9746,-27.4915,152.9967,-27.4734"
+  },
+  {
+   "name": "Upper Mount Gravatt",
+   "bbox": "153.0676,-27.5663,153.0914,-27.5458"
+  },
+  {
+   "name": "Wacol",
+   "bbox": "152.9106,-27.6064,152.9429,-27.5691"
+  },
+  {
+   "name": "West End",
+   "bbox": "152.9990,-27.4897,153.0136,-27.4761"
+  },
+  {
+   "name": "Woolloongabba",
+   "bbox": "153.0273,-27.5009,153.0477,-27.4857"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-26": "Australia Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-04": "The day after Good Friday",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-25": "Anzac Day",
+  "2026-05-04": "Labour Day",
+  "2026-08-12": "Royal Queensland Show (Ekka)",
+  "2026-10-05": "King's Birthday",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2026-12-28": "Boxing Day (additional day)",
+  "2027-01-01": "New Year's Day",
+  "2027-01-26": "Australia Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-27": "The day after Good Friday",
+  "2027-03-28": "Easter Sunday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-26": "Anzac Day",
+  "2027-05-03": "Labour Day",
+  "2027-08-11": "Royal Queensland Show (Ekka)",
+  "2027-10-04": "King's Birthday",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "Boxing Day",
+  "2027-12-27": "Christmas Day (additional day)",
+  "2027-12-28": "Boxing Day (additional day)"
+ },
+ "holidaysSource": "https://www.qld.gov.au/recreation/travel/holidays/public",
+ "holidayRule": "all",
+ "fine": "$518",
+ "tow": "yes",
+ "fineSource": "https://www.brisbane.qld.gov.au/transport-and-parking/parking/parking-tickets-and-fines",
+ "kindFines": {
+  "nostop": "$345–$518"
+ },
+ "fineNote": "Stopping in a clearway: $518, and the car can be towed (you pay the tow company's release fee). Stopping in a no stopping zone or on a yellow line: $345, and it can be towed. Not paying a meter or staying past the time paid: $129. Fines are due within 28 days",
+ "agency": "Brisbane City Council",
+ "scheduleUrl": "https://www.brisbane.qld.gov.au/transport-and-parking/parking/street-parking-rules-and-signs",
+ "portal": "https://data.brisbane.qld.gov.au/",
+ "currency": "AUD",
+ "kinds": true,
+ "sources": [
+  {
+   "name": "Parking — Clearways (Brisbane City Council)",
+   "url": "https://data.brisbane.qld.gov.au/explore/dataset/parking-clearways/",
+   "license": "CC BY 4.0, © Brisbane City Council",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parking — Line locations: the no stopping yellow lines (Brisbane City Council)",
+   "url": "https://data.brisbane.qld.gov.au/explore/dataset/parking-line-locations/",
+   "license": "CC BY 4.0, © Brisbane City Council",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Meter locations (Brisbane City Council)",
+   "url": "https://data.brisbane.qld.gov.au/explore/dataset/brisbane-parking-meters/",
+   "license": "CC BY 4.0, © Brisbane City Council",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parking — Sign locations: the clearway signs each clearway's hours are checked against (Brisbane City Council)",
+   "url": "https://data.brisbane.qld.gov.au/explore/dataset/parking-sign-locations/",
+   "license": "CC BY 4.0, © Brisbane City Council",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets (the blocks the lines are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Street parking rules and signs: clearways, no stopping, yellow lines (Brisbane City Council)",
+   "url": "https://www.brisbane.qld.gov.au/transport-and-parking/parking/street-parking-rules-and-signs",
+   "license": "Council page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parking meters and fees: zones, rates, free 15 minutes (Brisbane City Council)",
+   "url": "https://www.brisbane.qld.gov.au/transport-and-parking/parking/parking-meters-and-fees",
+   "license": "Council page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parking tickets and fines: penalty units from 1 July 2026 (Brisbane City Council)",
+   "url": "https://www.brisbane.qld.gov.au/transport-and-parking/parking/parking-tickets-and-fines",
+   "license": "Council page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Towed and seized vehicles (Brisbane City Council)",
+   "url": "https://www.brisbane.qld.gov.au/transport-and-parking/parking/towed-and-seized-vehicles",
+   "license": "Council page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Transport Operations (Road Use Management—Road Rules) Regulation 2009, s 318: signs on public holidays",
+   "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/2026-12-11/sl-2009-0194",
+   "license": "Law",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Queensland public holidays, 2026 and 2027 (qld.gov.au)",
+   "url": "https://www.qld.gov.au/recreation/travel/holidays/public",
+   "license": "Queensland Government page",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Parking data © Brisbane City Council (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://data.brisbane.qld.gov.au/explore/dataset/parking-clearways/",
+ "paidNote": "Pay at the meter (cashless, by number plate) or in the CellOPark or PayStay app · check the sign for its hours",
+ "paidAfterpass": "Not paying, or staying past the time paid: a $129 fine. On public holidays a sign that names its days doesn't apply.",
+ "noStopAfterpass": "No stopping at any time, public holidays too: a $345 fine on a yellow line, $518 in a clearway, and the car can be towed (you pay the tow company's release fee).",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the clearways, no stopping lines and meters of every street",
+  "owner": "Council",
+  "source": "Brisbane City Council's open data",
+  "rule": "Brisbane's main roads are clearways in the peaks, usually 7 to 9am and 4 to 7pm on weekdays: no stopping, and cars are towed. Yellow lines along the kerb mean no stopping at any time. Meters charge in the CBD and the inner suburbs, mostly 7am to 7pm on weekdays, with 15 minutes free.",
+  "afterpass": "Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee. On public holidays a clearway sign that names its days doesn't apply.",
+  "dataNotes": "The clearways, the yellow no stopping lines and the meter zones come from Brisbane City Council's open data (CC BY 4.0). Each clearway and yellow line was put on its side of the OpenStreetMap street it runs along, and drawn where it runs 25 metres or more: the yellow lines at corners are left out. A meter zone colours its side of the block. Left out for now: time limits, loading, bus and taxi zones and permit areas, which are on signs, and event day rules near Suncorp Stadium and the Gabba. A street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Brisbane time. They come before a clearway's hours start. No stopping and metered kerbs have none: start the parking timer at a meter, and it pings you before your time runs out.",
+  "holidays": "On Queensland's public holidays, the Ekka among them, a sign that names its days doesn't apply (Road Rules s 318): weekday clearways and meters are off. Yellow lines and clearways with no days still apply. CURB's colours and alerts already know.",
+  "faq": [
+   [
+    "What is a clearway?",
+    "A stretch of road where you can't stop in the hours on its signs, so traffic can use the lane. A car left in a clearway is towed straight away: a $518 fine, and you pay the tow company to get it back. With no times on the sign, it applies at all times."
+   ],
+   [
+    "What do yellow lines mean?",
+    "A continuous yellow line along the kerb means no stopping at any time, for every vehicle. A $345 fine, and the car can be towed."
+   ],
+   [
+    "Are meters free on public holidays?",
+    "Queensland's Road Rules (s 318) say a sign that names days of the week doesn't apply on a public holiday unless it says so. Brisbane's meter signs name their days, so CURB shows them free on public holidays. The sign at the kerb wins."
+   ]
+  ]
+ },
+ "words_au": {
+  "ban": "Clearway",
+  "phrases": [
+   [
+    "No parking",
+    "Clearway"
+   ],
+   [
+    "no parking",
+    "clearway"
+   ],
+   [
+    "NO PARKING",
+    "CLEARWAY"
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Know where to<br>park in Brisbane",
+  "sub": "Brisbane's clearways, no stopping lines and meters, street by street, with alerts.",
+  "from": "from Brisbane City Council open data",
+  "no": "CLEARWAY",
+  "days": "MON – FRI",
+  "time": "7 <small>AM</small> <span class=\"to\">–</span> 9 <small>AM</small>",
+  "tow": "TOW AWAY",
+  "plate": "Park until <em>Wed 7am</em>"
+ }
+}

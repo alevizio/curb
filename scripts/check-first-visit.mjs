@@ -5,10 +5,12 @@
 // public city, its toast offers that city's map. And Europe (owner, 2026-12-14; Barcelona, Camden, Stockholm, Amsterdam, Den Haag,
 // Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö and Geneva public since 2026-12-15):
 // zoomed out over it, Barcelona's pin sits on Europe's outlines (never fetched while no map is there: the page with all seventeen taken
-// out), a first visit there opens it and one elsewhere in Europe is shown Europe's maps.
+// out), a first visit there opens it and one elsewhere in Europe is shown Europe's maps. And Oceania (Brisbane, 2026-12-15, a preview
+// until its launch): no map there today; with Brisbane's CITY_MAPS line, as configs.mjs will write it, Oceania's outlines and its pin,
+// a first visit in Brisbane opening /brisbane and one in Sydney shown Oceania's maps.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 const puppeteer = createRequire(import.meta.url)('puppeteer-core');
 const SITE = process.argv[2] || 'http://localhost:3077';
 const CHROME = process.env.CHROME_PATH || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].find((p) => existsSync(p));
@@ -27,7 +29,8 @@ const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30
   copenhagen: { latitude: 55.6786, longitude: 12.5737, accuracy: 30 },
   malmo: { latitude: 55.605, longitude: 13.0038, accuracy: 30 },
   geneva: { latitude: 46.2044, longitude: 6.1432, accuracy: 30 },
-  lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 } };
+  lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 },
+  brisbane: { latitude: -27.4698, longitude: 153.0251, accuracy: 30 }, sydney: { latitude: -33.8688, longitude: 151.2093, accuracy: 30 } };
 
 const fails = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) fails.push(what); };
@@ -223,6 +226,31 @@ try {
   const [lat, lng] = v.out.center || [];
   check(v.out.path === '/' && /isn't in your area yet/.test(v.out.toast) && v.out.zoom <= 6 && lat > 35 && lng > -11 && lng < 20,
     `a first visit in Lyon stays and is shown Europe's maps, not North America's (zoom ${v.out.zoom}, center ${v.out.center}, "${v.out.toast}")`);
+  await v.ctx.close();
+
+  // Oceania: Brisbane is a preview, so a first visit there stays (today's page); with its CITY_MAPS line (index.html as its launch
+  // writes it), zoomed out over Australia Oceania's outlines and Brisbane's pin, a first visit there opens /brisbane and one in Sydney
+  // is shown Oceania's maps
+  v = await visit({ at: 'brisbane' });
+  check(v.out.path === '/' && /isn't in your area yet/.test(v.out.toast), `today a first visit in Brisbane stays: not public yet (landed on ${v.out.path}, "${v.out.toast}")`);
+  await v.ctx.close();
+  const bc = JSON.parse(readFileSync(new URL('../data/brisbane/city.json', import.meta.url), 'utf8'));
+  const withAU = home.replace('/* cities:start */\n', '/* cities:start */\n' + JSON.stringify({ id: 'brisbane', name: bc.name, region: bc.region, path: '/brisbane', center: bc.center, bounds: bc.bounds }) + ',\n');
+  v = await visit({ at: 'sf', seen: true, html: withAU });
+  await v.p.evaluate(() => map.setView([-30, 148], 5, { animate: false }));
+  await v.p.waitForFunction(() => [...document.querySelectorAll('.cpin span')].some((s) => s.textContent === 'Brisbane'), { timeout: 15000, polling: 250 }).catch(() => {});
+  await new Promise((r) => setTimeout(r, 1000));
+  const oc = { paths: await outlinePaths(v.p), pin: await pinNamed(v.p, 'Brisbane') };
+  check(oc.paths > 3 && oc.pin && v.basemaps.includes('/basemap/oceania.json?v=1'), `zoomed out over Australia: Oceania's outlines and Brisbane's pin (${oc.paths} paths, pin ${oc.pin}, fetched ${v.basemaps.join(', ')})`);
+  check(!v.errors.length, 'no page errors with an Australian city' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
+  await v.ctx.close();
+  v = await visit({ at: 'brisbane', html: withAU });
+  check(v.out.path === '/brisbane', `with Brisbane public, a first visit in Brisbane opens /brisbane (landed on ${v.out.path})`);
+  await v.ctx.close();
+  v = await visit({ at: 'sydney', html: withAU });
+  const [slat, slng] = v.out.center || [];
+  check(v.out.path === '/' && /isn't in your area yet/.test(v.out.toast) && v.out.zoom <= 6 && slat < -10 && slng > 110,
+    `with Brisbane public, a first visit in Sydney stays and is shown Oceania's maps (zoom ${v.out.zoom}, center ${v.out.center}, "${v.out.toast}")`);
   await v.ctx.close();
 } finally { await b.close(); }
 if (fails.length) { console.error(`\n${fails.length} check(s) failed`); process.exit(1); }

@@ -1083,6 +1083,10 @@
       "destination": "/geneva/n/:slug.html"
     },
     {
+      "source": "/brisbane",
+      "destination": "/brisbane.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },
