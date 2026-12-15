@@ -10,6 +10,7 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Strasbourg | parking rows | Licence Ouverte | French |
 | Valencia, Madrid | ORA lines, SER points | CC BY | Spanish |
 | Paris, Rennes | parking data | ODbL (share-alike: mark the data files) | French |
+| Stockholm | service days (servicedagar), on OpenStreetMap streets | free reuse, no licence; streets ODbL (marked) | Swedish (built 15 December: [stockholm.md](stockholm.md)) |
 
 The owner's decisions of 14 December: /cities gets a map per continent; a city in a language CURB lacks is translated
 before it goes public; share-alike sources are fine, with the data files marked.
@@ -90,6 +91,7 @@ Estimates are working time with tests, before review.
 | Spanish of Spain. The Spanish layer and pushes are Buenos Aires Spanish: voseo ("Tocá", "Podés", "Mové el auto"), "auto", "estacionar", "cuadra", "mano", "Medido". Spain: tú, "coche", "aparcar", "calle" or "tramo", "acera", "zona azul / verde / ORA / SER". A dialect table over the same EXACT, RULES and COPY_ES keys, chosen by city.json (`languages: ['es-ES']`), then a native read | `lib/i18n-es.js:6`, `:41` (EXACT), `:136`; `lib/notify-core.js:231` (COPY_ES) | Barcelona, Madrid, Valencia | 1.5 days |
 | French of France. The French layer and pushes are Québec French: "auto", "stationné", "bordure", "balai", no space before "?" ("Nouveau?"). France: "voiture", "garé", "trottoir", a narrow no-break space before ? ! : ; | `lib/i18n-fr.js:1`, `:41`; `lib/notify-core.js:145` (COPY_FR) | Paris, Rennes, Strasbourg | 1 day |
 | British English: dates day first (see dates), "kerb" in the words (the name CURB stays), "street" where the page says "block", a Penalty Charge Notice for a ticket | an en-GB layer on the i18n machinery, `lib/i18n-fr.js` as the model | Camden | 1 day |
+| Swedish: built (lib/i18n-sv.js, COPY_SV in lib/notify-core.js, the readable pages through the same layer as they render), the French pages' switch and rule; a native read before launch | `lib/i18n-sv.js`, `scripts/cities/city-pages.mjs` swedishOf | Stockholm | done, read pending |
 | Catalan and Valencian are co-official: the data's names (zones, streets) stay as the City writes them; a Catalan page is a separate decision | city.json words_es | Barcelona, Valencia | decision |
 | The readable pages (/<id>/about, /<id>/n, /cities) are English only, as Montréal's are. Spanish or French versions need a words table per language, `lang` and hreflang | `scripts/cities/city-pages.mjs:308` (aboutPage), `:617` (hubPage), `scripts/cities/city-hoods.mjs` | the six in Spanish or French | 2 days, decision first |
 | check-city.mjs checks a French page only, with Québec words; no Spanish check | `scripts/check-city.mjs:216` | all but Camden | 1 hour |

@@ -77,6 +77,11 @@ A **rule** is one of:
   "rate": ["€2.75", "€4.00"], "max": 120, "zone": "Àrea Verda (residents first)" } }` (rate one amount or a span, written the way
   English writes money; max in minutes; zone the card's words, translated in city.json `words_es.zones`). `rule[6]` is then `0`
   when the rule lists no dates. The paid card shows them (Barcelona: [barcelona.md](barcelona.md)).
+- A season that starts or ends inside a month (Stockholm's service days, 1 November to 15 May) keeps its months in `months`
+  (November to May) and gives its first and last day at `rule[8]`, `"MM-DD/MM-DD"`, with `0` at `rule[6]` and `rule[7]` when it
+  has no dates and no rate: `[2, 8, 16, 31, 3103, 1, 0, 0, "11-01/05-15"]`. lib/city.js treats a date outside it as out of season
+  (no sweep, no alert, no holiday card), the sheet says "Swept November 1 to May 15", and a saved alert keeps it (api/_spot.js).
+  Odd or even ISO weeks ("udda veckor") are listed dates ([stockholm.md](stockholm.md)).
 - `dates`: local dates `"YYYY-MM-DD"`, for cities that publish dates instead of a pattern (Chicago, Saint Paul,
   Norfolk). List every date the build knows, at least through the end of the current season. When thousands of sides
   share a list, store it once in the file's top level `dates: { name: [...] }` and name it in the rule.
@@ -108,6 +113,10 @@ Keep `segments.json` under about 6 MB. If a city is bigger, say so in the report
 - `region` is the state or province in the US and Canada, the country anywhere else ("Argentina", "Spain", "United Kingdom",
   "France"): /cities groups the cards by it, and the weather reads Fahrenheit only in a US state. A city in Europe goes on
   Europe's map by its `center` (see [europe.md](europe.md)).
+- `languages` lists the page's languages besides English, each with its words for the city's own sentences: `['fr', 'en']` and
+  `words_fr` (Montréal), `['es']` or `['es-ES']` and `words_es` (Buenos Aires, Barcelona), `['sv', 'en']` and `words_sv`
+  (Stockholm: `rule`, `when`, `afterpass`, `dataNotes`, `alerts`, `holidays`, `source`, `credit`, `fineNote`, and `pages`, the
+  readable pages' own phrases such as its sources' names).
 
 ## report.json
 

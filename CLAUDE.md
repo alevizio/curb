@@ -423,6 +423,16 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   hours (city.json noPermitAfterpass for the others), its bay suspensions read live like SF's temporary no parking
   line (lib/camden-suspensions.js), and the bays the Council enforces on bank holidays held through them (flag 1 | 32). See
   docs/multi-city/camden.md.
+  Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, a LOCAL PREVIEW since
+  2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
+  as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a
+  window from midnight named by its night, "natten mot ons 16/12, kl. 0–6" (CURB's "Tue night"). Same switch and rule as French
+  (curbLang, Swedish unless the browser's first language is English). Its readable pages (/<id>/about, /<id>/n) load the layer too
+  (city-pages.mjs `swedishOf`: the city's sentences, words_sv.pages for its sources; a "In English" / "På svenska" link by the
+  breadcrumb) and read Swedish as they render. Pages save `lang: 'sv'`; lib/notify-core.js words that watch from COPY_SV with the
+  occurrence's whole window ("Krukmakargatan (södra sidan): servicetid i natt kl. 0–6"), "Jag har flyttat bilen" on the web button.
+  A season with days (segments.json rule[8], "11-01/05-15": lib/city.js `suspended`) is Stockholm's too. See
+  docs/multi-city/stockholm.md.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply
