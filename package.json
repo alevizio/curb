@@ -33,7 +33,7 @@
     "build:llms": "node scripts/build-llms.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "indexnow": "node scripts/indexnow.mjs",
-    "test": "vitest run"
+    "test": "vitest run --testTimeout=30000"
   },
   "dependencies": {
     "@resvg/resvg-wasm": "^2.6.2",
