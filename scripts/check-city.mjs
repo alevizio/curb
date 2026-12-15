@@ -6,7 +6,7 @@
 // (a city whose City calls each night, city.json winter.nightly: each kind of night, by zone or window, in English and French).
 // A city whose paid sides carry a rate (segments.json `paid`: Barcelona) shows the paid card's rate, hours and zone; a city that
 // offers Spanish reads Spanish, Spain's (tú, "aparcar", "acera") where city.json lists 'es-ES'; a city in Spain finds an address
-// written its way ("Carrer de Mallorca, 401").
+// written its way ("Carrer de Mallorca, 401"); a city in France ('fr-FR') reads France's French ("voiture", "9 h–19 h").
 // Usage: node scripts/check-city.mjs <id> [site]   (default site http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
@@ -293,6 +293,35 @@ try {
       && !/\b(Park until|Paid parking|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar)\b/.test(all)
       && (spain ? !voseo.test(all) && /Busca una calle/.test(es.search) && /\b(aparcar|Aparcamiento|Acera|acera)\b/.test(all) : /Buscá una calle/.test(es.search)),
       `in Spanish the page reads ${spain ? 'Spain\'s' : 'Buenos Aires\'s'} Spanish (${sheets.filter(Boolean).map((t) => t.slice(0, 60)).join(' ¦ ')})`);
+    await f.close();
+  }
+
+  // a city in France (city.json languages 'fr-FR': Strasbourg, Rennes, Paris): the ⓘ menu switches language, and in French the page
+  // reads France's French ("Stationnement payant", "voiture", "9 h–19 h", "€/h"), never Québec's ("auto", "stationné", "bordure")
+  if (langs.includes('fr-FR')) {
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('fr-FR: ' + e.message));
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'fr'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await f.waitForFunction(() => typeof segCache !== 'undefined' && segCache.length > 0, { timeout: 30000, polling: 250 }).catch(() => {});
+    const sheets = [];
+    for (const want of ['paid', 'ban', 'never', 'free']) {
+      const opened = await f.evaluate((want) => { const o = segCache.find((x) => want === 'paid' ? x.side.kind === 'paid' : want === 'never' ? x.side.kind === 'never'
+        : want === 'free' ? x.side.kind === 'free' : !x.side.kind && x.side.ns);
+        if (o) openSheet(o.group, o.side.key); return !!o; }, want);
+      if (!opened) continue;
+      await new Promise((r) => setTimeout(r, 400));   // the layer translates as the sheet renders
+      sheets.push(await f.evaluate(() => document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim()));
+    }
+    const fr = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' ') }));
+    const all = sheets.join(' ¦ ') + ' ' + fr.menu;
+    check(fr.lang === 'fr' && fr.item === 'English' && sheets.length > 0 && /Stationnement (payant|interdit|gratuit)|Gratuit/.test(all)
+      && !/\b(Park until|Paid parking|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar)\b/.test(all)
+      && !/\b(auto|stationné|bordures?|balai)\b/.test(all) && /Chercher une rue/.test(fr.search)
+      && (!sheets.some((t) => /€/.test(t)) || /€\/h|\d €/.test(all)),
+      `in French the page reads France's French (${sheets.map((t) => t.slice(0, 60)).join(' ¦ ')})`);
     await f.close();
   }
 

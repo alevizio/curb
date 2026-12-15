@@ -66,8 +66,19 @@ function cityPage(id) {
   const pub = isPublic(id);   // a public city (scripts/cities/public.mjs), else a preview
   // A city that offers French (city.json languages + words_fr): lib/i18n-fr.js translates the page, and the ⓘ menu
   // switches language. The city's own sentences go in as phrases, the way the page composes them.
-  const french = (c.languages || []).includes('fr') && c.words_fr;
-  const frWords = french ? [[words.rule, c.words_fr.rule], [' Tap where you parked for the rules.', ' Touchez la bordure où vous êtes stationné pour voir les règles.'],
+  // A city in France lists 'fr-FR' (Strasbourg, Rennes, Paris) and gets France's French, the layer's other dialect ("voiture",
+  // "garé", "stationnement payant"), with its own words as Spain's Spanish has (the paid card's zones and notes, the credit).
+  const france = (c.languages || []).includes('fr-FR');
+  const french = ((c.languages || []).includes('fr') || france) && c.words_fr;
+  const F = c.words_fr || {};
+  const frWords = french && france ? [[words.rule, F.rule], [' Tap where you parked for the rules.', ' Touchez la rue où vous êtes garé pour voir ses règles.'],
+    [`You're on ${c.name}'s map.`, `Vous êtes sur la carte de ${c.name}.`], [`${c.name} neighborhoods`, `Les quartiers de ${c.name}`],
+    ...(pub ? [[' Built on the City\'s open data.', ' Fait avec les données ouvertes de la Ville.']] : []),
+    [words.afterpass, F.afterpass], [words.dataNotes, F.dataNotes], [c.paidNote, F.paidNote], [c.paidAfterpass, F.paidAfterpass],
+    [words.alerts, F.alerts], [words.tagline, F.tagline], [c.credit, F.credit], [c.fineNote, F.fineNote],
+    ...Object.entries(F.zones || {}),
+    ...(c.paidFacts || []).flatMap((f, i) => f.map((en, j) => [en, ((F.paidFacts || [])[i] || [])[j]]))].filter(([en, f]) => en && f)
+  : french ? [[words.rule, c.words_fr.rule], [' Tap where you parked for the rules.', ' Touchez la bordure où vous êtes stationné pour voir les règles.'],
     [`You're on ${c.name}'s map.`, `Vous êtes sur la carte de ${c.name}.`], [`${c.name} neighborhoods`, `Les arrondissements de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Fait avec les données ouvertes de la Ville.']] : []),
     [words.afterpass, c.words_fr.afterpass], [words.dataNotes, c.words_fr.dataNotes],
@@ -275,7 +286,7 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
     ['load the city', '<script src="/lib/sweep-core.js?v=9"></script>',
       `<script src="/lib/sweep-core.js?v=9"></script>\n<script>window.CURB_CITY=${js(id)};</script>\n<script src="/lib/city-configs.js?v=${CONFIGS_V}"></script>\n<script src="/lib/city.js?v=${CITY_V}"></script>`
       + (winter ? `\n<script src="/lib/winter-ui.js?v=${WINTER_V}"></script>` : '')
-      + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')});</script>` : '')
+      + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')}${france ? ",'fr-FR'" : ''});</script>` : '')
       + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')}${spain ? ",'es-ES'" : ''});</script>` : '')
       + (british ? `\n<script src="/lib/i18n-gb.js?v=${GB_V}"></script>\n<script>window.CURB_GB&&CURB_GB.startI18n([]);</script>` : '')
       + (swedish ? `\n<script src="/lib/i18n-sv.js?v=${SV_V}"></script>\n<script>window.CURB_SV&&CURB_SV.startI18n(${JSON.stringify(svWords).replace(/</g, '\\u003c')});</script>` : '')
@@ -535,6 +546,18 @@ if(CAN_HOVER){
     ['Swedish: the Google calendar words', "    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\\nBlock: '+block);",
       "    +'&details='+encodeURIComponent(_svt('Street sweeping starts. Move your car.')+'\\n'+_svt('Block:')+' '+block);"],
     ['Swedish: the words helper', 'function downloadICS(street,block,ns){', "const _svt=t=>window.CURB_SV?CURB_SV.text(t):t;\nfunction downloadICS(street,block,ns){"],
+  );
+  // France's French (lib/i18n-fr.js, 'fr-FR'): the texts that leave the page (the share sheet, a calendar event) are French
+  // while the page is (CURB_FR.text), as Stockholm's are Swedish; Montréal's stay as they were
+  if (french && france) edits.push(
+    ['France: the share text', 'async function shareOut(text,url,copied,event){\n  try{', 'async function shareOut(text,url,copied,event){\n  if(window.CURB_FR&&CURB_FR.text)text=CURB_FR.text(text);\n  try{'],
+    ['France: the calendar file', "    'SUMMARY:🧹 Move car: street sweeping ('+street+')','LOCATION:'+street+' · '+block,\n    'DESCRIPTION:Street sweeping starts now. Move your car. Block: '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Move your car in 30 min','END:VALARM',",
+      "    'SUMMARY:'+_frt('🧹 Move car: street sweeping ('+street+')'),'LOCATION:'+street+' · '+block,\n    'DESCRIPTION:'+_frt('Street sweeping starts now. Move your car.')+' '+_frt('Block:')+' '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+_frt('Move your car in 30 min'),'END:VALARM',"],
+    ['France: the Google calendar', "    +'&text='+encodeURIComponent('🧹 Move car: street sweeping ('+street+')')",
+      "    +'&text='+encodeURIComponent(_frt('🧹 Move car: street sweeping ('+street+')'))"],
+    ['France: the Google calendar words', "    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\\nBlock: '+block);",
+      "    +'&details='+encodeURIComponent(_frt('Street sweeping starts. Move your car.')+'\\n'+_frt('Block:')+' '+block);"],
+    ['France: the words helper', 'function downloadICS(street,block,ns){', "const _frt=t=>window.CURB_FR&&CURB_FR.text?CURB_FR.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
