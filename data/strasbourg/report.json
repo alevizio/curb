@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T10:47:15.695Z",
+ "generated": "2026-12-15T11:09:37.452Z",
  "in": {
   "rows": 27211,
   "cityRows": 16466,
@@ -106,13 +106,12 @@
  },
  "sides": {
   "withRows": 4992,
-  "drawn": 4220,
-  "skipped": 772,
+  "drawn": 4244,
+  "skipped": 748,
   "skippedWhy": {
    "reserved spaces are most of the curb": 27,
    "no space a car may use": 624,
    "blue zone: its time limit is on each sign": 95,
-   "a Grande-Île delivery bay: deliveries 6 to 11:30, then paid, a side CURB can't show yet": 24,
    "paid, outside every paid zone": 2
   },
   "skippedExamples": [
@@ -178,20 +177,21 @@
    }
   ],
   "byUse": {
-   "paid": 1992,
+   "paid": 1923,
    "free": 2114,
-   "delivery": 114
+   "delivery": 114,
+   "market": 93
   },
   "paidByColour": {
-   "rouge": 362,
+   "rouge": 293,
    "vert": 1177,
    "orange": 453
   }
  },
  "out": {
-  "blocks": 2880,
-  "sides": 4220,
-  "bothSides": 1340,
+  "blocks": 2902,
+  "sides": 4244,
+  "bothSides": 1342,
   "noStreetName": 12
  },
  "rates": {
@@ -206,8 +206,13 @@
    "Saint-Étienne"
   ]
  },
+ "christmasMarket": {
+  "dates": "2026-11-27 to 2026-12-24",
+  "sides": 93,
+  "source": "https://www.strasbourg.eu/-/foire-aux-questions-marche-de-noel-2026",
+  "note": "built during the market: every Grande-Île side reads no parking each day through its last day (dates.market), its own rule back at the first build after"
+ },
  "notIn": {
-  "christmasMarket": "From 27 November to 24 December 2026 the Grande-Île is closed to street parking for the Christmas market (strasbourg.eu FAQ); the map shows its usual rule.",
   "freeFirstHalfHour": "From 4 January 2027 the first 30 minutes are free once a day per car (council, 2 November 2026); the new grid is not published yet."
  }
 }

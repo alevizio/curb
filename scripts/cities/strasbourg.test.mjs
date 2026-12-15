@@ -2,7 +2,7 @@
 // and the built data's shape.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { parseTariff, GRIDS, useOf, sideRule, paidRules, deliveryRules, GRANDE_ILE } from './strasbourg.mjs';
+import { parseTariff, GRIDS, useOf, sideRule, paidRules, deliveryRules, GRANDE_ILE, MARKET, marketDates, marketRules } from './strasbourg.mjs';
 import { gridEntry, FLAG } from './france.mjs';
 
 describe('the City\'s words', () => {
@@ -50,5 +50,34 @@ describe('the built data', () => {
     expect(city.holidays['2026-12-26']).toBe('Saint-Étienne');
     expect(city.fine).toBe('€35');
     expect(Object.keys(city.words_fr.zones)).toEqual(['Red zone', 'Orange zone', 'Green zone']);
+  });
+});
+
+describe('the Christmas market and the dates that end it', () => {
+  const seg = JSON.parse(fs.readFileSync(new URL('../../data/strasbourg/segments.json', import.meta.url), 'utf8'));
+  const city = JSON.parse(fs.readFileSync(new URL('../../data/strasbourg/city.json', import.meta.url), 'utf8'));
+  const paris = (iso) => Date.parse(iso + 'T00:00:00+01:00');
+  const marketSides = seg.b.flatMap((b) => b.d.filter(([, , rules]) => rules.some((r) => r[6] === 'market')));
+  it('bans parking on the Grande-Île every day, holidays too, towable, through 24 December, in the City\'s words', () => {
+    expect(marketDates()).toHaveLength(28);
+    expect(marketDates()[0]).toBe(MARKET.from);
+    expect(marketDates().at(-1)).toBe('2026-12-24');
+    expect(marketRules()).toEqual([[-1, 0, 24, 0, 0, FLAG.NOT_SUSPENDED | FLAG.TOW | FLAG.NO_PARKING, 'market']]);
+    if (!marketSides.length) return;   // built after the market
+    expect(seg.dates.market).toEqual(marketDates());
+    expect(marketSides.every(([, , rules]) => rules.length === 1)).toBe(true);
+    expect(city.words_fr.datedAfterpass).toMatch(/^Marché de Noël : stationnement interdit en voirie sur l’ensemble de la Grande-Île, 24 h\/24 et 7 j\/7/);
+  });
+  // A build during the market gives the Grande-Île its dated rule instead of its own; from 25 December this fails until Strasbourg is
+  // rebuilt, so its paid, free and delivery sides come back (strasbourg.md)
+  it('gives the Grande-Île its own rules back from 25 December 2026', () => {
+    const due = Date.now() >= paris('2026-12-25');
+    expect(!due || !marketSides.length, 'rebuild Strasbourg (node scripts/cities/strasbourg.mjs): the Christmas market ended on 24 December').toBe(true);
+  });
+  // The council (2 November 2026): the first 30 minutes free once a day per car from 4 January 2027, the grid not published yet.
+  // From that day this fails until the paid entries carry them (free: 30, the City's new grid in GRIDS: strasbourg.md says how).
+  it('has the 30 free minutes in its data from 4 January 2027', () => {
+    const due = Date.now() >= paris('2027-01-04');
+    expect(!due || Object.values(seg.paid).every((e) => e.free === 30), 'put Strasbourg\'s 30 free minutes and its new grid in the data').toBe(true);
   });
 });

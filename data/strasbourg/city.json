@@ -109,6 +109,7 @@
  "creditUrl": "https://data.strasbourg.eu/explore/dataset/vo_st_stationmnt_vehi/",
  "paidNote": "Pay at the meter or in the EasyPark or Indigo Neo app · the longest stay costs €17 in every zone",
  "paidAfterpass": "Not paying: a forfait post-stationnement (FPS) of €35, €17 if paid within the time on the notice.",
+ "datedAfterpass": "Christmas market: no parking on the street anywhere on the Grande-Île, 24 hours a day, 7 days a week, until Thursday 24 December. A car parked there can be towed.",
  "words": {
   "what": "parking rules",
   "tagline": "the paid, free and delivery curbs",
@@ -133,6 +134,7 @@
   "rule": "À Strasbourg, le stationnement est payant du lundi au samedi, 9 h–19 h, en trois zones : rouge (3 heures au plus), orange (4 heures) et verte (5 heures). Il est gratuit le dimanche et les jours fériés, Vendredi saint et 26 décembre compris. Hors des zones payantes, la plupart des places marquées sont gratuites, et les aires de livraison sont réservées aux livraisons les jours ouvrables, 7 h–19 h.",
   "afterpass": "Aire de livraison : réservée aux livraisons les jours ouvrables, 7 h–19 h ; en dehors, toute voiture peut s’y garer. S’y garer pendant ces heures : amende de 35 € (stationnement gênant) et mise en fourrière possible.",
   "paidAfterpass": "Sans paiement : forfait post-stationnement (FPS) de 35 €, ou 17 € s’il est payé dans le délai indiqué sur l’avis.",
+  "datedAfterpass": "Marché de Noël : stationnement interdit en voirie sur l’ensemble de la Grande-Île, 24 h/24 et 7 j/7, jusqu’au jeudi 24 décembre. Tout véhicule présent pourra être mis en fourrière.",
   "paidNote": "Payez à l’horodateur ou avec l’app EasyPark ou Indigo Neo · la durée maximale coûte 17 € dans toutes les zones",
   "dataNotes": "Les rues viennent des rangées de stationnement de la Ville (data.strasbourg.eu), chacune placée du côté de la rue OpenStreetMap qu’elle longe ; chaque côté montre l’usage de la plus grande partie de sa bordure. Les places réservées (personnes handicapées, deux-roues, autopartage…) et les zones bleues ne sont pas incluses, et une rue que la carte laisse en blanc n’est pas dans les données : elle n’est pas gratuite pour autant.",
   "alerts": "Les alertes et les rappels du calendrier suivent l’heure de Strasbourg. Elles arrivent avant les heures d’une aire de livraison. Les côtés payants et gratuits n’en ont pas.",

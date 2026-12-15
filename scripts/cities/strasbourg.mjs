@@ -60,6 +60,20 @@ export const DELIVERY_HOURS = { days: MON_SAT, from: 7, to: 19 };
 // The Grande-Île (visitor zones 14 and 17, its resident zones 3 and 2): its delivery bays are for deliveries 6 to 11:30 and paid
 // parking 11:30 to 19 (strasbourg.eu, stationnement visiteur), a side paid at some hours and closed at others: left out
 export const GRANDE_ILE = [14, 17];
+// The Christmas market (strasbourg.eu, FAQ marché de Noël 2026): « Du vendredi 27 novembre au jeudi 24 décembre 2026 », parking
+// « Interdit en voirie sur l'ensemble de la Grande-Île 24h/24 et 7j/7 », and « Tout véhicule présent sur la voie publique sans
+// autorisation dans le périmètre de la Grande-Île pourra être mis en fourrière ». The Grande-Île is visitor zones 14 and 17, its
+// residents' zones 3 and 2, the ones the FAQ's measures name. Built on or before its last day, every Grande-Île side the map draws
+// (and those left out for their delivery hours) gets a no parking rule on each of its days instead of its own (flags 1|2|32: every
+// day, holidays too, towable), the dates stored once in segments.json `dates.market`; a build after gives them their own rule back,
+// and a test fails from 25 December until the data is rebuilt (strasbourg.test.mjs).
+export const MARKET = { from: '2026-11-27', to: '2026-12-24' };
+export function marketDates() {
+  const out = [];
+  for (let t = Date.parse(MARKET.from + 'T12:00:00Z'); t <= Date.parse(MARKET.to + 'T12:00:00Z'); t += 864e5) out.push(new Date(t).toISOString().slice(0, 10));
+  return out;
+}
+export const marketRules = () => [[-1, 0, 24, 0, 0, FLAG.NOT_SUSPENDED | FLAG.TOW | FLAG.NO_PARKING, 'market']];
 /** Each row's use (occupation) as CURB reads it: what a car without a permit may do there. */
 export const USE = { payant: 'paid', gratuit: 'free', livraison: 'delivery', 'zone bleue': 'blue' };
 export const useOf = (occupation) => USE[ws(occupation)] || 'other';
@@ -152,17 +166,20 @@ async function main() {
     if (!bySide.has(k)) bySide.set(k, { block: hit.b, len: {}, colours: {}, street: pc.street });
     const s = bySide.get(k);
     s.len[pc.use] = (s.len[pc.use] || 0) + pc.len;
-    const zone = (pc.use === 'paid' || pc.use === 'delivery') && zoneAt([(pc.from[0] + pc.to[0]) / 2, (pc.from[1] + pc.to[1]) / 2]);
+    const zone = zoneAt([(pc.from[0] + pc.to[0]) / 2, (pc.from[1] + pc.to[1]) / 2]), island = !!zone && GRANDE_ILE.includes(zone.id);
     if (zone && pc.use === 'paid') s.colours[zone.colour] = (s.colours[zone.colour] || 0) + pc.len;
-    if (zone && pc.use === 'delivery' && GRANDE_ILE.includes(zone.id)) s.island = (s.island || 0) + pc.len;
+    if (island && pc.use === 'delivery') s.island = (s.island || 0) + pc.len;
+    s.all = (s.all || 0) + pc.len; if (island) s.onIsland = (s.onIsland || 0) + pc.len;
   }
 
-  // 3. each side's rule
+  // 3. each side's rule; during the Christmas market, the Grande-Île's
+  const marketOn = new Date().toISOString().slice(0, 10) <= MARKET.to;
   const sideOut = new Map(), skipped = [];
   for (const [k, s] of bySide) {
     const colour = Object.entries(s.colours).sort((x, y) => y[1] - x[1])[0]?.[0] || null;
     let r = sideRule(s.len, colour);
-    if (r.use === 'delivery' && (s.island || 0) * 2 >= s.len.delivery) r = { skip: 'a Grande-Île delivery bay: deliveries 6 to 11:30, then paid, a side CURB can\'t show yet' };
+    if (r.use === 'delivery' && (s.island || 0) * 2 >= s.len.delivery) r = { skip: 'a Grande-Île delivery bay: deliveries 6 to 11:30, then paid, a side CURB can\'t show yet', parking: true };
+    if (marketOn && (r.use || r.parking) && (s.onIsland || 0) * 2 >= s.all) r = { use: 'market', rules: marketRules() };
     if (r.skip) { skipped.push({ side: k, street: s.block.name, why: r.skip }); continue; }
     sideOut.set(k, { ...r, s });
   }
@@ -171,7 +188,7 @@ async function main() {
   const cross = crossNames(blocks), blockById = new Map(blocks.map((b) => [b.id, b]));
   const byBlock = new Map();
   for (const [k, v] of sideOut) { const [id, lr] = k.split('|'); if (!byBlock.has(id)) byBlock.set(id, []); byBlock.get(id).push([lr, v]); }
-  const out = [], counts = { paid: 0, free: 0, delivery: 0 }, byColour = {};
+  const out = [], counts = { paid: 0, free: 0, delivery: 0, market: 0 }, byColour = {};
   let noName = 0;
   for (const [id, sides] of byBlock) {
     const b = blockById.get(id);
@@ -197,6 +214,7 @@ async function main() {
       license: 'ODbL 1.0: a derived database of OpenStreetMap (© OpenStreetMap contributors, https://www.openstreetmap.org/copyright), the blocks and their lines; the parking rules are the Ville et Eurométropole de Strasbourg\'s (data.strasbourg.eu, Licence Ouverte 2.0)',
       sources: [SOURCES.rows.page, SOURCES.zones.page, 'https://www.openstreetmap.org/copyright'] },
     paid,
+    ...(counts.market ? { dates: { market: marketDates() } } : {}),
     b: out,
   };
   const words = {
@@ -230,6 +248,8 @@ async function main() {
     creditUrl: SOURCES.rows.page,
     paidNote: 'Pay at the meter or in the EasyPark or Indigo Neo app · the longest stay costs €17 in every zone',
     paidAfterpass: 'Not paying: a forfait post-stationnement (FPS) of €35, €17 if paid within the time on the notice.',
+    // the Christmas market's line under a Grande-Île side, in the City's words, while the build gives them its dated rule
+    ...(counts.market ? { datedAfterpass: 'Christmas market: no parking on the street anywhere on the Grande-Île, 24 hours a day, 7 days a week, until Thursday 24 December. A car parked there can be towed.' } : {}),
     words,
     og: { h1: 'Sachez où<br>vous garer à<br>Strasbourg', h1Size: 60, sub: 'Les places payantes, gratuites et de livraison de chaque rue, avec leurs horaires et leurs tarifs.',
       from: 'avec les données de la Ville', no: 'PAYANT', days: 'LUNDI AU SAMEDI', time: '9 <span class="to">–</span> 19 <small>H</small>', tow: '',
@@ -238,6 +258,7 @@ async function main() {
       rule: 'À Strasbourg, le stationnement est payant du lundi au samedi, 9 h–19 h, en trois zones : rouge (3 heures au plus), orange (4 heures) et verte (5 heures). Il est gratuit le dimanche et les jours fériés, Vendredi saint et 26 décembre compris. Hors des zones payantes, la plupart des places marquées sont gratuites, et les aires de livraison sont réservées aux livraisons les jours ouvrables, 7 h–19 h.',
       afterpass: 'Aire de livraison : réservée aux livraisons les jours ouvrables, 7 h–19 h ; en dehors, toute voiture peut s’y garer. S’y garer pendant ces heures : amende de 35 € (stationnement gênant) et mise en fourrière possible.',
       paidAfterpass: 'Sans paiement : forfait post-stationnement (FPS) de 35 €, ou 17 € s’il est payé dans le délai indiqué sur l’avis.',
+      ...(counts.market ? { datedAfterpass: 'Marché de Noël : stationnement interdit en voirie sur l’ensemble de la Grande-Île, 24 h/24 et 7 j/7, jusqu’au jeudi 24 décembre. Tout véhicule présent pourra être mis en fourrière.' } : {}),
       paidNote: 'Payez à l’horodateur ou avec l’app EasyPark ou Indigo Neo · la durée maximale coûte 17 € dans toutes les zones',
       dataNotes: 'Les rues viennent des rangées de stationnement de la Ville (data.strasbourg.eu), chacune placée du côté de la rue OpenStreetMap qu’elle longe ; chaque côté montre l’usage de la plus grande partie de sa bordure. Les places réservées (personnes handicapées, deux-roues, autopartage…) et les zones bleues ne sont pas incluses, et une rue que la carte laisse en blanc n’est pas dans les données : elle n’est pas gratuite pour autant.',
       alerts: 'Les alertes et les rappels du calendrier suivent l’heure de Strasbourg. Elles arrivent avant les heures d’une aire de livraison. Les côtés payants et gratuits n’en ont pas.',
@@ -258,7 +279,9 @@ async function main() {
     out: { blocks: out.length, sides, bothSides: out.filter((x) => x.d.length === 2).length, noStreetName: noName },
     rates: Object.fromEntries(Object.entries(paid).map(([k, v]) => [k, `${Array.isArray(v.rate) ? v.rate.join(' to ') : v.rate} an hour (the first hour, the dearest), ${v.max / 60} h at most`])),
     holidays: { count: Object.keys(holidays).length, alsaceMoselle: ['Vendredi saint', 'Saint-Étienne'] },
-    notIn: { christmasMarket: 'From 27 November to 24 December 2026 the Grande-Île is closed to street parking for the Christmas market (strasbourg.eu FAQ); the map shows its usual rule.',
+    christmasMarket: { dates: `${MARKET.from} to ${MARKET.to}`, sides: counts.market, source: PAGES.market,
+      note: counts.market ? 'built during the market: every Grande-Île side reads no parking each day through its last day (dates.market), its own rule back at the first build after' : 'built after the market: the Grande-Île has its own rules' },
+    notIn: {
       freeFirstHalfHour: 'From 4 January 2027 the first 30 minutes are free once a day per car (council, 2 November 2026); the new grid is not published yet.' },
   };
   fs.mkdirSync(OUT, { recursive: true });

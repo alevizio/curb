@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import { blocksOf } from './barcelona.mjs';
 
 export { blocksOf };
-export const FLAG = { NOT_SUSPENDED: 1, NO_PARKING: 32, PAID: 128 };
+export const FLAG = { NOT_SUSPENDED: 1, TOW: 2, NO_PARKING: 32, PAID: 128 };
 export const UA = 'curb-city-build (+https://curb.guide)';
 export const ws = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 export const r6 = (v) => Math.round(v * 1e6) / 1e6;

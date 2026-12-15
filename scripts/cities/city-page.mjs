@@ -75,7 +75,7 @@ function cityPage(id) {
     [`You're on ${c.name}'s map.`, `Vous êtes sur la carte de ${c.name}.`], [`${c.name} neighborhoods`, `Les quartiers de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Fait avec les données ouvertes de la Ville.']] : []),
     [words.afterpass, F.afterpass], [words.dataNotes, F.dataNotes], [c.paidNote, F.paidNote], [c.paidAfterpass, F.paidAfterpass],
-    [words.alerts, F.alerts], [words.tagline, F.tagline], [c.credit, F.credit], [c.fineNote, F.fineNote],
+    [words.alerts, F.alerts], [words.tagline, F.tagline], [c.credit, F.credit], [c.fineNote, F.fineNote], [c.datedAfterpass, F.datedAfterpass],
     ...Object.entries(F.zones || {}),
     ...(c.paidFacts || []).flatMap((f, i) => f.map((en, j) => [en, ((F.paidFacts || [])[i] || [])[j]]))].filter(([en, f]) => en && f)
   : french ? [[words.rule, c.words_fr.rule], [' Tap where you parked for the rules.', ' Touchez la bordure où vous êtes stationné pour voir les règles.'],
@@ -398,6 +398,8 @@ function freqLabel(weeks){`],
         // theirs (noPermitAfterpass: Camden's Blue Badge, car club and loading bays, and its sides for permit holders at every
         // hour, which have no "outside the hours")
         + (c.paidAfterpass ? "${_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:'
+          // a side whose rules list dates gets the city's line for them (city.json datedAfterpass: Strasbourg's Christmas market)
+          + (c.datedAfterpass ? "active.rows.some(r=>r.dates)?`" + tpl(c.datedAfterpass) + '`:' : '')
           + (c.noPermitAfterpass ? "_kind||!active.rows.some(r=>r.flags&256)?`" + tpl(c.noPermitAfterpass) + '`:' : '') + '`' + tpl(words.afterpass || '') + '`}'
           // a city with a side-switching rule beside another (city.json words.winterAfterpass: Buffalo's alternate parking beside
           // its bus route ban): each side reads its own rule's line, a side with both reads both
