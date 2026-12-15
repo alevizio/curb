@@ -341,6 +341,9 @@ export function sideRule(sections, horaris, rates) {
   if (!h || !HOURS[h.CODI_HORARI]) return { skip: `hours id ${hid} (${h ? h.CODI_HORARI : 'unknown'}) not read` };
   const hours = HOURS[h.CODI_HORARI];
   if (hours.skip) return { skip: `${h.CODI_HORARI}: ${hours.skip}` };
+  // hours of the other kind say nothing sure: the one residents only section with the paid zone's H5 (Torrent d'en Vidalet 45)
+  const res = cat === 'residents';
+  if (res ? !hours.residents : !hours.paid) return { skip: `${h.CODI_HORARI}: ${res ? 'paid hours on a residents only' : 'residents\' hours on a paid'} section` };
   const rules = rulesFor(hours, String(h.INCLUS_FESTIUS) === '1');
   if (cat === 'residents') return { rules, type, hours: h.CODI_HORARI };
   const [rid] = by((s) => s.tram.rate, ofType)[0];

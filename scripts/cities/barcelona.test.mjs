@@ -104,6 +104,8 @@ describe('blocks and sides', () => {
     expect(sideRule([sec('AZL', '13', '56', 14.4), sec('DUM', '26', '58', 14.9)], horaris, rates).type).toBe('AZL');
     expect(sideRule([sec('VM', '13', '56', 22), sec('DUM', '26', '58', 30)], horaris, rates).rate).toBe('MB2');   // 20 m of its own
     expect(sideRule([sec('VR', '76', '52', 30), sec('VM', '13', '56', 10)], horaris, rates)).toEqual({ rules: [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 8, 20, 31, 0, 33]), type: 'VR', hours: 'H5E' });
+    // Torrent d'en Vidalet 45: residents only with the paid zone's hours, never drawn as paid
+    expect(sideRule([sec('VR', '13', '52', 30)], horaris, rates)).toEqual({ skip: 'H5: paid hours on a residents only section' });
   });
 });
 
