@@ -450,7 +450,7 @@ try {
   await linked.waitForFunction(() => document.getElementById('tmrStop'), { timeout: 5000 }).catch(() => {});
   const ts = linked.__posts.slice(t0).map((p) => p.body.spot);
   check('1 hr: one save of kind timer for that side, no sweep in it', ts.length === 1 && ts[0].kind === 'timer' && ts[0].mins === 60 && ts[0].cnn === '7735000' && ts[0].sideKey === 'West' && !ts[0].nextSweepISO && !ts[0].multi, JSON.stringify(ts));
-  check('…it runs: "Ends <time>", the time left, +30 min and Stop', /^Ends \d{1,2}(:\d\d)? (AM|PM)$/.test(await text(linked, '.tmrrun b')) && /^in (1 hr|59 min)$/.test(await text(linked, '#tmrLeft')) && !!(await linked.$('#tmrMore')), await text(linked, '.tmrrun'));
+  check('…it runs: "Ends <time>", the time left, +30 min and Stop', /^Ends ((Mon|Tue|Wed|Thu|Fri|Sat|Sun) )?\d{1,2}(:\d\d)? (AM|PM)$/.test(await text(linked, '.tmrrun b')) && /^in (1 hr|59 min)$/.test(await text(linked, '#tmrLeft')) && !!(await linked.$('#tmrMore')), await text(linked, '.tmrrun'));
   await openPanel(linked);
   check('the panel lists the timer above the curbs, "0 of 5" untouched', /^⏱ Kansas St, West side$/.test(await text(linked, '.ap-tmr .ap-nm')) && (await texts(linked, '.ap-sec span:last-child')).includes('0 of 5'), await text(linked, '#apBody'));
   await tap(linked, '#apTmrStop');
