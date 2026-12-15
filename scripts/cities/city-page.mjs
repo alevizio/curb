@@ -59,6 +59,8 @@ function cityPage(id) {
   const name = c.name, url = 'https://curb.guide/' + id,
     portal = c.portal || (c.sources || []).flatMap((x) => [x.page, x.url]).find(readable) || c.scheduleUrl || '';
   const words = c.words || {};
+  // what the city calls its neighborhoods, in English (words.hood: Brussels's 19 communes), for the menu and the welcome card
+  const hood = words.hood || 'neighborhood';
   // Where the schedule comes from, when it is not the City's open data (city.json words.source: Lodi's "the Borough's
   // parking code"): the page, its descriptions and its manifest say that instead, like the share card (og-city.mjs).
   const source = words.source ? esc(words.source) : '';
@@ -67,11 +69,13 @@ function cityPage(id) {
   // A city that offers French (city.json languages + words_fr): lib/i18n-fr.js translates the page, and the ⓘ menu
   // switches language. The city's own sentences go in as phrases, the way the page composes them.
   // A city in France lists 'fr-FR' (Strasbourg, Rennes, Paris) and gets France's French, the layer's other dialect ("voiture",
-  // "garé", "stationnement payant"), with its own words as Spain's Spanish has (the paid card's zones and notes, the credit).
-  const france = (c.languages || []).includes('fr-FR');
+  // "garé", "stationnement payant"), with its own words as Spain's Spanish has (the paid card's zones and notes, the credit). A city
+  // in Belgium lists 'fr-BE' (Brussels): France's French too, with Belgium's words where its signs differ ("réservé aux riverains",
+  // "redevance forfaitaire") as its own phrases (words_fr.phrases), first, so they win over the ones below.
+  const france = (c.languages || []).some((l) => l === 'fr-FR' || l === 'fr-BE');
   const french = ((c.languages || []).includes('fr') || france) && c.words_fr;
   const F = c.words_fr || {};
-  const frWords = french && france ? [[words.rule, F.rule], [' Tap where you parked for the rules.', ' Touchez la rue où vous êtes garé pour voir ses règles.'],
+  const frWords = french && france ? [...(F.phrases || []), [words.rule, F.rule], [' Tap where you parked for the rules.', ' Touchez la rue où vous êtes garé pour voir ses règles.'],
     [`You're on ${c.name}'s map.`, `Vous êtes sur la carte de ${c.name}.`], [`${c.name} neighborhoods`, `Les quartiers de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Fait avec les données ouvertes de la Ville.']] : []),
     [words.afterpass, F.afterpass], [words.dataNotes, F.dataNotes], [c.paidNote, F.paidNote], [c.paidAfterpass, F.paidAfterpass],
@@ -126,12 +130,15 @@ function cityPage(id) {
   // in the sheet's season words and in a saved alert's rules (lib/city.js, api/_spot.js)
   const seasonDays = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => typeof r[8] === 'string')));
   // A city that offers Dutch (city.json languages 'nl' or 'nl-BE' + words_nl: Amsterdam, Den Haag, Gent), the same way through
-  // lib/i18n-nl.js; a Flemish city's page (nl-BE: Gent) with Belgium's words.
-  const dutch = !french && !spanish && (c.languages || []).some((l) => /^nl\b/.test(l)) && c.words_nl;
+  // lib/i18n-nl.js; a Flemish city's page (nl-BE: Gent) with Belgium's words. A bilingual city offers French and Dutch beside English
+  // (Brussels: ['fr-BE', 'nl-BE', 'en']): both layers load, the page picks one (`threeLangs`, below) and starts only that one.
+  const dutchToo = (c.languages || []).some((l) => /^nl\b/.test(l)) && c.words_nl;
+  const threeLangs = !!(french && dutchToo);
+  const dutch = (!french || threeLangs) && !spanish && dutchToo;
   const flemish = !!dutch && (c.languages || []).includes('nl-BE');
   // the layer's options: Belgium's words, and the city's word for its neighborhoods (Den Haag's "wijk"; else the layer's own)
   const nlOpts = dutch ? JSON.stringify({ ...(flemish ? { be: true } : {}), ...(c.words_nl.hood ? { hood: c.words_nl.hood } : {}) }) : '';
-  const nlWords = dutch ? [[words.rule, c.words_nl.rule], [' Tap where you parked for the rules.', ' Tik waar je geparkeerd staat voor de regels.'],
+  const nlWords = dutch ? [...(c.words_nl.phrases || []), [words.rule, c.words_nl.rule], [' Tap where you parked for the rules.', ' Tik waar je geparkeerd staat voor de regels.'],
     [`You're on ${c.name}'s map.`, `Je bent op de kaart van ${c.name}.`],
     ...(pub ? [[' Built on the City\'s open data.', ' Gemaakt met de open data van de gemeente.']] : []),
     [words.afterpass, c.words_nl.afterpass], [words.dataNotes, c.words_nl.dataNotes], [words.alerts, c.words_nl.alerts],
@@ -213,6 +220,20 @@ function cityPage(id) {
   // The credit line a City asks for (Toronto: its Open Government Licence), in the menu and the welcome card
   const credit = c.credit || '';
 
+  // the menu's heading, the city's name: on a page in three languages, its name in each (words_fr.name, words_nl.name: "Bruxelles",
+  // "Brussel"), the page's own shown by the style below
+  const cityHead = threeLangs && F.name && c.words_nl.name ? [['en', name], ['fr', F.name], ['nl', c.words_nl.name]].map(([l, n]) => `<span lang="${l}" data-no-i18n>${esc(n)}</span>`).join('') : esc(name);
+  // the ⓘ menu's language items: each names its language in that language. A page in three languages lists all three, French, Dutch,
+  // English, its own hidden (the style above, by <html lang>); the started layer names English (#imLang) as before
+  const langItem = (lid, attr, tx) => `        <button class="im-item" id="${lid}" role="menuitem" data-no-i18n${attr}>
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></span>
+          <span class="im-tx">${tx}</span>
+        </button>
+`;
+  const langItems = threeLangs ? langItem('imLangFr', ' data-lang="fr"', '<b>Français</b><small>Voir la carte en français</small>')
+    + langItem('imLangNl', ' data-lang="nl"', '<b>Nederlands</b><small>Bekijk de kaart in het Nederlands</small>')
+    + langItem('imLang', ' data-lang="en"', '<b>English</b><small>See the map in English</small>') : '';
+
   const edits = [
     // ---- head --------------------------------------------------------------------------------------
     ['title + noindex', '<title>SF Street Cleaning Map: When Tickets Actually Land | CURB</title>', pub ? `<title>${esc(seo.title)}</title>`
@@ -242,14 +263,14 @@ function cityPage(id) {
     ['map label', '<main id="map" aria-label="San Francisco parking map">', `<main id="map" aria-label="${esc(name)} parking map">`],
     // SF's group (owner, 2026-11-30, "Cities up, SF grouped"): here the city's own, its rules page and its neighborhood list
     ['SF pages → the city\'s', /<div class="im-sec" role="presentation">San Francisco<\/div>[\s\S]*?<a class="im-item" href="\/tickets" role="menuitem">[\s\S]*?<\/a>/,
-      `<div class="im-sec" role="presentation">${esc(name)}</div>` + (pub ? `
+      `<div class="im-sec" role="presentation">${cityHead}</div>` + (pub ? `
         <a class="im-item" href="/${id}/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
           <span class="im-tx"><b>Rules &amp; holidays</b><small>How ${esc(c.kinds ? 'parking' : seo.term)} works in ${esc(name)}</small></span>
         </a>` : '') + (hoods.length ? `
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-          <span class="im-tx"><b>Neighborhoods</b><small>${sweeps ? 'Street cleaning' : esc(Cap)} by ${esc(name)} neighborhood</small></span>
+          <span class="im-tx"><b>${esc(cap1(hood))}s</b><small>${sweeps ? 'Street cleaning' : esc(Cap)} by ${esc(name)} ${esc(hood)}</small></span>
         </button>` : '')],
     ['menu footer link', '<a href="https://datasf.org" target="_blank" rel="noopener">SF open data</a>', `<a href="${esc(portal)}" target="_blank" rel="noopener">${source ? source.charAt(0).toUpperCase() + source.slice(1) : `${esc(name)} open data`}</a>`],
     ['menu footer', 'Built on SF open data (DataSF). The posted sign is always the final word.',
@@ -267,7 +288,7 @@ function cityPage(id) {
       : `<p>You're on ${esc(name)}'s map, <b>a preview</b>. ${esc(rule)} Tap where you parked for the rules.</p>`],
     // folded (owner, 2026-11-30: the welcome card shouldn't list every neighborhood); the menu's Neighborhoods opens it
     // a public city's street pages (scripts/cities/city-hoods.mjs, /<id>/n) are linked from here too
-    ['neighborhoods', /<!-- hoods:start[\s\S]*?<!-- hoods:end -->/, (hoods.length ? `<details class="whoods"><summary>${esc(name)} neighborhoods</summary><ul>`
+    ['neighborhoods', /<!-- hoods:start[\s\S]*?<!-- hoods:end -->/, (hoods.length ? `<details class="whoods"><summary>${esc(name)} ${esc(hood)}s</summary><ul>`
       + hoods.map((h) => `<li><a href="/${id}?bbox=${h.bbox}" data-bbox="${h.bbox}">${esc(h.name)}</a></li>`).join('') + '</ul></details>' : '')
       + (pub ? `<a class="whoodlink" href="/${id}/n">${esc(name)}, street by street →</a>` : '')],
     ['neighborhood links frame the map', "  if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);\n})();\n", `  if(!EMBED&&!onboarded())setTimeout(()=>{try{localStorage.setItem('curbOnboarded','1');}catch(_){}},0);
@@ -286,18 +307,22 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
     ['load the city', '<script src="/lib/sweep-core.js?v=9"></script>',
       `<script src="/lib/sweep-core.js?v=9"></script>\n<script>window.CURB_CITY=${js(id)};</script>\n<script src="/lib/city-configs.js?v=${CONFIGS_V}"></script>\n<script src="/lib/city.js?v=${CITY_V}"></script>`
       + (winter ? `\n<script src="/lib/winter-ui.js?v=${WINTER_V}"></script>` : '')
-      + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')}${france ? ",'fr-FR'" : ''});</script>` : '')
+      // a page in French, Dutch and English (Brussels): the stored choice (localStorage curbLang), else the browser's first language
+      // when it is Dutch or English, else French; each layer's own pick agrees, so only the page's language's layer is started
+      + (threeLangs ? `\n<script>window.CURB_LANG=(function(){var v='';try{v=localStorage.getItem('curbLang')||'';}catch(_){}if(v==='fr'||v==='nl'||v==='en')return v;var n=String(navigator.language||'');return /^nl\\b/i.test(n)?'nl':/^en\\b/i.test(n)?'en':'fr';})();`
+        + `document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang]');if(!b)return;try{localStorage.setItem('curbLang',b.getAttribute('data-lang'));}catch(_){}location.reload();});</script>`
+        + `\n<style>html[lang="fr"] #imLangFr,html[lang^="nl"] #imLangNl,html[lang^="en"] #imLang,.im-sec>[lang]{display:none}`
+        + `html[lang^="en"] .im-sec>[lang="en"],html[lang="fr"] .im-sec>[lang="fr"],html[lang^="nl"] .im-sec>[lang="nl"]{display:inline}</style>` : '')
+      + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&${threeLangs ? "CURB_LANG==='fr'&&" : ''}CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')}${france ? ",'fr-FR'" : ''});</script>` : '')
       + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')}${spain ? ",'es-ES'" : ''});</script>` : '')
       + (british ? `\n<script src="/lib/i18n-gb.js?v=${GB_V}"></script>\n<script>window.CURB_GB&&CURB_GB.startI18n([]);</script>` : '')
       + (swedish ? `\n<script src="/lib/i18n-sv.js?v=${SV_V}"></script>\n<script>window.CURB_SV&&CURB_SV.startI18n(${JSON.stringify(svWords).replace(/</g, '\\u003c')});</script>` : '')
-      + (dutch ? `\n<script src="/lib/i18n-nl.js?v=${NL_V}"></script>\n<script>window.CURB_NL&&CURB_NL.startI18n(${JSON.stringify(nlWords).replace(/</g, '\\u003c')},${nlOpts});</script>` : '')
+      + (dutch ? `\n<script src="/lib/i18n-nl.js?v=${NL_V}"></script>\n<script>window.CURB_NL&&${threeLangs ? "CURB_LANG==='nl'&&" : ''}CURB_NL.startI18n(${JSON.stringify(nlWords).replace(/</g, '\\u003c')},${nlOpts});</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
-    ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french || spanish || swedish || dutch ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
-          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></span>
-          <span class="im-tx">${french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>' : dutch ? '<b>Nederlands</b><small>Bekijk de kaart in het Nederlands</small>' : '<b>Español</b><small>Ver el mapa en español</small>'}</span>
-        </button>
-` : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
+    ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (threeLangs ? langItems
+      : french || spanish || swedish || dutch ? langItem('imLang', '', french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>'
+        : dutch ? '<b>Nederlands</b><small>Bekijk de kaart in het Nederlands</small>' : '<b>Español</b><small>Ver el mapa en español</small>') : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
     ['retry it like the time core', "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');}",
       "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');\nif(window.nextSweep&&!window.CITY_CONFIGS)again('script[src^=\"/lib/city-configs.js\"]');\nif(window.nextSweep&&!window.PLACE)again('script[src^=\"/lib/city.js\"]');}"],
     ['fail without it', 'if(!window.L||!window.nextSweep){', 'if(!window.L||!window.nextSweep||!window.PLACE){'],
@@ -565,6 +590,13 @@ if(CAN_HOVER){
   // gets room above an accented capital ("JUSQU’À", "MÅN"), whose mark rose into the kicker over it at Anton's line height. English
   // pages carry no such rule, so they stay as they were (owner, 2026-12-15).
   if (french || spanish || swedish || dutch) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
+  // a longest stay of hours and a half on the paid card (Brussels's grey zone, 4 h 30): "4½ hours max", not "270 min max"
+  if (Object.values(data.paid || {}).some((p) => p.max > 60 && p.max % 60 === 30)) edits.push(['the longest stay in hours and a half', "(p.max%60?p.max+' min':",
+    "(p.max>60&&p.max%60===30?Math.floor(p.max/60)+'½ hours':p.max%60?p.max+' min':"]);
+  // a page in three languages (Brussels): a watch, its test push, the parking timer and "I moved my car" carry the language the page
+  // shows, French or Dutch (lib/notify-core.js words its pushes in it); English carries none, as on every page
+  if (threeLangs) edits.push(['three languages: the page\'s language in what it saves', "['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{}",
+    "(window.CURB_LANG==='fr'||window.CURB_LANG==='nl')?{lang:window.CURB_LANG}:{}", 4]);
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines

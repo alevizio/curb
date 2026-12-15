@@ -215,7 +215,7 @@ try {
       const p0 = o.side.rows[0].kindRules.find((k) => k.paid).paid;
       return { price: el('.pcard .pprice'), hours: el('.pcard .phours'), zone: el('.pcard .pzone'), facts: el('.facts'), want: p0 }; }, priced);
     // (a city whose data leaves the longest stay or the zone out, Camden: the card says the rate alone)
-    const stay = v && v.want.max > 0 ? ` · ${v.want.max % 60 ? v.want.max + ' min' : v.want.max / 60 + (v.want.max === 60 ? ' hour' : ' hours')} max` : '';
+    const stay = v && v.want.max > 0 ? ` · ${v.want.max > 60 && v.want.max % 60 === 30 ? Math.floor(v.want.max / 60) + '½ hours' : v.want.max % 60 ? v.want.max + ' min' : v.want.max / 60 + (v.want.max === 60 ? ' hour' : ' hours')} max` : '';
     check(!!v && v.price === `${Array.isArray(v.want.rate) ? v.want.rate.join(' to ') : v.want.rate} an hour${stay}`
       && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Daily|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b.*, \d/.test(v.hours) && v.zone === (v.want.zone || '')
       && !/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) to (Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(v.facts),
@@ -296,9 +296,10 @@ try {
     await f.close();
   }
 
-  // a city in France (city.json languages 'fr-FR': Strasbourg, Rennes, Paris): the ⓘ menu switches language, and in French the page
-  // reads France's French ("Stationnement payant", "voiture", "9 h–19 h", "€/h"), never Québec's ("auto", "stationné", "bordure")
-  if (langs.includes('fr-FR')) {
+  // a city in France (city.json languages 'fr-FR': Strasbourg, Rennes, Paris; Belgium's 'fr-BE', Brussels, reads it too): the ⓘ menu
+  // switches language, and in French the page reads France's French ("Stationnement payant", "voiture", "9 h–19 h", "€/h"), never
+  // Québec's ("auto", "stationné", "bordure")
+  if (langs.includes('fr-FR') || langs.includes('fr-BE')) {
     const f = await b.newPage();
     await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     f.on('pageerror', (e) => errors.push('fr-FR: ' + e.message));
@@ -528,6 +529,31 @@ try {
       `in Dutch: a temporary parking ban on the street shows on its card, with its details and source (${sheets[0].tow.slice(0, 80)})`);
     check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `in Dutch: the weather in Celsius (${weather.length} reads)`);
     await f.close();
+  }
+
+  // a city in French, Dutch and English (Brussels: city.json languages ['fr-BE', 'nl-BE', 'en']): the browser's first language picks the
+  // page's (Dutch for nl-BE, English for en-US, else French), the menu offers the other two, and a save (here the parking timer's,
+  // its send stubbed) carries the page's language, so its pushes are worded in it
+  if (langs.some((l) => /^fr\b/.test(l)) && langs.some((l) => /^nl\b/.test(l))) {
+    for (const [nav, want] of [['nl-BE', 'nl'], ['en-US', 'en'], ['de-DE', 'fr']]) {
+      const f = await b.newPage();
+      await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      f.on('pageerror', (e) => errors.push(`${want}: ${e.message}`));
+      await f.evaluateOnNewDocument((n) => { Object.defineProperty(navigator, 'language', { get: () => n }); try { localStorage.removeItem('curbLang'); localStorage.setItem('curbOnboarded', '1'); } catch (_) {} }, nav);   // no choice kept from the checks above
+      await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+      await f.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined' && segCache.length > 0, { timeout: 30000, polling: 250 }).catch(() => {});
+      const v = await f.evaluate(async () => {
+        const shown = ['imLangFr', 'imLangNl', 'imLang'].filter((id) => { const e = document.getElementById(id); return e && getComputedStyle(e).display !== 'none'; });
+        let spot = null; window.timerSend = async (x) => { spot = x; return 'ok'; };
+        const o = segCache.find((x) => x.side.kind === 'paid') || segCache[0];
+        if (o) await setTimer({ ...o.side, cnn: o.group.cnn, corridor: o.group.corridor, limits: o.group.limits }, Date.now() + 36e5, { mins: 60 });
+        return { lang: window.CURB_LANG, html: document.documentElement.lang, shown, saved: spot ? spot.lang || '' : null };
+      });
+      const items = { fr: ['imLangNl', 'imLang'], nl: ['imLangFr', 'imLang'], en: ['imLangFr', 'imLangNl'] }[want];
+      check(v.lang === want && v.html.startsWith(want) && JSON.stringify(v.shown) === JSON.stringify(items) && v.saved === (want === 'en' ? '' : want),
+        `three languages: a ${nav} browser reads ${want}, the menu offers the other two, a save carries ${JSON.stringify(v.saved)} (${v.html}, ${v.shown.join(' ')})`);
+      await f.close();
+    }
   }
 
   // a city with a winter rule (city.json winter: Madison): as the City's switch says today, then on an enforced night (a weekly
