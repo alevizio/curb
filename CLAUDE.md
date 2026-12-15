@@ -493,9 +493,23 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   Another pattern is one more kind in lib/city.js `cycleOf`: its `switches` ({ iso, park }: each date a period begins, at its own
   hours, and the side it allows; 'odd' or 'even', or a label of its own where that differs by block, never null: `weekOf` gates the
   plate and the push) and `next(iso)` (the switch that ends it); its words go in a branch beside `DAILY` in lib/winter-ui.js and in
-  lib/notify-core.js `weekCtx`, and a side's rule names the switches its closings begin on, as now. Buffalo's half weeks are the next
-  one: sides switch Monday 6 PM and Thursday 6 PM, and which side closes Monday to Thursday differs by block (from its tickets), so
-  each side's list, not the city, says which.
+  lib/notify-core.js `weekCtx`, and a side's rule names the switches its closings begin on, as now.
+  Buffalo (alternate parking, owner pick 2026-12-14 "the half-week view"; its bus route night ban is unchanged beside it) is the
+  third kind, 'half': city.json `winter.semiweekly` = { at: 18, alert: 17, days: [1, 4] } beside winter.from/to: a period from 6 PM
+  on each Monday and Thursday to the next of them, no changeover; which side closes from Monday differs by block (read from the
+  City's tickets, scripts/cities/buffalo-alternate.mjs), so a period's `park` is its label ("mon-thu", "thu-mon") and a side's rule,
+  [-1, 18, 24, 0, 0, 5, "mon"] or "thu" (no tow flag), names the Mondays or the Thursdays its closings begin on (segments.json
+  `dates`). The page (the weekly branch, `HALF`): the plate "BUFFALO · ALTERNATE PARKING" / "Sides switch Mon and Thu at 6 PM" /
+  "Next switch: Thu 6 PM"; the closed side red "No parking until Thu 6 PM", the open one green "Park until Thu 6 PM", never amber;
+  the legend keeps the page's words (the bus route sides share it); city.json words.winterAfterpass ("Side read from the City's
+  tickets. The sign on your block wins.") is the line under an alternate side's facts, words.afterpass the bus route side's
+  (city-page.mjs). A side with both rules (Berkshire Ave: scripts/cities/buffalo.mjs puts the alternate rules on the bus blocks they
+  run along): the map ranks each rule and keeps the stricter color; the sheet keeps the page's own verdict and line (the night
+  ban's) while the side is open and the ban comes first, with the alternate line under them, else the alternate verdict with both
+  lines. The push (`weeklyPlan`): one at 5 PM the Monday or Thursday a watched side closes, "Switch sides by 6 PM tonight" /
+  "Lafayette Ave, north side: no parking from 6 PM tonight to Thu Dec 17, 6 PM."; a bus route watch keeps its 9 PM push. The switch
+  (data/buffalo/winter.json) is on. Checks: the same tests, scripts/check-city.mjs (a Tuesday, the Thursday 6 PM switch, a side with
+  both rules). See docs/multi-city/buffalo.md.
   Montréal's snow loading (Info-Neige, owner pick 2026-12-10 "Preview map + alerts"; CC BY 4.0, credit "Ville de Montréal") is a
   PREVIEW at /montreal?neige=1 (localStorage curbNeige; ?neige=0 forgets it): montreal.html carries a dormant loader and two
   hooks (city-page.mjs, when data/<id>/snow.json exists) that do nothing without lib/snow-core.js + lib/snow-ui.js. Geometry:

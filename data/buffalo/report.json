@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T01:13:15.712Z",
+ "generated": "2026-12-15T03:06:54.909Z",
  "layer": {
   "features": 2824,
   "notes": {
@@ -905,33 +905,33 @@
    "publishedWithOddSide": 1831
   },
   "crossStreets": {
-   "two": 1616,
-   "one": 291,
+   "two": 2405,
+   "one": 347,
    "none": 28
   },
   "neighborhoods": {
-   "blocksWithOne": 1897,
+   "blocksWithOne": 2742,
    "names": 35
   }
  },
  "busiestSquareKm": [
   [
-   "4289,-5914",
-   118
+   "4292,-5914",
+   138
+  ],
+  [
+   "4295,-5915",
+   122
   ],
   [
    "4290,-5913",
-   116
-  ],
-  [
-   "4290,-5912",
-   100
+   120
   ]
  ],
  "output": {
-  "blocks": 1935,
+  "blocks": 2780,
   "blockSides": 3719,
-  "bytes": 496514,
-  "gzipBytes": 71301
+  "bytes": 725875,
+  "gzipBytes": 113651
  }
 }

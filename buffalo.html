@@ -1085,6 +1085,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
     <button class="dchip" data-day="6">Sat</button>
     <button class="dchip" data-day="0">Sun</button>
   </div>
+  <div class="wplate" id="wPlate" hidden></div>
 </div>
 
 <!-- layers control: everything map-related lives in one corner, Google-Maps style -->
@@ -1151,7 +1152,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   <button class="btn-go" id="welcomeGo">Show me the map</button>
   <a class="wabout" href="/buffalo/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Buffalo neighborhoods</summary><ul><li><a href="/buffalo?bbox=-78.8772,42.8935,-78.8702,42.9022" data-bbox="-78.8772,42.8935,-78.8702,42.9022">Allentown</a></li><li><a href="/buffalo?bbox=-78.9055,42.9286,-78.8970,42.9440" data-bbox="-78.9055,42.9286,-78.8970,42.9440">Black Rock</a></li><li><a href="/buffalo?bbox=-78.8540,42.8775,-78.8282,42.9037" data-bbox="-78.8540,42.8775,-78.8282,42.9037">Broadway Fillmore</a></li><li><a href="/buffalo?bbox=-78.8820,42.8760,-78.8683,42.8929" data-bbox="-78.8820,42.8760,-78.8683,42.8929">Central</a></li><li><a href="/buffalo?bbox=-78.8440,42.9401,-78.8267,42.9585" data-bbox="-78.8440,42.9401,-78.8267,42.9585">Central Park</a></li><li><a href="/buffalo?bbox=-78.8435,42.9145,-78.8207,42.9298" data-bbox="-78.8435,42.9145,-78.8207,42.9298">Delavan Grider</a></li><li><a href="/buffalo?bbox=-78.8697,42.8701,-78.8473,42.8804" data-bbox="-78.8697,42.8701,-78.8473,42.8804">Ellicott</a></li><li><a href="/buffalo?bbox=-78.8876,42.9153,-78.8573,42.9319" data-bbox="-78.8876,42.9153,-78.8573,42.9319">Elmwood Bidwell</a></li><li><a href="/buffalo?bbox=-78.8845,42.9023,-78.8665,42.9155" data-bbox="-78.8845,42.9023,-78.8665,42.9155">Elmwood Bryant</a></li><li><a href="/buffalo?bbox=-78.8515,42.9265,-78.8235,42.9402" data-bbox="-78.8515,42.9265,-78.8235,42.9402">Fillmore-Leroy</a></li><li><a href="/buffalo?bbox=-78.8720,42.8648,-78.8456,42.8727" data-bbox="-78.8720,42.8648,-78.8456,42.8727">First Ward</a></li><li><a href="/buffalo?bbox=-78.8709,42.8946,-78.8481,42.9039" data-bbox="-78.8709,42.8946,-78.8481,42.9039">Fruit Belt</a></li><li><a href="/buffalo?bbox=-78.8280,42.8955,-78.8115,42.9226" data-bbox="-78.8280,42.8955,-78.8115,42.9226">Genesee-Moselle</a></li><li><a href="/buffalo?bbox=-78.8968,42.9358,-78.8782,42.9440" data-bbox="-78.8968,42.9358,-78.8782,42.9440">Grant-Amherst</a></li><li><a href="/buffalo?bbox=-78.8540,42.9147,-78.8437,42.9269" data-bbox="-78.8540,42.9147,-78.8437,42.9269">Hamlin Park</a></li><li><a href="/buffalo?bbox=-78.8427,42.8372,-78.8237,42.8628" data-bbox="-78.8427,42.8372,-78.8237,42.8628">Hopkins-Tifft</a></li><li><a href="/buffalo?bbox=-78.8200,42.8717,-78.8001,42.8770" data-bbox="-78.8200,42.8717,-78.8001,42.8770">Kaisertown</a></li><li><a href="/buffalo?bbox=-78.8171,42.9226,-78.7990,42.9325" data-bbox="-78.8171,42.9226,-78.7990,42.9325">Kenfield</a></li><li><a href="/buffalo?bbox=-78.8240,42.9331,-78.7990,42.9489" data-bbox="-78.8240,42.9331,-78.7990,42.9489">Kensington-Bailey</a></li><li><a href="/buffalo?bbox=-78.8221,42.8796,-78.7998,42.8987" data-bbox="-78.8221,42.8796,-78.7998,42.8987">Lovejoy</a></li><li><a href="/buffalo?bbox=-78.8892,42.8877,-78.8792,42.8966" data-bbox="-78.8892,42.8877,-78.8792,42.8966">Lower West Side</a></li><li><a href="/buffalo?bbox=-78.8675,42.9037,-78.8452,42.9222" data-bbox="-78.8675,42.9037,-78.8452,42.9222">Masten Park</a></li><li><a href="/buffalo?bbox=-78.8432,42.9035,-78.8264,42.9146" data-bbox="-78.8432,42.9035,-78.8264,42.9146">MLK Park</a></li><li><a href="/buffalo?bbox=-78.8783,42.9451,-78.8447,42.9587" data-bbox="-78.8783,42.9451,-78.8447,42.9587">North Park</a></li><li><a href="/buffalo?bbox=-78.8786,42.9295,-78.8393,42.9424" data-bbox="-78.8786,42.9295,-78.8393,42.9424">Parkside</a></li><li><a href="/buffalo?bbox=-78.8676,42.8796,-78.8539,42.8948" data-bbox="-78.8676,42.8796,-78.8539,42.8948">Pratt-Willert</a></li><li><a href="/buffalo?bbox=-78.9119,42.9469,-78.8932,42.9625" data-bbox="-78.9119,42.9469,-78.8932,42.9625">Riverside</a></li><li><a href="/buffalo?bbox=-78.8137,42.9056,-78.7994,42.9228" data-bbox="-78.8137,42.9056,-78.7994,42.9228">Schiller Park</a></li><li><a href="/buffalo?bbox=-78.8454,42.8633,-78.8214,42.8782" data-bbox="-78.8454,42.8633,-78.8214,42.8782">Seneca Babcock</a></li><li><a href="/buffalo?bbox=-78.8257,42.8479,-78.8010,42.8636" data-bbox="-78.8257,42.8479,-78.8010,42.8636">Seneca-Cazenovia</a></li><li><a href="/buffalo?bbox=-78.8239,42.8329,-78.8061,42.8557" data-bbox="-78.8239,42.8329,-78.8061,42.8557">South Park</a></li><li><a href="/buffalo?bbox=-78.8341,42.9406,-78.8136,42.9583" data-bbox="-78.8341,42.9406,-78.8136,42.9583">University Heights</a></li><li><a href="/buffalo?bbox=-78.8995,42.9131,-78.8884,42.9365" data-bbox="-78.8995,42.9131,-78.8884,42.9365">Upper West Side</a></li><li><a href="/buffalo?bbox=-78.8949,42.9451,-78.8783,42.9586" data-bbox="-78.8949,42.9451,-78.8783,42.9586">West Hertel</a></li><li><a href="/buffalo?bbox=-78.9003,42.8996,-78.8822,42.9139" data-bbox="-78.9003,42.8996,-78.8822,42.9139">West Side</a></li></ul></details><a class="whoodlink" href="/buffalo/n">Buffalo, street by street →</a>
+  <details class="whoods"><summary>Buffalo neighborhoods</summary><ul><li><a href="/buffalo?bbox=-78.8826,42.8937,-78.8713,42.9023" data-bbox="-78.8826,42.8937,-78.8713,42.9023">Allentown</a></li><li><a href="/buffalo?bbox=-78.9055,42.9286,-78.8970,42.9443" data-bbox="-78.9055,42.9286,-78.8970,42.9443">Black Rock</a></li><li><a href="/buffalo?bbox=-78.8540,42.8775,-78.8272,42.9037" data-bbox="-78.8540,42.8775,-78.8272,42.9037">Broadway Fillmore</a></li><li><a href="/buffalo?bbox=-78.8820,42.8760,-78.8683,42.8929" data-bbox="-78.8820,42.8760,-78.8683,42.8929">Central</a></li><li><a href="/buffalo?bbox=-78.8438,42.9401,-78.8281,42.9584" data-bbox="-78.8438,42.9401,-78.8281,42.9584">Central Park</a></li><li><a href="/buffalo?bbox=-78.8434,42.9145,-78.8215,42.9295" data-bbox="-78.8434,42.9145,-78.8215,42.9295">Delavan Grider</a></li><li><a href="/buffalo?bbox=-78.8697,42.8701,-78.8473,42.8804" data-bbox="-78.8697,42.8701,-78.8473,42.8804">Ellicott</a></li><li><a href="/buffalo?bbox=-78.8873,42.9154,-78.8574,42.9318" data-bbox="-78.8873,42.9154,-78.8574,42.9318">Elmwood Bidwell</a></li><li><a href="/buffalo?bbox=-78.8867,42.9026,-78.8665,42.9155" data-bbox="-78.8867,42.9026,-78.8665,42.9155">Elmwood Bryant</a></li><li><a href="/buffalo?bbox=-78.8515,42.9266,-78.8243,42.9401" data-bbox="-78.8515,42.9266,-78.8243,42.9401">Fillmore-Leroy</a></li><li><a href="/buffalo?bbox=-78.8720,42.8648,-78.8456,42.8727" data-bbox="-78.8720,42.8648,-78.8456,42.8727">First Ward</a></li><li><a href="/buffalo?bbox=-78.8709,42.8946,-78.8481,42.9039" data-bbox="-78.8709,42.8946,-78.8481,42.9039">Fruit Belt</a></li><li><a href="/buffalo?bbox=-78.8273,42.8956,-78.8095,42.9226" data-bbox="-78.8273,42.8956,-78.8095,42.9226">Genesee-Moselle</a></li><li><a href="/buffalo?bbox=-78.8968,42.9358,-78.8782,42.9440" data-bbox="-78.8968,42.9358,-78.8782,42.9440">Grant-Amherst</a></li><li><a href="/buffalo?bbox=-78.8540,42.9147,-78.8437,42.9269" data-bbox="-78.8540,42.9147,-78.8437,42.9269">Hamlin Park</a></li><li><a href="/buffalo?bbox=-78.8413,42.8275,-78.8237,42.8620" data-bbox="-78.8413,42.8275,-78.8237,42.8620">Hopkins-Tifft</a></li><li><a href="/buffalo?bbox=-78.8197,42.8659,-78.8009,42.8766" data-bbox="-78.8197,42.8659,-78.8009,42.8766">Kaisertown</a></li><li><a href="/buffalo?bbox=-78.8184,42.9226,-78.7990,42.9324" data-bbox="-78.8184,42.9226,-78.7990,42.9324">Kenfield</a></li><li><a href="/buffalo?bbox=-78.8229,42.9309,-78.7990,42.9489" data-bbox="-78.8229,42.9309,-78.7990,42.9489">Kensington-Bailey</a></li><li><a href="/buffalo?bbox=-78.8236,42.8796,-78.7998,42.8987" data-bbox="-78.8236,42.8796,-78.7998,42.8987">Lovejoy</a></li><li><a href="/buffalo?bbox=-78.8892,42.8877,-78.8792,42.8966" data-bbox="-78.8892,42.8877,-78.8792,42.8966">Lower West Side</a></li><li><a href="/buffalo?bbox=-78.8675,42.9037,-78.8438,42.9222" data-bbox="-78.8675,42.9037,-78.8438,42.9222">Masten Park</a></li><li><a href="/buffalo?bbox=-78.8431,42.9036,-78.8265,42.9146" data-bbox="-78.8431,42.9036,-78.8265,42.9146">MLK Park</a></li><li><a href="/buffalo?bbox=-78.8783,42.9446,-78.8445,42.9587" data-bbox="-78.8783,42.9446,-78.8445,42.9587">North Park</a></li><li><a href="/buffalo?bbox=-78.8786,42.9295,-78.8393,42.9433" data-bbox="-78.8786,42.9295,-78.8393,42.9433">Parkside</a></li><li><a href="/buffalo?bbox=-78.8676,42.8796,-78.8539,42.8948" data-bbox="-78.8676,42.8796,-78.8539,42.8948">Pratt-Willert</a></li><li><a href="/buffalo?bbox=-78.9103,42.9469,-78.8947,42.9631" data-bbox="-78.9103,42.9469,-78.8947,42.9631">Riverside</a></li><li><a href="/buffalo?bbox=-78.8137,42.9058,-78.7996,42.9228" data-bbox="-78.8137,42.9058,-78.7996,42.9228">Schiller Park</a></li><li><a href="/buffalo?bbox=-78.8454,42.8633,-78.8214,42.8782" data-bbox="-78.8454,42.8633,-78.8214,42.8782">Seneca Babcock</a></li><li><a href="/buffalo?bbox=-78.8256,42.8482,-78.8010,42.8634" data-bbox="-78.8256,42.8482,-78.8010,42.8634">Seneca-Cazenovia</a></li><li><a href="/buffalo?bbox=-78.8239,42.8329,-78.8020,42.8557" data-bbox="-78.8239,42.8329,-78.8020,42.8557">South Park</a></li><li><a href="/buffalo?bbox=-78.8340,42.9409,-78.8136,42.9582" data-bbox="-78.8340,42.9409,-78.8136,42.9582">University Heights</a></li><li><a href="/buffalo?bbox=-78.8994,42.9132,-78.8883,42.9365" data-bbox="-78.8994,42.9132,-78.8883,42.9365">Upper West Side</a></li><li><a href="/buffalo?bbox=-78.8946,42.9449,-78.8784,42.9586" data-bbox="-78.8946,42.9449,-78.8784,42.9586">West Hertel</a></li><li><a href="/buffalo?bbox=-78.9003,42.8997,-78.8822,42.9138" data-bbox="-78.9003,42.8997,-78.8822,42.9138">West Side</a></li></ul></details><a class="whoodlink" href="/buffalo/n">Buffalo, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://data.buffalony.gov/" target="_blank" rel="noopener">Data from Open Data Buffalo; cross streets from the U.S. Census Bureau (TIGER/Line 2026)</a>. The posted sign always wins.</p>
 </div>
 
@@ -1212,8 +1213,9 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=8"></script>
 <script>window.CURB_CITY="buffalo";</script>
-<script src="/lib/city-configs.js?v=e7346eee"></script>
-<script src="/lib/city.js?v=e6ac6208"></script>
+<script src="/lib/city-configs.js?v=317eeac7"></script>
+<script src="/lib/city.js?v=848b4f69"></script>
+<script src="/lib/winter-ui.js?v=9a5388e1"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -1761,6 +1763,7 @@ function overviewStyle(b,ow){
   let rules=b.rules;
   // the day chip: weekday rows of that day, plus a holiday schedule whose next sweep falls on it this week (sweepsOnDay)
   if(dayFilter!=null){rules=rules.filter(r=>sweepsOnDay(r,dayFilter));if(!rules.length)return null;}
+  if(window.WINTER){const w=WINTER.ovStyle(rules,ow);if(w!==undefined)return w;}
   let rank=0,color=getCSS('--gray');
   rules.forEach(r=>{const st=r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:statusFor(nextSweep(r));if(st.rank>rank){rank=st.rank;color=st.color;}});
   const cls=rank>=5?'red':rank>=4?'amber':rank>=2?'green':'gray';
@@ -2009,7 +2012,7 @@ const sideKeyOf=r=>r.blockside||r.cnnrightleft||'C';
 function sideNext(rows){
   const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};
   let best=null,bestRow=rows.find(r=>!isHolidayRow(r))||rows[0],rank=0,color=getCSS('--gray');
-  rows.forEach(r=>{const ns=nextSweep(r);const st=statusFor(ns); if(st.rank>rank||(st.rank===rank&&ns&&best&&+ns.start<+best.start)){rank=st.rank;color=st.color;best=ns;bestRow=r}});
+  rows.forEach(r=>{const ns=nextSweep(r);const st=window.WINTER?WINTER.statusFor(r,ns):statusFor(ns); if(st.rank>rank||(st.rank===rank&&ns&&best&&+ns.start<+best.start)){rank=st.rank;color=st.color;best=ns;bestRow=r}});
   return {best,bestRow,rank,color};
 }
 // which way each curb side sits off the block's centerline (offsetLine's sign): DataSF's right / left, a lone side on it
@@ -2046,7 +2049,7 @@ function drawSegments(rows){
       const {best,bestRow,rank,color,kind}=sideNext(s.rows);
       const ll=offsetLine(center, off, signs[s.key]);
       const side={key:s.key, blockside:s.blockside, rows:s.rows, row:bestRow, ns:best, color, kind, latlngs:ll, mid:ll[Math.floor(ll.length/2)]};
-      const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);
+      const tipCls=()=>kind?KIND[kind].cls:(window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns);
       group.sides.push(side);
       segCacheAll.push({group, side});  // routes layer reads this — color toggles never starve it
       // status filter (legend): a visibility lens for the CURB LINES only —
@@ -2054,7 +2057,7 @@ function drawSegments(rows){
       const cls=rank>=5?'red':rank>=4?'amber':rank>=2?'green':'gray';
       if(cls!=='gray'&&!statusOn[cls])return;
       const click=()=>openSheet(group, s.key);
-      const vis=L.polyline(ll,{color,weight:5,opacity:.95,lineCap:'round'}).on('click',click).addTo(segLayer);
+      const vis=L.polyline(ll,{color,weight:5,opacity:.95,lineCap:'round',...(window.WINTER&&WINTER.lineStyle(s.rows,rank))}).on('click',click).addTo(segLayer);
       const hit=L.polyline(ll,{color:'#000',opacity:0,weight:16}).on('click',click).addTo(segLayer);
       if(CAN_HOVER){
         hit.bindTooltip(()=>previewHtml(group,side),
@@ -2125,6 +2128,7 @@ function verdictClass(ns){
   return hrs<3?'now':hrs<24?'soon':'ok';
 }
 function previewHtml(group, side){
+  if(window.WINTER){const w=WINTER.tip(group,side);if(w)return w;}
   if(side.kind)return `<div class="tip-head">${KIND[side.kind].v}</div>
     <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
     <div class="tip-side">${side.blockside||'Curbside'}</div>`;
@@ -2212,13 +2216,15 @@ async function shareOut(text,url,copied,event){
 function openSheet(group, activeKey){
   const active=group.sides.find(s=>s.key===activeKey)||group.sides[0];
   const ns=active.ns, now=new Date();
-  const {armNs,armRow,sweepingNow}=armFor(active,now);
+  const {armNs,armRow,sweepingNow}=(window.WINTER&&WINTER.arm(active,now))||armFor(active,now);
+  const WS=window.WINTER?WINTER.sheet(group,active):null;
   sheetArmNote=sweepingNow&&armNs?`, next sweep ${sweepWords(armNs,now).day}`:'';
   let vClass=verdictClass(ns),kicker='Park until',head='';
   const _ban=isBanRow(active.row);  // the next restriction is a no parking rule, not a sweep (flag 32)
   if(!ns){kicker='Schedule';head='Posted sign';}
   else if(now>=ns.start&&now<ns.end){if(_ban){kicker='No parking';head='Until '+fmtHour(ns.toH);}else{kicker='Restricted';head='Sweeping now';}}
   else{head=sweepWords(ns,now).head;}  // "Tue 9AM", or "Mon night" for a sweep starting before 6 AM
+  if(WS&&WS.head){vClass=WS.vClass;kicker=WS.kicker;head=WS.head;}
   // past its season's break: "No sweeping until" / "April" / "next Mon 4/5" (while the City extends it: "Sweeping extended to" / "Dec 17")
   const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
@@ -2251,7 +2257,7 @@ function openSheet(group, activeKey){
         ${allW||hol||r.dates?'':`<div class="weeks">${wkHtml}</div>`}
       </div></div>`;
   }).join('');
-  const sidesBlock=others.length?`<div class="sideslbl">Other side${others.length>1?'s':''}</div><div class="sides">${sidesHtml}</div>`:'';
+  const sidesBlock=WS&&WS.sides!=null?WS.sides:others.length?`<div class="sideslbl">Other side${others.length>1?'s':''}</div><div class="sides">${sidesHtml}</div>`:'';
 
   // permit-area chip is filled async per block (loadRppBlock), clickable to outline the area
   const canRemind = armNs && relPhrase(armNs).when;
@@ -2290,7 +2296,7 @@ function openSheet(group, activeKey){
   // a ban on all seven days: "every night" (Chicago 3 to 7 AM), "every day" when it starts in the day (Mar del Plata 7 AM to midnight)
   const _banRows=active.rows.filter(r=>isBanRow(r)&&!r.dates);
   const _banWords=!_ban?'':'no parking'+(!_ar.dates&&new Set(_banRows.map(r=>normDay(r.weekday))).size===7?(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night'):'')+(_banSeason?', '+_banSeason:'');
-  const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · '+_season.sched:_arp.rel?' · '+_arp.rel:''}</div>`:'';
+  const aSched=WS&&WS.sched!=null?WS.sched:ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · '+_season.sched:_arp.rel?' · '+_arp.rel:''}</div>`:'';
   // The "park after the sweeper passes" rule — most useful when a sweep is active now or imminent (within 24h).
   const _soon=ns&&((now>=ns.start&&now<ns.end)||(ns.start-now)<864e5);
   // City holiday heads-up (lib/sweep-core.js holidayNote): regular sweeps stop on every holiday, and a side with a
@@ -2318,7 +2324,7 @@ function openSheet(group, activeKey){
 
   const _facts=[], _sweeping=!!ns&&now>=ns.start&&now<ns.end;
   if(ns){
-    _facts.push([_ban?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
+    _facts.push([_ban||PLACE.isWinterRule(active.row)?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
     if(_sweeping){const m=Math.max(1,Math.round((ns.end-now)/6e4));_facts.push(['Ends in',m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':''),'red']);}
     else if(_season)_facts.push([_season.fact,_season.short,_arp.cls]);
     else if(_arp.rel)_facts.push([/^in /.test(_arp.rel)?'In':'When',_arp.rel.replace(/^in /,''),_arp.cls]);
@@ -2334,13 +2340,14 @@ function openSheet(group, activeKey){
   const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
   if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
   else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',KIND[_otherKind].fact,_otherKind==='free'?'green':'']);
+  if(WS&&WS.facts)_facts.splice(0,_facts.length,...WS.facts);
   const factsHtml=(_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'')
     +(_kind==='paid'&&_cfg&&_cfg.paidNote?`<div class="asched">${_cfg.paidNote}</div>`:'');   // city.json paidNote: when it's free, how to pay
   const calPref=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
   // Crowdsourced "Correct a Sign": opens the repo's existing wrong-data issue FORM with this block's
   // context pre-filled (block + what CURB shows), so the reporter just adds the sign + a photo. The
   // form auto-applies the "data" label.
-  const _repSched = ns ? `${ns.holiday?'Holidays':DAYLBL[ns.dow]} ${fmtHour(ns.fromH)} to ${fmtHour(ns.toH)}` : _kind ? KIND[_kind].v : 'no posted street-sweeping';
+  const _repSched = window.WINTER&&WINTER.shareText(group,active,'report') ? WINTER.shareText(group,active,'report') : ns ? `${ns.holiday?'Holidays':DAYLBL[ns.dow]} ${fmtHour(ns.fromH)} to ${fmtHour(ns.toH)}` : _kind ? KIND[_kind].v : 'no posted street-sweeping';
   const _repBlock = "Buffalo: "+(group.corridor||'')+(group.limits?' · '+fmtLimits(group.limits):'')+((active&&active.blockside)?' ('+active.blockside.replace(/ side$/i,'')+' side)':'')+(group.cnn?'  ·  curb.guide/buffalo?b='+group.cnn:'');
   const _report = `https://github.com/alevizio/curb/issues/new?template=wrong-data.yml&block=${encodeURIComponent(_repBlock)}&app=${encodeURIComponent(_repSched)}`;
   document.getElementById('sheetBody').innerHTML=`
@@ -2353,11 +2360,11 @@ function openSheet(group, activeKey){
     ${_holNote}
     <div id="hillStripSlot">${hillStrip(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     ${factsHtml}
-    <div class="afterpass">Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance's dates.</div>
+    <div class="afterpass">${active.rows.some(PLACE.isWinterRule)?`Side read from the City's tickets. The sign on your block wins.`:''}${active.rows.some(PLACE.isWinterRule)&&active.rows.some(r=>!PLACE.isWinterRule(r))?' ':''}${active.rows.some(r=>!PLACE.isWinterRule(r))?`Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance's dates.`:''}</div>
     ${canRemind?'<hr class="shdiv">':''}
     <div class="actions">
       ${canRemind?`<button class="btn ${alertOn?'on':''}" id="alertBtn">${alertOn?'✓ Alerts on':ICONS.bell+' Sweep alerts'}</button>`:''}
-      ${canRemind?`<button class="btn alt" id="calBtn">${ICONS.cal} Calendar${calPref?'<span class="vsep" id="calMore" title="Change calendar type">▾</span>':''}</button>`:''}
+      ${canRemind&&!(WS&&WS.noCal)?`<button class="btn alt" id="calBtn">${ICONS.cal} Calendar${calPref?'<span class="vsep" id="calMore" title="Change calendar type">▾</span>':''}</button>`:''}
       ${canRemind?`<div class="calchoice" id="calChoice" hidden>
         <button class="btn alt" id="calGoogle">Google Calendar</button>
         <button class="btn alt" id="calICS">${/Android/i.test(navigator.userAgent)?'Calendar file (.ics)':'Apple / .ics'}</button>
@@ -2375,6 +2382,7 @@ function openSheet(group, activeKey){
     ${rtHtml}
     ${ns||others.length?'<h2 class="secl">Schedule</h2>':''}
     ${aSched}
+    ${WS&&WS.note?WS.note:''}
     ${_holRow}
     ${sidesBlock}
       <div class="acfg-row car-pick" id="carPick" data-cnn="${group.cnn}" data-key="${active.key}" hidden><span class="acfg-lbl">Your car</span>
@@ -2398,7 +2406,7 @@ function openSheet(group, activeKey){
     </details>`:''}
     <details class="noted">
       <summary>The <b>posted sign</b> wins. Temporary signs &amp; holidays override. <b class="dn">Data notes ▸</b></summary>
-      <p>The bus routes and the side the ban covers come from the City's NFTA Route Winter Parking Restrictions map and its 2026-27 bus route list. House numbers and neighborhoods come from the City's parking summonses on Open Data Buffalo, cross streets from the Census Bureau's TIGER/Line. Alerts and calendar reminders run on Buffalo time: each night your side closes at 1:30 AM gets one alert around 9 PM.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
+      <p>The bus routes and the side the ban covers come from the City's NFTA Route Winter Parking Restrictions map and its 2026-27 bus route list. House numbers and neighborhoods come from the City's parking summonses on Open Data Buffalo, cross streets from the Census Bureau's TIGER/Line. Alternate parking sides come from where the City's 2026 alternate parking tickets were written; the City publishes no list of those streets. Alerts and calendar reminders run on Buffalo time: each night your side closes at 1:30 AM gets one alert around 9 PM, and on alternate parking one at 5 PM the Monday or Thursday your side closes at 6 PM.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
     </details>
     <div class="signfix"><a href="${_report}" target="_blank" rel="noopener" id="signfixLink">Doesn't match the posted sign? <b>Report a fix →</b></a></div>`;
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then
@@ -2420,7 +2428,7 @@ function openSheet(group, activeKey){
       const below=o.offsetTop+o.offsetHeight+parseFloat(getComputedStyle(s).paddingBottom)-(s.scrollTop+s.clientHeight);
       if(below>0)s.scrollBy({top:below,behavior:'smooth'});};
     const openCalChoice=()=>{const c=document.getElementById('calChoice');c.hidden=false;reveal(c);};
-    document.getElementById('calBtn').onclick=()=>{
+    if(document.getElementById('calBtn'))document.getElementById('calBtn').onclick=()=>{
       const p=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
       p?doCal(p):openCalChoice();
     };
@@ -2458,7 +2466,7 @@ function openSheet(group, activeKey){
     const url=location.origin+'/buffalo?b='+group.cnn+(active.blockside?'&side='+encodeURIComponent(active.blockside):'');
     const r0=active.row||active.rows[0];
     const e=enfFor(group.cnn, normDay(r0.weekday));
-    const text=`${group.corridor||'This block'} (${fmtLimits(group.limits)}): sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
+    const text=window.WINTER&&WINTER.shareText(group,active)||`${group.corridor||'This block'} (${fmtLimits(group.limits)}): sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
       +(e?`, tickets usually ~${fmtMin(e.avg)}`:'');
     shareOut(text,url,'Link copied. Text it to whoever asked.','block_shared');
   };
@@ -2468,7 +2476,7 @@ function openSheet(group, activeKey){
     _choice.hidden=true;
     const url=location.origin+(CITY_PAGE[CITY]||'/')+'?b='+encodeURIComponent(group.cnn)+'&side='+encodeURIComponent(active.key)+'&car='+myCarStyle();
     const text=`I parked on ${group.corridor||'this block'} (${fmtLimits(group.limits)})${active.blockside?', '+(SIDE_ABBR[active.blockside]||active.blockside)+' side':''}.`
-      +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');
+      +((window.WINTER&&WINTER.shareText(group,active,'parked'))||(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:''));
     shareOut(text,url,'Link copied. Send it to whoever needs the car.','parked_shared');
   };
   document.querySelectorAll('#carPick button').forEach(b=>{b.onclick=()=>setCarStyle(b.dataset.v);});
@@ -2620,8 +2628,8 @@ function downloadICS(street,block,ns){
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CURB//Buffalo Sweeping//EN','CALSCALE:GREGORIAN',
     'BEGIN:VEVENT','UID:curb-'+Date.now()+'@sweep','DTSTAMP:'+dt(new Date()),
     'DTSTART:'+dt(ns.start),'DTEND:'+dt(ns.end),
-    'SUMMARY:🧹 Move car: street sweeping ('+street+')','LOCATION:'+street+' · '+block,
-    'DESCRIPTION:Street sweeping starts now. Move your car. Block: '+block,
+    'SUMMARY:'+((window.WINTER&&WINTER.calTitle(street))||'🧹 Move car: street sweeping ('+street+')'),'LOCATION:'+street+' · '+block,
+    'DESCRIPTION:'+((window.WINTER&&WINTER.calDesc())||'Street sweeping starts now. Move your car.')+' Block: '+block,
     'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Move your car in 30 min','END:VALARM',
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
   const a=document.createElement('a');
@@ -2639,10 +2647,10 @@ function openGoogleCal(street,block,ns){
   const dt=d=>{const p=sfParts(d),z=n=>String(n).padStart(2,'0');
     return p.y+z(p.mo)+z(p.da)+'T'+z(p.h)+z(p.mi)+'00';};
   const u='https://calendar.google.com/calendar/render?action=TEMPLATE'
-    +'&text='+encodeURIComponent('🧹 Move car: street sweeping ('+street+')')
+    +'&text='+encodeURIComponent((window.WINTER&&WINTER.calTitle(street))||'🧹 Move car: street sweeping ('+street+')')
     +'&dates='+dt(ns.start)+'/'+dt(ns.end)+'&ctz=America/New_York'
     +'&location='+encodeURIComponent(street+' · '+block)
-    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\nBlock: '+block);
+    +'&details='+encodeURIComponent(((window.WINTER&&WINTER.calDesc())||'Street sweeping starts. Move your car.')+'\nBlock: '+block);
   window.open(u,'_blank','noopener');
 }
 
@@ -2755,6 +2763,7 @@ function paintAlertState(spot){
 // set by openSheet while its side is being swept: the alert it arms is for the sweep after this one
 let sheetArmNote='';
 function armedToast(spot){
+  if(window.WINTER){const t=WINTER.armedToast(spot);if(t)return toast(t);}
   const start=new Date(Date.parse(spot.nextSweepISO)), a=alertAnchors(start);
   let what=spot.eveningISO&&spot.level!=='light'?". Heads-up the night before, plus ~30 min before the truck.":". We'll ping you ~30 min before.";
   if(a.night){
@@ -3079,8 +3088,8 @@ async function alertSides(list){
     if(!mine.length)continue;  // the city no longer lists this side: the row shows no schedule
     const {best,bestRow}=sideNext(mine);
     const side={key:a.sideKey,blockside:mine[0].blockside,rows:mine,row:bestRow,ns:best};
-    const {armNs,armRow}=armFor(side,now);
-    out[alertId(a)]={armNs,spot:alertSpotFor({cnn:a.cnn,corridor:block[0].corridor,limits:block[0].limits},side,armNs,armRow)};
+    const {armNs,armRow}=(window.WINTER&&WINTER.arm(side,now))||armFor(side,now);
+    out[alertId(a)]={armNs,rows:mine,spot:alertSpotFor({cnn:a.cnn,corridor:block[0].corridor,limits:block[0].limits},side,armNs,armRow)};
   }
   return out;
 }
@@ -3104,6 +3113,7 @@ function apRow(a,level){
   const x=AP.sides[alertId(a)];
   let when; const ac=a.city||'sf', away=ac!==CITY;
   if(away)when=`<div class="ap-next">In ${cityLabel(ac)}. Its next sweep shows on that map.</div>`;
+  else if(x&&window.WINTER&&(when=WINTER.apNext(x,level))){}
   else if(x&&x.armNs){const rp=relPhrase(x.armNs);
     when=`<div class="ap-next ${rp.cls}">Next sweep ${esc(rp.txt)}${x.armNs.holiday?' · holiday schedule':''}</div>`
       +`<div class="ap-ping">${ICONS.bell}<span>${esc(pingLine(x.spot,level,a.movedFor))}</span></div>`;}
@@ -3558,7 +3568,7 @@ async function drawCar(){
     CAR.marker=L.marker(mid.at,{keyboard:true,title:'Where you parked: '+(geom.corridor||'this block'),zIndexOffset:500,icon:carIcon()})
       .on('click',()=>{userPicked();showEveryCurb();openCurb(c.cnn,s.key);}).addTo(map);
     syncCarPick();
-    Object.assign(CARINFO,{rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday),lr:s.lr,cnn:String(c.cnn),key:s.key}); updateCarPill();
+    Object.assign(CARINFO,{rows:rows.filter(r=>sideKeyOf(r)===s.key&&(r.weekday||PLACE.isWinterRule(r))),lr:s.lr,cnn:String(c.cnn),key:s.key}); updateCarPill();
   }catch(_){if(CAR.on===id)CAR.on='';}  // the next refresh tries again
 }
 // Option B (owner, 2026-11-09): the car's status under the search, from anywhere on the map: when to move it and how long
@@ -3568,6 +3578,9 @@ function updateCarPill(){
   const on=!!(CAR.marker&&CAR.at), now=new Date();
   btn.hidden=!on;
   let ns=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start))ns=n;});
+  const _wp=on&&CARINFO.rows&&window.WINTER&&WINTER.carPill(CARINFO.rows);
+  if(_wp){pill.setAttribute('aria-label',(CAR.link?'The car':'Your car')+': '+_wp.t.toLowerCase()+', '+_wp.c+'. Open its side');
+    pill.innerHTML=`<span class="cp-main">${carTop(0,carStyle())}<span class="cp-k">${CAR.link?'The car':'Your car'}</span><span class="cp-t">${_wp.t}</span><span class="cp-c ${_wp.cls}">${_wp.c}</span></span>`;pill.hidden=false;return;}
   if(!on||!ns){pill.hidden=true;return;}
   const sw=now>=ns.start&&now<ns.end, rp=relPhrase(ns), own=!CAR.link, by=sweepWords(ns,now).head, so=seasonFor(CARINFO.rows,ns);
   const h=hillFor(CARINFO.cnn,CARINFO.lr);
@@ -3803,11 +3816,11 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"pittsburgh","name":"Pittsburgh","region":"Pennsylvania","path":"/pittsburgh","center":[40.462,-79.948],"bounds":[[40.3717,-80.0794],[40.4983,-79.8741]]},
 {"id":"san-diego","name":"San Diego","region":"California","path":"/san-diego","center":[32.7172,-117.16],"bounds":[[32.5438,-117.2815],[33.0529,-116.9278]]},
 {"id":"duluth","name":"Duluth","region":"Minnesota","path":"/duluth","center":[46.8051,-92.0866],"bounds":[[46.6541,-92.2779],[46.8805,-91.9257]]},
+{"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.8261,-78.912],[42.9644,-78.799]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},
 {"id":"san-jose","name":"San Jose","region":"California","path":"/san-jose","center":[37.3455,-121.8332],"bounds":[[37.2414,-122.0174],[37.4358,-121.7889]]},
 {"id":"santa-barbara","name":"Santa Barbara","region":"California","path":"/santa-barbara","center":[34.4279,-119.6849],"bounds":[[34.394,-119.7651],[34.4573,-119.6379]]},
 {"id":"washington-dc","name":"Washington, DC","region":"District of Columbia","path":"/washington-dc","center":[38.918,-77.025],"bounds":[[38.7932,-77.1166],[38.9953,-76.9095]]},
-{"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.832,-78.912],[42.9639,-78.799]]},
 {"id":"somerville","name":"Somerville","region":"Massachusetts","path":"/somerville","center":[42.3876,-71.0995],"bounds":[[42.3733,-71.1346],[42.4174,-71.0776]]},
 {"id":"malden","name":"Malden","region":"Massachusetts","path":"/malden","center":[42.4265,-71.066],"bounds":[[42.4131,-71.0894],[42.4444,-71.0215]]},
 {"id":"syracuse","name":"Syracuse","region":"New York","path":"/syracuse","center":[43.04,-76.129],"bounds":[[42.9871,-76.1998],[43.0839,-76.0863]]},
@@ -4146,7 +4159,7 @@ if(CAN_HOVER){
     if(!ovTip)ovTip=L.tooltip({direction:'top',offset:[0,-12],opacity:1,className:'curbtip'}).setLatLng(e.latlng).addTo(map);
     ovTip.setLatLng(e.latlng);
     if(ovOn!==best){ ovOn=best; const r0=best.rules[0]; ovTip.setContent(previewHtml({cnn:r0.cnn,corridor:r0.corridor,limits:r0.limits},side));
-      const el=ovTip.getElement(); if(el){el.classList.remove('now','soon','ok');el.classList.add(verdictClass(side.ns));} }
+      const el=ovTip.getElement(); if(el){el.classList.remove('now','soon','ok');el.classList.add((window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns));} }
   });
   map.on('mouseout movestart zoomstart',hideOvTip);
 }

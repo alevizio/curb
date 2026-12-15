@@ -10,11 +10,11 @@
  "zoom": 14,
  "bounds": [
   [
-   42.832,
+   42.8261,
    -78.912
   ],
   [
-   42.9639,
+   42.9644,
    -78.799
   ]
  ],
@@ -45,8 +45,29 @@
   "tagline": "the night parking ban on bus routes",
   "rule": "No parking on bus routes from 1:30 to 7 AM, every night from November 15 to April 1, holidays included (City Ordinance Chapter 479, Section 15.45). It covers both sides of the street, except where the City names one side.",
   "afterpass": "Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance's dates.",
-  "dataNotes": "The bus routes and the side the ban covers come from the City's NFTA Route Winter Parking Restrictions map and its 2026-27 bus route list. House numbers and neighborhoods come from the City's parking summonses on Open Data Buffalo, cross streets from the Census Bureau's TIGER/Line.",
-  "alerts": "Alerts and calendar reminders run on Buffalo time: each night your side closes at 1:30 AM gets one alert around 9 PM."
+  "dataNotes": "The bus routes and the side the ban covers come from the City's NFTA Route Winter Parking Restrictions map and its 2026-27 bus route list. House numbers and neighborhoods come from the City's parking summonses on Open Data Buffalo, cross streets from the Census Bureau's TIGER/Line. Alternate parking sides come from where the City's 2026 alternate parking tickets were written; the City publishes no list of those streets.",
+  "alerts": "Alerts and calendar reminders run on Buffalo time: each night your side closes at 1:30 AM gets one alert around 9 PM, and on alternate parking one at 5 PM the Monday or Thursday your side closes at 6 PM.",
+  "winterAfterpass": "Side read from the City's tickets. The sign on your block wins.",
+  "faq": [
+   [
+    "How does alternate parking work in Buffalo?",
+    "On streets signed for it, one side is closed from 6 PM Monday to 6 PM Thursday and the other from 6 PM Thursday to 6 PM Monday, all year: a $50 ticket (City Code § 307-11, \"Parking prohibited on alternate days\"). The City publishes no list of these streets, so this map reads each block's side from where the City's 2026 alternate parking tickets were written: 847 blocks. The sign on your block wins."
+   ]
+  ]
+ },
+ "winter": {
+  "from": "2026-12-10",
+  "to": "2027-12-30",
+  "start": 18,
+  "end": 24,
+  "semiweekly": {
+   "at": 18,
+   "alert": 17,
+   "days": [
+    1,
+    4
+   ]
+  }
  },
  "sources": [
   {

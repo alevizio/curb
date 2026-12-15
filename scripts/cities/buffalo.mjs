@@ -416,6 +416,62 @@ const ex = (list, v, n = 8) => { if (list.length < n) list.push(v); };
 // "02:12:00AM" → minutes after midnight
 export const minutesOf = (t) => { const m = /^(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)$/i.exec(String(t || '').trim()); return m ? ((+m[1] % 12) + (/PM/i.test(m[3]) ? 12 : 0)) * 60 + +m[2] : null; };
 
+/* ---------- alternate parking (scripts/cities/buffalo-alternate.mjs writes data/buffalo/alternate.json) --------------------
+   The half-week view (owner pick 2026-12-14): sides switch Monday and Thursday at 6 PM, each block's sides read from its tickets.
+   A side closed from Monday names the list of Mondays ([-1, 18, 24, 0, 0, 5, "mon"]: its window each closing's first evening;
+   flags 1 holidays too, 4 the side-switching rule; no tow flag), the other the Thursdays (lib/city.js cycleOf, kind 'half').
+   A bus block the alternate block runs along (Berkshire Ave) takes its rules, so one sheet shows both; the bus route ban's own
+   rules and sides are untouched. The lists run a year: rebuild before `to` (scripts/cities/buffalo.test.mjs warns a month ahead). */
+export const ALTERNATE = { from: '2026-12-10', to: '2027-12-30', at: 18, alert: 17, days: [1, 4] };
+const ALTERNATE_WORDS = {
+  // the sheet's line under the facts on an alternate parking side (city-page.mjs words.winterAfterpass), as approved
+  winterAfterpass: 'Side read from the City\'s tickets. The sign on your block wins.',
+  faq: [['How does alternate parking work in Buffalo?', 'On streets signed for it, one side is closed from 6 PM Monday to 6 PM Thursday and the other from 6 PM Thursday to 6 PM Monday, all year: a $50 ticket (City Code § 307-11, "Parking prohibited on alternate days"). The City publishes no list of these streets, so this map reads each block\'s side from where the City\'s 2026 alternate parking tickets were written: 847 blocks. The sign on your block wins.']],
+  dataNotes: CITY_LATE.words.dataNotes + ' Alternate parking sides come from where the City\'s 2026 alternate parking tickets were written; the City publishes no list of those streets.',
+  alerts: 'Alerts and calendar reminders run on Buffalo time: each night your side closes at 1:30 AM gets one alert around 9 PM, and on alternate parking one at 5 PM the Monday or Thursday your side closes at 6 PM.',
+};
+export const altRule = (half) => [-1, ALTERNATE.at, 24, 0, 0, 5, half === 'mon-thu' ? 'mon' : 'thu'];
+export function altLists(from = ALTERNATE.from, to = ALTERNATE.to) {
+  const out = { mon: [], thu: [] };
+  for (let t = Date.parse(from + 'T12:00:00Z'); t <= Date.parse(to + 'T12:00:00Z'); t += 864e5) {
+    const d = new Date(t), wd = d.getUTCDay();
+    if (wd === 1) out.mon.push(d.toISOString().slice(0, 10)); else if (wd === 4) out.thu.push(d.toISOString().slice(0, 10));
+  }
+  return out;
+}
+// The alternate blocks into the bus blocks (in place) and the lists: { blocks, added, merged, into }, null without the file
+function withAlternate(blocks, lists) {
+  const f = OUT + 'alternate.json';
+  if (!fs.existsSync(f)) return null;
+  const alt = JSON.parse(fs.readFileSync(f, 'utf8')).b;
+  Object.assign(lists, altLists());
+  const near = lineGrid(alt.map((a) => a.g.map(xy)), 10), merged = new Set(), into = [];
+  for (const b of blocks) {
+    const m = middle(b.g.map(xy)).p;
+    const hit = near(m).find((piece) => { const q = along(piece, m); return q && q.dist <= 10 && sameStreet(streetParts(b.s), streetParts(alt[piece[4]].s)); });
+    if (!hit) continue;
+    const a = alt[hit[4]], mine = { L: compass(b.g, 'L'), R: compass(b.g, 'R') };
+    const sideOf = (label) => (mine.L === label ? 'L' : mine.R === label ? 'R' : null);
+    for (const [, label, half] of a.d) {
+      const sd = sideOf(label);
+      if (!sd) throw new Error(`alternate ${a.c}: bus block ${b.c} has no ${label} side`);
+      const side = b.d.find((x) => x[0] === sd);
+      if (side) side[2].push(altRule(half)); else b.d.push([sd, label, [altRule(half)]]);
+    }
+    b.d.sort((x, y) => x[0].localeCompare(y[0]));
+    const odd = sideOf(a.d.find((x) => x[0] === a.o)[1]);
+    if (b.o && b.o !== odd) throw new Error(`alternate ${a.c}: bus block ${b.c} puts odd numbers on the other side`);
+    b.o = odd;
+    merged.add(a.c); into.push(b.c);
+  }
+  const ids = new Set(blocks.map((b) => b.c)), added = alt.filter((a) => !merged.has(a.c));
+  for (const a of added) {
+    if (ids.has(a.c)) throw new Error(`alternate ${a.c}: a bus block's id`);
+    blocks.push({ c: a.c, s: a.s, l: a.l, ...(a.h ? { h: a.h } : {}), ...(a.n ? { n: a.n } : {}), o: a.o, g: a.g, d: a.d.map(([sd, label, half]) => [sd, label, [altRule(half)]]) });
+  }
+  return { blocks: alt.length, added: added.length, merged: [...merged], into };
+}
+
 async function build() {
   // 1. the layer
   const raw = await cachedJson('nfta-winter-parking.json', () => { log('fetching the NFTA Route Winter Parking Restrictions layer…'); return features(SOURCES.layer, 'OBJECTID,Streetname,ParkingNotes'); });
@@ -757,7 +813,8 @@ async function build() {
       ...(nums.length ? { n: [Math.min(...nums), Math.max(...nums)] } : {}), ...(s.o ? { o: s.o } : {}),
       g: s.c, d: ['L', 'R'].filter((sd) => s.sides.includes(sd)).map((sd) => [sd, compass(s.c, sd), [banRule()]]) });
   }
-  blocks.sort((x, y) => x.s.localeCompare(y.s, 'en', { numeric: true }) || (x.n ? x.n[0] : 0) - (y.n ? y.n[0] : 0) || x.c.localeCompare(y.c, 'en', { numeric: true }));
+  const blockOrder = (x, y) => x.s.localeCompare(y.s, 'en', { numeric: true }) || (x.n ? x.n[0] : 0) - (y.n ? y.n[0] : 0) || x.c.localeCompare(y.c, 'en', { numeric: true });
+  blocks.sort(blockOrder);
   const sideCount = blocks.reduce((n, b) => n + b.d.length, 0);
 
   // ---------- checks ----------------------------------------------------------------------------------------------------
@@ -812,10 +869,15 @@ async function build() {
     { name: 'City Code § 307-11, Schedule of fines and penalties', url: SOURCES.fines, license: 'facts', fetched: today },
   ];
   fs.mkdirSync(OUT, { recursive: true });
+  // alternate parking joins after the checks, which read the bus route ban alone
+  const alt = withAlternate(blocks, lists);
+  if (alt) blocks.sort(blockOrder);
   const body = JSON.stringify({
-    _meta: { city: ID, time_zone: CITY.tz, generated: new Date().toISOString(), sources, blocks: blocks.length, sides: sideCount,
-      format: 'b[] = {c: the layer\'s OBJECTID (the lowest where it draws a line more than once), s: street, l: cross streets, h: neighborhood, n: [lowest, highest house number], o: the side with odd numbers (L|R), g: centerline [[lng,lat]], d: [[side L|R, compass label, rules]]}; '
-        + `rule = [-1, "${HOURS.start}", ${HOURS.end}, 0, 0, ${FLAGS}, "ban"]: no parking ${HOURS.start} to ${HOURS.end} AM on the mornings listed in dates.ban (every morning from November 15 to April 1); flags 1 = holidays too, 32 = a no parking rule, not a sweep` },
+    _meta: { city: ID, time_zone: CITY.tz, generated: new Date().toISOString(), sources, blocks: blocks.length, sides: blocks.reduce((k, b) => k + b.d.length, 0),
+      ...(alt ? { alternate: alt } : {}),
+      format: 'b[] = {c: the layer\'s OBJECTID (the lowest where it draws a line more than once), or "T" + a TIGER TLID, s: street, l: cross streets, h: neighborhood, n: [lowest, highest house number], o: the side with odd numbers (L|R), g: centerline [[lng,lat]], d: [[side L|R, compass label, rules]]}; '
+        + `rule = [-1, "${HOURS.start}", ${HOURS.end}, 0, 0, ${FLAGS}, "ban"]: no parking ${HOURS.start} to ${HOURS.end} AM on the mornings listed in dates.ban (every morning from November 15 to April 1); flags 1 = holidays too, 32 = a no parking rule, not a sweep`
+        + (alt ? `; alternate parking: [-1, ${ALTERNATE.at}, 24, 0, 0, 5, "mon"] closes a side from 6 PM on each Monday in dates.mon to 6 PM Thursday, "thu" from each Thursday to 6 PM Monday (flag 4, the side-switching rule; city.json winter.semiweekly)` : '') },
     dates: lists,
     b: blocks });
   fs.writeFileSync(OUT + 'segments.json', body);
@@ -841,7 +903,10 @@ async function build() {
   let w = 180, so = 90, e = -180, n = -90;
   for (const b of blocks) for (const [lo, la] of b.g) { if (lo < w) w = lo; if (lo > e) e = lo; if (la < so) so = la; if (la > n) n = la; }
   const r4 = (v) => Math.round(v * 1e4) / 1e4;
-  fs.writeFileSync(OUT + 'city.json', JSON.stringify({ ...CITY, bounds: [[r4(so), r4(w)], [r4(n), r4(e)]], holidays: HOLIDAYS, ...CITY_LATE, sources }, null, 1));
+  fs.writeFileSync(OUT + 'city.json', JSON.stringify({ ...CITY, bounds: [[r4(so), r4(w)], [r4(n), r4(e)]], holidays: HOLIDAYS, ...CITY_LATE,
+    ...(alt ? { winter: { from: ALTERNATE.from, to: ALTERNATE.to, start: ALTERNATE.at, end: 24, semiweekly: { at: ALTERNATE.at, alert: ALTERNATE.alert, days: ALTERNATE.days } },
+      words: { ...CITY_LATE.words, ...ALTERNATE_WORDS } } : {}), sources }, null, 1));
+  if (alt) log(`alternate parking: ${alt.added} blocks added, ${alt.merged.length} run along bus blocks (${alt.into.join(', ')}), which carry both rules`);
   log(`sides banned: ${JSON.stringify(sideStats)}; left out: ${Object.entries(report.leftOut).map(([k, v]) => `${v} ${k}`).join('; ')}`);
   log(`odd side: ${JSON.stringify(paritySrc)}`);
   log(`bus route summonses: ${ticketCheck.onABannedSide} on a banned side, ${ticketCheck.onAnOpenSide} on an open side (${ticketCheck.share}%), ${ticketCheck.notNearAMappedBlock} not near a mapped block, ${ticketCheck.sideUnknown} side unknown`);

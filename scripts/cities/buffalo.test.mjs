@@ -4,7 +4,7 @@
 // been built, and reads it the way the page does (lib/city.js).
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { SEASONS, HOURS, FLAGS, NOTES, LIST, HOLIDAYS, MIN_BLOCK_M, banRule, seasonDates, sidesFor, streetParts, sameStreet, namedAs, compass, sidePoint, lineLength } from './buffalo.mjs';
+import { SEASONS, HOURS, FLAGS, NOTES, LIST, HOLIDAYS, MIN_BLOCK_M, ALTERNATE, banRule, altRule, altLists, seasonDates, sidesFor, streetParts, sameStreet, namedAs, compass, sidePoint, lineLength } from './buffalo.mjs';
 import '../../lib/sweep-core.js';
 import '../../lib/city.js';
 
@@ -103,22 +103,58 @@ describe('geometry', () => {
 describe('data/buffalo/', () => {
   const read = (f) => { const u = new URL(`../../data/buffalo/${f}`, import.meta.url); return fs.existsSync(u) ? JSON.parse(fs.readFileSync(u, 'utf8')) : null; };
   const data = read('segments.json'), city = read('city.json');
-  it.skipIf(!data)('segments.json holds one night ban per side, on the season\'s mornings, inside Buffalo', () => {
-    expect(data.dates).toEqual({ ban: seasonDates() });
-    let sides = 0;
+  it.skipIf(!data)('segments.json holds one night ban per bus route side and alternate parking on its blocks, inside Buffalo', () => {
+    expect(data.dates.ban).toEqual(seasonDates());
+    expect({ mon: data.dates.mon, thu: data.dates.thu }).toEqual(altLists());
+    const BAN = JSON.stringify(banRule()), ALT = [altRule('mon-thu'), altRule('thu-mon')].map((r) => JSON.stringify(r));
+    let banned = 0, alternate = 0;
     for (const b of data.b) {
       for (const [lng, lat] of b.g) { expect(lng).toBeGreaterThan(-78.93); expect(lng).toBeLessThan(-78.79); expect(lat).toBeGreaterThan(42.82); expect(lat).toBeLessThan(42.97); }
       if (b.o) expect(['L', 'R']).toContain(b.o);
+      const halves = [];
       for (const [side, label, rules] of b.d) {
-        sides++;
         expect(['L', 'R']).toContain(side);
         expect(label).toMatch(/^(North|South|East|West|Northeast|Northwest|Southeast|Southwest)$/);
-        expect(rules).toEqual([banRule()]);
+        const ban = rules.filter((r) => JSON.stringify(r) === BAN), alt = rules.filter((r) => JSON.stringify(r) !== BAN);
+        expect(ban.length + alt.length).toBeGreaterThan(0);
+        expect(ban.length).toBeLessThanOrEqual(1);
+        expect(alt.length).toBeLessThanOrEqual(1);
+        for (const r of alt) { expect(ALT).toContain(JSON.stringify(r)); halves.push(r[6]); }
+        banned += ban.length; alternate += alt.length;
       }
+      // a block with alternate parking closes one side from Monday, the other from Thursday, and knows its odd side
+      if (halves.length) { expect(halves.sort()).toEqual(['mon', 'thu']); expect(b.o).toBeTruthy(); }
     }
-    expect(data.b.length).toBeGreaterThan(1800);
-    expect(sides).toBeGreaterThan(3500);
+    expect(data.b.filter((b) => b.d.some(([, , r]) => r.some((x) => x[6] === 'ban'))).length).toBeGreaterThan(1800);
+    expect(banned).toBeGreaterThan(3500);
+    expect(alternate).toBeGreaterThan(1600);
     expect(new Set(data.b.map((b) => b.c)).size).toBe(data.b.length);
+  });
+  it.skipIf(!data)('Berkshire Ave, a bus route with alternate parking: its bus blocks carry both rules', () => {
+    expect(data.b.find((x) => x.c === '745')).toMatchObject({ s: 'Berkshire Ave', o: 'R',
+      d: [['L', 'North', [banRule(), altRule('thu-mon')]], ['R', 'South', [altRule('mon-thu')]]] });
+    for (const c of ['T48296945', 'T48296992']) expect(data.b.find((x) => x.c === c)).toBeUndefined();
+  });
+  it.skipIf(!city)('city.json carries the half weeks and the approved line; their lists run a month ahead at least', () => {
+    expect(city.winter).toEqual({ from: ALTERNATE.from, to: ALTERNATE.to, start: 18, end: 24, semiweekly: { at: 18, alert: 17, days: [1, 4] } });
+    expect(city.words.winterAfterpass).toBe('Side read from the City\'s tickets. The sign on your block wins.');
+    for (const k of ['winterAfterpass', 'alerts', 'dataNotes']) expect(city.words[k]).not.toMatch(/[–—]|\btow/i);
+    expect(Date.parse(ALTERNATE.to) - Date.now(), 'rebuild alternate parking: its Mondays and Thursdays run out').toBeGreaterThan(30 * 864e5);
+  });
+  it.skipIf(!data || !city)('the page reads an alternate side: Lafayette Ave\'s north side closed from 6 PM Monday to 6 PM Thursday', () => {
+    const P = globalThis.makeCity(city);
+    const blocks = P.expand({ dates: data.dates, b: JSON.parse(JSON.stringify(data.b.filter((x) => x.c === 'T48289729'))) });
+    const ws = P.winterSide(P.rowsOf(blocks[0]).filter((r) => r.blockside === 'North'));
+    const at = (iso) => P.weekSide(ws.rules.flatMap((r) => r.dates), new Date(iso));
+    expect(ws.parity).toBe('even');
+    // noon EST on Tuesday December 15, 2026: closed since 6 PM Monday, until 6 PM Thursday
+    expect(at('2026-12-15T17:00:00Z').closed).toMatchObject({ iso: '2026-12-14', next: '2026-12-17' });
+    expect(at('2026-12-15T17:00:00Z').closed.end.toISOString()).toBe('2026-12-17T23:00:00.000Z');
+    // from 6 PM Thursday: open until 6 PM Monday
+    expect(at('2026-12-17T23:00:00Z').closed).toBe(null);
+    expect(at('2026-12-17T23:00:00Z').next.start.toISOString()).toBe('2026-12-21T23:00:00.000Z');
+    expect(P.weekAt(new Date('2026-12-15T17:00:00Z'))).toMatchObject({ state: 'week', park: 'mon-thu', iso: '2026-12-14' });
+    expect(P.weekAt(new Date('2026-12-18T17:00:00Z'))).toMatchObject({ state: 'week', park: 'thu-mon', iso: '2026-12-17' });
   });
   it.skipIf(!data)('Elmwood Ave closes both sides; Kenmore Ave only Buffalo\'s even side; a street the layer lacks is there from the list', () => {
     expect(data.b.find((x) => x.c === '2659')).toMatchObject({ s: 'Elmwood Ave', l: 'North St - Summer St', o: 'R',

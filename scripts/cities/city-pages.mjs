@@ -65,7 +65,7 @@ export function cityFacts(id) {
   const term = ruleTerm(c), sweeps = sweepsIn(c);
   // not twice (Toronto's winter parking), and not for a rule that switches on a cycle all year (Duluth's alternate side parking,
   // Syracuse's odd/even)
-  const covers = [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) && !(c.winter && (c.winter.weekly || c.winter.daily)) ? ['Winter rules'] : [])];
+  const covers = [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) && !(c.winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly)) ? ['Winter rules'] : [])];
   return { id, c, name: c.name, region: c.region || '', blocks: seg.b.length, sides, generated: String(seg._meta.generated).slice(0, 10),
     term, sweeps, covers, nonWinter, flagged, season, listed: [...listed].sort(), path: '/' + id, about: `/${id}/about`,
     kinds: c.kinds ? kindsOf(c, seg) : null };
@@ -350,7 +350,7 @@ export function aboutPage(f) {
     [`How does ${K ? 'parking' : term} work in ${name}?`, esc(words.rule || '')],
     ...(K ? [...(words.faq || []).map(([q, a]) => [q, esc(a)]),
       ['Is a blank street free?', `No. The map draws only the curbs in ${words.source ? esc(words.source) : `the ${owner}'s data`}. A street it leaves blank is one the data leaves out. Read its signs: the posted sign always wins.`]]
-      : [['When does it apply?', esc(words.afterpass || '')]]),
+      : [['When does it apply?', esc(words.afterpass || '')], ...(words.faq || []).map(([q, a]) => [q, esc(a)])]),
     showHolidays && line && [K ? 'Is parking free on holidays?' : `Is there ${term} on holidays?`, `${esc(line)} <a href="#holidays">The ${owner}'s holidays&nbsp;↓</a>`],
     ['What does a ticket cost?', `${esc(fines)}${c.fineSource ? ` <a href="${esc(c.fineSource)}" rel="noopener">The ${owner}'s page&nbsp;↗</a>` : ''}`],
     ['Can CURB remind me?', remind],

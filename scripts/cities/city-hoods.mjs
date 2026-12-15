@@ -59,6 +59,7 @@ const common = (a, b) => { let i = 0; while (i < a.length && a[i].toLowerCase() 
 
 // ---- a rule in plain words -------------------------------------------------------------------------------------------------
 const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const FULLDAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const ORD = ['1st', '2nd', '3rd', '4th', '5th'];
 const monFirst = (d) => (d + 6) % 7;
@@ -135,6 +136,12 @@ export function sideText(rules, ctx) {
     if (dayName) {
       const at = clockText(ctx.daily.at), season = dates.some((d, i) => i && Date.parse(d) - Date.parse(dates[i - 1]) > 31 * 864e5) ? ctx.daily.season || 'in season' : '';
       out.push(`No parking from ${at} on ${dayName.toUpperCase()} dates to ${at} the next day${season ? `, ${season}` : ''}${marks(g.flags)}`); continue;
+    }
+    // half weeks (city.json winter.semiweekly: Buffalo): closed from 6 PM on one switch day to 6 PM on the next, every week
+    const halfDays = ctx.semiweekly && g.flags & 4 && [...new Set(dates.map((d) => new Date(d + 'T12:00:00Z').getUTCDay()))];
+    if (halfDays && halfDays.length === 1) {
+      const { at, days } = ctx.semiweekly, a = clockText(at), next = days[(days.indexOf(halfDays[0]) + 1) % days.length];
+      out.push(`No parking from ${a} ${FULLDAY[halfDays[0]]} to ${a} ${FULLDAY[next]}${marks(g.flags)}`); continue;
     }
     // a long list: a side-switching rule (odd or even dates, by the evening's date where the city names nights so) or a ban
     const nights = ctx.evening ? dates.map((d) => shift(d, -1)) : dates;
@@ -328,7 +335,9 @@ export function buildCity(id) {
     // a weekly rule (Duluth): the calendar's switches by the week's name, and its changeover hours
     weekly: c.winter && c.winter.weekly ? { odd: new Set(c.winter.weekly.odd), even: new Set(c.winter.weekly.even), from: c.winter.weekly.from, to: c.winter.weekly.to, end: c.winter.to } : null,
     // a daily rule (Syracuse): its switch hour and the season its seasonal signs give
-    daily: c.winter && c.winter.daily ? { at: c.winter.daily.at, season: c.winter.daily.season || null } : null };
+    daily: c.winter && c.winter.daily ? { at: c.winter.daily.at, season: c.winter.daily.season || null } : null,
+    // half weeks (Buffalo): the switch hour and days
+    semiweekly: c.winter && c.winter.semiweekly ? { at: c.winter.semiweekly.at, days: [...c.winter.semiweekly.days].sort((a, b) => a - b) } : null };
   const city = { id, name, data: portalOf(c), hoods: hoods.length > 0 }, image = `https://curb.guide/og-${id}.png?v=1`, home = `/${id}`, index = `/${id}/n`;
   const ticket = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : '';
   // a city of kinds of curb has free sides too: its blocks are on the map, each side with its rule and hours (Austin's
@@ -432,7 +441,7 @@ export function buildCity(id) {
   <section class="wrap sec" id="streets">
     <div class="k">Street by street</div>
     <h2>Every block, every side.</h2>
-    <p class="lede">Open a street for its blocks: the cross streets and house numbers, then each side's days and hours, as the data gives them.${ctx.evening ? ' A night goes by its date before midnight: an odd night starts on an odd date.' : ''}${ctx.weekly ? ` The City's calendar names each week ODD or EVEN, through ${esc(day(ctx.weekly.end))}: in an EVEN week the side with odd house numbers is closed, and the other way around. Sunday ${esc(hoursText(ctx.weekly.from, ctx.weekly.to))} both sides are fine.` : ''}${ctx.daily ? ` A side closes for a day at a time: from ${esc(clockText(ctx.daily.at))} on an EVEN date to ${esc(clockText(ctx.daily.at))} the next day the side with odd house numbers is closed, and the other way around. The posted sign wins, and some give dates${ctx.daily.season ? ` (${esc(ctx.daily.season)})` : ''}.` : ''}</p>
+    <p class="lede">Open a street for its blocks: the cross streets and house numbers, then each side's days and hours, as the data gives them.${ctx.evening ? ' A night goes by its date before midnight: an odd night starts on an odd date.' : ''}${ctx.weekly ? ` The City's calendar names each week ODD or EVEN, through ${esc(day(ctx.weekly.end))}: in an EVEN week the side with odd house numbers is closed, and the other way around. Sunday ${esc(hoursText(ctx.weekly.from, ctx.weekly.to))} both sides are fine.` : ''}${ctx.daily ? ` A side closes for a day at a time: from ${esc(clockText(ctx.daily.at))} on an EVEN date to ${esc(clockText(ctx.daily.at))} the next day the side with odd house numbers is closed, and the other way around. The posted sign wins, and some give dates${ctx.daily.season ? ` (${esc(ctx.daily.season)})` : ''}.` : ''}${ctx.semiweekly ? ` Alternate parking switches sides ${esc(ctx.semiweekly.days.map((d) => FULLDAY[d]).join(' and '))} at ${esc(clockText(ctx.semiweekly.at))}; each block's side comes from the City's tickets, and the posted sign wins.` : ''}</p>
     ${partsNav}
     ${az}
     <div class="streets">

@@ -231,7 +231,7 @@ try {
 
   // a city with a winter rule (city.json winter: Madison): as the City's switch says today, then on an enforced night (a weekly
   // rule, Duluth's, is checked below)
-  if (city.winter && !city.winter.declared && !city.winter.weekly && !city.winter.daily) {
+  if (city.winter && !city.winter.declared && !city.winter.weekly && !city.winter.daily && !city.winter.semiweekly) {
     const sw = JSON.parse(readFileSync(new URL(`../data/${ID}/winter.json`, import.meta.url), 'utf8'));
     const winterPage = async (clock, status) => {
       const w = await b.newPage();
@@ -402,6 +402,71 @@ try {
     check(new RegExp(`Until ${day2}: park on the odd side`, 'i').test(fool.plate) && new RegExp(`From ${day2}: the even side`, 'i').test(fool.plate)
       && !!shut3 && shut3.color === 'red' && new RegExp(`No parking until ${day2}`, 'i').test(shut3.text),
       `daily, the 31st: odd until the 2nd, the even side closed two days (${fool.plate.slice(0, 80)} · ${shut3 && shut3.text.slice(0, 40)})`);
+  }
+
+  // half weeks, the side by block (city.json winter.semiweekly: Buffalo): a Tuesday at 10 AM and the Thursday 6 PM switch on a
+  // block whose two sides each have alternate parking only, and a bus route side with both rules (Berkshire Ave), as the plate,
+  // the colors, the sheets and the alert say them
+  if (city.winter && city.winter.semiweekly) {
+    const K = city.winter.semiweekly, y = city.winter.from.slice(0, 4), H = (h) => (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'), at = H(K.at);
+    const wall = (iso, h, mi = 0) => { const [Y, M, Dd] = iso.split('-').map(Number), want = Date.UTC(Y, M - 1, Dd, h, mi); let t = want;
+      for (let i = 0; i < 2; i++) { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: city.tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
+        .formatToParts(new Date(t)).map((x) => [x.type, x.value])); t += want - Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute); } return t; };
+    // the page at `clock` on a block `pick` finds (run in the page), each side's color, sheet words and alert
+    const halfPage = async (clock, pick) => {
+      const w = await b.newPage();
+      await w.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await w.setBypassServiceWorker(true);
+      w.on('pageerror', (e) => errors.push('half weeks: ' + e.message));
+      await w.evaluateOnNewDocument((t) => {
+        try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {}
+        const D = Date, off = t - D.now(); class FD extends D { constructor(...a) { super(...(a.length ? a : [D.now() + off])); } static now() { return D.now() + off; } } window.Date = FD;
+      }, clock);
+      await w.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+      await w.waitForFunction(() => window.WINTER && !document.getElementById('wPlate').hidden, { timeout: 30000, polling: 250 }).catch(() => {});
+      const plate = await w.evaluate(() => document.getElementById('wPlate').innerText.replace(/\s+/g, ' ').trim());
+      // 'both': a bus route side with alternate parking too; else a block whose two sides have alternate parking only, on different lists
+      const q = await w.evaluate(async (kind) => { const bl = (await PLACE.load()).find(kind === 'both'
+        ? (x) => x.d.some((d) => d[2].some((r) => r[5] & 4) && d[2].some((r) => !(r[5] & 4)))
+        : (x) => x.n && x.d.length === 2 && x.d.every((d) => d[2].length === 1 && d[2][0][5] & 4) && x.d[0][2][0][6] !== x.d[1][2][0][6]);
+        const m = PLACE.midpoint(bl.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(bl.c); }, pick);
+      await w.waitForFunction((c) => !ovMode && segCache.filter((x) => String(x.group.cnn) === c).length === 2, { timeout: 30000, polling: 250 }, q).catch(() => {});
+      const v = await w.evaluate((c) => {
+        const name = { [getCSS('--red')]: 'red', [getCSS('--amber')]: 'amber', [getCSS('--green')]: 'green' };
+        return segCache.filter((x) => String(x.group.cnn) === c).map((x) => {
+          openSheet(x.group, x.side.key);
+          return { key: x.side.key, parity: (PLACE.winterSide(x.side.rows) || {}).parity, both: x.side.rows.some((r) => !PLACE.isWinterRule(r)),
+            color: name[x.side.color] || x.side.color, text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
+            cal: !!document.getElementById('calBtn'), alert: !!document.getElementById('alertBtn'), next: sheetSpot && sheetSpot.nextSweepISO };
+        });
+      }, q);
+      await w.close();
+      return { plate, sides: v };
+    };
+    const ALT = 'alt', BOTH = 'both';
+    const days = K.days.map((d) => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d]).join(' and ');
+    // Tuesday 10 AM: "Sides switch Mon and Thu at 6 PM" / "Next switch: Thu 6 PM"; the side closed from Monday red "No parking until
+    // Thu 6 PM", the other green "Park until Thu 6 PM", alerts and calendar armed on the open side's Thursday 6 PM
+    const tue = await halfPage(wall(`${y}-12-15`, 10), ALT);
+    const shut = tue.sides.find((s) => s.color === 'red'), open = tue.sides.find((s) => s.color === 'green');
+    check(new RegExp(`Sides switch ${days} at ${at}`, 'i').test(tue.plate) && new RegExp(`Next switch: Thu ${at}`, 'i').test(tue.plate) && !!shut && !!open,
+      `half weeks, a Tuesday: the plate says the switch days and the next switch, one side red and one green (${tue.plate.slice(0, 90)})`);
+    check(!!shut && new RegExp(`No parking until Thu ${at}`, 'i').test(shut.text) && /Side read from the City's tickets\. The sign on your block wins\./.test(shut.text)
+      && !!open && new RegExp(`Park until Thu ${at}`, 'i').test(open.text) && [shut, open].every((s) => s.alert && s.cal) && Date.parse(open.next) === wall(`${y}-12-17`, K.at),
+      `half weeks, a Tuesday: "No parking until Thu 6 PM" and "Park until Thu 6 PM", the approved line, alerts and calendar arm the open side's Thursday 6 PM (${open && open.text.slice(0, 60)})`);
+    // Thursday 5:55 PM and 6:05 PM: the sides trade at 6 PM, and the plate names Monday
+    const pre = await halfPage(wall(`${y}-12-17`, K.at - 1, 55), ALT), post = await halfPage(wall(`${y}-12-17`, K.at, 5), ALT);
+    const was = (v, k) => v.sides.find((s) => s.key === k) || {};
+    check(!!shut && was(pre, shut.key).color === 'red' && new RegExp(`Next switch: ${at} today`, 'i').test(pre.plate)
+      && was(post, shut.key).color === 'green' && was(post, open.key).color === 'red' && new RegExp(`Next switch: Mon ${at}`, 'i').test(post.plate)
+      && new RegExp(`No parking until Mon ${at}`, 'i').test(was(post, open.key).text || ''),
+      `half weeks, the Thursday 6 PM switch: red until 6 PM, then the other side red until Monday 6 PM (${post.plate.slice(0, 90)})`);
+    // a bus route side with alternate parking (Berkshire Ave): Thursday 7 PM it is closed until Monday (red, both lines); Tuesday
+    // 10 AM the night ban comes first, the page's own verdict, the stricter color, with the alternate line under it
+    const bt = (await halfPage(wall(`${y}-12-17`, 19), BOTH)).sides.find((s) => s.both), bu = (await halfPage(wall(`${y}-12-15`, 10), BOTH)).sides.find((s) => s.both);
+    check(!!bt && bt.color === 'red' && new RegExp(`No parking until Mon ${at}`, 'i').test(bt.text) && /1:30 to 7 ?AM/i.test(bt.text)
+      && !!bu && bu.color !== 'green' && new RegExp(`OK until Thu Dec 17, ${at}`, 'i').test(bu.text) && !/No parking until Thu/i.test(bu.text),
+      `half weeks, a bus route side with both rules: the stricter one red, both lines on the sheet (${bt && bt.text.slice(0, 60)} · ${bu && bu.color})`);
   }
 
   // a declared rule (city.json winter.declared: Toronto's snow routes, both sides at all hours while the City's declaration
