@@ -434,7 +434,13 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   layer; a Spanish city that joins moves them into lib/i18n-es.js. The street pages say "Paid Mon to Fri 9 AM to 8 PM; Sat 9 AM to
   3 PM; permit holders only the rest of the time" and "...; permit holders only every day 7 PM to 9 AM" (city-hoods.mjs). check-city
   reads such a side an hour into a weeknight's paid window and an hour after it, in English and the city's language, and in a free
-  hour where it has one.
+  hour where it has one. "Paid, then clearway" (owner pick 2026-12-15) is the same view with a no parking rule outside the paid hours
+  (city-page.mjs MIX_BAN: a side's paid rules beside no parking ones, flag 32 without 256; MIX_PERMIT is the residents'), so the
+  residents' pages stay byte for byte: Brisbane's metered kerbs that are clearways in the peaks, paid around them. Its no parking hours
+  read as any no parking side's (the page's own verdict, "Clearway / Until 9am" in Brisbane's words, the window's facts, line, holiday
+  card and fine), the card under them, "No parking until" in the other side's row and the hover card, alerts for them only, city.json
+  mixedAfterpass (the clearway's line) after paidAfterpass in the paid hours; the street pages "Paid …; Clearway …, tow-away"
+  (city-hoods.mjs); check-city reads one inside a peak a paid window follows and an hour after it.
   Barcelona (public 2026-12-15): the Àrea Blava, the Àrea Verda and the residents-only curbs from the City's sections (Open Data
   BCN, CC BY 4.0) placed on OpenStreetMap streets (ODbL, segments.json marked), in Spain's Spanish. See docs/multi-city/barcelona.md.
   Valencia and Madrid (public 2026-12-15), in Spain's Spanish the same way: Valencia's ORA blue zone (paid), orange zone (paid, then
@@ -505,8 +511,11 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   (words_au.ban, "tow away" where city.json tow is 'yes': lib/cities.js au). Brisbane (public since 2026-12-15, owner: data + licence +
   gates = publish): Brisbane City Council's clearways, no stopping yellow lines and meters (CC BY 4.0) on OpenStreetMap streets (ODbL,
   segments.json marked), each clearway at its own signs' hours (the Council's sign register: the Clearways layer's hours disagree on
-  about one line in five), holidays by Queensland Road Rules s 318(3) (a sign naming days is off on public holidays); a no stopping
-  side's own fine and line (city.json kindFines, noStopAfterpass: city-page.mjs). See docs/multi-city/brisbane.md.
+  about one line in five), holidays by Queensland Road Rules s 318(3) (a sign naming days is off on public holidays), except a clearway
+  signed "MON-SUN", which applies on them too (owner pick 2026-12-15, the safer reading: clearways only); a metered kerb its meters'
+  record says is a clearway in the peaks (and nothing else) is paid, then clearway (the mixed view above; brisbane.mjs meterClearway,
+  the clearway's hours its signs' where the Clearways layer draws one); a no stopping side's own fine and line (city.json kindFines,
+  noStopAfterpass: city-page.mjs). See docs/multi-city/brisbane.md.
   Sydney (public since 2026-12-15, owner pick "A": without Transport for NSW's 2018 clearway file, which Street View found missing
   extended clearways) covers what its data holds and says so (city.json words.title, covers and cardNote: public.mjs seoWords,
   city-pages.mjs): Waverley's kerbs (about 2021) and the Chatswood CBD's signs (May 2026, its street sweeping bans among them, each

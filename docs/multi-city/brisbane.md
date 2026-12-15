@@ -8,14 +8,16 @@ number below is in `data/brisbane/report.json`. No people's names.
 
 ## Short version
 
-- **What is on the map**: 12,657 kerb sides on 8,448 blocks (10,466 blocks and pieces; 3,521 blocks cut where a rule begins or ends):
+- **What is on the map**: 12,659 kerb sides on 8,449 blocks (10,467 blocks and pieces; 3,521 blocks cut where a rule begins or ends):
   - **No stopping at any time**, 11,196 sides: 10,942 yellow edge lines and 254 clearways "AT ALL TIMES", drawn in the no stopping ink
     ("No stopping at any time", fine "$345 to $518", tow away, no alerts).
-  - **Clearway hours**, 659 sides: no stopping in the hours on the signs, tow away (rules flagged 2 | 32), drawn and alerted like any
+  - **Clearway hours**, 615 sides: no stopping in the hours on the signs, tow away (rules flagged 2 | 32), drawn and alerted like any
     side with no parking hours, and worded "Clearway" on the page and in the pushes ("Clearway / Until 9am", "Clearway from 7am
     tomorrow", "… clearway 7am to 9am, tow away. Move your car before then.").
   - **Metered**, 802 sides: the shared paid card, "$6.85 an hour · 3 hours max", the side's hours ("Mon to Fri, 7am to 7pm, 7pm to
     10pm · Sat to Sun, 7am to 7pm"), the zone line ("Zone 1 · first 15 minutes free · capped at $18.25 a day · pay by app only").
+  - **Metered, then clearway**, 46 sides (35 kerbs, 3.4 km, owner pick 2026-12-15): a metered kerb that is a clearway in the peaks
+    (its meters' record says so: "CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY"), read by the hour in the page's mixed view (below).
 - **The clearways follow their signs**: the Clearways layer's `operational_time` disagrees with the Council's own sign register on about
   one line in five (Merivale Street's south-west side typed "7AM-9AM 4PM-7PM", signed "AT ALL TIMES"; Newnham Road's north side typed
   6:30 to 9:30 AM, signed 3:30 to 6:30 PM). Each 5 m of a clearway now takes the hours of its nearest clearway sign within 12 m of the
@@ -23,13 +25,17 @@ number below is in `data/brisbane/report.json`. No people's names.
   After it, of the 570 clearway sides with a sign on them, 554 match their signs, 14 change hours partway (a side drawn with the hours
   of most of it) and 2 don't (Ann Street, where one sign stands nearer the next block's line).
 - **Street View**: 11 sides read, 11 agree (table below). The first read, Merivale Street, disagreed with the layer and led to the fix above.
+  Then 4 metered, then clearway sides: 4 agree on the view's hours, 2 with a note (a 2022 plate's longest stay, a loading zone along
+  part of a kerb).
 - **Left out for a second pass**: the 51,984 signs' own rules (time limits, 2P, 1/4P, permits, loading, bus, taxi and mail zones, timed
   no stopping and no parking), the 23 traffic and permit areas' default limits, event day rules (Suncorp Stadium, the Gabba, Ballymore,
-  the Tennis Centre: by hand later, owner pick 2026-12-15), 109 metered sides whose meters name a peak hour rule the Clearways layer
-  doesn't draw (a bus or loading zone, timed no stopping). A blank kerb is not in the data, not free.
+  the Tennis Centre: by hand later, owner pick 2026-12-15), 66 metered sides (70 meter zones) whose meters name a bus, loading, taxi
+  or timed no stopping rule on the kerb. A blank kerb is not in the data, not free.
 - **Holidays**: Queensland Road Rules s 318(3), read in the Regulation in force on 11 December 2026: a sign that names days of the week
-  has no effect on a public holiday unless it says so; one with no days applies every day. Queensland's 2026 and 2027 holidays as
-  qld.gov.au lists them, the Ekka (Royal Queensland Show, Brisbane only: 12 August 2026, 11 August 2027) among them.
+  has no effect on a public holiday unless it says so; one with no days applies every day. One exception, for clearways only (owner
+  pick 2026-12-15): a clearway sign that names every day ("MON-SUN", 11 sides) applies on public holidays too, the safer reading over
+  s 318(3) read literally, as a wrong "free" costs a tow. Every other sign, meters included, keeps s 318(3). Queensland's 2026 and
+  2027 holidays as qld.gov.au lists them, the Ekka (Royal Queensland Show, Brisbane only: 12 August 2026, 11 August 2027) among them.
 
 ## What the Council publishes
 
@@ -56,15 +62,19 @@ Contact for the data: the portal's feedback form or the Contact Centre, 07 3403 
 - **Yellow lines**: 5 m pieces on the nearest block of their own street within 25 m (else any within 8 m), side by where they lie.
 - **Meters**: each zone on the nearest block of its street within 30 m, on the side its point lies; a side is metered all along the block
   when its zones' bays (6 m each) hold a quarter of it or 30 m. Rates by window: weekdays before 7 PM the weekday rate, evenings and
-  weekends the after hours rate. A zone whose record names another kerb rule ("CLEARWAY 7AM-9AM,4PM-7PM MON-FRI TOWAWAY", "BUS ZONE
-  4PM-7PM", "LOADING ZONE 5AM-7PM") is no metered side: the page has no view for a kerb paid at some hours and no stopping at others,
-  so a clearway the Clearways layer draws there shows (its tow, its alert) and the meter doesn't.
+  weekends the after hours rate. A side whose zones name a clearway on the kerb and nothing else ("CLEARWAY 7AM-9AM,4PM-7PM MON-FRI
+  TOWAWAY", "C/W 7-11AM,2-7PM MON-SAT TOWAWAY") is metered, then clearway: its paid rules around the clearway's hours, then the
+  clearway's. The clearway's hours are the side's own clearway signs' where the Clearways layer draws one along it (35 sides; 32 agree
+  with the meters' record, 3 don't: Ipswich Road's meter says 4 to 7 PM, its signs and Street View 4 to 6 PM; Ann Street's says Monday
+  to Saturday, its signs and Street View Monday to Friday), else the meters' record's (5 sides). A zone naming any other rule ("BUS ZONE
+  4PM-7PM", "LOADING ZONE 5AM-7PM", "NO STOPPING 7AM-9AM", a taxi zone, alone or beside a clearway) leaves its side out, as before: a
+  clearway the Clearways layer draws there shows (its tow, its alert) and the meter doesn't.
 - **A side's rule**: a rule is drawn where it runs 25 m or more (a corner's 10 m of yellow line, the road rule's own 10 and 20 m, is left
   out), joined across 10 m gaps, run to the block's end within 10 m, all the block at 80% of its kerb; on each piece of a block a side
-  takes its strictest rule covering half of it: no stopping, then a clearway's hours, then a meter.
+  takes its strictest rule covering half of it: no stopping, then a meter under a clearway, then a clearway's hours, then a meter.
 - **Rules**: no stopping `[d, 0, 24, 31, 0, 99]` (1 | 2 | 32 | 64) every day; a clearway's windows flag 2 | 32, plus 1 where its sign
-  names no days ("DAILY", "7AM - 7PM"); a meter's windows flag 128 at their rate (`paid`, 31 entries). Signs naming days, "MON-SUN" too,
-  stop on holidays (s 318(3) read literally); every meter's hours name days.
+  names no days ("DAILY", "7AM - 7PM") or every day ("MON-SUN"); a meter's windows flag 128 at their rate (`paid`, 31 entries). Signs
+  naming some days stop on holidays (s 318(3)); every meter's hours name days, so meters stop on them, "MON-SUN" too.
 - **Neighbourhoods**: the suburbs in the Council's data; the welcome card shows the 24 with most kerb drawn.
 
 ## Australian English
@@ -78,6 +88,22 @@ dialect (`city-pages.mjs britishOf`). Pushes (`lib/notify-core.js`, `lib/cities.
 word for its no parking rule (`words_au.ban`, "Clearway") and "tow away" where the City tows (city.json `tow: 'yes'`). No language switch.
 City-page edits added for any city: `kindFines` (a kind's own fine: Brisbane's no stopping sides "$345 to $518") and `noStopAfterpass` (a no
 stopping side's own line); every other page is byte for byte as before.
+
+## Metered, then clearway (15 December 2026)
+
+Owner pick 2026-12-15 (open question 1 below). A metered kerb that is a clearway in the peaks is the page's "paid, then residents
+only" view (Valencia's orange zone, Lisbon's nights: CLAUDE.md) with a clearway as the rule outside the paid hours: `city-page.mjs`
+MIX_BAN (its rows' test, flag 32 without 256, and its words), the same markMix, mixNow and alerts, so Valencia's and Lisbon's pages
+stay byte for byte. In its paid hours it is a metered side: "Metered parking / Until 4pm", the paid card (price, longest stay, its
+paid hours around the clearway, zone), the clearway's next window as its facts ("Clearway Wed 4pm to 7pm · In 6 hr") and line, the
+paid line then city.json `mixedAfterpass` ("Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow
+company's release fee."). In the clearway's hours it reads as Brisbane's clearways do: "Clearway / Until 9am", red, "Ends in 1 hr",
+the $518 fine, the window's line and holiday card, then the paid card (the next paid window's rate) and the clearway line. Outside
+both, "Park until Thu 7am". Its alerts arm the clearway windows only (its paid rules stay out of the watch), and pushes read as any
+clearway's ("… clearway 7am to 9am, tow away"); the other side's row and the hover card say "Clearway until Wed 9am" (the view's
+words, "No parking until", in Brisbane's). The street pages: "Paid Mon to Fri 9am to 4pm; Mon to Fri 7pm to 10pm; Sat and Sun 7am
+to 7pm; Clearway Mon to Fri 7am to 9am, tow-away; …" (`city-hoods.mjs`). `check-city.mjs` reads one an hour into a weekday clearway
+that a paid window follows, and an hour after it.
 
 ## Oceania on /cities
 
@@ -106,6 +132,15 @@ Read on 15 December 2026 in Claude in Chrome, the camera aimed at the Council's 
 | 10 | Carl Street, east side, Woolloongabba (119106846-1583480711) | Metered, $3.45 an hour, 12 hours, Mon to Fri 7am to 7pm, Zone 2 | "12P METER 7am-7pm", zone plate | Nov 2024 | Agrees |
 | 11 | Merivale Street, north-east side (26336174-26336194.1) | Metered, 3 hours, Zone 1 | "3P METER", zone 5394, cars in its bays | Nov 2024 | Agrees |
 
+The metered, then clearway sides, read the same day (a meter and a clearway sign on one kerb). 4 sides, 4 agree on the view's hours:
+
+| # | Side (block) | The map | The street | Imagery | |
+|---|---|---|---|---|---|
+| 12 | Ipswich Road, east side, Woolloongabba (1312962672-183922588) | Clearway Mon to Fri 7 to 9am, 4 to 6pm; metered 9am to 4pm, $6.85, 2 hours | "C 7-9, 4-6 Mon-Fri, tow away" over "2P METER 9-4" | Oct 2026 | Agrees (its meters' record says 4 to 7 PM; the signs, 4 to 6) |
+| 13 | Turbot Street, north-west side, Creek St to Bowen St (73074311-26335167) | Clearway Mon to Fri 7 to 9am, 4 to 7pm; metered 9am to 4pm, 7 to 10pm, weekends 7am to 7pm, 3 hours | "C 7-9, 4-7 Mon-Fri, tow away" over "3P METER 9-4, 7-10, 7-7", zone 4273 | Jul 2022 | Agrees |
+| 14 | Wickham Street, south-east side, Ballow St to Constance St (26335152-26335153) | As Turbot Street's | "C 7-9, 4-7 Mon-Fri, tow away" over "1P METER 9-4, 7-10, 7-7", zone 4355 | Jul 2022 | Agrees on the hours; the 2022 plate says 1P where the zone's record (and the card) says 3 hours |
+| 15 | Ann Street, north-west side, Clark Lane to Wharf St (288428645-12317670245.1) | Clearway Mon to Fri 7 to 11am, 2 to 7pm; metered 11am to 2pm, 7 to 10pm, 3 hours | "C 7-11, 2-7 Mon-Fri, tow away" over "3P METER 11-2" on its south-west part; at 417 Ann St the same clearway over "LOADING ZONE 11-2 Mon-Fri" on its north-east part | Jun 2025 | Agrees on the clearway (Monday to Friday, its signs, not its meter's record's Monday to Saturday); the loading zone, a sign's own rule, isn't on the map |
+
 Not counted, where the imagery couldn't tell: Caxton Street's north-east side (a clearway "C" over 2P, its hours unreadable), Waterworks
 Road's north side (a T2 transit lane sign with a small plate under it), Wickham Terrace (a bus in the way), Austin and Wyandra Streets (no
 sign readable), Crown Street (imagery from 2007), Kingsford Smith Drive (a junction, no kerb in view).
@@ -113,7 +148,8 @@ sign readable), Crown Street (imagery from 2007), Kingsford Smith Drive (a junct
 ## What the map can and cannot say
 
 - It can say: where a clearway stands and its hours, as its signs read; where a yellow line or a clearway at all times means no stopping;
-  a meter's hours, rates, longest stay, zone, free minutes and daily cap; what Queensland's public holidays change.
+  a meter's hours, rates, longest stay, zone, free minutes and daily cap; a metered kerb that is a clearway in the peaks, paid between
+  them; what Queensland's public holidays change.
 - It cannot say (yet): time limits (2P, 1/4P), permit and resident permit excepted parking, loading, bus, taxi and mail zones, timed no
   stopping and no parking signs, the traffic and permit areas' default limits, event days, school zones, temporary signs. The signs hold
   most of it, a second pass.
@@ -121,11 +157,10 @@ sign readable), Crown Street (imagery from 2007), Kingsford Smith Drive (a junct
 ## Open questions
 
 For the owner:
-1. **A metered kerb that is a clearway in the peaks** (about 50 meter zones on the Clearways layer's kerbs, 109 more with a bus, loading or
-   timed no stopping rule): the clearway shows and the meter doesn't, so between the peaks the side reads "Park until 4pm" without its
-   price. A "paid, then clearway" view (the mixed view with a tow-away window instead of the residents') would show both: a new view.
-2. **"MON-SUN" on a clearway sign** names days, so s 318(3) read literally stops it on public holidays (11 sides). "DAILY", or hours with
-   no days, don't (52 sides run on holidays too).
+1. ~~**A metered kerb that is a clearway in the peaks**~~ Decided 15 December 2026: the "paid, then clearway" view, built the same day
+   (46 sides above). Still left out: 66 metered sides whose meters name a bus, loading, taxi or timed no stopping rule.
+2. ~~**"MON-SUN" on a clearway sign**~~ Decided 15 December 2026: it applies on public holidays too, as "DAILY" does (11 sides; the
+   safer reading, as a wrong "free" costs a tow). Clearways only: every other sign keeps s 318(3) read literally.
 3. **Signs as the clearways' hours**: the sign register wins over the Clearways layer where they differ (142 lines); 113 lines have no
    clearway sign within 12 m and keep the layer's hours, the less certain part (9.1 of 86.2 km).
 4. **Second pass**: the signs' own rules (time limits, permits, loading zones), each run from its sign the way its arrow points; and the
