@@ -15,11 +15,12 @@
 // 30 December 2020), art. 8: paid « de segunda-feira a sexta-feira, exceto feriados, das 9h00 às 19h00 », its Annex V the streets
 // paid to 1 AM and on Saturday mornings; art. 16: at most 2 hours in the red and brown tariffs, 4 in the green and yellow;
 // EMEL's tariffs page (the prices since 4 August 2026, its chart): green €0.85, yellow €1.25, red €1.70, brown €2.10 an hour,
-// the daily ticket €2.15 (green) and €3.15 (yellow). A residents' curb is theirs at every hour. Left out, with the reason in
-// report.json: the curbs paid by day and residents' only at night ("Tarifado + Residente noturno": the page has no view for a
-// side both paid and closed to visitors yet, as Valencia's orange zone), the ZAAC (the historic quarters' restricted car access
-// zones, RGEPVP art. 17) and a line whose hours aren't EMEL's usual ones. A side whose lines cover only part of its block is
-// drawn only along them, its block cut into pieces (sideSpans, cutsOf).
+// the daily ticket €2.15 (green) and €3.15 (yellow). A residents' curb is theirs at every hour. A curb paid by day and residents'
+// only at night ("Tarifado + Residente noturno", "2ª A 6ª 9-19H E RESIDENTES 19-9H") is paid in its hours and the residents' every
+// night, weekends and holidays included, as its signs read (no days on the residents' plate): free by day on weekends and holidays.
+// The page's "paid, then residents only" view (owner pick 2026-12-15, Valencia's orange zone's). Left out, with the reason in report.json:
+// the ZAAC (the historic quarters' restricted car access zones, RGEPVP art. 17) and a line whose hours aren't EMEL's usual ones. A
+// side whose lines cover only part of its block is drawn only along them, its block cut into pieces (sideSpans, cutsOf).
 //
 // Run: node scripts/cities/lisbon.mjs [--refresh]   (inputs cached in private/cache/lisbon/, gitignored)
 import fs from 'node:fs';
@@ -66,13 +67,17 @@ export const PRICES_CHECKED = '2026-12-15';   // when TARIFFS and DAILY were las
 const MON_FRI = [1, 2, 3, 4, 5];
 /**
  * EMEL's hours ("2ª A 6ª 9-19H", "2ª A 6ª 9-1H DIA SEGUINTE | SAB. 9-13H", "24 HORAS") → { windows: [{ days, from, to }] } for a
- * paid curb, { always: true } for "24 HORAS", { night: true } for a paid curb that is residents' only at night ("… E RESIDENTES
- * 19-9H"), or null when unreadable. A window ending "DIA SEGUINTE" (the next day) crosses midnight: to < from.
+ * paid curb, { always: true } for "24 HORAS", its paid windows and `night` for a curb that is residents' only at night ("2ª A 6ª
+ * 9-19H E RESIDENTES 19-9H": paid weekdays 9 to 19, then the residents'; "9-1H E RESIDENTES 1-9H" to 1 AM), or null when
+ * unreadable. A window ending "DIA SEGUINTE" (the next day) crosses midnight: to < from.
  */
 export function hoursOf(horario) {
   const h = ws(horario).toUpperCase();
   if (/^24 ?H(ORAS)?$/.test(h)) return { always: true };
-  if (/RESIDENTES/.test(h)) return /^2ª A 6ª 9-(19|1)H E RESIDENTES (19|1)-9H$/.test(h) ? { night: true } : null;
+  if (/RESIDENTES/.test(h)) {
+    const m = /^2ª A 6ª 9-(19|1)H E RESIDENTES (19|1)-9H$/.exec(h);   // the residents' night begins when the paid hours end
+    return m && m[1] === m[2] ? { windows: [{ days: MON_FRI, from: 9, to: +m[1] }], night: true } : null;
+  }
   const windows = [];
   for (const part of h.split('|').map((s) => s.trim())) {
     let m = /^2ª A 6ª (\d{1,2})-(\d{1,2})H( DIA SEGUINTE)?$/.exec(part);
@@ -83,27 +88,28 @@ export function hoursOf(horario) {
   }
   return windows.length ? { windows } : null;
 }
-/** EMEL's product ("Tarifa Vermelha", "Bilhete Diário Tarifa Verde", "Exclusivo para residentes") → { tariff, daily } or {}. */
+/** EMEL's product ("Tarifa Vermelha", "Bilhete Diário Tarifa Verde", "Tarifa Amarela + Residente Noturno", "Exclusivo para
+ *  residentes") → { tariff, daily } or {}. */
 export function tariffOf(produto) {
   const p = ws(produto).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  const m = /^(bilhete diario )?tarifa (verde|amarela|vermelha|castanha)$/.exec(p);
-  return m ? { tariff: m[2], daily: !!m[1] } : {};
+  const m = /^(bilhete diario )?tarifa (verde|amarela|vermelha|castanha)( \+ residente noturno)?$/.exec(p);
+  return m && !(m[1] && m[3]) ? { tariff: m[2], daily: !!m[1] } : {};
 }
 /**
- * One EMEL line → what the map makes of it: { use: 'paid', tariff, daily, hours, zone } (a paid curb), { use: 'residents' } (a
- * curb for the zone's residents at every hour), or { use, why } for a line left out: 'night' (paid by day, residents' only at
- * night), 'zaac' (a restricted access zone) or 'odd' (hours or a product this build doesn't read).
+ * One EMEL line → what the map makes of it: { use: 'paid', tariff, daily, hours, zone } (a paid curb), the same with use 'night'
+ * (paid by day, residents' only at night), { use: 'residents' } (a curb for the zone's residents at every hour), or { use, why }
+ * for a line left out: 'zaac' (a restricted access zone) or 'odd' (hours or a product this build doesn't read).
  */
 export function useOf(row) {
   const tip = ws(row.tipologia), zone = ws(row.zonaNr), h = hoursOf(row.horario);
   if (ws(row.zonaTipo) === 'ZAAC') return { use: 'zaac', why: 'restricted car access zone (ZAAC, RGEPVP art. 18): entering and parking paid by its own tariff, 4 hours a day at most' };
   if (tip === 'Residente') return h && h.always ? { use: 'residents', zone } : { use: 'odd', why: `residents' hours "${row.horario}"` };
-  if (tip === 'Tarifado + Residente noturno') return { use: 'night', why: 'paid by day, residents only at night: no view on the page yet' };
-  if (tip !== 'Tarifado') return { use: 'odd', why: `type "${row.tipologia}"` };
-  const t = tariffOf(row.produto);
+  if (tip !== 'Tarifado' && tip !== 'Tarifado + Residente noturno') return { use: 'odd', why: `type "${row.tipologia}"` };
+  // (two rows typed Tarifado name the residents' nights in their hours and product: theirs too)
+  const night = tip !== 'Tarifado' || !!(h && h.night) || /noturno/i.test(ws(row.produto)), use = night ? 'night' : 'paid', t = tariffOf(row.produto);
   if (!t.tariff || (t.daily && !DAILY[t.tariff])) return { use: 'odd', why: `product "${row.produto}"` };
   if (!h || !h.windows) return { use: 'odd', why: `paid hours "${row.horario}"` };
-  return { use: 'paid', ...t, hours: ws(row.horario).toUpperCase(), zone };
+  return { use, ...t, hours: ws(row.horario).toUpperCase(), zone };
 }
 
 /** EMEL's rows → its lines: the rows sharing a line and a rule (type, product, hours, zone) once, their spaces summed. */
@@ -125,6 +131,16 @@ export const paidRules = (hours, key) => hoursOf(hours).windows.flatMap((w) => w
   .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 /** A residents' curb: theirs at every hour, holidays too (seven all-day rules, flag 1 | 32 | 256: "Permit holders only"). */
 export const residentRules = () => [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING | FLAG.PERMIT]);
+/** A curb paid by day and residents' only at night ("2ª A 6ª 9-19H E RESIDENTES 19-9H"): its paid rules, then the residents' every
+ *  night from the end of its paid hours to 9 AM, weekends and holidays included (permit rules, flag 1 | 32 | 256, split at
+ *  midnight). Its signs read so: "PAGO DE SEGUNDA A SEXTA FEIRA DAS 9.00H ÀS 19.00H", then "EXCLUSIVO A RESIDENTES COM DÍSTICO DA
+ *  ZONA DAS 19.00H ÀS 9.00H", no days (Street View: Rua Luciano Cordeiro, June 2026; Rua Carlos Ribeiro, April 2026). By day on a
+ *  weekend or a holiday it is free: no rule. */
+export function nightRules(hours, key) {
+  const RES = FLAG.NOT_SUSPENDED | FLAG.NO_PARKING | FLAG.PERMIT, end = hoursOf(hours).windows[0].to;
+  const nights = [0, 1, 2, 3, 4, 5, 6].flatMap((d) => (end > 9 ? [[d, end, 24, 31, 0, RES], [d, 0, 9, 31, 0, RES]] : [[d, end, 9, 31, 0, RES]]));
+  return [...paidRules(hours, key), ...nights];
+}
 /** The paid card's entry for a tariff in a zone: the price an hour and the longest stay, or the daily ticket's price; the zone. */
 export function paidEntry(tariff, daily, zone) {
   const T = TARIFFS[tariff], z = zone ? ` · zone ${zone}` : '';
@@ -188,9 +204,9 @@ export const MIN_M = 5;          // a side's rule needs one space's worth of cur
 export const MIN_SHARE = 0.25;   // and its lines along a quarter of the block (less the corners), or MIN_OWN m
 export const MIN_OWN = 30;
 /**
- * A side's lengths by use (and, for paid, by tariff, hours and zone) → its rule, or { skip }: the use with the most curb, kept
- * when it has MIN_M m and covers MIN_SHARE of the block's curb or MIN_OWN m (two residents' spaces don't make a 200 m block
- * residents' only); a side whose most curb is left out (paid by day and residents' at night, ZAAC) is left out.
+ * A side's lengths by use (and, for paid and night lines, by tariff, hours and zone: `len.night` for the night lines' own) → its
+ * rule, or { skip }: the use with the most curb, kept when it has MIN_M m and covers MIN_SHARE of the block's curb or MIN_OWN m
+ * (two residents' spaces don't make a 200 m block residents' only); a side whose most curb is left out (ZAAC) is left out.
  */
 export function sideRule(len, blockLen) {
   const uses = Object.entries(len.use).sort((a, b) => b[1] - a[1]);
@@ -198,14 +214,16 @@ export function sideRule(len, blockLen) {
   const [use, own] = uses[0];
   if (own < MIN_M) return { skip: 'less than one space of curb' };
   if (own < MIN_OWN && own < MIN_SHARE * Math.max(blockLen - 20, blockLen / 2)) return { skip: 'a few spaces on a long block' };
-  if (use === 'night' || use === 'zaac' || use === 'odd') return { skip: `mostly ${use}` };
+  if (use === 'zaac' || use === 'odd') return { skip: `mostly ${use}` };
   if (use === 'residents') return { use, rules: residentRules() };
-  // a paid side: its tariff (by length), then that tariff's hours and zone
-  const tk = topOf(len.tariff), [tariff, d] = tk.split('|'), daily = d === 'd';
-  const hours = topOf(len.hours[tk]), zone = topOf(len.zone[tk]);
+  // a paid side: its tariff (by length), then that tariff's hours and zone; a side paid by day and residents' only at night the
+  // same from its night lines, then the residents' hours around them
+  const by = use === 'night' ? len.night : len;
+  const tk = topOf(by.tariff), [tariff, d] = tk.split('|'), daily = d === 'd';
+  const hours = topOf(by.hours[tk]), zone = topOf(by.zone[tk]);
   const key = paidKey(tariff, daily, zone);
-  return { use, tariff, daily, zone, key, share: len.tariff[tk] / Object.values(len.tariff).reduce((a, b) => a + b, 0),
-    rules: paidRules(hours, key) };
+  return { use, tariff, daily, zone, key, share: by.tariff[tk] / Object.values(by.tariff).reduce((a, b) => a + b, 0),
+    rules: use === 'night' ? nightRules(hours, key) : paidRules(hours, key) };
 }
 
 export const WHOLE = 0.6;   // a side whose own lines cover less of its curb than this is drawn only along them
@@ -319,13 +337,13 @@ async function main() {
       if (!hit) continue;
       placedPieces++; got++; if (hit.named) named++;
       const k = hit.b.id + '|' + (hit.off > 0 ? 'L' : 'R');
-      if (!bySide.has(k)) bySide.set(k, { use: {}, tariff: {}, hours: {}, zone: {}, hood: {}, street: {}, at: {} });
+      if (!bySide.has(k)) bySide.set(k, { use: {}, tariff: {}, hours: {}, zone: {}, hood: {}, street: {}, at: {}, night: { tariff: {}, hours: {}, zone: {} } });
       const s = bySide.get(k), add = (o, x, n = p.len) => { o[x] = (o[x] || 0) + n; };
       add(s.use, u.use); add(s.hood, ws(r.freguesia)); add(s.street, ws(r.localizacao));
       (s.at[u.use] ||= []).push([hit.t - p.len / 2, hit.t + p.len / 2]);
-      if (u.use === 'paid') {
-        const tk = u.tariff + '|' + (u.daily ? 'd' : 'h');
-        add(s.tariff, tk); add(s.hours[tk] ||= {}, u.hours); add(s.zone[tk] ||= {}, u.zone);
+      if (u.use === 'paid' || u.use === 'night') {   // (a night line's tariff, hours and zone kept apart: sideRule)
+        const by = u.use === 'paid' ? s : s.night, tk = u.tariff + '|' + (u.daily ? 'd' : 'h');
+        add(by.tariff, tk); add(by.hours[tk] ||= {}, u.hours); add(by.zone[tk] ||= {}, u.zone);
       }
     }
     if (!got) unplaced.push(`${ws(r.localizacao)} (${ws(r.freguesia)}, ${u.use})`);
@@ -346,7 +364,7 @@ async function main() {
   const cross = crossNames(blocks);
   const byBlock = new Map();
   for (const [k, v] of sideOut) { const [id, lr] = k.split('|'); if (!byBlock.has(id)) byBlock.set(id, []); byBlock.get(id).push([lr, v]); }
-  const out = [], paid = {}, counts = { paid: 0, residents: 0 }, byTariff = {}, mixedTariff = [], partial = { paid: 0, residents: 0, examples: [] };
+  const out = [], paid = {}, counts = { paid: 0, residents: 0, night: 0 }, byTariff = {}, mixedTariff = [], partial = { paid: 0, residents: 0, night: 0, examples: [] };
   let unnamedStreet = 0, nSides = 0, cutBlocks = 0;
   for (const [id, sides] of byBlock) {
     const b = blockById.get(id), [a, z] = cross.get(b);
@@ -356,10 +374,11 @@ async function main() {
     sides.sort((x, y) => x[0].localeCompare(y[0]));
     for (const [lr, v] of sides) {
       nSides++; counts[v.use]++;
-      if (v.use === 'paid') {
+      if (v.use === 'paid' || v.use === 'night') {
         paid[v.key] = paidEntry(v.tariff, v.daily, v.zone);
-        const t = (v.daily ? 'daily ' : '') + v.tariff; byTariff[t] = (byTariff[t] || 0) + 1;
-        if (v.share < 0.8) mixedTariff.push(`${b.name} (${id} ${lr}): ${Object.entries(v.s.tariff).map(([t2, n]) => `${t2} ${Math.round(n)} m`).join(', ')}`);
+        const t = (v.use === 'night' ? 'by day, residents at night ' : '') + (v.daily ? 'daily ' : '') + v.tariff; byTariff[t] = (byTariff[t] || 0) + 1;
+        const own = v.use === 'night' ? v.s.night.tariff : v.s.tariff;
+        if (v.share < 0.8) mixedTariff.push(`${b.name} (${id} ${lr}): ${Object.entries(own).map(([t2, n]) => `${t2} ${Math.round(n)} m`).join(', ')}`);
       }
     }
     const base = { s: b.name || topOf(streetLen), l: [...new Set([a, z].filter(Boolean))].join(' - '), ...(topOf(hoodLen) ? { h: topOf(hoodLen) } : {}) };
@@ -388,7 +407,7 @@ async function main() {
     }
   }
   out.sort((x, y) => x.c.localeCompare(y.c, 'en', { numeric: true }));
-  log(`${out.length} blocks and pieces, ${nSides} sides: ${counts.paid} paid, ${counts.residents} residents only; ${partial.paid + partial.residents} drawn only along their lines (${cutBlocks} blocks cut); ${skipped.length} sides left out`);
+  log(`${out.length} blocks and pieces, ${nSides} sides: ${counts.paid} paid, ${counts.residents} residents only, ${counts.night} paid by day and residents' at night; ${partial.paid + partial.residents + partial.night} drawn only along their lines (${cutBlocks} blocks cut); ${skipped.length} sides left out`);
 
   // the welcome card's neighborhoods: the parishes (freguesias), framed by their blocks (2nd to 98th percentile)
   const byHood = {};
@@ -406,7 +425,7 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, preview: true, sources: [SOURCES.lines.page, SOURCES.osm.page],
       license: 'A derived database of OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright) and of EMEL\'s on-street parking spaces (dados.emel.pt, CC BY-SA, EMEL); this file is offered under the ODbL 1.0, and EMEL\'s content in it under CC BY-SA, crediting EMEL.',
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends; paid sides (flag 128, holidays off; the rate named by rule[7] in `paid`), residents\' sides (seven all-day rules, flag 1 | 32 | 256); a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends; paid sides (flag 128, holidays off; the rate named by rule[7] in `paid`), residents\' sides (seven all-day rules, flag 1 | 32 | 256), sides paid by day and residents\' at night (paid rules, then permit rules flagged 1 | 32 | 256 every night, from the end of the paid hours to 9 AM); a side not listed is not in the data' },
     paid: Object.fromEntries(Object.entries(paid).sort(([p], [q]) => p.localeCompare(q, 'en', { numeric: true }))),
     b: out }));
   const city = cityJson({ bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map((v) => +v.toFixed(4))),
@@ -422,6 +441,7 @@ async function main() {
     rules: {
       paid: 'Tarifado: paid in its hours (art. 8 of the RGEPVP and its Annex V: Monday to Friday 9 to 19, some streets to 1 AM and on Saturdays 9 to 13), holidays off, the rate and longest stay of its tariff (EMEL, since 4 August 2026)',
       residents: 'Residente, "24 HORAS": the zone\'s residents\' at every hour, holidays too (flag 1 | 32 | 256)',
+      night: 'Tarifado + Residente noturno, "2ª A 6ª 9-19H E RESIDENTES 19-9H" (to 1 AM on some streets): paid in its hours, holidays off, at its tariff; the zone\'s residents\' every night, from the end of the paid hours to 9 AM, weekends and holidays included (permit rules, flag 1 | 32 | 256), as its signs read ("EXCLUSIVO A RESIDENTES COM DÍSTICO DA ZONA DAS 19.00H ÀS 9.00H", no days); free by day on weekends and holidays: the page\'s "paid, then residents only" view',
       leftOut: why,
     },
     placement: {
@@ -431,12 +451,13 @@ async function main() {
     sides: { placed: bySide.size, kept: nSides, skipped: tally(skipped, (x) => x.why), skippedExamples: skipped.slice(0, 15).map((x) => `${x.street} (${x.side}): ${x.why}`),
       mixedTariff: mixedTariff.length, mixedTariffExamples: mixedTariff.slice(0, 10),
       alongLines: { rule: `a side whose own lines cover under ${WHOLE * 100}% of its curb (the block less 20 m of corners, at least half) is drawn only along them (lines under ${GAP} m apart as one stretch), the block cut into pieces where its sides begin and end`,
-        paid: partial.paid, residents: partial.residents, blocksCut: cutBlocks, examples: partial.examples.slice(0, 15) } },
+        paid: partial.paid, residents: partial.residents, night: partial.night, blocksCut: cutBlocks, examples: partial.examples.slice(0, 15) } },
     out: { blocks: byBlock.size, entries: out.length, sides: nSides, bothSides: out.filter((x) => x.d.length === 2).length, ...counts, byTariff,
       paidKeys: Object.keys(paid).length, unnamedStreet, parishes: neighborhoods.length,
       byHours: tally([...sideOut.values()].filter((v) => v.use === 'paid').map((v) => v.rules), (rs) => [...new Set(rs.map((q) => `${q[1]}-${q[2]}`))].join(' ') + (rs.some((q) => q[0] === 6) ? ' +Sat' : '')),
+      nightByHours: tally([...sideOut.values()].filter((v) => v.use === 'night').map((v) => v.rules.filter((q) => q[5] & FLAG.PAID)), (rs) => [...new Set(rs.map((q) => `${q[1]}-${q[2]}`))].join(' ')),
       segmentsMB: +(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2) },
-    holidays: { kept: Object.keys(city.holidays).length, rule: 'Portugal\'s thirteen public holidays (Código do Trabalho, art. 234) and Lisbon\'s, 13 June (Santo António). The RGEPVP\'s art. 8 pays "de segunda-feira a sexta-feira, exceto feriados": every paid rule stops on them; residents\' curbs don\'t.' },
+    holidays: { kept: Object.keys(city.holidays).length, rule: 'Portugal\'s thirteen public holidays (Código do Trabalho, art. 234) and Lisbon\'s, 13 June (Santo António). The RGEPVP\'s art. 8 pays "de segunda-feira a sexta-feira, exceto feriados": every paid rule stops on them; residents\' curbs don\'t, and a curb paid by day and residents\' at night is free by day and theirs at night.' },
   };
   fs.writeFileSync(OUT + 'report.json', JSON.stringify(report, null, 1) + '\n');
   for (const f of ['segments.json', 'city.json', 'report.json']) log(`wrote data/lisbon/${f} (${Math.round(fs.statSync(OUT + f).size / 1024)} KB)`);
@@ -474,22 +495,26 @@ export function cityJson({ bounds, neighborhoods = [], fetched }) {
     creditUrl: SOURCES.lines.page,
     paidNote: 'Pay at the meter or in the ePark, Via Verde, EasyPark, MAKSU or PaySimplex app',
     paidAfterpass: 'Not paying, or staying past the time paid: a fine (coima) of €30 to €150. Two hours past it, the car can be clamped or towed.',
+    // the line under the card of a curb paid by day and residents' at night, in its paid hours and outside them
+    // (scripts/cities/city-page.mjs, the mixed edits)
+    mixedAfterpass: 'Every night, from the end of the paid hours to 9 AM, weekends and holidays included, only the zone\'s residents may park: a car without its EMEL resident permit gets a fine (coima) of €60 to €300, and can be towed. By day on weekends and holidays, it is free.',
     words: {
       what: 'parking rules', tagline: 'the paid and residents\' curbs of every street',
       source: 'EMEL\'s open data',
-      rule: 'Lisbon\'s street parking is run by EMEL: paid on weekdays, 9 AM to 7 PM (on some streets to 1 AM, and Saturday mornings), at one of four tariffs, green, yellow, red or brown, for 2 or 4 hours at most; free at night, on weekends and on holidays. Some curbs are for the zone\'s residents at every hour.',
+      rule: 'Lisbon\'s street parking is run by EMEL: paid on weekdays, 9 AM to 7 PM (on some streets to 1 AM, and Saturday mornings), at one of four tariffs, green, yellow, red or brown, for 2 or 4 hours at most; free at night, on weekends and on holidays. Some curbs are for the zone\'s residents at every hour, and some are paid by day and for its residents only at night, every night.',
       afterpass: 'Residents only, at any hour: a car without the zone\'s EMEL resident permit gets a fine (coima) of €60 to €300, and can be towed.',
-      dataNotes: 'The curbs come from EMEL\'s on-street parking spaces (dados.emel.pt), lines drawn along the curb with their type, hours, zone and tariff. Each was put on its side of the OpenStreetMap street it runs along, and a side shows the rule of most of its curb. The prices are EMEL\'s since August 4, 2026. Left out: the curbs paid by day and for residents at night, the historic quarters\' restricted access zones, and loading, disabled and other reserved spaces, which aren\'t in the data. A street the map leaves blank is not in the data, not free.',
-      alerts: 'Alerts and calendar reminders run on Lisbon time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out.',
-      holidays: 'Paid curbs are free on Portugal\'s public holidays and on Lisbon\'s own, June 13 (Santo António); residents\' curbs stay theirs.',
+      dataNotes: 'The curbs come from EMEL\'s on-street parking spaces (dados.emel.pt), lines drawn along the curb with their type, hours, zone and tariff. Each was put on its side of the OpenStreetMap street it runs along, and a side shows the rule of most of its curb. The prices are EMEL\'s since August 4, 2026. A curb paid by day and for residents at night is theirs every night, weekends and holidays included, as its signs read. Left out: the historic quarters\' restricted access zones, and loading, disabled and other reserved spaces, which aren\'t in the data. A street the map leaves blank is not in the data, not free.',
+      alerts: 'Alerts and calendar reminders run on Lisbon time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out. A curb paid by day and for residents at night alerts you before its residents\' hours begin.',
+      holidays: 'Paid curbs are free on Portugal\'s public holidays and on Lisbon\'s own, June 13 (Santo António); residents\' curbs stay theirs, and the curbs paid by day and for residents at night are free by day and theirs at night.',
     },
     words_pt: {
       name: 'Lisboa', hood: 'freguesia',   // the welcome card's and the street pages' neighborhoods are the City's parishes
-      rule: 'O estacionamento na via pública em Lisboa é gerido pela EMEL: pago nos dias úteis, das 9h às 19h (em algumas ruas até à 1h, e ao sábado de manhã), numa de quatro tarifas, verde, amarela, vermelha ou castanha, por 2 ou 4 horas no máximo; gratuito à noite, aos fins de semana e nos feriados. Alguns lugares são só para os residentes da zona, a qualquer hora.',
+      rule: 'O estacionamento na via pública em Lisboa é gerido pela EMEL: pago nos dias úteis, das 9h às 19h (em algumas ruas até à 1h, e ao sábado de manhã), numa de quatro tarifas, verde, amarela, vermelha ou castanha, por 2 ou 4 horas no máximo; gratuito à noite, aos fins de semana e nos feriados. Alguns lugares são só para os residentes da zona, a qualquer hora, e outros são pagos de dia e só para os seus residentes à noite, todas as noites.',
       afterpass: 'Só residentes, a qualquer hora: um carro sem o dístico de residente da zona, da EMEL, leva uma coima de 60 € a 300 € e pode ser rebocado.',
-      dataNotes: 'Os lugares vêm dos dados da EMEL sobre o estacionamento na via pública (dados.emel.pt), linhas desenhadas ao longo do passeio com o tipo, o horário, a zona e a tarifa. Cada uma foi posta no seu lado da rua do OpenStreetMap ao longo da qual corre, e cada lado mostra a regra da maior parte do seu passeio. Os preços são os da EMEL desde 4 de agosto de 2026. Ficam de fora: os lugares pagos de dia e só para residentes à noite, as zonas de acesso condicionado dos bairros históricos, e os lugares de cargas e descargas, para pessoas com mobilidade reduzida e outros reservados, que não estão nos dados. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja gratuita.',
-      alerts: 'Os alertas e os lembretes do calendário seguem a hora de Lisboa. Um lugar pago não tem alerta: ative o temporizador, e ele avisa-o antes de o seu tempo acabar.',
-      holidays: 'O estacionamento pago é gratuito nos feriados nacionais e no feriado de Lisboa, 13 de junho (Santo António); os lugares de residentes continuam só para eles.',
+      mixedAfterpass: 'Todas as noites, do fim do horário pago às 9h, fins de semana e feriados incluídos, só os residentes da zona podem estacionar: um carro sem o dístico de residente da zona, da EMEL, leva uma coima de 60 € a 300 € e pode ser rebocado. De dia, aos fins de semana e feriados, é gratuito.',
+      dataNotes: 'Os lugares vêm dos dados da EMEL sobre o estacionamento na via pública (dados.emel.pt), linhas desenhadas ao longo do passeio com o tipo, o horário, a zona e a tarifa. Cada uma foi posta no seu lado da rua do OpenStreetMap ao longo da qual corre, e cada lado mostra a regra da maior parte do seu passeio. Os preços são os da EMEL desde 4 de agosto de 2026. Um lugar pago de dia e só para residentes à noite é deles todas as noites, fins de semana e feriados incluídos, como dizem os seus sinais. Ficam de fora: as zonas de acesso condicionado dos bairros históricos, e os lugares de cargas e descargas, para pessoas com mobilidade reduzida e outros reservados, que não estão nos dados. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja gratuita.',
+      alerts: 'Os alertas e os lembretes do calendário seguem a hora de Lisboa. Um lugar pago não tem alerta: ative o temporizador, e ele avisa-o antes de o seu tempo acabar. Um lugar pago de dia e só para residentes à noite avisa-o antes de começarem as horas dos residentes.',
+      holidays: 'O estacionamento pago é gratuito nos feriados nacionais e no feriado de Lisboa, 13 de junho (Santo António); os lugares de residentes continuam só para eles, e os lugares pagos de dia e de residentes à noite são gratuitos de dia e deles à noite.',
       source: 'os dados abertos da EMEL',
       credit: 'Dados de estacionamento: EMEL (CC BY-SA). Ruas: © contribuidores do OpenStreetMap (ODbL).',
       fineNote: 'Num lugar de residentes sem o dístico da zona: coima de 60 € a 300 €, e a viatura pode ser rebocada. Não pagar num lugar pago, ou ficar além do tempo pago: 30 € a 150 €; duas horas depois, a viatura pode ser bloqueada (87 €) ou rebocada (111 €, mais 32 € por dia no parque)',

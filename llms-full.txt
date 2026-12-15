@@ -500,7 +500,7 @@ Sources:
 
 Map: https://curb.guide/lisbon. Rules page: https://curb.guide/lisbon/about. JSON: https://curb.guide/data/lisbon/city.json
 
-Parking rules. Lisbon's street parking is run by EMEL: paid on weekdays, 9 AM to 7 PM (on some streets to 1 AM, and Saturday mornings), at one of four tariffs, green, yellow, red or brown, for 2 or 4 hours at most; free at night, on weekends and on holidays. Some curbs are for the zone's residents at every hour.
+Parking rules. Lisbon's street parking is run by EMEL: paid on weekdays, 9 AM to 7 PM (on some streets to 1 AM, and Saturday mornings), at one of four tariffs, green, yellow, red or brown, for 2 or 4 hours at most; free at night, on weekends and on holidays. Some curbs are for the zone's residents at every hour, and some are paid by day and for its residents only at night, every night.
 
 Residents only, at any hour: a car without the zone's EMEL resident permit gets a fine (coima) of €60 to €300, and can be towed.
 

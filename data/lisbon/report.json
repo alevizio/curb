@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T14:23:29.482Z",
+ "generated": "2026-12-15T17:51:41.692Z",
  "preview": true,
  "in": {
   "rows": 11979,
@@ -47,11 +47,10 @@
  "rules": {
   "paid": "Tarifado: paid in its hours (art. 8 of the RGEPVP and its Annex V: Monday to Friday 9 to 19, some streets to 1 AM and on Saturdays 9 to 13), holidays off, the rate and longest stay of its tariff (EMEL, since 4 August 2026)",
   "residents": "Residente, \"24 HORAS\": the zone's residents' at every hour, holidays too (flag 1 | 32 | 256)",
+  "night": "Tarifado + Residente noturno, \"2ª A 6ª 9-19H E RESIDENTES 19-9H\" (to 1 AM on some streets): paid in its hours, holidays off, at its tariff; the zone's residents' every night, from the end of the paid hours to 9 AM, weekends and holidays included (permit rules, flag 1 | 32 | 256), as its signs read (\"EXCLUSIVO A RESIDENTES COM DÍSTICO DA ZONA DAS 19.00H ÀS 9.00H\", no days); free by day on weekends and holidays: the page's \"paid, then residents only\" view",
   "leftOut": {
    "restricted car access zone (ZAAC, RGEPVP art. 18): entering and parking paid by its own tariff, 4 hours a day at most": 105,
-   "paid hours \"24H\"": 1,
-   "product \"Tarifa Amarela + Residente Noturno\"": 2,
-   "paid by day, residents only at night: no view on the page yet": 435
+   "paid hours \"24H\"": 1
   }
  },
  "placement": {
@@ -85,13 +84,11 @@
  },
  "sides": {
   "placed": 7507,
-  "kept": 6519,
+  "kept": 6934,
   "skipped": {
    "a few spaces on a long block": 282,
    "less than one space of curb": 215,
-   "mostly night": 410,
-   "mostly zaac": 76,
-   "mostly odd": 5
+   "mostly zaac": 76
   },
   "skippedExamples": [
    "Rua Padre António Vieira (207721357-1135834275|L): a few spaces on a long block",
@@ -127,7 +124,8 @@
    "rule": "a side whose own lines cover under 60% of its curb (the block less 20 m of corners, at least half) is drawn only along them (lines under 10 m apart as one stretch), the block cut into pieces where its sides begin and end",
    "paid": 1012,
    "residents": 185,
-   "blocksCut": 1058,
+   "night": 45,
+   "blocksCut": 1100,
    "examples": [
     "Rua Almeida Brandão (256497097-3157326622 L): 12-80 of 146 m",
     "Rua de Santa Bárbara (247123462-11987647640 R): 22-52, 83-110, 128-148, 171-177 of 177 m",
@@ -148,33 +146,41 @@
   }
  },
  "out": {
-  "blocks": 4439,
-  "entries": 5765,
-  "sides": 6519,
-  "bothSides": 2207,
-  "paid": 5607,
+  "blocks": 4687,
+  "entries": 6071,
+  "sides": 6934,
+  "bothSides": 2380,
+  "paid": 5606,
   "residents": 912,
+  "night": 416,
   "byTariff": {
-   "amarela": 1538,
+   "amarela": 1537,
    "verde": 2684,
+   "by day, residents at night amarela": 236,
    "vermelha": 1085,
    "daily verde": 75,
    "castanha": 184,
-   "daily amarela": 41
+   "daily amarela": 41,
+   "by day, residents at night vermelha": 118,
+   "by day, residents at night verde": 62
   },
-  "paidKeys": 221,
+  "paidKeys": 223,
   "unnamedStreet": 32,
   "parishes": 21,
   "byHours": {
-   "9-19": 5187,
+   "9-19": 5186,
    "9-1": 103,
    "9-1 9-13 +Sat": 227,
    "9-19 9-13 +Sat": 90
   },
-  "segmentsMB": 2.69
+  "nightByHours": {
+   "9-19": 403,
+   "9-1": 13
+  },
+  "segmentsMB": 2.97
  },
  "holidays": {
   "kept": 28,
-  "rule": "Portugal's thirteen public holidays (Código do Trabalho, art. 234) and Lisbon's, 13 June (Santo António). The RGEPVP's art. 8 pays \"de segunda-feira a sexta-feira, exceto feriados\": every paid rule stops on them; residents' curbs don't."
+  "rule": "Portugal's thirteen public holidays (Código do Trabalho, art. 234) and Lisbon's, 13 June (Santo António). The RGEPVP's art. 8 pays \"de segunda-feira a sexta-feira, exceto feriados\": every paid rule stops on them; residents' curbs don't, and a curb paid by day and residents' at night is free by day and theirs at night."
  }
 }

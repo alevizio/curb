@@ -3,8 +3,19 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { wholeBlocks } from './public.mjs';
-import { hoursOf, tariffOf, useOf, paidRules, residentRules, paidEntry, paidKey, sideRule, holidaysOf, nameKey, spansOf, sideSpans, cutsOf, sliceLine,
+import { hoursOf, tariffOf, useOf, paidRules, residentRules, nightRules, paidEntry, paidKey, sideRule, holidaysOf, nameKey, spansOf, sideSpans, cutsOf, sliceLine,
   TARIFFS, DAILY, PRICES_CHECKED, FLAG } from './lisbon.mjs';
+
+// each hour of a week (Sunday 0:00 is 0) a side's weekly rules cover, by kind: its paid ones (flag 128) and the rest
+function weekCover(rules) {
+  const paid = new Array(168).fill(0), res = new Array(168).fill(0);
+  for (const [d, f, t, , , flags] of rules) {
+    if (d < 0) continue;
+    const s = d * 24 + f, e = t > f ? d * 24 + t : (d + 1) * 24 + t;
+    for (let h = s; h < e; h++) (flags & FLAG.PAID ? paid : res)[h % 168]++;
+  }
+  return { paid, res };
+}
 
 // EMEL's rows as the API serves them (the fields the build reads)
 const row = (o) => ({ localizacao: 'Rua Rodrigues Sampaio', tipologia: 'Tarifado', horario: '2ª A 6ª 9-19H', zonaTipo: 'ZEDL', zonaNr: '007',
@@ -17,8 +28,10 @@ describe('EMEL\'s words', () => {
     expect(hoursOf('2ª A 6ª 9-19H | SAB. 9-13H').windows).toHaveLength(2);
     expect(hoursOf('24 HORAS')).toEqual({ always: true });
     expect(hoursOf('24H')).toEqual({ always: true });
-    expect(hoursOf('2ª A 6ª 9-19H E RESIDENTES 19-9H')).toEqual({ night: true });
-    expect(hoursOf('2ª A 6ª 9-1H E RESIDENTES 1-9H')).toEqual({ night: true });
+    // paid by day, then the zone's residents' at night: the paid hours, and `night`
+    expect(hoursOf('2ª A 6ª 9-19H E RESIDENTES 19-9H')).toEqual({ windows: [{ days: [1, 2, 3, 4, 5], from: 9, to: 19 }], night: true });
+    expect(hoursOf('2ª A 6ª 9-1H E RESIDENTES 1-9H')).toEqual({ windows: [{ days: [1, 2, 3, 4, 5], from: 9, to: 1 }], night: true });
+    expect(hoursOf('2ª A 6ª 9-19H E RESIDENTES 1-9H')).toBeNull();   // a night that doesn't begin when the paid hours end: unread
     // a window past midnight must say so ("DIA SEGUINTE"), and anything else is unread, never guessed
     expect(hoursOf('2ª A 6ª 9-1H')).toBeNull();
     expect(hoursOf('SAB. E DOM. 9-13H')).toBeNull();
@@ -27,11 +40,17 @@ describe('EMEL\'s words', () => {
     expect(tariffOf('Tarifa Castanha')).toEqual({ tariff: 'castanha', daily: false });
     expect(tariffOf('Bilhete Diário Tarifa Verde')).toEqual({ tariff: 'verde', daily: true });
     expect(tariffOf('Exclusivo para residentes')).toEqual({});
+    expect(tariffOf('Tarifa Amarela + Residente Noturno')).toEqual({ tariff: 'amarela', daily: false });
   });
-  it('keeps the paid and residents\' lines; leaves out paid-by-day-residents-at-night, the ZAAC and what it can\'t read', () => {
+  it('keeps the paid, residents\' and paid-by-day-residents-at-night lines; leaves out the ZAAC and what it can\'t read', () => {
     expect(useOf(row())).toEqual({ use: 'paid', tariff: 'vermelha', daily: false, hours: '2ª A 6ª 9-19H', zone: '007' });
     expect(useOf(row({ tipologia: 'Residente', horario: '24 HORAS', produto: 'Exclusivo para residentes' }))).toEqual({ use: 'residents', zone: '007' });
-    expect(useOf(row({ tipologia: 'Tarifado + Residente noturno', horario: '2ª A 6ª 9-19H E RESIDENTES 19-9H', produto: 'Tarifa Vermelha + Residente Noturno' })).use).toBe('night');
+    expect(useOf(row({ tipologia: 'Tarifado + Residente noturno', horario: '2ª A 6ª 9-19H E RESIDENTES 19-9H', produto: 'Tarifa Vermelha + Residente Noturno' })))
+      .toEqual({ use: 'night', tariff: 'vermelha', daily: false, hours: '2ª A 6ª 9-19H E RESIDENTES 19-9H', zone: '007' });
+    // (two of EMEL's rows name the type and leave the night out of their hours: paid by day, the residents' the rest of the time)
+    expect(useOf(row({ tipologia: 'Tarifado + Residente noturno', produto: 'Tarifa Verde' })).use).toBe('night');
+    // (and two typed Tarifado name the night in their hours and product)
+    expect(useOf(row({ horario: '2ª A 6ª 9-19H E RESIDENTES 19-9H', produto: 'Tarifa Amarela + Residente Noturno' })).use).toBe('night');
     expect(useOf(row({ zonaTipo: 'ZAAC', produto: 'Tarifa ZAAC', horario: '24 HORAS' })).use).toBe('zaac');
     expect(useOf(row({ horario: '24H', produto: 'Tarifa Verde' })).use).toBe('odd');
     expect(useOf(row({ produto: 'Tarifa Preta' })).use).toBe('odd');
@@ -53,6 +72,21 @@ describe('the rules and the paid card', () => {
   });
   it('a residents\' side: seven all-day rules for permit holders, holidays too', () => {
     expect(residentRules()).toEqual([0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, 1 | 32 | 256]));
+  });
+  it('a side paid by day and residents\' at night: its paid rules, then the residents\' every night to 9 AM, as its signs read', () => {
+    const RES = 1 | 32 | 256, r = nightRules('2ª A 6ª 9-19H E RESIDENTES 19-9H', 'amarela-008');
+    expect(r.filter((x) => x[5] & FLAG.PAID)).toEqual(paidRules('2ª A 6ª 9-19H', 'amarela-008'));
+    expect(r.filter((x) => !(x[5] & FLAG.PAID))).toEqual([0, 1, 2, 3, 4, 5, 6].flatMap((d) => [[d, 19, 24, 31, 0, RES], [d, 0, 9, 31, 0, RES]]));
+    // never two rules at an hour, and free only by day on a weekend (Sunday 0:00 is hour 0, Saturday 9 AM hour 153): "PAGO DE
+    // SEGUNDA A SEXTA FEIRA DAS 9.00H ÀS 19.00H", "EXCLUSIVO A RESIDENTES COM DÍSTICO DA ZONA DAS 19.00H ÀS 9.00H"
+    const span = (a, z) => Array.from({ length: z - a }, (_, i) => a + i);
+    const freeOf = (h) => {
+      const { paid, res } = weekCover(nightRules(h, 'k'));
+      expect(paid.every((p, i) => p + res[i] <= 1), h).toBe(true);
+      return paid.flatMap((p, i) => (p + res[i] ? [] : [i]));
+    };
+    expect(freeOf('2ª A 6ª 9-19H E RESIDENTES 19-9H')).toEqual([...span(9, 19), ...span(153, 163)]);
+    expect(freeOf('2ª A 6ª 9-1H E RESIDENTES 1-9H')).toEqual([0, ...span(9, 25), ...span(153, 168)]);   // paid to 1 AM: free to 1 AM
   });
   it('the card: EMEL\'s price an hour since 4 August 2026, the longest stay, the tariff and the zone; the daily ticket\'s price', () => {
     expect(paidEntry('verde', false, '23L')).toEqual({ rate: '€0.85', max: 240, zone: 'Green tariff · zone 23L' });
@@ -76,8 +110,13 @@ describe('a side\'s rule', () => {
     expect(sideRule(len({ paid: 40, residents: 10 }), 60)).toMatchObject({ use: 'paid', tariff: 'vermelha', key: 'vermelha-007' });
     expect(sideRule(len({ residents: 40, paid: 10 }), 60)).toEqual({ use: 'residents', rules: residentRules() });
   });
-  it('leaves out a side mostly paid by day and residents\' at night, or in the ZAAC, and a few spaces on a long block', () => {
-    expect(sideRule(len({ night: 40, paid: 30 }), 80).skip).toMatch(/night/);
+  it('a side mostly paid by day and residents\' at night takes its night lines\' tariff, hours and zone', () => {
+    const night = { tariff: { 'amarela|h': 40 }, hours: { 'amarela|h': { '2ª A 6ª 9-19H E RESIDENTES 19-9H': 40 } }, zone: { 'amarela|h': { '008': 40 } } };
+    const r = sideRule(len({ night: 40, paid: 30 }, { night }), 80);
+    expect(r).toMatchObject({ use: 'night', tariff: 'amarela', key: 'amarela-008' });
+    expect(r.rules).toEqual(nightRules('2ª A 6ª 9-19H E RESIDENTES 19-9H', 'amarela-008'));
+  });
+  it('leaves out a side mostly in the ZAAC, and a few spaces on a long block', () => {
     expect(sideRule(len({ zaac: 20 }), 30).skip).toMatch(/zaac/);
     expect(sideRule(len({ residents: 10 }), 200).skip).toMatch(/few spaces/);
     expect(sideRule(len({ residents: 10 }), 30).use).toBe('residents');
@@ -133,17 +172,23 @@ describe('Portugal\'s holidays, and Lisbon\'s', () => {
 describe('the built data', () => {
   const read = (f) => JSON.parse(fs.readFileSync(new URL(`../../data/lisbon/${f}`, import.meta.url), 'utf8'));
   const built = fs.existsSync(new URL('../../data/lisbon/segments.json', import.meta.url));
-  it.runIf(built)('every side is paid with a known rate, or the residents\' at every hour', () => {
-    const seg = read('segments.json');
+  it.runIf(built)('every side is paid with a known rate, the residents\' at every hour, or paid by day and the residents\' every night', () => {
+    const seg = read('segments.json'), c = read('city.json');
     expect(seg._meta.license).toMatch(/ODbL/);
     expect(seg._meta.license).toMatch(/BY-SA/);
     expect(seg.b.length).toBeGreaterThan(3500);
+    let night = 0;
     for (const b of seg.b) for (const [lr, label, rules] of b.d) {
       expect(['L', 'R']).toContain(lr);
       expect(label).toMatch(/^(North|South|East|West|Northeast|Northwest|Southeast|Southwest) side$/);
-      const paid = rules.every((r) => r[5] === FLAG.PAID && seg.paid[r[7]]), res = JSON.stringify(rules) === JSON.stringify(residentRules());
-      expect(paid || res, `${b.c} ${lr}`).toBe(true);
+      const paid = rules.filter((r) => r[5] === FLAG.PAID && seg.paid[r[7]]), res = JSON.stringify(rules) === JSON.stringify(residentRules());
+      if (res || paid.length === rules.length) continue;
+      night++;
+      expect(paid.length, `${b.c} ${lr}`).toBeGreaterThan(0);
+      expect(rules, `${b.c} ${lr}`).toEqual(nightRules(paid[0][2] === 1 ? '2ª A 6ª 9-1H E RESIDENTES 1-9H' : '2ª A 6ª 9-19H E RESIDENTES 19-9H', paid[0][7]));
     }
+    expect(night).toBeGreaterThan(300);
+    expect(c.holidays['2026-12-25']).toBeTruthy();
   });
   it.runIf(built)('a side whose lines cover part of its block is drawn only there: Rua Garcia da Orta\'s north side, its 40 m', () => {
     const seg = read('segments.json'), K = Math.cos((38.72 * Math.PI) / 180);
@@ -162,7 +207,7 @@ describe('the built data', () => {
     const c = read('city.json');
     expect(c).toMatchObject({ id: 'lisbon', region: 'Portugal', tz: 'Europe/Lisbon', languages: ['pt-PT', 'en'], kinds: true, currency: 'EUR', fine: '€60', tow: 'sometimes', holidayRule: 'all' });
     for (const k of Object.keys(c.words).filter((k) => !['what'].includes(k))) expect(c.words_pt[k], k).toBeTruthy();
-    for (const k of ['paidNote', 'paidAfterpass', 'fineNote', 'credit']) expect(c.words_pt[k], k).toBeTruthy();
+    for (const k of ['paidNote', 'paidAfterpass', 'mixedAfterpass', 'fineNote', 'credit']) expect(c.words_pt[k], k).toBeTruthy();
     for (const s of c.sources) expect(c.words_pt.pages[s.name], s.name).toBeTruthy();
     expect(c.words_pt.name).toBe('Lisboa');
   });
