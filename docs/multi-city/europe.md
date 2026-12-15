@@ -16,6 +16,7 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Brussels (the Brussels-Capital Region) | every parking space and the rule table (parking.brussels), on OpenStreetMap streets | CC BY 4.0 (credit parking.brussels); streets ODbL (marked) | French, Belgium's Dutch and English (built and public 15 December: [brussels.md](brussels.md)) |
 | Florence | street cleaning days (Alia, by the Comune), on the data's own segments, both sides | CC BY-NC-SA 4.0 per the Comune, CC BY 4.0 per dati.gov.it (the file marked share-alike) | Italian (built and public 15 December: [florence.md](florence.md)) |
 | Lisbon | EMEL's paid and residents' lines, on OpenStreetMap streets | CC BY-SA; streets ODbL (marked) | Portugal's Portuguese (built and public 15 December: [lisbon.md](lisbon.md)) |
+| Copenhagen | every stretch of legal street parking by side, the paid zones' prices, residents' licence zones, the Kommune's centerlines | CC BY 4.0 ("Indeholder data fra data.kk.dk") | Danish (a preview, 15 December: [copenhagen.md](copenhagen.md); its 3 hour zones wait on a time limit kind) |
 
 The owner's decisions of 14 December: /cities gets a map per continent; a city in a language CURB lacks is translated
 before it goes public; share-alike sources are fine, with the data files marked.
@@ -140,6 +141,19 @@ Still open: a native reader's pass over the Italian, paid parking (the ZCS zones
 
 Still open: a native reader's pass over the Portuguese, the curbs paid by day and residents' at night (the "paid, then residents
 only" view), loading bays with their lines from EMEL, and a lone side drawn on its curb rather than the centerline.
+
+## Built with Copenhagen (a preview, 15 December 2026)
+
+| Need | Done in |
+|---|---|
+| Danish for the map, the readable pages and the pushes, in the words of Copenhagen's signs and the Kommune; kroner after the amount | lib/i18n-da.js, city-page.mjs, city-pages.mjs `danishOf`, lib/notify-core.js `COPY_DA`, `BAN_COPY_DA`, `fineIn` |
+| A paid side charged around the clock says so ("Paid parking / Any time", "Daily, all day"), on a city whose paid sides all are | city-page.mjs (data-gated: Amsterdam's page unchanged) |
+| The hours of a Danish sign: plain Monday to Friday, "(8-17)" Saturday, red ("søndag") Sundays and holidays, which come back on each holiday | scripts/cities/copenhagen.mjs `parseRestriction`, `rulesOf` |
+| Street centerlines drawn for labels (they stop 10 m short of a junction) cut into blocks | scripts/cities/copenhagen.mjs `streetSegments` |
+| An address with the number last ("Istedgade 20"); neighbourhood slugs with æ and ø spelled out | city-page.mjs, city-hoods.mjs `slugOf` |
+
+Still open: the 3 hour zones (a time limit kind, decision 12), a native reader's pass over the Danish, Denmark on /cities' Europe picture
+and in Request a city (the launch).
 
 ## What each city still needs
 

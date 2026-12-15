@@ -119,7 +119,9 @@ Keep `segments.json` under about 6 MB. If a city is bigger, say so in the report
   (Stockholm: `rule`, `when`, `afterpass`, `dataNotes`, `alerts`, `holidays`, `source`, `credit`, `fineNote`, and `pages`, the
   readable pages' own phrases such as its sources' names), `['it', 'en']` and `words_it` (Florence: the same keys, and `name`, the
   city's name in Italian, "Firenze"), `['pt-PT', 'en']` (or Brazil's `'pt-BR'`) and `words_pt` (Lisbon: the same keys, `paidNote`,
-  `paidAfterpass`, `name` for its own name, "Lisboa", and `hood`, its word for a neighborhood).
+  `paidAfterpass`, `name` for its own name, "Lisboa", and `hood`, its word for a neighborhood), and `['da', 'en']` and `words_da`
+  (Copenhagen: the same keys, `paidNote`, `paidAfterpass`, and `zones`, the paid card's zone lines in Danish). Money outside euros,
+  pounds and dollars is written with its code first, as English does: "SEK 1,100", "DKK 510".
 
 ## report.json
 

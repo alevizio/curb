@@ -464,6 +464,17 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   or even dates ("venerdì dispari": the Fridays with an odd date, Alia's FAQ and lookup) is a rule on listed dates. A city in Italy
   (region "Italy") takes an address the Italian way in its search ("Via Guelfa 20", "Via Guelfa, 20"), as Spain's does. See
   docs/multi-city/florence.md.
+  Danish the same way through lib/i18n-da.js (city.json `languages: ['da','en']` + `words_da`; Copenhagen, a preview since
+  2026-12-15): the words of Copenhagen's signs and the Kommune (betalingsparkering, parkering forbudt, standsning forbudt, beboerlicens,
+  P-skive, parkeringsafgift / P-afgift, fjernelse, helligdage, "du"), the 24 hour clock as the signs write it ("7–9", "7.30–8.30",
+  "kl. 21"), dates day first ("tirs. 15. dec.", "16/12"), kroner after the amount ("510 kr.", "1.020 kr."; city.json writes "DKK 510"),
+  "Ulige side" / "Lige side" as the Kommune's data names the sides, a night from midnight "natten til ons.", and "Copenhagen" as
+  København (words_da.name); the paid card's zone lines in words_da.zones. Same switch and rule as French. Its readable pages load the
+  layer (city-pages.mjs `danishOf`; their slugs spell æ and ø out, "oesterbro"). Pages save `lang: 'da'`; lib/notify-core.js words that
+  watch from COPY_DA and BAN_COPY_DA ("Islevhusvej (ulige side): parkering forbudt kl. 15–18. Flyt bilen inden da."), "Jeg har flyttet
+  bilen" on the web button. A city whose paid sides all charge around the clock (Copenhagen's four zones) says "Paid parking / Any
+  time" and "Daily, all day" (city-page.mjs), not "Until 12AM". A city in Denmark takes an address with the number last ("Istedgade
+  20"). See docs/multi-city/copenhagen.md.
   Dutch the same way through lib/i18n-nl.js (city.json `languages: ['nl','en']`, Gent's `['nl-BE','en']`, + `words_nl`; Amsterdam,
   Den Haag and Gent, public since 2026-12-15): the 24 hour clock ("9:00–19:00", an end at midnight "24:00"), dates day first ("di 15
   dec"), euros with a no-break space and a decimal comma ("€ 6,98 per uur"), "betaald parkeren", "parkeerverbod", "alleen
