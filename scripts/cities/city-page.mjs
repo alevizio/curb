@@ -197,6 +197,8 @@ function cityPage(id) {
   // and the page says "no parking" where it would say swept
   const bans = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 32))), flagMask = (bans ? 61 : 29) | (permits ? 256 : 0);
   const zones = !!(c.winter && c.winter.nightly && c.winter.nightly.zones);   // closures by zone (Trois-Rivières)
+  // a declared sequence of days (Minneapolis's snow emergency): each rule's day rides in the alert (lib/city.js row.day)
+  const seq = !!(c.winter && c.winter.sequence);
   // no sweeping at all, only no parking and declared rules (Toronto; not Chicago, whose winter ban sits beside its sweeps)
   const onlyBans = bans && data.b.every((b) => b.d.every(([, , rules]) => rules.every((r) => r[5] & 36)));
   // The credit line a City asks for (Toronto: its Open Government Licence), in the menu and the welcome card
@@ -376,7 +378,7 @@ function freqLabel(weeks){`],
     // (a city whose closures go by zone, Trois-Rivières: each rule carries its block's zone, row.zone, so the alert server knows
     // which nights are this street's: lib/city.js nightApplies)
     ['alerts carry dates and the holiday flag', "holidays:r.holidays||'0',...(r.months?{months:r.months}:{})});",
-      `holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&${flagMask}?{flags:r.flags&${flagMask}}:{})${zones ? ',...(r.zone?{zone:r.zone}:{})' : ''}${seasonDays ? ',...(r.season?{season:r.season}:{})' : ''}});`],
+      `holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&${flagMask}?{flags:r.flags&${flagMask}}:{})${zones ? ',...(r.zone?{zone:r.zone}:{})' : ''}${seasonDays ? ',...(r.season?{season:r.season}:{})' : ''}${seq ? ',...(r.day?{day:r.day}:{})' : ''}});`],
     // ---- the block sheet ----------------------------------------------------------------------------
     ['season and fine instead of the SF re-park rule',
       "${_soon?`<div class=\"afterpass\">Once the sweeper has passed, you can re-park here, even before the posted window ends. <a href=\"https://www.sfmta.com/getting-around/drive-park/how-avoid-parking-tickets\" target=\"_blank\" rel=\"noopener\">SFMTA rule ↗</a></div>`:''}",
@@ -620,10 +622,10 @@ if(CAN_HOVER){
       '    <button class="dchip" data-day="0">Sun</button>\n  </div>\n  <div class="wplate" id="wPlate" hidden></div>\n</div>'],
   );
   // a side closed from one switch to the next (city.json winter.weekly: Duluth's weeks; winter.daily: Syracuse's days from
-  // 6 PM): lib/winter-ui.js also words the
+  // 6 PM), or on its day of a declared sequence (winter.sequence: Minneapolis's snow emergency): lib/winter-ui.js also words the
   // sheet's facts, the Share texts, the report prefill, the hover card's color and the car pill, which now reads the car's side's
   // weekly rule (listed dates carry no weekday, so the pill skipped them). The page's own words would read one evening's window.
-  if (winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly)) edits.push(
+  if (winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly || seq)) edits.push(
     ['weekly: the facts', '  const factsHtml=_pcard+(_facts.length?', '  if(WS&&WS.facts)_facts.splice(0,_facts.length,...WS.facts);\n  const factsHtml=_pcard+(_facts.length?'],
     ['weekly: the hover card\'s color', 'const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);', 'const tipCls=()=>kind?KIND[kind].cls:(window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns);'],
     ['weekly: the citywide hover card\'s color', 'el.classList.add(verdictClass(side.ns));', 'el.classList.add((window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns));'],

@@ -71,6 +71,10 @@ export function sanitizeRule(rule) {
   // capital letters, none twice, so the alert server knows which closures are this street's (lib/city.js nightApplies)
   const zone = typeof rule.zone === 'string' ? rule.zone.trim() : '';
   if (/^[A-Z]{1,3}$/.test(zone) && new Set(zone).size === zone.length) out.zone = zone;
+  // A declared sequence's day (Minneapolis's snow emergency, Day 1 to 3: lib/city.js row.day), so the alert server knows which day
+  // of a declaration closes this side (lib/notify-core.js seqPlan); absent on every other rule
+  const day = typeof rule.day === 'number' || typeof rule.day === 'string' ? Number(rule.day) : NaN;
+  if (Number.isInteger(day) && day >= 1 && day <= 9) out.day = day;
   return out;
 }
 

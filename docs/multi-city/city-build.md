@@ -48,6 +48,7 @@ A **rule** is one of:
 [ dow, from, to, weeks, months, flags ]           a weekly or monthly rule
 [ -1,  from, to, 0,     0,      flags, [dates] ]  a rule on listed dates
 [ -1,  from, to, 0,     0,      flags, "name" ]   a rule on a list stored once in the file's `dates` (Madison's winter rule)
+[ -1,  from, to, 0,     0,      flags, "name", 0, 0, day ]   a day of a declared sequence (Minneapolis's snow emergency: 1, 2 or 3)
 ```
 
 - `dow`: JavaScript weekday, 0 = Sunday to 6 = Saturday.
@@ -65,7 +66,9 @@ A **rule** is one of:
   York night ban: its night push and its sheet say "no parking"). city.json `winter` may add
   `night: 'evening'` (the evening's date names the side), `permit: true` (for cars with a permit), or `declared: true` (a rule
   that follows the City's declaration, all day on both sides while the switch is on, with one alert when it turns on: Toronto's
-  snow routes, `start: 0, end: 24`, see toronto.md), with `nightly` when the City calls each night (Ottawa, Sherbrooke,
+  snow routes, `start: 0, end: 24`, see toronto.md), with `sequence` when a declaration closes sides on its days one after
+  another (Minneapolis: `[{ from, to, what, hi, side, short, off }, ...]`, each day's hours and words; day k runs on the date
+  winter.json `from` + k - 1, and a rule names its day at `rule[9]`, with 0 at `rule[7]` and `rule[8]`; see minneapolis.md), with `nightly` when the City calls each night (Ottawa, Sherbrooke,
   Trois-Rivières): `{ default: 'on' | 'off', decides?: hour, zones?: ['A', 'B', 'C'], windows?: { overnight: [19, 7] },
   call, none?, why?, lifted?, offDays? }`, and `data/<id>/winter.json` then lists the City's calls as `nights` by the date each
   window starts on (see ottawa.md, sherbrooke.md, trois-rivieres.md and CLAUDE.md); `words.what` names what a map without sweeping is about ("night parking"),

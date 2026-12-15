@@ -743,7 +743,7 @@ try {
 
   // a declared rule (city.json winter.declared: Toronto's snow routes, both sides at all hours while the City's declaration
   // lasts): as the switch says today, then on a declared day (a per night city is checked below)
-  if (city.winter && city.winter.declared && !city.winter.nightly) {
+  if (city.winter && city.winter.declared && !city.winter.nightly && !city.winter.sequence) {
     // the city's own word for its streets (city.json winter.route / routes: Edmonton's Phase 1 roads), else snow routes
     const route = city.winter.route || 'snow route', routes = city.winter.routes || 'snow routes';
     const sw = JSON.parse(readFileSync(new URL(`../data/${ID}/winter.json`, import.meta.url), 'utf8'));
@@ -826,6 +826,72 @@ try {
         `declared rule with its own hours, not declared: dashed, the sheet says its hours (${s5.text.slice(0, 60)})`);
       await wait.w.close();
     }
+  }
+
+  // a declared sequence of days (city.json winter.sequence: Minneapolis's snow emergency, the Day counter): as the switch says today,
+  // then a snow emergency declared at 3 PM on Dec 1: before Day 1, Day 1 at 10 PM, Day 2 and Day 3 at 10 AM, and over at 9 PM Day 3,
+  // on a snow emergency route (both sides Day 1) and a block whose sides close on Day 2 and Day 3
+  if (city.winter && city.winter.sequence) {
+    const y = city.winter.from.slice(0, 4), D = `${y}-12-01`;
+    const plus = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+    // the city's wall clock "YYYY-MM-DDTHH:MM" → an instant (Node's time zone data)
+    const wall = (local) => { const t0 = Date.parse(local + ':00Z'); const off = (t) => { const q = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: city.tz, hourCycle: 'h23', year: 'numeric',
+      month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(t)).map((x) => [x.type, x.value])); return Date.UTC(+q.year, +q.month - 1, +q.day, +q.hour, +q.minute) - t; };
+      return t0 - off(t0 - off(t0)); };
+    const ON = { state: 'on', from: D, at: new Date(wall(`${D}T15:00`)).toISOString(), reason: `${city.name} declared a snow emergency.` };
+    const seqPage = async (local, status, kind) => {
+      const w = await b.newPage();
+      await w.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await w.setBypassServiceWorker(true);
+      w.on('pageerror', (e) => errors.push('sequence: ' + e.message));
+      await w.evaluateOnNewDocument((t) => {
+        try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {}
+        if (t) { const Dt = Date, off = t - Dt.now(); class FD extends Dt { constructor(...a) { super(...(a.length ? a : [Dt.now() + off])); } static now() { return Dt.now() + off; } } window.Date = FD; }
+      }, local ? wall(local) : 0);
+      if (status) {
+        await w.setRequestInterception(true);
+        w.on('request', (r) => (r.url().includes(`/data/${ID}/winter.json`) ? r.respond({ status: 200, contentType: 'application/json', body: JSON.stringify(status) }) : r.continue()));
+      }
+      await w.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+      await w.waitForFunction(() => window.WINTER && !document.getElementById('wPlate').hidden, { timeout: 30000, polling: 250 }).catch(() => {});
+      // a route (both sides Day 1), or a street whose sides close on Day 2 and Day 3, at street zoom
+      const q = await w.evaluate(async (kind) => { const days = (d) => [...new Set(d[2].map((r) => r[9]))].join();
+        const b = (await PLACE.load()).find((x) => x.d.length === 2 && (kind === 'route' ? x.d.every((d) => days(d) === '1') : [days(x.d[0]), days(x.d[1])].sort().join('|') === '2|3'));
+        if (!b) return null;
+        const m = PLACE.midpoint(b.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(b.c); }, kind);
+      if (q) await w.waitForFunction((c) => !ovMode && segCache.filter((x) => String(x.group.cnn) === c).length === 2, { timeout: 30000, polling: 250 }, q).catch(() => {});
+      return { w, q };
+    };
+    // each side of the block: its day, its color's name and its sheet's words; the plate
+    const look = (w, q) => w.evaluate((c) => {
+      const name = { [getCSS('--red')]: 'red', [getCSS('--amber')]: 'amber', [getCSS('--green')]: 'green', [getCSS('--winter-dash')]: 'dash' };
+      // the plate as shown, before a sheet opens (an open sheet hides it on a phone)
+      const plate = document.getElementById('wPlate').innerText.replace(/\s+/g, ' ').trim();
+      const sides = segCache.filter((x) => String(x.group.cnn) === c).map((x) => { openSheet(x.group, x.side.key);
+        return { day: x.side.rows[0].day, color: name[x.side.color] || x.side.color, text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
+          alert: !!document.getElementById('alertBtn'), cal: !!document.getElementById('calBtn'), spot: sheetSpot && (sheetSpot.rules || []).every((r) => r.day >= 1) }; });
+      return { plate, sides: sides.sort((a, z) => a.day - z.day) }; }, q);
+    const at = async (local, status, kind) => { const { w, q } = await seqPage(local, status, kind); const v = q ? await look(w, q) : null; await w.close(); return v; };
+    const sw = JSON.parse(readFileSync(new URL(`../data/${ID}/winter.json`, import.meta.url), 'utf8'));
+    if (sw.state !== 'on') {
+      const v = await at(null, null, 'street');
+      check(!!v && /No snow emergency/i.test(v.plate) && v.sides.length === 2 && v.sides.every((x) => x.color === 'dash' && x.alert && !x.cal && x.spot)
+        && /Closes on Day 2/i.test(v.sides[0].text) && /Closes on Day 3/i.test(v.sides[1].text),
+        `sequence (${sw.state}): "No snow emergency", both sides dashed and saying their day, alerts can be on, no calendar (${v && v.plate.slice(0, 50)})`);
+    }
+    const v0 = await at(`${D}T15:00`, ON, 'route');
+    check(!!v0 && /Day 1 at 9 PM/i.test(v0.plate) && v0.sides.every((x) => x.color === 'amber'), `sequence, declared at 3 PM: the plate says Day 1 at 9 PM, a snow emergency route's sides amber (${v0 && v0.plate.slice(0, 70)})`);
+    const v1 = await at(`${D}T22:00`, ON, 'route'), v1s = await at(`${D}T22:00`, ON, 'street');
+    check(!!v1 && /Day 1 No parking on snow emergency routes, 9 PM to 8 AM Day 2 tomorrow: the even side/i.test(v1.plate) && v1.sides.every((x) => x.color === 'red' && /No parking Until 8 AM/i.test(x.text))
+      && !!v1s && v1s.sides[0].color === 'amber', `sequence, Day 1 at 10 PM: routes red until 8 AM, the even side amber (${v1 && v1.plate.slice(0, 90)})`);
+    const v2 = await at(`${plus(D, 1)}T10:00`, ON, 'street'), v2r = await at(`${plus(D, 1)}T10:00`, ON, 'route');
+    check(!!v2 && /Day 2 No parking on the even side of non-route streets, 8 AM to 8 PM Day 3 tomorrow: the odd side Even side No parking until 8 PM Odd side Day 3: tomorrow 8 AM to 8 PM Snow route Open again since 8 AM/i.test(v2.plate)
+      && v2.sides[0].color === 'red' && /No parking Until 8 PM/i.test(v2.sides[0].text) && v2.sides[1].color === 'amber' && !!v2r && v2r.sides.every((x) => x.color === 'green'),
+      `sequence, Day 2 at 10 AM: the approved plate, the even side red, the odd side amber, routes green (${v2 && v2.plate.slice(0, 90)})`);
+    const v3 = await at(`${plus(D, 2)}T10:00`, ON, 'street');
+    check(!!v3 && /Day 3 No parking on the odd side/i.test(v3.plate) && v3.sides[1].color === 'red' && v3.sides[0].color === 'green', `sequence, Day 3 at 10 AM: the odd side red, the even side green (${v3 && v3.plate.slice(0, 60)})`);
+    const v4 = await at(`${plus(D, 2)}T21:00`, ON, 'street');
+    check(!!v4 && /No snow emergency/i.test(v4.plate) && v4.sides.every((x) => x.color === 'dash'), `sequence, over at 9 PM Day 3: "No snow emergency", dashed again (${v4 && v4.plate.slice(0, 50)})`);
   }
 
   // a rule the City calls night by night (city.json winter.nightly: Ottawa's declared windows, Sherbrooke's ban unless lifted,

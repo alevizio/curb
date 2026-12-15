@@ -562,6 +562,23 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   "Lafayette Ave, north side: no parking from 6 PM tonight to Thu Dec 17, 6 PM."; a bus route watch keeps its 9 PM push. The switch
   (data/buffalo/winter.json) is on. Checks: the same tests, scripts/check-city.mjs (a Tuesday, the Thursday 6 PM switch, a side with
   both rules). See docs/multi-city/buffalo.md.
+  Minneapolis (owner pick 2026-12-15, "Day counter") is the declared view's sequence of days: once the City declares a snow
+  emergency, Day 1 from 9 PM to 8 AM no parking on either side of snow emergency routes, Day 2 from 8 AM to 8 PM on the even side of
+  the other streets and both sides of parkways, Day 3 from 8 AM to 8 PM on the odd side, each "or until the street is fully plowed"
+  (City Code 478.1000). city.json `winter.sequence` lists the days beside `declared: true`, each { from, to, what, hi, side, short,
+  off } (its hours and its words: scripts/cities/minneapolis.mjs SEQUENCE); data/<id>/winter.json `from` is Day 1's date, and day k
+  runs on from + k - 1. A side's rule names its day, [-1, 8, 20, 0, 0, 7, "s1", 0, 0, 2] (rule[9], after 0 for a rate and a season's
+  days; row.day, kept by api/_spot.js and in the page's alerts; flag 8 when that day closes both sides), and applies on that date
+  only (lib/city.js `suspended`; `seqAt`, the day under way, declared before Day 1, or over; `seqDays`). The page (lib/winter-ui.js, its sequence branch, `SEQ`, before the
+  declared one): the plate "MINNEAPOLIS · SNOW EMERGENCY · DAY 2" / "No parking on the even side of non-route streets, 8 AM to
+  8 PM" / "Day 3 tomorrow: the odd side" over a key of the kinds of side in their colors (Even side red "No parking until 8 PM",
+  Odd side amber "Day 3: tomorrow 8 AM to 8 PM", Snow route green "Open again since 8 AM"); a side colored by its day's window as a
+  sweep is, green once its day is over; with no emergency "No snow emergency", every side dashed and its sheet "Closes on Day 2".
+  The push (lib/notify-core.js `seqPlan`, key `winter`, no "I moved my car"): one when the City declares (from the switch's `at`,
+  for a day), "Snow emergency: move off the even side by 8 AM tomorrow", and one from 8 PM the evening before the side's day ("by
+  8 AM"; Day 1's the same evening), left out when the declaration's came within 2 hours; de-duped in notified.winter. Every other
+  declared and cycle city reads as on main. Checks: lib/city.test.mjs, lib/winter-ui.test.mjs, scripts/check-city.mjs (waiting,
+  declared, Day 1 night, Day 2, Day 3, over). See docs/multi-city/minneapolis.md.
   Montréal's snow loading (Info-Neige, owner pick 2026-12-10 "Preview map + alerts"; CC BY 4.0, credit "Ville de Montréal") is a
   PREVIEW at /montreal?neige=1 (localStorage curbNeige; ?neige=0 forgets it): montreal.html carries a dormant loader and two
   hooks (city-page.mjs, when data/<id>/snow.json exists) that do nothing without lib/snow-core.js + lib/snow-ui.js. Geometry:

@@ -7,6 +7,9 @@
 //   node scripts/cities/winter.mjs madison paused [--reason "…"]
 //   node scripts/cities/winter.mjs madison waiting
 //
+// A declared sequence of days (city.json winter.sequence: Minneapolis's snow emergency) is switched on from its Day 1, --from (by
+// default today), and back to waiting when the City ends it; scripts/cities/winter-switch.mjs minneapolis does both by itself.
+//
 // on: enforced from the night whose window falls on --from (the morning's date, as the ordinance counts them); by default
 // the coming night (tonight's window, or this morning's while it is still open), or the season's first if that is later.
 // Watches with the rule get one "starts tonight" push (the reason, then which side to park on) until that first night is
@@ -40,7 +43,9 @@ export function switchTo(state, { from, reason, now = Date.now(), city }) {
   if (city.winter.nightly) throw new Error('this city\'s City calls each night: set a night with `night <date> on|lifted|pending|clear`, or `paused` / `resume`');
   const out = { state };
   if (state === 'on') {
-    const coming = comingNight(now, city);
+    // a declared sequence of days (Minneapolis's snow emergency) is named by its Day 1, by default the day it is declared
+    const coming = city.winter.sequence ? new Intl.DateTimeFormat('en-CA', { timeZone: city.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(now))
+      : comingNight(now, city);
     out.from = from || (coming < city.winter.from ? city.winter.from : coming);   // switched on early: from the season's first night
     if (!/^\d{4}-\d{2}-\d{2}$/.test(out.from)) throw new Error(`--from must be YYYY-MM-DD, not "${out.from}"`);
     if (out.from < city.winter.from || out.from > city.winter.to) throw new Error(`--from ${out.from} is outside the season (${city.winter.from} to ${city.winter.to})`);

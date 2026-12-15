@@ -40,6 +40,18 @@ describe('the switch for a declared rule (Toronto\'s snow routes: all day while 
   });
 });
 
+describe('the switch for a declared sequence of days (Minneapolis\'s snow emergency)', () => {
+  const mpls = { tz: 'America/Chicago', winter: { from: '2026-11-01', to: '2027-04-30', start: 21, end: 8, declared: true, sequence: [{ from: 21, to: 8 }, { from: 8, to: 20 }, { from: 8, to: 20 }] } };
+  it('turns on from Day 1, by default the day it is declared, even after 8 AM; off when the City ends it', () => {
+    const now = Date.parse('2026-12-15T21:12:00Z');   // 3:12 PM Dec 15 in Minneapolis
+    expect(switchTo('on', { now, city: mpls, reason: 'Minneapolis declared a snow emergency.' }))
+      .toEqual({ state: 'on', from: '2026-12-15', at: '2026-12-15T21:12:00.000Z', reason: 'Minneapolis declared a snow emergency.' });
+    expect(switchTo('on', { now: Date.parse('2026-12-16T05:30:00Z'), city: mpls }).from).toBe('2026-12-15');   // 11:30 PM, still Dec 15
+    expect(switchTo('on', { now, city: mpls, from: '2026-12-16' }).from).toBe('2026-12-16');   // declared for tomorrow
+    expect(switchTo('waiting', { now, city: mpls })).toEqual({ state: 'waiting' });
+  });
+});
+
 describe('a night set by hand (a per night city: city.json winter.nightly)', () => {
   const tr = { tz: 'America/Toronto', winter: { from: '2026-11-15', to: '2027-04-15', start: 1, end: 7, declared: true, nightly: { default: 'off', zones: ['A', 'B', 'C'] } } };
   const ott = { tz: 'America/Toronto', winter: { from: '2026-11-15', to: '2027-04-01', start: 0, end: 24, declared: true, nightly: { default: 'off', windows: { overnight: [19, 7], daytime: [10, 19] } } } };

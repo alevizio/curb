@@ -55,6 +55,16 @@ describe('saved rules', () => {
     expect(spot.rule.zone).toBe('BA');
     expect(spot.rules.map((r) => r.zone)).toEqual(['BA']);
   });
+  it('keep a declared sequence\'s day (Minneapolis\'s snow emergency, Day 1 to 3), and nothing else in its place', () => {
+    const day2 = { dates: ['2026-12-16', '2026-12-17'], fromhour: '8', tohour: '20', flags: 7, day: 2 };
+    expect(sanitizeRule(day2)).toMatchObject({ day: 2, flags: 5, fromhour: '8', tohour: '20', dates: day2.dates });
+    expect(sanitizeRule({ ...day2, day: '3' }).day).toBe(3);
+    for (const bad of [0, 10, 1.5, -1, 'x', null, [2]]) expect(sanitizeRule({ ...day2, day: bad }).day, String(bad)).toBeUndefined();
+    // every other rule stores exactly as before: no day key
+    expect(sanitizeRule(sf)).not.toHaveProperty('day');
+    const spot = sanitizeSpot({ nextSweepISO: '2026-12-16T14:00:00.000Z', corridor: 'Pleasant Ave', blockside: 'West', sideKey: 'L', cnn: '20031', rule: day2, rules: [day2] });
+    expect(spot.rules.map((r) => r.day)).toEqual([2]);
+  });
 });
 
 // any city built from lib/city-configs.js (not SF, not Boston), when one is built
