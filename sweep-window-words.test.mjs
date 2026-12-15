@@ -142,3 +142,30 @@ describe('the car pill says a no parking rule, on every page that has one', () =
     }, 30000);
   }
 });
+
+// The hover card's side line, "North side · sweeps TUE 9AM to 11AM", in every language: the weekday stays a weekday before its
+// hours, as the sign badge and the facts write it, never turned into a date. Until 2026-12-15 Florence's read "pulizia 9 MAR–11",
+// March 9, for every Tuesday: Italian's "MAR" is both martedì and marzo.
+describe('the hover card writes a weekday as a weekday, in every language', () => {
+  const DAYS = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  for (const pg of PAGES) {
+    it(pg.name, async () => {
+      const P = cityPage(pg.id, pg.lang, { patch: pg.patch, edit: (data) => {
+        const two = data.b.find((b) => b.d.length === 2);
+        DAYS.forEach((_, d) => data.b.unshift({ ...two, c: `weekday-${d}`, d: [[two.d[0][0], two.d[0][1], [[d, 9, 11, 31, 0, 0]]]] }));
+      } });
+      const blocks = await P.run('PLACE.load()');
+      const tips = DAYS.map((_, d) => { P.g.__b = blocks.find((b) => b.c === `weekday-${d}`);
+        return P.run('drawSegments(PLACE.rowsOf(__b)); previewHtml(segCache[0].group, segCache[0].side)'); });
+      // the page's word for each day, as its sign badge writes it, and each hover card, translated as the page translates them
+      const body = new El('body', {}, null), box = (html) => { const e = new El('div', {}, body); body.childNodes.push(e); return parse(html, e); };
+      const badges = DAYS.map((day) => box(`<div class="badge"><div class="d">${day}</div></div>`)), cards = tips.map(box);
+      P.translate(body);
+      const wrong = DAYS.map((day, d) => {
+        const word = words(badges[d]).toLowerCase(), line = words(cards[d].children[2]), at = line.toLowerCase().indexOf(word + ' ');
+        return at >= 0 && at < line.search(/\d/) ? null : `${day}: "${line}" (the day reads "${word}")`;
+      }).filter(Boolean);
+      expect(wrong).toEqual([]);
+    }, 30000);
+  }
+});
