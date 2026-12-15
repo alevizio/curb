@@ -160,7 +160,7 @@ try {
   if (city.kinds) {
     for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i], ['permit', /^Permit holders only Any time$/i],
       // (a city whose paid sides charge around the clock, Copenhagen's: "Paid parking Any time", city-page.mjs)
-      ['paid', /^(Paid parking (Until \d|Any time)|Free until \w+ \d)/i]]) {
+      ['paid', /^(Paid parking (Until \d|Any time)|Free until \w+ \d)/i], ['disc', /^(Parking disc Until \d|Free until \w+ \d)/i]]) {
       const at = await p.evaluate(async (k) => {
         // a side for permit holders at every hour (Gent's residents' streets) is a never row with flag 256 (lib/city.js), and its
         // own kind on the page (city-page.mjs's permit edits)

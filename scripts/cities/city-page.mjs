@@ -100,6 +100,9 @@ function cityPage(id) {
   const susp = c.suspensions ? c.suspensions.script || 'camden-suspensions' : '';
   // A city with permit holders' hours (rule flag 256, Camden): its no parking words are the sign's, "Permit holders only"
   const permits = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 256)));
+  // A Blue Zone (rule flag 512 on every rule of a side: Basel's, free with the parking disc for an hour, Monday to Saturday 8 to 19):
+  // a kind of its own, like a paid side, its disc hours as its kindRules (lib/city.js)
+  const disc = data.b.some((b) => b.d.some(([, , rules]) => rules.length && rules.every((r) => r[5] & 512)));
   // ...and a side for permit holders at every hour (seven all-day rules flagged 256: Gent's residents' streets), a kind of its own
   const permitKind = permits && data.b.some((b) => b.d.some(([, , rules]) => rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 256))));
   // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js; a city in
@@ -479,6 +482,8 @@ function freqLabel(weeks){`],
         // theirs (noPermitAfterpass: Camden's Blue Badge, car club and loading bays, and its sides for permit holders at every
         // hour, which have no "outside the hours")
         + (c.paidAfterpass ? "${_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:'
+          // a Blue Zone side's own line (city.json discAfterpass: Basel's disc and its fine)
+          + (c.discAfterpass ? "_kind==='disc'?`" + tpl(c.discAfterpass) + '`:' : '')
           // a side whose rules list dates gets the city's line for them (city.json datedAfterpass: Strasbourg's Christmas market)
           + (c.datedAfterpass ? "active.rows.some(r=>r.dates)?`" + tpl(c.datedAfterpass) + '`:' : '')
           + (c.noPermitAfterpass ? "_kind||!active.rows.some(r=>r.flags&256)?`" + tpl(c.noPermitAfterpass) + '`:' : '') + '`' + tpl(words.afterpass || '') + '`}'
@@ -705,6 +710,23 @@ if(CAN_HOVER){
     ['Danish: the Google calendar words', "    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\\nBlock: '+block);",
       "    +'&details='+encodeURIComponent(_dat('Street sweeping starts. Move your car.')+'\\n'+_dat('Block:')+' '+block);"],
     ['Danish: the words helper', 'function downloadICS(street,block,ns){', "const _dat=t=>window.CURB_DA?CURB_DA.text(t):t;\nfunction downloadICS(street,block,ns){"],
+  );
+  // The Blue Zone (rule flag 512: Basel's): its own kind, worded and drawn like a paid side ("Parking disc / Until 7PM" while the disc
+  // is needed, "Free until / Mon 8AM" otherwise; the paid card with its longest stay and hours; the other side's badge "8 TO 19"), in
+  // its own blue (a cerulean, apart from the paid curbs' meter blue), with its line under the facts (city.json discAfterpass)
+  if (disc) edits.push(
+    ['Blue Zone: its words', "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}",
+      "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'},\n  disc:{rank:2,head:'',kicker:'Blue Zone',v:'Blue Zone, with a parking disc',badge:'BLUE ZONE',fact:'Blue Zone',cls:'disc'}"],
+    ['Blue Zone: its color', "k==='paid'?'--meter'", "k==='paid'?'--meter':k==='disc'?'--disc'"],
+    ['Blue Zone: its color on the page', '</head>', '<style>:root{--disc:#0B8FCF}.verdict.disc .head{color:var(--disc)}.curbtip.disc .tip-head{color:var(--disc)}</style>\n</head>'],
+    ['Blue Zone: the verdict', "  if(_kind==='paid'){const pn=paidNext(active.rows[0]);\n    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';",
+      "  if(_kind==='paid'||_kind==='disc'){const pn=paidNext(active.rows[0]);\n    if(pn&&now>=pn.start&&now<pn.end){kicker=_kind==='disc'?'Parking disc':'Paid parking';"],
+    ['Blue Zone: the other side\'s badge', "${k==='paid'?paidBadge(s.rows[0]):'24 H'}", "${k==='paid'||k==='disc'?paidBadge(s.rows[0]):'24 H'}"],
+    ['Blue Zone: the card', "const _pcard=_kind==='paid'?paidCard(", "const _pcard=_kind==='paid'||_kind==='disc'?paidCard("],
+    ['Blue Zone: its facts', "else if(_kind==='paid'){if(!_pcard)", "else if(_kind==='paid'||_kind==='disc'){if(!_pcard)"],
+    ['Blue Zone: the legend', '<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span>',
+      '<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span><span class="lst on" data-kind="disc"><i style="background:var(--disc)"></i>Blue Zone</span>'],
+    ['Blue Zone: the hover card\'s color', "el.classList.remove('now','soon','ok','never','nostop','paid')", "el.classList.remove('now','soon','ok','never','nostop','paid','disc')"],
   );
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
