@@ -31,6 +31,10 @@ export const PUBLIC = [
   // owner, 2026-12-14: "as soon as we can build a city we build it and publish it", with the weekly view the owner picked that
   // day; the City's weekly calendar (Sec. 33-97.8) on TIGER/Line (public domain) and OpenStreetMap (ODbL, credited)
   'duluth',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it"; Open Data Buffalo answered that day that its
+  // data is free for public use (credit Open Data Buffalo): the winter night ban on bus routes (Ch. 479, Sec. 15.45) from the
+  // City's NFTA Route Winter Parking Restrictions layer and 2026-27 list, its parking summonses (public domain) and TIGER/Line
+  'buffalo',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

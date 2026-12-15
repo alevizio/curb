@@ -1,0 +1,29 @@
+{
+  "name": "CURB Buffalo",
+  "short_name": "CURB Buffalo",
+  "description": "Buffalo winter parking, block by block, from the City's open data.",
+  "start_url": "/buffalo",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F2ECDF",
+  "theme_color": "#C1121F",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/buffalo"
+}

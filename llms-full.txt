@@ -61,6 +61,26 @@ Sources:
 - Street Sweep Status (Public Works GIS): street centerline with house number ranges (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/PublicWorks/PubWorks/MapServer/28
 - Addresses (City GIS portal), house number and street only, to tell the odd side (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/Public/GISportal/MapServer/0
 
+## Buffalo, New York
+
+Map: https://curb.guide/buffalo. Rules page: https://curb.guide/buffalo/about. JSON: https://curb.guide/data/buffalo/city.json
+
+Winter parking. No parking on bus routes from 1:30 to 7 AM, every night from November 15 to April 1, holidays included (City Ordinance Chapter 479, Section 15.45). It covers both sides of the street, except where the City names one side.
+
+Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance's dates.
+
+Fine: $50. Tow: not stated.
+
+The City's own page: https://www.buffalony.gov/DocumentCenter/View/8062/NFTA-BUS-ROUTES-2026-TO-2027
+
+Sources:
+- NFTA Route Winter Parking Restrictions (City of Buffalo GIS) (license: Free for public use (Open Data Buffalo, 2026-12-14: "All data found on the Open Data Buffalo website are free for public use"); credit Open Data Buffalo): https://www.arcgis.com/home/item.html?id=709aff53eaf540e6aa0978ff4c80c2f4
+- Winter Parking - Bus Route List, effective 11/15/26 to 4/1/27 (City of Buffalo) (license: facts (City Ordinance Chapter 479, Section 15.45)): https://www.buffalony.gov/DocumentCenter/View/8062/NFTA-BUS-ROUTES-2026-TO-2027
+- Parking Summonses (Open Data Buffalo) (license: Public Domain U.S. Government): https://data.buffalony.gov/d/yvvn-sykd
+- TIGER/Line Shapefiles 2026: Erie County edges and address ranges, New York places (U.S. Census Bureau) (license: Not copyrighted; free to use with credit to the U.S. Census Bureau (the files' use constraints)): https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+- Parking Enforcement Division and Parking FAQ (City of Buffalo) (license: facts): https://www.buffalony.gov/485/Parking-Enforcement-Division
+- City Code § 307-11, Schedule of fines and penalties (license: facts): https://ecode360.com/13623682
+
 ## Calgary, Alberta
 
 Map: https://curb.guide/calgary. Rules page: https://curb.guide/calgary/about. JSON: https://curb.guide/data/calgary/city.json

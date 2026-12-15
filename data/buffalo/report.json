@@ -1,0 +1,937 @@
+{
+ "generated": "2026-12-15T01:13:15.712Z",
+ "layer": {
+  "features": 2824,
+  "notes": {
+   "Winter Alternate Restriction: Even Side Only": 2,
+   "Winter Bus Restriction: Both Sides": 2641,
+   "Winter Bus Restriction: Even Side Only": 133,
+   "Winter Bus Restriction: Odd Side Only": 39,
+   "Winter Bus Restriction: Odd Side Only, Full Time": 8,
+   "Winter Alternate Restriction: Odd Side Only": 1
+  },
+  "drawnTwice": 791,
+  "distinctLines": 2037,
+  "blocks": 1949
+ },
+ "season": {
+  "mornings": [
+   "2026-11-15 to 2027-04-01",
+   "2027-11-15 to 2028-04-01"
+  ],
+  "hours": "1:30 to 7 AM",
+  "dates": 277,
+  "flags": 33
+ },
+ "sides": {
+  "banned": {
+   "both": 3568,
+   "odd": 43,
+   "even": 108
+  },
+  "sidesOnTheCityLineLeftOut": 22,
+  "cityLineExamples": [
+   "2449 Eggert Rd",
+   "2452 Eggert Rd",
+   "2454 Eggert Rd",
+   "2455 Eggert Rd",
+   "2456 Eggert Rd",
+   "2458 Eggert Rd",
+   "2459 Eggert Rd",
+   "2469 Eggert Rd"
+  ]
+ },
+ "leftOut": {
+  "shorter than 12 m (inside an intersection)": {
+   "n": 105,
+   "examples": [
+    "62",
+    "63",
+    "130",
+    "133",
+    "143",
+    "150",
+    "257",
+    "539"
+   ]
+  },
+  "one side no parking at all times, the other side allowed at all times (Full Time): no night rule": {
+   "n": 8,
+   "examples": [
+    "2081",
+    "2083",
+    "2088",
+    "2089",
+    "2093",
+    "8610",
+    "8613",
+    "8616"
+   ]
+  },
+  "drawn along a longer segment of the layer": {
+   "n": 4,
+   "examples": [
+    "2662",
+    "4541",
+    "4560",
+    "9805"
+   ]
+  },
+  "Winter Alternate Restriction: the alternate parking rule, not this one": {
+   "n": 3,
+   "examples": [
+    "36",
+    "4350",
+    "4695"
+   ]
+  },
+  "outside the city": {
+   "n": 3,
+   "examples": [
+    "2209",
+    "7636",
+    "9927"
+   ]
+  }
+ },
+ "checks": {
+  "busRouteSummonses": {
+   "tickets": 18454,
+   "since": "2022-11-01",
+   "withPlace": 18429,
+   "onAMappedBlock": 16206,
+   "onABannedSide": 16195,
+   "onAnOpenSide": 7,
+   "sideUnknown": 4,
+   "notNearAMappedBlock": 2223,
+   "inTheWindow": 18322,
+   "outsideTheWindow": 73,
+   "inTheSeason": 18432,
+   "outsideTheSeason": 22,
+   "streetsNotMapped": {
+    "MAIN": 266,
+    "NIAGARA": 187,
+    "DELAWARE": 152,
+    "AMHERST EAST": 114,
+    "UTICA WEST": 99,
+    "ELMWOOD": 88,
+    "ELMWOOD SOUTH": 85,
+    "ALLEN": 84,
+    "DELAVAN WEST": 83,
+    "SENECA": 80,
+    "WASHINGTON": 62,
+    "AMHERST ST": 58,
+    "FRANKLIN": 47,
+    "JEFFERSON": 45,
+    "HERTEL": 40,
+    "SUMMER": 40,
+    "CHURCH": 39,
+    "UTICA EAST": 32,
+    "GENESEE": 31,
+    "HAMPSHIRE": 31,
+    "SOUTH PARK AVE": 29,
+    "KENSINGTON": 28,
+    "BROADWAY": 28,
+    "DELAVAN EAST": 27,
+    "HURON EAST": 25
+   },
+   "openSideExamples": [
+    {
+     "block": "3628",
+     "street": "Hamburg St",
+     "number": "odd",
+     "note": "Winter Bus Restriction: Even Side Only"
+    },
+    {
+     "block": "3612",
+     "street": "Hamburg St",
+     "number": "odd",
+     "note": "Winter Bus Restriction: Even Side Only"
+    },
+    {
+     "block": "3612",
+     "street": "Hamburg St",
+     "number": "odd",
+     "note": "Winter Bus Restriction: Even Side Only"
+    },
+    {
+     "block": "3628",
+     "street": "Hamburg St",
+     "number": "odd",
+     "note": "Winter Bus Restriction: Even Side Only"
+    },
+    {
+     "block": "3628",
+     "street": "Hamburg St",
+     "number": "odd",
+     "note": "Winter Bus Restriction: Even Side Only"
+    },
+    {
+     "block": "6563",
+     "street": "Pearl St",
+     "number": "odd",
+     "note": "Winter Bus Restriction: Even Side Only"
+    },
+    {
+     "block": "1493",
+     "street": "Clinton St",
+     "number": "even",
+     "note": "Winter Bus Restriction: Odd Side Only"
+    }
+   ],
+   "share": 100
+  },
+  "cityList": {
+   "listLines": 78,
+   "placed": 70,
+   "coveredByTheLayer": 56,
+   "partly": 7,
+   "notInTheLayer": [
+    "Busti Avenue, Niagara Street to Massachusetts Avenue",
+    "Chicago Street, South Park Ave to Perry Street",
+    "Chicago Street, Perry Street to Scott Street",
+    "Columbus Parkway, Massachusetts Avenue to Busti Avenue",
+    "Massachusetts Avenue, Busti Avenue to Columbus Parkway",
+    "Niagara Square, Entire Circle",
+    "Scott Street, Michigan Avenue to Louisiana Street"
+   ],
+   "addedFromTiger": 21,
+   "widenedToBothSides": [
+    {
+     "block": "5860",
+     "street": "N Division St",
+     "layer": "Winter Bus Restriction: Even Side Only"
+    },
+    {
+     "block": "5859",
+     "street": "N Division St",
+     "layer": "Winter Bus Restriction: Even Side Only"
+    },
+    {
+     "block": "5858",
+     "street": "N Division St",
+     "layer": "Winter Bus Restriction: Even Side Only"
+    },
+    {
+     "block": "5857",
+     "street": "N Division St",
+     "layer": "Winter Bus Restriction: Even Side Only"
+    }
+   ],
+   "layerStreetsNotOnTheList": [
+    "Edward St",
+    "Ferry St"
+   ],
+   "lines": [
+    {
+     "line": "East Amherst Street, Parkridge Avenue to Bailey Avenue",
+     "side": "full odd",
+     "meters": 645,
+     "layerCovers": 100,
+     "layerNotes": {
+      "full time": 5
+     }
+    },
+    {
+     "line": "West Delevan Avenue, Niagara Street to Herkimer Street",
+     "side": "full odd",
+     "meters": 471,
+     "layerCovers": 100,
+     "layerNotes": {
+      "full time": 3
+     }
+    },
+    {
+     "line": "Jersey Street, Lakeview Avenue to Fourth Street",
+     "side": "alt odd",
+     "meters": 110,
+     "layerCovers": 100,
+     "layerNotes": {
+      "alternate": 1
+     }
+    },
+    {
+     "line": "Lakeview Avenue, Porter Avenue to Jersey Street",
+     "side": "alt even",
+     "meters": 215,
+     "layerCovers": 100,
+     "layerNotes": {
+      "alternate": 1
+     }
+    },
+    {
+     "line": "Fourth Street, Porter Avenue to Jersey Street",
+     "side": "alt even",
+     "meters": 216,
+     "layerCovers": 100,
+     "layerNotes": {
+      "alternate": 1
+     }
+    },
+    {
+     "line": "Abbott Road, South Park Avenue to the City Line",
+     "side": "both",
+     "meters": 3691,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 42
+     }
+    },
+    {
+     "line": "Amherst Street, Niagara Street to Parkridge",
+     "side": "both",
+     "meters": 6818,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 52
+     }
+    },
+    {
+     "line": "Bailey Avenue, South Park to Seneca Street",
+     "side": "both",
+     "meters": 1285,
+     "layerCovers": 71.4,
+     "layerNotes": {
+      "both": 8
+     }
+    },
+    {
+     "line": "Bailey Avenue, Clinton Street to Broadway",
+     "side": "both",
+     "meters": 2883,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 22
+     }
+    },
+    {
+     "line": "Bailey Avenue, Walden Avenue to the City Line",
+     "side": "both",
+     "meters": 6067,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 81
+     }
+    },
+    {
+     "line": "Berkshire Avenue, Amherst Street to Baily Avenue",
+     "side": "even",
+     "meters": 787,
+     "layerCovers": 100,
+     "layerNotes": {
+      "even": 4
+     }
+    },
+    {
+     "line": "Best Street, Main Street to Genesee Street",
+     "side": "both",
+     "meters": 2597,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 33
+     }
+    },
+    {
+     "line": "Broadway, Washington Street to the City Line",
+     "side": "both",
+     "meters": 6232,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 94
+     }
+    },
+    {
+     "line": "Busti Avenue, Niagara Street to Massachusetts Avenue",
+     "side": "both",
+     "meters": 367,
+     "layerCovers": 0,
+     "layerNotes": {}
+    },
+    {
+     "line": "Chicago Street, South Park Ave to Perry Street",
+     "side": "both",
+     "meters": 225,
+     "layerCovers": 0,
+     "layerNotes": {}
+    },
+    {
+     "line": "Chicago Street, Perry Street to Scott Street",
+     "side": "odd",
+     "meters": 136,
+     "layerCovers": 0,
+     "layerNotes": {}
+    },
+    {
+     "line": "Church Street, Terrace to Main Street",
+     "side": "both",
+     "placed": false,
+     "why": "no crossing with Terrace"
+    },
+    {
+     "line": "Clinton Street, Main Street to Michigan Avenue",
+     "side": "odd",
+     "placed": false,
+     "why": "no crossing with Main Street"
+    },
+    {
+     "line": "Clinton Street, Michigan Avenue to the City Line",
+     "side": "both",
+     "meters": 5821,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 71
+     }
+    },
+    {
+     "line": "Columbus Parkway, Massachusetts Avenue to Busti Avenue",
+     "side": "both",
+     "meters": 142,
+     "layerCovers": 0,
+     "layerNotes": {}
+    },
+    {
+     "line": "Colvin Avenue, Hertel Avenue to Kenmore Avenue",
+     "side": "both",
+     "meters": 1216,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 9
+     }
+    },
+    {
+     "line": "Delaware Avenue, Niagara Circle to the City Line",
+     "side": "both",
+     "placed": false,
+     "why": "no way along the street between them"
+    },
+    {
+     "line": "East Delevan, Main Street to the City Line",
+     "side": "both",
+     "meters": 4750,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 59
+     }
+    },
+    {
+     "line": "West Delevan, Herkimer Street to Main Street",
+     "side": "both",
+     "meters": 2880,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 22
+     }
+    },
+    {
+     "line": "North Division, Elm Street to Main Street",
+     "side": "both",
+     "meters": 416,
+     "layerCovers": 100,
+     "layerNotes": {
+      "even": 4
+     }
+    },
+    {
+     "line": "South Division, Main Street to Michigan Avenue",
+     "side": "odd",
+     "meters": 529,
+     "layerCovers": 100,
+     "layerNotes": {
+      "odd": 5
+     }
+    },
+    {
+     "line": "Eggert Road, Langfield Drive to Winspear Avenue",
+     "side": "both",
+     "meters": 2222,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 26
+     }
+    },
+    {
+     "line": "Elmwood Avenue, Virginia Street to the City Line",
+     "side": "both",
+     "meters": 6889,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 50
+     }
+    },
+    {
+     "line": "South Elmwood Avenue, West Huron Street to Niagara Street",
+     "side": "both",
+     "meters": 211,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 2
+     }
+    },
+    {
+     "line": "East Utica Street, Main Street to Fillmore Avenue",
+     "side": "both",
+     "meters": 2188,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 19
+     }
+    },
+    {
+     "line": "Erie Street, Lakefront Boulevard to Marine Drive",
+     "side": "both",
+     "meters": 236,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 4
+     }
+    },
+    {
+     "line": "East Ferry Street, Main Street to Bailey Avenue",
+     "side": "both",
+     "meters": 4148,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 47
+     }
+    },
+    {
+     "line": "West Ferry Street, Niagara Street to Richmond Avenue",
+     "side": "both",
+     "meters": 1415,
+     "layerCovers": 98,
+     "layerNotes": {
+      "both": 15
+     }
+    },
+    {
+     "line": "Fillmore Avenue, Seneca Street to Main Street",
+     "side": "both",
+     "placed": false,
+     "why": "no way along the street between them"
+    },
+    {
+     "line": "Franklin Street, Upper Terrace to Virginia Street",
+     "side": "odd",
+     "meters": 1804,
+     "layerCovers": 100,
+     "layerNotes": {
+      "odd": 14
+     }
+    },
+    {
+     "line": "Genesee Street, Washington Street to the City Line",
+     "side": "both",
+     "placed": false,
+     "why": "no way along the street between them"
+    },
+    {
+     "line": "Grant Street, Hampshire Street to Military Road",
+     "side": "both",
+     "meters": 3143,
+     "layerCovers": 98.9,
+     "layerNotes": {
+      "both": 31
+     }
+    },
+    {
+     "line": "Grider Street, East Ferry Street to Kensington Avenue",
+     "side": "both",
+     "meters": 1908,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 16
+     }
+    },
+    {
+     "line": "Hamburg Street, South Park Ave to Jefferson Ave",
+     "side": "even",
+     "placed": false,
+     "why": "no crossing with Jefferson Ave"
+    },
+    {
+     "line": "Hampshire Street, Plymouth Avenue to Arkansas Street",
+     "side": "both",
+     "meters": 496,
+     "layerCovers": 97.7,
+     "layerNotes": {
+      "both": 8
+     }
+    },
+    {
+     "line": "Hertel Avenue, Niagara Street to Main Street",
+     "side": "both",
+     "meters": 6252,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 66
+     }
+    },
+    {
+     "line": "Huron Street, Main Street to Oak Street",
+     "side": "both",
+     "meters": 300,
+     "layerCovers": 74.9,
+     "layerNotes": {
+      "both": 3
+     }
+    },
+    {
+     "line": "Jefferson Avenue, South Division to East Delevan Avenue",
+     "side": "both",
+     "meters": 4799,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 46
+     }
+    },
+    {
+     "line": "Kenmore Avenue, Military Road to Main Street",
+     "side": "even",
+     "meters": 5784,
+     "layerCovers": 100,
+     "layerNotes": {
+      "even": 49
+     }
+    },
+    {
+     "line": "Kensington Avenue, Fillmore Ave to the City Line",
+     "side": "both",
+     "meters": 3795,
+     "layerCovers": 74.6,
+     "layerNotes": {
+      "both": 32
+     }
+    },
+    {
+     "line": "Langfield Drive, Bailey Avenue to Eggert Road",
+     "side": "both",
+     "meters": 1219,
+     "layerCovers": 98.1,
+     "layerNotes": {
+      "both": 8
+     }
+    },
+    {
+     "line": "Louisiana Street, South Street to Perry Street",
+     "side": "both",
+     "placed": false,
+     "why": "no crossing with South Street"
+    },
+    {
+     "line": "Louisiana Street, Ohio Street to Scott Street",
+     "side": "both",
+     "meters": 1311,
+     "layerCovers": 76.1,
+     "layerNotes": {
+      "both": 9
+     }
+    },
+    {
+     "line": "East Lovejoy, Bailey Avenue to Goethe Street",
+     "side": "both",
+     "meters": 1156,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 10
+     }
+    },
+    {
+     "line": "Main Street, Edward Street to the City Line",
+     "side": "both",
+     "meters": 8244,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 81
+     }
+    },
+    {
+     "line": "Massachusetts Avenue, Busti Avenue to Columbus Parkway",
+     "side": "both",
+     "meters": 107,
+     "layerCovers": 0,
+     "layerNotes": {}
+    },
+    {
+     "line": "Michigan Avenue, Ohio Street to High Street",
+     "side": "both",
+     "meters": 3219,
+     "layerCovers": 36.8,
+     "layerNotes": {
+      "both": 13
+     }
+    },
+    {
+     "line": "Military Road, Grant Street to the City Line",
+     "side": "both",
+     "meters": 1929,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 26
+     }
+    },
+    {
+     "line": "Niagara Street, Eagle Street to Niagara Square",
+     "side": "both",
+     "meters": 184,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 3
+     }
+    },
+    {
+     "line": "Niagara Street, Niagara Square to Vulcan Street",
+     "side": "both",
+     "meters": 8570,
+     "layerCovers": 93.7,
+     "layerNotes": {
+      "both": 62
+     }
+    },
+    {
+     "line": "Niagara Square, Entire Circle",
+     "side": "both",
+     "meters": 396,
+     "layerCovers": 0,
+     "layerNotes": {}
+    },
+    {
+     "line": "Ontario Street, Tonawanda Street to Skillen Ave",
+     "side": "both",
+     "meters": 1274,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 18
+     }
+    },
+    {
+     "line": "Pearl Street, Commercial Street to Main Street",
+     "side": "even",
+     "placed": false,
+     "why": "no crossing with Commercial Street"
+    },
+    {
+     "line": "Perry Street, Louisiana Street to Chicago Ave",
+     "side": "both",
+     "meters": 292,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 1
+     }
+    },
+    {
+     "line": "Porter Avenue, Lakeview Avenue to Richmond Avenue",
+     "side": "both",
+     "meters": 1234,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 15
+     }
+    },
+    {
+     "line": "Scott Street, Michigan Avenue to Louisiana Street",
+     "side": "odd",
+     "meters": 616,
+     "layerCovers": 0,
+     "layerNotes": {}
+    },
+    {
+     "line": "Seneca Street, City Line to Hamburg Street",
+     "side": "both",
+     "meters": 5793,
+     "layerCovers": 90.4,
+     "layerNotes": {
+      "both": 69
+     }
+    },
+    {
+     "line": "Seneca Street, Washington Street to Erie Street",
+     "side": "even",
+     "meters": 378,
+     "layerCovers": 89.6,
+     "layerNotes": {
+      "even": 5
+     }
+    },
+    {
+     "line": "Skillen Street, Military Road to Vulcan Street",
+     "side": "both",
+     "meters": 1324,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 10
+     }
+    },
+    {
+     "line": "Smith Street, South Park Avenue to Fillmore/Seneca",
+     "side": "both",
+     "meters": 970,
+     "layerCovers": 33.1,
+     "layerNotes": {
+      "both": 2
+     }
+    },
+    {
+     "line": "South Park Avenue, Michigan Street to City Line",
+     "side": "both",
+     "meters": 6907,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 80
+     }
+    },
+    {
+     "line": "Summer Street, Richmond Avenue to Main Street",
+     "side": "both",
+     "meters": 1120,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 7
+     }
+    },
+    {
+     "line": "Swan Street, Seneca Street to Michigan Avenue",
+     "side": "both",
+     "meters": 1687,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 12
+     }
+    },
+    {
+     "line": "Sycamore Street, Oak Street to Walden Avenue",
+     "side": "both",
+     "meters": 4538,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 45
+     }
+    },
+    {
+     "line": "Winspear Avenue, Bailey Avenue to Eggert Road",
+     "side": "both",
+     "meters": 822,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 4
+     }
+    },
+    {
+     "line": "Tonawanda Street, Ontario Street to the City Line",
+     "side": "both",
+     "meters": 1123,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 13
+     }
+    },
+    {
+     "line": "West Utica Street, Richmond Avenue to Main Street",
+     "side": "both",
+     "meters": 1314,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 8
+     }
+    },
+    {
+     "line": "Van Rensselaer Street, Seneca Street to South Park Ave",
+     "side": "both",
+     "meters": 795,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 7
+     }
+    },
+    {
+     "line": "Walden Avenue, Genesee Street to the City Line",
+     "side": "both",
+     "meters": 3034,
+     "layerCovers": 99.8,
+     "layerNotes": {
+      "both": 47
+     }
+    },
+    {
+     "line": "Washington Street, Goodell Street to Scott Street",
+     "side": "both",
+     "meters": 2039,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 8,
+      "odd": 12
+     }
+    },
+    {
+     "line": "Washington Street, Carlton Street to South Division",
+     "side": "odd",
+     "meters": 1830,
+     "layerCovers": 100,
+     "layerNotes": {
+      "odd": 15,
+      "both": 1
+     }
+    },
+    {
+     "line": "William Street, Ellicott Street to the City Line",
+     "side": "both",
+     "meters": 5934,
+     "layerCovers": 100,
+     "layerNotes": {
+      "both": 72
+     }
+    },
+    {
+     "line": "Winspear Avenue, Main Street to Eggert Road",
+     "side": "both",
+     "meters": 1878,
+     "layerCovers": 44,
+     "layerNotes": {
+      "both": 4
+     }
+    }
+   ]
+  },
+  "parity": {
+   "blocks": 1949,
+   "bySource": {
+    "tiger": 827,
+    "tiger, houses agree": 975,
+    "no house numbers": 103,
+    "houses": 30,
+    "mixed numbers": 2,
+    "houses over tiger": 2,
+    "the next block of its street": 10
+   },
+   "publishedWithOddSide": 1831
+  },
+  "crossStreets": {
+   "two": 1616,
+   "one": 291,
+   "none": 28
+  },
+  "neighborhoods": {
+   "blocksWithOne": 1897,
+   "names": 35
+  }
+ },
+ "busiestSquareKm": [
+  [
+   "4289,-5914",
+   118
+  ],
+  [
+   "4290,-5913",
+   116
+  ],
+  [
+   "4290,-5912",
+   100
+  ]
+ ],
+ "output": {
+  "blocks": 1935,
+  "blockSides": 3719,
+  "bytes": 496514,
+  "gzipBytes": 71301
+ }
+}

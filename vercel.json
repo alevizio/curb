@@ -779,6 +779,22 @@
       "destination": "/duluth/n/:slug.html"
     },
     {
+      "source": "/buffalo",
+      "destination": "/buffalo.html"
+    },
+    {
+      "source": "/buffalo/about",
+      "destination": "/buffalo/about.html"
+    },
+    {
+      "source": "/buffalo/n",
+      "destination": "/buffalo/n/index.html"
+    },
+    {
+      "source": "/buffalo/n/:slug",
+      "destination": "/buffalo/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

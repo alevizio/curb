@@ -9,6 +9,11 @@
     "maxzoom": 13,
     "bytes": 6613373
   },
+  "buffalo": {
+    "build": "20261213",
+    "maxzoom": 13,
+    "bytes": 1717724
+  },
   "calgary": {
     "build": "20261130",
     "maxzoom": 13,

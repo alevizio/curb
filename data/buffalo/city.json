@@ -1,0 +1,91 @@
+{
+ "id": "buffalo",
+ "name": "Buffalo",
+ "region": "New York",
+ "tz": "America/New_York",
+ "center": [
+  42.9125,
+  -78.8765
+ ],
+ "zoom": 14,
+ "bounds": [
+  [
+   42.832,
+   -78.912
+  ],
+  [
+   42.9639,
+   -78.799
+  ]
+ ],
+ "holidays": {},
+ "holidaysSource": "https://www.buffalony.gov/m/faq?cat=34",
+ "holidayRule": "all",
+ "fine": "$50",
+ "tow": "",
+ "fineSource": "https://ecode360.com/13623682",
+ "fineNote": "A ticket rises to $95 after 30 days unpaid",
+ "agency": "City of Buffalo Parking Enforcement Division",
+ "scheduleUrl": "https://www.buffalony.gov/DocumentCenter/View/8062/NFTA-BUS-ROUTES-2026-TO-2027",
+ "portal": "https://www.buffalony.gov/485/Parking-Enforcement-Division",
+ "credit": "Data from Open Data Buffalo; cross streets from the U.S. Census Bureau (TIGER/Line 2026)",
+ "creditUrl": "https://data.buffalony.gov/",
+ "og": {
+  "h1": "Know where to<br>park in Buffalo",
+  "sub": "Buffalo winter parking, block by block: the night parking ban on bus routes, with alerts.",
+  "from": "from Open Data Buffalo",
+  "no": "NO PARKING",
+  "days": "EVERY NIGHT",
+  "time": "1:30 <small>A.M.</small> <span class=\"to\">to</span> 7 <small>A.M.</small>",
+  "tow": "",
+  "plate": "Move by <em>1:30 am</em>"
+ },
+ "words": {
+  "what": "winter parking",
+  "tagline": "the night parking ban on bus routes",
+  "rule": "No parking on bus routes from 1:30 to 7 AM, every night from November 15 to April 1, holidays included (City Ordinance Chapter 479, Section 15.45). It covers both sides of the street, except where the City names one side.",
+  "afterpass": "Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance's dates.",
+  "dataNotes": "The bus routes and the side the ban covers come from the City's NFTA Route Winter Parking Restrictions map and its 2026-27 bus route list. House numbers and neighborhoods come from the City's parking summonses on Open Data Buffalo, cross streets from the Census Bureau's TIGER/Line.",
+  "alerts": "Alerts and calendar reminders run on Buffalo time: each night your side closes at 1:30 AM gets one alert around 9 PM."
+ },
+ "sources": [
+  {
+   "name": "NFTA Route Winter Parking Restrictions (City of Buffalo GIS)",
+   "url": "https://www.arcgis.com/home/item.html?id=709aff53eaf540e6aa0978ff4c80c2f4",
+   "api": "https://gis.buffalony.gov/server/rest/services/Parking/NFTA_Route_Winter_Parking_Restrictions/FeatureServer/4",
+   "license": "Free for public use (Open Data Buffalo, 2026-12-14: \"All data found on the Open Data Buffalo website are free for public use\"); credit Open Data Buffalo",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Winter Parking - Bus Route List, effective 11/15/26 to 4/1/27 (City of Buffalo)",
+   "url": "https://www.buffalony.gov/DocumentCenter/View/8062/NFTA-BUS-ROUTES-2026-TO-2027",
+   "license": "facts (City Ordinance Chapter 479, Section 15.45)",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parking Summonses (Open Data Buffalo)",
+   "url": "https://data.buffalony.gov/d/yvvn-sykd",
+   "api": "https://data.buffalony.gov/resource/yvvn-sykd.json",
+   "license": "Public Domain U.S. Government",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "TIGER/Line Shapefiles 2026: Erie County edges and address ranges, New York places (U.S. Census Bureau)",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "license": "Not copyrighted; free to use with credit to the U.S. Census Bureau (the files' use constraints)",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parking Enforcement Division and Parking FAQ (City of Buffalo)",
+   "url": "https://www.buffalony.gov/485/Parking-Enforcement-Division",
+   "license": "facts",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "City Code § 307-11, Schedule of fines and penalties",
+   "url": "https://ecode360.com/13623682",
+   "license": "facts",
+   "fetched": "2026-12-15"
+  }
+ ]
+}
