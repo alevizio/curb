@@ -27,7 +27,7 @@ async function windowOf(P, c, key, start) {
   run('openSheet(__o.group, __o.side.key)');
   const sheet = els.sheetBody.innerHTML, tip = run('previewHtml(__o.group, __o.side)');
   run(`CAR.marker = {}; CAR.at = { cnn: String(__o.group.cnn), key: __o.side.key };
-    Object.assign(CARINFO, { rows: __o.side.rows.filter((r) => r.weekday), cnn: String(__o.group.cnn), key: __o.side.key }); updateCarPill();`);
+    Object.assign(CARINFO, { rows: __o.side.rows.filter((r) => r.weekday && !r.mix), cnn: String(__o.group.cnn), key: __o.side.key }); updateCarPill();`);
   const pill = els.carPill.hidden ? '' : els.carPill.innerHTML, label = els.carPill.hidden ? '' : els.carPill.attrs['aria-label'];
   const spot = JSON.parse(run('(() => { const a = armFor(__o.side, new Date()), s = alertSpotFor(__o.group, __o.side, a.armNs, a.armRow); if (s) armedToast(s); return JSON.stringify(s); })()'));
   const toast = els.toast.textContent;
@@ -69,10 +69,12 @@ const PAGES = readdirSync(new URL('./data/', import.meta.url)).filter((id) => ex
 /* The sides each page draws inside a window: a day sweep and a night sweep (every page but a British one, whose city has parking
    rules and no sweeping), and where the city's data has them, no parking hours and permit holders' hours, on a block of its own
    (its first block with two sides, its street and side names) tried on Tuesday Dec 15 2026; then the first side of each kind in
-   the city's own data (a listed date, a winter night) */
+   the city's own data (a listed date, a winter night, a side paid, then residents only in its residents' hours). A city whose
+   only such hours are those of its sides paid, then residents only (Valencia's orange zone, Lisbon's curbs paid by day: the
+   page reads them by the hour, scripts/cities/city-page.mjs's mixed edits) has them read there, not on a test block */
 function cases(data, lang) {
   const two = data.b.find((b) => b.d.length === 2);
-  const timed = (f) => data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => (r[5] & f) && !(r[5] & 128) && !(r[1] === 0 && r[2] === 24))));
+  const timed = (f) => data.b.some((b) => b.d.some(([, , rules]) => !rules.some((r) => r[5] & 128) && rules.some((r) => (r[5] & f) && !(r[1] === 0 && r[2] === 24))));
   const tests = [];
   // [name, block, side, its window's start (null: the side's next), a no parking or permit rule (its car pill says its rule,
   // never a sweep: scripts/cities/city-page.mjs)]
@@ -94,7 +96,7 @@ describe('a side inside its window, on every page in another language: no Englis
       const own = P.run(`(() => { const out = [], seen = new Set(); for (const b of __all) { const by = {};
         PLACE.rowsOf(b).forEach((r) => (by[sideKeyOf(r)] = by[sideKeyOf(r)] || []).push(r));
         for (const k in by) { if (by[k].some((r) => r.kind)) continue;
-          for (const r of by[k]) { const x = nextSweep(r); if (!x) continue;
+          for (const r of by[k]) { const x = !(r.mix && r.flags & 128) && nextSweep(r); if (!x) continue;
             const t = r.flags & 256 ? 'permit holders' : r.flags & 4 ? 'a winter night' : r.flags & 32 ? 'no parking' : r.dates ? 'a listed date' : 'a sweep';
             if (!seen.has(t)) { seen.add(t); out.push(['its own ' + t, String(b.c), k, +x.start, t === 'no parking' || t === 'permit holders']); } } } } return out; })()`);
       const found = [];
@@ -121,8 +123,9 @@ describe('a side inside its window, on every page in another language: no Englis
 // verdict and the hover card say it (scripts/cities/city-page.mjs). The page's own drawCar puts the car on the city's first such
 // side, 7 minutes into its window.
 const CITIES = (() => { const g = {}; vm.createContext(g); vm.runInContext(read('./lib/city-configs.js'), g); return Object.keys(g.CITY_CONFIGS); })();
+// (a side paid, then residents only has no car pill, as a paid side: its residents' hours read by the hour, city-page.mjs)
 const BAN_PAGES = CITIES.filter((id) => existsSync(new URL(`./${id}.html`, import.meta.url))
-  && JSON.parse(read(`./data/${id}/segments.json`)).b.some((b) => b.d.some(([, , rules]) => rules.some((r) => (r[5] & 32) && r[0] >= 0 && !(r[1] === 0 && r[2] === 24)))));
+  && JSON.parse(read(`./data/${id}/segments.json`)).b.some((b) => b.d.some(([, , rules]) => !rules.some((r) => r[5] & 128) && rules.some((r) => (r[5] & 32) && r[0] >= 0 && !(r[1] === 0 && r[2] === 24)))));
 
 describe('the car pill says a no parking rule, on every page that has one', () => {
   it('finds the pages', () => expect(BAN_PAGES).toEqual(expect.arrayContaining(['austin', 'chicago', 'toronto', 'paris', 'camden'])));

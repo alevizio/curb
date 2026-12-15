@@ -157,5 +157,13 @@ describe('a rule in plain words', () => {
     expect(kindWords('paid', [[1, 8, 18, 31, 0, 128], [2, 8, 18, 31, 0, 128], [6, 11, 24, 31, 0, 128]], ctx)).toBe('Paid Mon and Tue 8 AM to 6 PM; Sat 11 AM to 12 AM');
     expect(kindWords('paid', week(8, 24, 128), ctx)).toBe('Paid every day 8 AM to 12 AM');
     expect(kindWords(undefined, [[1, 17, 8, 31, 0, 33]], ctx)).toBe('No parking Mon 5 PM to 8 AM');   // no parking hours read as any rule
+    // a side paid in set hours and for permit holders only the rest of the time (Valencia's orange zone), as the map's mixed view says it
+    const mixed = [...[1, 2, 3, 4, 5].map((d) => [d, 9, 20, 31, 0, 128, 0, 'naranja']), [6, 9, 15, 31, 0, 128, 0, 'naranja'],
+      ...[1, 2, 3, 4, 5].flatMap((d) => [[d, 20, 24, 31, 0, 289], [d + 1, 0, 9, 31, 0, 289]]), [6, 15, 24, 31, 0, 289], [0, 0, 24, 31, 0, 289], [1, 0, 9, 31, 0, 289],
+      [-1, 9, 20, 0, 0, 289, 'hol12345']];
+    expect(kindWords(undefined, mixed, ctx)).toBe('Paid Mon to Fri 9 AM to 8 PM; Sat 9 AM to 3 PM; permit holders only the rest of the time');
+    // ...and for permit holders every night (Lisbon's curbs paid by day and residents' at night, free by day on a weekend)
+    const nights = [...[1, 2, 3, 4, 5].map((d) => [d, 9, 19, 31, 0, 128, 0, 'k']), ...[0, 1, 2, 3, 4, 5, 6].flatMap((d) => [[d, 19, 24, 31, 0, 289], [d, 0, 9, 31, 0, 289]])];
+    expect(kindWords(undefined, nights, ctx)).toBe('Paid Mon to Fri 9 AM to 7 PM; permit holders only every day 7 PM to 9 AM');
   });
 });

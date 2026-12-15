@@ -48,6 +48,45 @@ const MAPLIBRE = 'https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/5.24.0/mapl
 const PMTILES = 'https://cdn.jsdelivr.net/npm/pmtiles@4.5.0/dist/pmtiles.js';
 const MAPLIBRE_LEAFLET = 'https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js';
 
+// A side paid in set hours and for permit holders only outside them (the mixed edits below): the page's code for it, after the
+// paid card's (paidNext, paidHours, paidCard, paidBadge). markMix gives each row of such a side, from lib/city.js (its rules one by
+// one), the side's paid rules as kindRules, which the paid card's code reads, and `mix`, the side's rows. mixNow reads the side at
+// an hour: `on` in a paid window (`pn`, now or next); else `cur`, the residents' window it is in, run on through the ones that begin
+// as it ends to `until` (a night into the morning, Valencia's weekend day by day), or neither: a free hour (Lisbon's weekend days).
+// `arm` is the residents' window its alerts warn before: the one after the paid hours while they run, after these residents' hours
+// while they run, else the next. null for any other side, or one with no paid hours ahead.
+const MIX_JS = `// a side paid in set hours and for permit holders only outside them (scripts/cities/city-page.mjs MIX_JS)
+function markMix(rows){
+  const by={};
+  for(const r of rows)if(!r.kind){const k=r.cnn+'|'+sideKeyOf(r);(by[k]=by[k]||[]).push(r);}
+  for(const k in by){const s=by[k],paid=s.filter(r=>r.flags&128);
+    if(paid.length&&s.some(r=>(r.flags&256)&&!(r.flags&128)))s.forEach(r=>{r.kindRules=paid;r.mix=s;});}
+  return rows;
+}
+if(window.PLACE){const ro=PLACE.rowsOf,ri=PLACE.rowsIn,ov=PLACE.overview;
+  PLACE.rowsOf=b=>markMix(ro(b));PLACE.rowsIn=(...a)=>markMix(ri(...a));PLACE.overview=bs=>{const o=ov(bs);o.forEach(x=>markMix(x.rules));return o;};}
+function mixNow(rows,now=new Date()){
+  const r0=rows&&rows[0],pn=r0&&r0.mix&&paidNext(r0); if(!pn)return null;
+  const on=now>=pn.start&&now<pn.end,res=rows.filter(r=>!(r.flags&128));
+  // the residents' window that ends first after t (the one on at t, else the next), and its row
+  const next=t=>{let w=null,row=null;for(const r of res){const n=nextSweep(r,t);if(n&&(!w||+n.start<+w.start)){w=n;row=r;}}return w&&{w,row};};
+  const c0=on?null:next(now),cur=c0&&+c0.w.start<=+now?c0:null;
+  let until=cur&&cur.w;
+  for(let i=0;until&&i<40;i++){const x=next(until.end);if(!x||+x.w.start>+until.end)break;until=x.w;}
+  const a=next(on?pn.end:until?until.end:now);
+  return {on,pn,cur,until,arm:a&&a.w,armRow:a?a.row:res[0]};
+}
+// outside its paid hours: "Permit holders only until Mon 9AM" in its residents' hours, to when they end (the verdict says it in
+// two lines); else "Park until Sat 7PM", when they begin (the other side's row, the hover card)
+const mixEnd=m=>sweepWords({...m.until,fromH:m.until.toH,start:m.until.end},new Date()).head;
+const mixUntil=m=>m.cur?'Permit holders only until '+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
+const mixRes=rows=>{const m=mixNow(rows);return !!(m&&m.cur);};
+// its color in the citywide view, from any of its rows: paid in its hours, red in the residents', else by the residents' hours
+// ahead, as any side's (worked out once a minute a side)
+function mixStatus(r){const P=r.kindRules,t=Math.floor(Date.now()/6e4);
+  if(P._t!==t){const m=mixNow(r.mix);P._t=t;P._st=!m?statusFor(null):m.on?{rank:KIND.paid.rank,color:kindColor('paid')}:m.cur?{rank:5,color:getCSS('--red')}:statusFor(m.arm);}
+  return P._st;}`;
+
 // The French of a winter rule's own words, as phrases: [english, french] from city.json winter and words_fr.winter
 function winterFr(c) {
   const W = c.winter || {}, F = (c.words_fr && c.words_fr.winter) || {}, N = W.nightly || {}, NF = F.nightly || {};
@@ -116,6 +155,9 @@ function cityPage(id) {
   const limitV = withDisc ? `${limitName}, with a parking disc` : limitName;
   // ...and a side for permit holders at every hour (seven all-day rules flagged 256: Gent's residents' streets), a kind of its own
   const permitKind = permits && data.b.some((b) => b.d.some(([, , rules]) => rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 256))));
+  // ...and a side paid in set hours and for permit holders only outside them (owner pick 2026-12-15, "Build the view":
+  // Valencia's orange zone, Lisbon's curbs paid by day and residents' at night): its paid rules (flag 128) beside permit ones
+  const mixed = !!c.kinds && data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 128) && rules.some((r) => (r[5] & 256) && !(r[5] & 128))));
   // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js; a city in
   // Spain lists 'es-ES' (Barcelona) and gets Spain's Spanish, the layer's other dialect (tú, "coche", "aparcar").
   const spain = !french && (c.languages || []).includes('es-ES');
@@ -125,11 +167,14 @@ function cityPage(id) {
     [`You're on ${c.name}'s map.`, `Estás en el mapa de ${c.name}.`], [`${c.name} neighborhoods`, `Barrios de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', spain ? ' Hecho con los datos abiertos del Ayuntamiento.' : ' Hecho con los datos abiertos de la Ciudad.']] : []),
     [words.afterpass, c.words_es.afterpass], [words.dataNotes, c.words_es.dataNotes], [c.paidNote, c.words_es.paidNote], [c.paidAfterpass, c.words_es.paidAfterpass],
+    [c.mixedAfterpass, c.words_es.mixedAfterpass],
     [words.alerts, c.words_es.alerts], [words.tagline, c.words_es.tagline], [c.credit, c.words_es.credit],
     // the paid card's zones (segments.json `paid`: "Àrea Blava (visitors)"), in the City's own names
     ...Object.entries(c.words_es.zones || {}),
     // the paid card's season facts, label and hours pair by pair
-    ...(c.paidFacts || []).flatMap((f, i) => f.map((en, j) => [en, ((c.words_es.paidFacts || [])[i] || [])[j]]))].filter(([en, e]) => en && e) : [];
+    ...(c.paidFacts || []).flatMap((f, i) => f.map((en, j) => [en, ((c.words_es.paidFacts || [])[i] || [])[j]])),
+    // the page's own words the city says its way (words_es.phrases: Valencia's "Solo residentes hasta" for the permit words)
+    ...(c.words_es.phrases || [])].filter(([en, e]) => en && e) : [];
   // A city that offers Swedish (city.json languages + words_sv: Stockholm), the same way through lib/i18n-sv.js; its share texts
   // and calendar events are Swedish too (CURB_SV.text, the edits below)
   const swedish = !french && !spanish && (c.languages || []).includes('sv') && c.words_sv;
@@ -205,7 +250,7 @@ function cityPage(id) {
     [`You're on ${c.name}'s map.`, `Está no mapa de ${P.name || c.name}.`], [`You're on ${c.name}'s map,`, `Está no mapa de ${P.name || c.name},`],
     ...(pub ? [[' Built on the City\'s open data.', ' Feito com os dados abertos da Câmara.']] : []),
     [words.afterpass, P.afterpass], [words.dataNotes, P.dataNotes], [words.alerts, P.alerts], [words.tagline, P.tagline],
-    [c.paidNote, P.paidNote], [c.paidAfterpass, P.paidAfterpass], [c.fineNote, P.fineNote], [c.credit, P.credit], [credit0, (P.credit || '').replace(/\.$/, '')],
+    [c.paidNote, P.paidNote], [c.paidAfterpass, P.paidAfterpass], [c.mixedAfterpass, P.mixedAfterpass], [c.fineNote, P.fineNote], [c.credit, P.credit], [credit0, (P.credit || '').replace(/\.$/, '')],
     [words.source && `Built on ${words.source}.`, P.source && `Feito com ${P.source}.`], [words.source && cap1(words.source), P.source && cap1(P.source)], [words.source, P.source],
     // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): Lisboa
     [c.name, P.name]].filter(([en, x]) => en && x) : [];
@@ -491,8 +536,10 @@ function freqLabel(weeks){`],
         // a city with paid sides can give them their own line (city.json paidAfterpass: Mar del Plata's fine for not
         // paying), so its no parking sides don't read about paying; one whose line is its permit hours' can give the other sides
         // theirs (noPermitAfterpass: Camden's Blue Badge, car club and loading bays, and its sides for permit holders at every
-        // hour, which have no "outside the hours")
-        + (c.paidAfterpass ? "${_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:'
+        // hour, which have no "outside the hours"); a side paid, then for permit holders only (`_mix`, the mixed edits) reads its
+        // own (city.json mixedAfterpass), after the paid line in its paid hours
+        + (c.paidAfterpass ? "${" + (mixed && c.mixedAfterpass ? "_mix?`${_kind==='paid'?`" + tpl(c.paidAfterpass) + " `:''}" + tpl(c.mixedAfterpass) + '`:' : '')
+          + "_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:'
           // a Blue Zone side's own line (city.json discAfterpass: Basel's disc and its fine)
           + (c.discAfterpass ? "_kind==='disc'?`" + tpl(c.discAfterpass) + '`:' : '')
           // a free side's own line (city.json freeAfterpass: Geneva's, whose words.afterpass is its yellow boxes')
@@ -822,6 +869,53 @@ function paidBadge(row){`],
       "lr:(_ar&&_ar.cnnrightleft)||'',sweep:_tsw&&+_tsw.start>Date.now()?+_tsw.start:null,kindRow:_kind==='disc'?active.rows[0]:null};"],
     ['time limit: the timer offers the limit', "const stop=CITY==='sf'&&LIMITS?curbTimer.hardStop(x,now,s.sweep):null;",
       "const stop=CITY==='sf'&&LIMITS?curbTimer.hardStop(x,now,s.sweep):limitChip(s.kindRow,now);"],
+  );
+  // a side paid in set hours and for permit holders only outside them (owner pick 2026-12-15, "Build the view": Valencia's orange
+  // zone, every other hour; Lisbon's curbs paid by day and residents' at night, every night): lib/city.js gives each of its rules a
+  // row, the paid ones (flag 128, their rate at rule[7]) and the residents' hours (flag 1 | 32 | 256, the permit rules, day by day,
+  // and on the holidays' dates). The page reads the side by the hour (MIX_JS): in a paid window it is a paid side (the verdict, the
+  // card, the color, no Fine), its alerts armed for the residents' hours after it; in the residents' hours, "Permit holders only
+  // until" they end, red, the card under it; in a free hour (Lisbon's weekend days), "Park until" they begin, as any side's. All
+  // read the city's line (mixedAfterpass); its residents' windows never show one by one (facts, schedule line, holiday card), as a
+  // window's end isn't theirs (Saturday's 3 PM to midnight runs on to Monday 9 AM). The car pill and the citywide hover card leave
+  // it out, as they do a paid side.
+  if (mixed) edits.push(
+    ['mixed: the rows and the hour', "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}",
+      "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}\n" + MIX_JS],
+    ['mixed: its color and alerts by the hour', '  const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};',
+      "  const mx=mixNow(rows); if(mx)return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}"
+      + ":mx.cur?{best:{...mx.cur.w,end:mx.until.end},bestRow:mx.cur.row,rank:5,color:getCSS('--red')}:{best:mx.arm,bestRow:mx.armRow,...statusFor(mx.arm)};\n"
+      + '  const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};'],
+    ['mixed: alerts arm the residents\' hours', 'function armFor(side, now){', "function armFor(side, now){\n  const mx=mixNow(side.rows,now); if(mx)return {armNs:mx.arm,armRow:mx.armRow,sweepingNow:false};"],
+    ['mixed: an alert carries the residents\' rules', 'rules:(side.rows||[r0]).map(ruleOf)', 'rules:(side.rows||[r0]).filter(r=>!r.mix||!(r.flags&128)).map(ruleOf)'],
+    ['mixed: the verdict outside the paid hours', '\n\n  // the active side IS the verdict at the top',
+      "\n  // a side paid, then for permit holders only (mixNow): in its residents' hours, theirs until they end; a free hour reads as\n"
+      + "  // any side's before its next rule, \"Park until\" the residents' hours\n"
+      + "  const _mix=!!(active.rows[0]&&active.rows[0].mix);\n"
+      + "  if(_mix&&!_kind){const m=mixNow(active.rows,now);if(m&&m.cur){kicker='Permit holders only until';head=mixEnd(m);vClass='now';}}\n"
+      + '\n  // the active side IS the verdict at the top'],
+    ['mixed: the card in both', "  const _pcard=_kind==='paid'?paidCard(", "  const _pcard=_kind==='paid'||_mix?paidCard("],
+    ['mixed: no window facts', '  if(ns){\n    _facts.push([', '  if(ns&&!_mix){\n    _facts.push(['],
+    ['mixed: no window line', '  const aSched=ns?', '  const aSched=ns&&!_mix?'],
+    ['mixed: no holiday card', "  const _hol=typeof holidayNote==='function'?holidayNote(", "  const _hol=typeof holidayNote==='function'&&!_mix?holidayNote("],
+    ['mixed: no empty schedule', "${ns||others.length?'<h2 class=\"secl\">Schedule</h2>':''}", "${(ns&&!_mix)||others.length?'<h2 class=\"secl\">Schedule</h2>':''}"],
+    ['mixed: the other side', '    const k=s.kind||sideKind(s.rows);', "    const k=s.kind||sideKind(s.rows)||(s.rows[0]&&s.rows[0].mix?'paid':null), mo=k==='paid'&&!s.kind&&s.rows[0].mix&&mixNow(s.rows);"],
+    ['mixed: the other side\'s words', "<div class=\"nx ${k==='free'?'green':''}\">${KIND[k].v}</div>", "<div class=\"nx ${k==='free'?'green':mo&&mo.cur?'red':''}\">${mo?mixUntil(mo):KIND[k].v}</div>"],
+    ['mixed: the other side\'s fact', '  const _other=others.filter(o=>o.ns).sort(', '  const _other=others.filter(o=>o.ns&&!o.kind&&!mixRes(o.rows)).sort('],
+    ['mixed: the other side\'s fact, residents', '  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);',
+      "  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)||(mixRes(o.rows)?'mix':null)).find(Boolean);"],
+    ['mixed: the other side\'s fact, its words', "KIND[_otherKind].fact,_otherKind==='free'?'green':'']);",
+      "_otherKind==='mix'?'Permit only':KIND[_otherKind].fact,_otherKind==='free'?'green':_otherKind==='mix'?'red':'']);"],
+    ['mixed: the hover card', 'function previewHtml(group, side){',
+      'function previewHtml(group, side){\n  {const mx=mixNow(side.rows);if(mx)return `<div class="tip-head">${mx.on?KIND.paid.v:mixUntil(mx)}</div>\n'
+      + '    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||\'This block\'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>\n'
+      + '    <div class="tip-side">${side.blockside||\'Curbside\'}</div>`;}'],
+    ['mixed: the citywide color', 'const st=r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:statusFor(nextSweep(r));',
+      'const st=r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:r.mix?mixStatus(r):statusFor(nextSweep(r));'],
+    ['mixed: no citywide hover card', 'if(best&&(!side||+best.start<+side.ns.start))side=', 'if(best&&!by[k][0].mix&&(!side||+best.start<+side.ns.start))side='],
+    ['mixed: the legend', "has.add(r.kind||'timed');", "has.add(r.kind||(r.mix?'mix':'timed'));"],
+    ['mixed: the legend\'s red', "red:has.has('timed')};", "red:has.has('timed')||has.has('mix')};"],
+    ['mixed: no car pill', 'rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday)', 'rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday&&!r.mix)'],
   );
   // a declared rule (Toronto's snow routes) or one that switches on a cycle (Duluth's weeks, Syracuse's days): the toast when its
   // alerts turn on says what they do

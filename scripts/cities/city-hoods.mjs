@@ -201,7 +201,27 @@ function sideWords(rules, ctx) {
 const KIND_WORDS = { free: 'Free all day', never: 'No parking, any time', nostop: 'No parking or stopping, any time' };
 // (a never side whose rules are for permit holders, flag 256: Gent's residents' streets, as the map's permit kind says it)
 const permitAlways = (kind, rules) => kind === 'never' && rules.length > 0 && rules.every((r) => r[5] & 256);
-export const kindWords = (kind, rules, ctx) => (permitAlways(kind, rules) ? 'Permit holders only, any time' : KIND_WORDS[kind])
+// (a side paid in set hours and for permit holders only outside them, its paid rules beside permit ones: Valencia's orange zone,
+// Lisbon's curbs paid by day and residents' at night, as the map's mixed view says it; city-page.mjs's mixed edits): "the rest of
+// the time" where its permit hours fill every hour the paid ones leave (Valencia's), "every day 7 PM to 9 AM" where they are the
+// same night every day, cut at midnight or not (Lisbon's), else as any side's
+const paidThenPermit = (rules) => rules.some((r) => r[5] & 128) && rules.some((r) => (r[5] & 256) && !(r[5] & 128));
+const everyHour = (rules) => {
+  const on = new Set();
+  for (const [d, f, t] of rules) if (d >= 0) for (let h = Math.floor(f); h < (t > f ? t : t + 24); h++) on.add((d * 24 + h) % 168);
+  return on.size === 168;
+};
+function permitWords(rules, ctx) {
+  if (everyHour(rules)) return 'the rest of the time';
+  const res = rules.filter((r) => !(r[5] & 128)), day = (d) => res.filter((r) => r[0] === d).map((r) => [r[1], r[2]]).sort((x, y) => y[0] - x[0]);
+  const w = day(0), same = res.every((r) => r[0] >= 0) && [1, 2, 3, 4, 5, 6].every((d) => JSON.stringify(day(d)) === JSON.stringify(w));
+  if (same && w.length === 1) return `every day ${hoursText(w[0][0], w[0][1])}`;
+  if (same && w.length === 2 && w[0][1] === 24 && w[1][0] === 0) return `every day ${hoursText(w[0][0], w[1][1])}`;
+  return sideWords(res, ctx).replace(/^Every day/, 'every day');
+}
+export const kindWords = (kind, rules, ctx) => (paidThenPermit(rules)
+  ? `Paid ${sideWords(rules.filter((r) => r[5] & 128), ctx).replace(/^Every day/, 'every day')}; permit holders only ${permitWords(rules, ctx)}`
+  : permitAlways(kind, rules) ? 'Permit holders only, any time' : KIND_WORDS[kind])
   || (kind === 'paid' || kind === 'disc' ? `${kind === 'paid' ? 'Paid' : ctx.limitName || 'Blue Zone'} ${sideWords(rules, ctx).replace(/^Every day/, 'every day')}` : sideWords(rules, ctx));
 function blockItem(b, ctx, withHood) {
   const kinds = ctx.place && new Map(ctx.place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));
