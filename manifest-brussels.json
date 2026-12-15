@@ -1,7 +1,7 @@
 {
-  "name": "CURB Brussels (preview)",
+  "name": "CURB Brussels",
   "short_name": "CURB Brussel",
-  "description": "Brussels parking rules, block by block. A preview on the Brussels Region's open data.",
+  "description": "Brussels parking rules, block by block, from the Brussels Region's open data.",
   "start_url": "/brussels",
   "scope": "/",
   "display": "standalone",

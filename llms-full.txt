@@ -105,6 +105,28 @@ Sources:
 - Street Sweep Status (Public Works GIS): street centerline with house number ranges (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/PublicWorks/PubWorks/MapServer/28
 - Addresses (City GIS portal), house number and street only, to tell the odd side (license: not stated): https://gis.cityofberkeley.info/arcgis/rest/services/Public/GISportal/MapServer/0
 
+## Brussels, Belgium
+
+Map: https://curb.guide/brussels. Rules page: https://curb.guide/brussels/about. JSON: https://curb.guide/data/brussels/city.json
+
+Parking rules. Brussels's streets are paid by zone, Monday to Saturday from 9 AM to between 6 and 9 PM by commune: red and orange zones 2 hours at most, grey zones 4½ hours, green zones no limit. A residents' card parks free in grey and green zones.
+
+Reserved spaces (deliveries, disabled drivers, taxis, car sharing, charging) are for them alone, at any hour: a delivery zone's flat fee is €100. Residents' spaces need a residents' card: without one, €25 to €50 a half day.
+
+Fine: not published. Tow: sometimes.
+
+parking.brussels and the 19 communes holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Easter Monday (Mon, Apr 6, 2026); Labour Day (Fri, May 1, 2026); Ascension Day (Thu, May 14, 2026); Whit Monday (Mon, May 25, 2026); Belgian National Day (Tue, Jul 21, 2026); Assumption Day (Sat, Aug 15, 2026); All Saints' Day (Sun, Nov 1, 2026); Armistice Day (Wed, Nov 11, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Easter Monday (Mon, Mar 29, 2027); Labour Day (Sat, May 1, 2027); Ascension Day (Thu, May 6, 2027); Whit Monday (Mon, May 17, 2027); Belgian National Day (Wed, Jul 21, 2027); Assumption Day (Sun, Aug 15, 2027); All Saints' Day (Mon, Nov 1, 2027); Armistice Day (Thu, Nov 11, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://parking.brussels/fr/zones-de-stationnement
+
+Sources:
+- Offre de stationnement en voirie / Parkeeraanbod op de openbare weg (parking.brussels) (license: CC BY 4.0, parking.brussels): https://datastore.brussels/web/data/dataset/e0396d91-4f11-11ef-b5dd-f020ff9afd75
+- Règles et zones de stationnement en voirie / Parkeerregels en -zones op de openbare weg (parking.brussels) (license: CC BY 4.0, parking.brussels): https://datastore.brussels/web/data/dataset/3a549366-4a95-11ef-9cb4-f020ff9afd75
+- Street sides of the 2023 parking demand survey (parking.brussels) (license: CC BY 4.0, parking.brussels): https://ows.parking.brussels/ws/ParkingBrussels/ows?service=WFS&request=GetCapabilities
+- OpenStreetMap streets (the blocks the spaces are placed on) (license: ODbL 1.0, © OpenStreetMap contributors; data/brussels/segments.json is offered under the ODbL): https://www.openstreetmap.org/copyright
+- Zones de stationnement: the zones, their prices and flat fees (parking.brussels) (license: Agency page): https://parking.brussels/fr/zones-de-stationnement
+- Règlement de stationnement de la Ville de Bruxelles, coordinated version of 14 December 2026: hours, Sundays and legal holidays (license: Official publication): https://www.brussels.be/sites/default/files/bxl/workflow/14-12-2026s/14%2012%202026%20OJ%20point_punt%20(137)/137_R%C3%A8glement%20FR%20(version%20coordonn%C3%A9e).pdf
+
 ## Buffalo, New York
 
 Map: https://curb.guide/buffalo. Rules page: https://curb.guide/buffalo/about. JSON: https://curb.guide/data/buffalo/city.json

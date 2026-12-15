@@ -467,6 +467,14 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   kind on a page that has one ("Permit holders only" / "Any time", city-page.mjs `permitKind`), not "No parking". Gent's live
   temporary parking bans show on a street's card where SF's tow line goes (lib/gent-bans.js, lib/tow.js's names; city.json
   `suspensions.script`). See docs/multi-city/amsterdam.md, den-haag.md and gent.md.
+  Brussels (public 2026-12-15) speaks three languages (city.json `languages: ['fr-BE', 'nl-BE', 'en']`, `words_fr` + `words_nl`):
+  its French is France's (`dialect: 'fr-FR'`) with Belgian words only where its signs differ, as the city's phrases
+  (scripts/cities/brussels-words.mjs: "riverains", "redevance forfaitaire", Belgium's holidays), and its Dutch Gent's Belgian words.
+  The page shows the language kept in curbLang, else Dutch when the browser's first language is Dutch, English when it is English,
+  French otherwise (`window.CURB_LANG`, set in the head); the ⓘ menu offers the other two (city-page.mjs `threeLangs`), a save
+  carries 'fr' or 'nl' and its pushes come in it. Its readable pages are English. parking.brussels's spaces and rule table (CC BY
+  4.0) on OpenStreetMap streets (ODbL, segments.json marked), a paid side's rules cut where its price changes; its blue (disc)
+  zones left out. See docs/multi-city/brussels.md.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply

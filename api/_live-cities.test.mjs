@@ -165,6 +165,16 @@ describe('liveCity', () => {
     expect(id('Ghent', 'Kentucky')).toBeNull();
     expect(id('Rotterdam', 'Netherlands')).toBeNull();
   });
+  it('Brussels is found by its names in French, Dutch and English, its country or its Region', () => {
+    for (const [city, region] of [['Brussels', ''], ['Bruxelles', ''], ['Brussel', ''], ['Brussels', 'Belgium'], ['Bruxelles', 'Belgique'],
+      ['Brussel', 'België'], ['Bruxelles, Belgique', ''], ['Brussels', 'Brussels-Capital Region'], ['Bruxelles', 'Région de Bruxelles-Capitale'],
+      ['Brussel', 'Brussels Hoofdstedelijk Gewest'], ['Brussels', 'Brussels'], ['Brussels-Capital Region', ''], ['Région de Bruxelles-Capitale', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('brussels') ? 'brussels' : null);
+    }
+    expect(id('Brussels', 'Wisconsin')).toBeNull();   // Brussels, WI
+    expect(id('Brussels', 'Ontario')).toBeNull();
+    expect(id('Antwerpen', 'België')).toBeNull();
+  });
   it('Valencia and Madrid are found by their names in Spanish, Valencian and English, their country or autonomous community', () => {
     for (const [city, region, want] of [['Valencia', '', 'valencia'], ['València', '', 'valencia'], ['Valencia', 'Spain', 'valencia'],
       ['València', 'Espanya', 'valencia'], ['Valencia, España', '', 'valencia'], ['Valencia', 'Comunitat Valenciana', 'valencia'],

@@ -158,7 +158,9 @@ const swedishScript = (words) => `<script src="/lib/i18n-sv.js?v=${ver('lib/i18n
 function dutchLayer(id) {
   let c; try { c = JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8')); } catch { return ''; }
   const w = c.words || {}, n = c.words_nl, cut = (x) => String(x || '').replace(/\.$/, '');
-  if (!n) return '';
+  // a city in French and Dutch (Brussels) keeps its readable pages in English, as France's are: this layer alone would greet a
+  // French-speaking visitor in Dutch
+  if (!n || (c.languages || []).some((l) => /^fr\b/.test(l))) return '';
   const pairs = [[w.rule, n.rule], [w.afterpass, n.afterpass], [w.alerts, n.alerts], [w.dataNotes, n.dataNotes], [w.holidays, n.holidays], [c.fineNote && cut(c.fineNote) + '.', n.fineNote && cut(n.fineNote) + '.'],
     [c.agency, n.agency], ...(w.faq || []).flatMap(([q, a], i) => [[q, ((n.faq || [])[i] || [])[0]], [a, ((n.faq || [])[i] || [])[1]]]),
     ...(c.sources || []).map((x, i) => [x.name, ((n.sources || [])[i])])].filter(([en, t]) => en && t);

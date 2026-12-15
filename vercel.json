@@ -991,6 +991,18 @@
       "destination": "/brussels.html"
     },
     {
+      "source": "/brussels/about",
+      "destination": "/brussels/about.html"
+    },
+    {
+      "source": "/brussels/n",
+      "destination": "/brussels/n/index.html"
+    },
+    {
+      "source": "/brussels/n/:slug",
+      "destination": "/brussels/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

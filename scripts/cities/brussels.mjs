@@ -302,6 +302,10 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods, fr, nl }) {
       alerts: 'Alerts and calendar reminders run on Brussels time. Paid and free sides have none.',
       holidays: 'Paid zones are free on Sundays and Belgium\'s ten legal holidays, except those paid every day of the week, which charge on holidays too. CURB\'s colors already know.',
     },
+    // the share card (scripts/cities/og-city.mjs) in French, the page's own for most visitors: the commonest hours, Monday to Saturday 9 to 21
+    og: { h1: 'Sachez où<br>vous garer à<br>Bruxelles', h1Size: 60, sub: 'Les zones payantes, les emplacements riverains et réservés, côté par côté, rue par rue.',
+      from: 'avec les données de parking.brussels', no: 'STATIONNEMENT<br>PAYANT', days: 'LUNDI AU SAMEDI', time: '9 <span class="to">–</span> 21 <small>H</small>', tow: '',
+      plate: 'Payant <em>jusqu’à 21 h</em>' },
     words_fr: fr,
     words_nl: nl,
   };

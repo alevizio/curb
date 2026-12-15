@@ -1,6 +1,6 @@
 # CURB, curb.guide
 
-> Free, open source (MIT) street sweeping and parking maps for 57 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium and France. Every curb side is
+> Free, open source (MIT) street sweeping and parking maps for 58 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium and France. Every curb side is
 > colored by its next street sweep (or the city's other towable or ticketed rule, like alternate side or winter night
 > parking), with free alerts the evening before and 30 minutes before. No account, no ads. Each map is built from the
 > schedule its city publishes. The posted street sign always has the final word.
@@ -19,6 +19,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Austin, Texas](https://curb.guide/austin): parking rules, $50 ticket, tow on some streets. Rules in plain words: https://curb.guide/austin/about. Rules as JSON: https://curb.guide/data/austin/city.json
 - [Barcelona, Spain](https://curb.guide/barcelona): parking rules, tow on some streets. Rules in plain words: https://curb.guide/barcelona/about. Rules as JSON: https://curb.guide/data/barcelona/city.json
 - [Berkeley, California](https://curb.guide/berkeley): street sweeping, $73 ticket. Rules in plain words: https://curb.guide/berkeley/about. Rules as JSON: https://curb.guide/data/berkeley/city.json
+- [Brussels, Belgium](https://curb.guide/brussels): parking rules, tow on some streets. Rules in plain words: https://curb.guide/brussels/about. Rules as JSON: https://curb.guide/data/brussels/city.json
 - [Buffalo, New York](https://curb.guide/buffalo): alternate parking, $50 ticket. Rules in plain words: https://curb.guide/buffalo/about. Rules as JSON: https://curb.guide/data/buffalo/city.json
 - [Calgary, Alberta](https://curb.guide/calgary): snow route parking, $120 ticket, tow on some streets. Rules in plain words: https://curb.guide/calgary/about. Rules as JSON: https://curb.guide/data/calgary/city.json
 - [Camden, United Kingdom](https://curb.guide/camden): parking rules, £160 ticket, tow on some streets. Rules in plain words: https://curb.guide/camden/about. Rules as JSON: https://curb.guide/data/camden/city.json

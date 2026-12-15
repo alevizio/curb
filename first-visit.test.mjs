@@ -22,7 +22,7 @@ const AT = { sf: [37.7596, -122.4148], chicago: [41.8818, -87.6278], hoboken: [4
   culverCity: [34.0219, -118.3965], palms: [34.0222, -118.4045], marVista: [34.0024, -118.431],
   barcelona: [41.3851, 2.1734], camden: [51.5390, -0.1426], stockholm: [59.3293, 18.0686], amsterdam: [52.3728, 4.8936], denHaag: [52.0799, 4.3113],
   gent: [51.0543, 3.7174], valencia: [39.4699, -0.3763], madrid: [40.4168, -3.7038], strasbourg: [48.5833, 7.7458], rennes: [48.1113, -1.68],
-  paris: [48.8606, 2.3376], lyon: [45.764, 4.8357], buenosAires: [-34.6037, -58.3816], tokyo: [35.6762, 139.6503] };
+  paris: [48.8606, 2.3376], brussels: [50.8467, 4.3525], lyon: [45.764, 4.8357], buenosAires: [-34.6037, -58.3816], tokyo: [35.6762, 139.6503] };
 
 function maps(src = MAPS) {
   const g = {}; vm.createContext(g);
@@ -102,25 +102,25 @@ describe('the continents (index.html CONTINENTS: Natural Earth\'s outlines under
     expect(continentAt(...AT.lyon)?.id).toBe('europe');
     expect(continentAt(...AT.tokyo)).toBe(null);
   });
-  it('Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes and Paris are the maps in Europe, and no "soon" pin is there, so its outlines load for them alone (2026-12-15)', () => {
+  it('Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris and Brussels are the maps in Europe, and no "soon" pin is there, so its outlines load for them alone (2026-12-15)', () => {
     const { CITY_MAPS, CITY_SOON, continentAt } = maps();
     expect([...CITY_MAPS, ...CITY_SOON].filter((m) => continentAt(...m.center)?.id !== 'north-america').map((m) => m.id))
-      .toEqual(['amsterdam', 'madrid', 'paris', 'stockholm', 'den-haag', 'barcelona', 'gent', 'strasbourg', 'camden', 'rennes', 'valencia']);   // biggest map first
+      .toEqual(['amsterdam', 'brussels', 'madrid', 'paris', 'stockholm', 'den-haag', 'barcelona', 'gent', 'strasbourg', 'camden', 'rennes', 'valencia']);   // biggest map first
   });
   it('outside every map, the view of every map; on a continent with maps, of those alone', () => {
     // a visitor in Europe sees its maps, one in Florida North America's, one in Japan every map, at any zoom fitBounds picks
     // (never closer than 6)
-    expect(allView('lyon').ids).toEqual(['amsterdam', 'madrid', 'paris', 'stockholm', 'den-haag', 'barcelona', 'gent', 'strasbourg', 'camden', 'rennes', 'valencia']);
+    expect(allView('lyon').ids).toEqual(['amsterdam', 'brussels', 'madrid', 'paris', 'stockholm', 'den-haag', 'barcelona', 'gent', 'strasbourg', 'camden', 'rennes', 'valencia']);
     const us = allView('miami');
-    for (const id of ['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris']) expect(us.ids).not.toContain(id);
-    expect(us.ids.length).toBe(us.all - 11);
+    for (const id of ['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels']) expect(us.ids).not.toContain(id);
+    expect(us.ids.length).toBe(us.all - 12);
     const jp = allView('tokyo');
     expect(jp.ids.length).toBe(jp.all);
     for (const v of [us, jp]) expect(v.opts).toEqual({ animate: false, maxZoom: 6 });
   });
 });
 
-describe('a European city (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes and Paris, public since 2026-12-15)', () => {
+describe('a European city (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris and Brussels, public since 2026-12-15)', () => {
   it('its map is found by its bounds, and nothing else changes', () => {
     const { mapAt } = maps();
     expect(mapAt(...AT.barcelona)?.id).toBe('barcelona');
@@ -134,6 +134,7 @@ describe('a European city (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Ge
     expect(mapAt(...AT.strasbourg)?.id).toBe('strasbourg');
     expect(mapAt(...AT.rennes)?.id).toBe('rennes');
     expect(mapAt(...AT.paris)?.id).toBe('paris');
+    expect(mapAt(...AT.brussels)?.id).toBe('brussels');
     expect(mapAt(...AT.lyon)).toBe(null);
     expect(mapAt(...AT.chicago)?.id).toBe('chicago');
   });
@@ -149,6 +150,7 @@ describe('a European city (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Ge
     expect(visit({ at: 'strasbourg' }).did.replaced).toBe('/strasbourg');
     expect(visit({ at: 'rennes' }).did.replaced).toBe('/rennes');
     expect(visit({ at: 'paris' }).did.replaced).toBe('/paris');
+    expect(visit({ at: 'brussels' }).did.replaced).toBe('/brussels');
     const { did } = visit({ at: 'lyon' });
     expect(did.replaced).toBe(null);
     expect(did.allAt).toEqual(AT.lyon);   // showAllCities picks the visitor's continent from the fix

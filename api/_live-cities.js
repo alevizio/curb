@@ -42,6 +42,9 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   // their provinces, in Dutch and English; Gent's Flanders too
   amsterdam: ['north holland', 'noord holland'], 'den-haag': ['south holland', 'zuid holland'],
   gent: ['east flanders', 'oost vlaanderen', 'flanders', 'vlaanderen'],
+  // the Region, in English, French and Dutch, and as people name it, by the city
+  brussels: ['brussels capital region', 'brussels region', 'region de bruxelles capitale', 'bruxelles capitale', 'brussels hoofdstedelijk gewest',
+    'brussels gewest', 'brussels', 'bruxelles', 'brussel'],
   // their autonomous communities in Spanish, Valencian and English, and Valencia's province
   valencia: ['comunitat valenciana', 'comunidad valenciana', 'valencian community', 'pais valencia', 'valencia'],
   madrid: ['comunidad de madrid', 'community of madrid', 'madrid'],
@@ -61,6 +64,7 @@ const ALIASES = {
   // The Hague in English and French, and its formal name; Ghent in English and French
   'den-haag': ['the hague', 'hague', 's gravenhage', 'la haye'],
   gent: ['ghent', 'gand'],
+  brussels: ['bruxelles', 'brussel', 'brussels capital region', 'region de bruxelles capitale', 'brussels hoofdstedelijk gewest'],   // French, Dutch, the Region
   strasbourg: ['strassburg', 'straßburg'],   // in German
 };
 

@@ -175,9 +175,9 @@ describe('/cities', () => {
     const [mx, my] = project(-73.5901, 45.5249);   // Montréal, top right, inside the frame
     expect(mx / W).toBeGreaterThan(0.7); expect(mx).toBeLessThan(W); expect(my).toBeGreaterThan(0);
   });
-  it('shows Europe once a city there is public (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes and Paris, 2026-12-15): its section, picture, pins and countries (owner, 2026-12-14)', () => {
+  it('shows Europe once a city there is public (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris and Brussels, 2026-12-15): its section, picture, pins and countries (owner, 2026-12-14)', () => {
     expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'europe'))
-      .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris']);
+      .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels']);
     expect(hub).toContain('<section class="wrap sec" id="europe">');
     expect(hub).toMatch(/<img src="\/basemap\/europe\.svg\?v=[0-9a-f]{8}"/);
     expect(hub).toContain('<a href="#europe">Europe</a></nav>');
@@ -187,11 +187,13 @@ describe('/cities', () => {
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-united-kingdom">\s*<h3>United Kingdom<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="camden">/);
     expect(hub).toMatch(/<a class="pin" href="\/stockholm" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Stockholm"/);
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-sweden">\s*<h3>Sweden<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="stockholm">/);
-    for (const [id, name] of [['amsterdam', 'Amsterdam'], ['den-haag', 'Den Haag'], ['gent', 'Gent'], ['strasbourg', 'Strasbourg'], ['rennes', 'Rennes'], ['paris', 'Paris']]) {
+    for (const [id, name] of [['amsterdam', 'Amsterdam'], ['den-haag', 'Den Haag'], ['gent', 'Gent'], ['strasbourg', 'Strasbourg'], ['rennes', 'Rennes'], ['paris', 'Paris'], ['brussels', 'Brussels']]) {
       expect(hub).toMatch(new RegExp(`<a class="pin" href="/${id}" style="left:\\d+\\.\\d\\d%;top:\\d+\\.\\d\\d%" data-name="${name}"`));
     }
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-netherlands">\s*<h3>Netherlands<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="(amsterdam|den-haag)">/);
-    expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-belgium">\s*<h3>Belgium<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="gent">/);
+    expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-belgium">\s*<h3>Belgium<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="brussels">/);
+    const belgium = hub.slice(hub.indexOf('id="in-belgium"'), hub.indexOf('<div class="region"', hub.indexOf('id="in-belgium"')));
+    expect([...belgium.matchAll(/<article class="ccard" id="([a-z-]+)">/g)].map((m) => m[1])).toEqual(['brussels', 'gent']);
     for (const [id, name] of [['valencia', 'Valencia'], ['madrid', 'Madrid']]) {
       expect(hub).toMatch(new RegExp(`<a class="pin" href="/${id}" style="left:\\d+\\.\\d\\d%;top:\\d+\\.\\d\\d%" data-name="${name}"`));
     }

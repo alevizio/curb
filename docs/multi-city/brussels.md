@@ -1,6 +1,6 @@
 # Brussels (the Brussels-Capital Region, Belgium)
 
-Built 15 December 2026 (`scripts/cities/brussels.mjs` → `data/brussels/`), a **local preview**, not public. In French, Belgium's Dutch and
+Built 15 December 2026 (`scripts/cities/brussels.mjs` → `data/brussels/`), **public** since 15 December 2026. In French, Belgium's Dutch and
 English: the Region is bilingual, so the page offers both of its languages and English. Every number below is in `data/brussels/report.json`.
 No people's names.
 

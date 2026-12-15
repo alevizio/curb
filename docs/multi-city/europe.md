@@ -13,6 +13,7 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Stockholm | service days (servicedagar), on OpenStreetMap streets | free reuse, no licence; streets ODbL (marked) | Swedish (public 15 December: [stockholm.md](stockholm.md)) |
 | Amsterdam, Den Haag | every bay, RDW's paid areas, on the national road file (NWB) | CC0 | Dutch (public 15 December: [amsterdam.md](amsterdam.md), [den-haag.md](den-haag.md)) |
 | Gent | every bay and the City's road segments; temporary bans read live | Modellicentie Gratis Hergebruik (credit Stad Gent) | Dutch, Belgium's words (public 15 December: [gent.md](gent.md)) |
+| Brussels (the Brussels-Capital Region) | every parking space and the rule table (parking.brussels), on OpenStreetMap streets | CC BY 4.0 (credit parking.brussels); streets ODbL (marked) | French, Belgium's Dutch and English (built and public 15 December: [brussels.md](brussels.md)) |
 
 The owner's decisions of 14 December: /cities gets a map per continent; a city in a language CURB lacks is translated
 before it goes public; share-alike sources are fine, with the data files marked.
@@ -97,6 +98,21 @@ countries' names in Request a city.
 | Request a city's names for France, its départements and regions; app events from France (FR) | api/_live-cities.js, api/client-error.js |
 
 Still open: the readable pages in French (the owner's decision 6 of 16 December): /<id>/about and the street pages are English.
+
+## Built with Brussels (public 15 December 2026)
+
+| Need | Done in |
+|---|---|
+| A page in three languages, French, Belgium's Dutch and English: the kept choice, else the browser's first language (Dutch or English), else French; the ⓘ menu offers the other two | city-page.mjs `threeLangs` (the head script, `langItems`), scripts/check-city.mjs |
+| Brussels's French on France's, Belgian words only where its signs differ ("riverains", "redevance forfaitaire", Belgium's holidays) | scripts/cities/brussels-words.mjs (the city's phrases), configs.mjs (`dialect: 'fr-FR'` for fr-BE) |
+| A Dutch page saves `lang: 'nl'` (Amsterdam's, Den Haag's and Gent's had saved none, so their pushes came in English), and a Belgian city's Dutch pushes take Belgium's words by its region | city-page.mjs, lib/notify-core.js, lib/cities.js |
+| A longest stay of hours and a half on the paid card ("4½ hours max") | city-page.mjs, scripts/check-city.mjs |
+| A paid side's rules cut where its price changes (Schaerbeek's red streets turn green at 6 PM) | scripts/cities/brussels.mjs `sideRules` |
+| Request a city's names: Bruxelles, Brussel, the Brussels-Capital Region in its three languages | api/_live-cities.js |
+
+Still open: the readable pages in French and Dutch (English, as France's), the blue (disc) zones, and the readable pages' Dutch
+layer for a city in French and Dutch (city-pages.mjs `dutchLayer` leaves Brussels's out, so they stay English rather than Dutch for
+everyone).
 
 ## What each city still needs
 

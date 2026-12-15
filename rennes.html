@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>57 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>58 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1147,7 +1147,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">57 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">58 cities</b>.</p>
   <p>You're on Rennes's map. Rennes's paid parking runs Monday to Saturday, 9 AM to noon and 2 PM to 7 PM, in two zones: red in the center (4 hours at most) and green around it (8 hours). It's free from noon to 2 PM, on Sundays and on public holidays. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1218,7 +1218,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="rennes";</script>
-<script src="/lib/city-configs.js?v=b3d6f89c"></script>
+<script src="/lib/city-configs.js?v=8d026ef6"></script>
 <script src="/lib/city.js?v=c7d3a345"></script>
 <script src="/lib/i18n-fr.js?v=b4349814"></script>
 <script>window.CURB_FR&&CURB_FR.startI18n([["Rennes's paid parking runs Monday to Saturday, 9 AM to noon and 2 PM to 7 PM, in two zones: red in the center (4 hours at most) and green around it (8 hours). It's free from noon to 2 PM, on Sundays and on public holidays.","À Rennes, le stationnement est payant du lundi au samedi, 9 h–12 h et 14 h–19 h, en deux zones : rouge au centre (4 heures au plus) et verte autour (8 heures). Il est gratuit de 12 h à 14 h, le dimanche et les jours fériés."],[" Tap where you parked for the rules."," Touchez la rue où vous êtes garé pour voir ses règles."],["You're on Rennes's map.","Vous êtes sur la carte de Rennes."],["Rennes neighborhoods","Les quartiers de Rennes"],[" Built on the City's open data."," Fait avec les données ouvertes de la Ville."],["The posted sign wins.","Le panneau sur place a raison."],["The paid streets come from Rennes Métropole's paid parking lines and bays (data.rennesmetropole.fr), placed on OpenStreetMap streets: a side is paid where the City's 2024 bays lie. A street made paid since, or one the map leaves blank, is not in the data, not free.","Les rues payantes viennent des lignes et des emplacements de stationnement payant de Rennes Métropole (data.rennesmetropole.fr), placés sur les rues d’OpenStreetMap : un côté est payant là où se trouvent les emplacements de 2024. Une rue devenue payante depuis, ou que la carte laisse en blanc, n’est pas dans les données : elle n’est pas gratuite pour autant."],["Pay at the meter with your plate number or in the EasyPark app · free from noon to 2 PM","Payez à l’horodateur avec votre plaque d’immatriculation ou avec l’app EasyPark · gratuit de 12 h à 14 h"],["Not paying: a forfait post-stationnement (FPS) of €41.60 in the red zone, €26.20 in the green zone, less what you paid.","Sans paiement : forfait post-stationnement (FPS) de 41,60 € en zone rouge, 26,20 € en zone verte, moins ce que vous avez payé."],["Paid sides have no alerts. The map and calendar run on Rennes time.","Les côtés payants n’ont pas d’alertes. La carte et le calendrier suivent l’heure de Rennes."],["the paid curbs","les rues payantes"],["Data: Rennes Métropole (ODbL). Streets: © OpenStreetMap contributors (ODbL)","Données : Rennes Métropole (ODbL). Rues : © les contributeurs d’OpenStreetMap (ODbL)"],["Red zone","Zone rouge"],["Green zone","Zone verte"]],'fr-FR');</script>
@@ -3827,6 +3827,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"toronto","name":"Toronto","region":"Ontario","path":"/toronto","center":[43.6588,-79.3925],"bounds":[[43.5865,-79.6393],[43.8555,-79.1219]]},
 {"id":"amsterdam","name":"Amsterdam","region":"Netherlands","path":"/amsterdam","center":[52.3667,4.886],"bounds":[[52.2872,4.7626],[52.4265,5.0586]]},
 {"id":"denver","name":"Denver","region":"Colorado","path":"/denver","center":[39.745,-104.95],"bounds":[[39.6144,-105.1099],[39.9141,-104.5997]]},
+{"id":"brussels","name":"Brussels","region":"Belgium","path":"/brussels","center":[50.8435,4.3615],"bounds":[[50.768,4.2543],[50.9131,4.4758]]},
 {"id":"oakland","name":"Oakland","region":"California","path":"/oakland","center":[37.8135,-122.2555],"bounds":[[37.72554,-122.303556],[37.853888,-122.138676]]},
 {"id":"madrid","name":"Madrid","region":"Spain","path":"/madrid","center":[40.4265,-3.7005],"bounds":[[40.378036,-3.742326],[40.489555,-3.641305]]},
 {"id":"la-county","name":"Unincorporated LA County","region":"California","path":"/la-county","center":[34.0352,-118.1598],"bounds":[[33.84663,-118.25645],[34.21669,-117.83765]]},

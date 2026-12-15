@@ -66,6 +66,11 @@ export const PUBLIC = [
   // (Licence Ouverte 2.0, credited), Rennes Métropole's paid streets and bays and the Ville de Paris's parking placements (both
   // ODbL) on OpenStreetMap streets (ODbL, segments.json marked); Rennes only on the sides a 2024 paid bay backs
   'strasbourg', 'rennes', 'paris',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it" (its turn after France, 2026-12-15): Brussels,
+  // the Brussels-Capital Region, in French, Belgium's Dutch and English (the page picks one, the ⓘ menu offers the other two;
+  // alerts in the page's language) with the shared paid card; parking.brussels's spaces and rule table (CC BY 4.0, credited) on
+  // OpenStreetMap streets (ODbL, segments.json marked); its blue (disc) zones left out
+  'brussels',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a
