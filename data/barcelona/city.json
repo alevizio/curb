@@ -1,0 +1,161 @@
+{
+ "id": "barcelona",
+ "name": "Barcelona",
+ "region": "Spain",
+ "tz": "Europe/Madrid",
+ "center": [
+  41.3917,
+  2.1649
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   41.349481,
+   2.103435
+  ],
+  [
+   41.452997,
+   2.220925
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-06": "Epiphany / Three Kings' Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-06": "Easter Monday",
+  "2026-05-01": "Labour Day",
+  "2026-05-25": "Whit Monday / Pentecost Monday",
+  "2026-06-24": "Sant Joan / Midsummer solstice",
+  "2026-08-15": "Assumption of Mary",
+  "2026-09-11": "Catalan National Day",
+  "2026-09-24": "Mare de Déu de la Mercè",
+  "2026-10-12": "National Day of Spain",
+  "2026-12-08": "Feast of the Immaculate Conception",
+  "2026-12-25": "Christmas",
+  "2026-12-26": "Boxing Day",
+  "2027-01-01": "New Year's Day",
+  "2027-01-06": "Epiphany / Three Kings' Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-29": "Easter Monday",
+  "2027-05-01": "Labour Day",
+  "2027-05-17": "Whit Monday / Pentecost Monday",
+  "2027-06-24": "Sant Joan / Midsummer solstice",
+  "2027-09-11": "Catalan National Day",
+  "2027-09-24": "La Mercè",
+  "2027-10-12": "National Day of Spain",
+  "2027-11-01": "All Saints' Day",
+  "2027-12-06": "Spanish Constitution Day",
+  "2027-12-08": "Feast of the Immaculate Conception",
+  "2027-12-25": "Christmas"
+ },
+ "holidaysSource": "https://ajuntament.barcelona.cat/calendarifestius/ca/",
+ "holidayRule": "all",
+ "tow": "sometimes",
+ "fineSource": "https://www.areaverda.cat/ca/informacio/parquimetre/utilitzacio-per-anullar-denuncies",
+ "fineNote": "A ticket for staying past the time on your ticket can be cancelled at the meter for €9 the same day. One for no ticket at all, or for a residents' space, can't",
+ "agency": "Ajuntament de Barcelona, with Barcelona de Serveis Municipals (BSM)",
+ "scheduleUrl": "https://www.areaverda.cat/ca/informacio/tipus-de-places/area-verda",
+ "portal": "https://opendata-ajuntament.barcelona.cat/",
+ "currency": "EUR",
+ "kinds": true,
+ "languages": [
+  "es-ES",
+  "en"
+ ],
+ "sources": [
+  {
+   "name": "Trams de les zones d'aparcament regulat (Àrea Blava, Àrea Verda), Open Data BCN",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/trams-aparcament-superficie",
+   "license": "CC BY 4.0, Ajuntament de Barcelona",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Horaris de les zones d'aparcament regulat, Open Data BCN",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/horaris-aparcaments-superficie",
+   "license": "CC BY 4.0, Ajuntament de Barcelona",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Tarifes de les zones d'aparcament regulat, Open Data BCN",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tarifes-aparcament-superficie",
+   "license": "CC BY 4.0, Ajuntament de Barcelona",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Barris de Barcelona, Open Data BCN",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/ca/dataset/20170706-districtes-barris",
+   "license": "CC BY 4.0, Ajuntament de Barcelona",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets (the blocks the sections are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors; data/barcelona/segments.json is offered under the ODbL",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Calendari de festius 2026 i 2027 (Ajuntament de Barcelona)",
+   "url": "https://ajuntament.barcelona.cat/calendarifestius/ca/",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Ordenança Fiscal 3.12 (2025): rates by environmental label",
+   "url": "https://www.areaverda.cat/sites/default/files/fitxer_estatic/OOFF3.12vF_2025.pdf",
+   "license": "City regulation",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Data: Ajuntament de Barcelona, Open Data BCN (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)",
+ "creditUrl": "https://opendata-ajuntament.barcelona.cat/",
+ "paidNote": "Pay at the meter or in the smou app · the rate goes by your car's environmental label",
+ "paidAfterpass": "The sign and the meter win.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the Àrea Blava and Àrea Verda curbs",
+  "rule": "Most of Barcelona's curbs are the Àrea Verda, where residents of the zone park for 0.20 € a day and everyone else pays by the hour, 1 or 2 hours at most, usually Monday to Friday 8 AM to 8 PM; the Àrea Blava, in busy areas, is for everyone, 1 or 2 hours, usually 9 AM to 8 PM. Outside those hours and on the City's holidays, parking is free. Some streets of the old town, Gràcia and Sarrià are for residents only.",
+  "afterpass": "Àrea Verda for residents only: other cars can't park in its hours.",
+  "dataNotes": "The curbs come from the City's regulated parking sections (Open Data BCN), each placed on the side of the OpenStreetMap street it lies along; a side shows the rule of most of its curb. Loading and coach spaces are left out, and a street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Barcelona time. They come before a residents-only side's hours start. Paid sides have none.",
+  "holidays": "The Àrea Blava and the Àrea Verda are free on the City's 14 holidays a year, except the beach area's Àrea Blava, which charges every day. Residents-only spaces stay residents only.",
+  "faq": [
+   [
+    "Where and when do you pay?",
+    "In the Àrea Blava and the Àrea Verda, in the hours on the sign: usually Monday to Friday, 9 AM to 8 PM in the Àrea Blava and 8 AM to 8 PM in the Àrea Verda, and Saturdays too in the center. Pay at the meter or in the City's smou app; the ticket names your plate."
+   ],
+   [
+    "How much is it?",
+    "The rate goes by your car's environmental label: in the Àrea Blava €2.50 an hour (Eco) to €3.75 (no label) in the busiest areas, €2.25 to €3.50 elsewhere; in the Àrea Verda €3.00 to €4.25, or €2.75 to €4.00. Zero emission cars pay half the B label's rate. Residents of the zone pay €0.20 a day in its Àrea Verda."
+   ],
+   [
+    "How long can you stay?",
+    "One or two hours, as the sign and the meter say; the meter won't sell more. Overstaying is a ticket, which you can cancel at the meter for €9 the same day."
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Sabe dónde<br>aparcar en<br>Barcelona",
+  "h1Size": 62,
+  "sub": "La zona azul y la zona verde de cada calle, con su horario y su precio.",
+  "from": "con datos del Ayuntamiento",
+  "no": "ÀREA<br>VERDA",
+  "days": "LUNES A VIERNES",
+  "time": "8 <span class=\"to\">a</span> 20 <small>H</small>",
+  "tow": "",
+  "plate": "De pago <em>hasta 20 h</em>"
+ },
+ "words_es": {
+  "rule": "La mayoría de las calles de Barcelona son Àrea Verda: los residentes de la zona aparcan por 0,20 € al día y el resto paga por horas, 1 o 2 horas como máximo, normalmente de lunes a viernes de 8 a 20 h; el Àrea Blava, en las zonas con más actividad, es para todos, 1 o 2 horas, normalmente de 9 a 20 h. Fuera de ese horario y en los festivos de la ciudad, aparcar es gratis. Algunas calles del casco antiguo, Gràcia y Sarrià son solo para residentes.",
+  "afterpass": "Àrea Verda solo para residentes: el resto de coches no puede aparcar en su horario.",
+  "paidAfterpass": "La señal y el parquímetro mandan.",
+  "paidNote": "Paga en el parquímetro o con la app smou · el precio depende de la etiqueta ambiental del coche",
+  "dataNotes": "Las calles salen de los tramos de aparcamiento regulado del Ayuntamiento (Open Data BCN), cada uno en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra la regla de la mayor parte de su bordillo. Las plazas de carga y descarga y de autocares no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis.",
+  "zones": {
+   "Àrea Blava (visitors)": "Àrea Blava (visitantes)",
+   "Àrea Verda (residents first)": "Àrea Verda (prioridad para residentes)"
+  },
+  "tagline": "el Àrea Blava y el Àrea Verda",
+  "alerts": "Las alertas y los recordatorios del calendario usan la hora de Barcelona. Llegan antes de que empiece el horario de una acera solo para residentes. Las aceras de pago no tienen.",
+  "credit": "Datos: Ajuntament de Barcelona, Open Data BCN (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)"
+ }
+}

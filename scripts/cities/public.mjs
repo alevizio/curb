@@ -39,6 +39,10 @@ export const PUBLIC = [
   // day; Open Data Syracuse said that day its parking violations data may be used with credit: odd/even parking (Sec.
   // 15-318(a)(2)) on the blocks its tickets place, on TIGER/Line (public domain) and OpenStreetMap (ODbL, credited)
   'syracuse',
+  // owner, 2026-12-14: Barcelona, Europe's first, translated before launch (page and alerts in Spain's Spanish) with the paid
+  // card "Hours + price"; the City's regulated parking sections (Open Data BCN, CC BY 4.0, credit Ajuntament de Barcelona) on
+  // OpenStreetMap (ODbL, credited)
+  'barcelona',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

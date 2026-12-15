@@ -811,6 +811,22 @@
       "destination": "/syracuse/n/:slug.html"
     },
     {
+      "source": "/barcelona",
+      "destination": "/barcelona.html"
+    },
+    {
+      "source": "/barcelona/about",
+      "destination": "/barcelona/about.html"
+    },
+    {
+      "source": "/barcelona/n",
+      "destination": "/barcelona/n/index.html"
+    },
+    {
+      "source": "/barcelona/n/:slug",
+      "destination": "/barcelona/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

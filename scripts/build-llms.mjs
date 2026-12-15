@@ -30,7 +30,7 @@ export function llms(list = cities()) {
     `- [${name}, ${region}](${SITE}/${id}): ${term}${fineWords(c) ? `, ${fineWords(c)}` : ''}. Rules in plain words: ${SITE}/${id}/about. Rules as JSON: ${SITE}/data/${id}/city.json`);
   return `# CURB, curb.guide
 
-> Free, open source (MIT) street sweeping and parking maps for ${n} cities in the US and Canada. Every curb side is
+> Free, open source (MIT) street sweeping and parking maps for ${n} cities in the US, Canada and Spain. Every curb side is
 > colored by its next street sweep (or the city's other towable or ticketed rule, like alternate side or winter night
 > parking), with free alerts the evening before and 30 minutes before. No account, no ads. Each map is built from the
 > schedule its city publishes. The posted street sign always has the final word.
@@ -47,7 +47,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Boston, Massachusetts](${SITE}/boston): street cleaning, plus paid and permit curbs. Rules in plain words: ${SITE}/boston/about
 ${lines.join('\n')}
 
-Every city, by state and province, with its sources: ${SITE}/cities. Ask for a city CURB doesn't have yet: ${SITE}/cities#request
+Every city, by state, province and country, with its sources: ${SITE}/cities. Ask for a city CURB doesn't have yet: ${SITE}/cities#request
 
 ## Where it started: San Francisco
 

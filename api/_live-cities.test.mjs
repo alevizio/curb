@@ -126,6 +126,15 @@ describe('liveCity', () => {
     expect(id('Portland', 'Oregon')).toBeNull();
     expect(id('')).toBeNull();
   });
+  it('a city in Spain is found by its country or region in the languages people type them in', () => {
+    for (const [city, region] of [['Barcelona', ''], ['Barcelona', 'Spain'], ['Barcelona', 'España'], ['Barcelona, Espanya', ''], ['Barcelona', 'ES'],
+      ['Barcelona', 'Catalunya'], ['Barcelona', 'Cataluña, España'], ['Barcelona, Catalonia, Spain', ''], ['Barcelona Spain', ''], ['Barcelona', 'Barcelona']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe('barcelona');
+    }
+    expect(id('Barcelona', 'Venezuela')).toBeNull();
+    expect(id('Barcelona', 'Anzoátegui')).toBeNull();
+    expect(id('Madrid', 'Spain')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');

@@ -1,0 +1,210 @@
+{
+ "generated": "2026-12-15T07:39:26.087Z",
+ "in": {
+  "sections": 17275,
+  "byType": {
+   "AZL": 1586,
+   "VR": 850,
+   "VM": 11643,
+   "BUS": 101,
+   "DUM": 3095
+  },
+  "hours": 105,
+  "rates": 27,
+  "osmWays": 31083,
+  "blocks": 37091
+ },
+ "placement": {
+  "pieces": 17275,
+  "sections": 10596,
+  "sectionSidesOnBlocks": 9797,
+  "sidedByTheirNumber": 361,
+  "placed": 15439,
+  "byType": {
+   "VR": 845,
+   "AZL": 1219,
+   "VM": 10815,
+   "BUS": 91,
+   "DUM": 2469
+  },
+  "onTheirOwnStreet": 15041,
+  "onAnotherStreet": 398,
+  "unplaced": 1836,
+  "unplacedByType": {
+   "AZL": 367,
+   "VM": 828,
+   "VR": 5,
+   "DUM": 626,
+   "BUS": 10
+  },
+  "unplacedWhy": {
+   "at an angle to the blocks beside it (a corner's chamfer, mostly)": 951,
+   "no block running its way within 25 m": 885
+  },
+  "unplacedExamples": [
+   "7 ROGER DE FLOR 79 (AZL): at an angle to the blocks beside it (a corner's chamfer, mostly)",
+   "59 ROGER DE FLOR 55 (AZL): at an angle to the blocks beside it (a corner's chamfer, mostly)",
+   "67 SARDENYA 91 (AZL): no block running its way within 25 m",
+   "68 ALMOGAVERS 27 (AZL): at an angle to the blocks beside it (a corner's chamfer, mostly)",
+   "115 LEPANT 127 (AZL): at an angle to the blocks beside it (a corner's chamfer, mostly)",
+   "128 LEPANT 150 (VM): at an angle to the blocks beside it (a corner's chamfer, mostly)",
+   "140 NAPOLS 123 (AZL): at an angle to the blocks beside it (a corner's chamfer, mostly)",
+   "143 AUSIAS MARC 89 (AZL): at an angle to the blocks beside it (a corner's chamfer, mostly)",
+   "148 ROGER DE FLOR 108 (AZL): at an angle to the blocks beside it (a corner's chamfer, mostly)",
+   "167 LEPANT 157 (VM): at an angle to the blocks beside it (a corner's chamfer, mostly)",
+   "168 LEPANT 141 (AZL): no block running its way within 25 m",
+   "178 LEPANT 238 (AZL): at an angle to the blocks beside it (a corner's chamfer, mostly)"
+  ],
+  "distanceFromCenterline": {
+   "p10": 1.2,
+   "median": 5.2,
+   "p90": 11.6
+  },
+  "droppedNoCoordinates": 0
+ },
+ "sides": {
+  "withSections": 7633,
+  "drawn": 6064,
+  "skipped": 1569,
+  "skippedWhy": {
+   "no space a car may use": 1533,
+   "loading or coach spaces are most of the curb": 32,
+   "H28: free on football match days, whose dates the data doesn't give": 3,
+   "H5: paid hours on a residents only section": 1
+  },
+  "skippedExamples": [
+   {
+    "side": "506236275-506131402|R",
+    "why": "no space a car may use",
+    "sections": 1
+   },
+   {
+    "side": "30254087-12947665133|R",
+    "why": "no space a car may use",
+    "sections": 1
+   },
+   {
+    "side": "879356690-4436976528|L",
+    "why": "no space a car may use",
+    "sections": 1
+   },
+   {
+    "side": "1350812728-2292981003|L",
+    "why": "no space a car may use",
+    "sections": 1
+   },
+   {
+    "side": "8439080657-30555975|R",
+    "why": "no space a car may use",
+    "sections": 1
+   },
+   {
+    "side": "30253991-1421429953|R",
+    "why": "no space a car may use",
+    "sections": 1
+   },
+   {
+    "side": "12950266863-4741798191|L",
+    "why": "no space a car may use",
+    "sections": 1
+   },
+   {
+    "side": "30246860-12952819983|L",
+    "why": "no space a car may use",
+    "sections": 1
+   },
+   {
+    "side": "559764757-30238009|L",
+    "why": "loading or coach spaces are most of the curb",
+    "sections": 2
+   },
+   {
+    "side": "30243210-10893766826|R",
+    "why": "loading or coach spaces are most of the curb",
+    "sections": 2
+   },
+   {
+    "side": "8316955226-8316955226|R",
+    "why": "loading or coach spaces are most of the curb",
+    "sections": 4
+   },
+   {
+    "side": "30243880-30243879|R",
+    "why": "no space a car may use",
+    "sections": 1
+   }
+  ],
+  "byKind": {
+   "paid": 5684,
+   "residents": 154,
+   "never": 226
+  },
+  "byType": {
+   "VR": 380,
+   "AZL": 577,
+   "VM": 5107
+  },
+  "byRate": {
+   "A": 128,
+   "MA2": 329,
+   "B": 449,
+   "MB2": 4718,
+   "MA1": 60
+  },
+  "hours": {
+   "H5E": 154,
+   "H21": 161,
+   "H5": 5043,
+   "H5X": 164,
+   "H22": 342,
+   "H4": 64,
+   "H5M": 41,
+   "H5D": 12,
+   "H23": 46,
+   "H29": 28,
+   "H5G": 9
+  },
+  "beachSeasons": {
+   "sides": 13,
+   "note": "H29 on Avinguda d'Icària and Carrer de Salvador Espriu: every day 9 to 20 April to September, the off-season hours October to March (BSM)",
+   "examples": [
+    "Avinguda d'Icària (3662615653-3662615653|R)",
+    "Avinguda d'Icària (3662615675-3662615675|R)",
+    "Avinguda d'Icària (7309045650-7309045650|L)",
+    "Avinguda d'Icària (30689530-30253212|L)",
+    "Avinguda d'Icària (5289700270-30313063|L)",
+    "Avinguda d'Icària (381897082-253795220|R)"
+   ]
+  }
+ },
+ "out": {
+  "blocks": 5058,
+  "sides": 6064,
+  "bothSides": 1006,
+  "noStreetName": 22,
+  "noParity": 691,
+  "parityConflicts": 21,
+  "parityConflictExamples": [
+   "Carrer d'Alcolea (30294322-533954389)",
+   "Avinguda del Litoral (30253278-12908905325)",
+   "Carrer d'Escipió (412549133-30960810)",
+   "Carrer de Claravall (3196072505-568847339)",
+   "Carrer de Tiro (6687692090-9458274432)",
+   "Carrer de l'Harmonia (1933578166-1933578167)",
+   "Carrer del Cep (1043834178-1043834302)",
+   "Carrer del Doctor Trueta (5953308118-30312485)"
+  ],
+  "noNeighborhood": 7
+ },
+ "rates": {
+  "A": "€2.50 to €3.75 an hour (Eco to no label), 2 h at most",
+  "B": "€2.25 to €3.50 an hour (Eco to no label), 2 h at most",
+  "MA1": "€3.00 to €4.25 an hour (Eco to no label), 1 h at most",
+  "MA2": "€3.00 to €4.25 an hour (Eco to no label), 2 h at most",
+  "MB2": "€2.75 to €4.00 an hour (Eco to no label), 2 h at most"
+ },
+ "holidays": {
+  "count": 28,
+  "source": "https://ajuntament.barcelona.cat/calendarifestius/ca/"
+ }
+}

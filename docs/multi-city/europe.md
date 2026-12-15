@@ -44,6 +44,24 @@ come with it. Widen hub-map.mjs's Europe frame (west -11 to east 20, south 35 to
 (Stockholm, Warsaw, northern Scotland) and add its country to `main`, then rerun hub-map.mjs and city-pages.mjs, as North
 America's was widened for Edmonton.
 
+## Built with Barcelona (15 December 2026)
+
+Barcelona went public on 15 December ([barcelona.md](barcelona.md)). Of the needs below, these are now done for every city:
+
+| Need | Done in |
+|---|---|
+| Spain's Spanish, page and pushes, a dialect a city picks with city.json `languages: ['es-ES', 'en']` | lib/i18n-es.js (EXACT_ES, ATTR_ES, PHRASES_ES, RULES_ES), lib/notify-core.js (COPY_ES_ES, from the config's `dialect`) |
+| Rates and maximum stays on paid rules, the paid card ("€2.50 to €3.75 an hour · 2 hours max", the side's hours, the zone) | segments.json `paid` + rule[7], lib/city.js expand, index.html paidCard |
+| The paid head's "Mon to Sat" for every city | index.html paidDays (the side's own days) |
+| JSON-LD's currency | city.json `currency` ("EUR"), city-page.mjs |
+| check-city's Spanish check, and the priced card and Spain's address order | scripts/check-city.mjs |
+| Street words and addresses in Spain ("Mallorca 401", "Carrer de Mallorca, 401", "c/ Aragó") | lib/city.js looseKey (a second try), city-page.mjs for a city whose region is Spain |
+| Request a city's countries for Spain ("España", "Catalunya") and the client error country | api/_live-cities.js, api/client-error.js |
+| The About page and llms.txt counting a city outside the US and Canada | about.html, scripts/build-llms.mjs |
+
+Still open: French of France, British English and the date order, the readable pages in Spanish or French, the forfait
+post-stationnement words, the owner word "the Council", and the other countries' names in Request a city.
+
 ## What each city still needs
 
 Estimates are working time with tests, before review.

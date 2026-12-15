@@ -4,6 +4,11 @@
     "maxzoom": 13,
     "bytes": 7996234
   },
+  "barcelona": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 3696480
+  },
   "berkeley": {
     "build": "20261018",
     "maxzoom": 13,

@@ -42,6 +42,29 @@ Sources:
 - Residential Permit Parking program (license: City page): https://www.austintexas.gov/transportation-public-works/programs/residential-permit-parking-program
 - Residential Permit Parking rules (effective 16 July 2025): permits, Hybrid zones, enforcement (license: City document): https://services.austintexas.gov/edims/document.cfm?id=455366
 
+## Barcelona, Spain
+
+Map: https://curb.guide/barcelona. Rules page: https://curb.guide/barcelona/about. JSON: https://curb.guide/data/barcelona/city.json
+
+Parking rules. Most of Barcelona's curbs are the Àrea Verda, where residents of the zone park for 0.20 € a day and everyone else pays by the hour, 1 or 2 hours at most, usually Monday to Friday 8 AM to 8 PM; the Àrea Blava, in busy areas, is for everyone, 1 or 2 hours, usually 9 AM to 8 PM. Outside those hours and on the City's holidays, parking is free. Some streets of the old town, Gràcia and Sarrià are for residents only.
+
+Àrea Verda for residents only: other cars can't park in its hours.
+
+Fine: not published. Tow: sometimes.
+
+Ajuntament de Barcelona, with Barcelona de Serveis Municipals (BSM) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Epiphany / Three Kings' Day (Tue, Jan 6, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); Labour Day (Fri, May 1, 2026); Whit Monday / Pentecost Monday (Mon, May 25, 2026); Sant Joan / Midsummer solstice (Wed, Jun 24, 2026); Assumption of Mary (Sat, Aug 15, 2026); Catalan National Day (Fri, Sep 11, 2026); Mare de Déu de la Mercè (Thu, Sep 24, 2026); National Day of Spain (Mon, Oct 12, 2026); Feast of the Immaculate Conception (Tue, Dec 8, 2026); Christmas (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Epiphany / Three Kings' Day (Wed, Jan 6, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); Labour Day (Sat, May 1, 2027); Whit Monday / Pentecost Monday (Mon, May 17, 2027); Sant Joan / Midsummer solstice (Thu, Jun 24, 2027); Catalan National Day (Sat, Sep 11, 2027); La Mercè (Fri, Sep 24, 2027); National Day of Spain (Tue, Oct 12, 2027); All Saints' Day (Mon, Nov 1, 2027); Spanish Constitution Day (Mon, Dec 6, 2027); Feast of the Immaculate Conception (Wed, Dec 8, 2027); Christmas (Sat, Dec 25, 2027).
+
+The City's own page: https://www.areaverda.cat/ca/informacio/tipus-de-places/area-verda
+
+Sources:
+- Trams de les zones d'aparcament regulat (Àrea Blava, Àrea Verda), Open Data BCN (license: CC BY 4.0, Ajuntament de Barcelona): https://opendata-ajuntament.barcelona.cat/data/ca/dataset/trams-aparcament-superficie
+- Horaris de les zones d'aparcament regulat, Open Data BCN (license: CC BY 4.0, Ajuntament de Barcelona): https://opendata-ajuntament.barcelona.cat/data/ca/dataset/horaris-aparcaments-superficie
+- Tarifes de les zones d'aparcament regulat, Open Data BCN (license: CC BY 4.0, Ajuntament de Barcelona): https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tarifes-aparcament-superficie
+- Barris de Barcelona, Open Data BCN (license: CC BY 4.0, Ajuntament de Barcelona): https://opendata-ajuntament.barcelona.cat/data/ca/dataset/20170706-districtes-barris
+- OpenStreetMap streets (the blocks the sections are placed on) (license: ODbL 1.0, © OpenStreetMap contributors; data/barcelona/segments.json is offered under the ODbL): https://www.openstreetmap.org/copyright
+- Calendari de festius 2026 i 2027 (Ajuntament de Barcelona) (license: City page): https://ajuntament.barcelona.cat/calendarifestius/ca/
+- Ordenança Fiscal 3.12 (2025): rates by environmental label (license: City regulation): https://www.areaverda.cat/sites/default/files/fitxer_estatic/OOFF3.12vF_2025.pdf
+
 ## Berkeley, California
 
 Map: https://curb.guide/berkeley. Rules page: https://curb.guide/berkeley/about. JSON: https://curb.guide/data/berkeley/city.json

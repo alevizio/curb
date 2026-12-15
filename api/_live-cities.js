@@ -20,13 +20,18 @@ const plain = (s) => String(s || '').replace(/\./g, '').normalize('NFKD').replac
   .replace(/[^a-z\p{L}]+/gu, ' ').trim();
 const cityKey = (s) => plain(s).split(' ').map((w) => ({ st: 'saint', ste: 'sainte', ft: 'fort', mt: 'mount' }[w] || w)).join(' ');
 
-// the live cities' states and provinces → their postal codes
+// the live cities' states and provinces → their postal codes; a country outside the US and Canada (a city's region in Europe)
+// → its name, the way the issue filer writes it
 const CODES = {
   Alberta: 'AB', California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Manitoba: 'MB', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
+  Spain: 'spain',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
+// a European city's country in the languages people type it in, and the region its city.json (which names the country) doesn't
+const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp']) };
+const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'] };   // the province too
 // other names people type for a live city
 const ALIASES = {
   sf: ['sf'],
@@ -100,8 +105,8 @@ function within(a, b, k) {
   return prev[b.length] <= k;
 }
 export const nearRegion = (typed, name) => typed.length >= 5 && within(typed, name, typed.length >= 8 ? 2 : 1);
-const isRegion = (p, c) => p === plain(c.region) || p === c.code.toLowerCase() || nearRegion(p, plain(c.region));
-const isCountry = (p, c) => COUNTRY_US.has(p) || (p === 'canada' && CANADA.has(c.code));
+const isRegion = (p, c) => p === plain(c.region) || p === c.code.toLowerCase() || nearRegion(p, plain(c.region)) || (REGION_EU[c.id] || []).includes(p);
+const isCountry = (p, c) => COUNTRY_US.has(p) || (p === 'canada' && CANADA.has(c.code)) || !!COUNTRY_EU[c.region]?.has(p);
 // The typed state, province or country words agree with the city's: none typed (or only its country), or one of them is
 // its state or province, by name or code.
 function regionAgrees(parts, c) {

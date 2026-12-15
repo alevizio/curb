@@ -2,9 +2,9 @@
 // for the location once, right away; inside a public city's bounds it opens that city's map, in San Francisco it stays
 // (centered on the visitor), outside every map it stays and offers the cities page; a later visit, a refusal, a crawler, an
 // automated browser and the iPhone app are never sent anywhere. Also the locate button: outside San Francisco but inside a
-// public city, its toast offers that city's map. And Europe (owner, 2026-12-14): while no city there is public, zoomed out
-// over it nothing changes; with a stand-in European city added to the page, its pin sits on Europe's outlines, a first visit
-// there opens it and one elsewhere in Europe is shown Europe's maps.
+// public city, its toast offers that city's map. And Europe (owner, 2026-12-14; Barcelona public since 2026-12-15): zoomed out
+// over it, Barcelona's pin sits on Europe's outlines (never fetched while no map is there: the page with Barcelona taken out),
+// a first visit there opens it and one elsewhere in Europe is shown Europe's maps.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
@@ -173,30 +173,30 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe, while no city there is public: zoomed out over it, the Americas' outlines alone, as before (Europe's never fetched)
-  v = await visit({ at: 'sf', seen: true });
+  // Europe with no map there (Barcelona taken out of CITY_MAPS): zoomed out over it, the Americas' outlines alone (Europe's
+  // never fetched)
+  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"barcelona"[^\n]*\n/m, '');
+  check(noEU !== home, 'index.html lists Barcelona in CITY_MAPS');
+  v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
   await new Promise((r) => setTimeout(r, 1000));
   const paths = await outlinePaths(v.p);
-  check(paths === 3 && v.basemaps.join() === '/basemap/north-america.json?v=2', `zoomed out over Europe today: only the Americas' outlines (${paths} paths, fetched ${v.basemaps.join(', ')})`);
+  check(paths === 3 && v.basemaps.join() === '/basemap/north-america.json?v=2', `with no map in Europe, zoomed out over it: only the Americas' outlines (${paths} paths, fetched ${v.basemaps.join(', ')})`);
   await v.ctx.close();
 
-  // a European city once public: a stand-in added to CITY_MAPS, as scripts/cities/configs.mjs writes one
-  const EU = { id: 'barcelona', name: 'Barcelona', region: 'Spain', path: '/barcelona', center: [41.3874, 2.1686], bounds: [[41.32, 2.05], [41.47, 2.23]] };
-  const home = await (await fetch(SITE + '/')).text(), withEU = home.replace('/* cities:end */', JSON.stringify(EU) + ',\n/* cities:end */');
-  check(withEU !== home, 'index.html has its cities:end marker, for the European stand-in');
-  v = await visit({ at: 'sf', seen: true, html: withEU });
+  // Barcelona, public since 2026-12-15
+  v = await visit({ at: 'sf', seen: true });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelectorAll('.leaflet-outlines-pane path').length >= 5 && [...document.querySelectorAll('.cpin span')].some((s) => s.textContent === 'Barcelona'), { timeout: 15000, polling: 250 }).catch(() => {});
   const eu = { paths: await outlinePaths(v.p), pin: await pinNamed(v.p, 'Barcelona') };
-  check(eu.paths === 5 && eu.pin && v.basemaps.includes('/basemap/europe.json?v=1'), `with a European city, zoomed out over Europe: Europe's outlines and its pin (${eu.paths} paths, pin ${eu.pin}, fetched ${v.basemaps.join(', ')})`);
+  check(eu.paths === 5 && eu.pin && v.basemaps.includes('/basemap/europe.json?v=1'), `zoomed out over Europe: Europe's outlines and Barcelona's pin (${eu.paths} paths, pin ${eu.pin}, fetched ${v.basemaps.join(', ')})`);
   check(!v.errors.length, 'no page errors with a European city' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
-  v = await visit({ at: 'barcelona', html: withEU });
+  v = await visit({ at: 'barcelona' });
   check(v.out.path === '/barcelona', `a first visit in Barcelona opens /barcelona (landed on ${v.out.path})`);
   await v.ctx.close();
-  v = await visit({ at: 'lyon', html: withEU });
+  v = await visit({ at: 'lyon' });
   const [lat, lng] = v.out.center || [];
   check(v.out.path === '/' && /isn't in your area yet/.test(v.out.toast) && v.out.zoom <= 6 && lat > 35 && lng > -11 && lng < 20,
     `a first visit in Lyon stays and is shown Europe's maps, not North America's (zoom ${v.out.zoom}, center ${v.out.center}, "${v.out.toast}")`);

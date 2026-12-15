@@ -412,6 +412,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   whose rules carry one shows "€2.50 to €3.75 an hour · 2 hours max", its hours from its own rules ("Mon to Sat, 9AM to 8PM", this
   season's only) and its zone ("Àrea Blava (visitors)") under the verdict; a side without one keeps its hours as facts (Austin, byte
   for byte). A paid head with no window coming says the side's own days (`paidDays`), never Buenos Aires's "Mon to Sat".
+  Barcelona (public 2026-12-15): the Àrea Blava, the Àrea Verda and the residents-only curbs from the City's sections (Open Data
+  BCN, CC BY 4.0) placed on OpenStreetMap streets (ODbL, segments.json marked), in Spain's Spanish. See docs/multi-city/barcelona.md.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply
