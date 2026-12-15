@@ -63,8 +63,9 @@ export function cityFacts(id) {
     }
   }
   const term = ruleTerm(c), sweeps = sweepsIn(c);
-  // not twice (Toronto's winter parking), and not for a weekly rule, which runs all year (Duluth's alternate side parking)
-  const covers = [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) && !(c.winter && c.winter.weekly) ? ['Winter rules'] : [])];
+  // not twice (Toronto's winter parking), and not for a rule that switches on a cycle all year (Duluth's alternate side parking,
+  // Syracuse's odd/even)
+  const covers = [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) && !(c.winter && (c.winter.weekly || c.winter.daily)) ? ['Winter rules'] : [])];
   return { id, c, name: c.name, region: c.region || '', blocks: seg.b.length, sides, generated: String(seg._meta.generated).slice(0, 10),
     term, sweeps, covers, nonWinter, flagged, season, listed: [...listed].sort(), path: '/' + id, about: `/${id}/about`,
     kinds: c.kinds ? kindsOf(c, seg) : null };

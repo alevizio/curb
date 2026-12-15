@@ -129,6 +129,13 @@ export function sideText(rules, ctx) {
     // a weekly rule (city.json winter.weekly: Duluth): the City's weeks it closes the side, by their name on its calendar
     const weekName = ctx.weekly && g.flags & 4 && ['odd', 'even'].find((k) => dates.every((d) => ctx.weekly[k].has(d)));
     if (weekName) { out.push(`No parking in ${weekName.toUpperCase()} weeks (Sunday ${clockText(ctx.weekly.to)} to the next Sunday ${clockText(ctx.weekly.from)})${marks(g.flags)}`); continue; }
+    // a daily rule (city.json winter.daily: Syracuse): closed from 6 PM on the dates of one parity to 6 PM the next day, all year
+    // or, on a side whose sign gives dates, in that season
+    const dayName = ctx.daily && g.flags & 4 && ['odd', 'even'].find((k) => dates.every((d) => +d.slice(8, 10) % 2 === (k === 'odd' ? 1 : 0)));
+    if (dayName) {
+      const at = clockText(ctx.daily.at), season = dates.some((d, i) => i && Date.parse(d) - Date.parse(dates[i - 1]) > 31 * 864e5) ? ctx.daily.season || 'in season' : '';
+      out.push(`No parking from ${at} on ${dayName.toUpperCase()} dates to ${at} the next day${season ? `, ${season}` : ''}${marks(g.flags)}`); continue;
+    }
     // a long list: a side-switching rule (odd or even dates, by the evening's date where the city names nights so) or a ban
     const nights = ctx.evening ? dates.map((d) => shift(d, -1)) : dates;
     const odd = nights.map((d) => +d.slice(8, 10) % 2);
@@ -319,7 +326,9 @@ export function buildCity(id) {
     markTow: flags.some((f) => f & 2) && flags.some((f) => !(f & 2)), markHol: flags.some((f) => f & 1) && flags.some((f) => !(f & 1)),
     place: c.kinds ? makeCity(c) : null,   // a city of kinds of curb: each side's kind, as its map reads it
     // a weekly rule (Duluth): the calendar's switches by the week's name, and its changeover hours
-    weekly: c.winter && c.winter.weekly ? { odd: new Set(c.winter.weekly.odd), even: new Set(c.winter.weekly.even), from: c.winter.weekly.from, to: c.winter.weekly.to, end: c.winter.to } : null };
+    weekly: c.winter && c.winter.weekly ? { odd: new Set(c.winter.weekly.odd), even: new Set(c.winter.weekly.even), from: c.winter.weekly.from, to: c.winter.weekly.to, end: c.winter.to } : null,
+    // a daily rule (Syracuse): its switch hour and the season its seasonal signs give
+    daily: c.winter && c.winter.daily ? { at: c.winter.daily.at, season: c.winter.daily.season || null } : null };
   const city = { id, name, data: portalOf(c), hoods: hoods.length > 0 }, image = `https://curb.guide/og-${id}.png?v=1`, home = `/${id}`, index = `/${id}/n`;
   const ticket = c.fine ? `A ticket is ${c.fine}${TOW[c.tow] ? ', ' + TOW[c.tow] : ''}.` : '';
   // a city of kinds of curb has free sides too: its blocks are on the map, each side with its rule and hours (Austin's
@@ -423,7 +432,7 @@ export function buildCity(id) {
   <section class="wrap sec" id="streets">
     <div class="k">Street by street</div>
     <h2>Every block, every side.</h2>
-    <p class="lede">Open a street for its blocks: the cross streets and house numbers, then each side's days and hours, as the data gives them.${ctx.evening ? ' A night goes by its date before midnight: an odd night starts on an odd date.' : ''}${ctx.weekly ? ` The City's calendar names each week ODD or EVEN, through ${esc(day(ctx.weekly.end))}: in an EVEN week the side with odd house numbers is closed, and the other way around. Sunday ${esc(hoursText(ctx.weekly.from, ctx.weekly.to))} both sides are fine.` : ''}</p>
+    <p class="lede">Open a street for its blocks: the cross streets and house numbers, then each side's days and hours, as the data gives them.${ctx.evening ? ' A night goes by its date before midnight: an odd night starts on an odd date.' : ''}${ctx.weekly ? ` The City's calendar names each week ODD or EVEN, through ${esc(day(ctx.weekly.end))}: in an EVEN week the side with odd house numbers is closed, and the other way around. Sunday ${esc(hoursText(ctx.weekly.from, ctx.weekly.to))} both sides are fine.` : ''}${ctx.daily ? ` A side closes for a day at a time: from ${esc(clockText(ctx.daily.at))} on an EVEN date to ${esc(clockText(ctx.daily.at))} the next day the side with odd house numbers is closed, and the other way around. The posted sign wins, and some give dates${ctx.daily.season ? ` (${esc(ctx.daily.season)})` : ''}.` : ''}</p>
     ${partsNav}
     ${az}
     <div class="streets">

@@ -126,6 +126,14 @@ describe('a rule in plain words', () => {
     expect(sideText([[-1, 2, 6, 0, 0, 6, odd.map((iso) => new Date(Date.parse(iso) + 864e5).toISOString().slice(0, 10))]], { ...ctx, evening: true }))
       .toBe('No parking 2 to 6 AM on odd nights, Nov 15, 2026 to Mar 15, 2027');
   });
+  it('says a daily rule (city.json winter.daily: Syracuse) as its period from 6 PM, and the season a sign gives', () => {
+    const daily = { ...ctx, daily: { at: 18, season: 'November 1 to April 1' } }, even = [];
+    for (let d = Date.parse('2026-12-01'); d <= Date.parse('2027-12-31'); d += 864e5) { const iso = new Date(d).toISOString().slice(0, 10); if (!(+iso.slice(8) % 2)) even.push(iso); }
+    expect(sideText([[-1, 18, 24, 0, 0, 7, even]], daily)).toBe('No parking from 6 PM on EVEN dates to 6 PM the next day');
+    const season = even.filter((iso) => iso.slice(5) >= '10-31' || iso.slice(5) <= '04-01');
+    expect(sideText([[-1, 18, 24, 0, 0, 7, season]], daily)).toBe('No parking from 6 PM on EVEN dates to 6 PM the next day, November 1 to April 1');
+    expect(sideText([[-1, 18, 24, 0, 0, 7, even]], ctx)).toBe('No parking 6 PM to 12 AM on even dates, Dec 2, 2026 to Dec 30, 2027');   // without the mode, as before
+  });
   it('says no parking, both sides, a declared snow route, towing and holidays only as the data flags them', () => {
     const winter = [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 2, 6, 31, 2055, 35]);
     expect(sideText(winter, ctx)).toBe('No parking every day 2 to 6 AM, December to March');

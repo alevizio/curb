@@ -395,7 +395,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   as i18n-fr.js writes them, the per night words from city.json words_fr.winter through lib/city-configs.js, the web button "J’ai
   déplacé mon auto"); the iPhone app's own notification buttons stay in English.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
-  segments.json `dates`; the modes below: tonight's side, declared, per night, weekly) also gets lib/winter-ui.js (design A,
+  segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply
   only while `data/<id>/winter.json` says the City enforces them (lib/city.js `suspended`; the page reads the file before
   drawing, the alert sender at start, vercel.json includeFiles). Waiting: dashed sides, a "Not in effect yet" plate, alerts
@@ -474,6 +474,28 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   while the side stays closed or while the switch (data/duluth/winter.json, on) is off. English only. A city that joins the mode is
   reviewed first and listed in lib/notify-core.test.mjs `WEEKLY`. Checks: lib/city.test.mjs, lib/winter-ui.test.mjs,
   lib/notify-core.test.mjs, scripts/check-city.mjs (a Wednesday and the Sunday changeover). See docs/multi-city/duluth.md.
+  Syracuse (owner pick 2026-12-14, "the daily view") is the weekly mode's daily kind, all year: on signed streets a side closes
+  24 hours at a time from 6 PM (City Code Sec. 15-318(a)(2)): from 6 PM on an odd date to 6 PM the next day park on the odd side, from
+  6 PM on an even date on the even side; the 31st and the 1st, both odd, keep the even side closed 48 hours. city.json `winter.daily` =
+  { at: 18, alert: 17, season: 'November 1 to April 1' } (the switch, the alert's hour, a sign's dates in words) beside winter.from/to.
+  lib/city.js `cycleOf` makes it the same model as Duluth's weeks (`weekly`, kind 'day': a switch on every date, its side the date's
+  parity, no changeover, `next` the day after), so weekAt, weekSide, weekClosing, weekOf and winterPark serve both; weekSide (with
+  `weekRun`) reads closings that meet (the 31st, then the 1st) as one. A side has one rule, [-1, 18, 24, 0, 0, 7, "even"] on the odd
+  side; the 20 blocks whose tickets show a sign's "NOVEMBER 1ST TO APRIL 1ST" name "winterEven"/"winterOdd" (the periods from 6 PM
+  Oct 31 to the one from 6 PM Apr 1). The page (the weekly branch, `DAILY`): the plate "SYRACUSE · ODD/EVEN PARKING" / "Today until
+  6 PM: park on the odd side" / "From 6 PM: the even side" ("Until 6 PM tomorrow" from 6 PM, "Until Sat 6 PM" from the 31st), the
+  open side green "Park until 6 PM", the closed one red "No parking until 6 PM", never amber; a seasonal side says its dates and that
+  the posted sign wins, and the Share text says "as posted". The push (`weeklyPlan`, the same plan): one at 5 PM the day a watched side
+  closes, "Switch to the even side by 6 PM" / "Lancaster Ave, odd side: no parking from 6 PM today to 6 PM tomorrow." ("to Sat Jan 2,
+  6 PM" on the 31st); none the 1st after the 31st, the side closed already (also for a watch saved that day). The switch
+  (data/syracuse/winter.json) is on. Checks: the same tests, scripts/check-city.mjs (an odd and an even date, the 6 PM switch, the
+  31st). See docs/multi-city/syracuse.md.
+  Another pattern is one more kind in lib/city.js `cycleOf`: its `switches` ({ iso, park }: each date a period begins, at its own
+  hours, and the side it allows; 'odd' or 'even', or a label of its own where that differs by block, never null: `weekOf` gates the
+  plate and the push) and `next(iso)` (the switch that ends it); its words go in a branch beside `DAILY` in lib/winter-ui.js and in
+  lib/notify-core.js `weekCtx`, and a side's rule names the switches its closings begin on, as now. Buffalo's half weeks are the next
+  one: sides switch Monday 6 PM and Thursday 6 PM, and which side closes Monday to Thursday differs by block (from its tickets), so
+  each side's list, not the city, says which.
   Montréal's snow loading (Info-Neige, owner pick 2026-12-10 "Preview map + alerts"; CC BY 4.0, credit "Ville de Montréal") is a
   PREVIEW at /montreal?neige=1 (localStorage curbNeige; ?neige=0 forgets it): montreal.html carries a dormant loader and two
   hooks (city-page.mjs, when data/<id>/snow.json exists) that do nothing without lib/snow-core.js + lib/snow-ui.js. Geometry:
