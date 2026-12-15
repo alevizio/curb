@@ -65,7 +65,7 @@ Sources:
 
 Map: https://curb.guide/buffalo. Rules page: https://curb.guide/buffalo/about. JSON: https://curb.guide/data/buffalo/city.json
 
-Winter parking. No parking on bus routes from 1:30 to 7 AM, every night from November 15 to April 1, holidays included (City Ordinance Chapter 479, Section 15.45). It covers both sides of the street, except where the City names one side.
+Alternate parking. On streets signed for alternate parking, one side is closed from 6 PM Monday to 6 PM Thursday and the other from 6 PM Thursday to 6 PM Monday, all year. The City publishes no list of these streets, so this map reads each block's side from where its 2026 alternate parking tickets were written. In winter, bus routes also close from 1:30 to 7 AM every night (City Ordinance Chapter 479, Section 15.45).
 
 Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance's dates.
 

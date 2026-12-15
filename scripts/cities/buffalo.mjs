@@ -423,13 +423,23 @@ export const minutesOf = (t) => { const m = /^(\d{1,2}):(\d{2})(?::\d{2})?\s*([A
    A bus block the alternate block runs along (Berkshire Ave) takes its rules, so one sheet shows both; the bus route ban's own
    rules and sides are untouched. The lists run a year: rebuild before `to` (scripts/cities/buffalo.test.mjs warns a month ahead). */
 export const ALTERNATE = { from: '2026-12-10', to: '2027-12-30', at: 18, alert: 17, days: [1, 4] };
+// The page's words once alternate parking is on it (owner pick 2026-12-14: the title "Buffalo Alternate Parking Map | CURB").
+// The winter night ban on bus routes stays in the description (the tagline), on the welcome card (rule) and on /buffalo/about
+// (when, faq); words.afterpass stays the bus route side's line on the sheet.
 const ALTERNATE_WORDS = {
+  what: 'alternate parking',
+  tagline: 'which side is closed now and until when, and the winter night ban on bus routes',
+  rule: 'On streets signed for alternate parking, one side is closed from 6 PM Monday to 6 PM Thursday and the other from 6 PM Thursday to 6 PM Monday, all year. The City publishes no list of these streets, so this map reads each block\'s side from where its 2026 alternate parking tickets were written. In winter, bus routes also close from 1:30 to 7 AM every night (City Ordinance Chapter 479, Section 15.45).',
+  // the about page's answer to "When does it apply?" (city-pages.mjs words.when), both rules
+  when: 'Alternate parking: all year, every day, holidays included; the sides switch at 6 PM on Mondays and Thursdays. The bus route ban: every night from November 15 to April 1, 1:30 to 7 AM, holidays included.',
   // the sheet's line under the facts on an alternate parking side (city-page.mjs words.winterAfterpass), as approved
   winterAfterpass: 'Side read from the City\'s tickets. The sign on your block wins.',
-  faq: [['How does alternate parking work in Buffalo?', 'On streets signed for it, one side is closed from 6 PM Monday to 6 PM Thursday and the other from 6 PM Thursday to 6 PM Monday, all year: a $50 ticket (City Code § 307-11, "Parking prohibited on alternate days"). The City publishes no list of these streets, so this map reads each block\'s side from where the City\'s 2026 alternate parking tickets were written: 847 blocks. The sign on your block wins.']],
+  faq: [['Is there a winter parking ban on bus routes?', 'Yes. No parking on bus routes from 1:30 to 7 AM, every night from November 15 to April 1, holidays included (City Ordinance Chapter 479, Section 15.45), on both sides of the street unless the City names one side. Bus routes have no signs for this rule: this map follows the City\'s bus route list. Some winters the City announces a later start or an early end; this map follows the ordinance\'s dates.']],
   dataNotes: CITY_LATE.words.dataNotes + ' Alternate parking sides come from where the City\'s 2026 alternate parking tickets were written; the City publishes no list of those streets.',
   alerts: 'Alerts and calendar reminders run on Buffalo time: each night your side closes at 1:30 AM gets one alert around 9 PM, and on alternate parking one at 5 PM the Monday or Thursday your side closes at 6 PM.',
 };
+// the share card's line (scripts/cities/og-city.mjs); its sign stays the bus route ban's
+const ALTERNATE_OG = { sub: 'Buffalo alternate parking and the winter bus route ban, block by block, with alerts.' };
 export const altRule = (half) => [-1, ALTERNATE.at, 24, 0, 0, 5, half === 'mon-thu' ? 'mon' : 'thu'];
 export function altLists(from = ALTERNATE.from, to = ALTERNATE.to) {
   const out = { mon: [], thu: [] };
@@ -905,7 +915,7 @@ async function build() {
   const r4 = (v) => Math.round(v * 1e4) / 1e4;
   fs.writeFileSync(OUT + 'city.json', JSON.stringify({ ...CITY, bounds: [[r4(so), r4(w)], [r4(n), r4(e)]], holidays: HOLIDAYS, ...CITY_LATE,
     ...(alt ? { winter: { from: ALTERNATE.from, to: ALTERNATE.to, start: ALTERNATE.at, end: 24, semiweekly: { at: ALTERNATE.at, alert: ALTERNATE.alert, days: ALTERNATE.days } },
-      words: { ...CITY_LATE.words, ...ALTERNATE_WORDS } } : {}), sources }, null, 1));
+      words: { ...CITY_LATE.words, ...ALTERNATE_WORDS }, og: { ...CITY_LATE.og, ...ALTERNATE_OG } } : {}), sources }, null, 1));
   if (alt) log(`alternate parking: ${alt.added} blocks added, ${alt.merged.length} run along bus blocks (${alt.into.join(', ')}), which carry both rules`);
   log(`sides banned: ${JSON.stringify(sideStats)}; left out: ${Object.entries(report.leftOut).map(([k, v]) => `${v} ${k}`).join('; ')}`);
   log(`odd side: ${JSON.stringify(paritySrc)}`);

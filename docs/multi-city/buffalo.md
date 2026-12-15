@@ -139,9 +139,11 @@ Elmwood Ave and the summonses (16,195 on banned sides) do.
 
 ## The page and the alert
 
-The generic city page (scripts/cities/city-page.mjs) with no winter view; city.json `words.what: 'winter parking'` and
-`words.tagline: 'the night parking ban on bus routes'` give the title "Buffalo Winter Parking Map | CURB", no day chips, and the
-welcome key's "no parking soon" (every rule is a no parking rule).
+The generic city page (scripts/cities/city-page.mjs), with no day chips and the welcome key's "no parking soon". Until alternate
+parking joined it, city.json `words.what: 'winter parking'` gave the title "Buffalo Winter Parking Map | CURB"; since (owner pick
+2026-12-14) `words.what: 'alternate parking'` gives "Buffalo Alternate Parking Map | CURB", and the tagline keeps the bus route ban
+in the description: "Buffalo alternate parking, block by block: which side is closed now and until when, and the winter night ban
+on bus routes" (scripts/cities/buffalo.mjs ALTERNATE_WORDS, also the welcome card's rule, /buffalo/about and the share card's line).
 
 - **Map**: each banned side colored by its next window, the page's own colors: red from 3 hours before 1:30 AM through 7 AM, amber
   the rest of the day, green out of season. Streets without a bus route are blank.
@@ -281,9 +283,10 @@ side-switching rule, 1 holidays too, no tow flag.
   verdict and line, the night ban's, while the side is open and the ban comes first, with "Even side · OK until Thu Dec 17, 6 PM,
   then no parking to Mon Dec 21, 6 PM" under them; once the side closes, or closes first, the alternate verdict, its line, then the
   ban's.
-- **Street pages and /buffalo/about**: "No parking from 6 PM Monday to 6 PM Thursday" on a street's sides; the about page answers
-  "How does alternate parking work in Buffalo?" (city.json `words.faq`). The title words still say winter parking: renaming the
-  page is the owner's call.
+- **Street pages and /buffalo/about**: "No parking from 6 PM Monday to 6 PM Thursday" on a street's sides. The about page, titled
+  "Buffalo Alternate Parking Schedule and Rules", answers "How does alternate parking work in Buffalo?" (`words.rule`), "When does
+  it apply?" for both rules (`words.when`) and "Is there a winter parking ban on bus routes?" (`words.faq`); its /cities card says
+  "Alternate parking" and "Winter rules".
 - **Checks**: `scripts/check-city.mjs buffalo` reads a Tuesday at 10 AM, Thursday 5:55 and 6:05 PM, and Berkshire Ave on a
   Tuesday and a Thursday evening; lib/winter-ui.test.mjs and lib/notify-core.test.mjs read the same words and pushes.
 

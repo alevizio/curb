@@ -17,7 +17,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Boston, Massachusetts](https://curb.guide/boston): street cleaning, plus paid and permit curbs. Rules in plain words: https://curb.guide/boston/about
 - [Austin, Texas](https://curb.guide/austin): parking rules, $50 ticket, tow on some streets. Rules in plain words: https://curb.guide/austin/about. Rules as JSON: https://curb.guide/data/austin/city.json
 - [Berkeley, California](https://curb.guide/berkeley): street sweeping, $73 ticket. Rules in plain words: https://curb.guide/berkeley/about. Rules as JSON: https://curb.guide/data/berkeley/city.json
-- [Buffalo, New York](https://curb.guide/buffalo): winter parking, $50 ticket. Rules in plain words: https://curb.guide/buffalo/about. Rules as JSON: https://curb.guide/data/buffalo/city.json
+- [Buffalo, New York](https://curb.guide/buffalo): alternate parking, $50 ticket. Rules in plain words: https://curb.guide/buffalo/about. Rules as JSON: https://curb.guide/data/buffalo/city.json
 - [Calgary, Alberta](https://curb.guide/calgary): snow route parking, $120 ticket, tow on some streets. Rules in plain words: https://curb.guide/calgary/about. Rules as JSON: https://curb.guide/data/calgary/city.json
 - [Chicago, Illinois](https://curb.guide/chicago): street sweeping, $60 ticket, tow on some streets. Rules in plain words: https://curb.guide/chicago/about. Rules as JSON: https://curb.guide/data/chicago/city.json
 - [Culver City, California](https://curb.guide/culver-city): street sweeping. Rules in plain words: https://curb.guide/culver-city/about. Rules as JSON: https://curb.guide/data/culver-city/city.json

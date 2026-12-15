@@ -1,7 +1,7 @@
 {
   "name": "CURB Buffalo",
   "short_name": "CURB Buffalo",
-  "description": "Buffalo winter parking, block by block, from the City's open data.",
+  "description": "Buffalo alternate parking, block by block, from the City's open data.",
   "start_url": "/buffalo",
   "scope": "/",
   "display": "standalone",

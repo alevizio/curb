@@ -32,7 +32,7 @@
  "creditUrl": "https://data.buffalony.gov/",
  "og": {
   "h1": "Know where to<br>park in Buffalo",
-  "sub": "Buffalo winter parking, block by block: the night parking ban on bus routes, with alerts.",
+  "sub": "Buffalo alternate parking and the winter bus route ban, block by block, with alerts.",
   "from": "from Open Data Buffalo",
   "no": "NO PARKING",
   "days": "EVERY NIGHT",
@@ -41,17 +41,18 @@
   "plate": "Move by <em>1:30 am</em>"
  },
  "words": {
-  "what": "winter parking",
-  "tagline": "the night parking ban on bus routes",
-  "rule": "No parking on bus routes from 1:30 to 7 AM, every night from November 15 to April 1, holidays included (City Ordinance Chapter 479, Section 15.45). It covers both sides of the street, except where the City names one side.",
+  "what": "alternate parking",
+  "tagline": "which side is closed now and until when, and the winter night ban on bus routes",
+  "rule": "On streets signed for alternate parking, one side is closed from 6 PM Monday to 6 PM Thursday and the other from 6 PM Thursday to 6 PM Monday, all year. The City publishes no list of these streets, so this map reads each block's side from where its 2026 alternate parking tickets were written. In winter, bus routes also close from 1:30 to 7 AM every night (City Ordinance Chapter 479, Section 15.45).",
   "afterpass": "Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance's dates.",
   "dataNotes": "The bus routes and the side the ban covers come from the City's NFTA Route Winter Parking Restrictions map and its 2026-27 bus route list. House numbers and neighborhoods come from the City's parking summonses on Open Data Buffalo, cross streets from the Census Bureau's TIGER/Line. Alternate parking sides come from where the City's 2026 alternate parking tickets were written; the City publishes no list of those streets.",
   "alerts": "Alerts and calendar reminders run on Buffalo time: each night your side closes at 1:30 AM gets one alert around 9 PM, and on alternate parking one at 5 PM the Monday or Thursday your side closes at 6 PM.",
+  "when": "Alternate parking: all year, every day, holidays included; the sides switch at 6 PM on Mondays and Thursdays. The bus route ban: every night from November 15 to April 1, 1:30 to 7 AM, holidays included.",
   "winterAfterpass": "Side read from the City's tickets. The sign on your block wins.",
   "faq": [
    [
-    "How does alternate parking work in Buffalo?",
-    "On streets signed for it, one side is closed from 6 PM Monday to 6 PM Thursday and the other from 6 PM Thursday to 6 PM Monday, all year: a $50 ticket (City Code § 307-11, \"Parking prohibited on alternate days\"). The City publishes no list of these streets, so this map reads each block's side from where the City's 2026 alternate parking tickets were written: 847 blocks. The sign on your block wins."
+    "Is there a winter parking ban on bus routes?",
+    "Yes. No parking on bus routes from 1:30 to 7 AM, every night from November 15 to April 1, holidays included (City Ordinance Chapter 479, Section 15.45), on both sides of the street unless the City names one side. Bus routes have no signs for this rule: this map follows the City's bus route list. Some winters the City announces a later start or an early end; this map follows the ordinance's dates."
    ]
   ]
  },

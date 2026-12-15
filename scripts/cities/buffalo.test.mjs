@@ -169,7 +169,7 @@ describe('data/buffalo/', () => {
   it.skipIf(!city)('city.json carries the fine, no tow, Open Data Buffalo\'s credit and its sources', () => {
     expect(city).toMatchObject({ id: 'buffalo', name: 'Buffalo', region: 'New York', tz: 'America/New_York', fine: '$50', tow: '', holidays: {}, holidayRule: 'all' });
     expect(city.credit).toMatch(/^Data from Open Data Buffalo/);
-    expect(city.words.what).toBe('winter parking');
+    expect(city.words.what).toBe('alternate parking');   // owner pick 2026-12-14: "Buffalo Alternate Parking Map | CURB"
     expect(city.sources.find((s) => /^Parking Summonses/.test(s.name)).license).toBe('Public Domain U.S. Government');
     expect(city.sources.find((s) => /^NFTA Route/.test(s.name)).license).toMatch(/free for public use/);
     for (const k of ['rule', 'afterpass', 'dataNotes', 'alerts']) expect(city.words[k]).not.toMatch(/[–—]|\btow/i);

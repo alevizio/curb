@@ -4,17 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Buffalo Winter Parking Map | CURB</title>
-<meta name="description" content="Buffalo winter parking, block by block: the night parking ban on bus routes. Free, with alerts, from the City's open data.">
+<title>Buffalo Alternate Parking Map | CURB</title>
+<meta name="description" content="Buffalo alternate parking, block by block: which side is closed now and until when, and the winter night ban on bus routes. Free, with alerts, from the City's open data.">
 <link rel="canonical" href="https://curb.guide/buffalo">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Buffalo","url":"https://curb.guide/buffalo","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"description":"Buffalo winter parking, block by block: the night parking ban on bus routes. Free, with alerts, from the City's open data.","image":"https://curb.guide/og-buffalo.png?v=1","areaServed":{"@type":"City","name":"Buffalo, New York"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Buffalo","url":"https://curb.guide/buffalo","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"isAccessibleForFree":true,"description":"Buffalo alternate parking, block by block: which side is closed now and until when, and the winter night ban on bus routes. Free, with alerts, from the City's open data.","image":"https://curb.guide/og-buffalo.png?v=1","areaServed":{"@type":"City","name":"Buffalo, New York"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
 </script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
 <meta property="og:title" content="CURB: Know where to park in Buffalo">
-<meta property="og:description" content="Winter parking block by block, with alerts. From Buffalo open data.">
+<meta property="og:description" content="Alternate parking block by block, with alerts. From Buffalo open data.">
 <meta property="og:url" content="https://curb.guide/buffalo">
 <meta property="og:image" content="https://curb.guide/og-buffalo.png?v=1">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="CURB Buffalo: Know where to park in Buffalo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="CURB: Know where to park in Buffalo">
-<meta name="twitter:description" content="Buffalo winter parking block by block, with alerts.">
+<meta name="twitter:description" content="Buffalo alternate parking block by block, with alerts.">
 <meta name="twitter:image" content="https://curb.guide/og-buffalo.png?v=1">
 <meta name="twitter:image:alt" content="CURB Buffalo: Know where to park in Buffalo">
 <link rel="preconnect" href="https://tile.googleapis.com" crossorigin>
@@ -997,7 +997,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<h1 class="srh">Buffalo winter parking map: the night parking ban on bus routes on every block, with alerts</h1>
+<h1 class="srh">Buffalo alternate parking map: which side is closed now and until when, and the winter night ban on bus routes on every block, with alerts</h1>
 <main id="map" aria-label="Buffalo parking map"></main>
 
 <div class="top">
@@ -1050,11 +1050,11 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         <div class="im-sec" role="presentation">Buffalo</div>
         <a class="im-item" href="/buffalo/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
-          <span class="im-tx"><b>Rules &amp; holidays</b><small>How winter parking works in Buffalo</small></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How alternate parking works in Buffalo</small></span>
         </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-          <span class="im-tx"><b>Neighborhoods</b><small>Winter parking by Buffalo neighborhood</small></span>
+          <span class="im-tx"><b>Neighborhoods</b><small>Alternate parking by Buffalo neighborhood</small></span>
         </button>
         <div class="im-mini" role="group" aria-label="More actions">
           <button class="im-m" id="imShare" role="menuitem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg><span>Share</span></button>
@@ -1143,7 +1143,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
   <p class="wlead">Street sweeping maps for <b class="ncities">46 cities</b>.</p>
-  <p>You're on Buffalo's map. No parking on bus routes from 1:30 to 7 AM, every night from November 15 to April 1, holidays included (City Ordinance Chapter 479, Section 15.45). It covers both sides of the street, except where the City names one side. Tap where you parked for the rules.</p>
+  <p>You're on Buffalo's map. On streets signed for alternate parking, one side is closed from 6 PM Monday to 6 PM Thursday and the other from 6 PM Thursday to 6 PM Monday, all year. The City publishes no list of these streets, so this map reads each block's side from where its 2026 alternate parking tickets were written. In winter, bus routes also close from 1:30 to 7 AM every night (City Ordinance Chapter 479, Section 15.45). Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>no parking soon</span>
@@ -1734,7 +1734,7 @@ async function loadViewport(){
   if(map.hasLayer(overviewLayer)){ovrDrawTok++;map.removeLayer(overviewLayer);}
   hint.style.opacity='0';hint.style.visibility='hidden';
   lastRows=data; segBounds=b;
-  if(!data.length&&!noCovToasted){noCovToasted=true; toast("No winter parking rule here. This map covers Buffalo.");}
+  if(!data.length&&!noCovToasted){noCovToasted=true; toast("No alternate parking rule here. This map covers Buffalo.");}
   drawSegments(data);
   tryPendingOpen();
 }
@@ -4127,7 +4127,7 @@ function tryPendingOpen(){
   const n=nearestSeg(po.lat,po.lng);
   // A search/link cnn fallback skips the cap: big parcels' address points sit >80 m from their block.
   if(n&&(po.cnnHint||n.d<=NEAR_M))return openPending(n);
-  endPendingOpen(lastRows.length?'No swept curb within 80 m. Tap your block on the map.':"No winter parking rule here. This map covers Buffalo.");
+  endPendingOpen(lastRows.length?'No swept curb within 80 m. Tap your block on the map.':"No alternate parking rule here. This map covers Buffalo.");
 }
 function openPending(n){endPendingOpen();openSheet(n.group,n.side.key);}
 function endPendingOpen(msg){const po=pendingOpen; if(!po)return; pendingOpen=null; if(po.loc)locBusy(false); if(msg)toast(msg);}
@@ -4436,7 +4436,7 @@ function closeInfoMenu(){
   btn.onclick=()=>{const open=menu.hidden; if(open)paintAlertsMenu(); menu.hidden=!open; btn.setAttribute('aria-expanded',open);};
   document.getElementById('imGuide').onclick=()=>{closeInfoMenu();showWelcome();};
   document.getElementById('imShare').onclick=async()=>{closeInfoMenu();
-    const data={title:'CURB',text:"Buffalo winter parking, block by block: the night parking ban on bus routes.",url:"https://curb.guide/buffalo"};
+    const data={title:'CURB',text:"Buffalo alternate parking, block by block: which side is closed now and until when, and the winter night ban on bus routes.",url:"https://curb.guide/buffalo"};
     try{ if(navigator.share)await navigator.share(data); else {await navigator.clipboard.writeText(data.url);toast('Link copied. Text it to a friend.');} track('app_shared'); }catch(_){}
   };
   document.addEventListener('click',e=>{ if(!menu.hidden&&!e.target.closest('.infowrap'))closeInfoMenu(); });
