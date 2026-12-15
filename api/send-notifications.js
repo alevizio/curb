@@ -124,9 +124,12 @@ const MOVED_ACTIONS = [{ action: 'moved', title: 'I moved my car' }];
 // a French or Spanish watch's button (spot.lang 'fr' or 'es', lib/notify-core.js); the iPhone app's button is declared by
 // the app, in English
 const MOVED_ACTIONS_FR = [{ action: 'moved', title: 'J’ai déplacé mon auto' }];
+// a French watch on a city in France (city.json languages 'fr-FR', lib/city-configs.js `dialect`): France's words
+const MOVED_ACTIONS_FR_FR = [{ action: 'moved', title: 'J’ai déplacé ma voiture' }];
 const MOVED_ACTIONS_ES = [{ action: 'moved', title: 'Ya moví el auto' }];
 const MOVED_ACTIONS_SV = [{ action: 'moved', title: 'Jag har flyttat bilen' }];
-const movedActions = (spot) => (spot.lang === 'fr' ? MOVED_ACTIONS_FR : spot.lang === 'es' ? MOVED_ACTIONS_ES : spot.lang === 'sv' ? MOVED_ACTIONS_SV : MOVED_ACTIONS);
+const movedActions = (spot) => (spot.lang === 'fr' ? (cityOf(spot).dialect === 'fr-FR' ? MOVED_ACTIONS_FR_FR : MOVED_ACTIONS_FR)
+  : spot.lang === 'es' ? MOVED_ACTIONS_ES : spot.lang === 'sv' ? MOVED_ACTIONS_SV : MOVED_ACTIONS);
 const sweepPush = (due) => SWEEP_KEYS.includes(due.key);
 const movedData = (spot, car) => ({
   sweep: spot.nextSweepISO,

@@ -30,6 +30,8 @@ for (const id of ids) {
   // Spain's Spanish (city.json languages 'es-ES': Barcelona), which a Spanish watch's pushes say (lib/notify-core.js); the
   // page's own dialect comes from city-page.mjs
   if ((c.languages || []).includes('es-ES')) configs[id].dialect = 'es-ES';
+  // France's French (city.json languages 'fr-FR': Strasbourg, Rennes, Paris), the same way for a French watch's pushes
+  if ((c.languages || []).includes('fr-FR')) configs[id].dialect = 'fr-FR';
   // a British city (city.json languages: ['en-GB'], Camden): its pushes in British English (lib/cities.js gb, lib/notify-core.js)
   if ((c.languages || []).includes('en-GB')) configs[id].lang = 'en-GB';
   // a Flemish city (city.json languages 'nl-BE': Gent): a Dutch watch's pushes in Belgium's words (lib/notify-core.js)
