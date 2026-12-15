@@ -1035,6 +1035,10 @@
       "destination": "/lisbon/n/:slug.html"
     },
     {
+      "source": "/copenhagen",
+      "destination": "/copenhagen.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

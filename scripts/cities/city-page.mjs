@@ -38,6 +38,7 @@ const SV_V = ver('lib/i18n-sv.js');
 const NL_V = ver('lib/i18n-nl.js');
 const IT_V = ver('lib/i18n-it.js');
 const PT_V = ver('lib/i18n-pt.js');
+const DA_V = ver('lib/i18n-da.js');
 const SNOW_V = ver('lib/snow-ui.js') + ver('lib/snow-core.js').slice(0, 4);
 // The basemap (scripts/cities/basemap-city.mjs): the parchment style, drawn live by MapLibre from the city's one vector file.
 const BASEMAPS = fs.existsSync(ROOT + 'basemap/cities/index.json') ? JSON.parse(fs.readFileSync(ROOT + 'basemap/cities/index.json', 'utf8')) : {};
@@ -143,6 +144,21 @@ function cityPage(id) {
     // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): Firenze
     [c.name, itw.name]]
     .filter(([en, x]) => en && x) : [];
+  // A city that offers Danish (city.json languages + words_da: Copenhagen), the same way through lib/i18n-da.js; its share texts
+  // and calendar events are Danish too (CURB_DA.text, the edits below); a paid card's zone line in the Kommune's words (words_da.zones)
+  const danish = !french && !spanish && !swedish && !italian && (c.languages || []).includes('da') && c.words_da;
+  const daw = c.words_da || {};
+  const daWords = danish ? [[words.rule, daw.rule], [' Tap where you parked for the rules.', ' Tryk, hvor du parkerede, for at se reglerne.'],
+    [`You're on ${c.name}'s map.`, `Du er på kortet over ${daw.name || c.name}.`], [`You're on ${c.name}'s map,`, `Du er på kortet over ${daw.name || c.name},`],
+    [`${c.name} neighborhoods`, `Bydele i ${daw.name || c.name}`],
+    ...(pub ? [[' Built on the City\'s open data.', ' Bygget på kommunens åbne data.']] : []),
+    [words.afterpass, daw.afterpass], [words.dataNotes, daw.dataNotes], [words.alerts, daw.alerts], [credit0, (daw.credit || '').replace(/\.$/, '')],
+    [c.credit, daw.credit], [c.paidNote, daw.paidNote], [c.paidAfterpass, daw.paidAfterpass],
+    [words.source && `Built on ${words.source}.`, daw.source && `Bygget på ${daw.source}.`], [words.source && cap1(words.source), daw.source && cap1(daw.source)], [words.source, daw.source],
+    [c.fineNote, daw.fineNote], ...Object.entries(daw.zones || {}),
+    // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): København
+    [c.name, daw.name]]
+    .filter(([en, x]) => en && x) : [];
   // A rule whose season starts or ends inside a month (segments.json's 9th element, Stockholm's "11-01/05-15"): its days ride
   // in the sheet's season words and in a saved alert's rules (lib/city.js, api/_spot.js)
   const seasonDays = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => typeof r[8] === 'string')));
@@ -204,10 +220,10 @@ function cityPage(id) {
       return { name: n, bbox: [at(lo, 0.02), at(la, 0.02), at(lo, 0.98), at(la, 0.98)].map((v) => v.toFixed(4)).join(',') };
     });
   }
-  // An example address for the search hint: a numbered block of the street with the most blocks. Spain and Italy write the
-  // number after the street ("Carrer de Mallorca, 401", "Via Guelfa, 20"): a city there takes both orders in its search, and
-  // street words left out (lib/city.js looseKey) when the street as typed finds nothing.
-  const numberLast = c.region === 'Spain' || c.region === 'Italy';
+  // An example address for the search hint: a numbered block of the street with the most blocks. Spain, Italy and Denmark write
+  // the number after the street ("Carrer de Mallorca, 401", "Via Guelfa, 20", "Istedgade 20"): a city there takes both orders in its
+  // search, and street words left out (lib/city.js looseKey) when the street as typed finds nothing.
+  const numberLast = c.region === 'Spain' || c.region === 'Italy' || c.region === 'Denmark';
   const count = data.b.reduce((m, b) => (b.n ? m.set(b.s, (m.get(b.s) || 0) + 1) : m), new Map());
   const top = [...count.entries()].sort((a, b) => b[1] - a[1])[0];
   const ex = top ? data.b.find((b) => b.s === top[0] && b.n) : null;
@@ -354,12 +370,13 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       + (dutch ? `\n<script src="/lib/i18n-nl.js?v=${NL_V}"></script>\n<script>window.CURB_NL&&${threeLangs ? "CURB_LANG==='nl'&&" : ''}CURB_NL.startI18n(${JSON.stringify(nlWords).replace(/</g, '\\u003c')},${nlOpts});</script>` : '')
       + (italian ? `\n<script src="/lib/i18n-it.js?v=${IT_V}"></script>\n<script>window.CURB_IT&&CURB_IT.startI18n(${JSON.stringify(itWords).replace(/</g, '\\u003c')});</script>` : '')
       + (portuguese ? `\n<script src="/lib/i18n-pt.js?v=${PT_V}"></script>\n<script>window.CURB_PT&&CURB_PT.startI18n(${JSON.stringify(ptWords).replace(/</g, '\\u003c')},${ptOpts});</script>` : '')
+      + (danish ? `\n<script src="/lib/i18n-da.js?v=${DA_V}"></script>\n<script>window.CURB_DA&&CURB_DA.startI18n(${JSON.stringify(daWords).replace(/</g, '\\u003c')});</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
     ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (threeLangs ? langItems
-      : french || spanish || swedish || dutch || italian || portuguese ? langItem('imLang', '', french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>'
+      : french || spanish || swedish || dutch || italian || portuguese || danish ? langItem('imLang', '', french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>'
         : italian ? '<b>Italiano</b><small>Vedi la mappa in italiano</small>' : dutch ? '<b>Nederlands</b><small>Bekijk de kaart in het Nederlands</small>'
-        : portuguese ? '<b>Português</b><small>Ver o mapa em português</small>' : '<b>Español</b><small>Ver el mapa en español</small>') : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
+        : danish ? '<b>Dansk</b><small>Se kortet på dansk</small>' : portuguese ? '<b>Português</b><small>Ver o mapa em português</small>' : '<b>Español</b><small>Ver el mapa en español</small>') : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
     ['retry it like the time core', "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');}",
       "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');\nif(window.nextSweep&&!window.CITY_CONFIGS)again('script[src^=\"/lib/city-configs.js\"]');\nif(window.nextSweep&&!window.PLACE)again('script[src^=\"/lib/city.js\"]');}"],
     ['fail without it', 'if(!window.L||!window.nextSweep){', 'if(!window.L||!window.nextSweep||!window.PLACE){'],
@@ -638,10 +655,19 @@ if(CAN_HOVER){
       "    +'&details='+encodeURIComponent(_frt('Street sweeping starts. Move your car.')+'\\n'+_frt('Block:')+' '+block);"],
     ['France: the words helper', 'function downloadICS(street,block,ns){', "const _frt=t=>window.CURB_FR&&CURB_FR.text?CURB_FR.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
-  // A page shown in a language other than English (French, Spanish, Swedish, Dutch, Italian, Portuguese: the layer sets <html lang>):
-  // the verdict headline gets room above an accented capital ("JUSQU’À", "MÅN", "ATÉ ÀS"), whose mark rose into the kicker over it at
-  // Anton's line height. English pages carry no such rule, so they stay as they were (owner, 2026-12-15).
-  if (french || spanish || swedish || dutch || italian || portuguese) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
+  // A page shown in a language other than English (French, Spanish, Swedish, Dutch, Italian, Portuguese, Danish: the layer sets
+  // <html lang>): the verdict headline gets room above an accented capital ("JUSQU’À", "MÅN", "ATÉ ÀS"), whose mark rose into the
+  // kicker over it at Anton's line height. English pages carry no such rule, so they stay as they were (owner, 2026-12-15).
+  if (french || spanish || swedish || dutch || italian || portuguese || danish) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
+  // a city whose paid sides all charge around the clock (Copenhagen's four zones, every hour of every day): the head says so, "Any
+  // time", not the midnight its day's window ends at ("Until 12AM" reads as free after midnight), and the card's hours "Daily, all
+  // day". A city with any other paid hours (Amsterdam's) keeps its page as it was.
+  const paidSides = data.b.flatMap((b) => b.d.map(([, , rules]) => rules)).filter((rules) => rules.length && rules.every((r) => r[5] & 128));
+  if (paidSides.length && paidSides.every((rules) => [0, 1, 2, 3, 4, 5, 6].every((d) => rules.some((r) => r[0] === d && +r[1] === 0 && +r[2] === 24)))) edits.push(
+    ['paid around the clock: the head', "if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}",
+      "if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Any time';}"],
+    ['paid around the clock: the hours', "  return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);",
+      "  if(out.length===1&&out[0].to===(out[0].from+6)%7&&out[0].w===fmtHour(0)+' to '+fmtHour(24))return [['Daily','all day']];\n  return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);"]);
   // a longest stay of hours and a half on the paid card (Brussels's grey zone, 4 h 30): "4½ hours max", not "270 min max"
   if (Object.values(data.paid || {}).some((p) => p.max > 60 && p.max % 60 === 30)) edits.push(['the longest stay in hours and a half', "(p.max%60?p.max+' min':",
     "(p.max>60&&p.max%60===30?Math.floor(p.max/60)+'½ hours':p.max%60?p.max+' min':"]);
@@ -663,6 +689,20 @@ if(CAN_HOVER){
     ['Italian: the Google calendar words', "    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\\nBlock: '+block);",
       "    +'&details='+encodeURIComponent(_itt('Street sweeping starts. Move your car.')+'\\n'+_itt('Block:')+' '+block);"],
     ['Italian: the words helper', 'function downloadICS(street,block,ns){', "const _itt=t=>window.CURB_IT?CURB_IT.text(t):t;\nfunction downloadICS(street,block,ns){"],
+  );
+  // Danish (lib/i18n-da.js), as Italian: a watch turned on from the Danish page says so (its pushes are Danish, lib/notify-core.js),
+  // and the share sheet and a calendar event are Danish while the page is
+  if (danish) edits.push(
+    // (a watch, its test push, the parking timer and "I moved my car")
+    ['Danish: the page\'s language in what it saves', "['fr','es'].includes(document.documentElement?.lang)", "['fr','es','da'].includes(document.documentElement?.lang)", 4],
+    ['Danish: the share text', 'async function shareOut(text,url,copied,event){\n  try{', 'async function shareOut(text,url,copied,event){\n  if(window.CURB_DA)text=CURB_DA.text(text);\n  try{'],
+    ['Danish: the calendar file', "    'SUMMARY:🧹 Move car: street sweeping ('+street+')','LOCATION:'+street+' · '+block,\n    'DESCRIPTION:Street sweeping starts now. Move your car. Block: '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Move your car in 30 min','END:VALARM',",
+      "    'SUMMARY:'+_dat('🧹 Move car: street sweeping ('+street+')'),'LOCATION:'+street+' · '+block,\n    'DESCRIPTION:'+_dat('Street sweeping starts now. Move your car.')+' '+_dat('Block:')+' '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+_dat('Move your car in 30 min'),'END:VALARM',"],
+    ['Danish: the Google calendar', "    +'&text='+encodeURIComponent('🧹 Move car: street sweeping ('+street+')')",
+      "    +'&text='+encodeURIComponent(_dat('🧹 Move car: street sweeping ('+street+')'))"],
+    ['Danish: the Google calendar words', "    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\\nBlock: '+block);",
+      "    +'&details='+encodeURIComponent(_dat('Street sweeping starts. Move your car.')+'\\n'+_dat('Block:')+' '+block);"],
+    ['Danish: the words helper', 'function downloadICS(street,block,ns){', "const _dat=t=>window.CURB_DA?CURB_DA.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);

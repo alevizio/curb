@@ -47,7 +47,8 @@ export const MAX_BYTES = 300000;    // a page past this splits by street initial
 const PART_BYTES = 200000;          // the street list a split part aims for
 const LISTED = 24;                  // a rule on up to this many dates lists them; a longer list is told by its pattern
 
-export const slugOf = (s) => String(s).normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// (Danish æ and ø spelled out as Danish addresses do, "Østerbro" → "oesterbro": the accents' rule would drop them, "sterbro")
+export const slugOf = (s) => String(s).toLowerCase().replace(/æ/g, 'ae').replace(/ø/g, 'oe').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---- streets: sorted as people look them up ("N Clark St" under C, "rue de la Commune" under C) ------------------------------
 const LEAD = /^(?:(?:N|S|E|W|NE|NW|SE|SW)\s+|(?:rue|avenue|boulevard|place|chemin|terrasse|croissant|mont[ée]e|c[ôo]te|all[ée]e|impasse|square|promenade|carr[ée]|cours|passage|ruelle|rang|voie|route)\s+(?:de la\s+|de l'|du\s+|des\s+|de\s+|d')?)(?=\S)/i;

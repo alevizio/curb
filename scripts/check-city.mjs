@@ -7,7 +7,8 @@
 // A city whose paid sides carry a rate (segments.json `paid`: Barcelona) shows the paid card's rate, hours and zone; a city that
 // offers Spanish reads Spanish, Spain's (tú, "aparcar", "acera") where city.json lists 'es-ES'; a city in Spain finds an address
 // written its way ("Carrer de Mallorca, 401"); a city in France ('fr-FR') reads France's French ("voiture", "9 h–19 h"); a city in
-// Portugal ('pt-PT') reads Portugal's Portuguese ("estacionamento", "9h–19h", "0,85 €/hora").
+// Portugal ('pt-PT') reads Portugal's Portuguese ("estacionamento", "9h–19h", "0,85 €/hora"); a city in Danish (Copenhagen) reads
+// Danish ("6–45 kr. i timen", "Parkér til", "ons. kl. 7").
 // Usage: node scripts/check-city.mjs <id> [site]   (default site http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
@@ -158,7 +159,8 @@ try {
   // no countdown, no alerts
   if (city.kinds) {
     for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i], ['permit', /^Permit holders only Any time$/i],
-      ['paid', /^(Paid parking Until \d|Free until \w+ \d)/i]]) {
+      // (a city whose paid sides charge around the clock, Copenhagen's: "Paid parking Any time", city-page.mjs)
+      ['paid', /^(Paid parking (Until \d|Any time)|Free until \w+ \d)/i]]) {
       const at = await p.evaluate(async (k) => {
         // a side for permit holders at every hour (Gent's residents' streets) is a never row with flag 256 (lib/city.js), and its
         // own kind on the page (city-page.mjs's permit edits)
@@ -218,7 +220,7 @@ try {
     // (a city whose data leaves the longest stay or the zone out, Camden: the card says the rate alone)
     const stay = v && v.want.max > 0 ? ` · ${v.want.max > 60 && v.want.max % 60 === 30 ? Math.floor(v.want.max / 60) + '½ hours' : v.want.max % 60 ? v.want.max + ' min' : v.want.max / 60 + (v.want.max === 60 ? ' hour' : ' hours')} max` : '';
     check(!!v && v.price === `${Array.isArray(v.want.rate) ? v.want.rate.join(' to ') : v.want.rate} an hour${stay}`
-      && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Daily|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b.*, \d/.test(v.hours) && v.zone === (v.want.zone || '')
+      && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Daily|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b.*, (\d|all day$)/.test(v.hours) && v.zone === (v.want.zone || '')
       && !/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) to (Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(v.facts),
       `a paid side with a rate shows the rate, the longest stay, its hours and zone (${v && [v.price, v.hours, v.zone].join(' | ')})`);
   } else if (city.kinds) console.log('no paid side carries a rate: its card keeps its hours as facts');
@@ -475,6 +477,49 @@ try {
       && /Cerca una strada/.test(it.search) && sheets.every((t) => /\[lang=it\]$/.test(t))
       && !/\b(Park until|No sweeping until|every week|Other side|Sweep alerts|Calendar|Sweeps|tonight|tomorrow|then|AM|PM|1st|2nd|3rd|4th|5th)\b|\bin \d+ (days|hr)\b/.test(all),
       `in Italian the page reads Italian (${sheets.map((t) => t.slice(0, 70)).join(' ¦ ')})`);
+    await f.close();
+  }
+
+  // a city that offers Danish (Copenhagen): a paid side's card in kroner ("6–45 kr. i timen", "Alle dage, hele døgnet", the zone and its
+  // residents' licence), a side with no parking hours on the 24 hour clock ("Parkér til" / "ons. kl. 7") whose saved alert carries
+  // the language its pushes are worded in, a never side, dates day first, and the menu in Danish
+  if (langs.includes('da')) {
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('da: ' + e.message));
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'da'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await f.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+    const spots = [];
+    for (const want of ['paid', 'ban', 'never']) {
+      const at = await f.evaluate(async (want) => { for (const bl of await PLACE.load()) for (const [lr, , rules] of bl.d) {
+        const never = rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 1) && (r[5] & 32));
+        const paid = rules.length && rules.every((r) => r[5] & 128) && rules.some((r) => r[7]), ban = !never && rules.some((r) => r[5] & 32);
+        if (want === 'paid' ? paid : want === 'ban' ? ban : never) return { c: String(bl.c), lr, m: PLACE.midpoint(bl.g) }; } return null; }, want);
+      if (!at) continue;
+      await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
+      const v = await f.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.rows.some((r) => r.cnnrightleft === x.lr)); if (!o) return null;
+        openSheet(o.group, o.side.key); const sp = o.side.ns ? alertSpotFor(o.group, o.side, o.side.ns, o.side.row) : null;
+        return { lang: sp ? sp.lang : null }; }, at);
+      await new Promise((r) => setTimeout(r, 500));
+      spots.push({ want, ...v, ...(await f.evaluate(() => ({ text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
+        card: document.querySelector('#sheetBody .pcard')?.innerText.replace(/\s+/g, ' ').trim() || '',
+        verdict: document.querySelector('#sheetBody .verdict')?.innerText.replace(/\s+/g, ' ').trim() || '' }))) });
+    }
+    const da = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' '),
+      bar: document.getElementById('barDate')?.textContent || '' }));
+    const all = spots.map((x) => x.text).join(' ¦ ') + ' ' + da.menu, paid = spots.find((x) => x.want === 'paid'), ban = spots.find((x) => x.want === 'ban');
+    check(da.lang === 'da' && da.item === 'English' && da.search === 'Søg efter en gade…' && spots.length === 3
+      && !/\b(Park until|Paid parking|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar|any time|Schedule|now|until|tomorrow|tonight|today|posted sign|final word|no account|Odd side|Even side)\b/.test(all),
+      `in Danish the page reads Danish (${spots.map((x) => x.text.slice(0, 50)).join(' ¦ ')})`);
+    check(!/\d(:\d{2})? ?(AM|PM)\b|\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(all + ' ' + da.bar) && /\b(man|tirs|ons|tors|fre|lør|søn)\. \d{1,2}\. (jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)/.test(da.bar),
+      `in Danish: dates day first and the 24 hour clock (${da.bar})`);
+    if (paid) check(/^\d+[–\u2060]+\d+\s?kr\. i timen/.test(paid.card.replace(/\u2060/g, '')) && /Alle dage, hele døgnet/.test(paid.card) && /zone/.test(paid.card) && /^BETALINGSPARKERING HELE DØGNET/i.test(paid.verdict),
+      `in Danish: the paid card in kroner, every hour of every day, the zone (${paid.verdict} ¦ ${paid.card.slice(0, 90)})`);
+    if (ban) check(/Parkér til|Parkering forbudt/i.test(ban.verdict) && /\bkl\. \d/i.test(ban.text) && ban.lang === 'da',
+      `in Danish: a side with no parking hours, its alert saved in Danish (${ban.verdict}; lang ${ban.lang})`);
     await f.close();
   }
 
