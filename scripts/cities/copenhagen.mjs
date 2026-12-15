@@ -625,7 +625,8 @@ async function main() {
       return [lr, sd[lr].odd ? 'Odd side' : 'Even side', sd[lr].rules]; });
     if (sameParity) d.forEach((x) => { x[1] = sideLabel(b.coords, x[0], F); });
     const h = majority(lrs.map((lr) => sd[lr].hood));
-    out.push({ c: 'k' + b.id, s: b.street, l: b.ends.filter(Boolean).join(' - '), ...(h ? { h } : {}), ...(o && !sameParity ? { o } : {}),
+    // (the id's numbers joined by dashes: one ending in ".N" is a piece of a block, which the readable pages join: wholeBlocks)
+    out.push({ c: 'k' + b.id.replace(/\./g, '-'), s: b.street, l: b.ends.filter(Boolean).join(' - '), ...(h ? { h } : {}), ...(o && !sameParity ? { o } : {}),
       g: b.coords.map(([lo, la]) => [r6(lo), r6(la)]), d });
   }
   out.sort((x, y) => x.c.localeCompare(y.c, 'en', { numeric: true }));
@@ -639,7 +640,7 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, preview: true, sources: [SOURCES.stretches.page, SOURCES.paid.page, SOURCES.streets.page, PAGES.prices],
       license: `Parking stretches, zones and street centerlines: Københavns Kommune, ${LICENSE}; "${CREDIT}." This file is derived from them.`,
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = "k" + the block\'s first street piece (the Kommune\'s centerline id, its part and piece); paid sides (flag 129: paid every hour, holidays too; the paid card\'s price at rule[7]), no parking hours (32; a Sunday\'s red hours 33, and again on each holiday from `dates.holidays`), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = "k" + the block\'s first street piece (the Kommune\'s centerline id, its part and piece, joined by dashes); paid sides (flag 129: paid every hour, holidays too; the paid card\'s price at rule[7]), no parking hours (32; a Sunday\'s red hours 33, and again on each holiday from `dates.holidays`), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
     dates: { holidays: Object.keys(holidays) },
     paid: prices.paid,
     b: out }));

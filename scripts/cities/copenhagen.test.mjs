@@ -6,6 +6,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { parseRestriction, stretchWeek, mixedShare, MIXED, zonePrices, rulesOf, krEntry, zoneWords, streetSegments, holidaysDK, cityJson, FINE } from './copenhagen.mjs';
 import { ST, FLAG, SLOTS, frame, blocksOf } from './dutch-curbs.mjs';
+import { wholeBlocks } from './public.mjs';
 
 const at = (day, h, m = 0) => day * 96 + h * 4 + m / 15;
 const kinds = (r) => r.clauses.map((c) => c.kind);
@@ -175,6 +176,13 @@ describe('Copenhagen\'s built data', () => {
     expect(paid).toBeGreaterThan(1000);
     for (const e of Object.values(seg.paid)) expect(city.words_da.zones[e.zone], e.zone).toBeTruthy();
     expect(seg.dates.holidays).toEqual(Object.keys(city.holidays));
+  });
+  // a block id ending in ".N" is a piece the readable pages join to the block before it (public.mjs wholeBlocks, Lisbon's cut
+  // blocks): every Copenhagen block is a block of its own, so the readable pages keep them all
+  it.skipIf(!built)('names every block so the readable pages keep it apart', () => {
+    const seg = JSON.parse(fs.readFileSync(new URL('segments.json', dir), 'utf8'));
+    expect(seg.b.filter((b) => !/^k\d+-\d+-\d+$/.test(b.c)).map((b) => b.c)).toEqual([]);
+    expect(wholeBlocks(seg.b)).toHaveLength(seg.b.length);
   });
   // kk.dk's price table for 2027 raises the day rate (red and green DKK 47, blue 27): from 1 January 2027 the data must have been
   // rebuilt (node scripts/cities/copenhagen.mjs --refresh) so the card shows the year's prices

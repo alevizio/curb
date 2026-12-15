@@ -124,16 +124,16 @@ names (`copenhagen-sv/`). A side counts when its sign, or the street with no sig
 
 | # | Side (block) | The map | The street | Imagery | |
 |---|---|---|---|---|---|
-| 1 | Islevhusvej, odd side (k5722683.0.8) | No parking Mon to Fri 7–9 and 15–18 | "Standsning forbudt", 7–9, 15–18 | Apr 2026 | Agrees |
-| 2 | Gerbrandsvej, odd side (k5728105.0.2) | No parking Mon to Fri 8.30–9.30 and 14.30–15.30 | "Standsning forbudt", 8.30–9.30, 14.30–15.30 | Apr 2026 | Agrees |
-| 3 | Broagergade, odd side (k5730021.0.1) | No parking, any time | "P", "Elbiler": bays for electric cars | Sep 2024 | Agrees, for an ordinary car |
-| 4 | Kongens Nytorv, even side (k5722987.0.5) | Paid, red zone, 15 min max | "P 15 min" in the paid zone | Jul 2026 | Agrees |
-| 5 | Kanslergade, odd side (k5725294.0.2) | No parking, any time | "P", "Kun opladning af elkøretøjer 3 timer 8-19", "Betaling i Betalingszone" | Sep 2024 | Agrees, for an ordinary car |
-| 6 | Amagerbrogade, odd side, Funkiavej to Kentiavej (k5739990.0.54) | Free | No sign on the block; "Zone P 3 timer 8-22" at Funkiavej, for the zone north of it | Apr 2026 | Agrees |
-| 7 | Hessensgade, odd side (k5728884.0.1) | No parking Mon to Fri 8–22 | "Standsning forbudt", "6-18 (6-12)", "Af- og pålæsning tilladt 9-12" | Apr 2026 | **Disagreed**: now left out |
-| 8 | Jægersborggade, odd side (k5726566.0.1) | Paid, yellow zone | "P-betaling påkrævet, Gul zone" | Sep 2024 | Agrees |
-| 9 | Gyldenrisvej, odd side (k5725001.0.1) | Free | No sign; a short yellow kerb (no stopping) at a gate, where the Kommune has no stretch | Apr 2026 | Agrees |
-| 10 | Vesterbrogade, even side, Sundevedsgade to Amerikavej (k5739986.0.19) | Paid, blue zone | "P-betaling påkrævet, Blå zone" | May 2026 | Agrees |
+| 1 | Islevhusvej, odd side (k5722683-0-8) | No parking Mon to Fri 7–9 and 15–18 | "Standsning forbudt", 7–9, 15–18 | Apr 2026 | Agrees |
+| 2 | Gerbrandsvej, odd side (k5728105-0-2) | No parking Mon to Fri 8.30–9.30 and 14.30–15.30 | "Standsning forbudt", 8.30–9.30, 14.30–15.30 | Apr 2026 | Agrees |
+| 3 | Broagergade, odd side (k5730021-0-1) | No parking, any time | "P", "Elbiler": bays for electric cars | Sep 2024 | Agrees, for an ordinary car |
+| 4 | Kongens Nytorv, even side (k5722987-0-5) | Paid, red zone, 15 min max | "P 15 min" in the paid zone | Jul 2026 | Agrees |
+| 5 | Kanslergade, odd side (k5725294-0-2) | No parking, any time | "P", "Kun opladning af elkøretøjer 3 timer 8-19", "Betaling i Betalingszone" | Sep 2024 | Agrees, for an ordinary car |
+| 6 | Amagerbrogade, odd side, Funkiavej to Kentiavej (k5739990-0-54) | Free | No sign on the block; "Zone P 3 timer 8-22" at Funkiavej, for the zone north of it | Apr 2026 | Agrees |
+| 7 | Hessensgade, odd side (k5728884-0-1) | No parking Mon to Fri 8–22 | "Standsning forbudt", "6-18 (6-12)", "Af- og pålæsning tilladt 9-12" | Apr 2026 | **Disagreed**: now left out |
+| 8 | Jægersborggade, odd side (k5726566-0-1) | Paid, yellow zone | "P-betaling påkrævet, Gul zone" | Sep 2024 | Agrees |
+| 9 | Gyldenrisvej, odd side (k5725001-0-1) | Free | No sign; a short yellow kerb (no stopping) at a gate, where the Kommune has no stretch | Apr 2026 | Agrees |
+| 10 | Vesterbrogade, even side, Sundevedsgade to Amerikavej (k5739986-0-19) | Paid, blue zone | "P-betaling påkrævet, Blå zone" | May 2026 | Agrees |
 
 Not counted, where the imagery couldn't tell: Bellahøjvej (no imagery at its sign), Lygten, Helsinkigade and Kongshøjgade (no sign
 readable in view), Istedgade (imagery from 2009), Holmbladsgade and Ryesgade (the camera at a crossing and in a car park), Englandsvej
