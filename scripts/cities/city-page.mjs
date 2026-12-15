@@ -19,6 +19,7 @@ import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import '../../lib/city-configs.js';
+import '../../lib/i18n-gb.js';
 import { isPublic, seoWords, jsonLd, fahrenheit } from './public.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -31,6 +32,7 @@ const tpl = (s) => esc(s).replace(/`/g, '&#96;').replace(/\$\{/g, '$&#123;');   
 const ver = (f) => createHash('sha1').update(fs.readFileSync(ROOT + f)).digest('hex').slice(0, 8);
 const CONFIGS_V = ver('lib/city-configs.js'), CITY_V = ver('lib/city.js'), FR_V = ver('lib/i18n-fr.js'), WINTER_V = ver('lib/winter-ui.js');
 const ES_V = fs.existsSync(ROOT + 'lib/i18n-es.js') ? ver('lib/i18n-es.js') : '';
+const GB_V = ver('lib/i18n-gb.js'), SUSP_V = ver('lib/camden-suspensions.js');
 const SNOW_V = ver('lib/snow-ui.js') + ver('lib/snow-core.js').slice(0, 4);
 // The basemap (scripts/cities/basemap-city.mjs): the parchment style, drawn live by MapLibre from the city's one vector file.
 const BASEMAPS = fs.existsSync(ROOT + 'basemap/cities/index.json') ? JSON.parse(fs.readFileSync(ROOT + 'basemap/cities/index.json', 'utf8')) : {};
@@ -68,6 +70,14 @@ function cityPage(id) {
     [words.afterpass, c.words_fr.afterpass], [words.dataNotes, c.words_fr.dataNotes],
     // a winter rule's own words (city.json winter, words_fr.winter): its name, and a per night rule's sentences (lib/winter-ui.js)
     ...winterFr(c)].filter(([en, f]) => en && f) : [];
+  // A British city (city.json languages: ['en-GB'], Camden): lib/i18n-gb.js rewrites the page in British English as it renders
+  // (dates day first, "8.30am", "kerb", "pay and display"), for everyone: no language switch. Its own words are British already.
+  const british = (c.languages || []).includes('en-GB');
+  // A city whose Council publishes its parking bay suspensions (city.json `suspensions`, Camden): its card shows them where
+  // San Francisco's shows its temporary no-parking signs (lib/camden-suspensions.js, read live per street like lib/tow.js).
+  const susp = !!c.suspensions;
+  // A city with permit holders' hours (rule flag 256, Camden): its no parking words are the sign's, "Permit holders only"
+  const permits = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 256)));
   // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js; a city in
   // Spain lists 'es-ES' (Barcelona) and gets Spain's Spanish, the layer's other dialect (tú, "coche", "aparcar").
   const spain = !french && (c.languages || []).includes('es-ES');
@@ -148,7 +158,7 @@ function cityPage(id) {
   const alertsWord = words.tagline ? 'with alerts' : 'with an alert the night your side closes';
   // A city with no parking rules that are not sweeps (flag 32: Toronto's North York night ban): its alerts keep the flag,
   // and the page says "no parking" where it would say swept
-  const bans = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 32))), flagMask = bans ? 61 : 29;
+  const bans = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 32))), flagMask = (bans ? 61 : 29) | (permits ? 256 : 0);
   const zones = !!(c.winter && c.winter.nightly && c.winter.nightly.zones);   // closures by zone (Trois-Rivières)
   // no sweeping at all, only no parking and declared rules (Toronto; not Chicago, whose winter ban sits beside its sweeps)
   const onlyBans = bans && data.b.every((b) => b.d.every(([, , rules]) => rules.every((r) => r[5] & 36)));
@@ -230,6 +240,7 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       + (winter ? `\n<script src="/lib/winter-ui.js?v=${WINTER_V}"></script>` : '')
       + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')});</script>` : '')
       + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')}${spain ? ",'es-ES'" : ''});</script>` : '')
+      + (british ? `\n<script src="/lib/i18n-gb.js?v=${GB_V}"></script>\n<script>window.CURB_GB&&CURB_GB.startI18n([]);</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
     ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french || spanish ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
@@ -302,8 +313,9 @@ const placeSides=rows=>new Set(rows.map(r=>r.cnn+r.cnnrightleft)).size;
     ['no SF ticket, sweeper or route files', /loadEnforcement\(\);[^\n]*\nloadSweeps\(\);[^\n]*\nloadRoutes\(\);[^\n]*\n/, ''],
     ['no SF hill file', /loadGrades\(\);[^\n]*\n/, ''],
     ['no SF hill words', '<script src="/lib/hill.js?v=3"></script>\n', ''],
-    ['no SF tow words', '<script src="/lib/tow.js?v=2"></script>\n', ''],   // the temporary no-parking line: DataSF, SF only
-    ['no SF tow permits', '  loadTow(group.cnn);\n', ''],
+    // the temporary no-parking line: DataSF, SF only; a city with its Council's suspensions (Camden) reads those instead
+    ['no SF tow words', '<script src="/lib/tow.js?v=2"></script>\n', susp ? `<script src="/lib/camden-suspensions.js?v=${SUSP_V}"></script>\n` : ''],
+    ['no SF tow permits', '  loadTow(group.cnn);\n', susp ? '  loadTow(group.cnn);\n' : ''],
     ['no SF ticket history words', '<script src="/lib/tickets.js?v=1"></script>\n', ''],
     ['no SF schedule fixes', '<script src="/lib/sf-fixes.js?v=2"></script>\n', ''],
     ['no SF meter or permit lookups in the sheet', '  loadMeterBlock(active.latlngs, group.cnn);\n  loadRppBlock(active.latlngs, active.mid, group.cnn);\n', ''],
@@ -468,6 +480,25 @@ if(CAN_HOVER){
 
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
+  // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines
+  if (british) edits.push(['British English', '<html lang="en">', '<html lang="en-GB">']);
+  // permit holders' hours (rule flag 256, Camden): a no parking rule for a car without the zone's permit, worded as its sign is
+  // ("Permit holders only") wherever the page says "no parking" for it: the verdict, the facts ("Permit only", the column is narrow), the schedule line, the other
+  // side's badge and line, the hover card. `ban` becomes the rule's words; its other rules keep "No parking".
+  if (permits) edits.push(
+    ['permit: words', 'const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;',
+      "const isPermitRow=r=>!!r&&(Number(r.flags)&256)!==0, banWord=r=>isPermitRow(r)?'Permit holders only':'No parking';\nconst sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;"],
+    ['permit: the verdict', "if(_ban){kicker='No parking';head='Until '+fmtHour(ns.toH);}", "if(_ban){kicker=banWord(active.row);head='Until '+fmtHour(ns.toH);}"],
+    ['permit: the fact', "_facts.push([_ban?'No parking':'Sweeps',", "_facts.push([_ban?(isPermitRow(active.row)?'Permit only':'No parking'):'Sweeps',"],
+    ['permit: the schedule line', "const _banWords=!_ban?'':'no parking'+", "const _banWords=!_ban?'':banWord(_ar).toLowerCase()+"],
+    ['permit: the other side', 'const r=s.row||s.rows[0]; const ban=isBanRow(r);', 'const r=s.row||s.rows[0]; const ban=isBanRow(r)&&banWord(r);'],
+    ['permit: the hover card', '  const ban=isBanRow(r);\n', '  const ban=isBanRow(r)&&banWord(r);\n'],
+    ['permit: "now" words', "const t=(ban?'No parking now':'Sweeping now')+' · until '+fmtHour(ns.toH);",
+      "const t=(ban?(ban===true?'No parking':ban)+' now':'Sweeping now')+' · until '+fmtHour(ns.toH);"],
+    ['permit: the hover head', "(ban?'No parking until '+fmtHour(ns.toH):'Sweeping now')", "(ban?(ban===true?'No parking':ban)+' until '+fmtHour(ns.toH):'Sweeping now')"],
+    ['permit: the hover line', "${ban?'no parking':'sweeps'}", "${ban?(ban===true?'no parking':ban.toLowerCase()):'sweeps'}"],
+    ['permit: the other side\'s badge', "${ban?'NO PARKING':'STREET CLEANING'}", "${ban?(ban===true||!isPermitRow(r)?'NO PARKING':'PERMIT HOLDERS'):'STREET CLEANING'}"],
+  );
   // a declared rule (Toronto's snow routes) or one that switches on a cycle (Duluth's weeks, Syracuse's days): the toast when its
   // alerts turn on says what they do
   if (winter && (c.winter.declared || c.winter.weekly || c.winter.daily || c.winter.semiweekly)) edits.push(['declared: the alerts toast', 'function armedToast(spot){', 'function armedToast(spot){\n  if(window.WINTER){const t=WINTER.armedToast(spot);if(t)return toast(t);}']);
@@ -546,6 +577,9 @@ if(CAN_HOVER){
     if (n !== count) throw new Error(`city-page ${id}: "${what}" matched ${n} times, expected ${count}. index.html changed: update scripts/cities/city-page.mjs.`);
     out = typeof find === 'string' ? out.split(find).join(rep) : out.replace(find, () => rep);
   }
+  // a British city: its head (title, descriptions, share card words) in British English for search engines and shares; the
+  // body is rewritten as it renders (lib/i18n-gb.js)
+  if (british) out = out.replace(/<head>[\s\S]*?<\/head>/, (h) => globalThis.CURB_GB.gbHtml(h, { sections: false }));
   const banner = `<!-- GENERATED by scripts/cities/city-page.mjs from index.html and data/${id}/. Do not edit: change index.html, the edits there or the city's data. -->\n`;
   out = out.replace('<!DOCTYPE html>\n', '<!DOCTYPE html>\n' + banner);
   fs.writeFileSync(`${ROOT}${id}.html`, out);
