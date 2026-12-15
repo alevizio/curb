@@ -576,7 +576,11 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   sweep is, green once its day is over; with no emergency "No snow emergency", every side dashed and its sheet "Closes on Day 2".
   The push (lib/notify-core.js `seqPlan`, key `winter`, no "I moved my car"): one when the City declares (from the switch's `at`,
   for a day), "Snow emergency: move off the even side by 8 AM tomorrow", and one from 8 PM the evening before the side's day ("by
-  8 AM"; Day 1's the same evening), left out when the declaration's came within 2 hours; de-duped in notified.winter. Every other
+  8 AM"; Day 1's the same evening), left out when the declaration's came within 2 hours; de-duped in notified.winter. The switch
+  flips itself, like Edmonton's: winter-switch.yml runs scripts/cities/winter-switch.mjs minneapolis (`minneapolisDecide`) every 30
+  minutes, November to April, on the site-wide notices file every page of minneapolismn.gov loads for its banner
+  (scripts/cities/minneapolis.mjs `snowNotices`, `emergencyAt`: on from Day 1's date, read from the City's staged entries; waiting
+  once they expire or the City says none is in effect), commits, pushes and emails the owner. Every other
   declared and cycle city reads as on main. Checks: lib/city.test.mjs, lib/winter-ui.test.mjs, scripts/check-city.mjs (waiting,
   declared, Day 1 night, Day 2, Day 3, over). See docs/multi-city/minneapolis.md.
   Montréal's snow loading (Info-Neige, owner pick 2026-12-10 "Preview map + alerts"; CC BY 4.0, credit "Ville de Montréal") is a

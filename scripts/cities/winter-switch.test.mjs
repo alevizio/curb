@@ -1,7 +1,8 @@
 // scripts/cities/winter-switch.mjs: Winnipeg's switch following the City's bans by itself (what it writes, commits and emails).
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { decide, commitMessage, switchEmail, when, banLine, edmontonDecide, edmontonCommit, edmontonEmail } from './winter-switch.mjs';
+import { decide, commitMessage, switchEmail, when, banLine, edmontonDecide, edmontonCommit, edmontonEmail, minneapolisDecide, minneapolisCommit, minneapolisEmail } from './winter-switch.mjs';
+import { snowNotices, SEASON as MPLS_SEASON } from './minneapolis.mjs';
 import { statusLine } from './edmonton.mjs';
 import { switchTo } from './winter.mjs';
 
@@ -230,6 +231,47 @@ describe('the Edmonton switch', () => {
   });
 });
 
+const SHIFT = Date.parse('2026-12-15T00:00:00Z') - Date.parse('2020-12-23T00:00:00Z');
+describe('Minneapolis: the snow emergency, from the banner on every page of the City\'s site', () => {
+  const fx = (f) => snowNotices(fs.readFileSync(new URL(`fixtures/winter/${f}`, import.meta.url), 'utf8'));
+  // the City's December 23, 2020 emergency (its notices file as archived that day), moved to December 15, 2026
+  const dec = fx('minneapolis-notices-2020-12-23.json').map((n) => ({ ...n, publish: n.publish + SHIFT, expire: n.expire + SHIFT }));
+  const none = fx('minneapolis-notices-2026-12-14.json');
+  const season = { from: MPLS_SEASON.from, to: MPLS_SEASON.to };
+  const run = (notices, iso, current = { state: 'waiting' }, told = []) => minneapolisDecide({ notices, now: Date.parse(iso), current, season, told });
+  it('turns on from Day 1 when the City declares, and stays on while its notices run', () => {
+    const d = run(dec, '2026-12-15T21:30:00Z');
+    expect(d).toMatchObject({ want: { state: 'on', from: '2026-12-15', reason: 'Minneapolis declared a snow emergency.' }, was: 'waiting', change: true });
+    expect(d.cause.text).toBe('The City has declared a Snow Emergency. Day 1 rules begin at 9 p.m. tonight.');
+    expect(run(dec, '2026-12-16T15:00:00Z', { state: 'on', from: '2026-12-15' }).change).toBe(false);
+    // a new declaration moves Day 1
+    expect(run(dec, '2026-12-16T15:00:00Z', { state: 'on', from: '2026-12-01' })).toMatchObject({ change: true, want: { from: '2026-12-15' } });
+  });
+  it('turns off once the City says none is in effect, or the emergency\'s notices have run out', () => {
+    expect(run(none, '2026-12-14T23:00:00Z', { state: 'on', from: '2026-12-10' })).toMatchObject({ want: { state: 'waiting' }, change: true });
+    expect(run(dec, '2026-12-18T03:00:00Z', { state: 'on', from: '2026-12-15' })).toMatchObject({ want: { state: 'waiting' }, change: true });
+    expect(run(none, '2026-12-14T23:00:00Z').change).toBe(false);
+  });
+  it('decides nothing when the banner can\'t be read; leaves a Day 1 outside the season alone, said once', () => {
+    expect(run([], '2026-12-14T23:00:00Z')).toMatchObject({ want: null, change: false });
+    const early = dec.map((n) => ({ ...n, publish: n.publish - 60 * 864e5, expire: n.expire - 60 * 864e5 }));
+    const d = run(early, '2026-10-16T21:30:00Z');
+    expect(d).toMatchObject({ change: false, season: '2026-10-16', told: ['season:2026-10-16'] });
+    expect(run(early, '2026-10-16T21:30:00Z', { state: 'waiting' }, ['season:2026-10-16']).season).toBe(null);
+  });
+  it('commits and emails in the City\'s words', () => {
+    const d = run(dec, '2026-12-15T21:30:00Z');
+    expect(minneapolisCommit(d).split('\n')[0]).toBe('chore(minneapolis): snow emergency on, Day 1 2026-12-15');
+    const m = minneapolisEmail(d, { commit: 'abc1234' });
+    expect(m.subject).toBe('Minneapolis snow emergency on, Day 1 Tue Dec 15');
+    expect(m.text).toContain('The City has declared a Snow Emergency. Day 1 rules begin at 9 p.m. tonight.');
+    expect(m.text).toContain('pushed it to main (commit abc1234)');
+    expect(m.text).toContain('disable the winter-switch workflow');
+    expect(minneapolisEmail(run(none, '2026-12-14T23:00:00Z'))).toBe(null);
+    expect(minneapolisEmail(run(none, '2026-12-14T23:00:00Z', { state: 'on', from: '2026-12-10' })).subject).toBe('Minneapolis snow emergency over');
+  });
+});
+
 describe('the job', () => {
   const src = fs.readFileSync(new URL('./winter-switch.mjs', import.meta.url), 'utf8');
   const yml = fs.readFileSync(new URL('../../.github/workflows/winter-switch.yml', import.meta.url), 'utf8');
@@ -244,6 +286,7 @@ describe('the job', () => {
     expect(yml).toMatch(/permissions:\s*\n\s*contents: write/);
     expect(yml).toMatch(/node scripts\/cities\/winter-switch\.mjs winnipeg --seen \.winter-switch\/seen-winnipeg\.json \$FLAGS/);
     expect(yml).toMatch(/node scripts\/cities\/winter-switch\.mjs edmonton --seen \.winter-switch\/seen-edmonton\.json \$FLAGS/);
+    expect(yml).toMatch(/node scripts\/cities\/winter-switch\.mjs minneapolis --seen \.winter-switch\/seen-minneapolis\.json \$FLAGS/);
     expect(yml).toMatch(/dry_run:/);
   });
 });

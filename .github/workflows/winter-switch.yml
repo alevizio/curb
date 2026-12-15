@@ -1,5 +1,5 @@
 name: winter-switch
-run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run && 'winnipeg and edmonton dry run' || 'winnipeg and edmonton manual switch') || 'winnipeg and edmonton switch' }}
+run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run && 'winnipeg, edmonton and minneapolis dry run' || 'winnipeg, edmonton and minneapolis manual switch') || 'winnipeg, edmonton and minneapolis switch' }}
 
 # Winnipeg's winter route parking ban follows CURB's switch (data/winnipeg/winter.json), and the City publishes every ban as
 # dated data (Snow Parking Bans, data.winnipeg.ca mfzv-893p, refreshed daily). So this job flips the switch itself
@@ -13,6 +13,9 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && (inputs.dry_run && 'wi
 # Edmonton's Phase 1 parking ban (data/edmonton/winter.json) follows the City the same way (owner, 2026-12-08: "Flip it
 # automatically"): the status line on its seasonal parking ban page and its Media Releases open data (r9z6-7mh8) turn it on,
 # from the day a ban takes effect, and off when the page says no ban; a Phase 2 (residential) ban is only emailed.
+# Minneapolis's snow emergency (data/minneapolis/winter.json; owner pick 2026-12-15, the Day counter) follows the banner the City puts
+# at the top of every page of minneapolismn.gov, its site-wide notices file: on from Day 1's date while the emergency's entries run
+# (declared, Day 1 from 9 PM, Day 2, Day 3), waiting once they run out or say no snow emergency is in effect.
 on:
   schedule:
     - cron: '12,42 * * 11,12,1,2,3,4 *'
@@ -67,6 +70,18 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           node scripts/cities/winter-switch.mjs edmonton --seen .winter-switch/seen-edmonton.json $FLAGS
+      # its own step too: a failed run elsewhere must not stop Minneapolis's
+      - name: Follow Minneapolis's snow emergencies
+        if: ${{ !cancelled() }}
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          WATCH_TO: ${{ secrets.WEEKLY_TO }}
+          FLAGS: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          node scripts/cities/winter-switch.mjs minneapolis --seen .winter-switch/seen-minneapolis.json $FLAGS
       # a real run keeps what it emailed; a dry run reads that memory but never replaces it
       - uses: actions/cache/save@v6
         if: always() && hashFiles('.winter-switch/*.json') != '' && (github.event_name == 'schedule' || !inputs.dry_run)

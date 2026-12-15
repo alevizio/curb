@@ -21,6 +21,16 @@
 //   node scripts/cities/winter-switch.mjs edmonton --seen .winter-switch/seen-edmonton.json [--dry-run]
 //
 // With --dry-run, --page <file> and --releases <file> read saved copies and --today YYYY-MM-DD decides as of that day.
+//
+// Minneapolis's snow emergency (owner pick 2026-12-15, the Day counter) follows the banner the City puts at the top of every page of
+// minneapolismn.gov when it declares one: the site-wide notices file every page reads (snowNotices, emergencyAt in
+// scripts/cities/minneapolis.mjs), whose "snow-emergency" entries say none is in effect, or schedule the emergency's stages, Day 1
+// from 9 PM to Day 3's 8 PM (minneapolisDecide below): on from Day 1's date while they run, waiting once they have run out or say
+// none is in effect.
+//
+//   node scripts/cities/winter-switch.mjs minneapolis --seen .winter-switch/seen-minneapolis.json [--dry-run]
+//
+// With --dry-run, --notices <file> reads a saved copy and --at <ISO time> decides as of that moment.
 import fs from 'node:fs';
 import { dirname } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -28,6 +38,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildEml, sendEml } from '../weekly/send.mjs';
 import { readBan, localNow, switchFromBans, SODA, INPUTS } from './winnipeg.mjs';
 import { statusLine, banRelease, BAN_PAGE } from './edmonton.mjs';
+import { snowNotices, emergencyAt, NOTICES } from './minneapolis.mjs';
 import { switchTo } from './winter.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -220,6 +231,58 @@ export function edmontonEmail(d, { commit = null, failure = null, dryRun = false
   return { subject, text, html };
 }
 
+// ---- Minneapolis: the snow emergency (owner pick 2026-12-15, the Day counter) ----------------------------------------------------
+export const MINNEAPOLIS_FILE = 'data/minneapolis/winter.json';
+const MINNEAPOLIS_REASON = 'Minneapolis declared a snow emergency.';
+
+/** What Minneapolis's switch should be at `now`. notices: snowNotices() of the City's site-wide notices file; current: winter.json
+ *  as it stands; season: city.json `winter`; told: the keys emailed before. The City's banner wins: while an emergency's entries run,
+ *  on from its Day 1 (a new declaration moves `from`); once they have run out, or the banner says none is in effect, waiting. A file
+ *  that can't be read, or an emergency whose Day 1 can't be told, decides nothing.
+ *  → { want: { state, from?, reason? } | null, was, change, cause: { text, href }, season (a Day 1 outside the season, or null), told } */
+export function minneapolisDecide({ notices, now = Date.now(), current, season, told = [] }) {
+  const was = (current && current.state) || 'waiting', e = emergencyAt(notices || [], now);
+  const want = e.state === 'on' ? { state: 'on', from: e.from, reason: MINNEAPOLIS_REASON } : e.state === 'none' ? { state: 'waiting' } : null;
+  let change = !!want && (want.state !== was || (want.state === 'on' && (current || {}).from !== want.from)), outside = null;
+  if (change && want.from && (want.from < season.from || want.from > season.to)) { outside = want.from; change = false; }
+  return { want, was, change, cause: e.text ? { text: e.text, href: 'https://www.minneapolismn.gov/getting-around/snow/snow-emergencies/snow-updates/' } : null,
+    season: outside && !told.includes('season:' + outside) ? outside : null, told: outside ? ['season:' + outside] : [] };
+}
+/** The commit: "chore(minneapolis): snow emergency on, Day 1 2026-12-15" (or over), then the City's words. */
+export function minneapolisCommit(d) {
+  const head = d.want.state === 'on' ? `chore(minneapolis): snow emergency on, Day 1 ${d.want.from}` : 'chore(minneapolis): snow emergency over';
+  return `${head}\n\n${d.cause ? `The City: "${d.cause.text}"` : 'The City\'s site-wide notice.'}\nFrom the banner on every page of minneapolismn.gov (its site-wide notices file), by .github/workflows/winter-switch.yml.`;
+}
+/** The owner's email for this Minneapolis run, or null: what the switch did (or would do, or could not do), a Day 1 outside the season. */
+export function minneapolisEmail(d, { commit = null, failure = null, dryRun = false, season = {} } = {}) {
+  const parts = [], subjects = [];
+  const { want, was, cause } = d;
+  if (d.change) {
+    const on = want.state === 'on';
+    subjects.push(failure ? `Minneapolis snow emergency: CURB could not push "${want.state}"` : on ? `Minneapolis snow emergency on, Day 1 ${when(want.from + 'T00:00', { time: false })}` : 'Minneapolis snow emergency over');
+    const head = on ? `Minneapolis declared a snow emergency. CURB's map counts its days from Day 1, ${when(want.from + 'T00:00', { time: false })}: snow emergency routes from 9 PM, the even side and parkways on Day 2, the odd side on Day 3.`
+      : 'Minneapolis\'s snow emergency is over, as CURB reads the City\'s banner.';
+    const city = cause ? `The City says:\n${cause.text}\n${cause.href}` : '';
+    const hand = `node scripts/cities/winter.mjs minneapolis ${on ? `on --from ${want.from} --reason "${MINNEAPOLIS_REASON}"` : 'waiting'}`;
+    const did = failure
+      ? `CURB set data/minneapolis/winter.json from "${was}" to "${want.state}" but could not push it (${failure}). Nothing changed on curb.guide. To set it by hand, tell Claude "Minneapolis snow emergency ${on ? 'on' : 'off'}", or run\n${hand}\nthen commit and push data/minneapolis/winter.json.`
+      : dryRun ? `Dry run: CURB would set data/minneapolis/winter.json from "${was}" to "${want.state}", commit and push it to main.`
+        : `CURB set data/minneapolis/winter.json from "${was}" to "${want.state}"${on ? ` (Day 1 ${want.from})` : ''} and pushed it to main (commit ${commit}): curb.guide/minneapolis and the alerts follow the deploy.`;
+    const hold = 'The switch follows the City every 30 minutes, so a change made by hand is undone on the next run. To hold it by hand, disable the winter-switch workflow in GitHub Actions first.';
+    parts.push(head, ...(city ? [city] : []), did, hold);
+  }
+  if (d.season) {
+    subjects.push('Minneapolis\'s snow emergency starts outside CURB\'s season');
+    parts.push(`The City declared a snow emergency with Day 1 on ${d.season}, outside the season CURB's Minneapolis map lists (${season.from} to ${season.to}). CURB left the switch alone. Rebuild Minneapolis with the new season (docs/multi-city/minneapolis.md); the next run then switches it.`);
+  }
+  if (!parts.length) return null;
+  const subject = subjects.length === 1 ? subjects[0] : `${subjects[0]} (and ${subjects.length - 1} more)`;
+  const text = `${parts.join('\n\n')}\n\nCURB winter switch, curb.guide/minneapolis`;
+  const html = parts.map((p) => `<p>${esc(p).replace(/\n/g, '<br>')}</p>`).join('')
+    + '<p style="color:#4A4536">CURB winter switch, <a href="https://curb.guide/minneapolis">curb.guide/minneapolis</a></p>';
+  return { subject, text, html };
+}
+
 const git = (...a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 // git's own reason: its "! [rejected]", "error:", "fatal:" or "CONFLICT" line, not the hints after it
 const gitError = (e) => {
@@ -263,10 +326,10 @@ async function getText(file, url, id) {
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const [id, ...rest] = process.argv.slice(2);
   const opt = (k) => { const i = rest.indexOf(k); return i >= 0 ? rest[i + 1] : undefined; };
-  const dryRun = rest.includes('--dry-run'), saved = id === 'edmonton' ? ['--page', '--releases', '--today'] : ['--bans', '--at'];
-  if (id !== 'winnipeg' && id !== 'edmonton') { console.error('usage: node scripts/cities/winter-switch.mjs winnipeg|edmonton --seen <file> [--dry-run] [--bans <file>] [--at YYYY-MM-DDTHH:MM] (Winnipeg) [--page <file>] [--releases <file>] [--today YYYY-MM-DD] (Edmonton)'); process.exit(2); }
+  const dryRun = rest.includes('--dry-run'), saved = id === 'edmonton' ? ['--page', '--releases', '--today'] : id === 'minneapolis' ? ['--notices', '--at'] : ['--bans', '--at'];
+  if (!['winnipeg', 'edmonton', 'minneapolis'].includes(id)) { console.error('usage: node scripts/cities/winter-switch.mjs winnipeg|edmonton|minneapolis --seen <file> [--dry-run] [--bans <file>] [--at YYYY-MM-DDTHH:MM] (Winnipeg) [--page <file>] [--releases <file>] [--today YYYY-MM-DD] (Edmonton) [--notices <file>] [--at <ISO time>] (Minneapolis)'); process.exit(2); }
   if (saved.some(opt) && !dryRun) { console.error(`${saved.join(', ')} work only with --dry-run`); process.exit(2); }
-  const file = id === 'edmonton' ? EDMONTON_FILE : FILE;
+  const file = id === 'edmonton' ? EDMONTON_FILE : id === 'minneapolis' ? MINNEAPOLIS_FILE : FILE;
   const city = readJSON(`${ROOT}data/${id}/city.json`, {}), current = readJSON(ROOT + file, { state: 'waiting' });
   const seenFile = opt('--seen');
   const memory = { told: [], fails: 0, ...(seenFile ? readJSON(seenFile, {}) : {}) };
@@ -301,6 +364,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
     console.log(`winnipeg: ${rows.length} bans at ${at}; the switch says "${d.was}", the City's data says "${d.want.state}"${d.want.from ? ` from ${d.want.from}` : ''}`
       + `${d.change ? ': switching' : ': no change'}${d.season ? `; annual ban from ${d.season} is outside the season` : ''}`
       + `${d.dated.length ? `; ${d.dated.length} new dated ban(s)` : ''}${d.unknown.length ? `; ${d.unknown.length} unknown ban type(s)` : ''}`);
+  } else if (id === 'minneapolis') {
+    const now = opt('--at') ? Date.parse(opt('--at')) : Date.now(), W = city.winter;
+    const today = new Intl.DateTimeFormat('en-CA', { timeZone: city.tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(now));
+    // in season only: from a week before its first day to its last (a dry run works any day)
+    if (!dryRun && (!W || today < shiftIso(W.from, -7) || today > W.to)) { console.log(`minneapolis: outside the season (${W && W.from} to ${W && W.to}), nothing to follow`); process.exit(0); }
+    const notices = snowNotices(await getText(opt('--notices'), NOTICES, id));
+    d = minneapolisDecide({ notices, now, current, season: W, told: memory.told });
+    // nothing readable (the site down or the file changed shape) decides nothing; said after 1.5 hours (3 runs), then every 6 hours
+    memory.fails = d.want ? 0 : (memory.fails || 0) + 1;
+    console.log(`minneapolis: ${new Date(now).toISOString()}; ${notices.length} snow emergency notice(s), the City says ${d.want ? `"${d.want.state}"${d.want.from ? ` from ${d.want.from}` : ''}` : `nothing readable (${memory.fails} runs in a row)`}`
+      + `${d.cause ? ` ("${d.cause.text.slice(0, 120)}")` : ''}; the switch says "${d.was}"${d.change ? ': switching' : ': no change'}${d.season ? `; Day 1 ${d.season} is outside the season` : ''}`);
   } else {
     const today = opt('--today') || edmontonToday(), W = city.winter;
     // in season only: from a week before its first day to its last (a dry run works any day)
@@ -318,7 +392,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   let commit = null, failure = null;
   if (d.change) {
     const out = switchTo(d.want.state, { from: d.want.from, reason: d.want.reason, city });
-    const message = id === 'edmonton' ? edmontonCommit(d) : commitMessage(d);
+    const message = id === 'edmonton' ? edmontonCommit(d) : id === 'minneapolis' ? minneapolisCommit(d) : commitMessage(d);
     if (dryRun) console.log(`dry run, not written: ${file} ${JSON.stringify(out)}\ndry run, not committed or pushed:\n${message}`);
     else {
       try {
@@ -328,7 +402,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
       } catch (e) { failure = (e && e.message) || String(e); console.log(`${id}: not pushed (${failure})`); }
     }
   }
-  const msg = (id === 'edmonton' ? edmontonEmail : switchEmail)(d, { commit, failure, dryRun, season: city.winter });
+  const msg = (id === 'edmonton' ? edmontonEmail : id === 'minneapolis' ? minneapolisEmail : switchEmail)(d, { commit, failure, dryRun, season: city.winter });
   if (msg && dryRun) console.log(`dry run, not sent:\n${msg.subject}\n\n${msg.text}`);
   else if (msg) {
     const rcpts = String(process.env.WATCH_TO || '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -340,5 +414,5 @@ if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   memory.told = [...new Set([...d.told, ...memory.told])].slice(0, KEEP);
   remember();
   if (failure) process.exit(1);
-  if (id === 'edmonton' && memory.fails % 12 === 3) process.exit(1);
+  if ((id === 'edmonton' || id === 'minneapolis') && memory.fails % 12 === 3) process.exit(1);
 }
