@@ -1,6 +1,7 @@
 // Tests for the Den Haag build (scripts/cities/den-haag.mjs): the City's words for hours, a spot's week from its records (one per
 // regime), and what each type means for a car without a permit. Rows are real ones from the City's Parkeerplekken,
 // Parkeertariefgebieden and Parkeervergunninggebieden (data.overheid.nl, CC0, 15 December 2026).
+import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { parseDutchHours, spotWeek, recordWindow, USE, paidAreas } from './den-haag.mjs';
 import { ST, SLOTS } from './dutch-curbs.mjs';
@@ -82,5 +83,20 @@ describe('a paid area\'s price for the paid card', () => {
   it('has no one price an hour for a rising fare, though its hours are paid', () => {
     expect(t01.week[at(1, 10)]).toBe(1);
     expect(t01.price[at(1, 10)]).toBe(0);
+  });
+});
+
+describe('Scheveningen\'s summer hours', () => {
+  // The build reads the paid hours in force on its day, so data built in winter carries Scheveningen's winter hours (mostly 13 to
+  // 24); from 1 April to 30 September they are 10 to 24 ("1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur", in the City's own
+  // words for each area). From 1 March 2027 this fails until data/den-haag/segments.json carries them: a paid rule of a
+  // Scheveningen area whose months include April (docs/multi-city/den-haag.md says how), so the rebuild can't be forgotten.
+  it('are in the data from 1 March 2027', () => {
+    const d = JSON.parse(fs.readFileSync(new URL('../../data/den-haag/segments.json', import.meta.url), 'utf8'));
+    const keys = new Set(Object.entries(d.paid || {}).filter(([, e]) => /^Scheveningen\b/.test(e.zone || '')).map(([k]) => k));
+    expect(keys.size, 'the paid table names Scheveningen\'s areas').toBeGreaterThan(0);
+    const april = d.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => keys.has(r[7]) && r[4] & (1 << 3))));
+    const due = Date.now() >= Date.parse('2027-03-01T00:00:00+01:00');
+    expect(!due || april, 'rebuild Den Haag with Scheveningen\'s summer hours (1 April to 30 September) before they start').toBe(true);
   });
 });

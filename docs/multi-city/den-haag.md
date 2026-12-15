@@ -35,7 +35,8 @@ Sources: the Aanwijzingsbesluit betaald parkeren 2026 (gmb-2025-575489: every st
 2. **Permit areas**: the decree designates the same street sections for paid parking and for permit holders; at hours a permit is
    needed and no paying is possible, a car without a permit can't park.
 3. **Scheveningen-Duindorp's summer hours** (1 April to 30 September, mostly "ma-zo 10-24h") differ from its winter hours (mostly "ma-zo
-   13-24h"); the build reads the hours in force on its day, so this preview shows the winter hours.
+   13-24h"); the build reads the hours in force on its day, so this preview shows the winter hours. A test fails from 1 March 2027
+   until the data carries the summer hours (open question 2 below).
 4. **Fines**: a loading spot, a no parking or no stopping spot, a reserved spot €130 plus €9 costs, a disabled spot €400; not paying, a
    naheffingsaanslag of €82 plus the hour's rate. **Towing**: "Staat een voertuig fout geparkeerd? Dan kan de gemeente het voertuig
    wegslepen", €306 the first 24 hours.
@@ -97,7 +98,10 @@ auto daarvoor weg."
 
 For the owner:
 1. **The 1,615 sides left out** where a permit is needed by day and paying is possible only in the evening: worth a way to draw them?
-2. **Scheveningen's summer hours** from 1 April: a season on the paid rules (months), or a rebuild each season?
+2. **Scheveningen's summer hours** from 1 April: the City's own words for each Scheveningen area already carry them ("(1-4 t/m 30-9
+   dagelijks van 10.00 tot 24.00 uur)"). A test in `scripts/cities/den-haag.test.mjs` ("Scheveningen's summer hours") fails from 1 March
+   2027 until `segments.json` carries them: read those words into paid rules with months April to September beside the winter hours'
+   October to March (rule[4]), then rebuild. Until then the map shows the winter hours all year.
 
 For the City (datashop@denhaag.nl):
 1. The fields of Parkeerplekken (is "Parkeergelegenheid" 00:00 to 24:00 on every day an ordinary spot?) and how often it is refreshed.
