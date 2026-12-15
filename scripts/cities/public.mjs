@@ -35,6 +35,10 @@ export const PUBLIC = [
   // data is free for public use (credit Open Data Buffalo): the winter night ban on bus routes (Ch. 479, Sec. 15.45) from the
   // City's NFTA Route Winter Parking Restrictions layer and 2026-27 list, its parking summonses (public domain) and TIGER/Line
   'buffalo',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it", with the daily view the owner picked that
+  // day; Open Data Syracuse said that day its parking violations data may be used with credit: odd/even parking (Sec.
+  // 15-318(a)(2)) on the blocks its tickets place, on TIGER/Line (public domain) and OpenStreetMap (ODbL, credited)
+  'syracuse',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

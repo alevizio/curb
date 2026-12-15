@@ -1,0 +1,117 @@
+{
+ "id": "syracuse",
+ "name": "Syracuse",
+ "region": "New York",
+ "tz": "America/New_York",
+ "center": [
+  43.04,
+  -76.129
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   42.9871,
+   -76.1998
+  ],
+  [
+   43.0839,
+   -76.0863
+  ]
+ ],
+ "holidays": {},
+ "holidaysSource": "https://library.municode.com/ny/syracuse/codes/code_of_ordinances?nodeId=PTMMI_CH15TRCO_ARTXVISTPAPRSPPL",
+ "holidayRule": "all",
+ "fine": "$40 to $75",
+ "tow": "sometimes",
+ "fineSource": "https://library.municode.com/ny/syracuse/codes/code_of_ordinances?nodeId=PTMMI_CH15TRCO_TRSC_SCHEDULE_VPATIFISC",
+ "agency": "City of Syracuse: Department of Public Works (signs), Syracuse Police Department (tickets), Parking Violations Bureau",
+ "scheduleUrl": "https://www.syr.gov/Departments/PVB/Parking-Rules",
+ "portal": "https://data.syr.gov/datasets/ed3bd67233154117ad894ce4f2430f5c_0/about",
+ "winter": {
+  "from": "2026-12-01",
+  "to": "2027-12-31",
+  "start": 18,
+  "end": 24,
+  "daily": {
+   "at": 18,
+   "alert": 17,
+   "season": "November 1 to April 1"
+  }
+ },
+ "credit": "Blocks from Open Data Syracuse, Parking Violations 2023 to Present (updated daily, read Dec 14, 2026). The City of Syracuse makes no representation, warranty or guarantee relating to the data or analyses derived from these data. Streets from the U.S. Census Bureau (TIGER/Line 2026); some odd and even sides © OpenStreetMap contributors",
+ "creditUrl": "https://data.syr.gov/datasets/ed3bd67233154117ad894ce4f2430f5c_0/about",
+ "og": {
+  "h1": "Know where to<br>park in Syracuse",
+  "sub": "Syracuse odd/even parking, block by block: which side is closed now and until when, with alerts.",
+  "from": "from Syracuse open data",
+  "no": "ODD / EVEN",
+  "what": "PARKING",
+  "days": "SIDES SWITCH AT",
+  "time": "6 <small>P.M.</small>",
+  "tow": "",
+  "plate": "Odd side <em>until 6 pm</em>"
+ },
+ "words": {
+  "what": "odd/even parking",
+  "tagline": "which side is closed now and until when",
+  "rule": "On signed streets a side closes 24 hours at a time, switching at 6 PM: from 6 PM on an odd date to 6 PM the next day, park on the side with odd house numbers; from 6 PM on an even date, on the even side. On the 31st and the 1st, both odd, the odd side stays legal two days.",
+  "afterpass": "Every day, holidays too, on the streets signed for it: a closed side stays closed from 6 PM to 6 PM the next day. A $40 ticket, $75 from November to March, and a tow is possible. The posted sign wins: its dates (some say November 1 to April 1) and its side.",
+  "dataNotes": "The City keeps no list of the signed streets, so these are the blocks where its police wrote odd/even tickets that stood, on two days or more since 2023 and once since December 2024 (Open Data Syracuse). The rule is City Code Sec. 15-318(a)(2); streets and house numbers are the Census Bureau's TIGER/Line. Blocks whose tickets are all November to March show the rule only then.",
+  "alerts": "Alerts and calendar reminders run on Syracuse time: one alert at 5 PM the day your side closes at 6 PM."
+ },
+ "sources": [
+  {
+   "name": "Parking Violations 2023 to Present (Open Data Syracuse, City of Syracuse Parking Violations Bureau): the odd/even tickets (\"ODD/EVEN PARKING APR-OCT\" and \"NOV-MAR\", CO15-318 (A)2), their dates, blocks and statuses",
+   "url": "https://data.syr.gov/datasets/ed3bd67233154117ad894ce4f2430f5c_0/about",
+   "api": "https://services6.arcgis.com/bdPqSfflsdgFRVVM/arcgis/rest/services/Parking_Violations_2023_Present/FeatureServer/0",
+   "license": "Open Data Syracuse terms of use (https://data.syr.gov/pages/termsofuse): reuse with the City as the source and the dates; the City's written yes, 2026-12-14 (\"using the parking violations data with attribution is okay\"); credit Open Data Syracuse. The City of Syracuse makes no representation, warranty or guarantee relating to the data or analyses derived from these data.",
+   "fetched": "2026-12-14",
+   "published": "updated daily"
+  },
+  {
+   "name": "TIGER/Line Shapefiles 2026, Onondaga County: edges and address range features (U.S. Census Bureau)",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "api": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_36067_edges.zip",
+   "license": "Not copyrighted; free to use with credit to the U.S. Census Bureau (the files' use constraints)",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "TIGER/Line Shapefiles 2026, New York places: Syracuse's city limits (U.S. Census Bureau)",
+   "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+   "api": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_36_place.zip",
+   "license": "Not copyrighted; free to use with credit to the U.S. Census Bureau",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "OpenStreetMap address points (Overpass API), used to settle odd and even sides",
+   "url": "https://www.openstreetmap.org/copyright",
+   "api": "https://overpass-api.de/api/interpreter",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "City Code Sec. 15-318, All night parking prohibited: (a)(2), 24 hour periods starting at 6 PM on signed streets (Municode)",
+   "url": "https://library.municode.com/ny/syracuse/codes/code_of_ordinances?nodeId=PTMMI_CH15TRCO_ARTXVISTPAPRSPPL",
+   "license": "facts",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "City Code Ch. 15, Schedule V, Parking Ticket Fine Schedule: Odd/Even Parking $25 April to October, $60 November to March (Municode)",
+   "url": "https://library.municode.com/ny/syracuse/codes/code_of_ordinances?nodeId=PTMMI_CH15TRCO_TRSC_SCHEDULE_VPATIFISC",
+   "license": "facts",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Parking Rules, City of Syracuse Parking Violations Bureau (\"from 6 p.m. on an odd day to 6 p.m. on an even day\"; \"fool's days\")",
+   "url": "https://www.syr.gov/Departments/PVB/Parking-Rules",
+   "license": "facts",
+   "fetched": "2026-12-14"
+  },
+  {
+   "name": "Downtown Syracuse Overnight Parking Restrictions in Effect, City of Syracuse, 2025-10-31 (fines $40 and $75; the downtown blocks)",
+   "url": "https://www.syr.gov/News/Traffic-Infrastructure-News/Traffic-Infrastructure-2025/2025-10-31Infrastructure-News-350-PM",
+   "license": "facts",
+   "fetched": "2026-12-14"
+  }
+ ]
+}

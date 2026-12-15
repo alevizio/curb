@@ -474,7 +474,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   while the side stays closed or while the switch (data/duluth/winter.json, on) is off. English only. A city that joins the mode is
   reviewed first and listed in lib/notify-core.test.mjs `WEEKLY`. Checks: lib/city.test.mjs, lib/winter-ui.test.mjs,
   lib/notify-core.test.mjs, scripts/check-city.mjs (a Wednesday and the Sunday changeover). See docs/multi-city/duluth.md.
-  Syracuse (owner pick 2026-12-14, "the daily view") is the weekly mode's daily kind, all year: on signed streets a side closes
+  Syracuse (public 2026-12-14, owner pick "the daily view") is the weekly mode's daily kind, all year: on signed streets a side closes
   24 hours at a time from 6 PM (City Code Sec. 15-318(a)(2)): from 6 PM on an odd date to 6 PM the next day park on the odd side, from
   6 PM on an even date on the even side; the 31st and the 1st, both odd, keep the even side closed 48 hours. city.json `winter.daily` =
   { at: 18, alert: 17, season: 'November 1 to April 1' } (the switch, the alert's hour, a sign's dates in words) beside winter.from/to.

@@ -795,6 +795,22 @@
       "destination": "/buffalo/n/:slug.html"
     },
     {
+      "source": "/syracuse",
+      "destination": "/syracuse.html"
+    },
+    {
+      "source": "/syracuse/about",
+      "destination": "/syracuse/about.html"
+    },
+    {
+      "source": "/syracuse/n",
+      "destination": "/syracuse/n/index.html"
+    },
+    {
+      "source": "/syracuse/n/:slug",
+      "destination": "/syracuse/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

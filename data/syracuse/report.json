@@ -1,0 +1,582 @@
+{
+ "generated": "2026-12-15T02:23:59.280Z",
+ "rule": "Sec. 15-318(a)(2): on signed streets, 24 hour periods from 6 PM; the even side is closed from 6 PM on an odd date to 6 PM the next day, the odd side from 6 PM on an even date",
+ "dates": {
+  "from": "2026-12-01",
+  "to": "2027-12-31",
+  "odd": 202,
+  "even": 194,
+  "winterOdd": 95,
+  "winterEven": 89
+ },
+ "input": {
+  "tigerEdges": 34679,
+  "tigerRoadEdges": 29325,
+  "tigerAddressRanges": 22150,
+  "oddEvenTickets": 72396,
+  "ticketsFetched": "2026-12-15T01:16:50.273Z",
+  "osmAddressPoints": 76357
+ },
+ "streets": {
+  "roadEdgesInTheCity": 6828,
+  "byClass": {
+   "S1400": 5604,
+   "S1100": 247,
+   "S1200": 581,
+   "S1630": 317,
+   "S1740": 20,
+   "S1640": 33,
+   "S1710": 7,
+   "S1780": 19
+  },
+  "leftOut": {
+   "class S1100": 247,
+   "class S1630": 317,
+   "no street name": 77,
+   "shorter than 12 m (a piece of an intersection)": 271,
+   "class S1740": 20,
+   "class S1640": 33,
+   "class S1710": 7,
+   "class S1780": 19
+  },
+  "cityStreets": 5837,
+  "alongTheCityLine": 73
+ },
+ "tickets": {
+  "tickets": 72396,
+  "thrownOut": 3353,
+  "noLocation": 574,
+  "noStreet": 574,
+  "byRange": 66904,
+  "byPoint": 145,
+  "unplaced": 846,
+  "exact": 3784,
+  "byStatus": {
+   "Paid In Full": 48678,
+   "Adjudication Dismissed": 1783,
+   "Collections": 11768,
+   "Void Approved": 1546,
+   "Paid In Collections": 2918,
+   "Adjudication Partial": 360,
+   "Adjudication Sustained": 408,
+   "Adjudication Default Collections": 577,
+   "Promise To Pay": 114,
+   "Appeal Denied": 25,
+   "Promise To Pay - Default": 89,
+   "Improperly Noticed": 1890,
+   "Appeal Approved": 20,
+   "Adjudication Pending": 534,
+   "Hearing Appeal Affirmed": 1,
+   "Void Denial": 4,
+   "Third Notice": 419,
+   "Issued": 566,
+   "Second Notice": 221,
+   "Fourth Notice": 371,
+   "In Bankruptcy": 1,
+   "Adjudicate 30 days Pay or Appeal": 20,
+   "Void Pending": 4,
+   "Sent to Collections": 76,
+   "Written Off": 1,
+   "Hearing Appeal Pending": 1,
+   "ADMINISTRATIVE REVIEW": 1
+  },
+  "placedOnBlocks": 67049,
+  "blocksWithTickets": 2398,
+  "streetsNotFound": {
+   "ONONDAGA ST": 29,
+   "MCBRIDE ST": 28,
+   "DIVISION ST": 22,
+   "GEDDES ST": 21,
+   "BEECH ST": 18,
+   "MARTIN LUTHER KING E": 14,
+   "GENESEE ST": 12,
+   "COMSTOCK": 11,
+   "ALVORD ST": 10,
+   "WALNUT": 10,
+   "COLLINGWOOD AVE": 10,
+   "LOWELL AVE": 10,
+   "EDWARDS AVE": 10,
+   "COLVIN ST": 9,
+   "THORNDON PARK": 9,
+   "UNK": 7,
+   "BLK POND ST": 7,
+   "MONTICELLO DR": 6,
+   "UNKNOWN": 6,
+   "BOYDEN": 6,
+   "WARRINGTON RD": 6,
+   "BERT ST": 5,
+   "BELDEN AVE": 5,
+   "BLK HIER AVE": 5,
+   "LANCASTER": 4,
+   "SUMMER AVE": 4,
+   "WALNUT ST": 4,
+   "EAST DIVISION ST": 4,
+   "GREENFIELD PL": 4,
+   "BLK ACKERMAN AVE": 4,
+   "CALTHROP AVE E": 3,
+   "THOMPKINS ST": 3,
+   "MADISON ST #001": 3,
+   "FOREMAN ST": 3,
+   "HEIR AVE": 3,
+   "CORNING AVE": 3,
+   "MATHERS ST": 3,
+   "LANCAS": 3,
+   "ARINGTON AVE": 3,
+   "MIDLER AVE": 3
+  },
+  "notPlaced": {
+   "N ALVORD ST 400": 43,
+   "W MARCELLUS ST 700": 31,
+   "WALNUT PL 500": 17,
+   "GLEN COVE RD 1200": 16,
+   "GLEN COVE RD 1100": 13,
+   "HOWARD ST 100": 13,
+   "GILBERT ST 200": 12,
+   "HERBST AVE 200": 11,
+   "SCHULER ST 400": 10,
+   "ELLIOTT ST 400": 10,
+   "N ALVORD ST 100": 10,
+   "FAYETTE BLVD 900": 10,
+   "ACKERMAN AVE 100": 10,
+   "WALNUT PL 600": 9,
+   "HIGHLAND AVE 900": 9,
+   "N ALVORD ST 300": 9,
+   "S MCBRIDE ST 400": 9,
+   "HERKIMER ST 600": 8,
+   "W MARCELLUS ST 600": 8,
+   "S MCBRIDE ST 600": 7,
+   "DOUGAL AVE 400": 6,
+   "HIGHLAND AVE 800": 6,
+   "N ALVORD ST 200": 6,
+   "S MCBRIDE ST 800": 6,
+   "PARK AVE 1100": 6,
+   "N COLLINGWOOD AVE 400": 6,
+   "DUNLAP AVE 600": 5,
+   "SCHUYLER ST 100": 5,
+   "TOWNSEND PL 1000": 5,
+   "LILAC ST 300": 5,
+   "N BEECH ST 700": 5,
+   "CULBERT ST 800": 5,
+   "W MARCELLUS ST 400": 5,
+   "E ONONDAGA ST 1100": 4,
+   "E ONONDAGA ST 600": 4,
+   "N ALVORD ST 500": 4,
+   "N EDWARDS AVE 400": 4,
+   "MARSHALL ST 500": 4,
+   "WINTON ST 100": 4,
+   "TOWNSEND PL 600": 4
+  },
+  "note": "tickets dismissed, voided or won on appeal are not counted; a ticket with a hundred (\"200 WALNUT PL\") counts on every block of its street whose TIGER ranges overlap that hundred, one with a house number on the blocks whose ranges hold it, else its approximate point on the nearest block of its street within 40 m"
+ },
+ "rule_check": {
+  "exactAddressTickets": 3784,
+  "onTheClosedSide": 3536,
+  "share": 93.4,
+  "bySwitchHour": {
+   "0:00": 44.2,
+   "12:00": 85.6,
+   "15:00": 90.5,
+   "17:00": 93.1,
+   "18:00": 93.3,
+   "19:00": 91.7,
+   "21:00": 76.3
+  },
+  "note": "tickets typed with a house number (not a hundred): the share whose number has the parity the rule closes at that hour (from 6 PM on an even date to 6 PM the next day, the odd side). bySwitchHour: the same share if the period started at another hour"
+ },
+ "when": {
+  "byHour": [
+   1310,
+   1256,
+   1109,
+   839,
+   688,
+   606,
+   3655,
+   3262,
+   2477,
+   5331,
+   12524,
+   9623,
+   4147,
+   5010,
+   4224,
+   1246,
+   645,
+   485,
+   1036,
+   2396,
+   2230,
+   1910,
+   1544,
+   1490
+  ],
+  "byMonth": [
+   8972,
+   8594,
+   5262,
+   5336,
+   3974,
+   2942,
+   3366,
+   5773,
+   7181,
+   6334,
+   5803,
+   5506
+  ],
+  "byWeekday": [
+   4265,
+   12799,
+   12603,
+   12110,
+   11790,
+   11156,
+   4320
+  ],
+  "note": "tickets that stood, Syracuse time; weekday 0 = Sunday"
+ },
+ "signed": {
+  "rule": "tickets on 2 or more days since 2023-01-01, one or more since 2024-12-01",
+  "thresholds": {
+   "1+ days": 2398,
+   "1+ days, one since 2024-12-01": 1963,
+   "2+ days": 1922,
+   "2+ days, one since 2024-12-01": 1749,
+   "3+ days": 1673,
+   "3+ days, one since 2024-12-01": 1579,
+   "4+ days": 1516,
+   "4+ days, one since 2024-12-01": 1462,
+   "5+ days": 1419,
+   "5+ days, one since 2024-12-01": 1380,
+   "8+ days": 1170,
+   "8+ days, one since 2024-12-01": 1146,
+   "10+ days": 1012,
+   "10+ days, one since 2024-12-01": 1005
+  },
+  "leftOut": {
+   "tickets on fewer than 2 days": 476,
+   "no ticket since 2024-12-01": 173,
+   "downtown, named in the City's overnight releases": 7,
+   "tickets at night in winter only (downtown's overnight program or a night rule)": 5
+  },
+  "note": "blocks are TIGER edges; a block with tickets on one day only, or none since December 2024, is left out"
+ },
+ "season": {
+  "rule": "10 or more tickets, 95% or more of them written November to March: the sign's \"NOVEMBER 1ST TO APRIL 1ST\" (the periods from 6 PM October 31 to the one from 6 PM April 1)",
+  "blocks": 20,
+  "list": [
+   {
+    "block": "46570497",
+    "street": "Parkside Ave",
+    "from": 100,
+    "to": 299,
+    "tickets": 15,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46572057",
+    "street": "Hobart Ave",
+    "from": 100,
+    "to": 199,
+    "tickets": 16,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46572026",
+    "street": "W Matson Ave",
+    "from": 100,
+    "to": 299,
+    "tickets": 12,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46569342",
+    "street": "E Division St",
+    "from": 600,
+    "to": 699,
+    "tickets": 94,
+    "aprilToOctober": 2
+   },
+   {
+    "block": "46571635",
+    "street": "Kirk Ave",
+    "from": 100,
+    "to": 199,
+    "tickets": 13,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46572364",
+    "street": "Dorchester Ave",
+    "from": 200,
+    "to": 299,
+    "tickets": 208,
+    "aprilToOctober": 8
+   },
+   {
+    "block": "46571915",
+    "street": "Amherst Ave",
+    "from": 100,
+    "to": 199,
+    "tickets": 12,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46571889",
+    "street": "Forest Ave",
+    "from": 100,
+    "to": 199,
+    "tickets": 10,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46569833",
+    "street": "Nelson St",
+    "from": 100,
+    "to": 199,
+    "tickets": 47,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46569800",
+    "street": "Sackett St",
+    "from": 300,
+    "to": 399,
+    "tickets": 14,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46571613",
+    "street": "W Kennedy St",
+    "from": 300,
+    "to": 399,
+    "tickets": 23,
+    "aprilToOctober": 1
+   },
+   {
+    "block": "46570173",
+    "street": "Marcellus St",
+    "from": 500,
+    "to": 599,
+    "tickets": 10,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46571575",
+    "street": "Bishop Ave",
+    "from": 100,
+    "to": 199,
+    "tickets": 24,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46571556",
+    "street": "Furman St",
+    "from": 300,
+    "to": 399,
+    "tickets": 10,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46572050",
+    "street": "E Matson Ave",
+    "from": 100,
+    "to": 199,
+    "tickets": 13,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46569866",
+    "street": "Holden St",
+    "from": 100,
+    "to": 199,
+    "tickets": 25,
+    "aprilToOctober": 1
+   },
+   {
+    "block": "46571719",
+    "street": "Wiman Ave",
+    "from": 100,
+    "to": 199,
+    "tickets": 13,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46569689",
+    "street": "Graves St",
+    "from": 200,
+    "to": 299,
+    "tickets": 22,
+    "aprilToOctober": 1
+   },
+   {
+    "block": "46571994",
+    "street": "E Corning Ave",
+    "from": 100,
+    "to": 199,
+    "tickets": 22,
+    "aprilToOctober": 0
+   },
+   {
+    "block": "46604788",
+    "street": "Burnet Ave",
+    "from": 600,
+    "to": 699,
+    "tickets": 12,
+    "aprilToOctober": 0
+   }
+  ],
+  "note": "every other block shows the rule all year, the ordinance's default and the cautious reading"
+ },
+ "downtown": {
+  "blocks": 12,
+  "list": [
+   {
+    "block": "46570883",
+    "street": "E Water St",
+    "from": 200,
+    "to": 299,
+    "tickets": 3,
+    "night": 2,
+    "summer": 1
+   },
+   {
+    "block": "46571061",
+    "street": "Madison St",
+    "from": 100,
+    "to": 199,
+    "tickets": 5,
+    "night": 0,
+    "summer": 3
+   },
+   {
+    "block": "46570880",
+    "street": "Erie Blvd E",
+    "from": 200,
+    "to": 299,
+    "tickets": 10,
+    "night": 10,
+    "summer": 0
+   },
+   {
+    "block": "46573308",
+    "street": "Burnet Ave",
+    "from": 908,
+    "to": 999,
+    "tickets": 9,
+    "night": 9,
+    "summer": 0
+   },
+   {
+    "block": "46604789",
+    "street": "Burnet Ave",
+    "from": 664,
+    "to": 698,
+    "tickets": 9,
+    "night": 8,
+    "summer": 0
+   },
+   {
+    "block": "46571065",
+    "street": "Madison St",
+    "from": 200,
+    "to": 299,
+    "tickets": 10,
+    "night": 0,
+    "summer": 9
+   },
+   {
+    "block": "46570483",
+    "street": "Bellaire Pl",
+    "from": 100,
+    "to": 199,
+    "tickets": 11,
+    "night": 10,
+    "summer": 1
+   },
+   {
+    "block": "46622792",
+    "street": "W Jefferson St",
+    "from": 100,
+    "to": 199,
+    "tickets": 2,
+    "night": 1,
+    "summer": 0
+   },
+   {
+    "block": "46573303",
+    "street": "Burnet Ave",
+    "from": 900,
+    "to": 913,
+    "tickets": 8,
+    "night": 8,
+    "summer": 0
+   },
+   {
+    "block": "46571548",
+    "street": "Blaine St",
+    "from": 100,
+    "to": 299,
+    "tickets": 7,
+    "night": 7,
+    "summer": 0
+   },
+   {
+    "block": "46570910",
+    "street": "Montgomery St",
+    "from": 300,
+    "to": 399,
+    "tickets": 14,
+    "night": 14,
+    "summer": 0
+   },
+   {
+    "block": "46570911",
+    "street": "E Jefferson St",
+    "from": 200,
+    "to": 299,
+    "tickets": 4,
+    "night": 3,
+    "summer": 1
+   }
+  ],
+  "note": "downtown's overnight program (10 PM to 6 AM, November 1 to April 1, its own signs) is not on the map: the blocks the City's releases name, and blocks whose tickets are 80% at night and 90% in winter (5 or more)"
+ },
+ "parity": {
+  "license": "The odd and even sides (segments.json: each block's `o` and its rules' \"odd\" or \"even\" lists; report.json: parity) are partly derived from OpenStreetMap address points, © OpenStreetMap contributors, and that parity data is available under the Open Database License 1.0 (ODbL, https://opendatacommons.org/licenses/odbl/1-0/). Streets, cross streets and house number ranges: U.S. Census Bureau TIGER/Line 2026, not copyrighted. Which blocks are signed: from Open Data Syracuse's parking violations. The City of Syracuse makes no representation, warranty or guarantee relating to the data or analyses derived from these data.",
+  "bySource": {
+   "tiger, houses agree": 1401,
+   "tiger": 336
+  },
+  "decidedByHouses": [],
+  "osm": {
+   "points": 76357,
+   "placed": 41212,
+   "noSuchStreet": 27894,
+   "notBesideABlock": 7251,
+   "notANumber": 0,
+   "blocksWithPoints": 3621
+  },
+  "note": "odd side from TIGER's address ranges; OpenStreetMap houses (two or more, 85% agreeing) settle a block TIGER has no numbers for, and overrule TIGER with three or more"
+ },
+ "sides": {
+  "published": 3469,
+  "leftOut": {
+   "outside the city": 4,
+   "a median (divided street)": 1
+  }
+ },
+ "notOnTheMap": {
+  "unsignedBlocks": "Signed blocks where no odd/even ticket stood twice since 2023 are not on the map; blocks shown may have lost their signs since.",
+  "seasons": "A sign may give dates; only the blocks whose tickets show it are marked November to April.",
+  "downtown": "Downtown's overnight odd/even program and the central traffic district's 12 to 7 AM ban.",
+  "postedRules": "Other posted restrictions (no stopping, no parking, permits, meters) win over this map."
+ },
+ "output": {
+  "blocks": 1737,
+  "blockSides": 3469,
+  "seasonalBlocks": 20,
+  "bytes": 434685,
+  "gzipBytes": 69517
+ }
+}

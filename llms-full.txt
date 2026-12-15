@@ -793,6 +793,28 @@ Sources:
 - MassGIS Roads (NG911 road centerlines) (license: MassGIS (Commonwealth of Massachusetts), public data): https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer
 - MassGIS Master Address Points (license: MassGIS (Commonwealth of Massachusetts), public data): https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer
 
+## Syracuse, New York
+
+Map: https://curb.guide/syracuse. Rules page: https://curb.guide/syracuse/about. JSON: https://curb.guide/data/syracuse/city.json
+
+Odd/even parking. On signed streets a side closes 24 hours at a time, switching at 6 PM: from 6 PM on an odd date to 6 PM the next day, park on the side with odd house numbers; from 6 PM on an even date, on the even side. On the 31st and the 1st, both odd, the odd side stays legal two days.
+
+Every day, holidays too, on the streets signed for it: a closed side stays closed from 6 PM to 6 PM the next day. A $40 ticket, $75 from November to March, and a tow is possible. The posted sign wins: its dates (some say November 1 to April 1) and its side.
+
+Fine: $40 to $75. Tow: sometimes.
+
+The City's own page: https://www.syr.gov/Departments/PVB/Parking-Rules
+
+Sources:
+- Parking Violations 2023 to Present (Open Data Syracuse, City of Syracuse Parking Violations Bureau): the odd/even tickets ("ODD/EVEN PARKING APR-OCT" and "NOV-MAR", CO15-318 (A)2), their dates, blocks and statuses (license: Open Data Syracuse terms of use (https://data.syr.gov/pages/termsofuse): reuse with the City as the source and the dates; the City's written yes, 2026-12-14 ("using the parking violations data with attribution is okay"); credit Open Data Syracuse. The City of Syracuse makes no representation, warranty or guarantee relating to the data or analyses derived from these data.): https://data.syr.gov/datasets/ed3bd67233154117ad894ce4f2430f5c_0/about
+- TIGER/Line Shapefiles 2026, Onondaga County: edges and address range features (U.S. Census Bureau) (license: Not copyrighted; free to use with credit to the U.S. Census Bureau (the files' use constraints)): https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+- TIGER/Line Shapefiles 2026, New York places: Syracuse's city limits (U.S. Census Bureau) (license: Not copyrighted; free to use with credit to the U.S. Census Bureau): https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html
+- OpenStreetMap address points (Overpass API), used to settle odd and even sides (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- City Code Sec. 15-318, All night parking prohibited: (a)(2), 24 hour periods starting at 6 PM on signed streets (Municode) (license: facts): https://library.municode.com/ny/syracuse/codes/code_of_ordinances?nodeId=PTMMI_CH15TRCO_ARTXVISTPAPRSPPL
+- City Code Ch. 15, Schedule V, Parking Ticket Fine Schedule: Odd/Even Parking $25 April to October, $60 November to March (Municode) (license: facts): https://library.municode.com/ny/syracuse/codes/code_of_ordinances?nodeId=PTMMI_CH15TRCO_TRSC_SCHEDULE_VPATIFISC
+- Parking Rules, City of Syracuse Parking Violations Bureau ("from 6 p.m. on an odd day to 6 p.m. on an even day"; "fool's days") (license: facts): https://www.syr.gov/Departments/PVB/Parking-Rules
+- Downtown Syracuse Overnight Parking Restrictions in Effect, City of Syracuse, 2025-10-31 (fines $40 and $75; the downtown blocks) (license: facts): https://www.syr.gov/News/Traffic-Infrastructure-News/Traffic-Infrastructure-2025/2025-10-31Infrastructure-News-350-PM
+
 ## Toronto, Ontario
 
 Map: https://curb.guide/toronto. Rules page: https://curb.guide/toronto/about. JSON: https://curb.guide/data/toronto/city.json
