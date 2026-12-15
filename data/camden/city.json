@@ -126,6 +126,7 @@
  "agency": "Camden Council, Parking Services",
  "scheduleUrl": "https://www.camden.gov.uk/controlled-parking-zones",
  "kinds": true,
+ "currency": "GBP",
  "suspensions": {
   "dataset": "av3b-8trg",
   "page": "https://opendata.camden.gov.uk/d/av3b-8trg",

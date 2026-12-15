@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T08:19:47.966Z",
+ "generated": "2026-12-15T08:20:47.034Z",
  "preview": true,
  "in": {
   "bays": 8861,
@@ -222,10 +222,16 @@
   },
   "permitSides": 1918,
   "heldSides": 14,
-  "segmentsMB": 0.85
+  "segmentsMB": 0.89
  },
  "paidFacts": {
   "sides": 375,
+  "withPrice": 375,
+  "spans": {
+   "£4.05 to £9.50": 156,
+   "£5.10 to £11.93": 126,
+   "£7.00 to £16.38": 93
+  },
   "tariffs": {
    "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)": 156,
    "EV: £5.10 / 1: £6.13 (AQ surcharge: Petrol: £1.53 / Diesel: £3.06) / 2: £7.95 (AQ surcharge: Petrol: £1.98 / Diesel: £3.98)": 126,
@@ -235,27 +241,47 @@
    {
     "c": "o25609613-25609614",
     "side": "R",
-    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
+    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)",
+    "span": [
+     "£4.05",
+     "£9.50"
+    ]
    },
    {
     "c": "o11610361-1670708180",
     "side": "L",
-    "tariff": "EV: £5.10 / 1: £6.13 (AQ surcharge: Petrol: £1.53 / Diesel: £3.06) / 2: £7.95 (AQ surcharge: Petrol: £1.98 / Diesel: £3.98)"
+    "tariff": "EV: £5.10 / 1: £6.13 (AQ surcharge: Petrol: £1.53 / Diesel: £3.06) / 2: £7.95 (AQ surcharge: Petrol: £1.98 / Diesel: £3.98)",
+    "span": [
+     "£5.10",
+     "£11.93"
+    ]
    },
    {
     "c": "o1261487300-1670708259",
     "side": "L",
-    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
+    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)",
+    "span": [
+     "£4.05",
+     "£9.50"
+    ]
    },
    {
     "c": "o26867190-7824436377",
     "side": "R",
-    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
+    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)",
+    "span": [
+     "£4.05",
+     "£9.50"
+    ]
    },
    {
     "c": "o26867190-684494676",
     "side": "R",
-    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
+    "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)",
+    "span": [
+     "£4.05",
+     "£9.50"
+    ]
    }
   ]
  },

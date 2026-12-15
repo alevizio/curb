@@ -210,8 +210,10 @@ try {
       openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
       const p0 = o.side.rows[0].kindRules.find((k) => k.paid).paid;
       return { price: el('.pcard .pprice'), hours: el('.pcard .phours'), zone: el('.pcard .pzone'), facts: el('.facts'), want: p0 }; }, priced);
-    check(!!v && v.price === `${Array.isArray(v.want.rate) ? v.want.rate.join(' to ') : v.want.rate} an hour · ${v.want.max % 60 ? v.want.max + ' min' : v.want.max / 60 + (v.want.max === 60 ? ' hour' : ' hours')} max`
-      && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Daily|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b.*, \d/.test(v.hours) && v.zone === v.want.zone
+    // (a city whose data leaves the longest stay or the zone out, Camden: the card says the rate alone)
+    const stay = v && v.want.max > 0 ? ` · ${v.want.max % 60 ? v.want.max + ' min' : v.want.max / 60 + (v.want.max === 60 ? ' hour' : ' hours')} max` : '';
+    check(!!v && v.price === `${Array.isArray(v.want.rate) ? v.want.rate.join(' to ') : v.want.rate} an hour${stay}`
+      && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Daily|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b.*, \d/.test(v.hours) && v.zone === (v.want.zone || '')
       && !/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) to (Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(v.facts),
       `a paid side with a rate shows the rate, the longest stay, its hours and zone (${v && [v.price, v.hours, v.zone].join(' | ')})`);
   } else if (city.kinds) console.log('no paid side carries a rate: its card keeps its hours as facts');
@@ -349,6 +351,16 @@ try {
       if (city.suspensions) check(/^Bay suspended · now until (tomorrow|\w{3} \d{1,2} \w{3})\b/.test(v.tow) && /Source: Camden Council/.test(v.tow) && /Domestic Removal/.test(v.tow) && /The posted sign wins/.test(v.tow),
         `en-GB: a suspension on the street shows on its card, with its details and source (${v.tow.slice(0, 70)})`);
       check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `en-GB: the weather in Celsius (${weather.length} reads)`);
+      // a paid side's kind in the signs' words ("Pay by phone"; its price is the paid card check's, above)
+      const pq = await g.evaluate(async () => { for (const bl of await PLACE.load()) if (bl.d.some(([, , rules]) => rules.length && rules.every((r) => r[5] & 128))) return { c: String(bl.c), m: PLACE.midpoint(bl.g) }; return null; });
+      if (pq) {
+        await g.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), pq);
+        await g.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c && x.side.kind === 'paid'), { timeout: 30000, polling: 250 }, pq.c).catch(() => {});
+        await g.evaluate((c) => { const o = segCache.find((x) => String(x.group.cnn) === c && x.side.kind === 'paid'); if (o) openSheet(o.group, o.side.key); }, pq.c);
+        await new Promise((r) => setTimeout(r, 400));   // the British layer words the card as it renders
+        const kicker = await g.evaluate(() => document.querySelector('#sheetBody .verdict .kicker')?.textContent || '');
+        check(/^(Pay by phone|Free until)$/.test(kicker), `en-GB: a paid side reads "Pay by phone" (${kicker})`);
+      }
     }
     await g.close();
   }

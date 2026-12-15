@@ -3,7 +3,7 @@
 // a bay goes, the bank holidays. Rows are real ones from Camden's Parking Bays (7hiv-3r9k, 14 December 2026).
 import { describe, it, expect } from 'vitest';
 import { parseHours, bayWeek, sideWeek, rulesOf, buildBlocks, waysOf, placeBay, covered, cover, normName, bankHolidays, cityJson,
-  pointsOf, ST, FLAG, USE, MIN_COVER } from './camden.mjs';
+  pointsOf, tariffSpan, ST, FLAG, USE, MIN_COVER } from './camden.mjs';
 import { SLOTS } from './austin.mjs';
 import '../../lib/sweep-core.js';
 import '../../lib/city-configs.js';
@@ -100,6 +100,19 @@ describe('a side\'s rule, quarter hour by quarter hour', () => {
     expect(rulesOf({ kind: 'never', week: week(ST.NO) })).toHaveLength(7);
     expect(rulesOf({ kind: 'never', week: week(ST.NO) }).every((r) => r[1] === 0 && r[2] === 24 && r[5] === 33)).toBe(true);
     expect(rulesOf({ kind: 'free', week: week(ST.FREE) })).toEqual([]);
+  });
+});
+
+describe('the price an hour, for the shared paid card', () => {
+  it('spans the cheapest band to the dearest with its air quality surcharge, as the Council writes the tariffs', () => {
+    expect(tariffSpan('EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)')).toEqual(['£4.05', '£9.50']);
+    expect(tariffSpan('EV: £5.10 / 1: £6.13 (AQ surcharge: Petrol: £1.53 / Diesel: £3.06) / 2: £7.95 (AQ surcharge: Petrol: £1.98 / Diesel: £3.98)')).toEqual(['£5.10', '£11.93']);
+    expect(tariffSpan('EV: £7.00 / 1: £8.41 (AQ surcharge: Petrol: £2.10 / Diesel: £4.20) / 2: £10.92 (AQ surcharge: Petrol: £2.73 / Diesel: £5.46)')).toEqual(['£7.00', '£16.38']);
+  });
+  it('none for a tariff that isn\'t a car\'s by band', () => {
+    expect(tariffSpan('EV Motorcycle Bay: £0.66 per day / Motorcycle Bay £1.30 per day')).toBe(null);
+    expect(tariffSpan('£13.82 (buses and coaches)')).toBe(null);
+    expect(tariffSpan('N/A')).toBe(null);
   });
 });
 

@@ -135,6 +135,22 @@ export function bayWeek(bay) {
   return { slots, use };
 }
 
+// ---------- the price an hour --------------------------------------------------------------------------
+
+/**
+ * A pay by phone bay's tariff as the Council writes it → the span a car pays an hour, from the cheapest band to the dearest with
+ * its air quality surcharge: "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol:
+ * £1.58 / Diesel: £3.17)" → ['£4.05', '£9.50'] (an electric car £4.05, a band 2 diesel £6.33 + £3.17). null when it isn't a car's
+ * tariff by band (a motorcycle's by the day, a coach's).
+ */
+export function tariffSpan(text) {
+  const bands = [...String(text || '').matchAll(/(?:^|\/)\s*(EV|\d):\s*£(\d+\.\d{2})\s*(?:\(AQ surcharge: Petrol: £(\d+\.\d{2}) \/ Diesel: £(\d+\.\d{2})\))?/g)]
+    .map((m) => ({ base: +m[2], most: +m[2] + Math.max(+(m[3] || 0), +(m[4] || 0)) }));
+  if (bands.length < 2) return null;
+  const pounds = (v) => '£' + v.toFixed(2);
+  return [pounds(Math.min(...bands.map((x) => x.base))), pounds(Math.max(...bands.map((x) => x.most)))];
+}
+
 // ---------- a side's rule ------------------------------------------------------------------------------
 
 export const FLAG = { NOT_SUSPENDED: 1, NO_PARKING: 32, PAID: 128, PERMIT: 256 };
@@ -380,6 +396,7 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [] }) {
     fineNote: 'Camden is a band A borough: parking in a permit bay without a permit is a £160 penalty charge notice (PCN), £80 if paid within 14 days; not paying or overstaying in a pay by phone bay is £110, £55 within 14 days. A car in a suspended bay can be moved or removed to the car pound',
     agency: 'Camden Council, Parking Services', scheduleUrl: PAGES.cpz,
     kinds: true,   // pay by phone, never and free sides, as in Austin (lib/city.js, index.html KIND)
+    currency: 'GBP',   // the JSON-LD's (scripts/cities/city-page.mjs)
     // the page reads the Council's parking bay suspensions live (lib/camden-suspensions.js, the SF tow line's place)
     suspensions: { dataset: SOURCES.suspensions.id, page: SOURCES.suspensions.page, license: 'OGL v3.0' },
     sources: [
@@ -513,7 +530,7 @@ async function main() {
 
   // 3. each side's rule: enough of its kerb in bays, then quarter hour by quarter hour
   const blockById = new Map(blocks.map((b) => [b.id, b]));
-  const kept = new Map(), skipped = [], lens = { paid: 0, never: 0, timed: 0, free: 0 }, mainUse = {}, paidFacts = [];
+  const kept = new Map(), skipped = [], lens = { paid: 0, never: 0, timed: 0, free: 0 }, mainUse = {}, paidFacts = [], rates = {};
   for (const [key, bs] of sides) {
     const [id, lr] = key.split('|'), b = blockById.get(id), c = cover(covered(bs.map((x) => [x.t0, x.t1]), b.len), b.len);
     const r = c < MIN_COVER ? { skip: 'bays cover under 40% of its kerb' } : sideWeek(bs);
@@ -525,9 +542,13 @@ async function main() {
     lens[r.kind] += Math.min(bs.reduce((s, x) => s + x.len, 0), b.len);
     mainUse[r.kind] = mainUse[r.kind] || {}; if (top) mainUse[r.kind][top[0]] = (mainUse[r.kind][top[0]] || 0) + 1;
     // a paid side's tariff, the most common among its paid bays (for the paid card, once it shows prices; never a maximum stay)
+    // a pay by phone side's price an hour (its paid bays' most common tariff, as a span by the car's band), named in segments.json's
+    // `paid` table for the shared paid card; never a maximum stay (owner, 2026-12-15: the data's was wrong on 2 of 6 signs)
     if (r.kind === 'paid') {
       const paid = bs.filter((x) => x.use === 'paid'), most = (f) => Object.entries(tally(paid, f)).sort((p, q) => q[1] - p[1])[0]?.[0];
-      paidFacts.push({ c: id, side: lr, tariff: most((x) => x.tariff) });
+      const tariff = most((x) => x.tariff), span = tariffSpan(tariff);
+      paidFacts.push({ c: id, side: lr, tariff, span });
+      if (span) { const key = span.join('-').replace(/£/g, ''); rates[key] = { rate: span }; for (const rule of rules) rule.push(0, key); }
     }
     if (!kept.has(id)) kept.set(id, { b, sides: {} });
     kept.get(id).sides[lr] = { rules, kind: r.kind, week: r.week };
@@ -593,8 +614,8 @@ async function main() {
     _meta: { generated, preview: true, sources: [SOURCES.bays.page, SOURCES.osm.page],
       // the streets are OpenStreetMap's: this file is a derived database, offered under the ODbL (docs/multi-city/europe.md)
       license: 'Bays: Camden Council, Open Government Licence v3.0. Streets: © OpenStreetMap contributors, ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/); this file is offered under the ODbL.',
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = OpenStreetMap end node ids; pay by phone sides (flag 128), permit holders only (32 | 256) and loading or other no parking hours (32), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
-    b: out2 }));
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = OpenStreetMap end node ids; pay by phone sides (flag 128, rule[7] naming the price an hour in `paid`), permit holders only (32 | 256), loading, doctors\' and trader hours (32), held no parking hours bank holidays don\'t stop (1 | 32), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
+    paid: rates, b: out2 }));
   const fetched = (file) => new Date(fs.statSync(CACHE + file).mtimeMs).toISOString().slice(0, 10);
   const lats = out2.flatMap((x) => x.g.map((q) => q[1])), lngs = out2.flatMap((x) => x.g.map((q) => q[0]));
   const city = cityJson({ bounds: [[Math.min(...lats) - 0.002, Math.min(...lngs) - 0.002], [Math.max(...lats) + 0.002, Math.max(...lngs) + 0.002]].map((q) => q.map((v) => +v.toFixed(4))),
@@ -625,7 +646,8 @@ async function main() {
       segmentsMB: +(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2) },
     // for the shared paid card (hours and price only for Camden), once it is on main: each pay by phone side's tariff as the Council
     // writes it (by the vehicle's emissions: EV, band 1, band 2, plus an air quality surcharge for petrol and diesel)
-    paidFacts: { sides: paidFacts.length, tariffs: tally(paidFacts, (x) => x.tariff), examples: paidFacts.slice(0, 5) },
+    paidFacts: { sides: paidFacts.length, withPrice: paidFacts.filter((x) => x.span).length, spans: tally(paidFacts, (x) => (x.span ? x.span.join(' to ') : 'none')),
+      tariffs: tally(paidFacts, (x) => x.tariff), examples: paidFacts.slice(0, 5) },
     holidays: { kept: Object.keys(city.holidays).length, source: city.holidaysSource, rule: HOLIDAY_NOTE, pcnCheck: holidayCheck(pcnDays, bankHolidays(govuk, [2025, 2026])) },
     ticketCheck: { source: SOURCES.pcns.page, period: pcns.length ? `${pcns[0].contravention_date.slice(0, 10)} to ${pcns[pcns.length - 1].contravention_date.slice(0, 10)}` : '',
       method: 'PCNs with the officer\'s GPS fix: the nearest drawn block within 15 m, at the time written. permit = codes 12, 16, 19 (a permit or shared use bay: restricted if permit, paid or no parking then); paid = 11, 05 (paid then); loading = 25 (no parking then).', ...check },

@@ -166,6 +166,16 @@ signs' words and spaces, the side, the reference, "Source: Camden Council, Parki
 updated 14 Dec." and "The posted sign wins." The street's own spaces only: within 20 m of its line, along it, on a road of its
 name. No suspension or a failed read: no line, never a line that says a street is clear.
 
+## The price on the paid card (15 December 2026)
+
+The shared paid card (index.html paidCard, Barcelona's) shows a pay by phone side's price an hour, from segments.json's `paid`
+table (rule[7]), no maximum stay (decision 1) and no zone line: "£4.05 to £9.50 an hour", then its hours ("Mon to Sat, 9am to
+6pm"), then "Quote the location number on the bay's sign · check the sign for the maximum stay". The span runs from the cheapest
+band to the dearest with its air quality surcharge, as the Council writes each tariff: an electric car £4.05, a band 1 car £4.87
+plus £1.21 (petrol) or £2.43 (diesel), a band 2 car £6.33 plus £1.58 or £3.17, so a band 2 diesel £9.50 (`tariffSpan`). Each side
+takes its paid bays' most common tariff; all 375 pay by phone sides have one: £4.05 to £9.50 (156 sides), £5.10 to £11.93 (126),
+£7.00 to £16.38 (93).
+
 ## What the map can and cannot say
 
 - It can say: this side is permit holders only until 6.30pm, free until Monday 8.30am, pay by phone until 6pm, no parking at any
@@ -177,12 +187,9 @@ name. No suspension or a failed read: no line, never a line that says a street i
 ## Open questions
 
 For the owner:
-1. **The price per hour on the paid card**: the tariff depends on the car, "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol £1.21 /
-   Diesel £2.43) / 2: £6.33 …" (four price bands by zone). Which figure is "the price per hour": a range ("£4.05 to £6.33 an
-   hour") or "from £4.05"? `report.json` paidFacts holds each paid side's tariff.
-2. **Mixed sides**: half the pay by phone PCNs land on sides drawn as permit holders only, where pay bays are a minority. A line
+1. **Mixed sides**: half the pay by phone PCNs land on sides drawn as permit holders only, where pay bays are a minority. A line
    on such a side's card ("Also pay by phone bays here") would need a field in segments.json.
-3. Duluth, Rochester and Syracuse cite OpenStreetMap (ODbL) for odd and even sides and carry no licence mark; Camden's segments are
+2. Duluth, Rochester and Syracuse cite OpenStreetMap (ODbL) for odd and even sides and carry no licence mark; Camden's segments are
    OpenStreetMap's ways and carry one (europe.md's question).
 
 For the Council:
@@ -195,8 +202,7 @@ For the Council:
 
 ## Before launch (not done here)
 
-- The shared paid card on main, then Camden's prices wired in (hours and price only, no stay: decision 1), with question 1 above
-  answered; then the launch commit (owner's resume).
+- Done 15 December: the shared paid card on main (Barcelona, 24fe7c71), Camden's prices wired in (below), the launch commit.
 - The readable pages (`/camden/about`, `/camden/n`) are written at launch by `scripts/cities/city-pages.mjs` and `city-hoods.mjs`;
   their shared shell already runs a British city's pages through `lib/i18n-gb.js` (gbHtml: "Thursday 1 January 2026", "a PCN",
   "neighbourhood", a block a "section" since the pages count streets too) and the about page reads `words.owner` ("the Council's
