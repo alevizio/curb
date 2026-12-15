@@ -201,6 +201,15 @@ describe('/cities', () => {
     expect(page).toContain('<a href="#europe">Europe</a></nav>');
     expect(page).toContain("var box=document.getElementById('eumap'); if(!box)return;");   // its pins merge and label like North America's
   });
+  it('fits Stockholm and the Nordic cities queued after it on Europe\'s picture, clear of its edges (at 57° N Stockholm fell off the top)', () => {
+    const { H: EH, project: ep } = CONTINENTS.europe.map;
+    for (const [name, lng, lat] of [['Stockholm', 18.0686, 59.3293], ['Gothenburg', 11.9746, 57.7089], ['Malmö', 13.0038, 55.605], ['Copenhagen', 12.5683, 55.6761]]) {
+      const [x, y] = ep(lng, lat);
+      expect(continentOf(lng, lat), name).toBe('europe');
+      expect(x / W, name).toBeGreaterThan(0.05); expect(x / W, name).toBeLessThan(0.85);   // its label, to the right of the pin, fits too
+      expect(y / EH, name).toBeGreaterThan(0.05); expect(y / EH, name).toBeLessThan(0.95);
+    }
+  });
   it('has the request form, its honeypot, and says what becomes public', () => {
     expect(hub).toContain('<form class="reqform" id="reqform" action="/api/city-request" method="post" novalidate>');
     expect(hub).toMatch(/name="website" tabindex="-1"/);
