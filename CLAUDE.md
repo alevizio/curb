@@ -485,6 +485,20 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   carries 'fr' or 'nl' and its pushes come in it. Its readable pages are English. parking.brussels's spaces and rule table (CC BY
   4.0) on OpenStreetMap streets (ODbL, segments.json marked), a paid side's rules cut where its price changes; its blue (disc)
   zones left out. See docs/multi-city/brussels.md.
+  Portuguese the same way through lib/i18n-pt.js (city.json `languages: ['pt-PT','en']` + `words_pt`; Lisbon, a local preview since
+  2026-12-15), in dialects: Portugal's (`'pt-PT'`, the base tables) and Brazil's (`'pt-BR'`, its words in the layer's `BR`, a start
+  for São Paulo), city-page.mjs starting the layer with `{dialect, hood}` and configs.mjs writing the config's `dialect`. The third
+  person EMEL and the phones write in ("Toque", "Mude o carro", "o seu carro"; never "tu" nor a spelled out "você"),
+  "estacionamento", "lugar", "troço" for a block, "Só residentes" for a permit side (EMEL's "exclusivo a residentes com dístico da
+  zona"), "coima", "rebocado", the 24 hour clock as the signs write it ("9h–19h", "até à 1h"), dates day first ("ter. 15 dez."),
+  euros after the amount ("0,85 €/hora"), the paid card's "Tarifa verde · zona 007". Same switch and rule as French; its readable
+  pages load the layer (city-pages.mjs `portugueseOf`, a "Em português" / "In English" link, their title and description read
+  too). Pages save `lang: 'pt'` (city-page.mjs's Portuguese edits; `<html lang>` is the dialect); lib/notify-core.js words that
+  watch from COPY_PT by the city's dialect (PT_DIALECTS: a city in another Portuguese dialect fails notify-core-pt.test.mjs until
+  its copy is written), "Já mudei o carro" on the web button. Lisbon: EMEL's paid and residents' lines (CC BY-SA) on OpenStreetMap
+  streets (ODbL, segments.json marked), its four tariffs' August 2026 prices in the shared paid card (a test fails from 1 February
+  2027 until they are read again), the curbs paid by day and residents' at night and the ZAAC left out (Valencia's precedent). See
+  docs/multi-city/lisbon.md.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply

@@ -118,7 +118,8 @@ Keep `segments.json` under about 6 MB. If a city is bigger, say so in the report
   `words_fr` (Montréal), `['es']` or `['es-ES']` and `words_es` (Buenos Aires, Barcelona), `['sv', 'en']` and `words_sv`
   (Stockholm: `rule`, `when`, `afterpass`, `dataNotes`, `alerts`, `holidays`, `source`, `credit`, `fineNote`, and `pages`, the
   readable pages' own phrases such as its sources' names), `['it', 'en']` and `words_it` (Florence: the same keys, and `name`, the
-  city's name in Italian, "Firenze").
+  city's name in Italian, "Firenze"), `['pt-PT', 'en']` (or Brazil's `'pt-BR'`) and `words_pt` (Lisbon: the same keys, `paidNote`,
+  `paidAfterpass`, `name` for its own name, "Lisboa", and `hood`, its word for a neighborhood).
 
 ## report.json
 
