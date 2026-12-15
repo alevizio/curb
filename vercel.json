@@ -1039,6 +1039,18 @@
       "destination": "/copenhagen.html"
     },
     {
+      "source": "/copenhagen/about",
+      "destination": "/copenhagen/about.html"
+    },
+    {
+      "source": "/copenhagen/n",
+      "destination": "/copenhagen/n/index.html"
+    },
+    {
+      "source": "/copenhagen/n/:slug",
+      "destination": "/copenhagen/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

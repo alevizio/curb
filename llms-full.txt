@@ -214,6 +214,29 @@ Sources:
 - Winter Overnight Parking Restrictions (Streets and Sanitation) (license: City of Chicago Data Portal terms of use): https://data.cityofchicago.org/d/mcad-r2g5
 - Boundaries - Community Areas (license: City of Chicago Data Portal terms of use): https://data.cityofchicago.org/d/igwz-8jzy
 
+## Copenhagen, Denmark
+
+Map: https://curb.guide/copenhagen. Rules page: https://curb.guide/copenhagen/about. JSON: https://curb.guide/data/copenhagen/city.json
+
+Parking rules. Copenhagen's four paid zones charge every hour of every day: by day DKK 45 an hour in red and green, DKK 26 in blue and DKK 17 in yellow, then DKK 18 in the evening and DKK 6 at night. A residents' licence parks free in its own zone.
+
+No parking or stopping in the sign's hours, or a bay kept for others: a DKK 510 parking fine, DKK 1,020 in a disabled bay.
+
+Fine: DKK 510. Tow: sometimes.
+
+Københavns Kommune, Parkering holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Maundy Thursday (Thu, Apr 2, 2026); Good Friday (Fri, Apr 3, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Ascension Day (Thu, May 14, 2026); Whit Sunday (Sun, May 24, 2026); Whit Monday (Mon, May 25, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Maundy Thursday (Thu, Mar 25, 2027); Good Friday (Fri, Mar 26, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Ascension Day (Thu, May 6, 2027); Whit Sunday (Sun, May 16, 2027); Whit Monday (Mon, May 17, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027).
+
+The City's own page: https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner
+
+Sources:
+- Parkeringspladser (Københavns Kommune) (license: CC BY 4.0 (Københavns Kommune)): https://www.opendata.dk/city-of-copenhagen/parkeringspladser
+- Betalingszoner: the paid zones and their prices (Københavns Kommune) (license: CC BY 4.0 (Københavns Kommune)): https://www.opendata.dk/city-of-copenhagen/parkeringszoner-information
+- Beboerzoner: the residents' licence zones (Københavns Kommune) (license: CC BY 4.0 (Københavns Kommune)): https://www.opendata.dk/city-of-copenhagen/parkeringszoner-information
+- Prikgader: streets where a residents' licence doesn't park on weekdays 10 to 17 (Københavns Kommune) (license: CC BY 4.0 (Københavns Kommune)): https://www.opendata.dk/city-of-copenhagen/parkeringszoner-information
+- Vejmidter: the Kommune's street centerlines (Københavns Kommune) (license: CC BY 4.0 (Københavns Kommune)): https://www.opendata.dk/city-of-copenhagen/vejmidter
+- Prices, paid hours and holidays: the City's parking pages (kk.dk) (license: City page): https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner
+- Parking fines: borger.dk (license: Official page): https://www.borger.dk/transport-trafik-rejser/biler-og-koerekort/biler/parkering
+
 ## Culver City, California
 
 Map: https://curb.guide/culver-city. Rules page: https://curb.guide/culver-city/about. JSON: https://curb.guide/data/culver-city/city.json

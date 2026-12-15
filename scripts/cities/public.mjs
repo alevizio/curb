@@ -80,6 +80,11 @@ export const PUBLIC = [
   // BY-SA, credited) on OpenStreetMap streets (ODbL, segments.json marked), a side drawn only along its lines where they cover part
   // of it; the curbs paid by day and residents' at night left out, as Valencia's orange zone
   'lisbon',
+  // owner, 2026-12-14: translate before launch (its turn after Lisbon, 2026-12-15): Copenhagen, Denmark's first, in Danish (page,
+  // readable pages and alerts; English a tap away) with the shared paid card, the zone's rates and the residents' licence; the
+  // Kommune's parking stretches by side of the street (CC BY 4.0, "Indeholder data fra data.kk.dk") on its own street centerlines;
+  // the 3 hour zones left out until a time limit kind exists
+  'copenhagen',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

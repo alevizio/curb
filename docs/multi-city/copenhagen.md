@@ -2,7 +2,7 @@
 
 Built 15 December 2026 (`scripts/cities/copenhagen.mjs` → `data/copenhagen/`), following [city-build.md](city-build.md), the bays to
 sides method of the Dutch builds ([amsterdam.md](amsterdam.md), `scripts/cities/dutch-curbs.mjs`) and the European groundwork of
-[europe.md](europe.md). CURB's first city in Danish (`lib/i18n-da.js`), a **local preview** until its launch commit. Every number
+[europe.md](europe.md). CURB's first city in Danish (`lib/i18n-da.js`), **public since 15 December 2026** (`scripts/cities/public.mjs`). Every number
 below is in `data/copenhagen/report.json`. No people's names.
 
 ## Short version
@@ -157,13 +157,18 @@ For the Kommune (bydata@kk.dk, none sent):
 3. Three no stopping stretches in 3 hour zones read "8-22", the zone's own hours (Hessensgade, Moselgade, Nyrnberggade): Hessensgade's
    sign reads "6-18 (6-12)". Are the others' hours the zone's too?
 
-## Launch
+## Launch (15 December 2026)
 
-Not public yet. The launch commit: `copenhagen` into `PUBLIC` in scripts/cities/public.mjs, Denmark drawn on /cities' Europe picture
-(hub-map.mjs `main`, already in its frame), Request a city's names (København, Danmark, DK) and app events from Denmark
-(api/_live-cities.js, api/client-error.js), then the generators in public.mjs's order and `npm run build:llms`; about.html's count
-by hand; og-copenhagen.png from city.json `og`. From 1 January 2027 a test fails until the data is rebuilt for kk.dk's 2027 prices
-(red and green DKK 47 by day, blue 27).
+`copenhagen` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s
+order (configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node
+scripts/cities/og-city.mjs copenhagen` (the share card in Danish: "Ved hvor du må parkere i København", a "BETALINGSPARKERING /
+ALLE DAGE / 0–24" sign) and `npm run build:llms`, with: Denmark on /cities' Europe picture (already one of CURB's countries in
+hub-map.mjs `main`), Request a city's names (København, Kobenhavn, Kopenhagen, Copenhague, Copenaghen, by Denmark or the Capital
+Region, never for Copenhagen, New York: api/_live-cities.js), app events from Denmark (api/client-error.js), the first visit checks'
+fifteenth map in Europe, and the README's and /about's 61 cities. Before it, the rebase onto Lisbon's launch: Lisbon's readable pages
+join a block whose id ends in ".N" to the one before it (public.mjs `wholeBlocks`), so Copenhagen's block ids join their numbers
+with dashes ("k5722683-0-8"). From 1 January 2027 a test fails until the data is rebuilt for kk.dk's 2027 prices (red and green DKK
+47 by day, blue 27).
 
 ## Build
 

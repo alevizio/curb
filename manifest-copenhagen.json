@@ -1,7 +1,7 @@
 {
-  "name": "CURB Copenhagen (preview)",
+  "name": "CURB Copenhagen",
   "short_name": "CURB Copenha",
-  "description": "Copenhagen parking rules, block by block. A preview on the City of Copenhagen's open data.",
+  "description": "Copenhagen parking rules, block by block, from the City of Copenhagen's open data.",
   "start_url": "/copenhagen",
   "scope": "/",
   "display": "standalone",

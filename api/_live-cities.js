@@ -26,7 +26,7 @@ const CODES = {
   Alberta: 'AB', California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Manitoba: 'MB', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
   Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium', France: 'france',
-  Italy: 'italy', Portugal: 'portugal',
+  Italy: 'italy', Portugal: 'portugal', Denmark: 'denmark',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
@@ -38,7 +38,8 @@ const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp'])
   Belgium: new Set(['belgium', 'belgie', 'belgique', 'belgien', 'be', 'bel']),
   France: new Set(['france', 'fr', 'fra', 'frankreich', 'francia']),
   Italy: new Set(['italy', 'italia', 'it', 'ita', 'italien', 'italie']),
-  Portugal: new Set(['portugal', 'pt', 'prt']) };
+  Portugal: new Set(['portugal', 'pt', 'prt']),
+  Denmark: new Set(['denmark', 'danmark', 'dk', 'dnk', 'danemark', 'dinamarca', 'danimarca']) };
 // the province too; London for Camden, and Stockholm's county, "Stockholms län"
 const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'],
   stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
@@ -56,7 +57,10 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   // Tuscany in Italian and English, and its province, by name and code
   florence: ['toscana', 'tuscany', 'firenze', 'fi'],
   // its district and metropolitan area, in Portuguese and English
-  lisbon: ['lisboa', 'lisbon', 'distrito de lisboa', 'lisbon district', 'area metropolitana de lisboa', 'lisbon metropolitan area', 'grande lisboa'] };
+  lisbon: ['lisboa', 'lisbon', 'distrito de lisboa', 'lisbon district', 'area metropolitana de lisboa', 'lisbon metropolitan area', 'grande lisboa'],
+  // the Capital Region in Danish and English, and Greater Copenhagen (the folding keeps the ø: "københavn")
+  copenhagen: ['hovedstaden', 'region hovedstaden', 'capital region', 'capital region of denmark', 'københavn', 'kobenhavn', 'copenhagen',
+    'greater copenhagen', 'storkøbenhavn', 'storkobenhavn'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);
@@ -75,6 +79,8 @@ const ALIASES = {
   strasbourg: ['strassburg', 'straßburg'],   // in German
   florence: ['firenze', 'florenz', 'florencia'],   // in Italian, German and Spanish
   lisbon: ['lisboa', 'lissabon', 'lisbonne', 'lisbona'],   // in Portuguese, German and Dutch, French and Italian
+  // in Danish (and typed without its ø), German and Dutch, French and Spanish, Portuguese, Italian and Swedish
+  copenhagen: ['københavn', 'kobenhavn', 'kopenhagen', 'copenhague', 'copenhaga', 'copenaghen', 'kopenhamn'],
 };
 
 export const LIVE = [

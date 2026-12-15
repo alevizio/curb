@@ -222,6 +222,16 @@ describe('liveCity', () => {
     }
     expect(id('Porto', 'Portugal')).toBeNull();
   });
+  it('Copenhagen is found as København, by Denmark, and never for Copenhagen, New York', () => {
+    for (const [city, region] of [['Copenhagen', ''], ['København', ''], ['Kobenhavn', ''], ['Copenhagen', 'Denmark'], ['Copenhagen, Denmark', ''],
+      ['København', 'Danmark'], ['Copenhagen', 'DK'], ['Kopenhagen', 'Dänemark'], ['Copenhague', 'Dinamarca'], ['Copenhagen', 'Hovedstaden']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('copenhagen') ? 'copenhagen' : null);
+    }
+    for (const [city, region] of [['Copenhagen', 'NY'], ['Copenhagen', 'New York'], ['Copenhagen, NY', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Aarhus', 'Denmark')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');

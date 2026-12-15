@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Copenhagen (København, Denmark) for CURB: a LOCAL PREVIEW, not public (research in docs/multi-city/copenhagen.md), CURB's first
+// Copenhagen (København, Denmark) for CURB, public since 2026-12-15 (research in docs/multi-city/copenhagen.md), CURB's first
 // city in Danish (lib/i18n-da.js).
 //
 // What the Kommune publishes, and what this build reads (data.kk.dk, its WFS wfs-kbhkort.kk.dk; CC BY 4.0 on opendata.dk, with the

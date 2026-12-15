@@ -464,7 +464,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   or even dates ("venerdì dispari": the Fridays with an odd date, Alia's FAQ and lookup) is a rule on listed dates. A city in Italy
   (region "Italy") takes an address the Italian way in its search ("Via Guelfa 20", "Via Guelfa, 20"), as Spain's does. See
   docs/multi-city/florence.md.
-  Danish the same way through lib/i18n-da.js (city.json `languages: ['da','en']` + `words_da`; Copenhagen, a preview since
+  Danish the same way through lib/i18n-da.js (city.json `languages: ['da','en']` + `words_da`; Copenhagen, public since
   2026-12-15): the words of Copenhagen's signs and the Kommune (betalingsparkering, parkering forbudt, standsning forbudt, beboerlicens,
   P-skive, parkeringsafgift / P-afgift, fjernelse, helligdage, "du"), the 24 hour clock as the signs write it ("7–9", "7.30–8.30",
   "kl. 21"), dates day first ("tirs. 15. dec.", "16/12"), kroner after the amount ("510 kr.", "1.020 kr."; city.json writes "DKK 510"),
