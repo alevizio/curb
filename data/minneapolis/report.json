@@ -1,0 +1,795 @@
+{
+ "generated": "2026-12-15",
+ "inputs": {
+  "routes": {
+   "layer": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Routes/FeatureServer/0",
+   "features": 21644,
+   "edited": "2026-12-11T08:32:14.358Z",
+   "fetched": "2026-12-15T04:53:19.112Z"
+  },
+  "centerline": {
+   "layer": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/MPLS_Centerline/FeatureServer/0",
+   "features": 13842,
+   "edited": "2026-11-28T00:02:28.038Z",
+   "fetched": "2026-12-15T04:52:56.143Z"
+  },
+  "neighborhoods": {
+   "layer": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Minneapolis_Neighborhoods/FeatureServer/0",
+   "features": 87,
+   "edited": "2025-04-16T21:23:52.111Z",
+   "fetched": "2026-12-15T04:52:49.128Z"
+  },
+  "pw": {
+   "layer": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/PW_Street_Centerline/FeatureServer/0",
+   "features": 13021,
+   "edited": "2026-11-20T16:06:38.347Z",
+   "fetched": "2026-12-15T04:53:03.193Z"
+  }
+ },
+ "blocks": 12214,
+ "sides": 23969,
+ "sidesByDays": {
+  "1": 8520,
+  "2": 8131,
+  "3": 7294,
+  "2+3": 24
+ },
+ "oneSideOnly": 459,
+ "segmentsWithoutPolygons": 985,
+ "notStreets": {
+  "count": 643,
+  "why": "interstates, HOV lanes, ramps, greenway links, private drives, the transitway and the freeway stretches of Highways 62 and 77 (centerline F_CLASS and names)"
+ },
+ "sidesLeftOut": {
+  "count": 445,
+  "why": "a side whose samples fall in a polygon less than 40% of the time, or in polygons that disagree on their days (under 70% for the top one)",
+  "examples": [
+   {
+    "gbsid": 15030,
+    "street": "JEFFERSON ST NE",
+    "side": "R",
+    "hit": 1,
+    "n": 3,
+    "share": 1
+   },
+   {
+    "gbsid": 25139,
+    "street": "FREMONT AVE N",
+    "side": "L",
+    "hit": 1,
+    "n": 9,
+    "share": 1
+   },
+   {
+    "gbsid": 25139,
+    "street": "FREMONT AVE N",
+    "side": "R",
+    "hit": 1,
+    "n": 9,
+    "share": 1
+   },
+   {
+    "gbsid": 19225,
+    "street": "19TH AVE S",
+    "side": "R",
+    "hit": 24,
+    "n": 25,
+    "share": 0.54
+   },
+   {
+    "gbsid": 20924,
+    "street": "EDGE PL NE",
+    "side": "L",
+    "hit": 40,
+    "n": 40,
+    "share": 0.63
+   },
+   {
+    "gbsid": 20924,
+    "street": "EDGE PL NE",
+    "side": "R",
+    "hit": 40,
+    "n": 40,
+    "share": 0.65
+   },
+   {
+    "gbsid": 16320,
+    "street": "7TH AVE NE",
+    "side": "L",
+    "hit": 3,
+    "n": 10,
+    "share": 1
+   },
+   {
+    "gbsid": 16320,
+    "street": "7TH AVE NE",
+    "side": "R",
+    "hit": 3,
+    "n": 10,
+    "share": 1
+   },
+   {
+    "gbsid": 12768,
+    "street": "62ND ST W",
+    "side": "L",
+    "hit": 39,
+    "n": 40,
+    "share": 0.51
+   },
+   {
+    "gbsid": 20199,
+    "street": "7TH ST SE",
+    "side": "L",
+    "hit": 7,
+    "n": 20,
+    "share": 1
+   },
+   {
+    "gbsid": 20199,
+    "street": "7TH ST SE",
+    "side": "R",
+    "hit": 2,
+    "n": 20,
+    "share": 1
+   },
+   {
+    "gbsid": 16618,
+    "street": "HENNEPIN AVE E",
+    "side": "L",
+    "hit": 7,
+    "n": 39,
+    "share": 0.57
+   },
+   {
+    "gbsid": 16618,
+    "street": "HENNEPIN AVE E",
+    "side": "R",
+    "hit": 7,
+    "n": 39,
+    "share": 0.57
+   },
+   {
+    "gbsid": 25917,
+    "street": "28TH ST W",
+    "side": "L",
+    "hit": 3,
+    "n": 9,
+    "share": 1
+   },
+   {
+    "gbsid": 25917,
+    "street": "28TH ST W",
+    "side": "R",
+    "hit": 3,
+    "n": 9,
+    "share": 1
+   },
+   {
+    "gbsid": 25925,
+    "street": "31ST AVE NE",
+    "side": "L",
+    "hit": 2,
+    "n": 10,
+    "share": 1
+   },
+   {
+    "gbsid": 25925,
+    "street": "31ST AVE NE",
+    "side": "R",
+    "hit": 2,
+    "n": 10,
+    "share": 1
+   },
+   {
+    "gbsid": 21770,
+    "street": "28TH AVE S",
+    "side": "L",
+    "hit": 3,
+    "n": 9,
+    "share": 1
+   },
+   {
+    "gbsid": 21770,
+    "street": "28TH AVE S",
+    "side": "R",
+    "hit": 3,
+    "n": 9,
+    "share": 1
+   },
+   {
+    "gbsid": 19418,
+    "street": "IRVING AVE S",
+    "side": "L",
+    "hit": 1,
+    "n": 4,
+    "share": 1
+   }
+  ]
+ },
+ "polygonsNotPlaced": {
+  "count": 688,
+  "why": "on no centerline segment's side as sampled (alleys, plazas, ends of segments, sides left out above)",
+  "byDays": {
+   "1": 214,
+   "2": 233,
+   "3": 160,
+   "2+3": 81
+  }
+ },
+ "parity": {
+  "what": "blocks whose sides close on Day 2 (even) and Day 3 (odd): the odd side by the days against the centerline's address ranges",
+  "agree": 6830,
+  "disagree": 132,
+  "unknown": 76,
+  "examples": [
+   {
+    "gbsid": 14268,
+    "street": "51ST ST E",
+    "from": "LUVERNE AVE",
+    "to": "1ST AVE S",
+    "L": [
+     1,
+     19
+    ],
+    "R": [
+     0,
+     20
+    ]
+   },
+   {
+    "gbsid": 15810,
+    "street": "HUMBOLDT AVE S",
+    "from": "33RD ST W",
+    "to": "33RD ST W",
+    "L": [
+     3301,
+     3303
+    ],
+    "R": [
+     3300,
+     3304
+    ]
+   },
+   {
+    "gbsid": 20557,
+    "street": "WAVERLY PL",
+    "from": "MOUNT CURVE AVE",
+    "to": "KENWOOD PKWY",
+    "L": [
+     1501,
+     1599
+    ],
+    "R": [
+     1500,
+     1598
+    ]
+   },
+   {
+    "gbsid": 19551,
+    "street": "TALMAGE AVE SE",
+    "from": "16TH AVE SE",
+    "to": "17TH AVE SE",
+    "L": [
+     1601,
+     1699
+    ],
+    "R": [
+     1600,
+     1698
+    ]
+   },
+   {
+    "gbsid": 15709,
+    "street": "PARK TERR",
+    "from": "ISABEL AVE",
+    "to": "47TH AVE S",
+    "L": [
+     3498,
+     3432
+    ],
+    "R": [
+     3499,
+     3433
+    ]
+   },
+   {
+    "gbsid": 22904,
+    "street": "26TH AVE S",
+    "from": "42ND ST E",
+    "to": "43RD ST E",
+    "L": [
+     4298,
+     4200
+    ],
+    "R": [
+     4299,
+     4201
+    ]
+   },
+   {
+    "gbsid": 17210,
+    "street": "18TH AVE N",
+    "from": "XERXES AVE N",
+    "to": "VINCENT AVE N",
+    "L": [
+     2801,
+     2999
+    ],
+    "R": [
+     2800,
+     2998
+    ]
+   },
+   {
+    "gbsid": 25677,
+    "street": "XERXES AVE S",
+    "from": "CEDAR VIEW DR",
+    "to": null,
+    "L": [
+     1698,
+     1200
+    ],
+    "R": [
+     1699,
+     1201
+    ]
+   },
+   {
+    "gbsid": 19810,
+    "street": "RIVERVIEW RD",
+    "from": "HIAWATHA LN",
+    "to": "54TH ST E",
+    "L": [
+     5323,
+     5399
+    ],
+    "R": [
+     5322,
+     5398
+    ]
+   },
+   {
+    "gbsid": 10841,
+    "street": "33RD AVE NE",
+    "from": "POLK ST NE",
+    "to": "TYLER ST NE",
+    "L": [
+     1001,
+     1019
+    ],
+    "R": [
+     1000,
+     1020
+    ]
+   },
+   {
+    "gbsid": 25433,
+    "street": "31ST ST W",
+    "from": null,
+    "to": "DREW AVE S",
+    "L": [
+     3798,
+     3600
+    ],
+    "R": [
+     3799,
+     3601
+    ]
+   },
+   {
+    "gbsid": 23156,
+    "street": "4TH ST N",
+    "from": "39TH AVE N",
+    "to": "40TH AVE N",
+    "L": [
+     3901,
+     3999
+    ],
+    "R": [
+     3900,
+     3998
+    ]
+   },
+   {
+    "gbsid": 23154,
+    "street": "40TH AVE N",
+    "from": "4TH ST N",
+    "to": null,
+    "L": [
+     401,
+     499
+    ],
+    "R": [
+     400,
+     498
+    ]
+   },
+   {
+    "gbsid": 20921,
+    "street": "GRAMERCY AVE N",
+    "from": "3RD AVE N",
+    "to": "GLENWOOD AVE",
+    "L": [
+     398,
+     300
+    ],
+    "R": [
+     399,
+     301
+    ]
+   },
+   {
+    "gbsid": 16246,
+    "street": "8TH AVE N",
+    "from": "7TH ST N",
+    "to": null,
+    "L": [
+     698,
+     620
+    ],
+    "R": [
+     699,
+     621
+    ]
+   },
+   {
+    "gbsid": 25616,
+    "street": "51ST AVE N",
+    "from": "OLIVER AVE N",
+    "to": null,
+    "L": [
+     2098,
+     2000
+    ],
+    "R": [
+     2099,
+     2001
+    ]
+   },
+   {
+    "gbsid": 12963,
+    "street": "QUEEN AVE S",
+    "from": "CROMWELL DR",
+    "to": "RUSSELL AVE S",
+    "L": [
+     5301,
+     5329
+    ],
+    "R": [
+     5300,
+     5330
+    ]
+   },
+   {
+    "gbsid": 25462,
+    "street": "59 1/2 ST W",
+    "from": null,
+    "to": "PLEASANT AVE",
+    "L": [
+     298,
+     200
+    ],
+    "R": [
+     299,
+     201
+    ]
+   },
+   {
+    "gbsid": 20526,
+    "street": "50TH ST E",
+    "from": "51ST ST E",
+    "to": "11TH AVE S",
+    "L": [
+     901,
+     1099
+    ],
+    "R": [
+     900,
+     1098
+    ]
+   },
+   {
+    "gbsid": 10929,
+    "street": "35TH AVE NE",
+    "from": "3RD ST NE",
+    "to": "2 1/2 AVE",
+    "L": [
+     221,
+     299
+    ],
+    "R": [
+     222,
+     298
+    ]
+   },
+   {
+    "gbsid": 15762,
+    "street": "FILLMORE ST NE",
+    "from": "SUMMER ST NE",
+    "to": "BROADWAY ST NE",
+    "L": [
+     701,
+     799
+    ],
+    "R": [
+     700,
+     798
+    ]
+   },
+   {
+    "gbsid": 21084,
+    "street": "TALMAGE AVE SE",
+    "from": "14TH AVE SE",
+    "to": "15TH AVE SE",
+    "L": [
+     1401,
+     1499
+    ],
+    "R": [
+     1400,
+     1498
+    ]
+   },
+   {
+    "gbsid": 16848,
+    "street": "BRYANT AVE S",
+    "from": "56TH ST W",
+    "to": "55TH ST W",
+    "L": [
+     5501,
+     5599
+    ],
+    "R": [
+     5500,
+     5598
+    ]
+   },
+   {
+    "gbsid": 15808,
+    "street": "ELLIOT AVE",
+    "from": "33RD ST E",
+    "to": "32ND ST E",
+    "L": [
+     3201,
+     3299
+    ],
+    "R": [
+     3200,
+     3298
+    ]
+   },
+   {
+    "gbsid": 21325,
+    "street": "HARDING ST NE",
+    "from": "22ND AVE SE",
+    "to": "TRAFFIC ST NE",
+    "L": [
+     300,
+     318
+    ],
+    "R": [
+     301,
+     319
+    ]
+   }
+  ]
+ },
+ "snowEmergencyRoutes": {
+  "what": "blocks with a Day 1 side: the Public Works centerline's SNOW_EMERGENCY_ROUTE flag for that GBSID",
+  "flagY": 3798,
+  "flagN": 85,
+  "notFlagged": 24,
+  "blocks": 3907,
+  "examples": [
+   "16th Ave SE (University Ave SE - 4th St SE)",
+   "17th Ave SE (4th St SE - 5th St SE)",
+   "17th Ave SE (Church St SE - 4th St SE)",
+   "18th Ave SE (University Ave SE - 4th St SE)",
+   "19th Ave S (1st St S)",
+   "20th Ave S (Minnehaha Ave - Fs 7)",
+   "22nd St W (Drew Ave S - Ewing Ave S)",
+   "2nd Ave S (61st St E - 62nd St E)",
+   "2nd Ave SE (6th St SE - Hennepin Ave E)",
+   "32nd St E (Lena Smith Blvd - West River Pkwy S)",
+   "40th Ave N (Washington Ave N - 4th St N)",
+   "42nd Ave N (Memorial Pkwy - Xerxes Ave N)",
+   "43rd St W (Vincent Ave S - Upton Ave S)",
+   "43rd St W (Sheridan Ave S - Linden Hills Blvd)",
+   "43rd St W (Xerxes Ave S - Washburn Ave S)"
+  ],
+  "flaggedRoutesMapped": {
+   "routes": 4102,
+   "mapped": 3798
+  }
+ },
+ "season": {
+  "from": "2026-11-01",
+  "to": "2027-04-30",
+  "split": "2027-01-31",
+  "lists": {
+   "s1": [
+    "2026-11-01",
+    "2027-01-30",
+    91
+   ],
+   "s2": [
+    "2027-01-31",
+    "2027-05-02",
+    92
+   ]
+  }
+ },
+ "checks": {
+  "addresses": {
+   "what": "active address points (house number and street) beside a block of their own street, away from its ends",
+   "points": 148623,
+   "beside": 119344,
+   "oddSideAgrees": 99.5,
+   "dayAgrees": {
+    "what": "on a side that closes Day 2 only or Day 3 only: an even number on a Day 2 side, an odd one on a Day 3 side",
+    "n": 80123,
+    "pct": 98.6
+   }
+  },
+  "parkways": {
+   "what": "the parkways map's layers (Parkways - Day One, Parkways - Day Two; no license stated, read for this check only), by GBSID",
+   "day1": {
+    "segments": 3,
+    "onTheMap": 3,
+    "closeThatDay": 3,
+    "bothSides": 3
+   },
+   "day2": {
+    "segments": 457,
+    "onTheMap": 392,
+    "closeThatDay": 385,
+    "bothSides": 351
+   }
+  },
+  "tags": {
+   "what": "snow emergency tags (tickets) by day: each tag's point against the nearest block within 30 m: onTheBlock, the % on a block with a side closed that day; onTheSide, for points 3 m or more off the centerline, the % on a side closed that day (Day and the point only were requested)",
+   "emergencies": [
+    {
+     "name": "Jefferson",
+     "declared": "2025-12-28",
+     "tags": 5350,
+     "byDay": {
+      "1": {
+       "tags": 556,
+       "beside": 555,
+       "onTheBlock": 96.6,
+       "offCenter": 327,
+       "onTheSide": 97.2
+      },
+      "2": {
+       "tags": 1598,
+       "beside": 1596,
+       "onTheBlock": 95.5,
+       "offCenter": 879,
+       "onTheSide": 79.7
+      },
+      "3": {
+       "tags": 2088,
+       "beside": 2019,
+       "onTheBlock": 98.4,
+       "offCenter": 832,
+       "onTheSide": 70.9
+      }
+     }
+    },
+    {
+     "name": "Glenwood",
+     "declared": "2025-12-10",
+     "tags": 5138,
+     "byDay": {
+      "1": {
+       "tags": 687,
+       "beside": 687,
+       "onTheBlock": 99,
+       "offCenter": 408,
+       "onTheSide": 99.5
+      },
+      "2": {
+       "tags": 2145,
+       "beside": 2139,
+       "onTheBlock": 99.3,
+       "offCenter": 1058,
+       "onTheSide": 89.9
+      },
+      "3": {
+       "tags": 1505,
+       "beside": 1503,
+       "onTheBlock": 98.5,
+       "offCenter": 629,
+       "onTheSide": 73.9
+      }
+     }
+    },
+    {
+     "name": "Bridge",
+     "declared": "2025-11-30",
+     "tags": 5456,
+     "byDay": {
+      "1": {
+       "tags": 541,
+       "beside": 537,
+       "onTheBlock": 97,
+       "offCenter": 341,
+       "onTheSide": 96.8
+      },
+      "2": {
+       "tags": 2560,
+       "beside": 2542,
+       "onTheBlock": 98.4,
+       "offCenter": 1331,
+       "onTheSide": 88.7
+      },
+      "3": {
+       "tags": 2355,
+       "beside": 2348,
+       "onTheBlock": 97.1,
+       "offCenter": 907,
+       "onTheSide": 87.1
+      }
+     }
+    },
+    {
+     "name": "Omega",
+     "declared": "2025-02-08",
+     "tags": 5475,
+     "byDay": {
+      "1": {
+       "tags": 331,
+       "beside": 305,
+       "onTheBlock": 96.7,
+       "offCenter": 202,
+       "onTheSide": 96.5
+      },
+      "2": {
+       "tags": 2823,
+       "beside": 2821,
+       "onTheBlock": 99.6,
+       "offCenter": 1617,
+       "onTheSide": 88.8
+      },
+      "3": {
+       "tags": 2321,
+       "beside": 2317,
+       "onTheBlock": 99.4,
+       "offCenter": 968,
+       "onTheSide": 81.2
+      }
+     }
+    },
+    {
+     "name": "Howard",
+     "declared": "2024",
+     "tags": 3000,
+     "byDay": {
+      "1": {
+       "tags": 370,
+       "beside": 364,
+       "onTheBlock": 78,
+       "offCenter": 235,
+       "onTheSide": 83
+      },
+      "2": {
+       "tags": 1347,
+       "beside": 1328,
+       "onTheBlock": 98.8,
+       "offCenter": 822,
+       "onTheSide": 94.2
+      },
+      "3": {
+       "tags": 1261,
+       "beside": 1248,
+       "onTheBlock": 97.5,
+       "offCenter": 476,
+       "onTheSide": 72.9
+      }
+     }
+    }
+   ]
+  }
+ }
+}

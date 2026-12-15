@@ -1,0 +1,151 @@
+{
+ "id": "minneapolis",
+ "name": "Minneapolis",
+ "region": "Minnesota",
+ "tz": "America/Chicago",
+ "center": [
+  44.959,
+  -93.2765
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   44.8895,
+   -93.3292
+  ],
+  [
+   45.0514,
+   -93.1979
+  ]
+ ],
+ "holidays": {},
+ "holidaysSource": "https://www.minneapolismn.gov/getting-around/snow/snow-emergencies/snow-parking-rules/",
+ "holidayRule": "all",
+ "tow": "yes",
+ "fineSource": "https://www.minneapolismn.gov/getting-around/parking-driving/impound-lot/",
+ "fineNote": "A standard tow is $222 at the Minneapolis Impound Lot, plus $18 a day for storage. Snow emergency citations are issued by the authority of Hennepin County",
+ "agency": "Minneapolis Public Works",
+ "scheduleUrl": "https://www.minneapolismn.gov/getting-around/snow/snow-emergencies/snow-parking-rules/",
+ "portal": "https://opendata.minneapolismn.gov/",
+ "winter": {
+  "from": "2026-11-01",
+  "to": "2027-04-30",
+  "start": 21,
+  "end": 8,
+  "declared": true,
+  "sequence": [
+   {
+    "from": 21,
+    "to": 8,
+    "what": "snow emergency routes",
+    "hi": "snow emergency routes",
+    "side": "Snow route",
+    "short": "snow emergency routes",
+    "off": "snow emergency routes"
+   },
+   {
+    "from": 8,
+    "to": 20,
+    "what": "the even side of non-route streets",
+    "hi": "even side",
+    "side": "Even side",
+    "short": "the even side",
+    "off": "the even side"
+   },
+   {
+    "from": 8,
+    "to": 20,
+    "what": "the odd side of non-route streets",
+    "hi": "odd side",
+    "side": "Odd side",
+    "short": "the odd side",
+    "off": "the odd side"
+   }
+  ],
+  "alert": 20,
+  "name": "Snow emergency",
+  "ends": "the snow emergency",
+  "while": "a snow emergency is declared",
+  "event": "snow emergency",
+  "route": "snow emergency route",
+  "routes": "snow emergency routes",
+  "normal": "Normal parking rules",
+  "none": "When the City declares one: snow emergency routes close on Day 1 from 9 PM, the even side of other streets and the parkways on Day 2, the odd side on Day 3. Tap a curb for its day."
+ },
+ "sources": [
+  {
+   "name": "Snow_Emergency_Routes, City of Minneapolis Public Works: curb side polygons with DAY1, DAY2 and DAY3 (refreshed weekly)",
+   "url": "https://www.arcgis.com/home/item.html?id=9a1e00d0a52d4e8db2a0b85ad3495fd6",
+   "api": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Routes/FeatureServer/0",
+   "license": "CC0 1.0: \"To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data\" (each layer's Access and Use Constraints)",
+   "edited": "2026-12-11",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "MPLS_Centerline: street centerlines, names, cross streets and address ranges",
+   "url": "https://www.arcgis.com/home/item.html?id=e68d01d782c04d88876bbd51e1c40702",
+   "api": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/MPLS_Centerline/FeatureServer/0",
+   "license": "CC0 1.0: \"To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data\" (each layer's Access and Use Constraints)",
+   "edited": "2026-11-28",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Minneapolis_Neighborhoods: official neighborhood boundaries",
+   "url": "https://www.arcgis.com/home/item.html?id=ea0561bb00a94ba8b286a736464ee326",
+   "license": "CC0 1.0: \"To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data\" (each layer's Access and Use Constraints)",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "EAS_Addresses: address points, for the odd and even sides (check)",
+   "url": "https://www.arcgis.com/home/item.html?id=da0d8e48df10478bb2160977f988a113",
+   "license": "CC0 1.0: \"To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data\" (each layer's Access and Use Constraints)",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Snow emergency parking rules, City of Minneapolis",
+   "url": "https://www.minneapolismn.gov/getting-around/snow/snow-emergencies/snow-parking-rules/",
+   "license": "facts",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "City declares Snow Emergency starting Sunday (news release, March 14, 2026): the three days, \"or the street is fully plowed\", \"A standard tow charge is $222\"",
+   "url": "https://www.minneapolismn.gov/news/2026/march/snow-march-15/",
+   "license": "facts",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Minneapolis Impound Lot: impound vehicle fees ($222 standard tow, $18 a day storage)",
+   "url": "https://www.minneapolismn.gov/getting-around/parking-driving/impound-lot/",
+   "license": "facts",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "The site-wide notice every page of minneapolismn.gov shows (\"A snow emergency is not currently in effect. Normal parking rules apply.\"), the switch's source",
+   "url": "https://www.minneapolismn.gov/media/minneapolismngov/site-assets/javascript/site-wide-notices/emergency-en.json",
+   "license": "facts",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Snow emergency streets and sides from the City of Minneapolis (Snow_Emergency_Routes, MPLS_Centerline), which has waived all copyright to its open data",
+ "creditUrl": "https://www.arcgis.com/home/item.html?id=9a1e00d0a52d4e8db2a0b85ad3495fd6",
+ "og": {
+  "h1": "Know where to<br>park in Minneapolis",
+  "sub": "Minneapolis snow emergency parking, block by block: which day of a snow emergency each side of every street closes, with alerts.",
+  "from": "from Minneapolis open data",
+  "no": "NO PARKING",
+  "what": "SNOW EMERGENCY",
+  "days": "DAY 1 · DAY 2 · DAY 3",
+  "time": "",
+  "tow": "TOW ZONE",
+  "plate": "Alert when <em>declared</em>"
+ },
+ "words": {
+  "what": "snow emergency parking",
+  "tagline": "which day of a snow emergency each side of every street closes",
+  "rule": "When the City declares a snow emergency, Day 1 from 9 PM to 8 AM: no parking on either side of snow emergency routes. Day 2, 8 AM to 8 PM the next day: no parking on the even side of other streets or on either side of parkways. Day 3, 8 AM to 8 PM the day after: no parking on the odd side.",
+  "afterpass": "Each day's rule lasts until 8 AM (Day 1) or 8 PM (Days 2 and 3), or until the street is fully plowed. Cars left there can be ticketed and towed ($222, plus $18 a day at the Impound Lot). Snow emergency routes have red signs and blue street name signs.",
+  "when": "Only after the City declares a snow emergency, usually by 6 PM: Day 1 from 9 PM that night to 8 AM, Day 2 from 8 AM to 8 PM the next day, Day 3 from 8 AM to 8 PM the day after, holidays included. A street can be parked on again once it is fully plowed.",
+  "dataNotes": "Each side's day comes from the City's Snow_Emergency_Routes layer (its DAY1, DAY2 and DAY3 for each curb), placed on the City's street centerline. The map follows the City's declarations: it reads the notice the City puts at the top of every page of minneapolismn.gov.",
+  "alerts": "Alerts run on Minneapolis time: one alert when the City declares a snow emergency, and one the evening before your side's day, around 8 PM."
+ }
+}

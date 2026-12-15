@@ -56,6 +56,10 @@ export const PUBLIC = [
   // City's parking bays (Amsterdam and Den Haag CC0, with RDW's paid areas, CC0; Gent under the Modellicentie Gratis Hergebruik,
   // credit Stad Gent) on the countries' own road files (NWB, CC0; Gent's road segments), Gent's temporary bans read live
   'amsterdam', 'den-haag', 'gent',
+  // owner, 2026-12-15: build Minneapolis on its snow emergency rules with the Day counter the owner picked, and launch it; the
+  // City's Snow_Emergency_Routes and MPLS_Centerline layers, on which it "has waived all copyright" (CC0 1.0), with a switch that
+  // follows the City's banner by itself
+  'minneapolis',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

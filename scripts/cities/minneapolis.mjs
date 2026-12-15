@@ -563,6 +563,8 @@ async function checks(blocks) {
   return out;
 }
 
+// a layer's last edit as the date the about page reads ("2026-12-11"); report.json keeps the instant
+const dateOf = (iso) => (iso ? String(iso).slice(0, 10) : null);
 export function cityJson(routesEdited, centerEdited, fetched) {
   const W = SEASON;
   return {
@@ -582,8 +584,8 @@ export function cityJson(routesEdited, centerEdited, fetched) {
       none: 'When the City declares one: snow emergency routes close on Day 1 from 9 PM, the even side of other streets and the parkways on Day 2, the odd side on Day 3. Tap a curb for its day.',
     },
     sources: [
-      { name: 'Snow_Emergency_Routes, City of Minneapolis Public Works: curb side polygons with DAY1, DAY2 and DAY3 (refreshed weekly)', url: ITEM(INPUTS.routes.item), api: ORG + INPUTS.routes.layer, license: LICENSE, edited: routesEdited, fetched },
-      { name: 'MPLS_Centerline: street centerlines, names, cross streets and address ranges', url: ITEM(INPUTS.centerline.item), api: ORG + INPUTS.centerline.layer, license: LICENSE, edited: centerEdited, fetched },
+      { name: 'Snow_Emergency_Routes, City of Minneapolis Public Works: curb side polygons with DAY1, DAY2 and DAY3 (refreshed weekly)', url: ITEM(INPUTS.routes.item), api: ORG + INPUTS.routes.layer, license: LICENSE, edited: dateOf(routesEdited), fetched },
+      { name: 'MPLS_Centerline: street centerlines, names, cross streets and address ranges', url: ITEM(INPUTS.centerline.item), api: ORG + INPUTS.centerline.layer, license: LICENSE, edited: dateOf(centerEdited), fetched },
       { name: 'Minneapolis_Neighborhoods: official neighborhood boundaries', url: ITEM(INPUTS.neighborhoods.item), license: LICENSE, fetched },
       { name: 'EAS_Addresses: address points, for the odd and even sides (check)', url: ITEM(INPUTS.addresses.item), license: LICENSE, fetched },
       { name: 'Snow emergency parking rules, City of Minneapolis', url: RULES_PAGE, license: 'facts', fetched },
@@ -593,6 +595,11 @@ export function cityJson(routesEdited, centerEdited, fetched) {
     ],
     credit: 'Snow emergency streets and sides from the City of Minneapolis (Snow_Emergency_Routes, MPLS_Centerline), which has waived all copyright to its open data',
     creditUrl: ITEM(INPUTS.routes.item),
+    // the share card (scripts/cities/og-city.mjs): the three days, not "when a ban is declared" over the commonest rule's hours
+    // (Day 2's and Day 3's 8 to 8; Day 1 runs 9 PM to 8 AM)
+    og: { h1: 'Know where to<br>park in Minneapolis', sub: 'Minneapolis snow emergency parking, block by block: which day of a snow emergency each side of every street closes, with alerts.',
+      from: 'from Minneapolis open data', no: 'NO PARKING', what: 'SNOW EMERGENCY', days: 'DAY 1 · DAY 2 · DAY 3', time: '', tow: 'TOW ZONE',
+      plate: 'Alert when <em>declared</em>' },
     words: {
       what: 'snow emergency parking',
       tagline: 'which day of a snow emergency each side of every street closes',

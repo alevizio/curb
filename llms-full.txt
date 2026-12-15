@@ -499,6 +499,28 @@ Sources:
 - Parking Regulations (night parking, alternate side, winter) (license: facts): https://city.milwaukee.gov/Parking/ParkingRegulations
 - Milwaukee Code of Ordinances, ch. 101 (101-26, 101-27) (license: facts): https://city.milwaukee.gov/ImageLibrary/Groups/ccClerk/Ordinances/Volume-1/CH101.pdf
 
+## Minneapolis, Minnesota
+
+Map: https://curb.guide/minneapolis. Rules page: https://curb.guide/minneapolis/about. JSON: https://curb.guide/data/minneapolis/city.json
+
+Snow emergency parking. When the City declares a snow emergency, Day 1 from 9 PM to 8 AM: no parking on either side of snow emergency routes. Day 2, 8 AM to 8 PM the next day: no parking on the even side of other streets or on either side of parkways. Day 3, 8 AM to 8 PM the day after: no parking on the odd side.
+
+Each day's rule lasts until 8 AM (Day 1) or 8 PM (Days 2 and 3), or until the street is fully plowed. Cars left there can be ticketed and towed ($222, plus $18 a day at the Impound Lot). Snow emergency routes have red signs and blue street name signs.
+
+Fine: not published. Tow: yes.
+
+The City's own page: https://www.minneapolismn.gov/getting-around/snow/snow-emergencies/snow-parking-rules/
+
+Sources:
+- Snow_Emergency_Routes, City of Minneapolis Public Works: curb side polygons with DAY1, DAY2 and DAY3 (refreshed weekly) (license: CC0 1.0: "To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data" (each layer's Access and Use Constraints)): https://www.arcgis.com/home/item.html?id=9a1e00d0a52d4e8db2a0b85ad3495fd6
+- MPLS_Centerline: street centerlines, names, cross streets and address ranges (license: CC0 1.0: "To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data" (each layer's Access and Use Constraints)): https://www.arcgis.com/home/item.html?id=e68d01d782c04d88876bbd51e1c40702
+- Minneapolis_Neighborhoods: official neighborhood boundaries (license: CC0 1.0: "To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data" (each layer's Access and Use Constraints)): https://www.arcgis.com/home/item.html?id=ea0561bb00a94ba8b286a736464ee326
+- EAS_Addresses: address points, for the odd and even sides (check) (license: CC0 1.0: "To the extent possible under law, City of Minneapolis has waived all copyright and related or neighboring rights to Open Data" (each layer's Access and Use Constraints)): https://www.arcgis.com/home/item.html?id=da0d8e48df10478bb2160977f988a113
+- Snow emergency parking rules, City of Minneapolis (license: facts): https://www.minneapolismn.gov/getting-around/snow/snow-emergencies/snow-parking-rules/
+- City declares Snow Emergency starting Sunday (news release, March 14, 2026): the three days, "or the street is fully plowed", "A standard tow charge is $222" (license: facts): https://www.minneapolismn.gov/news/2026/march/snow-march-15/
+- Minneapolis Impound Lot: impound vehicle fees ($222 standard tow, $18 a day storage) (license: facts): https://www.minneapolismn.gov/getting-around/parking-driving/impound-lot/
+- The site-wide notice every page of minneapolismn.gov shows ("A snow emergency is not currently in effect. Normal parking rules apply."), the switch's source (license: facts): https://www.minneapolismn.gov/media/minneapolismngov/site-assets/javascript/site-wide-notices/emergency-en.json
+
 ## Montréal, Quebec
 
 Map: https://curb.guide/montreal. Rules page: https://curb.guide/montreal/about. JSON: https://curb.guide/data/montreal/city.json

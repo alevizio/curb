@@ -125,6 +125,11 @@
     "maxzoom": 13,
     "bytes": 5808030
   },
+  "minneapolis": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 8000817
+  },
   "montreal": {
     "build": "20261018",
     "maxzoom": 13,

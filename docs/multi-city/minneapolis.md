@@ -5,7 +5,7 @@ Built 2026-12-15 by [city-build.md](city-build.md), on the declared view Toronto
 Build: `node scripts/cities/minneapolis.mjs [--refresh]` (inputs cached in `private/cache/minneapolis/`, about 80 MB), tests:
 `npx vitest run scripts/cities/minneapolis.test.mjs`. Output: `data/minneapolis/segments.json` (3.7 MB, 0.45 MB gzipped),
 `city.json`, `report.json`, and `winter.json` (the switch, written once as `waiting`, then only by the switch below or
-`scripts/cities/winter.mjs`). Every number below is in `report.json`.
+`scripts/cities/winter.mjs`). Public since 2026-12-15 (`scripts/cities/public.mjs`). Every number below is in `report.json`.
 
 ## Short version
 

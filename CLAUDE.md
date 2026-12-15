@@ -564,7 +564,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   "Lafayette Ave, north side: no parking from 6 PM tonight to Thu Dec 17, 6 PM."; a bus route watch keeps its 9 PM push. The switch
   (data/buffalo/winter.json) is on. Checks: the same tests, scripts/check-city.mjs (a Tuesday, the Thursday 6 PM switch, a side with
   both rules). See docs/multi-city/buffalo.md.
-  Minneapolis (owner pick 2026-12-15, "Day counter") is the declared view's sequence of days: once the City declares a snow
+  Minneapolis (public 2026-12-15, owner pick "Day counter") is the declared view's sequence of days: once the City declares a snow
   emergency, Day 1 from 9 PM to 8 AM no parking on either side of snow emergency routes, Day 2 from 8 AM to 8 PM on the even side of
   the other streets and both sides of parkways, Day 3 from 8 AM to 8 PM on the odd side, each "or until the street is fully plowed"
   (City Code 478.1000). city.json `winter.sequence` lists the days beside `declared: true`, each { from, to, what, hi, side, short,
@@ -583,8 +583,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   minutes, November to April, on the site-wide notices file every page of minneapolismn.gov loads for its banner
   (scripts/cities/minneapolis.mjs `snowNotices`, `emergencyAt`: on from Day 1's date, read from the City's staged entries; waiting
   once they expire or the City says none is in effect), commits, pushes and emails the owner. Every other
-  declared and cycle city reads as on main. Checks: lib/city.test.mjs, lib/winter-ui.test.mjs, scripts/check-city.mjs (waiting,
-  declared, Day 1 night, Day 2, Day 3, over). See docs/multi-city/minneapolis.md.
+  declared and cycle city reads as on main. Checks: lib/city.test.mjs, lib/winter-ui.test.mjs, lib/notify-core.test.mjs (`DECLARED`),
+  scripts/check-city.mjs (waiting, declared, Day 1 night, Day 2, Day 3, over). See docs/multi-city/minneapolis.md.
   Montréal's snow loading (Info-Neige, owner pick 2026-12-10 "Preview map + alerts"; CC BY 4.0, credit "Ville de Montréal") is a
   PREVIEW at /montreal?neige=1 (localStorage curbNeige; ?neige=0 forgets it): montreal.html carries a dormant loader and two
   hooks (city-page.mjs, when data/<id>/snow.json exists) that do nothing without lib/snow-core.js + lib/snow-ui.js. Geometry:

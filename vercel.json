@@ -907,6 +907,22 @@
       "destination": "/gent/n/:slug.html"
     },
     {
+      "source": "/minneapolis",
+      "destination": "/minneapolis.html"
+    },
+    {
+      "source": "/minneapolis/about",
+      "destination": "/minneapolis/about.html"
+    },
+    {
+      "source": "/minneapolis/n",
+      "destination": "/minneapolis/n/index.html"
+    },
+    {
+      "source": "/minneapolis/n/:slug",
+      "destination": "/minneapolis/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },
