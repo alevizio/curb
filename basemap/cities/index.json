@@ -1,4 +1,9 @@
 {
+  "amsterdam": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 13640896
+  },
   "austin": {
     "build": "20261213",
     "maxzoom": 13,
@@ -44,6 +49,11 @@
     "maxzoom": 13,
     "bytes": 5800457
   },
+  "den-haag": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 11885764
+  },
   "denver": {
     "build": "20261018",
     "maxzoom": 13,
@@ -63,6 +73,11 @@
     "build": "20261130",
     "maxzoom": 13,
     "bytes": 5202992
+  },
+  "gent": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 11171058
   },
   "glendale": {
     "build": "20261018",

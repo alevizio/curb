@@ -1,0 +1,308 @@
+{
+ "id": "den-haag",
+ "name": "Den Haag",
+ "region": "Netherlands",
+ "tz": "Europe/Amsterdam",
+ "center": [
+  52.0786,
+  4.3007
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   52.0138,
+   4.2096
+  ],
+  [
+   52.1192,
+   4.4235
+  ]
+ ],
+ "languages": [
+  "nl",
+  "en"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Archipel/Zorgvliet",
+   "bbox": "4.2803,52.0849,4.3121,52.0992"
+  },
+  {
+   "name": "Benoordenhout",
+   "bbox": "4.3068,52.0856,4.3404,52.1078"
+  },
+  {
+   "name": "Bezuidenhout",
+   "bbox": "4.3219,52.0760,4.3508,52.0916"
+  },
+  {
+   "name": "Binckhorst",
+   "bbox": "4.3263,52.0611,4.3550,52.0753"
+  },
+  {
+   "name": "Bloemen-, Vruchten- en Notenbuurt",
+   "bbox": "4.2464,52.0603,4.2762,52.0789"
+  },
+  {
+   "name": "Bomenbuurt/Regentessekwartier",
+   "bbox": "4.2601,52.0707,4.2971,52.0853"
+  },
+  {
+   "name": "Bouwlust",
+   "bbox": "4.2457,52.0299,4.2799,52.0515"
+  },
+  {
+   "name": "Centrum",
+   "bbox": "4.2876,52.0683,4.3346,52.0899"
+  },
+  {
+   "name": "Centrum Zuid",
+   "bbox": "4.2918,52.0613,4.3188,52.0740"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Archipel, Centrum)",
+   "bbox": "4.2803,52.0765,4.3157,52.0992"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Benoordenhout avond)",
+   "bbox": "4.3121,52.0856,4.3404,52.0981"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Benoordenhout)",
+   "bbox": "4.3068,52.0899,4.3304,52.1078"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Bezuidenhout)",
+   "bbox": "4.3252,52.0760,4.3508,52.0916"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Binckhorst)",
+   "bbox": "4.3263,52.0611,4.3550,52.0753"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Bloemen-, Vruchten-, Notenbuurt)",
+   "bbox": "4.2457,52.0603,4.2762,52.0789"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Bouwlust",
+   "bbox": "4.2395,52.0299,4.2917,52.0541"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Centrum, Schildersbuurt, Transvaal)",
+   "bbox": "4.2842,52.0567,4.3346,52.0800"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Kleine Loo)",
+   "bbox": "4.3576,52.0916,4.3594,52.0926"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Laak)",
+   "bbox": "4.3088,52.0486,4.3406,52.0717"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Leyenburg, Rustenburg)",
+   "bbox": "4.2496,52.0506,4.2926,52.0707"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Loosduinen)",
+   "bbox": "4.2364,52.0537,4.2386,52.0543"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Moerwijk, Morgenstond)",
+   "bbox": "4.2630,52.0401,4.3098,52.0594"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Regentesse-, Valkenboskwartier)",
+   "bbox": "4.2613,52.0686,4.2971,52.0853"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Scheveningen)",
+   "bbox": "4.2513,52.0854,4.3170,52.1132"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Speerpunt)",
+   "bbox": "4.3673,52.0407,4.3706,52.0426"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Statenkwartier)",
+   "bbox": "4.2651,52.0806,4.2941,52.1021"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Vogelwijk)",
+   "bbox": "4.2373,52.0721,4.2733,52.0915"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Ypenburg)",
+   "bbox": "4.3796,52.0503,4.3933,52.0559"
+  },
+  {
+   "name": "Deelautogebied buiten Centrum (Zwarte Pad)",
+   "bbox": "4.2892,52.1172,4.2957,52.1209"
+  },
+  {
+   "name": "Deelautogebied Centrum",
+   "bbox": "4.2949,52.0708,4.3271,52.0868"
+  },
+  {
+   "name": "Deelautogebied Scheveningen",
+   "bbox": "4.2694,52.1053,4.2940,52.1177"
+  },
+  {
+   "name": "Den Haag",
+   "bbox": "4.1963,52.0148,4.4223,52.1279"
+  },
+  {
+   "name": "Erasmusveld",
+   "bbox": "4.2722,52.0316,4.2917,52.0453"
+  },
+  {
+   "name": "Geuzen- en Statenkwartier",
+   "bbox": "4.2743,52.0872,4.2783,52.0949"
+  },
+  {
+   "name": "Geuzen- en Statenkwartier/Duinoord",
+   "bbox": "4.2651,52.0806,4.2941,52.1021"
+  },
+  {
+   "name": "Haagse Markt e.o. (Transvaal)",
+   "bbox": "4.2842,52.0567,4.3124,52.0728"
+  },
+  {
+   "name": "Laakkwartier",
+   "bbox": "4.3088,52.0486,4.3406,52.0717"
+  },
+  {
+   "name": "Leidschenveen Ypenburg",
+   "bbox": "4.3796,52.0503,4.3933,52.0559"
+  },
+  {
+   "name": "Leyenburg",
+   "bbox": "4.2496,52.0503,4.2924,52.0668"
+  },
+  {
+   "name": "Moerwijk",
+   "bbox": "4.2833,52.0416,4.3098,52.0614"
+  },
+  {
+   "name": "Morgenstond",
+   "bbox": "4.2630,52.0401,4.2896,52.0572"
+  },
+  {
+   "name": "Rustenburg",
+   "bbox": "4.2701,52.0590,4.2926,52.0707"
+  },
+  {
+   "name": "Scheveningen",
+   "bbox": "4.2739,52.1028,4.2904,52.1122"
+  },
+  {
+   "name": "Scheveningen/Duindorp",
+   "bbox": "4.2513,52.0854,4.3170,52.1177"
+  },
+  {
+   "name": "Valkenboskwartier",
+   "bbox": "4.2687,52.0686,4.2842,52.0784"
+  },
+  {
+   "name": "Vogelwijk",
+   "bbox": "4.2373,52.0721,4.2733,52.0915"
+  },
+  {
+   "name": "Zero Emissie",
+   "bbox": "4.2807,52.0617,4.3361,52.0984"
+  },
+  {
+   "name": "Zichtenburg",
+   "bbox": "4.2395,52.0402,4.2618,52.0541"
+  }
+ ],
+ "holidays": {},
+ "holidaysSource": "https://www.denhaag.nl/nl/veiligheid/betaald-parkeren-op-straat-tijdens-de-jaarwisseling/",
+ "holidayRule": "all",
+ "fine": "€139",
+ "tow": "sometimes",
+ "fineSource": "https://www2.om.nl/boetebase/",
+ "fineNote": "Parking in a loading spot, a no parking or no stopping spot or a reserved spot: a €130 fine plus €9 administration costs; in a disabled spot €400. Not paying in a paid street: a parking ticket (naheffingsaanslag) of €82 plus the hour's rate. Wrongly parked cars can be towed (€306 the first day)",
+ "agency": "Gemeente Den Haag, Parkeren",
+ "scheduleUrl": "https://zoek.officielebekendmakingen.nl/gmb-2025-575489.html",
+ "kinds": true,
+ "currency": "EUR",
+ "sources": [
+  {
+   "name": "Parkeerplekken Den Haag (Gemeente Den Haag)",
+   "url": "https://data.overheid.nl/dataset/parkeerplekken",
+   "license": "CC0 1.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parkeertariefgebieden Den Haag (Gemeente Den Haag)",
+   "url": "https://data.overheid.nl/dataset/parkeertariefgebieden",
+   "license": "CC0 1.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parkeervergunninggebieden Den Haag (Gemeente Den Haag)",
+   "url": "https://data.overheid.nl/dataset/parkeervergunninggebieden",
+   "license": "CC0 1.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Open Data Parkeren: the paid areas' hours and prices (RDW)",
+   "url": "https://opendata.rdw.nl/browse?category=Parkeren",
+   "license": "CC0 1.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)",
+   "url": "https://www.pdok.nl/introductie/-/article/nationaal-wegen-bestand-nwb-",
+   "license": "CC0 1.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Aanwijzingsbesluit betaald parkeren Den Haag 2026 (every street's hours, price and maximum stay)",
+   "url": "https://zoek.officielebekendmakingen.nl/gmb-2025-575489.html",
+   "license": "Official publication",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Feitenboekje parkeren en overlast 2026 (Openbaar Ministerie): the fines",
+   "url": "https://www2.om.nl/boetebase/",
+   "license": "Official publication",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Parking data: Gemeente Den Haag and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0).",
+ "creditUrl": "https://data.overheid.nl/dataset/parkeerplekken",
+ "paidNote": "Pay with a parking app or at the parking meter, with your licence plate",
+ "paidAfterpass": "Not paying: a parking ticket (naheffingsaanslag) of €82 plus the hour's rate.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the paid, loading and no parking spots of every street",
+  "source": "Den Haag's open data",
+  "rule": "Most Den Haag streets are paid parking in their area's hours: Monday to Saturday from 9 AM in the centre, only in the evening (6 PM to midnight) in many neighbourhoods; holidays are ordinary days.",
+  "afterpass": "Loading, no parking and reserved spots: a car that may not park there gets a €130 fine plus €9 costs, and can be towed.",
+  "dataNotes": "The spots come from Den Haag's parking spot data; each spot was put on the side of the street it lies on, and a side shows the rule of most of its spots, hour by hour. Paid hours come from the national parking register (RDW) for each paid area. A street the map leaves blank is missing from the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Den Haag time. They come before a side's loading or no parking hours start. Paid and free sides have none."
+ },
+ "words_nl": {
+  "rule": "De meeste straten in Den Haag zijn betaald parkeren in de tijden van hun gebied: in het centrum maandag tot en met zaterdag vanaf 9.00 uur, in veel wijken alleen 's avonds (18.00 tot 24.00 uur); feestdagen zijn gewone dagen.",
+  "afterpass": "Laden en lossen, parkeerverbod en gereserveerde plekken: een auto die daar niet mag staan krijgt een boete van € 130 plus € 9 kosten en kan worden weggesleept.",
+  "credit": "Parkeerdata: Gemeente Den Haag en RDW (CC0). Straten: NWB, Rijkswaterstaat (CC0).",
+  "dataNotes": "De plekken komen uit de parkeerplekkendata van Den Haag; elke plek staat op de kant van de straat waar hij ligt, en een kant toont de regel van de meeste plekken, uur na uur. De betaaltijden komen per betaalgebied uit het Nationaal Parkeerregister (RDW). Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.",
+  "alerts": "Meldingen en agenda-herinneringen volgen de Haagse tijd. Ze komen voordat de laad- en lostijden of het parkeerverbod van een kant beginnen. Betaalde en gratis kanten krijgen er geen.",
+  "paidNote": "Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken",
+  "paidAfterpass": "Niet betaald: een naheffingsaanslag (parkeerbon) van € 82 plus het uurtarief.",
+  "fineNote": "Parkeren op een laad- en losplaats, bij een parkeer- of stopverbod of op een gereserveerde plek: een boete van € 130 plus € 9 administratiekosten; op een gehandicaptenparkeerplaats € 400. Niet betalen in een betaalde straat: een naheffingsaanslag (parkeerbon) van € 82 plus het uurtarief. Fout geparkeerde auto's kunnen worden weggesleept (€ 306 voor het eerste etmaal)",
+  "agency": "Gemeente Den Haag, Parkeren",
+  "hood": "wijk",
+  "sources": [
+   "Parkeerplekken Den Haag (Gemeente Den Haag)",
+   "Parkeertariefgebieden Den Haag (Gemeente Den Haag)",
+   "Parkeervergunninggebieden Den Haag (Gemeente Den Haag)",
+   "Open Data Parkeren: de tijden en tarieven van de betaalgebieden (RDW)",
+   "Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)",
+   "Aanwijzingsbesluit betaald parkeren Den Haag 2026 (de tijden, het tarief en de maximale parkeerduur van elke straat)",
+   "Feitenboekje parkeren en overlast 2026 (Openbaar Ministerie): de boetes"
+  ]
+ }
+}

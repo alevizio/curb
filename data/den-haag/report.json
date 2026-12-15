@@ -1,0 +1,1160 @@
+{
+ "generated": "2026-12-15T08:58:19.512Z",
+ "preview": true,
+ "in": {
+  "records": 58789,
+  "types": {
+   "Parkeergelegenheid": 40146,
+   "In/Uitrit": 4689,
+   "Parkeerverbod": 921,
+   "Laden en lossen": 509,
+   "Touringcars lang parkeren": 10,
+   "Gehandicapte op kenteken": 4092,
+   "Gehandicapte algemeen": 404,
+   "Eigen terrein": 3079,
+   "Elektrische auto": 2457,
+   "Doorgetrokken geleband": 155,
+   "Taxistandplaats": 63,
+   "Onderbroken geleband": 87,
+   "Arts": 135,
+   "Gereserveerd": 7,
+   "Internationale organisatie": 44,
+   "Autodate": 212,
+   "Ambassade + internationale zaken": 122,
+   "Verbod stil te staan": 185,
+   "Alleen voertuigen conform bord": 163,
+   "Oplaadpunt alleen autodate": 86,
+   "Ambassadeur": 52,
+   "Verloskundige": 42,
+   "K + R": 18,
+   "(none)": 120,
+   "Parkeerverbodzone": 11,
+   "Orac": 971,
+   "P + R": 1,
+   "Touringcars in/uitstappen": 7,
+   "Motorfiets/Scooter": 1
+  },
+  "live": 58334,
+  "spots": 54966,
+  "notCurb": 8981,
+  "nwbSegments": 19625,
+  "carSegments": 19062,
+  "blocks": 14743,
+  "paidAreas": 93
+ },
+ "meaning": {
+  "rule": "What each type means for a car without a permit (USE in scripts/cities/den-haag.mjs): an ordinary spot is paid in its area's hours and free outside them; another type is no parking in its hours; driveways, private ground, waste containers and kerb markings are not curb parking",
+  "USE": {
+   "Parkeergelegenheid": "park",
+   "Laden en lossen": "no",
+   "Parkeerverbod": "no",
+   "Verbod stil te staan": "no",
+   "Gehandicapte op kenteken": "no",
+   "Gehandicapte algemeen": "no",
+   "Elektrische auto": "no",
+   "Oplaadpunt alleen autodate": "no",
+   "Autodate": "no",
+   "Arts": "no",
+   "Verloskundige": "no",
+   "Taxistandplaats": "no",
+   "Ambassade + internationale zaken": "no",
+   "Ambassadeur": "no",
+   "Internationale organisatie": "no",
+   "Alleen voertuigen conform bord": "no",
+   "Gereserveerd": "no",
+   "K + R": "no",
+   "In/Uitrit": null,
+   "Eigen terrein": null,
+   "Orac": null,
+   "Doorgetrokken geleband": null,
+   "Onderbroken geleband": null,
+   "Parkeerverbodzone": null
+  }
+ },
+ "paidAreas": [
+  {
+   "code": "T43",
+   "name": "Scheveningen - Paviljoen De Witte - Kurhaus - Palacepromenade",
+   "cityWords": "Zondag tot en met donderdag van 10.00 tot 24.00 uur, vrijdag van 10.00 tot zaterdag 02.00 uur, zaterdag van 10.00 tot zondag 02.00 uur; tarief €7,15 per uur max aanmeldduur 120 minuten",
+   "rdw": "R55",
+   "rates": [
+    7.15
+   ]
+  },
+  {
+   "code": "T11F",
+   "name": "Bezuidenhout - Theresiastraat",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
+   "rdw": "R16",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43I",
+   "name": "Scheveningen - Badhuisstraat",
+   "cityWords": "Maandag tot en met zaterdag van 10.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R33",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43K",
+   "name": "Scheveningen - J. Kistenstraat - Keizerstraat - Kolenwagenslag",
+   "cityWords": "Maandag tot en met zaterdag van 10.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 180 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R61",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T30A",
+   "name": "Schilderswijk - West",
+   "cityWords": "Maandag, woensdag, vrijdag en zaterdag van 09.00 tot 24.00 uur en dinsdag, donderdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R27",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T28",
+   "name": "Rustenburg Oostbroek",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T33",
+   "name": "Valkenboskwartier",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T12B",
+   "name": "Bomenbuurt/Regentessekwartier - Fahrenheitstraat",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43T",
+   "name": "Scheveningen/Duindorp - Tesselseplein",
+   "cityWords": "Maandag t/m zaterdag van 10.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief ma t/m za van 10.00 tot 18.00 uur 1e en 2e uur €1,00 p/u daarna €2,75 p/u, buiten deze dagen en tijden €2,75 p/u (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "PROG5",
+   "rates": [
+    1,
+    2.75
+   ]
+  },
+  {
+   "code": "T32V",
+   "name": "Haagse Markt (Transvaal) - Viaductweg",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 30 minuten",
+   "rdw": "R29",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T01I",
+   "name": "Centrum - Dagtarief",
+   "cityWords": "Maandag tot en met donderdag van 09.00 tot 24.00 uur, vrijdag van 09.00 tot zaterdag 02.00 uur, zaterdag van 09.00 tot zondag 02.00 uur en zondag van 13.00 tot 24.00 uur; progressieftarief van €0,00 tot €50,00 max",
+   "rdw": "DAGKRT-C, PROG1",
+   "rates": [
+    2.94,
+    21
+   ]
+  },
+  {
+   "code": "T22",
+   "name": "Morgenstond",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T22B",
+   "name": "Morgenstond - Almeloplein",
+   "cityWords": "Maandag tot en met zondag van 10.00 tot 24.00 uur; tarief tussen 10.00 en 20.00 uur eerste en tweede uur €1,00 p/u, daarna €2,75 p/u en tussen 20.00 en 24.00 uur €2,75 p/u",
+   "rdw": "PROG4",
+   "rates": [
+    1,
+    2.75
+   ]
+  },
+  {
+   "code": "T26A",
+   "name": "Bouwlust - Vrederust - Meppelrade",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R11",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T10E",
+   "name": "Benoordenhout - Zuid",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R08A",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T50",
+   "name": "Zwarte Pad",
+   "cityWords": "Zondag tot en met donderdag van 10.00 tot 24.00 uur, vrijdag van 10.00 tot zaterdag 02.00 uur, zaterdag van 10.00 tot zondag 02.00 uur, tarief €7,15 per uur, dagtarief €30,65",
+   "rdw": "DAGLAAG-SZ, R69",
+   "rates": [
+    1.92,
+    7.15
+   ]
+  },
+  {
+   "code": "T16",
+   "name": "Leidschenveen Ypenburg",
+   "cityWords": "Maandag tot en met zaterdag van 10.00 tot 18.00 uur; tarief eerste en tweede uur €1,00 p/u, daarna €2,75 p/u",
+   "rdw": "PROG3",
+   "rates": [
+    1
+   ]
+  },
+  {
+   "code": "T20",
+   "name": "Loosduinen",
+   "cityWords": "Maandag tot en met zaterdag van 10.00 tot 18.00 uur; tarief eerste en tweede uur €1,00 p/u, daarna €2,75 p/u",
+   "rdw": "PROG3",
+   "rates": [
+    1
+   ]
+  },
+  {
+   "code": "T21",
+   "name": "Mariahoeve Marlot",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
+   "rdw": "R10A",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T33A",
+   "name": "Valkenboskwartier - Loosduinseweg",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T12B",
+   "name": "Bomenbuurt/Regentessekwartier - Fahrenheitstraat",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T12A",
+   "name": "Bomenbuurt/Regentessekwartier - Laan van Meerdervoort tussen 478 en 492b",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43B",
+   "name": "Scheveningen - Kuststrook excl. Paviljoen De Witte en Palacepromenade",
+   "cityWords": "Zondag tot en met donderdag van 10.00 tot 24.00 uur, vrijdag van 10.00 tot zaterdag 02.00 uur, zaterdag van 10.00 tot zondag 02.00 uur; tarief €7,15 per uur max aanmeldduur 60 minuten",
+   "rdw": "R56",
+   "rates": [
+    7.15
+   ]
+  },
+  {
+   "code": "T11",
+   "name": "Bezuidenhout",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 14.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
+   "rdw": "R15",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43P",
+   "name": "Scheveningen - Centraal Havengebied",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T18B",
+   "name": "Laakkwartier - Laakhaven",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur en zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R03",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T01",
+   "name": "Centrum - Rand",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R03",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T12C",
+   "name": "Bomenbuurt/Regentessekwartier - Beeklaan tussen 277 en 297",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T12G",
+   "name": "Bomenbuurt/Regentessekwartier - Weimarstraat - Regentesseplein",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T11H",
+   "name": "Bezuidenhout - Anna van Hannoverstraat",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 17.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
+   "rdw": "R14",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43O",
+   "name": "Scheveningen - Dorp Oost en Belgisch Park Noord",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €7,15 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R51",
+   "rates": [
+    7.15
+   ]
+  },
+  {
+   "code": "T01G",
+   "name": "Centrum - Denneweg",
+   "cityWords": "Maandag tot en met donderdag van 09.00 tot 24.00 uur, vrijdag van 09.00 tot zaterdag 02.00 uur, zaterdag van 09.00 tot zondag 02.00 uur, zondag van 13.00 tot 24.00 uur; tarief tot 18.00 u €7,15 p/u max 120 minuten, na 18.00 u €7,15 p/u max 240 minuten",
+   "rdw": "R62",
+   "rates": [
+    7.15
+   ]
+  },
+  {
+   "code": "T01A",
+   "name": "Centrum - Kernwinkelstraten",
+   "cityWords": "Maandag tot en met donderdag van 09.00 tot 24.00 uur, vrijdag van 09.00 tot zaterdag 02.00 uur, zaterdag van 09.00 tot zondag 02.00 uur, zondag van 13.00 tot 24.00 uur; tarief €7,15 per uur, max aanmeldduur 120 minuten",
+   "rdw": "R47",
+   "rates": [
+    7.15
+   ]
+  },
+  {
+   "code": "T31A",
+   "name": "Moerwijk - Zuiderpark",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur, dagtarief €7,65",
+   "rdw": "AVONDLAAG, R17",
+   "rates": [
+    1.27,
+    2.75
+   ]
+  },
+  {
+   "code": "T26",
+   "name": "Bouwlust - Vrederust",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T37",
+   "name": "Bloemen-, Vruchten- en Notenbuurt",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43V",
+   "name": "Scheveningen - Norfolk PT",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R11",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T15",
+   "name": "Bohemen meer en bos",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 17.00 uur en donderdag tot 21.00 uur; tarief €2,75 per uur",
+   "rdw": "R20",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T01E",
+   "name": "Centrum - Centraal Station",
+   "cityWords": "Maandag tot en met zondag van 09.00 tot 24.00 uur; tarief €2,75 per uur maximum aanmeldduur 30 minuten",
+   "rdw": "R39",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T33B",
+   "name": "Valkenboskwartier - Weimarstraat",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T08B",
+   "name": "Archipel/Zorgvliet - Bankastraat",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
+   "rdw": "R10A",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43N",
+   "name": "Scheveningen - Gentsestraat",
+   "cityWords": "Maandag tot en met zaterdag van 10.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R53",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T12F",
+   "name": "Bomenbuurt/Regentessekwartier - Loosduinseweg tussen van Geenstr. en Tripstr.",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur, zaterdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R25",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T33B",
+   "name": "Valkenboskwartier - Weimarstraat",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T12I",
+   "name": "Bomenbuurt/Regentessekwartier - Beeklaan (even) tussen Kepplerstr. en Weimarstr.",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T16A",
+   "name": "Leidschenveen Ypenburg - De Venen en De Reef",
+   "cityWords": "Maandag tot en met zondag van 09.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R49",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43S",
+   "name": "Scheveningen - Duindorp",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R11",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T18C",
+   "name": "Laakkwartier - Laakkwartier - Spoorwijk - Noordpolderbuurt",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T12H",
+   "name": "Bomenbuurt/Regentessekwartier - van Geenstraat",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur, zaterdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R25",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T32H",
+   "name": "Haagse Markt (Transvaal) - Fruitweg Opera",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur, dagtarief €7,65",
+   "rdw": "AVONDLAAG, R17",
+   "rates": [
+    1.27,
+    2.75
+   ]
+  },
+  {
+   "code": "T32E",
+   "name": "Haagse Markt (Transvaal) - Energiestraat",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 30 minuten",
+   "rdw": "R29",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43H",
+   "name": "Scheveningen - van Stolkpark",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R11",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T01B",
+   "name": "Centrum - Rivierenbuurt - Stationsbuurt",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €4,95 per uur",
+   "rdw": "R70",
+   "rates": [
+    4.95
+   ]
+  },
+  {
+   "code": "T32F",
+   "name": "Haagse Markt (Transvaal) - parkeerterrein Groenteweg",
+   "cityWords": "Maandag, woensdag, vrijdag en zaterdag van 09.00 tot 24.00 uur; tarief van 09.00 tot 19.00 uur €2,75 p/u  max 30 minuten, van 19.00 tot 24.00 uur €2,75 p/u onbeperkt. Dinsdag, donderdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 p/u onbeperkt",
+   "rdw": "R41",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T32B",
+   "name": "Haagse Markt (Transvaal) - Groothandelsmarkt",
+   "cityWords": "Maandag, woensdag, vrijdag en zaterdag van 09.00 tot 24.00 uur en dinsdag, donderdag en zondag van 18.00 tot 24.00 uur; tarief van 09.00 tot 18.00 uur €2,75 per uur max aanmeldduur 120 minuten, van 18.00 tot 24.00 uur €2,75 per uur onbeperkt",
+   "rdw": "R30",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T08D",
+   "name": "Archipel/Zorgvliet - Surinamestraat - Paramaribostraat",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R03",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43W",
+   "name": "Scheveningen - Dagtarief",
+   "cityWords": "Maandag tot en met donderdag van 10.00 tot 24.00 uur, vrijdag van 10.00 tot zaterdag 02.00 uur, zaterdag van 10.00 tot zondag 02.00 uur en zondag van 10.00 tot 24.00 uur; progressieftarief van €0,00 tot €50,00 max",
+   "rdw": "DAGKRT, PROG2",
+   "rates": [
+    3.13,
+    21
+   ]
+  },
+  {
+   "code": "T43W",
+   "name": "Scheveningen - Dagtarief",
+   "cityWords": "Zondag tot en met donderdag van 10.00 tot 24.00 uur, vrijdag van 10.00 tot zaterdag 02.00 uur, zaterdag van 10.00 tot zondag 02.00 uur; progressieftarief van €0,00 tot €50,00 max",
+   "rdw": "DAGKRT, PROG2",
+   "rates": [
+    3.13,
+    21
+   ]
+  },
+  {
+   "code": "T38",
+   "name": "Vogelwijk",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T22A",
+   "name": "Morgenstond Leyweg winkelgebied",
+   "cityWords": "Maandag tot en met zaterdag van 9.00 - 24.00 uur en zondag van 18.00 - 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T39",
+   "name": "Binckhorst",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T28A",
+   "name": "Rustenburg Oostbroek - Dierenselaan, Apeldoornselaan en Zuiderparklaan",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T18F",
+   "name": "Laakkwartier - van Musschenbroekstraat - Jan van der Heijdenstraat",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R18",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T10C",
+   "name": "Benoordenhout - Weissenbruchstraat",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur en zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
+   "rdw": "R10",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T08",
+   "name": "Archipel/Zorgvliet",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
+   "rdw": "R08",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T10",
+   "name": "Benoordenhout",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
+   "rdw": "R08",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T10D",
+   "name": "Benoordenhout - Willem Royaardsplein",
+   "cityWords": "Maandag tot en met zaterdag van 10.00 tot 17.00 uur; tarief €2,75 per uur max aanmeldduur 180 minuten",
+   "rdw": "R64",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43F",
+   "name": "Scheveningen - Dorp Zuid en rand havengebied",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €7,15 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R51",
+   "rates": [
+    7.15
+   ]
+  },
+  {
+   "code": "T12",
+   "name": "Bomenbuurt/Regentessekwartier",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T30D",
+   "name": "Schilderswijk - Oost",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R03",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T30",
+   "name": "Schilderswijk -  Noord West",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T32",
+   "name": "Haagse Markt (Transvaal)",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43M",
+   "name": "Scheveningen - Rondom De Blinkerd",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R12",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43J",
+   "name": "Scheveningen - Belgisch Park Zuid",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €7,15 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R13",
+   "rates": [
+    7.15
+   ]
+  },
+  {
+   "code": "T19B",
+   "name": "Leyenburg",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T25",
+   "name": "Erasmusveld",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T27",
+   "name": "Zichtenburg - Kerketuinen - Dekkershoek",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T29",
+   "name": "Scheveningen - Strandweg",
+   "cityWords": "Maandag tot en met zondag van 10.00 tot 24.00 uur; tarief €7,15 per uur",
+   "rdw": "R50",
+   "rates": [
+    7.15
+   ]
+  },
+  {
+   "code": "T08C",
+   "name": "Archipel/Zorgvliet - Ver Huëllweg",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 14.00 uur; tarief €2,75 per uur",
+   "rdw": "R09",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T10A",
+   "name": "Benoordenhout - Hoytemastraat/ J. Bilderstraat",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur en zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
+   "rdw": "R10",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T43K",
+   "name": "Scheveningen - J. Kistenstraat - Keizerstraat - Kolenwagenslag",
+   "cityWords": "Maandag tot en met zaterdag van 10.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 180 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
+   "rdw": "R61",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T08A",
+   "name": "Archipel/Zorgvliet - Ary van der Spuyweg",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 14.00 uur; tarief €2,75 per uur",
+   "rdw": "R09",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T11J",
+   "name": "Bezuidenhout - West",
+   "cityWords": "Maandag tot en met zaterdag van 9.00 tot 24.00 uur en zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
+   "rdw": "R67",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T24",
+   "name": "Malieveld - Paviljoen",
+   "cityWords": "Maandag tot en met zondag van 09.00 tot 24.00 uur; tarief €2,75 per uur, max aanmeldduur 120 minuten",
+   "rdw": "R68",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T10B",
+   "name": "Benoordenhout - Oostduinlaan e.o.",
+   "cityWords": "Maandag tot en met vrijdag van 09.00 tot 17.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
+   "rdw": "R14",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T14",
+   "name": "Geuzen- en Statenkwartier/Duinoord",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R11",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T32C",
+   "name": "Haagse Markt (Transvaal) - Omgeving Groothandelsmarkt",
+   "cityWords": "Maandag, woensdag, vrijdag en zaterdag van 09.00 tot 24.00 uur en dinsdag, donderdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R27",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T32D",
+   "name": "Haagse Markt (Transvaal) - Paul Krugerlaan (tussen Delftselaan en Steinlaan)",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R34",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T30B",
+   "name": "Schilderswijk - Hobbemaplein en Hobbemastraat (tussen Hobbemaplein en van der Veldestraat)",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R34",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T30B",
+   "name": "Schilderswijk - Paletplein en Vaillantlaan (tussen Paletplein en Davo Apotheek)",
+   "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R34",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T19A",
+   "name": "Leyenburg - Mensenrechtenbuurt",
+   "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R11",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T19",
+   "name": "Leyenburg",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  },
+  {
+   "code": "T31",
+   "name": "Moerwijk",
+   "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
+   "rdw": "R17",
+   "rates": [
+    2.75
+   ]
+  }
+ ],
+ "hours": {
+  "unreadable": 127,
+  "examples": [
+   "type \"Touringcars lang parkeren\"",
+   "type \"P + R\"",
+   "type \"Touringcars lang parkeren\"",
+   "type \"Touringcars lang parkeren\"",
+   "type \"Touringcars lang parkeren\"",
+   "type \"\"",
+   "type \"\"",
+   "type \"\"",
+   "type \"Touringcars lang parkeren\"",
+   "type \"\""
+  ]
+ },
+ "placement": {
+  "method": "Each spot (its records joined by outline) on the NWB segment it names, else the nearest block within 25 m it lies along, lying as it does (a spot along the kerb along the block, one at a right angle across it); its side is where most points of its outline lie.",
+  "placed": 41262,
+  "noBlock": 4596
+ },
+ "sides": {
+  "placed": 13799,
+  "drawn": 10486,
+  "skipped": 3313,
+  "skippedWhy": {
+   "paid and restricted": 1615,
+   "spots cover under 40% of its kerb": 1698
+  },
+  "skippedExamples": {
+   "paid and restricted": [
+    "Kerklaan (158315105 R, 137% of its kerb): Parkeergelegenheid, Gehandicapte op kenteken",
+    "Theresiastraat (166311010 L, 143.4% of its kerb): Laden en lossen + Parkeergelegenheid, Parkeergelegenheid",
+    "Adriën Moonenweg (161316018 R, 113.8% of its kerb): Parkeergelegenheid",
+    "Soetensstraat (600379229 R, 91.1% of its kerb): Parkeergelegenheid",
+    "Mechelsestraat (160316006 L, 110.6% of its kerb): Parkeergelegenheid, Arts",
+    "Soetensstraat (600379228 L, 101.9% of its kerb): Parkeergelegenheid",
+    "Jacob Vermijstraat (158315008 L, 100.4% of its kerb): Parkeergelegenheid",
+    "Katwijkstraat (158316064 R, 131.5% of its kerb): Parkeergelegenheid"
+   ],
+   "spots cover under 40% of its kerb": [
+    "Mimosastraat (152307018 R, 13.6% of its kerb): Parkeergelegenheid",
+    "Polluxstraat (166307012 L, 31.3% of its kerb): Parkeergelegenheid",
+    "Ribesstraat (155309086 R, 25% of its kerb): Parkeergelegenheid + Parkeerverbod, Parkeergelegenheid",
+    "Haverkamp (167312014 L, 14.4% of its kerb): Elektrische auto, Parkeergelegenheid",
+    "Zeesluisweg (156314039 R, 14.4% of its kerb): Elektrische auto, Parkeergelegenheid, Gehandicapte algemeen",
+    "Isingstraat (600717850 R, 6.1% of its kerb): Elektrische auto + Parkeergelegenheid",
+    "Forellendaal (152302110 L, 12.5% of its kerb): Elektrische auto, Parkeergelegenheid",
+    "Gerrit van der Veenlaan (153305119 R, 18.2% of its kerb): Elektrische auto + Parkeergelegenheid"
+   ]
+  },
+  "coverRule": "A side is drawn when its spots cover 40% or more of its kerb (the block less 10 m at each end)"
+ },
+ "out": {
+  "blocks": 7027,
+  "sides": 10486,
+  "bothSides": 3459,
+  "rules": 52268,
+  "byKind": {
+   "paid": 7267,
+   "never": 476,
+   "timed": 4,
+   "free": 2739
+  },
+  "km": {
+   "paid": 503.1,
+   "never": 27.4,
+   "timed": 0.1,
+   "free": 196.9
+  },
+  "mainUse": {
+   "paid": {
+    "Parkeergelegenheid": 6795,
+    "Elektrische auto": 103,
+    "Elektrische auto + Parkeergelegenheid": 58,
+    "Verbod stil te staan": 2,
+    "Laden en lossen + Parkeergelegenheid": 34,
+    "Parkeerverbod": 65,
+    "Gehandicapte algemeen + Parkeergelegenheid": 18,
+    "Gehandicapte op kenteken": 135,
+    "Autodate": 13,
+    "Arts + Parkeergelegenheid": 3,
+    "Laden en lossen": 4,
+    "Arts": 6,
+    "Alleen voertuigen conform bord + Parkeergelegenheid": 4,
+    "Gehandicapte op kenteken + Parkeergelegenheid": 2,
+    "Ambassade + internationale zaken": 6,
+    "Oplaadpunt alleen autodate": 6,
+    "Verloskundige": 1,
+    "Gehandicapte algemeen": 8,
+    "Parkeergelegenheid + Parkeerverbod": 1,
+    "Parkeergelegenheid + Verloskundige": 1,
+    "Internationale organisatie": 1,
+    "Alleen voertuigen conform bord": 1
+   },
+   "never": {
+    "Verbod stil te staan": 97,
+    "Parkeerverbod": 139,
+    "Parkeergelegenheid": 64,
+    "Elektrische auto": 51,
+    "Gehandicapte op kenteken": 55,
+    "Ambassade + internationale zaken": 4,
+    "Laden en lossen": 15,
+    "Alleen voertuigen conform bord": 9,
+    "Arts + Parkeergelegenheid": 1,
+    "Gehandicapte algemeen + Laden en lossen": 1,
+    "Gehandicapte algemeen": 16,
+    "Gehandicapte algemeen + Parkeergelegenheid": 1,
+    "Taxistandplaats": 9,
+    "Alleen voertuigen conform bord + Laden en lossen": 1,
+    "Autodate": 5,
+    "Laden en lossen + Parkeergelegenheid": 1,
+    "Elektrische auto + Parkeergelegenheid": 1,
+    "Ambassadeur": 2,
+    "Internationale organisatie": 1,
+    "Arts": 1,
+    "Laden en lossen + Taxistandplaats": 1,
+    "K + R": 1
+   },
+   "free": {
+    "Parkeergelegenheid": 2640,
+    "Elektrische auto": 35,
+    "Elektrische auto + Parkeergelegenheid": 27,
+    "Gehandicapte op kenteken": 28,
+    "Autodate": 3,
+    "Gehandicapte algemeen + Parkeergelegenheid": 1,
+    "Laden en lossen + Parkeergelegenheid": 3,
+    "Gehandicapte algemeen": 1,
+    "Oplaadpunt alleen autodate": 1
+   },
+   "timed": {
+    "Laden en lossen + Parkeergelegenheid": 1,
+    "Elektrische auto + Parkeergelegenheid": 1,
+    "Gehandicapte algemeen + Parkeergelegenheid": 1,
+    "Parkeergelegenheid": 1
+   }
+  },
+  "segmentsMB": 3.74
+ },
+ "paidFacts": {
+  "sides": 7267,
+  "rates": {
+   "€2.75": 6784,
+   "€4.95": 137,
+   "€2.94 / €21.00": 53,
+   "€7.15": 259,
+   "€3.13 / €21.00": 10,
+   "€1.27 / €2.75": 22,
+   "€1.00 / €2.75": 1,
+   "€3.13 / €7.15 / €21.00": 1
+  },
+  "entries": 62,
+  "examples": [
+   {
+    "c": "158313057",
+    "side": "R",
+    "rates": [
+     2.75
+    ],
+    "areas": [
+     "T14"
+    ]
+   },
+   {
+    "c": "162313044",
+    "side": "L",
+    "rates": [
+     2.75
+    ],
+    "areas": [
+     "T10B"
+    ]
+   },
+   {
+    "c": "600378703",
+    "side": "R",
+    "rates": [
+     2.75
+    ],
+    "areas": [
+     "T38"
+    ]
+   },
+   {
+    "c": "153310027",
+    "side": "L",
+    "rates": [
+     2.75
+    ],
+    "areas": [
+     "T38"
+    ]
+   },
+   {
+    "c": "600912586",
+    "side": "L",
+    "rates": [
+     2.75
+    ],
+    "areas": [
+     "T14"
+    ]
+   },
+   {
+    "c": "600384221",
+    "side": "L",
+    "rates": [
+     2.75
+    ],
+    "areas": [
+     "T08"
+    ]
+   },
+   {
+    "c": "153310024",
+    "side": "R",
+    "rates": [
+     2.75
+    ],
+    "areas": [
+     "T38"
+    ]
+   },
+   {
+    "c": "600716185",
+    "side": "R",
+    "rates": [
+     2.75
+    ],
+    "areas": [
+     "T08"
+    ]
+   }
+  ]
+ },
+ "holidays": {
+  "kept": {},
+  "rdwSpecialDays": 0,
+  "rule": "RDW lists no special day for Den Haag (area manager 518): a holiday is charged as its weekday."
+ }
+}

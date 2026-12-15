@@ -859,6 +859,18 @@
       "destination": "/stockholm/n/:slug.html"
     },
     {
+      "source": "/amsterdam",
+      "destination": "/amsterdam.html"
+    },
+    {
+      "source": "/den-haag",
+      "destination": "/den-haag.html"
+    },
+    {
+      "source": "/gent",
+      "destination": "/gent.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

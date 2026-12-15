@@ -1,0 +1,375 @@
+{
+ "generated": "2026-12-15T08:58:16.492Z",
+ "preview": true,
+ "in": {
+  "bays": 33351,
+  "regimes": {
+   "0": 496,
+   "1": 787,
+   "2": 3323,
+   "3": 2728,
+   "4": 10032,
+   "5": 10573,
+   "6": 1111,
+   "7": 4301
+  },
+  "zones": {
+   "TARORANJE": 4331,
+   "NVT": 11546,
+   "TARGROEN": 11747,
+   "TARGEEL": 3446,
+   "TARROOD": 1486,
+   "TARBLAUW": 761,
+   "(none)": 34
+  },
+  "segments": 15785,
+  "carSegments": 12321,
+  "blocks": 10808
+ },
+ "meaning": "A bay for a car without a resident's card: red, orange, yellow and green zone bays (pregime 1 to 4) paid in their zone's hours (ZONES); free bays (5) free; residents' bays (6) residents only at every hour; reserved bays (7: disabled drivers, car sharing, electric cars, loading, taxis, coaches) no parking; blue zone bays (0) and short stay bays (815, 816) a time limit (not drawn); market bays (794 to 799) a window the data has no hours for (not drawn).",
+ "zones": {
+  "TARROOD": {
+   "name": "Red zone",
+   "windows": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "from": 540,
+     "to": 1380
+    }
+   ],
+   "holidays": false
+  },
+  "TARORANJE": {
+   "name": "Orange zone",
+   "windows": [
+    {
+     "days": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "from": 540,
+     "to": 1380
+    }
+   ],
+   "holidays": false
+  },
+  "TARGEEL": {
+   "name": "Yellow zone",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "from": 540,
+     "to": 1140
+    }
+   ],
+   "holidays": true
+  },
+  "TARGROEN": {
+   "name": "Green zone",
+   "windows": [
+    {
+     "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+     ],
+     "from": 540,
+     "to": 1140
+    }
+   ],
+   "holidays": true
+  }
+ },
+ "placement": {
+  "method": "Each bay on the block of its own street (the City's road segments with the same CRAB code) nearest to it within 30 m, along it (not past its ends); its side is where most points of its outline lie.",
+  "placed": 31175,
+  "noBlock": 2176,
+  "noBlockExamples": [
+   "71637 free",
+   "70337 free",
+   "69600 paid",
+   "70032 free",
+   "71130 paid",
+   "71081 free",
+   "70308 free",
+   "71229 paid",
+   "71598 free",
+   "71598 free"
+  ]
+ },
+ "sides": {
+  "placed": 6346,
+  "drawn": 4843,
+  "skipped": 1503,
+  "skippedWhy": {
+   "bays cover under 40% of its kerb": 1380,
+   "a time limit (parking disc)": 87,
+   "bays of an unknown rule": 36
+  },
+  "skippedExamples": {
+   "bays cover under 40% of its kerb": [
+    "Sint-Denijslaan (WEGO013535 R, 39% of its kerb): paid",
+    "Heerweg-Noord (WEGO000526 R, 39.8% of its kerb): free, no",
+    "Klimoplaan (WEGO008169 L, 29.6% of its kerb): free",
+    "Galglaan (WEGO004533 R, 23.8% of its kerb): paid, no",
+    "Vinkendal (WEGO002232 L, 13.2% of its kerb): free",
+    "Sint-Pietersaalststraat (WEGO004352 R, 39.5% of its kerb): paid, no",
+    "Burggravenlaan (WEGO004267 L, 34.9% of its kerb): paid, no",
+    "Verkortingstraat (WEGO007350 L, 38.3% of its kerb): paid"
+   ],
+   "a time limit (parking disc)": [
+    "Gentstraat (WEGO012097 L, 80.3% of its kerb): blue zone (parking disc)",
+    "Veerstraat (WEGO002024 L, 70.5% of its kerb): blue zone (parking disc)",
+    "Veerstraat (WEGO002026 L, 57.3% of its kerb): blue zone (parking disc), free",
+    "Rondehuisjesdreef (WEGO002164 R, 65.6% of its kerb): blue zone (parking disc)",
+    "Bredestraat (WEGO011616 L, 51.8% of its kerb): blue zone (parking disc), free",
+    "Drongenplein (WEGO012829 R, 80.1% of its kerb): blue zone (parking disc)",
+    "Drongenstationstraat (WEGO001734 L, 79.4% of its kerb): blue zone (parking disc)",
+    "Oostakkerdorp (WEGO011803 L, 93.5% of its kerb): blue zone (parking disc)"
+   ],
+   "bays of an unknown rule": [
+    "Maïsstraat (WEGO009919 R, 92.1% of its kerb): paid, a market or time window the data has no hours for",
+    "Maïsstraat (WEGO009918 R, 74.5% of its kerb): paid, no, a market or time window the data has no hours for",
+    "Bibliotheekstraat (WEGO014466 R, 75.3% of its kerb): paid, a market or time window the data has no hours for, no",
+    "Brusselsesteenweg (WEGO017408 R, 85.3% of its kerb): paid, no, a market or time window the data has no hours for",
+    "Spijkstraat (WEGO008720 R, 71.9% of its kerb): a market or time window the data has no hours for",
+    "Edmond van Beverenplein (WEGO008978 L, 45.6% of its kerb): a market or time window the data has no hours for, short stay (Shop & Go, kortparkeren)",
+    "Bij Sint-Jacobs (WEGO010272 R, 45.1% of its kerb): a market or time window the data has no hours for",
+    "Prosper Vincentstraat (WEGO003201 R, 46.2% of its kerb): a market or time window the data has no hours for"
+   ]
+  },
+  "coverRule": "A side is drawn when its bays cover 40% or more of its kerb (the block less 10 m at each end)"
+ },
+ "out": {
+  "blocks": 3506,
+  "sides": 4843,
+  "bothSides": 1337,
+  "rules": 20978,
+  "byKind": {
+   "paid": 2882,
+   "never": 416,
+   "timed": 0,
+   "free": 1545
+  },
+  "km": {
+   "paid": 180.7,
+   "never": 19.5,
+   "timed": 0,
+   "free": 115.2
+  },
+  "mainUse": {
+   "paid": {
+    "TARORANJE": 585,
+    "TARGROEN": 1553,
+    "TARGEEL": 496,
+    "TARROOD": 151,
+    "no": 90,
+    "permit": 3,
+    "other": 3,
+    "limited": 1
+   },
+   "free": {
+    "free": 1531,
+    "no": 13,
+    "limited": 1
+   },
+   "never": {
+    "permit": 212,
+    "TARGEEL": 8,
+    "no": 171,
+    "TARORANJE": 9,
+    "TARGROEN": 8,
+    "free": 5,
+    "TARROOD": 3
+   }
+  },
+  "segmentsMB": 1.49
+ },
+ "paidFacts": {
+  "sides": 2882,
+  "zones": {
+   "TARORANJE": 614,
+   "TARGROEN": 1602,
+   "TARGEEL": 506,
+   "TARROOD": 160
+  },
+  "entries": {
+   "p1": {
+    "rate": [
+     "€1.80",
+     "€2.20"
+    ],
+    "zone": "Orange zone"
+   },
+   "p2": {
+    "rate": "€1.20",
+    "zone": "Green zone"
+   },
+   "p3": {
+    "rate": "€2.20",
+    "max": 300,
+    "zone": "Yellow zone"
+   },
+   "p4": {
+    "rate": [
+     "€2.20",
+     "€4.60"
+    ],
+    "zone": "Red zone"
+   },
+   "p5": {
+    "rate": [
+     "€1.80",
+     "€4.60"
+    ],
+    "zone": "Red zone"
+   },
+   "p6": {
+    "rate": [
+     "€1.20",
+     "€2.20"
+    ],
+    "zone": "Green zone"
+   }
+  },
+  "prices": {
+   "TARROOD": [
+    {
+     "from": 540,
+     "to": 1140,
+     "rate": 4.6,
+     "max": 180
+    },
+    {
+     "from": 1140,
+     "to": 1380,
+     "rate": 2.2,
+     "max": 0
+    }
+   ],
+   "TARORANJE": [
+    {
+     "from": 540,
+     "to": 1140,
+     "rate": 2.2,
+     "max": 300
+    },
+    {
+     "from": 1140,
+     "to": 1380,
+     "rate": 1.8,
+     "max": 240
+    }
+   ],
+   "TARGEEL": [
+    {
+     "from": 540,
+     "to": 1140,
+     "rate": 2.2,
+     "max": 300
+    }
+   ],
+   "TARGROEN": [
+    {
+     "from": 540,
+     "to": 1140,
+     "rate": 1.2,
+     "max": 0
+    }
+   ]
+  },
+  "source": "https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/dbe32448-c033-4421-9870-8d8be70eee41",
+  "examples": [
+   {
+    "c": "WEGO003864",
+    "side": "R",
+    "zone": "TARORANJE"
+   },
+   {
+    "c": "WEGO006955",
+    "side": "L",
+    "zone": "TARGROEN"
+   },
+   {
+    "c": "WEGO007439",
+    "side": "L",
+    "zone": "TARGROEN"
+   },
+   {
+    "c": "WEGO007353",
+    "side": "R",
+    "zone": "TARGROEN"
+   },
+   {
+    "c": "WEGO004091",
+    "side": "R",
+    "zone": "TARGEEL"
+   },
+   {
+    "c": "WEGO004550",
+    "side": "R",
+    "zone": "TARGROEN"
+   },
+   {
+    "c": "WEGO003028",
+    "side": "R",
+    "zone": "TARGEEL"
+   },
+   {
+    "c": "WEGO016550",
+    "side": "L",
+    "zone": "TARGROEN"
+   }
+  ]
+ },
+ "holidays": {
+  "kept": {
+   "2026-01-01": "New Year's Day",
+   "2026-04-06": "Easter Monday",
+   "2026-05-01": "Labour Day",
+   "2026-05-14": "Ascension Day",
+   "2026-05-25": "Whit Monday",
+   "2026-07-11": "Flemish Community Day",
+   "2026-07-21": "Belgian National Day",
+   "2026-08-15": "Assumption Day",
+   "2026-11-01": "All Saints' Day",
+   "2026-11-11": "Armistice Day",
+   "2026-12-25": "Christmas Day",
+   "2027-01-01": "New Year's Day",
+   "2027-03-29": "Easter Monday",
+   "2027-05-01": "Labour Day",
+   "2027-05-06": "Ascension Day",
+   "2027-05-17": "Whit Monday",
+   "2027-07-11": "Flemish Community Day",
+   "2027-07-21": "Belgian National Day",
+   "2027-08-15": "Assumption Day",
+   "2027-11-01": "All Saints' Day",
+   "2027-11-11": "Armistice Day",
+   "2027-12-25": "Christmas Day"
+  },
+  "rule": "Belgium's ten legal public holidays and 11 July stop the yellow and green zones' paid hours (\"het parkeren op zon- en feestdagen en op 11 juli in de groene en gele tariefzone\", Retributiereglement art. 18); red and orange are paid every day, holidays too (flag 1); reserved bays are checked on Sundays and holidays too."
+ }
+}

@@ -1,0 +1,344 @@
+{
+ "generated": "2026-12-15T08:58:56.441Z",
+ "preview": true,
+ "in": {
+  "bays": 260373,
+  "soort": {
+   "NIET FISCAAL": 11755,
+   "FISCAAL": 233278,
+   "MULDER": 14970,
+   "NIET FISCA": 370
+  },
+  "eType": {
+   "(none)": 232552,
+   "E8": 12816,
+   "E6b": 6327,
+   "E6a": 1433,
+   "E9": 2604,
+   "E7": 3045,
+   "E10": 1178,
+   "E1": 103,
+   "E5": 315
+  },
+  "nwbSegments": 30850,
+  "carSegments": 29672,
+  "blocks": 22599,
+  "paidAreas": 30
+ },
+ "meaning": "A bay for a car without a permit: FISCAAL paid in its area's hours (RDW), NIET FISCAAL free, a sign (regimes) in its hours: E9 permit holders (car sharing and Kiss & Ride: no parking), E1, E5, E6a, E6b, E7, E8: no parking, E10 a parking disc zone (a time limit, not drawn); outside the sign's hours an ordinary bay of its area. Electric car charging bays (E8) are no place for other cars at any hour.",
+ "hours": {
+  "unreadable": 0,
+  "examples": []
+ },
+ "placement": {
+  "method": "Each bay on the block of its own street (NWB, the same name) nearest to it within 40 m, along it (not past its ends); a bay whose street the data leaves unnamed (\"ONBEKEND\") on the nearest block within 20 m it lies along, lying as it does (a bay along the kerb along the block, one at a right angle across it). Its side is where most points of its outline lie.",
+  "placed": 247582,
+  "noBlock": 12791,
+  "noBlockExamples": [
+   "Ruigoord (111723491371, free)",
+   "Ruigoord (111724491374, free)",
+   "Ruigoord (111724491376, free)",
+   "Ruigoord (111725491379, free)",
+   "Ruigoord (111725491381, free)",
+   "Ruigoord (111726491383, free)",
+   "Ruigoord (111726491386, free)",
+   "Ruigoord (111726491388, free)",
+   "Ruigoord (111727491390, free)",
+   "Ruigoord (111727491393, free)",
+   "Ruigoord (111728491395, free)",
+   "Ruigoord (111728491397, free)",
+   "Ruigoord (111729491400, free)",
+   "Ruigoord (111729491402, free)",
+   "Ruigoord (111730491405, free)"
+  ]
+ },
+ "sides": {
+  "placed": 19721,
+  "drawn": 16565,
+  "skipped": 3156,
+  "skippedWhy": {
+   "bays cover under 40% of its kerb": 2934,
+   "paid and restricted": 178,
+   "a time limit (parking disc)": 44
+  },
+  "skippedExamples": {
+   "bays cover under 40% of its kerb": [
+    "Abidjanweg (221385018 R, 22.7% of its kerb): free",
+    "Ruigoord (222382001 R, 11.6% of its kerb): free",
+    "Oceanenweg (600913628 L, 9.9% of its kerb): free",
+    "Lutkemeerweg (224370020 R, 3.7% of its kerb): free",
+    "Heining (225379020 L, 28.8% of its kerb): paid",
+    "Heining (225379019 L, 26.4% of its kerb): paid",
+    "Heining (225379008 L, 37.3% of its kerb): paid",
+    "Lutkemeerweg (600752830 L, 1.3% of its kerb): free"
+   ],
+   "paid and restricted": [
+    "Terpstraat (227371060 R, 130.6% of its kerb): E7 no, E7 no, E8 no",
+    "Ekingenstraat (229370152 R, 94.5% of its kerb): E7 no, E6b no",
+    "Tussen Meer (600381479 R, 62.7% of its kerb): E1 no, paid",
+    "Tussen Meer (229371092 R, 62.6% of its kerb): E1 no, paid, E5 no",
+    "Abraham Kuyperstraat (230377034 R, 85.6% of its kerb): paid, E6b no, E9 no, E9 no",
+    "Tussen Meer (600381483 R, 134% of its kerb): paid, E1 no",
+    "Nicolaas Ruychaverstraat (230375032 L, 142.9% of its kerb): paid, E7 no",
+    "Westmallepad (230369065 R, 120% of its kerb): E7 no, E7 no"
+   ],
+   "a time limit (parking disc)": [
+    "Pieter Calandlaan (601583992 L, 87.6% of its kerb): E10 limited, E6a no",
+    "Pieter Calandlaan (601583992 R, 71.3% of its kerb): E10 limited",
+    "Hageland (231368031 R, 42.7% of its kerb): E10 limited",
+    "Amstelveenseweg (600760323 L, 57.4% of its kerb): E10 limited, paid, E8 no",
+    "Zwaansvliet (239364005 L, 107.2% of its kerb): paid, E10 limited, E6a no",
+    "Zwaansvliet (239364005 R, 45.8% of its kerb): E10 limited",
+    "Buitenveldertselaan (600910267 L, 68.3% of its kerb): E10 limited",
+    "Buitenveldertselaan (600910267 R, 69.4% of its kerb): E10 limited, E6a no"
+   ]
+  },
+  "coverRule": "A side is drawn when its bays cover 40% or more of its kerb (the block less 10 m at each end)"
+ },
+ "out": {
+  "blocks": 11220,
+  "sides": 16565,
+  "bothSides": 5345,
+  "rules": 103621,
+  "byKind": {
+   "paid": 15187,
+   "never": 804,
+   "timed": 8,
+   "free": 566
+  },
+  "km": {
+   "paid": 971.6,
+   "never": 25,
+   "timed": 0.4,
+   "free": 33.3
+  },
+  "mainUse": {
+   "paid": {
+    "paid": 15140,
+    "E8 no": 29,
+    "E7 no": 6,
+    "E6b no": 6,
+    "E5 no, E5 no": 1,
+    "E9 no": 3,
+    "E10 limited": 1,
+    "E6a no": 1
+   },
+   "free": {
+    "free": 565,
+    "E7 no": 1
+   },
+   "never": {
+    "E6b no": 99,
+    "E8 no": 342,
+    "E7 no": 94,
+    "paid": 177,
+    "E9 no": 28,
+    "E6a no": 19,
+    "E5 no": 29,
+    "E9 permit": 11,
+    "E7 no, E7 no": 1,
+    "E10 limited": 1,
+    "E10 limited, E10 limited": 1,
+    "free": 2
+   },
+   "timed": {
+    "paid": 4,
+    "E7 no": 3,
+    "E7 no, E7 no": 1
+   }
+  },
+  "permitSides": 0,
+  "segmentsMB": 6.15
+ },
+ "paidFacts": {
+  "sides": 15187,
+  "rates": {
+   "€1.72": 5977,
+   "€3.01": 1694,
+   "€1.72 / €3.01": 1,
+   "€3.01 / €5.37": 2,
+   "€5.37": 3573,
+   "€6.98": 2279,
+   "€4.19": 1021,
+   "€3.01 / €4.19": 2,
+   "€0.10": 9,
+   "€0.10 / €1.72": 1,
+   "€8.05": 440,
+   "€1.72 / €4.19": 1,
+   "€0.57 / €1.03": 21,
+   "€0.10 / €3.01": 1,
+   "€1.29": 165
+  },
+  "entries": {
+   "p1": {
+    "rate": "€1.72"
+   },
+   "p2": {
+    "rate": "€3.01"
+   },
+   "p3": {
+    "rate": [
+     "€1.72",
+     "€3.01"
+    ]
+   },
+   "p4": {
+    "rate": [
+     "€3.01",
+     "€5.37"
+    ]
+   },
+   "p5": {
+    "rate": "€5.37"
+   },
+   "p6": {
+    "rate": "€6.98"
+   },
+   "p7": {
+    "rate": "€4.19"
+   },
+   "p8": {
+    "rate": [
+     "€3.01",
+     "€4.19"
+    ]
+   },
+   "p9": {
+    "rate": "€0.10"
+   },
+   "p10": {
+    "rate": [
+     "€0.10",
+     "€1.72"
+    ]
+   },
+   "p11": {
+    "rate": "€8.05"
+   },
+   "p12": {
+    "rate": [
+     "€1.72",
+     "€4.19"
+    ]
+   },
+   "p13": {
+    "rate": "€0.57"
+   },
+   "p14": {
+    "rate": "€1.03"
+   },
+   "p15": {
+    "rate": [
+     "€0.10",
+     "€3.01"
+    ]
+   },
+   "p16": {
+    "rate": "€1.29"
+   }
+  },
+  "examples": [
+   {
+    "c": "225380016",
+    "side": "L",
+    "rates": [
+     1.72
+    ],
+    "areas": [
+     "T17N"
+    ]
+   },
+   {
+    "c": "225379017",
+    "side": "R",
+    "rates": [
+     1.72
+    ],
+    "areas": [
+     "T17N"
+    ]
+   },
+   {
+    "c": "225379017",
+    "side": "L",
+    "rates": [
+     1.72
+    ],
+    "areas": [
+     "T17N"
+    ]
+   },
+   {
+    "c": "225380018",
+    "side": "L",
+    "rates": [
+     1.72
+    ],
+    "areas": [
+     "T17N"
+    ]
+   },
+   {
+    "c": "225380003",
+    "side": "L",
+    "rates": [
+     1.72
+    ],
+    "areas": [
+     "T17N"
+    ]
+   },
+   {
+    "c": "225380002",
+    "side": "R",
+    "rates": [
+     1.72
+    ],
+    "areas": [
+     "T17N"
+    ]
+   },
+   {
+    "c": "225380002",
+    "side": "L",
+    "rates": [
+     1.72
+    ],
+    "areas": [
+     "T17N"
+    ]
+   },
+   {
+    "c": "225379014",
+    "side": "R",
+    "rates": [
+     1.72
+    ],
+    "areas": [
+     "T17N"
+    ]
+   }
+  ]
+ },
+ "holidays": {
+  "kept": {
+   "2026-01-01": "New Year's Day",
+   "2026-04-06": "Easter Monday",
+   "2026-04-27": "King's Day",
+   "2026-05-05": "Liberation Day",
+   "2026-05-14": "Ascension Day",
+   "2026-05-25": "Whit Monday",
+   "2026-12-25": "Christmas Day",
+   "2026-12-26": "Boxing Day",
+   "2027-01-01": "New Year's Day",
+   "2027-03-29": "Easter Monday",
+   "2027-04-27": "King's Day",
+   "2027-05-05": "Liberation Day",
+   "2027-05-06": "Ascension Day",
+   "2027-05-17": "Whit Monday",
+   "2027-12-25": "Christmas Day"
+  },
+  "source": "https://opendata.rdw.nl/d/hpi4-mynq",
+  "rule": "RDW SPECIALE DAG for area manager 363: on \"ZONDAG\" days the paid hours are the Sunday's (each paid side's Sunday windows as listed rules), on \"VRIJPARK\" (King's Day) parking is free. Signs (permit, loading, no parking) run on holidays too."
+ }
+}

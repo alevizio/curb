@@ -1,0 +1,186 @@
+{
+ "id": "gent",
+ "name": "Gent",
+ "region": "Belgium",
+ "tz": "Europe/Brussels",
+ "center": [
+  51.0543,
+  3.7232
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   50.9939,
+   3.6393
+  ],
+  [
+   51.1599,
+   3.8184
+  ]
+ ],
+ "languages": [
+  "nl-BE",
+  "en"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Gent",
+   "bbox": "3.6888,51.0202,3.7489,51.0797"
+  },
+  {
+   "name": "Mariakerke",
+   "bbox": "3.6766,51.0682,3.7044,51.0794"
+  },
+  {
+   "name": "Drongen",
+   "bbox": "3.6415,51.0417,3.6653,51.0627"
+  },
+  {
+   "name": "Wondelgem",
+   "bbox": "3.6972,51.0770,3.7167,51.0949"
+  },
+  {
+   "name": "Sint-Amandsberg",
+   "bbox": "3.7450,51.0482,3.7729,51.0754"
+  },
+  {
+   "name": "Oostakker",
+   "bbox": "3.7604,51.0783,3.7960,51.1011"
+  },
+  {
+   "name": "Desteldonk, Mendonk, Sint-Kruis-Winkel",
+   "bbox": "3.7881,51.1130,3.8163,51.1579"
+  },
+  {
+   "name": "Gentbrugge, Ledeberg",
+   "bbox": "3.7379,51.0227,3.7755,51.0458"
+  },
+  {
+   "name": "Sint-Denijs-Westrem, Afsnee",
+   "bbox": "3.6534,51.0150,3.6993,51.0272"
+  },
+  {
+   "name": "Zwijnaarde",
+   "bbox": "3.7023,50.9962,3.7229,51.0228"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-04-06": "Easter Monday",
+  "2026-05-01": "Labour Day",
+  "2026-05-14": "Ascension Day",
+  "2026-05-25": "Whit Monday",
+  "2026-07-11": "Flemish Community Day",
+  "2026-07-21": "Belgian National Day",
+  "2026-08-15": "Assumption Day",
+  "2026-11-01": "All Saints' Day",
+  "2026-11-11": "Armistice Day",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-03-29": "Easter Monday",
+  "2027-05-01": "Labour Day",
+  "2027-05-06": "Ascension Day",
+  "2027-05-17": "Whit Monday",
+  "2027-07-11": "Flemish Community Day",
+  "2027-07-21": "Belgian National Day",
+  "2027-08-15": "Assumption Day",
+  "2027-11-01": "All Saints' Day",
+  "2027-11-11": "Armistice Day",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://stad.gent/nl/mobiliteit-openbare-werken/parkeren/parkeren-op-straat/parkeertarieven-op-straat",
+ "holidayRule": "all",
+ "fine": "€108",
+ "tow": "sometimes",
+ "fineSource": "https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/dbe32448-c033-4421-9870-8d8be70eee41",
+ "fineNote": "A residents' bay without a residents' card: a €108 parking fee (retributie); a loading or other reserved bay: a €58 administrative fine (GAS), a disabled bay €116; not paying in a paid zone, or a blue zone without a disc: €48",
+ "agency": "Stad Gent, Mobiliteitsbedrijf",
+ "scheduleUrl": "https://stad.gent/nl/mobiliteit-openbare-werken/parkeren/parkeren-op-straat/parkeertarieven-op-straat",
+ "kinds": true,
+ "currency": "EUR",
+ "suspensions": {
+  "dataset": "gegunde-parkeerverboden-gent",
+  "page": "https://data.stad.gent/explore/dataset/gegunde-parkeerverboden-gent/",
+  "license": "Modellicentie Gratis Hergebruik v1.0",
+  "script": "gent-bans"
+ },
+ "sources": [
+  {
+   "name": "Straatparkeerplaatsen-Gent (Mobiliteitsbedrijf Gent)",
+   "url": "https://data.stad.gent/explore/dataset/straatparkeerplaatsen-gent/",
+   "license": "Modellicentie Gratis Hergebruik v1.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Wegsegmenten Gent (Dienst Wegen, Bruggen en Waterlopen)",
+   "url": "https://data.stad.gent/explore/dataset/wegsegmenten-gent/",
+   "license": "Modellicentie Gratis Hergebruik v1.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parkeertariefzones Gent (Mobiliteitsbedrijf Gent)",
+   "url": "https://data.stad.gent/explore/dataset/parkeertariefzones-gent/",
+   "license": "Modellicentie Gratis Hergebruik v1.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Gegunde parkeerverboden Gent (Mobiliteitsbedrijf Gent), read live by the page",
+   "url": "https://data.stad.gent/explore/dataset/gegunde-parkeerverboden-gent/",
+   "license": "Modellicentie Gratis Hergebruik v1.0",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parkeertarieven op straat: the zones' hours (Stad Gent)",
+   "url": "https://stad.gent/nl/mobiliteit-openbare-werken/parkeren/parkeren-op-straat/parkeertarieven-op-straat",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Retributiereglement straatparkeren from 1 April 2026 (Stad Gent): zones, fees, holidays",
+   "url": "https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/dbe32448-c033-4421-9870-8d8be70eee41",
+   "license": "Official publication",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Parking data: Stad Gent, under the Modellicentie Gratis Hergebruik.",
+ "creditUrl": "https://data.stad.gent/explore/dataset/straatparkeerplaatsen-gent/",
+ "paidNote": "Pay with a parking app or at the parking meter, with your licence plate",
+ "paidAfterpass": "Not paying: a €48 parking fee (retributie) from the City.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the paid, residents' and reserved bays of every street",
+  "source": "Stad Gent's open data",
+  "owner": "City",
+  "rule": "Gent's streets are paid by zone: red and orange every day 9 AM to 11 PM, holidays too; yellow and green Monday to Saturday 9 AM to 7 PM; residents' bays are for residents' cards only.",
+  "afterpass": "Residents' bays: without a residents' card, a €108 parking fee. Reserved bays: a €58 fine. Both are checked on Sundays and holidays too.",
+  "dataNotes": "The bays come from Gent's street parking data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. The zones' hours are the City's. Blue zone streets (a parking disc) aren't drawn yet. A street the map leaves blank is missing from the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Gent time. Paid and free sides have none.",
+  "holidays": "The yellow and green zones are free on Sundays, public holidays and 11 July; the red and orange zones charge on them too, and reserved bays are checked. CURB's colors and alerts already know."
+ },
+ "words_nl": {
+  "rule": "In Gent betaal je per zone: rood en oranje elke dag van 9 tot 23 uur, ook op feestdagen; geel en groen van maandag tot en met zaterdag van 9 tot 19 uur; bewonersplaatsen zijn alleen voor wagens met een bewonerskaart.",
+  "afterpass": "Bewonersplaatsen: zonder bewonerskaart een parkeerretributie van € 108. Voorbehouden plaatsen: een GAS-boete van € 58. Ook op zon- en feestdagen wordt gecontroleerd.",
+  "credit": "Parkeerdata: Stad Gent, onder de Modellicentie Gratis Hergebruik.",
+  "dataNotes": "De plaatsen komen uit de straatparkeerdata van Gent; elke plaats staat op de kant van de straat waar ze ligt, en een kant toont de regel van de meeste plaatsen, uur na uur. De uren van de zones zijn die van de stad. Straten in de blauwe zone (met parkeerschijf) staan er nog niet op. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.",
+  "alerts": "Meldingen en agendaherinneringen volgen de Gentse tijd. Betalende en gratis kanten krijgen er geen.",
+  "paidNote": "Betaal met een parkeerapp of aan de parkeerautomaat, met je nummerplaat",
+  "paidAfterpass": "Niet betaald: een parkeerretributie van € 48.",
+  "holidays": "De gele en groene zone zijn gratis op zon- en feestdagen en op 11 juli; in de rode en oranje zone betaal je dan ook, en voorbehouden plaatsen worden gecontroleerd. De kleuren en meldingen van CURB houden er al rekening mee.",
+  "fineNote": "Een bewonersplaats zonder bewonerskaart: een parkeerretributie van € 108; een laad- en losplaats of andere voorbehouden plaats: een GAS-boete van € 58, een plaats voor personen met een handicap € 116; niet betalen in een betalende zone, of een blauwe zone zonder parkeerschijf: € 48",
+  "agency": "Stad Gent, Mobiliteitsbedrijf",
+  "zones": {
+   "Red zone": "Rode zone",
+   "Orange zone": "Oranje zone",
+   "Yellow zone": "Gele zone",
+   "Green zone": "Groene zone"
+  },
+  "sources": [
+   "Straatparkeerplaatsen-Gent (Mobiliteitsbedrijf Gent)",
+   "Wegsegmenten Gent (Dienst Wegen, Bruggen en Waterlopen)",
+   "Parkeertariefzones Gent (Mobiliteitsbedrijf Gent)",
+   "Gegunde parkeerverboden Gent (Mobiliteitsbedrijf Gent), live gelezen door de pagina",
+   "Parkeertarieven op straat: de uren van de zones (Stad Gent)",
+   "Retributiereglement straatparkeren vanaf 1 april 2026 (Stad Gent): zones, retributies, feestdagen"
+  ]
+ }
+}
