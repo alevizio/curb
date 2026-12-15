@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { boeHolidays, englishHolidays, LOCAL, blueRules, GREEN_RULES, SAT_MORNING, PAID, CENTRO, nameKey, shortName, barrioName,
-  strokeOf, covered, sideColour, kindOf, FLAG, CENTER_M, residentsAround, holidayLists, orangeEnd, orangeRules, orangeEnough } from './valencia.mjs';
+  strokeOf, covered, sideColour, kindOf, FLAG, CENTER_M, residentsAround, holidayLists, orangeEnd, orangeRules, oraEnough } from './valencia.mjs';
 
 // each hour of a week (Sunday 0:00 is 0) a side's weekly rules cover, by kind: its paid ones (flag 128) and the rest
 function weekCover(rules) {
@@ -89,12 +89,12 @@ describe('rules', () => {
     const { paid: p, res: r } = weekCover([...paid, ...res]);
     expect(p.every((x, h) => x + r[h] === 1)).toBe(true);
   });
-  it('an orange side shows where its bays mark a quarter of its curb or 30 m (Gran Via de Ferran el Catòlic: 6 m of 107)', () => {
-    expect(orangeEnough(6, 107)).toBe(false);
-    expect(orangeEnough(21, 127)).toBe(false);   // Carrer de les Garrigues: motorcycle bays along it
-    expect(orangeEnough(30, 400)).toBe(true);
-    expect(orangeEnough(11, 63)).toBe(true);     // a quarter of 43 m
-    expect(orangeEnough(5, 18)).toBe(true);      // a short block: a quarter of half of it
+  it('a blue or orange side shows where its bays mark a quarter of its curb or 30 m (Gran Via de Ferran el Catòlic: 6 m of 107)', () => {
+    expect(oraEnough(6, 107)).toBe(false);
+    expect(oraEnough(21, 127)).toBe(false);   // Carrer de les Garrigues: motorcycle bays along it
+    expect(oraEnough(30, 400)).toBe(true);
+    expect(oraEnough(11, 63)).toBe(true);     // a quarter of 43 m
+    expect(oraEnough(5, 18)).toBe(true);      // a short block: a quarter of half of it
   });
   it('the holidays\' lists the holiday rules name: a weekday\'s, a Saturday\'s (never a Sunday\'s: no paid hours then)', () => {
     const h = { '2026-12-08': 'Immaculate Conception', '2026-12-25': 'Christmas Day', '2027-05-01': 'Labour Day', '2027-08-15': 'Assumption of Mary' };

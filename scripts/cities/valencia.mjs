@@ -169,12 +169,12 @@ export function holidayLists(holidays, keys) {
 /** The orange zone's rotation hours (ora-valencia.es, "Horarios y tarifas" and its FAQ): Monday to Friday 9 to 20 in Ciutat Vella
  *  (district 1), 9 to 19 in Russafa, El Botànic, La Roqueta and La Petxina; Saturday 9 to 15. */
 export const orangeEnd = (district) => (String(district) === '1' ? 20 : 19);
-/** An orange side shows only where its orange bays mark a quarter of the block's curb (less 20 m of corners, at least half of it)
- *  or 30 m (Lisbon's rule for a side's lines, scripts/cities/lisbon.mjs MIN_SHARE and MIN_OWN): on Street View, Gran Via de Ferran
- *  el Catòlic's 6 m of orange strokes at its corner drew 107 m of curb that is a bike lane, Carrer de les Garrigues's 21 m drew 127
- *  m of motorcycle bays. Its verdict is "residents only" at night: it says so only where the paint does. */
-export const ORANGE_SHARE = 0.25, ORANGE_OWN = 30;
-export const orangeEnough = (metres, blockLen) => metres >= ORANGE_OWN || metres >= ORANGE_SHARE * Math.max(blockLen - 20, blockLen / 2);
+/** A blue or orange side shows only where its bays of that colour mark a quarter of the block's curb (less 20 m of corners, at
+ *  least half of it) or 30 m (Lisbon's rule for a side's lines, scripts/cities/lisbon.mjs MIN_SHARE and MIN_OWN): on Street View,
+ *  Gran Via de Ferran el Catòlic's 6 m of orange strokes at its corner drew 107 m of curb that is a bike lane, Carrer de les
+ *  Garrigues's 21 m drew 127 m of motorcycle bays. A side says what its paint says, where the paint is. */
+export const ORA_SHARE = 0.25, ORA_OWN = 30;
+export const oraEnough = (metres, blockLen) => metres >= ORA_OWN || metres >= ORA_SHARE * Math.max(blockLen - 20, blockLen / 2);
 /** An orange side: paid in its rotation hours (flag 128, the rate `naranja`), holidays off, then residents only every other hour
  *  (residentsAround). */
 export function orangeRules(end) {
@@ -419,12 +419,14 @@ async function main() {
     if (c.mixed) mixed.push(k);
     const street = (list.find((p) => p.named) || list[0]).s.street;
     if (c.colour === 'Verde') { sideOut.set(k, { colour: 'Verde', rules: GREEN_RULES, list }); continue; }
+    if (!oraEnough(c.metres, lenOf(list[0].block.coords.map(xy)))) {
+      skipped.push({ side: k, why: `${c.colour === 'Naranja' ? 'orange' : 'blue'} bays along under a quarter of the curb and under 30 m` }); continue;
+    }
     // the district where the side's own strokes lie: the blue rate, the orange zone's hours
     const mine = list.filter((p) => kindOf(p.s.grupo, p.s.color) === c.colour);
     const mid = [mine.reduce((t, p) => t + p.s.m[0], 0) / mine.length, mine.reduce((t, p) => t + p.s.m[1], 0) / mine.length];
     const d = areaAt(districts, [mid[0] / KX + LON0, mid[1] / KY + LAT0]), district = d ? String(d.properties.coddistrit) : '';
     if (c.colour === 'Naranja') {
-      if (!orangeEnough(c.metres, lenOf(list[0].block.coords.map(xy)))) { skipped.push({ side: k, why: 'orange bays along under a quarter of the curb and under 30 m' }); continue; }
       const end = orangeEnd(district);
       orange.push({ side: k, street, metres: Math.round(c.metres), end });
       sideOut.set(k, { colour: 'Naranja', rules: orangeRules(end), street, list });

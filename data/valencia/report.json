@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T18:02:33.447Z",
+ "generated": "2026-12-15T18:21:30.779Z",
  "in": {
   "strokes": 33423,
   "byColour": {
@@ -37,23 +37,24 @@
  },
  "sides": {
   "withStrokes": 1279,
-  "drawn": 854,
-  "skipped": 425,
+  "drawn": 796,
+  "skipped": 483,
   "skippedWhy": {
    "no bay a car may use": 270,
    "ordinary white bays, outside the ORA, are most of its curb": 73,
    "its bays lie on the street's centerline: the side can't be told": 53,
+   "blue bays along under a quarter of the curb and under 30 m": 58,
    "motorcycle, reduced mobility or loading bays are most of the curb": 14,
    "orange bays along under a quarter of the curb and under 30 m": 15
   },
   "byKind": {
-   "paid": 513,
+   "paid": 455,
    "never": 83,
    "paidThenResidents": 258
   },
   "blueByRate": {
-   "general": 241,
-   "centro": 272
+   "general": 221,
+   "centro": 234
   },
   "mixedColours": 7,
   "mixedExamples": [
@@ -65,7 +66,7 @@
    "130037745-130037746|L",
    "130037745-130037746|R"
   ],
-  "saturdayMorningOnly": 44,
+  "saturdayMorningOnly": 42,
   "saturdayMorningExamples": [
    "Carrer de la Democràcia (L)",
    "Carrer de Llorca (L)",
@@ -99,9 +100,9 @@
   }
  },
  "out": {
-  "blocks": 646,
-  "sides": 854,
-  "bothSides": 208,
+  "blocks": 607,
+  "sides": 796,
+  "bothSides": 189,
   "noStreetName": 0,
   "noBarrio": 0
  },
