@@ -61,6 +61,11 @@ export const PUBLIC = [
   // "paid, then residents only" view; Madrid's SER spaces, priced by environmental label. Each City's data (CC BY 4.0, credited)
   // on OpenStreetMap streets (ODbL, segments.json marked)
   'valencia', 'madrid',
+  // owner, 2026-12-15: translate before launch (its turn after the Dutch cities): Strasbourg, Rennes and Paris, France's first, in
+  // France's French (page and alerts; English a tap away) with the paid card "Hours + price"; Strasbourg's rows of marked parking
+  // (Licence Ouverte 2.0, credited), Rennes Métropole's paid streets and bays and the Ville de Paris's parking placements (both
+  // ODbL) on OpenStreetMap streets (ODbL, segments.json marked); Rennes only on the sides a 2024 paid bay backs
+  'strasbourg', 'rennes', 'paris',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

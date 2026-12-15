@@ -939,6 +939,54 @@
       "destination": "/madrid/n/:slug.html"
     },
     {
+      "source": "/paris",
+      "destination": "/paris.html"
+    },
+    {
+      "source": "/rennes",
+      "destination": "/rennes.html"
+    },
+    {
+      "source": "/strasbourg",
+      "destination": "/strasbourg.html"
+    },
+    {
+      "source": "/strasbourg/about",
+      "destination": "/strasbourg/about.html"
+    },
+    {
+      "source": "/rennes/about",
+      "destination": "/rennes/about.html"
+    },
+    {
+      "source": "/paris/about",
+      "destination": "/paris/about.html"
+    },
+    {
+      "source": "/strasbourg/n",
+      "destination": "/strasbourg/n/index.html"
+    },
+    {
+      "source": "/strasbourg/n/:slug",
+      "destination": "/strasbourg/n/:slug.html"
+    },
+    {
+      "source": "/rennes/n",
+      "destination": "/rennes/n/index.html"
+    },
+    {
+      "source": "/rennes/n/:slug",
+      "destination": "/rennes/n/:slug.html"
+    },
+    {
+      "source": "/paris/n",
+      "destination": "/paris/n/index.html"
+    },
+    {
+      "source": "/paris/n/:slug",
+      "destination": "/paris/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

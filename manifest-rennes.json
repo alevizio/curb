@@ -1,7 +1,7 @@
 {
-  "name": "CURB Rennes (preview)",
+  "name": "CURB Rennes",
   "short_name": "CURB Rennes",
-  "description": "Rennes parking rules, block by block. A preview on the City's open data.",
+  "description": "Rennes parking rules, block by block, from the City's open data.",
   "start_url": "/rennes",
   "scope": "/",
   "display": "standalone",

@@ -1,7 +1,7 @@
 # Rennes, France
 
-Built 15 December 2026 by [city-build.md](city-build.md), with France's French (lib/i18n-fr.js, `'fr-FR'`). A **local preview**:
-not in `scripts/cities/public.mjs`. Build: `node scripts/cities/rennes.mjs [--refresh]` (inputs cached in `private/cache/rennes/`),
+Built 15 December 2026 by [city-build.md](city-build.md), with France's French (lib/i18n-fr.js, `'fr-FR'`). **Public since 15
+December 2026** (`scripts/cities/public.mjs`). Build: `node scripts/cities/rennes.mjs [--refresh]` (inputs cached in `private/cache/rennes/`),
 tests: `npx vitest run scripts/cities/rennes.test.mjs scripts/cities/france.test.mjs`. Output: `data/rennes/segments.json`
 (0.6 MB), `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
 
@@ -17,7 +17,7 @@ tests: `npx vitest run scripts/cities/rennes.test.mjs scripts/cities/france.test
   side counts catch up.
 - **The City's 893 meters agree**: 784 have a drawn side within 25 m, every one of them paid (770 on the paid side itself); the
   109 others stand on the streets left blank.
-- **Street View: 1 of 8 conclusive checks disagrees**, within the one in six: Rennes can launch. The first round (2 of 6, both
+- **Street View: 1 of 8 conclusive checks disagrees**, within the one in six: Rennes launched with Strasbourg and Paris. The first round (2 of 6, both
   from drawing both sides of a paid line) is below, with the fix it led to.
 - **The paid card**: "€2.40 to €14.40 an hour · 4 hours max" (red), "€1.33 to €4.29 an hour · 8 hours max" (green), the hours
   "Mon to Sat, 9AM to 12PM, 2PM to 7PM", the zone. The City charges by the slice; the span runs from the first slice's rate to

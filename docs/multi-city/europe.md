@@ -7,9 +7,9 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 |---|---|---|---|
 | Barcelona | paid zones: trams and horaris | CC BY 4.0 | Spanish |
 | Camden (London) | bays and suspensions | OGL v3 | English |
-| Strasbourg | parking rows | Licence Ouverte | French |
+| Strasbourg | parking rows | Licence Ouverte | France's French (public 15 December: [strasbourg.md](strasbourg.md)) |
 | Valencia, Madrid | ORA lines, SER points | CC BY | Spanish (public 15 December: [valencia.md](valencia.md), [madrid.md](madrid.md); Valencia without its orange zone) |
-| Paris, Rennes | parking data | ODbL (share-alike: mark the data files) | French |
+| Paris, Rennes | parking data | ODbL (share-alike: mark the data files) | France's French (public 15 December: [paris.md](paris.md), [rennes.md](rennes.md)) |
 | Stockholm | service days (servicedagar), on OpenStreetMap streets | free reuse, no licence; streets ODbL (marked) | Swedish (public 15 December: [stockholm.md](stockholm.md)) |
 | Amsterdam, Den Haag | every bay, RDW's paid areas, on the national road file (NWB) | CC0 | Dutch (public 15 December: [amsterdam.md](amsterdam.md), [den-haag.md](den-haag.md)) |
 | Gent | every bay and the City's road segments; temporary bans read live | Modellicentie Gratis Hergebruik (credit Stad Gent) | Dutch, Belgium's words (public 15 December: [gent.md](gent.md)) |
@@ -83,7 +83,7 @@ Camden went public on 15 December ([camden.md](camden.md)). Done for every city 
 Still open: French of France, the readable pages in Spanish or French, the forfait post-stationnement words, and the other
 countries' names in Request a city.
 
-## Built with Strasbourg, Rennes and Paris (15 December 2026, local previews)
+## Built with Strasbourg, Rennes and Paris (public 15 December 2026)
 
 | Need | Done in |
 |---|---|
@@ -96,8 +96,7 @@ countries' names in Request a city.
 | Room above an accented capital in the verdict headline ("JUSQU’À", "MÅN") on a page in another language than English | city-page.mjs |
 | Request a city's names for France, its départements and regions; app events from France (FR) | api/_live-cities.js, api/client-error.js |
 
-Still open: the readable pages in French (the owner's decision 6 of 16 December) and the About page's count, at the first
-French city's launch.
+Still open: the readable pages in French (the owner's decision 6 of 16 December): /<id>/about and the street pages are English.
 
 ## What each city still needs
 

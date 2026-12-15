@@ -1,7 +1,7 @@
 # Paris, France
 
-Built 15 December 2026 by [city-build.md](city-build.md), with France's French (lib/i18n-fr.js, `'fr-FR'`). A **local preview**:
-not in `scripts/cities/public.mjs`. Build: `node scripts/cities/paris.mjs [--refresh]` (inputs cached in `private/cache/paris/`),
+Built 15 December 2026 by [city-build.md](city-build.md), with France's French (lib/i18n-fr.js, `'fr-FR'`). **Public since 15
+December 2026** (`scripts/cities/public.mjs`). Build: `node scripts/cities/paris.mjs [--refresh]` (inputs cached in `private/cache/paris/`),
 tests: `npx vitest run scripts/cities/paris.test.mjs scripts/cities/france.test.mjs`. Output: `data/paris/segments.json` (3.7 MB),
 `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
 

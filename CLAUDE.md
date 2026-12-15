@@ -425,7 +425,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   dates day first, French spacing before : ; ! ?. EXACT_FR, ATTR_FR, PHRASES_FR, RULES_FR and KEYED_FR (shared rules worded
   otherwise, by key) go only through franceOf: Montréal's words never change. CURB_FR.text turns the share texts and calendar
   events French while the page is. Pushes: COPY_FR_FR in lib/notify-core.js (a 'fr' watch whose city's config carries `dialect:
-  'fr-FR'`), the web button "J’ai déplacé ma voiture". Strasbourg, Rennes and Paris (local previews, 2026-12-15; Rennes draws only the
+  'fr-FR'`), the web button "J’ai déplacé ma voiture". Strasbourg, Rennes and Paris (public 2026-12-15; Rennes draws only the
   sides a 2024 paid bay backs: rennes.md): the City's paid,
   free and delivery curbs placed on OpenStreetMap streets (ODbL, segments.json marked), the paid card's span from the first hour's
   price to the dearest hour's (French grids go by duration), the FPS in paidAfterpass, holidays from scripts/cities/france.mjs

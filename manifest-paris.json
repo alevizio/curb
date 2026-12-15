@@ -1,7 +1,7 @@
 {
-  "name": "CURB Paris (preview)",
+  "name": "CURB Paris",
   "short_name": "CURB Paris",
-  "description": "Paris parking rules, block by block. A preview on the City's open data.",
+  "description": "Paris parking rules, block by block, from the City's open data.",
   "start_url": "/paris",
   "scope": "/",
   "display": "standalone",

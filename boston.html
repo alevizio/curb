@@ -1065,7 +1065,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>54 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>57 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1180,7 +1180,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">54 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">57 cities</b>.</p>
   <p>You're on Boston's map: every swept curb colored by its <b>next street sweep</b>. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -3883,6 +3883,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"la-county","name":"Unincorporated LA County","region":"California","path":"/la-county","center":[34.0352,-118.1598],"bounds":[[33.84663,-118.25645],[34.21669,-117.83765]]},
 {"id":"madison","name":"Madison","region":"Wisconsin","path":"/madison","center":[43.088,-89.355],"bounds":[[42.9996,-89.5716],[43.1719,-89.2339]]},
 {"id":"philadelphia","name":"Philadelphia","region":"Pennsylvania","path":"/philadelphia","center":[39.9905,-75.155],"bounds":[[39.9047,-75.2553],[40.0575,-75.0395]]},
+{"id":"paris","name":"Paris","region":"France","path":"/paris","center":[48.8606,2.3376],"bounds":[[48.815985,2.239699],[48.901671,2.445007]]},
 {"id":"riverside","name":"Riverside","region":"California","path":"/riverside","center":[33.961,-117.3915],"bounds":[[33.8676,-117.5284],[34.0237,-117.2738]]},
 {"id":"stockholm","name":"Stockholm","region":"Sweden","path":"/stockholm","center":[59.3165,18.0715],"bounds":[[59.2291,17.7939],[59.422,18.1955]]},
 {"id":"boston","name":"Boston","region":"Massachusetts","path":"/boston","center":[42.355,-71.0656],"bounds":[[42.24,-71.18],[42.4,-70.99]]},
@@ -3897,6 +3898,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"gent","name":"Gent","region":"Belgium","path":"/gent","center":[51.0543,3.7232],"bounds":[[50.9939,3.6393],[51.1599,3.8184]]},
 {"id":"san-diego","name":"San Diego","region":"California","path":"/san-diego","center":[32.7172,-117.16],"bounds":[[32.5438,-117.2815],[33.0529,-116.9278]]},
 {"id":"duluth","name":"Duluth","region":"Minnesota","path":"/duluth","center":[46.8051,-92.0866],"bounds":[[46.6541,-92.2779],[46.8805,-91.9257]]},
+{"id":"strasbourg","name":"Strasbourg","region":"France","path":"/strasbourg","center":[48.5833,7.7458],"bounds":[[48.522112,7.687372],[48.627224,7.805125]]},
 {"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.8261,-78.912],[42.9644,-78.799]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},
 {"id":"san-jose","name":"San Jose","region":"California","path":"/san-jose","center":[37.3455,-121.8332],"bounds":[[37.2414,-122.0174],[37.4358,-121.7889]]},
@@ -3915,6 +3917,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"everett","name":"Everett","region":"Massachusetts","path":"/everett","center":[42.4084,-71.0537],"bounds":[[42.3942,-71.071],[42.4236,-71.0291]]},
 {"id":"norfolk","name":"Norfolk","region":"Virginia","path":"/norfolk","center":[36.8802,-76.2884],"bounds":[[36.8209,-76.3294],[36.9692,-76.1771]]},
 {"id":"culver-city","name":"Culver City","region":"California","path":"/culver-city","center":[34.0079,-118.4061],"bounds":[[33.9752,-118.4474],[34.0337,-118.3715]],"area":[[34.0119,-118.3732],[34.0115,-118.3796],[34.0126,-118.3852],[34.0097,-118.3873],[34.0017,-118.391],[34.0004,-118.3827],[33.9963,-118.384],[33.9965,-118.3851],[33.9935,-118.3861],[33.9922,-118.3836],[33.989,-118.3879],[33.9891,-118.3825],[33.9909,-118.3825],[33.9923,-118.379],[33.9888,-118.379],[33.9784,-118.3848],[33.9785,-118.3855],[33.9769,-118.3866],[33.9821,-118.3977],[33.9832,-118.3985],[33.9839,-118.3949],[33.9881,-118.3988],[33.9865,-118.4013],[33.9895,-118.4061],[33.9905,-118.4052],[33.9921,-118.4079],[33.993,-118.4059],[33.9947,-118.4051],[33.9958,-118.4028],[33.9991,-118.401],[33.9999,-118.4016],[34.0014,-118.4008],[34.0016,-118.3998],[34.0035,-118.4028],[33.9992,-118.4059],[34.0012,-118.4091],[34.0005,-118.4096],[34.0037,-118.4144],[34.0005,-118.4162],[33.9976,-118.4197],[33.9964,-118.4312],[33.9903,-118.4303],[33.9899,-118.4298],[33.9893,-118.4309],[33.9915,-118.4325],[33.9953,-118.4371],[33.9906,-118.447],[33.9933,-118.4484],[33.9943,-118.4447],[33.9954,-118.4434],[33.9936,-118.4425],[33.9997,-118.4304],[34.0001,-118.4307],[34.0013,-118.4284],[33.9981,-118.4259],[33.9987,-118.4203],[34.0007,-118.4182],[34.0044,-118.4211],[34.0066,-118.4174],[34.0091,-118.4194],[34.0088,-118.4201],[34.0104,-118.4214],[34.0186,-118.407],[34.0169,-118.4056],[34.02,-118.4004],[34.0211,-118.4013],[34.0215,-118.4006],[34.0209,-118.4002],[34.0213,-118.3995],[34.0208,-118.3991],[34.0218,-118.3975],[34.0229,-118.3984],[34.0294,-118.3872],[34.0289,-118.3864],[34.0302,-118.3842],[34.0324,-118.3759],[34.0351,-118.3696],[34.0299,-118.3719],[34.0304,-118.3736],[34.0286,-118.3762],[34.0262,-118.3771],[34.0259,-118.3765],[34.0239,-118.3769],[34.0214,-118.3779],[34.0208,-118.3814],[34.018,-118.378],[34.0183,-118.3728],[34.0151,-118.3742],[34.0119,-118.3732]]},
+{"id":"rennes","name":"Rennes","region":"France","path":"/rennes","center":[48.1113,-1.68],"bounds":[[48.092312,-1.707692],[48.131228,-1.655712]]},
 {"id":"sacramento","name":"Sacramento","region":"California","path":"/sacramento","center":[38.5785,-121.4688],"bounds":[[38.438,-121.5608],[38.6856,-121.3629]]},
 {"id":"lodi","name":"Lodi","region":"New Jersey","path":"/lodi","center":[40.8779,-74.0834],"bounds":[[40.8584,-74.1026],[40.8974,-74.0641]]},
 {"id":"valencia","name":"Valencia","region":"Spain","path":"/valencia","center":[39.4669,-0.3748],"bounds":[[39.450501,-0.401147],[39.490258,-0.334103]]},

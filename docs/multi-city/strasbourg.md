@@ -1,7 +1,7 @@
 # Strasbourg, France
 
 Built 15 December 2026 by [city-build.md](city-build.md), with France's French (lib/i18n-fr.js, `'fr-FR'`; the groundwork is in
-[europe.md](europe.md)). A **local preview**: not in `scripts/cities/public.mjs`. Build: `node scripts/cities/strasbourg.mjs
+[europe.md](europe.md)). **Public since 15 December 2026** (`scripts/cities/public.mjs`). Build: `node scripts/cities/strasbourg.mjs
 [--refresh]` (inputs cached in `private/cache/strasbourg/`), tests: `npx vitest run scripts/cities/strasbourg.test.mjs
 scripts/cities/france.test.mjs`. Output: `data/strasbourg/segments.json` (1.1 MB), `city.json`, `report.json`. Every number below is
 in `report.json`. No people's names.

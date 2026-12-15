@@ -627,6 +627,30 @@ Sources:
 - Parking infractions and associated fines (the ban: $105 within 15 days, $125) (license: City page): https://ottawa.ca/en/parking-roads-and-travel/parking/regulations-and-restrictions/parking-infractions-and-associated-fines
 - City of Ottawa on Bluesky (@en.ottawa.ca): last winter's bans, in report.json (license: City posts): https://bsky.app/profile/en.ottawa.ca
 
+## Paris, France
+
+Map: https://curb.guide/paris. Rules page: https://curb.guide/paris/about. JSON: https://curb.guide/data/paris/city.json
+
+Parking rules. Paris's street parking is paid Monday to Saturday, 9 AM to 8 PM, August included, 6 hours at most in one place; it's free on Sundays and public holidays. Zone 1 (the Centre and the 5th to the 11th arrondissements) costs more than zone 2 (the 12th to the 20th). Delivery bays are for deliveries Monday to Saturday, 7 AM to 8 PM.
+
+Delivery bay: for deliveries Monday to Saturday, 7 AM to 8 PM, any car may park outside those hours; a bay marked with a double yellow line is for deliveries at all times. Parking there is a €35 fine, and the car can be towed.
+
+Fine: €35. Tow: sometimes.
+
+Ville de Paris holidays in CURB's data: Jour de l’An (Thu, Jan 1, 2026); Lundi de Pâques (Mon, Apr 6, 2026); Fête du Travail (Fri, May 1, 2026); Victoire 1945 (Fri, May 8, 2026); Ascension (Thu, May 14, 2026); Lundi de Pentecôte (Mon, May 25, 2026); Fête nationale (Tue, Jul 14, 2026); Assomption (Sat, Aug 15, 2026); Toussaint (Sun, Nov 1, 2026); Armistice 1918 (Wed, Nov 11, 2026); Noël (Fri, Dec 25, 2026); Jour de l’An (Fri, Jan 1, 2027); Lundi de Pâques (Mon, Mar 29, 2027); Fête du Travail (Sat, May 1, 2027); Ascension (Thu, May 6, 2027); Victoire 1945 (Sat, May 8, 2027); Lundi de Pentecôte (Mon, May 17, 2027); Fête nationale (Wed, Jul 14, 2027); Assomption (Sun, Aug 15, 2027); Toussaint (Mon, Nov 1, 2027); Armistice 1918 (Thu, Nov 11, 2027); Noël (Sat, Dec 25, 2027).
+
+The City's own page: https://www.paris.fr/pages/payer-son-stationnement-2129
+
+Sources:
+- Stationnement sur voie publique - emplacements (opendata.paris.fr) (license: ODbL 1.0, Ville de Paris; data/paris/segments.json is offered under the ODbL): https://opendata.paris.fr/explore/dataset/stationnement-voie-publique-emplacements/
+- OpenStreetMap streets (the blocks the placements are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Payer son stationnement: hours, zones and the 6 hour limit (paris.fr) (license: City page): https://www.paris.fr/pages/payer-son-stationnement-2129
+- Le forfait post-stationnement (paris.fr) (license: City page): https://www.paris.fr/pages/forfait-post-stationnement-et-recours-administratif-prealable-obligatoire-5260
+- Le stationnement résidentiel (paris.fr) (license: City page): https://www.paris.fr/pages/stationnement-residentiel-mode-d-emploi-2078
+- Livraisons: the delivery bays (paris.fr) (license: City page): https://www.paris.fr/pages/logistique-marchandises-livraisons-4738
+- Délibération 2024 DVD 43-1: the visitor grid by zone and weight (license: City council): https://cdn.paris.fr/paris/2024/05/06/dvd-43-pj-NAS9.PDF
+- Jours fériés (service-public.gouv.fr) (license: Licence Ouverte 2.0): https://www.service-public.gouv.fr/particuliers/vosdroits/F2405
+
 ## Paterson, New Jersey
 
 Map: https://curb.guide/paterson. Rules page: https://curb.guide/paterson/about. JSON: https://curb.guide/data/paterson/city.json
@@ -681,6 +705,28 @@ The City's own page: https://www.pittsburghpa.gov/Resident-Services/Road-Mainten
 Sources:
 - Pittsburgh Street Centerline (Public Works; sweep_left and sweep_right) (license: Creative Commons CCZero (WPRDC)): https://data.wprdc.org/dataset/pittsburgh-street-centerlines
 - Neighborhoods (City of Pittsburgh), names only (license: City of Pittsburgh GIS data, provided as is (no license named)): https://services1.arcgis.com/YZCmUqbcsUpOKfj7/arcgis/rest/services/PGHWebNeighborhoods/FeatureServer/0
+
+## Rennes, France
+
+Map: https://curb.guide/rennes. Rules page: https://curb.guide/rennes/about. JSON: https://curb.guide/data/rennes/city.json
+
+Parking rules. Rennes's paid parking runs Monday to Saturday, 9 AM to noon and 2 PM to 7 PM, in two zones: red in the center (4 hours at most) and green around it (8 hours). It's free from noon to 2 PM, on Sundays and on public holidays.
+
+The posted sign wins.
+
+Fine: not published. Tow: sometimes.
+
+Ville de Rennes and Rennes Métropole holidays in CURB's data: Jour de l’An (Thu, Jan 1, 2026); Lundi de Pâques (Mon, Apr 6, 2026); Fête du Travail (Fri, May 1, 2026); Victoire 1945 (Fri, May 8, 2026); Ascension (Thu, May 14, 2026); Lundi de Pentecôte (Mon, May 25, 2026); Fête nationale (Tue, Jul 14, 2026); Assomption (Sat, Aug 15, 2026); Toussaint (Sun, Nov 1, 2026); Armistice 1918 (Wed, Nov 11, 2026); Noël (Fri, Dec 25, 2026); Jour de l’An (Fri, Jan 1, 2027); Lundi de Pâques (Mon, Mar 29, 2027); Fête du Travail (Sat, May 1, 2027); Ascension (Thu, May 6, 2027); Victoire 1945 (Sat, May 8, 2027); Lundi de Pentecôte (Mon, May 17, 2027); Fête nationale (Wed, Jul 14, 2027); Assomption (Sun, Aug 15, 2027); Toussaint (Mon, Nov 1, 2027); Armistice 1918 (Thu, Nov 11, 2027); Noël (Sat, Dec 25, 2027).
+
+The City's own page: https://transport.metropole.rennes.fr/stationnement-rennes/
+
+Sources:
+- Stationnement payant sur Rennes Métropole (data.rennesmetropole.fr) (license: ODbL 1.0, Rennes Métropole; data/rennes/segments.json is offered under the ODbL): https://data.rennesmetropole.fr/explore/dataset/stationnement_payant_rennes/
+- Emprises de stationnement sur le secteur payant de Rennes (data.rennesmetropole.fr) (license: ODbL 1.0, Rennes Métropole): https://data.rennesmetropole.fr/explore/dataset/emprise_stationnement_rennes/
+- OpenStreetMap streets (the blocks the lines and bays are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Payer son stationnement: rates and the forfait post-stationnement (Rennes Métropole) (license: City page): https://transport.metropole.rennes.fr/payer-son-stationnement/
+- Le stationnement à Rennes: hours and zones (Rennes Métropole) (license: City page): https://transport.metropole.rennes.fr/stationnement-rennes/
+- Jours fériés (service-public.fr) (license: Licence Ouverte 2.0): https://www.service-public.fr/particuliers/vosdroits/F2405
 
 ## Revere, Massachusetts
 
@@ -944,6 +990,29 @@ Sources:
 - Servicedagar: the City of Stockholm's parking API (Trafikkontoret, LTF-Tolken) (license: Free to reuse, no licence (Stockholms stad)): https://openparking.stockholm.se/Home/Parking
 - Streets: OpenStreetMap contributors (Overpass API) (license: ODbL 1.0): https://www.openstreetmap.org/copyright
 - Service time, fines and public holidays: the City's parking pages (parkering.stockholm) (license: City page): https://parkering.stockholm/parkeringsregler/servicetider/
+
+## Strasbourg, France
+
+Map: https://curb.guide/strasbourg. Rules page: https://curb.guide/strasbourg/about. JSON: https://curb.guide/data/strasbourg/city.json
+
+Parking rules. Strasbourg's paid parking runs Monday to Saturday, 9 AM to 7 PM, in three zones: red (3 hours at most), orange (4 hours) and green (5 hours). It's free on Sundays and public holidays, Good Friday and 26 December included. Outside the paid zones most marked spaces are free, and delivery bays are for deliveries on working days, 7 AM to 7 PM.
+
+Delivery bay: for deliveries on working days, 7 AM to 7 PM; any car may park outside those hours. Parking there in them is a €35 fine (stationnement gênant), and the car can be towed.
+
+Fine: €35. Tow: sometimes.
+
+Ville et Eurométropole de Strasbourg holidays in CURB's data: Jour de l’An (Thu, Jan 1, 2026); Vendredi saint (Fri, Apr 3, 2026); Lundi de Pâques (Mon, Apr 6, 2026); Fête du Travail (Fri, May 1, 2026); Victoire 1945 (Fri, May 8, 2026); Ascension (Thu, May 14, 2026); Lundi de Pentecôte (Mon, May 25, 2026); Fête nationale (Tue, Jul 14, 2026); Assomption (Sat, Aug 15, 2026); Toussaint (Sun, Nov 1, 2026); Armistice 1918 (Wed, Nov 11, 2026); Noël (Fri, Dec 25, 2026); Saint-Étienne (Sat, Dec 26, 2026); Jour de l’An (Fri, Jan 1, 2027); Vendredi saint (Fri, Mar 26, 2027); Lundi de Pâques (Mon, Mar 29, 2027); Fête du Travail (Sat, May 1, 2027); Ascension (Thu, May 6, 2027); Victoire 1945 (Sat, May 8, 2027); Lundi de Pentecôte (Mon, May 17, 2027); Fête nationale (Wed, Jul 14, 2027); Assomption (Sun, Aug 15, 2027); Toussaint (Mon, Nov 1, 2027); Armistice 1918 (Thu, Nov 11, 2027); Noël (Sat, Dec 25, 2027); Saint-Étienne (Sun, Dec 26, 2027).
+
+The City's own page: https://www.strasbourg.eu/fr/stationnement-visiteur
+
+Sources:
+- Le stationnement des véhicules (data.strasbourg.eu) (license: Licence Ouverte 2.0, Ville et Eurométropole de Strasbourg): https://data.strasbourg.eu/explore/dataset/vo_st_stationmnt_vehi/
+- Zones de stationnement payant (data.strasbourg.eu) (license: Licence Ouverte 2.0, Ville et Eurométropole de Strasbourg): https://data.strasbourg.eu/explore/dataset/stationnement-payant/
+- OpenStreetMap streets (the blocks the rows are placed on) (license: ODbL 1.0, © OpenStreetMap contributors; data/strasbourg/segments.json is offered under the ODbL): https://www.openstreetmap.org/copyright
+- Stationnement visiteur: hours, tariffs and the forfait post-stationnement (strasbourg.eu) (license: City page): https://www.strasbourg.eu/fr/stationnement-visiteur
+- Arrêté P2024-106, stationnement payant, tous secteurs (license: City order): https://www.strasbourg.eu/documents/976405/1084289/2024_09_STATIONNEMENT+PAYANT+-+ARRETE+MODIFICATIF+GENERAL+TOUS+SECTEURS.pdf/658c3a69-20d6-08ef-4c2e-6e04863595f8
+- Aires de livraison: utilisation réglementée (strasbourg.eu) (license: City page): https://www.strasbourg.eu/aires-livraison-utilisation-reglementee
+- Jours fériés, Alsace-Moselle included (service-public.fr) (license: Licence Ouverte 2.0): https://www.service-public.fr/particuliers/vosdroits/F2405
 
 ## Syracuse, New York
 

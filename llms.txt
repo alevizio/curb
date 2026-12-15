@@ -1,6 +1,6 @@
 # CURB, curb.guide
 
-> Free, open source (MIT) street sweeping and parking maps for 54 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands and Belgium. Every curb side is
+> Free, open source (MIT) street sweeping and parking maps for 57 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium and France. Every curb side is
 > colored by its next street sweep (or the city's other towable or ticketed rule, like alternate side or winter night
 > parking), with free alerts the evening before and 30 minutes before. No account, no ads. Each map is built from the
 > schedule its city publishes. The posted street sign always has the final word.
@@ -44,9 +44,11 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Norfolk, Virginia](https://curb.guide/norfolk): street sweeping, $60 ticket, tow on some streets. Rules in plain words: https://curb.guide/norfolk/about. Rules as JSON: https://curb.guide/data/norfolk/city.json
 - [Oakland, California](https://curb.guide/oakland): street sweeping, $72 ticket. Rules in plain words: https://curb.guide/oakland/about. Rules as JSON: https://curb.guide/data/oakland/city.json
 - [Ottawa, Ontario](https://curb.guide/ottawa): winter parking, $125 ticket, tow on some streets. Rules in plain words: https://curb.guide/ottawa/about. Rules as JSON: https://curb.guide/data/ottawa/city.json
+- [Paris, France](https://curb.guide/paris): parking rules, €35 ticket, tow on some streets. Rules in plain words: https://curb.guide/paris/about. Rules as JSON: https://curb.guide/data/paris/city.json
 - [Paterson, New Jersey](https://curb.guide/paterson): street cleaning, $50 ticket, tow. Rules in plain words: https://curb.guide/paterson/about. Rules as JSON: https://curb.guide/data/paterson/city.json
 - [Philadelphia, Pennsylvania](https://curb.guide/philadelphia): street cleaning, $31 ticket. Rules in plain words: https://curb.guide/philadelphia/about. Rules as JSON: https://curb.guide/data/philadelphia/city.json
 - [Pittsburgh, Pennsylvania](https://curb.guide/pittsburgh): street cleaning, $30 ticket. Rules in plain words: https://curb.guide/pittsburgh/about. Rules as JSON: https://curb.guide/data/pittsburgh/city.json
+- [Rennes, France](https://curb.guide/rennes): parking rules, tow on some streets. Rules in plain words: https://curb.guide/rennes/about. Rules as JSON: https://curb.guide/data/rennes/city.json
 - [Revere, Massachusetts](https://curb.guide/revere): street sweeping, $50 ticket, tow. Rules in plain words: https://curb.guide/revere/about. Rules as JSON: https://curb.guide/data/revere/city.json
 - [Riverside, California](https://curb.guide/riverside): street sweeping, $46 ticket. Rules in plain words: https://curb.guide/riverside/about. Rules as JSON: https://curb.guide/data/riverside/city.json
 - [Rochester, Minnesota](https://curb.guide/rochester-mn): alternate side parking, $35 ticket, tow on some streets. Rules in plain words: https://curb.guide/rochester-mn/about. Rules as JSON: https://curb.guide/data/rochester-mn/city.json
@@ -60,6 +62,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Sherbrooke, Quebec](https://curb.guide/sherbrooke): overnight parking, $130 ticket, tow on some streets. Rules in plain words: https://curb.guide/sherbrooke/about. Rules as JSON: https://curb.guide/data/sherbrooke/city.json
 - [Somerville, Massachusetts](https://curb.guide/somerville): street sweeping, $50 ticket, tow. Rules in plain words: https://curb.guide/somerville/about. Rules as JSON: https://curb.guide/data/somerville/city.json
 - [Stockholm, Sweden](https://curb.guide/stockholm): street cleaning, SEK 1,100 ticket, tow on some streets. Rules in plain words: https://curb.guide/stockholm/about. Rules as JSON: https://curb.guide/data/stockholm/city.json
+- [Strasbourg, France](https://curb.guide/strasbourg): parking rules, €35 ticket, tow on some streets. Rules in plain words: https://curb.guide/strasbourg/about. Rules as JSON: https://curb.guide/data/strasbourg/city.json
 - [Syracuse, New York](https://curb.guide/syracuse): odd/even parking, $40 to $75 ticket, tow on some streets. Rules in plain words: https://curb.guide/syracuse/about. Rules as JSON: https://curb.guide/data/syracuse/city.json
 - [Toronto, Ontario](https://curb.guide/toronto): winter parking, $50 ticket, tow on some streets. Rules in plain words: https://curb.guide/toronto/about. Rules as JSON: https://curb.guide/data/toronto/city.json
 - [Trois-Rivières, Quebec](https://curb.guide/trois-rivieres): night parking, $60 ticket, tow on some streets. Rules in plain words: https://curb.guide/trois-rivieres/about. Rules as JSON: https://curb.guide/data/trois-rivieres/city.json
