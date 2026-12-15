@@ -2,8 +2,9 @@
 // side, and a side's rule, with real rows of parking.brussels's data (read 15 December 2026).
 import { describe, it, expect } from 'vitest';
 import { daysOf, zoneName, hourlyRates, readRules, spaceWeek, fixText, nameKey, both, houseNumber, csvRows, wktPoints, placeSpaces,
-  lineSide, streetOfLine, sideRules } from './brussels.mjs';
-import { ST, SLOTS, frame, blockGrid, priceTable } from './dutch-curbs.mjs';
+  lineSide, streetOfLine, sideRules, BLUE_ZONE } from './brussels.mjs';
+import { ST, FLAG, SLOTS, frame, blockGrid, priceTable } from './dutch-curbs.mjs';
+import fs from 'node:fs';
 
 const HEAD = 'FID,code,type_validity,niscode,typreg_nameeng,type_nameeng,startday_nameeng,endday_nameeng,starthour,endhour,maxtime,freetime,charge30,charge60,charge120,charge180,charge240,chargeextra,fee';
 const RULES = csvRows([HEAD,
@@ -15,6 +16,9 @@ const RULES = csvRows([HEAD,
   'regulation_surfaces.6,PB05A00,dominant,21005,Red zone,Payable,Monday,Saturday,09:00,19:00,120,15,1.1,2.2,4.4,-,-,-,42',
   'regulation_surfaces.7,PB04A20,dominant,21004,Grey zone,Payable except permit,Monday,Sunday,09:00,21:00,270,20,0.9,3.6,9.2,14.8,20.4,-,47',
   'regulation_surfaces.8,PB01A41,event-based,21001,Event zone,Payable except permit,Sunday,Sunday,12:00,23:59,60,0,3.1,8.3,18.3,34.6,50.4,-,50',
+  'regulation_surfaces.9,PB04A40,dominant,21004,Blue zone,Disk,Monday,Saturday,09:00,21:00,120,0,-,-,-,-,-,-,37',
+  'regulation_surfaces.10,PB02A41,secondary,21002,Blue zone (weekend),Disk,Saturday,Sunday,08:30,19:30,120,0,-,-,-,-,-,-,37',
+  'regulation_surfaces.11,PB02A41,dominant,21002,Blue zone (week),Disk,Monday,Friday,15:30,19:30,120,0,-,-,-,-,-,-,37',
 ].join('\n'));
 const rules = readRules(RULES);
 const slot = (day, h, m = 0) => day * 96 + h * 4 + Math.floor(m / 15);
@@ -46,8 +50,11 @@ describe('the rule table', () => {
     expect(rules.PB15A00.windows[1].entry).toEqual({ rate: ['€3.60', '€5.60'], max: 120, zone: 'Red zone' });
     expect(rules.PB04A20.windows[0]).toMatchObject({ use: 'paid', sunday: true, from: 540, to: 1260, entry: { rate: ['€3.60', '€5.60'], max: 270 } });
     expect(rules.PB19A90.windows[0]).toMatchObject({ use: 'permit', to: 1440 });   // 23:59 ends the day
-    expect(rules.PB19A40.windows[0].use).toBe('limited');
+    expect(rules.PB19A40.windows[0]).toMatchObject({ use: 'limited', from: 540, to: 1080, max: 120 });
     expect(rules.PB01A41).toBe(undefined);
+  });
+  it('reads the City of Brussels\'s blue zone as its regulation does, 9 to 19, where the table says 9 to 21 (art. 7 §4)', () => {
+    expect(rules.PB04A40.windows[0]).toMatchObject({ use: 'limited', days: [1, 2, 3, 4, 5, 6], from: 540, to: 1140, max: 120 });
   });
 });
 
@@ -67,9 +74,19 @@ describe('a space\'s week, for a car without a residents\' card', () => {
     expect(w.use).toBe('no');
     expect(w.slots.every((s) => s === ST.NO)).toBe(true);
   });
-  it('is a time limit in a blue zone and in a 30 minute zone, which CURB doesn\'t draw yet', () => {
-    expect(spaceWeek({ typres: '0', code: 'PB19A40' }, rules).use).toBe('limited');
-    expect(spaceWeek({ typres: '16', code: 'PB09A30' }, rules).use).toBe('limited');
+  it('is a time limit in a blue zone\'s hours, its longest stay by the quarter hour, and free outside them', () => {
+    const w = spaceWeek({ typres: '0', code: 'PB19A40' }, rules);
+    expect(w.use).toBe('limited');
+    expect([w.slots[slot(1, 8, 45)], w.slots[slot(1, 9)], w.slots[slot(6, 17, 45)], w.slots[slot(6, 18)], w.slots[slot(0, 12)]]).toEqual([ST.FREE, ST.LIMITED, ST.LIMITED, ST.FREE, ST.FREE]);
+    expect([w.lim[slot(1, 9)], w.lim[slot(1, 8)]]).toEqual([120, 0]);
+    expect(w.sunday).toBe(false);
+    // Auderghem's: weekday afternoons and weekends, Sunday too
+    const a = spaceWeek({ typres: '0', code: 'PB02A41' }, rules);
+    expect([a.slots[slot(2, 15)], a.slots[slot(2, 16)], a.slots[slot(0, 9)]]).toEqual([ST.FREE, ST.LIMITED, ST.LIMITED]);
+    expect(a.sunday).toBe(true);
+  });
+  it('is unknown in a 30 or 60 minute or shop & go space, whose hours the data doesn\'t give', () => {
+    for (const typres of ['16', '17', '18']) expect(spaceWeek({ typres, code: 'PB09A30' }, rules).use, typres).toBe('other');
   });
   it('is residents only at every hour in a residents\' zone, free where the code is FREE, unknown for a code the table lacks', () => {
     expect(spaceWeek({ typres: '0', code: 'PB19A90' }, rules).slots.every((s) => s === ST.PERMIT)).toBe(true);
@@ -151,8 +168,37 @@ describe('a side\'s rule', () => {
     expect(never.rules.map((x) => x[5])).toEqual(Array(7).fill(33));
     expect(sideRules([bay('PB19A90'), bay('PB19A90')], priceTable()).rules.map((x) => x[5])).toEqual(Array(7).fill(289));
   });
-  it('is left out where a parking disc zone holds half its kerb', () => {
-    expect(sideRules([bay('PB19A40'), bay('PB09A30')], priceTable()).skip).toMatch(/parking disc/);
+  it('is a blue zone where most of its kerb is one: its hours flagged 512, its entry the stay and the disc', () => {
+    const prices = priceTable(), r = sideRules([bay('PB19A40'), bay('PB19A40'), bay('FREE')], prices);
+    expect(r.kind).toBe('limit');
+    expect(r.rules.map((x) => x.slice(0, 6))).toEqual([1, 2, 3, 4, 5, 6].map((d) => [d, 9, 18, 31, 0, FLAG.LIMIT]));
+    expect(prices.paid[r.rules[0][7]]).toEqual({ max: 120, disc: true, zone: BLUE_ZONE });
+    // a blue zone that holds on Sundays (Auderghem's weekends) holds on holidays too
+    expect(new Set(sideRules([bay('PB02A41'), bay('PB02A41')], priceTable()).rules.map((x) => x[5]))).toEqual(new Set([FLAG.LIMIT | FLAG.NOT_SUSPENDED]));
+  });
+  it('is left out where a blue zone and a paid zone share its kerb, each holding it at some hours, or short stay spaces half of it', () => {
+    // the blue zone's in its hours, the grey zone's (paid until 9 PM, Sundays too) after them
+    expect(sideRules([bay('PB19A40'), bay('PB04A20')], priceTable()).skip).toMatch(/time limit beside paid/);
+    expect(sideRules([bay('PB09A30', '16'), bay('PB09A30', '17')], priceTable()).skip).toMatch(/unknown/);
   });
   it('has 672 quarter hours a week', () => { expect(bay('FREE').slots.length).toBe(SLOTS); });
+});
+
+// The built data: every blue zone rule names an entry with its stay and the disc, and its words in French and Dutch
+describe('Brussels\'s built data', () => {
+  const dir = new URL('../../data/brussels/', import.meta.url);
+  const built = fs.existsSync(new URL('segments.json', dir));
+  it.skipIf(!built)('draws its blue zones as time limited sides, their card\'s zone in French and Dutch', () => {
+    const seg = JSON.parse(fs.readFileSync(new URL('segments.json', dir), 'utf8')), city = JSON.parse(fs.readFileSync(new URL('city.json', dir), 'utf8'));
+    let sides = 0;
+    for (const b of seg.b) for (const [, , r] of b.d) if (r.length && r.every((x) => x[5] & FLAG.LIMIT)) {
+      sides++;
+      for (const x of r) expect(seg.paid[x[7]], `${b.c} ${b.s}`).toMatchObject({ max: 120, disc: true, zone: BLUE_ZONE });
+    }
+    expect(sides).toBeGreaterThan(3000);
+    expect(city.limit).toEqual({ name: 'Blue zone', about: 'the blue zones' });
+    expect(city.words_fr.zones[BLUE_ZONE]).toBeTruthy();
+    expect(city.words_nl.zones[BLUE_ZONE]).toBeTruthy();
+    for (const k of ['discAfterpass']) { expect(city[k], k).toBeTruthy(); expect(city.words_fr[k], k).toBeTruthy(); expect(city.words_nl[k], k).toBeTruthy(); }
+  });
 });

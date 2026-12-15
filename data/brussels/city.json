@@ -26,11 +26,11 @@
  "neighborhoods": [
   {
    "name": "Anderlecht",
-   "bbox": "4.2647,50.8158,4.3366,50.8482"
+   "bbox": "4.2707,50.8152,4.3357,50.8474"
   },
   {
    "name": "Auderghem / Oudergem",
-   "bbox": "4.4029,50.8014,4.4473,50.8251"
+   "bbox": "4.4008,50.8021,4.4419,50.8254"
   },
   {
    "name": "Berchem-Sainte-Agathe / Sint-Agatha-Berchem",
@@ -38,15 +38,15 @@
   },
   {
    "name": "Bruxelles / Brussel",
-   "bbox": "4.3239,50.8037,4.3946,50.9011"
+   "bbox": "4.3241,50.8046,4.4199,50.9012"
   },
   {
    "name": "Etterbeek",
-   "bbox": "4.3810,50.8260,4.4077,50.8427"
+   "bbox": "4.3809,50.8263,4.4078,50.8427"
   },
   {
    "name": "Evere",
-   "bbox": "4.3958,50.8537,4.4191,50.8779"
+   "bbox": "4.3930,50.8555,4.4235,50.8806"
   },
   {
    "name": "Forest / Vorst",
@@ -58,11 +58,11 @@
   },
   {
    "name": "Ixelles / Elsene",
-   "bbox": "4.3540,50.8135,4.3936,50.8389"
+   "bbox": "4.3540,50.8044,4.3953,50.8388"
   },
   {
    "name": "Jette",
-   "bbox": "4.3179,50.8668,4.3394,50.8901"
+   "bbox": "4.3102,50.8671,4.3390,50.8926"
   },
   {
    "name": "Koekelberg",
@@ -86,19 +86,19 @@
   },
   {
    "name": "Uccle / Ukkel",
-   "bbox": "4.3205,50.7745,4.3799,50.8154"
+   "bbox": "4.3205,50.7751,4.3792,50.8145"
   },
   {
    "name": "Watermael-Boitsfort / Watermaal-Bosvoorde",
-   "bbox": "4.3986,50.7874,4.4247,50.8108"
+   "bbox": "4.3966,50.7883,4.4272,50.8124"
   },
   {
    "name": "Woluwe-Saint-Lambert / Sint-Lambrechts-Woluwe",
-   "bbox": "4.4029,50.8386,4.4537,50.8590"
+   "bbox": "4.4052,50.8382,4.4571,50.8579"
   },
   {
    "name": "Woluwe-Saint-Pierre / Sint-Pieters-Woluwe",
-   "bbox": "4.4078,50.8225,4.4677,50.8414"
+   "bbox": "4.4082,50.8227,4.4674,50.8470"
   }
  ],
  "holidays": {
@@ -125,6 +125,10 @@
  },
  "holidaysSource": "https://www.brussels.be/sites/default/files/bxl/workflow/14-12-2026s/14%2012%202026%20OJ%20point_punt%20(137)/137_R%C3%A8glement%20FR%20(version%20coordonn%C3%A9e).pdf",
  "holidayRule": "all",
+ "limit": {
+  "name": "Blue zone",
+  "about": "the blue zones"
+ },
  "tow": "sometimes",
  "fineSource": "https://parking.brussels/fr/zones-de-stationnement",
  "fineNote": "Not paying, or staying too long: a flat fee (redevance forfaitaire) of €37 in a green or blue zone and €47 in a grey zone for each 4 h 30, €42 in a red or orange zone for each 2 hours; a residents' space without a residents' card: €25 to €50",
@@ -176,17 +180,18 @@
  "creditUrl": "https://datastore.brussels/web/data/dataset/e0396d91-4f11-11ef-b5dd-f020ff9afd75",
  "paidNote": "Pay at the meter or in an app with your plate · the first 15 minutes are free with a ticket in most zones (20 in the City of Brussels) · in grey and green zones a residents' card parks free",
  "paidAfterpass": "Not paying: a flat fee of €37 to €47 (redevance forfaitaire).",
+ "discAfterpass": "In a blue zone's hours, set the parking disc to the half hour mark after you arrive (arriving at 11:10, set it to 11:30), then you can stay 2 hours, with no change to the disc while you stay. A residents' card parks there without a limit. No disc, or staying longer: a flat fee (redevance forfaitaire) of €35 to €37.",
  "words": {
   "what": "parking rules",
-  "tagline": "the paid zones, residents' spaces and reserved spaces of every street",
+  "tagline": "the paid zones, blue zones, residents' spaces and reserved spaces of every street",
   "source": "the Brussels Region's open data",
   "owner": "Region",
   "hood": "commune",
-  "rule": "Brussels's streets are paid by zone, Monday to Saturday from 9 AM to between 6 and 9 PM by commune: red and orange zones 2 hours at most, grey zones 4½ hours, green zones no limit. A residents' card parks free in grey and green zones.",
+  "rule": "Brussels's streets are paid by zone, Monday to Saturday from 9 AM to between 6 and 9 PM by commune: red and orange zones 2 hours at most, grey zones 4½ hours, green zones no limit. A residents' card parks free in grey and green zones. Blue zones are free for 2 hours with a parking disc, in their commune's hours.",
   "afterpass": "Reserved spaces (deliveries, disabled drivers, taxis, car sharing, charging) are for them alone, at any hour: a delivery zone's flat fee is €100. Residents' spaces need a residents' card: without one, €25 to €50 a half day.",
-  "dataNotes": "The spaces come from parking.brussels's survey of every space on the street; each was put on the side of the OpenStreetMap street its street side lies on, and a side shows the rule of most of its spaces, hour by hour. Blue zones (a parking disc) aren't drawn yet, nor are event days around the stadiums. A street the map leaves blank is missing from the data, not free.",
-  "alerts": "Alerts and calendar reminders run on Brussels time. Paid and free sides have none.",
-  "holidays": "Paid zones are free on Sundays and Belgium's ten legal holidays, except those paid every day of the week, which charge on holidays too. CURB's colors already know."
+  "dataNotes": "The spaces come from parking.brussels's survey of every space on the street; each was put on the side of the OpenStreetMap street its street side lies on, and a side shows the rule of most of its spaces, hour by hour. Blue zones are drawn with their hours and longest stay; event days around the stadiums aren't. A street the map leaves blank is missing from the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Brussels time. Paid, free and blue zone sides have none; the parking timer can ping you before your time is up.",
+  "holidays": "Paid zones are free on Sundays and Belgium's ten legal holidays, except those paid every day of the week, which charge on holidays too. Blue zones have no limit then either. CURB's colors already know."
  },
  "og": {
   "h1": "Sachez où<br>vous garer à<br>Bruxelles",
@@ -201,21 +206,23 @@
  },
  "words_fr": {
   "name": "Bruxelles",
-  "rule": "À Bruxelles, le stationnement est payant par zone, du lundi au samedi à partir de 9 h, jusqu’à 18 h à 21 h selon la commune : 2 heures maximum en zone rouge et orange, 4 h 30 en zone grise, sans limite en zone verte. La carte de riverain permet de se garer gratuitement en zone grise et verte.",
+  "rule": "À Bruxelles, le stationnement est payant par zone, du lundi au samedi à partir de 9 h, jusqu’à 18 h à 21 h selon la commune : 2 heures maximum en zone rouge et orange, 4 h 30 en zone grise, sans limite en zone verte. La carte de riverain permet de se garer gratuitement en zone grise et verte. Les zones bleues sont gratuites 2 heures avec le disque de stationnement, aux heures de leur commune.",
   "afterpass": "Les emplacements réservés (livraisons, personnes handicapées, taxis, voitures partagées, recharge) leur sont réservés à toute heure : la redevance forfaitaire d’une zone de livraison est de 100 €. Les emplacements riverains demandent une carte de riverain : sans elle, 25 à 50 € par demi-journée.",
-  "dataNotes": "Les emplacements viennent du relevé de parking.brussels, qui compte chaque place en voirie ; chacun a été placé du côté de la rue OpenStreetMap où se trouve son tronçon, et chaque côté montre la règle de la plupart de ses places, heure par heure. Les zones bleues (disque de stationnement) ne sont pas encore dessinées, ni les jours d’événement autour des stades. Une rue que la carte laisse vide manque dans les données ; elle n’est pas gratuite pour autant.",
-  "alerts": "Les alertes et les rappels du calendrier suivent l’heure de Bruxelles. Les côtés payants et gratuits n’en ont pas.",
-  "holidays": "Les zones payantes sont gratuites le dimanche et les dix jours fériés légaux de Belgique, sauf celles payantes tous les jours de la semaine, qui le restent les jours fériés. Les couleurs de CURB en tiennent déjà compte.",
+  "dataNotes": "Les emplacements viennent du relevé de parking.brussels, qui compte chaque place en voirie ; chacun a été placé du côté de la rue OpenStreetMap où se trouve son tronçon, et chaque côté montre la règle de la plupart de ses places, heure par heure. Les zones bleues sont dessinées avec leurs heures et leur durée maximale ; pas les jours d’événement autour des stades. Une rue que la carte laisse vide manque dans les données ; elle n’est pas gratuite pour autant.",
+  "alerts": "Les alertes et les rappels du calendrier suivent l’heure de Bruxelles. Les côtés payants, gratuits et en zone bleue n’en ont pas ; le minuteur de stationnement peut vous prévenir avant la fin de votre temps.",
+  "holidays": "Les zones payantes sont gratuites le dimanche et les dix jours fériés légaux de Belgique, sauf celles payantes tous les jours de la semaine, qui le restent les jours fériés. Les zones bleues n’ont pas de limite non plus ces jours-là. Les couleurs de CURB en tiennent déjà compte.",
   "paidNote": "Payez à l’horodateur ou avec une app, avec votre plaque · les 15 premières minutes sont gratuites avec un ticket dans la plupart des zones (20 à Bruxelles-Ville) · en zone grise et verte, la carte de riverain permet de se garer gratuitement",
   "paidAfterpass": "Sans paiement : une redevance forfaitaire de 37 à 47 €.",
+  "discAfterpass": "Aux heures de la zone bleue, placez la flèche du disque de stationnement sur le trait qui suit votre heure d’arrivée (arrivé à 11 h 10, réglez-le sur 11 h 30) ; vous pouvez alors rester 2 heures, sans toucher au disque. La carte de riverain permet de s’y garer sans limite. Sans disque, ou au-delà : une redevance forfaitaire de 35 à 37 €.",
   "credit": "Données de stationnement : parking.brussels (CC BY 4.0). Rues : © les contributeurs d’OpenStreetMap (ODbL).",
   "fineNote": "Sans paiement, ou au-delà du temps payé : une redevance forfaitaire de 37 € en zone verte ou bleue et de 47 € en zone grise par période de 4 h 30, de 42 € en zone rouge ou orange par période de 2 heures ; un emplacement riverain sans carte de riverain : 25 à 50 €",
-  "tagline": "les zones payantes, les emplacements riverains et réservés de chaque rue",
+  "tagline": "les zones payantes, les zones bleues, les emplacements riverains et réservés de chaque rue",
   "zones": {
    "Red zone": "Zone rouge",
    "Orange zone": "Zone orange",
    "Grey zone (free with a residents' card)": "Zone grise (gratuit avec une carte de riverain)",
-   "Green zone (free with a residents' card)": "Zone verte (gratuit avec une carte de riverain)"
+   "Green zone (free with a residents' card)": "Zone verte (gratuit avec une carte de riverain)",
+   "Blue zone (no limit with a residents' card)": "Zone bleue (sans limite avec une carte de riverain)"
   },
   "phrases": [
    [
@@ -287,6 +294,66 @@
     " · 4 h 30 maximum"
    ],
    [
+    "Blue zone, with a parking disc",
+    "Zone bleue, avec disque de stationnement"
+   ],
+   [
+    "Blue zone",
+    "Zone bleue"
+   ],
+   [
+    "BLUE ZONE",
+    "ZONE BLEUE"
+   ],
+   [
+    "Free for 2 hours",
+    "Gratuit pendant 2 heures"
+   ],
+   [
+    "2 hr limit",
+    "limite de 2 h"
+   ],
+   [
+    "Free for 3 hours",
+    "Gratuit pendant 3 heures"
+   ],
+   [
+    "3 hr limit",
+    "limite de 3 h"
+   ],
+   [
+    "Parking disc",
+    "Disque de stationnement"
+   ],
+   [
+    "Until Mon ",
+    "Jusqu’à Mon "
+   ],
+   [
+    "Until Tue ",
+    "Jusqu’à Tue "
+   ],
+   [
+    "Until Wed ",
+    "Jusqu’à Wed "
+   ],
+   [
+    "Until Thu ",
+    "Jusqu’à Thu "
+   ],
+   [
+    "Until Fri ",
+    "Jusqu’à Fri "
+   ],
+   [
+    "Until Sat ",
+    "Jusqu’à Sat "
+   ],
+   [
+    "Until Sun ",
+    "Jusqu’à Sun "
+   ],
+   [
     "Parking data: parking.brussels (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)",
     "Données de stationnement : parking.brussels (CC BY 4.0). Rues : © les contributeurs d’OpenStreetMap (ODbL)"
    ],
@@ -334,21 +401,23 @@
  },
  "words_nl": {
   "name": "Brussel",
-  "rule": "In Brussel betaal je per zone, van maandag tot en met zaterdag vanaf 9 uur tot 18 à 21 uur, volgens de gemeente: maximaal 2 uur in de rode en oranje zone, 4,5 uur in de grijze zone, zonder limiet in de groene zone. Met een bewonerskaart parkeer je gratis in de grijze en groene zone.",
+  "rule": "In Brussel betaal je per zone, van maandag tot en met zaterdag vanaf 9 uur tot 18 à 21 uur, volgens de gemeente: maximaal 2 uur in de rode en oranje zone, 4,5 uur in de grijze zone, zonder limiet in de groene zone. Met een bewonerskaart parkeer je gratis in de grijze en groene zone. In een blauwe zone parkeer je 2 uur gratis met een parkeerschijf, op de uren van de gemeente.",
   "afterpass": "Voorbehouden plaatsen (laden en lossen, personen met een handicap, taxi’s, deelwagens, laadpalen) zijn altijd alleen voor hen: in een leveringszone is de forfaitaire retributie € 100. Voor bewonersplaatsen heb je een bewonerskaart nodig: zonder kaart € 25 tot € 50 per halve dag.",
-  "dataNotes": "De plaatsen komen uit de telling van parking.brussels, die elke parkeerplaats op straat telt; elke plaats staat op de kant van de OpenStreetMap-straat waar haar straatkant ligt, en een kant toont de regel van de meeste plaatsen, uur na uur. Blauwe zones (met parkeerschijf) staan er nog niet op, en evenmin de evenementdagen rond de stadions. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.",
-  "alerts": "Meldingen en agendaherinneringen volgen de Brusselse tijd. Betalende en gratis kanten krijgen er geen.",
-  "holidays": "De betalende zones zijn gratis op zondag en op de tien wettelijke feestdagen van België, behalve de zones die elke dag van de week betalend zijn: daar betaal je ook op feestdagen. De kleuren van CURB houden er al rekening mee.",
+  "dataNotes": "De plaatsen komen uit de telling van parking.brussels, die elke parkeerplaats op straat telt; elke plaats staat op de kant van de OpenStreetMap-straat waar haar straatkant ligt, en een kant toont de regel van de meeste plaatsen, uur na uur. Blauwe zones staan erop met hun uren en hun maximale parkeerduur; de evenementdagen rond de stadions niet. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.",
+  "alerts": "Meldingen en agendaherinneringen volgen de Brusselse tijd. Betalende, gratis en blauwe-zonekanten krijgen er geen; de parkeertimer kan je verwittigen voor je tijd om is.",
+  "holidays": "De betalende zones zijn gratis op zondag en op de tien wettelijke feestdagen van België, behalve de zones die elke dag van de week betalend zijn: daar betaal je ook op feestdagen. Blauwe zones hebben dan evenmin een limiet. De kleuren van CURB houden er al rekening mee.",
   "paidNote": "Betaal aan de parkeerautomaat of met een app, met je nummerplaat · de eerste 15 minuten zijn in de meeste zones gratis met een ticket (20 in Brussel-Stad) · in de grijze en groene zone parkeer je gratis met een bewonerskaart",
   "paidAfterpass": "Niet betaald: een forfaitaire retributie van € 37 tot € 47.",
+  "discAfterpass": "Op de uren van de blauwe zone zet je de wijzer van de parkeerschijf op het streepje na je aankomstuur (aangekomen om 11:10, zet hem op 11:30); dan mag je 2 uur blijven, zonder de schijf te verzetten. Met een bewonerskaart parkeer je er zonder limiet. Geen schijf, of langer: een forfaitaire retributie van € 35 tot € 37.",
   "credit": "Parkeerdata: parking.brussels (CC BY 4.0). Straten: © OpenStreetMap-bijdragers (ODbL).",
   "fineNote": "Niet betaald, of langer dan betaald: een forfaitaire retributie van € 37 in de groene of blauwe zone en € 47 in de grijze zone per periode van 4 uur 30, € 42 in de rode of oranje zone per periode van 2 uur; een bewonersplaats zonder bewonerskaart: € 25 tot € 50",
-  "tagline": "de betalende zones, bewonersplaatsen en voorbehouden plaatsen van elke straat",
+  "tagline": "de betalende zones, blauwe zones, bewonersplaatsen en voorbehouden plaatsen van elke straat",
   "zones": {
    "Red zone": "Rode zone",
    "Orange zone": "Oranje zone",
    "Grey zone (free with a residents' card)": "Grijze zone (gratis met een bewonerskaart)",
-   "Green zone (free with a residents' card)": "Groene zone (gratis met een bewonerskaart)"
+   "Green zone (free with a residents' card)": "Groene zone (gratis met een bewonerskaart)",
+   "Blue zone (no limit with a residents' card)": "Blauwe zone (zonder limiet met een bewonerskaart)"
   },
   "phrases": [
    [
@@ -406,6 +475,66 @@
    [
     " · 4½ hours max",
     " · max. 4,5 uur"
+   ],
+   [
+    "Blue zone, with a parking disc",
+    "Blauwe zone, met parkeerschijf"
+   ],
+   [
+    "Blue zone",
+    "Blauwe zone"
+   ],
+   [
+    "BLUE ZONE",
+    "BLAUWE ZONE"
+   ],
+   [
+    "Free for 2 hours",
+    "2 uur gratis"
+   ],
+   [
+    "2 hr limit",
+    "limiet van 2 uur"
+   ],
+   [
+    "Free for 3 hours",
+    "3 uur gratis"
+   ],
+   [
+    "3 hr limit",
+    "limiet van 3 uur"
+   ],
+   [
+    "Parking disc",
+    "Parkeerschijf"
+   ],
+   [
+    "Until Mon ",
+    "Tot Mon "
+   ],
+   [
+    "Until Tue ",
+    "Tot Tue "
+   ],
+   [
+    "Until Wed ",
+    "Tot Wed "
+   ],
+   [
+    "Until Thu ",
+    "Tot Thu "
+   ],
+   [
+    "Until Fri ",
+    "Tot Fri "
+   ],
+   [
+    "Until Sat ",
+    "Tot Sat "
+   ],
+   [
+    "Until Sun ",
+    "Tot Sun "
    ],
    [
     "Parking data: parking.brussels (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)",
