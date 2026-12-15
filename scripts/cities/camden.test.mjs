@@ -90,7 +90,7 @@ describe('a side\'s rule, quarter hour by quarter hour', () => {
     for (let i = at(6, 8); i < at(6, 12); i++) both[i] = ST.NO;
     expect(sideWeek([{ len: 20, slots: both }]).skip).toBe('paid and restricted');
   });
-  it('rules: permit runs flagged 32 | 256, loading runs 32, paid runs 128, never seven all-day 1 | 32, free none', () => {
+  it('rules: permit runs flagged 32 | 256, loading runs 32, paid runs 128, never seven all-day 1 | 32 (1 | 32 | 256 for permit holders at every hour), free none', () => {
     const permit = rulesOf({ kind: 'timed', week: weekday(ST.PERMIT, [8, 30], [18, 30]) });
     expect(permit).toHaveLength(5);
     expect(permit[0]).toEqual([1, '8:30', '18:30', 31, 0, FLAG.NO_PARKING | FLAG.PERMIT]);
@@ -99,6 +99,12 @@ describe('a side\'s rule, quarter hour by quarter hour', () => {
     expect(rulesOf({ kind: 'paid', week: weekday(ST.PAID, [9], [18], [1]) })).toEqual([[1, 9, 18, 31, 0, FLAG.PAID]]);
     expect(rulesOf({ kind: 'never', week: week(ST.NO) })).toHaveLength(7);
     expect(rulesOf({ kind: 'never', week: week(ST.NO) }).every((r) => r[1] === 0 && r[2] === 24 && r[5] === 33)).toBe(true);
+    // permit holders only at every hour: theirs, "Permit holders only / Any time"; a side shut by permit and held bays by turns
+    // (or a Blue Badge or car club bay at every hour) stays no parking
+    expect(rulesOf({ kind: 'never', week: week(ST.PERMIT) }).every((r) => r[1] === 0 && r[2] === 24 && r[5] === (FLAG.NOT_SUSPENDED | FLAG.NO_PARKING | FLAG.PERMIT))).toBe(true);
+    expect(rulesOf({ kind: 'never', week: week(ST.HELD) }).every((r) => r[5] === 33)).toBe(true);
+    const mixed = week(ST.PERMIT); mixed.fill(ST.HELD, 0, 34);
+    expect(rulesOf({ kind: 'never', week: mixed }).every((r) => r[5] === 33)).toBe(true);
     expect(rulesOf({ kind: 'free', week: week(ST.FREE) })).toEqual([]);
   });
 });

@@ -199,6 +199,8 @@ For the Council:
 4. "Waiting for review" in a suspension's location: does it mean the place isn't written yet (CURB's reading), or that the
    suspension isn't approved?
 5. Street centrelines with the bays' road names, or USRNs on the bays, would place them without OpenStreetMap.
+6. Resident bays at every hour on a bank holiday: the Council's page says it doesn't enforce resident bays then; CURB keeps
+   the 34 sides for permit holders at every hour restricted (flag 1, as every side restricted at every hour). Free them?
 
 ## Launch (15 December 2026)
 
@@ -221,6 +223,12 @@ For the Council:
   words are city.json's `og`.
 - After launch (15 December, from the screenshots): the pay by phone sheet says the maximum stay once, in the card's line
   ("check the sign for the maximum stay"), no longer in the line under it too (city.json paidAfterpass).
+- After launch: the 34 sides whose bays are permit holders only at every hour (of the 209 restricted at every hour) carry the permit flag on their seven
+  all-day rules (1 | 32 | 256, `report.json` out.allHoursPermitSides): they read "Permit holders only / Any time", the kind the
+  Dutch build added (8db90621), with the plain line under them ("Parking against the sign: ...": they have no "outside the
+  hours"). The other 175, Blue Badge, car club, charging and other bays a car can't use, stay "No parking / Any time". Like
+  every side restricted at every hour, those 34 keep flag 1, so a bank holiday doesn't stop them, as before: the Council's
+  page says it doesn't enforce resident bays then (open question 6).
 - The camden.gov.uk pages (holidays, suspensions, payment) sit behind a bot check that this build's tools may not pass: read them in
   a browser and confirm the holiday rule and the Christmas days above.
   READ 15-Dec-2026 in a browser (www.camden.gov.uk/parking-public-holidays, its Christmas and New Year table for 2026-27):

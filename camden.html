@@ -1644,12 +1644,13 @@ const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;
 // is one row carrying its kind, with no next time. Its own color and words (owner pick 2026-12-13, look A): green free, gray
 // never, ink no stopping. San Francisco's and the other cities' rows never carry a kind.
 const isPermitRow=r=>!!r&&(Number(r.flags)&256)!==0, banWord=r=>isPermitRow(r)?'Permit holders only':'No parking';
-const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;
+const sideKind=rows=>{const k=(rows&&rows[0]&&rows[0].kind)||null;return k==='never'&&isPermitRow(rows[0])?'permit':k;};
 const KIND={free:{rank:2,head:'All day',kicker:'Free parking',v:'Free all day',badge:'FREE',fact:'Free',cls:'ok'},
   never:{rank:1,head:'Any time',kicker:'No parking',v:'No parking, any time',badge:'NO PARKING',fact:'Never',cls:'never'},
   nostop:{rank:1,head:'Any time',kicker:'No parking or stopping',v:'No parking or stopping, any time',badge:'NO STOPPING',fact:'No stopping',cls:'nostop'},
-  paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}};   // a paid head is the side's own (openSheet)
-const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='never'?'--gray':'--ink');
+  paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'},
+  permit:{rank:1,head:'Any time',kicker:'Permit holders only',v:'Permit holders only, any time',badge:'PERMIT HOLDERS',fact:'Permit only',cls:'never'}};   // a paid head is the side's own (openSheet)
+const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='never'||k==='permit'?'--gray':'--ink');
 // A paid side's next paid window (its rows' kindRules, lib/city.js): "Paid until 8 PM" while it runs, "Free until Mon 8AM" before;
 // `rule` is the rule it comes from (its rate, paidCard)
 const paidNext=row=>((row&&row.kindRules)||[]).map(r=>{const n=nextSweep(r);return n&&Object.assign(n,{rule:r});}).filter(Boolean).sort((a,b)=>a.start-b.start)[0]||null;
@@ -2389,7 +2390,7 @@ function openSheet(group, activeKey){
     ${_holNote}
     <div id="hillStripSlot">${hillStrip(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     ${factsHtml}
-    <div class="afterpass">${_kind==='paid'?`Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days.`:!active.rows.some(r=>r.flags&256)?`Parking against the sign: a £160 penalty charge notice, £80 if paid within 14 days.`:`Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.`}</div>
+    <div class="afterpass">${_kind==='paid'?`Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days.`:_kind||!active.rows.some(r=>r.flags&256)?`Parking against the sign: a £160 penalty charge notice, £80 if paid within 14 days.`:`Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.`}</div>
     ${canRemind?'<hr class="shdiv">':''}
     <div class="actions">
       ${canRemind?`<button class="btn ${alertOn?'on':''}" id="alertBtn">${alertOn?'✓ Alerts on':ICONS.bell+' Sweep alerts'}</button>`:''}

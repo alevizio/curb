@@ -183,11 +183,15 @@ export function sideWeek(bays) {
 }
 
 /** A side's CURB rules: paid runs (flag 128), permit runs (32 | 256), other no parking runs (32) and held ones (1 | 32: bank
- *  holidays don't stop them), seven all-day rules for a side restricted at every hour (the never kind: 1 | 32), none for a free
- *  side. Bank holidays stop every rule without flag 1: the paid, permit and loading hours (city.json holidayRule 'all'). */
+ *  holidays don't stop them), seven all-day rules for a side restricted at every hour (the never kind: 1 | 32, or 1 | 32 | 256
+ *  when it is permit holders only at every hour, which the page words as its sign: "Permit holders only / Any time"), none for a
+ *  free side. Bank holidays stop every rule without flag 1: the paid, permit and loading hours (city.json holidayRule 'all'). */
 export function rulesOf({ kind, week }) {
   if (kind === 'free') return [];
-  if (kind === 'never') return [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING]);
+  if (kind === 'never') {
+    const flags = FLAG.NOT_SUSPENDED | FLAG.NO_PARKING | (week.every((s) => s === ST.PERMIT) ? FLAG.PERMIT : 0);
+    return [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, flags]);
+  }
   if (kind === 'paid') return weekRules(week, ST.PAID, FLAG.PAID);
   return [...weekRules(week, ST.PERMIT, FLAG.NO_PARKING | FLAG.PERMIT), ...weekRules(week, ST.NO, FLAG.NO_PARKING),
     ...weekRules(week, ST.HELD, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING)]
@@ -646,6 +650,8 @@ async function main() {
       permitSides: [...kept.values()].reduce((t, k) => t + Object.values(k.sides).filter((s) => s.rules.some((r) => r[5] & 256)).length, 0),
       // timed sides with held hours (1 | 32), which bank holidays no longer stop (the Council's holiday page, 15 December 2026)
       heldSides: [...kept.values()].reduce((t, k) => t + Object.values(k.sides).filter((s) => s.kind === 'timed' && s.rules.some((r) => r[5] === (FLAG.NOT_SUSPENDED | FLAG.NO_PARKING))).length, 0),
+      // sides for permit holders at every hour (1 | 32 | 256), "Permit holders only / Any time" on the page, not "No parking"
+      allHoursPermitSides: [...kept.values()].reduce((t, k) => t + Object.values(k.sides).filter((s) => s.kind === 'never' && s.rules.every((r) => r[5] & FLAG.PERMIT)).length, 0),
       segmentsMB: +(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2) },
     // for the shared paid card (hours and price only for Camden), once it is on main: each pay by phone side's tariff as the Council
     // writes it (by the vehicle's emissions: EV, band 1, band 2, plus an air quality surcharge for petrol and diesel)
