@@ -5,6 +5,7 @@
 // re-arms on its own city's core (lib/cities.js): no city is San Francisco.
 import '../lib/sweep-core.js';
 import { CITIES, cityOf } from '../lib/cities.js';
+import { stretchEnd } from '../lib/notify-core.js';
 import { sanitizeRule, sanitizeRules } from './_spot.js';
 const { isHolidayRow } = globalThis;
 
@@ -71,12 +72,13 @@ export function watchDead(rec, now = Date.now()) {
 }
 
 /** The sweep after the stored one (the earliest start past its window across the side's rules), for the answer to
- *  "I moved my car": "Next sweep: Tue 12/8, 9 AM". null when the rules give none. */
+ *  "I moved my car": "Next sweep: Tue 12/8, 9 AM". null when the rules give none. Residents' hours that run on into the next
+ *  ones (lib/notify-core.js stretchEnd: a curb paid by day, from Friday's 7 PM to Monday's 9 AM) count as one window. */
 export function sweepAfter(spot) {
   const sweep = Date.parse(spot && spot.nextSweepISO);
   if (!Number.isFinite(sweep)) return null;
   const { nextSweep } = cityOf(spot).core, rules = rulesOf(spot);
-  let end = sweep + 1;
+  let end = Math.max(sweep + 1, stretchEnd(spot, sweep) || 0);
   for (const r of rules) { const n = nextSweep(r, sweep); if (n && +n.start === sweep) end = Math.max(end, +n.end); }
   let ns = null;
   for (const r of rules) { const n = nextSweep(r, end); if (n && +n.start > sweep && (!ns || +n.start < +ns.start)) ns = n; }

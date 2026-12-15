@@ -1,6 +1,6 @@
 // Tests for the forever-watch re-arm (api/_schedule.js) under frozen clocks.
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { recomputeSpot, watchDead, withHolidayRules, MAX_WATCH_AGE } from './_schedule.js';
+import { recomputeSpot, watchDead, withHolidayRules, sweepAfter, MAX_WATCH_AGE } from './_schedule.js';
 import { sanitizeSpot } from './_spot.js';
 
 afterEach(() => { vi.useRealTimers(); });
@@ -249,5 +249,24 @@ describe('Boston watches', () => {
   it('never takes SF\'s holiday schedules: a Boston block id can match an SF one', () => {
     const s = spot([TUE], '2026-11-03T14:00:00.000Z');
     expect(withHolidayRules(s, () => [['Southeast', 7, 6, 8, 31, 1]])).toBe(s);
+  });
+});
+
+// "I moved my car" answers with the restriction after the stored one. A curb paid by day and residents' only outside those hours
+// (owner pick 2026-12-15): its residents' rules (flags 1 | 32 | 256) as the page saves them, cut at midnight, whose night from 7 PM
+// to 9 AM is one stretch: the next is the next evening's, never the midnight inside it. Valencia's orange zone runs on through the
+// weekend (Saturday 3 PM to Monday 9 AM): after it, Monday evening's
+describe('sweepAfter', () => {
+  const W = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  const rulesOf = (list) => list.map(([d, f, t]) => ({ weekday: W[d], fromhour: String(f), tohour: String(t), week1: '1', week2: '1', week3: '1', week4: '1', week5: '1',
+    holidays: '0', flags: 1 | 32 | 256 }));
+  const spot = (city, rules, iso) => ({ city, rules, rule: rules[0], nextSweepISO: iso });
+  it('after a night\'s residents\' hours, the next evening\'s (Lisbon); after a weekend\'s, Monday evening\'s (Valencia)', () => {
+    vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-16T12:00:00Z'));
+    const lx = rulesOf([0, 1, 2, 3, 4, 5, 6].flatMap((d) => [[d, 19, 24], [d, 0, 9]]));
+    expect(new Date(sweepAfter(spot('lisbon', lx, '2026-12-16T19:00:00.000Z'))).toISOString()).toBe('2026-12-17T19:00:00.000Z');
+    expect(new Date(sweepAfter(spot('lisbon', lx, '2026-12-18T19:00:00.000Z'))).toISOString()).toBe('2026-12-19T19:00:00.000Z');
+    const vlc = rulesOf([...[1, 2, 3, 4, 5].flatMap((d) => [[d, 20, 24], [d + 1, 0, 9]]), [6, 15, 24], [0, 0, 24], [1, 0, 9]]);
+    expect(new Date(sweepAfter(spot('valencia', vlc, '2026-12-19T14:00:00.000Z'))).toISOString()).toBe('2026-12-21T19:00:00.000Z');   // Sat 3 PM (UTC+1) to Mon 8 PM
   });
 });
