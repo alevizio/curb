@@ -128,8 +128,9 @@ const MOVED_ACTIONS_FR = [{ action: 'moved', title: 'J’ai déplacé mon auto' 
 const MOVED_ACTIONS_FR_FR = [{ action: 'moved', title: 'J’ai déplacé ma voiture' }];
 const MOVED_ACTIONS_ES = [{ action: 'moved', title: 'Ya moví el auto' }];
 const MOVED_ACTIONS_SV = [{ action: 'moved', title: 'Jag har flyttat bilen' }];
+const MOVED_ACTIONS_IT = [{ action: 'moved', title: "Ho spostato l'auto" }];
 const movedActions = (spot) => (spot.lang === 'fr' ? (cityOf(spot).dialect === 'fr-FR' ? MOVED_ACTIONS_FR_FR : MOVED_ACTIONS_FR)
-  : spot.lang === 'es' ? MOVED_ACTIONS_ES : spot.lang === 'sv' ? MOVED_ACTIONS_SV : MOVED_ACTIONS);
+  : spot.lang === 'es' ? MOVED_ACTIONS_ES : spot.lang === 'sv' ? MOVED_ACTIONS_SV : spot.lang === 'it' ? MOVED_ACTIONS_IT : MOVED_ACTIONS);
 const sweepPush = (due) => SWEEP_KEYS.includes(due.key);
 const movedData = (spot, car) => ({
   sweep: spot.nextSweepISO,
