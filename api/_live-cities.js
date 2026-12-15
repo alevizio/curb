@@ -25,7 +25,7 @@ const cityKey = (s) => plain(s).split(' ').map((w) => ({ st: 'saint', ste: 'sain
 const CODES = {
   Alberta: 'AB', California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Manitoba: 'MB', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
-  Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium',
+  Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium', France: 'france',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
@@ -34,7 +34,8 @@ const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp'])
   'United Kingdom': new Set(['united kingdom', 'uk', 'gb', 'great britain', 'britain', 'england']),
   Sweden: new Set(['sweden', 'sverige', 'se', 'swe']),
   Netherlands: new Set(['netherlands', 'the netherlands', 'nederland', 'holland', 'nl', 'nld', 'pays bas', 'niederlande']),
-  Belgium: new Set(['belgium', 'belgie', 'belgique', 'belgien', 'be', 'bel']) };
+  Belgium: new Set(['belgium', 'belgie', 'belgique', 'belgien', 'be', 'bel']),
+  France: new Set(['france', 'fr', 'fra', 'frankreich', 'francia']) };
 // the province too; London for Camden, and Stockholm's county, "Stockholms län"
 const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'],
   stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
@@ -43,7 +44,9 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   gent: ['east flanders', 'oost vlaanderen', 'flanders', 'vlaanderen'],
   // their autonomous communities in Spanish, Valencian and English, and Valencia's province
   valencia: ['comunitat valenciana', 'comunidad valenciana', 'valencian community', 'pais valencia', 'valencia'],
-  madrid: ['comunidad de madrid', 'community of madrid', 'madrid'] };
+  madrid: ['comunidad de madrid', 'community of madrid', 'madrid'],
+  // their départements and regions, Strasbourg's Alsace and Rennes's Brittany too
+  paris: ['paris', 'ile de france'], strasbourg: ['bas rhin', 'grand est', 'alsace'], rennes: ['ille et vilaine', 'bretagne', 'brittany'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);
@@ -58,6 +61,7 @@ const ALIASES = {
   // The Hague in English and French, and its formal name; Ghent in English and French
   'den-haag': ['the hague', 'hague', 's gravenhage', 'la haye'],
   gent: ['ghent', 'gand'],
+  strasbourg: ['strassburg', 'straßburg'],   // in German
 };
 
 export const LIVE = [

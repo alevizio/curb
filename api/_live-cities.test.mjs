@@ -180,6 +180,17 @@ describe('liveCity', () => {
     expect(id('Madrid', 'NM')).toBeNull();
     expect(id('Sevilla', 'España')).toBeNull();
   });
+  it('Strasbourg, Rennes and Paris are found by their country, département or region, in French, English or German', () => {
+    for (const [city, region, want] of [['Paris', '', 'paris'], ['Paris', 'France', 'paris'], ['Paris, France', '', 'paris'], ['Paris', 'FR', 'paris'],
+      ['Paris', 'Île-de-France', 'paris'], ['Paris France', '', 'paris'], ['Strasbourg', '', 'strasbourg'], ['Strasbourg', 'Bas-Rhin', 'strasbourg'],
+      ['Strasbourg', 'Alsace', 'strasbourg'], ['Strasbourg, Grand Est', '', 'strasbourg'], ['Straßburg', 'Frankreich', 'strasbourg'], ['Rennes', '', 'rennes'],
+      ['Rennes', 'Bretagne', 'rennes'], ['Rennes', 'Ille-et-Vilaine', 'rennes'], ['Rennes, Brittany', '', 'rennes']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes(want) ? want : null);
+    }
+    expect(id('Paris', 'Texas')).toBeNull();   // Paris, TX
+    expect(id('Paris', 'Ontario')).toBeNull();
+    expect(id('Lyon', 'France')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');
