@@ -55,12 +55,17 @@ const MAPLIBRE_LEAFLET = 'https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-lea
 // as it ends to `until` (a night into the morning, Valencia's weekend day by day), or neither: a free hour (Lisbon's weekend days).
 // `arm` is the residents' window its alerts warn before: the one after the paid hours while they run, after these residents' hours
 // while they run, else the next. null for any other side, or one with no paid hours ahead.
-const MIX_JS = `// a side paid in set hours and for permit holders only outside them (scripts/cities/city-page.mjs MIX_JS)
+// The rule outside the paid hours is a permit rule (MIX_PERMIT: flag 256, Valencia's and Lisbon's residents), or a no parking one
+// (MIX_BAN: flag 32 without 256, Brisbane's meters under a clearway in the peaks, "Clearway" by its words_au.phrases): its rows' test
+// and the words the page says it in.
+const MIX_PERMIT = { test: (f) => (f & 256) && !(f & 128), what: 'for permit holders only outside them', res: '(r.flags&256)&&!(r.flags&128)', until: 'Permit holders only until', fact: 'Permit only' };
+const MIX_BAN = { test: (f) => (f & 32) && !(f & 384), what: 'no parking in others', res: '(r.flags&32)&&!(r.flags&384)', until: 'No parking until', fact: 'No parking' };
+const MIX_JS = (m) => `// a side paid in set hours and ${m.what} (scripts/cities/city-page.mjs MIX_JS)
 function markMix(rows){
   const by={};
   for(const r of rows)if(!r.kind){const k=r.cnn+'|'+sideKeyOf(r);(by[k]=by[k]||[]).push(r);}
   for(const k in by){const s=by[k],paid=s.filter(r=>r.flags&128);
-    if(paid.length&&s.some(r=>(r.flags&256)&&!(r.flags&128)))s.forEach(r=>{r.kindRules=paid;r.mix=s;});}
+    if(paid.length&&s.some(r=>${m.res}))s.forEach(r=>{r.kindRules=paid;r.mix=s;});}
   return rows;
 }
 if(window.PLACE){const ro=PLACE.rowsOf,ri=PLACE.rowsIn,ov=PLACE.overview;
@@ -79,7 +84,7 @@ function mixNow(rows,now=new Date()){
 // outside its paid hours: "Permit holders only until Mon 9AM" in its residents' hours, to when they end (the verdict says it in
 // two lines); else "Park until Sat 7PM", when they begin (the other side's row, the hover card)
 const mixEnd=m=>sweepWords({...m.until,fromH:m.until.toH,start:m.until.end},new Date()).head;
-const mixUntil=m=>m.cur?'Permit holders only until '+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
+const mixUntil=m=>m.cur?'${m.until} '+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
 const mixRes=rows=>{const m=mixNow(rows);return !!(m&&m.cur);};
 // its color in the citywide view, from any of its rows: paid in its hours, red in the residents', else by the residents' hours
 // ahead, as any side's (worked out once a minute a side)
@@ -161,8 +166,11 @@ function cityPage(id) {
   // ...and a side for permit holders at every hour (seven all-day rules flagged 256: Gent's residents' streets), a kind of its own
   const permitKind = permits && data.b.some((b) => b.d.some(([, , rules]) => rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 256))));
   // ...and a side paid in set hours and for permit holders only outside them (owner pick 2026-12-15, "Build the view":
-  // Valencia's orange zone, Lisbon's curbs paid by day and residents' at night): its paid rules (flag 128) beside permit ones
-  const mixed = !!c.kinds && data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 128) && rules.some((r) => (r[5] & 256) && !(r[5] & 128))));
+  // Valencia's orange zone, Lisbon's curbs paid by day and residents' at night): its paid rules (flag 128) beside permit ones; else
+  // a side paid in set hours and no parking in others (owner pick 2026-12-15, "paid, then clearway": Brisbane's meters under a
+  // clearway in the peaks), its paid rules beside no parking ones (flag 32 without 256), the same view
+  const MIX = (c.kinds && [MIX_PERMIT, MIX_BAN].find((m) => data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 128) && rules.some((r) => m.test(r[5])))))) || null;
+  const mixed = !!MIX;
   // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js; a city in
   // Spain lists 'es-ES' (Barcelona) and gets Spain's Spanish, the layer's other dialect (tú, "coche", "aparcar").
   const spain = !french && (c.languages || []).includes('es-ES');
@@ -899,9 +907,13 @@ function paidBadge(row){`],
   // read the city's line (mixedAfterpass); its residents' windows never show one by one (facts, schedule line, holiday card), as a
   // window's end isn't theirs (Saturday's 3 PM to midnight runs on to Monday 9 AM). The car pill and the citywide hover card leave
   // it out, as they do a paid side.
+  // A side paid, then no parking (MIX_BAN: Brisbane's clearways in the peaks) reads its no parking hours as any no parking side's:
+  // the page's own verdict ("No parking / Until 9AM", "Clearway" by the city's words), the window's facts, line and holiday card, as
+  // a clearway's window is its own (never cut at midnight); "No parking until" in the other side's row and the hover card.
+  const permitMix = MIX === MIX_PERMIT;
   if (mixed) edits.push(
     ['mixed: the rows and the hour', "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}",
-      "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}\n" + MIX_JS],
+      "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}\n" + MIX_JS(MIX)],
     ['mixed: its color and alerts by the hour', '  const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};',
       "  const mx=mixNow(rows); if(mx)return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}"
       + ":mx.cur?{best:{...mx.cur.w,end:mx.until.end},bestRow:mx.cur.row,rank:5,color:getCSS('--red')}:{best:mx.arm,bestRow:mx.armRow,...statusFor(mx.arm)};\n"
@@ -909,23 +921,25 @@ function paidBadge(row){`],
     ['mixed: alerts arm the residents\' hours', 'function armFor(side, now){', "function armFor(side, now){\n  const mx=mixNow(side.rows,now); if(mx)return {armNs:mx.arm,armRow:mx.armRow,sweepingNow:false};"],
     ['mixed: an alert carries the residents\' rules', 'rules:(side.rows||[r0]).map(ruleOf)', 'rules:(side.rows||[r0]).filter(r=>!r.mix||!(r.flags&128)).map(ruleOf)'],
     ['mixed: the verdict outside the paid hours', '\n\n  // the active side IS the verdict at the top',
-      "\n  // a side paid, then for permit holders only (mixNow): in its residents' hours, theirs until they end; a free hour reads as\n"
-      + "  // any side's before its next rule, \"Park until\" the residents' hours\n"
+      (permitMix ? "\n  // a side paid, then for permit holders only (mixNow): in its residents' hours, theirs until they end; a free hour reads as\n"
+        + "  // any side's before its next rule, \"Park until\" the residents' hours\n"
+        : "\n  // a side paid, then no parking (mixNow): outside its paid hours, its no parking hours read as any no parking side's\n")
       + "  const _mix=!!(active.rows[0]&&active.rows[0].mix);\n"
-      + "  if(_mix&&!_kind){const m=mixNow(active.rows,now);if(m&&m.cur){kicker='Permit holders only until';head=mixEnd(m);vClass='now';}}\n"
+      + (permitMix ? "  if(_mix&&!_kind){const m=mixNow(active.rows,now);if(m&&m.cur){kicker='Permit holders only until';head=mixEnd(m);vClass='now';}}\n" : '')
       + '\n  // the active side IS the verdict at the top'],
     ['mixed: the card in both', "  const _pcard=_kind==='paid'?paidCard(", "  const _pcard=_kind==='paid'||_mix?paidCard("],
-    ['mixed: no window facts', '  if(ns){\n    _facts.push([', '  if(ns&&!_mix){\n    _facts.push(['],
-    ['mixed: no window line', '  const aSched=ns?', '  const aSched=ns&&!_mix?'],
-    ['mixed: no holiday card', "  const _hol=typeof holidayNote==='function'?holidayNote(", "  const _hol=typeof holidayNote==='function'&&!_mix?holidayNote("],
-    ['mixed: no empty schedule', "${ns||others.length?'<h2 class=\"secl\">Schedule</h2>':''}", "${(ns&&!_mix)||others.length?'<h2 class=\"secl\">Schedule</h2>':''}"],
+    ...(permitMix ? [
+      ['mixed: no window facts', '  if(ns){\n    _facts.push([', '  if(ns&&!_mix){\n    _facts.push(['],
+      ['mixed: no window line', '  const aSched=ns?', '  const aSched=ns&&!_mix?'],
+      ['mixed: no holiday card', "  const _hol=typeof holidayNote==='function'?holidayNote(", "  const _hol=typeof holidayNote==='function'&&!_mix?holidayNote("],
+      ['mixed: no empty schedule', "${ns||others.length?'<h2 class=\"secl\">Schedule</h2>':''}", "${(ns&&!_mix)||others.length?'<h2 class=\"secl\">Schedule</h2>':''}"]] : []),
     ['mixed: the other side', '    const k=s.kind||sideKind(s.rows);', "    const k=s.kind||sideKind(s.rows)||(s.rows[0]&&s.rows[0].mix?'paid':null), mo=k==='paid'&&!s.kind&&s.rows[0].mix&&mixNow(s.rows);"],
     ['mixed: the other side\'s words', "<div class=\"nx ${k==='free'?'green':''}\">${KIND[k].v}</div>", "<div class=\"nx ${k==='free'?'green':mo&&mo.cur?'red':''}\">${mo?mixUntil(mo):KIND[k].v}</div>"],
     ['mixed: the other side\'s fact', '  const _other=others.filter(o=>o.ns).sort(', '  const _other=others.filter(o=>o.ns&&!o.kind&&!mixRes(o.rows)).sort('],
     ['mixed: the other side\'s fact, residents', '  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);',
       "  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)||(mixRes(o.rows)?'mix':null)).find(Boolean);"],
     ['mixed: the other side\'s fact, its words', "KIND[_otherKind].fact,_otherKind==='free'?'green':'']);",
-      "_otherKind==='mix'?'Permit only':KIND[_otherKind].fact,_otherKind==='free'?'green':_otherKind==='mix'?'red':'']);"],
+      `_otherKind==='mix'?'${MIX.fact}':KIND[_otherKind].fact,_otherKind==='free'?'green':_otherKind==='mix'?'red':'']);`],
     ['mixed: the hover card', 'function previewHtml(group, side){',
       'function previewHtml(group, side){\n  {const mx=mixNow(side.rows);if(mx)return `<div class="tip-head">${mx.on?KIND.paid.v:mixUntil(mx)}</div>\n'
       + '    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||\'This block\'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>\n'

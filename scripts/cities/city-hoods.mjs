@@ -219,8 +219,12 @@ function permitWords(rules, ctx) {
   if (same && w.length === 2 && w[0][1] === 24 && w[1][0] === 0) return `every day ${hoursText(w[0][0], w[1][1])}`;
   return sideWords(res, ctx).replace(/^Every day/, 'every day');
 }
-export const kindWords = (kind, rules, ctx) => (paidThenPermit(rules)
-  ? `Paid ${sideWords(rules.filter((r) => r[5] & 128), ctx).replace(/^Every day/, 'every day')}; permit holders only ${permitWords(rules, ctx)}`
+// (a side paid in set hours and no parking in others, its paid rules beside no parking ones without permits: Brisbane's meters
+// under a clearway in the peaks, its no parking hours as any side's, "Clearway" in its words)
+const paidThenBan = (rules) => rules.some((r) => r[5] & 128) && rules.some((r) => (r[5] & 32) && !(r[5] & 384));
+const paidWords = (rules, ctx) => `Paid ${sideWords(rules.filter((r) => r[5] & 128), ctx).replace(/^Every day/, 'every day')}`;
+export const kindWords = (kind, rules, ctx) => (paidThenPermit(rules) ? `${paidWords(rules, ctx)}; permit holders only ${permitWords(rules, ctx)}`
+  : paidThenBan(rules) ? `${paidWords(rules, ctx)}; ${sideWords(rules.filter((r) => !(r[5] & 128)), ctx)}`
   : permitAlways(kind, rules) ? 'Permit holders only, any time' : KIND_WORDS[kind])
   || (kind === 'paid' || kind === 'disc' ? `${kind === 'paid' ? 'Paid' : ctx.limitName || 'Blue Zone'} ${sideWords(rules, ctx).replace(/^Every day/, 'every day')}` : sideWords(rules, ctx));
 function blockItem(b, ctx, withHood) {

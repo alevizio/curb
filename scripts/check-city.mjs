@@ -189,12 +189,26 @@ try {
   // street and citywide, its alert armed for the residents' hours that begin as the paid ones end, its permit rules only; then
   // "Permit holders only until" the next paid hours, red, the same card and line, no window line nor holiday card, the alert again at
   // the next paid window's end; at that hour in the city's language ("Solo residentes hasta", "Só residentes até"); and in a free
-  // hour, if the side has one (Lisbon's weekend days), "Park until" its residents' hours, armed for them
+  // hour, if the side has one (Lisbon's weekend days), "Park until" its residents' hours, armed for them.
+  // A side paid in set hours and no parking in others (`ban`: Brisbane's meters under a clearway in the peaks, owner pick 2026-12-15),
+  // inside a weekday's no parking window a paid one follows and an hour after it: the city's no parking verdict ("Clearway / Until
+  // 9am") in red, the card, the fine, the city's line, the window's line, alerts for the next window; then a paid side, the paid line
+  // and the city's, alerts for the next window again, its no parking rules only
   const mix = city.kinds ? await p.evaluate(async () => {
     const after = (row, t) => row.kindRules.map((r) => nextSweep(r, t)).filter(Boolean).sort((a, z) => a.start - z.start)[0];
     const on = (rs, t) => rs.some((r) => { const n = nextSweep(r, t); return n && +n.start <= +t; });
     for (const bl of await PLACE.load()) {
       const rows = PLACE.rowsOf(bl).filter((r) => r.mix); if (!rows.length) continue;
+      if (!rows.some((r) => r.flags & 256)) {
+        const k = sideKeyOf(rows[0]), side = rows.filter((r) => sideKeyOf(r) === k), res = side.filter((r) => !(r.flags & 128));
+        for (let t = Date.now() + 864e5, i = 0; i < 40; i++) {
+          const w = res.map((r) => nextSweep(r, new Date(t))).filter(Boolean).sort((a, z) => a.start - z.start)[0];
+          if (!w) break;
+          if (on(side[0].kindRules, new Date(+w.end + 36e5))) return { ban: true, c: String(bl.c), k, m: PLACE.midpoint(bl.g), peak: +w.start + Math.min(36e5, (w.end - w.start) / 2), later: +w.end + 36e5 };
+          t = +w.end + 6e4;
+        }
+        continue;
+      }
       let w = after(rows[0], new Date());
       for (let i = 0; w && i < 14; i++) { const n = after(rows[0], w.end); if (n && n.start - w.end < 18 * 36e5) break; w = n; }
       if (!w) continue;
@@ -217,41 +231,58 @@ try {
       }, clock, lang);
       await w.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
       await w.evaluate((q) => map.setView([q.m[1], q.m[0]], 17, { animate: false }), mix);
-      await w.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c && x.side.rows[0].mix), { timeout: 30000, polling: 250 }, mix).catch(() => {});
-      const v = await w.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.rows[0].mix); if (!o) return null;
+      await w.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c && x.side.rows[0].mix && (!q.k || x.side.key === q.k)), { timeout: 30000, polling: 250 }, mix).catch(() => {});
+      const v = await w.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.rows[0].mix && (!q.k || x.side.key === q.k)); if (!o) return null;
         openSheet(o.group, o.side.key);
         const { armNs, armRow } = armFor(o.side, new Date()), sp = alertSpotFor(o.group, o.side, armNs, armRow), pn = paidNext(o.side.rows[0]), ov = overviewStyle({ rules: o.side.rows }, 2);
         return { kind: o.side.kind || null, color: o.side.color, ov: ov && ov.color, meter: getCSS('--meter'), red: getCSS('--red'), pnEnd: +pn.end, head: sweepWords(pn, new Date()).head,
           arm: sp && Date.parse(sp.nextSweepISO), flags: sp ? sp.rules.map((r) => r.flags || 0) : [], res: o.side.rows.filter((r) => !(r.flags & 128)).length,
           resNext: Math.min(...o.side.rows.filter((r) => !(r.flags & 128)).map((r) => { const n = nextSweep(r); return n ? +n.start : Infinity; })),
+          // (the no parking window on now, and when the next begins: a side paid, then no parking)
+          ...(() => { const res = o.side.rows.filter((r) => !(r.flags & 128)), cur = res.map((r) => nextSweep(r)).filter((n) => n && +n.start <= Date.now())[0];
+            return cur ? { resHead: 'Until ' + fmtHour(cur.toH), resAfter: Math.min(...res.map((r) => { const n = nextSweep(r, cur.end); return n && +n.start >= +cur.end ? +n.start : Infinity; })) } : {}; })(),
           tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, mix);
       await new Promise((r) => setTimeout(r, 600));   // a language layer translates as the sheet renders
       const t = await w.evaluate(() => { const el = (s) => document.querySelector('#sheetBody ' + s)?.innerText.replace(/\s+/g, ' ').trim() || '';
-        return { verdict: el('.verdict'), card: el('.pcard'), after: el('.afterpass'), sched: el('.asched'), hol: el('.holcard'), alerts: !!document.getElementById('alertBtn') }; });
+        return { verdict: el('.verdict'), card: el('.pcard'), after: el('.afterpass'), sched: el('.asched'), hol: el('.holcard'), alerts: !!document.getElementById('alertBtn'),
+          facts: [...document.querySelectorAll('#sheetBody .facts > div')].map((d) => [...d.children].map((x) => x.textContent).join(' ')) }; });
       await w.close();
       return v && { ...v, ...t };
     };
     const same = (a, x) => String(a).replace(/\s+/g, ' ').trim() === String(x || '').replace(/\s+/g, ' ').trim();
     const alerts = (v) => v.alerts && v.arm === v.pnEnd && v.flags.length === v.res && v.flags.every((f) => (f & 288) === 288);
-    const day = await look(mix.day, 'en');
-    check(!!day && day.kind === 'paid' && day.color === day.meter && day.ov === day.meter && /^Paid parking Until \d/i.test(day.verdict) && / an hour\b/.test(day.card)
-      && same(day.after, `${city.paidAfterpass} ${city.mixedAfterpass}`) && alerts(day) && /^Paid parking /.test(day.tip),
-      `paid, then residents only: in its paid hours a paid side, its card and line, alerts for the residents' hours (${day && [day.verdict, day.card, new Date(day.arm || 0).toISOString()].join(' | ')})`);
-    const night = await look(mix.night, 'en');
-    check(!!night && !night.kind && night.color === night.red && night.ov === night.red && night.verdict.toLowerCase() === `permit holders only until ${night.head}`.toLowerCase()
-      && / an hour\b/.test(night.card) && same(night.after, city.mixedAfterpass) && !night.sched && !night.hol && alerts(night) && night.tip.startsWith(`Permit holders only until ${night.head} `),
-      `paid, then residents only: after them "Permit holders only until ${night && night.head}", red, the card and line, alerts after the next paid hours (${night && night.verdict})`);
-    const lang = (city.languages || []).find((l) => /^(es-ES|pt-PT)$/.test(l)), W = lang && (lang === 'es-ES' ? { l: 'es', w: 'solo residentes hasta', after: city.words_es.mixedAfterpass } : { l: 'pt', w: 'só residentes até', after: city.words_pt.mixedAfterpass });
-    if (W) {
-      const own = await look(mix.night, W.l);
-      check(!!own && own.verdict.toLowerCase().startsWith(W.w + ' ') && !/\b(AM|PM|Mon|Tue|Wed|Thu|Fri|Sat|Sun|until|Permit)\b/i.test(own.verdict) && same(own.after.replace(/\u00a0/g, ' '), W.after),
-        `paid, then residents only, in ${lang}: "${own && own.verdict}" and the city's line`);
-    }
-    if (mix.free) {
-      const free = await look(mix.free, 'en');
-      check(!!free && !free.kind && free.color !== free.meter && /^Park until \S/i.test(free.verdict) && / an hour\b/.test(free.card) && same(free.after, city.mixedAfterpass)
-        && free.alerts && free.arm === free.resNext && free.flags.length === free.res,
-        `paid, then residents only, in a free hour: "Park until" its residents' hours, the card and line, alerts for them (${free && free.verdict})`);
+    if (mix.ban) {
+      // (the page's no parking words, as the city's own say them: Brisbane's "Clearway", words_au.phrases)
+      const word = (city.words_au && city.words_au.ban) || 'No parking', armed = (v, at) => v.alerts && v.arm === at && v.flags.length === v.res && v.flags.every((f) => (f & 32) && !(f & 384));
+      const peak = await look(mix.peak, 'en');
+      check(!!peak && !peak.kind && peak.color === peak.red && peak.ov === peak.red && peak.verdict.toLowerCase() === `${word} ${peak.resHead}`.toLowerCase() && / an hour\b/.test(peak.card)
+        && peak.facts.includes(`Fine ${city.fine}`) && same(peak.after, city.mixedAfterpass) && !!peak.sched && armed(peak, peak.resAfter) && peak.tip.startsWith('No parking until '),
+        `paid, then ${word.toLowerCase()}: in its hours "${word} / ${peak && peak.resHead}", red, the card, its fine and line, alerts for the next (${peak && [peak.verdict, peak.facts.join(' · '), new Date(peak.arm || 0).toISOString()].join(' | ')})`);
+      const later = await look(mix.later, 'en');
+      check(!!later && later.kind === 'paid' && later.color === later.meter && later.ov === later.meter && /^(Paid|Metered) parking Until \d/i.test(later.verdict) && / an hour\b/.test(later.card)
+        && same(later.after, `${city.paidAfterpass} ${city.mixedAfterpass}`) && armed(later, later.resNext) && /^Paid parking /.test(later.tip),
+        `paid, then ${word.toLowerCase()}: an hour after them a paid side, its card, the paid line and the city's, alerts for the next (${later && [later.verdict, later.card, new Date(later.arm || 0).toISOString()].join(' | ')})`);
+    } else {
+      const day = await look(mix.day, 'en');
+      check(!!day && day.kind === 'paid' && day.color === day.meter && day.ov === day.meter && /^Paid parking Until \d/i.test(day.verdict) && / an hour\b/.test(day.card)
+        && same(day.after, `${city.paidAfterpass} ${city.mixedAfterpass}`) && alerts(day) && /^Paid parking /.test(day.tip),
+        `paid, then residents only: in its paid hours a paid side, its card and line, alerts for the residents' hours (${day && [day.verdict, day.card, new Date(day.arm || 0).toISOString()].join(' | ')})`);
+      const night = await look(mix.night, 'en');
+      check(!!night && !night.kind && night.color === night.red && night.ov === night.red && night.verdict.toLowerCase() === `permit holders only until ${night.head}`.toLowerCase()
+        && / an hour\b/.test(night.card) && same(night.after, city.mixedAfterpass) && !night.sched && !night.hol && alerts(night) && night.tip.startsWith(`Permit holders only until ${night.head} `),
+        `paid, then residents only: after them "Permit holders only until ${night && night.head}", red, the card and line, alerts after the next paid hours (${night && night.verdict})`);
+      const lang = (city.languages || []).find((l) => /^(es-ES|pt-PT)$/.test(l)), W = lang && (lang === 'es-ES' ? { l: 'es', w: 'solo residentes hasta', after: city.words_es.mixedAfterpass } : { l: 'pt', w: 'só residentes até', after: city.words_pt.mixedAfterpass });
+      if (W) {
+        const own = await look(mix.night, W.l);
+        check(!!own && own.verdict.toLowerCase().startsWith(W.w + ' ') && !/\b(AM|PM|Mon|Tue|Wed|Thu|Fri|Sat|Sun|until|Permit)\b/i.test(own.verdict) && same(own.after.replace(/\u00a0/g, ' '), W.after),
+          `paid, then residents only, in ${lang}: "${own && own.verdict}" and the city's line`);
+      }
+      if (mix.free) {
+        const free = await look(mix.free, 'en');
+        check(!!free && !free.kind && free.color !== free.meter && /^Park until \S/i.test(free.verdict) && / an hour\b/.test(free.card) && same(free.after, city.mixedAfterpass)
+          && free.alerts && free.arm === free.resNext && free.flags.length === free.res,
+          `paid, then residents only, in a free hour: "Park until" its residents' hours, the card and line, alerts for them (${free && free.verdict})`);
+      }
     }
   }
 
@@ -588,7 +619,8 @@ try {
       const sheet = async (q, pickSide) => {
         await g.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), q);
         await g.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, q.c).catch(() => {});
-        await g.evaluate((c, k) => { const o = segCache.find((x) => String(x.group.cnn) === c && (k === 'cw' ? x.side.ns && x.side.rows.some((r) => r.flags & 32) : k === 'paid' ? x.side.kind === 'paid' : x.side.kind === 'nostop'));
+        // (never a side paid, then clearway: the checks above read it)
+        await g.evaluate((c, k) => { const o = segCache.find((x) => String(x.group.cnn) === c && !x.side.rows[0].mix && (k === 'cw' ? x.side.ns && x.side.rows.some((r) => r.flags & 32) : k === 'paid' ? x.side.kind === 'paid' : x.side.kind === 'nostop'));
           if (o) openSheet(o.group, o.side.key); }, q.c, pickSide);
         await new Promise((r) => setTimeout(r, 600));   // the layer words the card as it renders
         return g.evaluate(() => ({ lang: document.documentElement.lang, item: !!document.getElementById('imLang'), bar: document.getElementById('barDate')?.textContent || '',

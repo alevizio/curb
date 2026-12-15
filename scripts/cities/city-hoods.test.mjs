@@ -165,5 +165,9 @@ describe('a rule in plain words', () => {
     // ...and for permit holders every night (Lisbon's curbs paid by day and residents' at night, free by day on a weekend)
     const nights = [...[1, 2, 3, 4, 5].map((d) => [d, 9, 19, 31, 0, 128, 0, 'k']), ...[0, 1, 2, 3, 4, 5, 6].flatMap((d) => [[d, 19, 24, 31, 0, 289], [d, 0, 9, 31, 0, 289]])];
     expect(kindWords(undefined, nights, ctx)).toBe('Paid Mon to Fri 9 AM to 7 PM; permit holders only every day 7 PM to 9 AM');
+    // ...and no parking in the peaks (Brisbane's meters under a clearway, "Clearway" in its words), its hours as any no parking side's
+    const peaks = [...[1, 2, 3, 4, 5].map((d) => [d, 9, 16, 31, 0, 128, 0, 'm18']), ...[6, 0].map((d) => [d, 7, 19, 31, 0, 128, 0, 'm19']),
+      ...[1, 2, 3, 4, 5].flatMap((d) => [[d, 7, 9, 31, 0, 34], [d, 16, 19, 31, 0, 34]])];
+    expect(kindWords(undefined, peaks, { ...ctx, markTow: true })).toBe('Paid Mon to Fri 9 AM to 4 PM; Sat and Sun 7 AM to 7 PM; No parking Mon to Fri 7 to 9 AM, tow-away; No parking Mon to Fri 4 to 7 PM, tow-away');
   });
 });
