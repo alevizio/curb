@@ -92,6 +92,9 @@ function cityPage(id) {
     ...Object.entries(c.words_es.zones || {}),
     // the paid card's season facts, label and hours pair by pair
     ...(c.paidFacts || []).flatMap((f, i) => f.map((en, j) => [en, ((c.words_es.paidFacts || [])[i] || [])[j]]))].filter(([en, e]) => en && e) : [];
+  // A rule whose season starts or ends inside a month (segments.json's 9th element, Stockholm's "11-01/05-15"): its days ride
+  // in the sheet's season words and in a saved alert's rules (lib/city.js, api/_spot.js)
+  const seasonDays = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => typeof r[8] === 'string')));
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;
@@ -336,11 +339,12 @@ function freqLabel(weeks){`],
     // (a city whose closures go by zone, Trois-Rivières: each rule carries its block's zone, row.zone, so the alert server knows
     // which nights are this street's: lib/city.js nightApplies)
     ['alerts carry dates and the holiday flag', "holidays:r.holidays||'0',...(r.months?{months:r.months}:{})});",
-      `holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&${flagMask}?{flags:r.flags&${flagMask}}:{})${zones ? ',...(r.zone?{zone:r.zone}:{})' : ''}});`],
+      `holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&${flagMask}?{flags:r.flags&${flagMask}}:{})${zones ? ',...(r.zone?{zone:r.zone}:{})' : ''}${seasonDays ? ',...(r.season?{season:r.season}:{})' : ''}});`],
     // ---- the block sheet ----------------------------------------------------------------------------
     ['season and fine instead of the SF re-park rule',
       "${_soon?`<div class=\"afterpass\">Once the sweeper has passed, you can re-park here, even before the posted window ends. <a href=\"https://www.sfmta.com/getting-around/drive-park/how-avoid-parking-tickets\" target=\"_blank\" rel=\"noopener\">SFMTA rule ↗</a></div>`:''}",
-      (bans ? '<div class="afterpass">' : "<div class=\"afterpass\">${PLACE.seasonText(_ar&&_ar.months)?'Swept '+PLACE.seasonText(_ar.months)+'. ':''}")
+      (bans ? '<div class="afterpass">' : seasonDays ? "<div class=\"afterpass\">${PLACE.seasonText(_ar&&_ar.months,_ar&&_ar.season)?'Swept '+PLACE.seasonText(_ar.months,_ar.season)+'. ':''}"
+        : "<div class=\"afterpass\">${PLACE.seasonText(_ar&&_ar.months)?'Swept '+PLACE.seasonText(_ar.months)+'. ':''}")
         // a city with paid sides can give them their own line (city.json paidAfterpass: Mar del Plata's fine for not
         // paying), so its no parking sides don't read about paying; one whose line is its permit sides' can give the sides
         // with no permit hours theirs (noPermitAfterpass: Camden's Blue Badge, car club and loading bays)

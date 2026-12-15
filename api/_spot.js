@@ -62,6 +62,10 @@ export function sanitizeRule(rule) {
   // rule swept all year, every SF rule among them, stores exactly as before.
   const months = Array.isArray(rule.months) ? [...new Set(rule.months.map(Number).filter((m) => Number.isInteger(m) && m >= 1 && m <= 12))].sort((a, b) => a - b) : [];
   if (months.length && months.length < 12) out.months = months;
+  // A season that starts or ends inside a month (Stockholm's 1 November to 15 May, lib/city.js): its first and last day,
+  // "MM-DD/MM-DD", beside its months. Absent on every other rule, which stores exactly as before.
+  const season = typeof rule.season === 'string' ? rule.season.trim() : '';
+  if (out.months && /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])\/(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(season)) out.season = season;
   // A per night rule's zone (Trois-Rivières's snow removal zones, the block's `z`: "A", or "AB" along a zone line): one to three
   // capital letters, none twice, so the alert server knows which closures are this street's (lib/city.js nightApplies)
   const zone = typeof rule.zone === 'string' ? rule.zone.trim() : '';

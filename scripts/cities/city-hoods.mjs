@@ -102,10 +102,11 @@ function spansText(dates) {
 /** One side's rules (segments.json rule arrays, named lists already expanded) in plain words, joined by "; ". */
 export function sideText(rules, ctx) {
   const weekly = new Map(), dated = new Map();
-  for (const [dow, from, to, weeks, months, flags, dates] of rules) {
+  // (rule[8]: a season's days, "11-01/05-15", when it starts or ends inside a month: Stockholm)
+  for (const [dow, from, to, weeks, months, flags, dates, , days] of rules) {
     if (dow >= 0) {
-      const k = [from, to, weeks || 31, months || 0, flags || 0].join('|');
-      const g = weekly.get(k) || weekly.set(k, { from, to, weeks: weeks || 31, months: months || 0, flags: flags || 0, dows: [] }).get(k);
+      const k = [from, to, weeks || 31, months || 0, flags || 0, days || ''].join('|');
+      const g = weekly.get(k) || weekly.set(k, { from, to, weeks: weeks || 31, months: months || 0, flags: flags || 0, days: days || null, dows: [] }).get(k);
       if (!g.dows.includes(dow)) g.dows.push(dow);
     } else if (Array.isArray(dates) && dates.length) {
       const k = [from, to, flags || 0, dates.length > LISTED].join('|');
@@ -119,7 +120,7 @@ export function sideText(rules, ctx) {
     const wk = g.weeks !== 31 ? andList(ORD.filter((_, i) => g.weeks & (1 << i))) : '';
     const one = g.dows.length === 1;
     let t = `${wk && one ? `${wk} ${DAY[g.dows[0]]}` : daysText(g.dows)} ${hours(g.from, g.to)}${wk && !one ? `, ${wk} weeks` : ''}`;
-    const season = g.months ? seasonText(monthsOf(g.months)) : null;
+    const season = g.months ? seasonText(monthsOf(g.months), g.days) : null;
     if (season) t += `, ${season}`;
     if (g.flags & 32) t = `No parking ${t.replace(/^Every day/, 'every day')}`;
     out.push(t + marks(g.flags));
@@ -170,7 +171,7 @@ const listIds = new WeakMap();
 let lists = 0;
 const listId = (a) => listIds.get(a) || listIds.set(a, `L${++lists}`).get(a);
 function sideWords(rules, ctx) {
-  const key = rules.map((r) => [...r.slice(0, 6), Array.isArray(r[6]) ? (r[6].length > LISTED ? listId(r[6]) : r[6].join(',')) : ''].join('|')).join(';');
+  const key = rules.map((r) => [...r.slice(0, 6), Array.isArray(r[6]) ? (r[6].length > LISTED ? listId(r[6]) : r[6].join(',')) : '', r[8] || ''].join('|')).join(';');
   return ctx.cache.get(key) ?? ctx.cache.set(key, sideText(rules, ctx)).get(key);
 }
 // a side of a city of kinds of curb (city.json `kinds`), as its map says it (lib/city.js, index.html KIND): free all day, never
