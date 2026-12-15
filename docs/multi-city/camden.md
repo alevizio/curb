@@ -46,12 +46,16 @@ contravention (a permit bay without a permit, a yellow line), £110 for a lower 
 days (the Mayor's decision MD3328, in force from April 2025). city.json `fine` is £160. A car in a suspended bay can be removed:
 13 of this year's 4,187 suspended bay PCNs (codes 21, 21R) came with a removal, so `tow` is "sometimes".
 
-**Bank holidays.** England and Wales bank holidays from GOV.UK (OGL), 2026 and 2027, stop the permit, pay by phone and loading
-hours (`holidayRule: 'all'`; only the never sides carry flag 1). The Council's public holiday page, as search engines quote it,
-says resident, shared use, paid-for, business permit, doctors' and loading bays aren't enforced on bank holidays, while double
-yellow lines, loading bans, Blue Badge and car club bays are. Its PCNs agree: on the 8 bank holidays of 2025-26 it wrote 4 permit or
-pay by phone PCNs in all, against 443 on an ordinary weekday. **24 December is left out**: search summaries of that page differ
-on it, and on 24 December 2025 the Council wrote 218 such PCNs.
+**Bank holidays.** England and Wales bank holidays from GOV.UK (OGL), 2026 and 2027, with `holidayRule: 'all'`. The Council's
+public holiday page (read in a browser on 15 December 2026): on a bank holiday it doesn't enforce resident and shared use bays,
+single yellow lines, paid for, business permit, doctors', loading and market trader bays, and it still enforces double yellow
+lines, loading bans, bus stops, car club, coach and diplomatic bays, Blue Badge, green badge and dedicated disabled bays, electric
+charging bays and suspended bays. So the permit, pay by phone, loading, doctors' and trader hours stop on bank holidays, and the
+held bays' hours don't (flag 1): on a timed side whose held bays alone are more than half its kerb (14 sides), and on every never
+side. The Council's PCNs agree: on the 8 bank holidays of 2025-26 it wrote 4 permit or pay by phone PCNs in all, against 443 on an
+ordinary weekday. Its Christmas table for 2026-27 is CURB's holidays exactly: 23 and 24 December enforced (218 such PCNs on 24
+December 2025), 25 December no enforcement at all (CURB keeps double yellow lines and held bays: stricter, never looser), 26 and
+27 December normal days, 28 December and 1 January bank holidays.
 
 **Payment.** Every pay plate read in Street View says "Pay by phone 020 3003 2532 quoting location NNNNN" and a maximum stay; none
 said "pay and display" or "pay at machine". The data's `cashless_identifier` is that location number. So the page says "Pay by
@@ -211,11 +215,11 @@ For the Council:
   The suspensions page: yellow warning signs on the street are the source ("Refer to these signs for the exact location ... and
   up-to-date information"), booked at least 3 days ahead, 17 advised; nothing on "Waiting for review". The zones page lists no
   hours (a map search only), so CA-F's evening hours stay an open question for the Council.
-- FIX BEFORE LAUNCH (from that page): `IN_HOURS` maps loading and the bays a car can't use (Blue Badge, dedicated disabled, car
-  club, EV charging, diplomatic, coach...) to one status, ST.NO, and `rulesOf` flags 1 only the never kind, so on a timed side bank
-  holidays stop both. The Council enforces the second group on bank holidays: split ST.NO so those runs keep FLAG.NOT_SUSPENDED
-  (doctors', market trader and loading bays stop, as now), count the sides it changes, and test a bank holiday on such a side.
-  Christmas Day's "no enforcement at all" can stay as a bank holiday (CURB stricter, never looser).
+- Fixed (15 December, from that page): the bays a car can't use that the Council enforces on bank holidays (Blue Badge, green
+  badge, dedicated disabled, car club, electric charging, diplomatic and coach bays, and those its page doesn't name: taxi
+  ranks, ambulance, police, bike and cycle hire) are `held` in the build, their runs flagged 1 | 32, so bank holidays don't
+  stop them; doctors', market trader and loading bays still stop. 14 timed sides changed (`report.json` out.heldSides); a test
+  reads one on 28 December 2026.
 
 ## Build
 

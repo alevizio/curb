@@ -5,6 +5,9 @@ import { describe, it, expect } from 'vitest';
 import { parseHours, bayWeek, sideWeek, rulesOf, buildBlocks, waysOf, placeBay, covered, cover, normName, bankHolidays, cityJson,
   pointsOf, ST, FLAG, USE, MIN_COVER } from './camden.mjs';
 import { SLOTS } from './austin.mjs';
+import '../../lib/sweep-core.js';
+import '../../lib/city-configs.js';
+import '../../lib/city.js';
 
 const D = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const show = (r) => (r.why ? r : r.windows.map((w) => `${w.days.map((d) => D[d]).join('')} ${w.from}-${w.to}`));
@@ -44,11 +47,15 @@ describe('what a bay means for a car without a permit', () => {
     expect(bayWeek(bay('paid-for / permit holders', 'mon-fri 08:30-18:30')).slots[at(2, 9)]).toBe(ST.PAID);
     expect(bayWeek(bay('paid-for', 'mon-sat 08:30-18:30')).slots[at(6, 19)]).toBe(ST.FREE);
   });
-  it('a loading bay is no parking in its hours; Blue Badge, car club and charging bays at any time; a motorcycle bay never a car\'s', () => {
+  it('a loading, doctors\' or trader bay is no parking in its hours, which bank holidays stop', () => {
     expect(bayWeek(bay('loading', 'mon-sat 08:30-18:30')).slots[at(3, 12)]).toBe(ST.NO);
     expect(bayWeek(bay('loading', 'mon-sat 08:30-18:30')).slots[at(0, 12)]).toBe(ST.FREE);
-    for (const t of ['disabled (blue badge)', 'car club', 'electric vehicle recharging']) expect(bayWeek(bay(t, 'at any time')).slots.every((s) => s === ST.NO)).toBe(true);
-    expect(bayWeek(bay('paid-for (solo motorcycles only)', 'mon-fri 08:30-18:30')).slots.every((s) => s === ST.NO)).toBe(true);
+    for (const t of ['doctor', 'trader']) expect(bayWeek(bay(t, 'mon-fri 08:30-18:30')).slots[at(2, 10)]).toBe(ST.NO);
+  });
+  it('Blue Badge, dedicated disabled, car club, charging, diplomatic and coach bays are held: the Council enforces them on bank holidays', () => {
+    for (const t of ['disabled (blue badge)', 'disabled (dedicated)', 'disabled (green permit)', 'car club', 'electric vehicle recharging', 'diplomatic', 'free (buses)'])
+      expect(bayWeek(bay(t, 'at any time')).slots.every((s) => s === ST.HELD), t).toBe(true);
+    expect(bayWeek(bay('paid-for (solo motorcycles only)', 'mon-fri 08:30-18:30')).slots.every((s) => s === ST.HELD)).toBe(true);   // never a car's
   });
   it('knows every type in the data, and says so for one it doesn\'t', () => {
     expect(Object.keys(USE)).toHaveLength(37);
@@ -69,6 +76,14 @@ describe('a side\'s rule, quarter hour by quarter hour', () => {
     const r = sideWeek([{ len: 20, slots: weekday(ST.PERMIT, [8, 30], [18, 30]) }, { len: 20, slots: weekday(ST.PAID, [8, 30], [18, 30]) }]);
     expect(r.kind).toBe('paid');
   });
+  it('held where the held bays alone are more than half the kerb: on a bank holiday they are the side\'s only restriction', () => {
+    const r = sideWeek([{ len: 30, slots: weekday(ST.HELD, [8, 30], [18, 30]) }, { len: 20, slots: weekday(ST.PERMIT, [8, 30], [18, 30]) }]);
+    expect(r.kind).toBe('timed');
+    expect(r.week[at(1, 9)]).toBe(ST.HELD);
+    // under half: the permit bays name it, and a bank holiday stops it (most of the kerb is free then)
+    const s = sideWeek([{ len: 20, slots: weekday(ST.HELD, [8, 30], [18, 30]) }, { len: 30, slots: weekday(ST.PERMIT, [8, 30], [18, 30]) }]);
+    expect(s.week[at(1, 9)]).toBe(ST.PERMIT);
+  });
   it('a side restricted at every hour is the never kind; one with paid and restricted hours is left out', () => {
     expect(sideWeek([{ len: 12, slots: week(ST.NO) }]).kind).toBe('never');
     const both = weekday(ST.PAID, [8, 30], [18, 30]);   // paid on weekdays, loading only on Saturday mornings
@@ -80,10 +95,27 @@ describe('a side\'s rule, quarter hour by quarter hour', () => {
     expect(permit).toHaveLength(5);
     expect(permit[0]).toEqual([1, '8:30', '18:30', 31, 0, FLAG.NO_PARKING | FLAG.PERMIT]);
     expect(rulesOf({ kind: 'timed', week: weekday(ST.NO, [8, 30], [18, 30], [6]) })).toEqual([[6, '8:30', '18:30', 31, 0, FLAG.NO_PARKING]]);
+    expect(rulesOf({ kind: 'timed', week: weekday(ST.HELD, [8, 30], [18, 30], [1]) })).toEqual([[1, '8:30', '18:30', 31, 0, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING]]);
     expect(rulesOf({ kind: 'paid', week: weekday(ST.PAID, [9], [18], [1]) })).toEqual([[1, 9, 18, 31, 0, FLAG.PAID]]);
     expect(rulesOf({ kind: 'never', week: week(ST.NO) })).toHaveLength(7);
     expect(rulesOf({ kind: 'never', week: week(ST.NO) }).every((r) => r[1] === 0 && r[2] === 24 && r[5] === 33)).toBe(true);
     expect(rulesOf({ kind: 'free', week: week(ST.FREE) })).toEqual([]);
+  });
+});
+
+describe('a bank holiday on a held side (Monday 28 December 2026, Boxing Day\'s substitute day)', () => {
+  // a street whose north side is Blue Badge bays (held, 1 | 32) and whose south side is permit holders only (32 | 256), both
+  // Monday to Friday 8.30am to 6.30pm, read through Camden's own config (its bank holidays, holidayRule 'all')
+  const days = (flags) => [1, 2, 3, 4, 5].map((d) => [d, '8:30', '18:30', 31, 0, flags]);
+  const block = { c: 'o1-2', s: 'Test Street', l: 'A Road - B Road', g: [[-0.17, 51.54], [-0.1686, 51.54]],
+    d: [['L', 'North side', days(FLAG.NOT_SUSPENDED | FLAG.NO_PARKING)], ['R', 'South side', days(FLAG.NO_PARKING | FLAG.PERMIT)]] };
+  it('keeps the held side\'s hours and stops the permit side\'s', () => {
+    const camden = globalThis.makeCity(globalThis.CITY_CONFIGS.camden);
+    expect(camden.HOLIDAYS['2026-12-28']).toMatch(/Boxing Day/);
+    const rows = camden.rowsOf(block), sunday = new Date('2026-12-27T12:00:00Z');
+    const next = (lr) => rows.filter((r) => r.cnnrightleft === lr).map((r) => camden.core.nextSweep(r, sunday)).filter(Boolean).sort((a, b) => a.start - b.start)[0];
+    expect(next('L').start.toISOString()).toBe('2026-12-28T08:30:00.000Z');   // Blue Badge bays: enforced on the bank holiday
+    expect(next('R').start.toISOString()).toBe('2026-12-29T08:30:00.000Z');   // permit holders only: free on it, back on Tuesday
   });
 });
 

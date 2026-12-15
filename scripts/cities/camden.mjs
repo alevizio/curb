@@ -92,36 +92,41 @@ export function parseHours(text) {
 
 // ---------- what each bay means for a car without a permit ---------------------------------------------------------
 
-// permit: permit holders only in its hours (residents' or any Camden permit for the zone; a visitor permit counts as one)
+// permit: permit holders only in its hours (residents' or any Camden permit for the zone)
 // paid: pay by phone in its hours (every pay sign read says so); shared use bays are paid for a car without a permit
-// loading: loading only in its hours; no: a bay a car can't use in its hours (Blue Badge, car club, electric charging,
-// doctor, ambulance, taxi rank, diplomatic, police, trader, bicycles, buses); moto: solo motorcycles only, never a car;
+// loading: loading only in its hours; no: a doctors' or market trader bay, not for a car in its hours
+// held: a bay a car can't use in its hours that the Council enforces on bank holidays too (its public holiday page, read
+//   15 December 2026: Blue Badge, green badge and dedicated disabled bays, car club, electric charging, diplomatic and coach
+//   bays), and the ones that page doesn't name (taxi ranks, ambulance, police, bike and cycle hire, bicycles), kept enforced:
+//   CURB stricter, never looser; moto: solo motorcycles only, never a car, bank holidays too
 // free: free parking; other: not said. Outside its hours a bay is free (the general rule: a bay's sign governs only its hours).
+// On bank holidays the Council enforces neither resident, shared use and paid bays nor loading, doctors' and trader bays.
 export const USE = {
   'permit holders only': 'permit', 'resident permit holders only': 'permit', '(off-street) permit holders only': 'permit',
   '(off-street) protected permit holders only': 'permit',
   'paid-for': 'paid', 'paid-for / permit holders': 'paid', 'paid-for / resident permit holders': 'paid', 'loading / paid-for': 'paid',
   'trader / paid-for': 'paid', 'trader / permit holders / paid-for': 'paid',
-  loading: 'loading', 'loading / resident permit holders': 'loading', 'loading / disabled (blue badge)': 'loading',
-  'disabled (blue badge)': 'no', 'disabled (dedicated)': 'no', 'disabled (green permit)': 'no', 'electric vehicle recharging': 'no',
-  'permit holders ev charging only': 'no', 'car club': 'no', 'dockless bike hire': 'no', 'cycle hire': 'no', 'taxi rank': 'no',
-  doctor: 'no', ambulance: 'no', diplomatic: 'no', police: 'no', trader: 'no', 'trader / permit holders': 'no',
-  'trader / resident permit holders': 'no', 'free (bicycles)': 'no', 'free (buses)': 'no', 'paid-for (buses)': 'no',
-  'free (buses)  / loading': 'no',
+  loading: 'loading', 'loading / resident permit holders': 'loading',
+  doctor: 'no', trader: 'no', 'trader / permit holders': 'no', 'trader / resident permit holders': 'no',
+  'disabled (blue badge)': 'held', 'disabled (dedicated)': 'held', 'disabled (green permit)': 'held', 'loading / disabled (blue badge)': 'held',
+  'electric vehicle recharging': 'held', 'permit holders ev charging only': 'held', 'car club': 'held', diplomatic: 'held',
+  'free (buses)': 'held', 'paid-for (buses)': 'held', 'free (buses)  / loading': 'held',
+  'dockless bike hire': 'held', 'cycle hire': 'held', 'taxi rank': 'held', ambulance: 'held', police: 'held', 'free (bicycles)': 'held',
   'solo motorcycles': 'moto', 'paid-for (solo motorcycles only)': 'moto',
   free: 'free',
   'loading / parking': 'other',
 };
 // A quarter hour's state for a car without a permit, ranked: where two bays of one stretch disagree, the stricter wins.
-export const ST = { UNKNOWN: 0, FREE: 1, PAID: 2, PERMIT: 3, NO: 4, OTHER: 5 };
-const IN_HOURS = { permit: ST.PERMIT, paid: ST.PAID, loading: ST.NO, no: ST.NO, free: ST.FREE, other: ST.OTHER };
+// HELD: no parking that bank holidays don't stop (the `held` bays).
+export const ST = { UNKNOWN: 0, FREE: 1, PAID: 2, PERMIT: 3, NO: 4, HELD: 5, OTHER: 6 };
+const IN_HOURS = { permit: ST.PERMIT, paid: ST.PAID, loading: ST.NO, no: ST.NO, held: ST.HELD, free: ST.FREE, other: ST.OTHER };
 
 /** One bay's week → { slots: Uint8Array(672) of ST } or { why }. A motorcycle bay is never a car's; a free bay is free. */
 export function bayWeek(bay) {
   const use = USE[String(bay.restriction_type || '').trim()];
   if (!use) return { why: `type "${bay.restriction_type}"` };
   const slots = new Uint8Array(SLOTS);
-  if (use === 'moto') return { slots: slots.fill(ST.NO), use };
+  if (use === 'moto') return { slots: slots.fill(ST.HELD), use };
   if (use === 'free') return { slots: slots.fill(ST.FREE), use };
   const h = parseHours(bay.times_of_operation);
   if (h.why) return { why: h.why };
@@ -137,34 +142,39 @@ export const FLAG = { NOT_SUSPENDED: 1, NO_PARKING: 32, PAID: 128, PERMIT: 256 }
 /**
  * A block side's rule from its bays (`bays` = [{ len (m of kerb), slots }]), quarter hour by quarter hour: restricted where
  * more than half the bays' kerb is restricted (permit holders, or loading and bays a car can't use: the larger of the two
- * names it); else paid or free as most of the kerb open to parking is (a tie: paid). A side paid at some hours and
- * restricted at others is left out (CURB draws one kind a side), and so is one where "other" bays lead.
+ * names it); held, so bank holidays don't stop it, where the bays the Council enforces on them alone are more than half
+ * (on a bank holiday those are the side's only restriction, the rule of most of its bays still); else paid or free as most
+ * of the kerb open to parking is (a tie: paid). A side paid at some hours and restricted at others is left out (CURB draws
+ * one kind a side), and so is one where "other" bays lead.
  * → { kind: 'free' | 'paid' | 'never' | 'timed', week: Uint8Array(672) of ST } or { skip: why }.
  */
 export function sideWeek(bays) {
   const total = bays.reduce((s, b) => s + b.len, 0), week = new Uint8Array(SLOTS);
   if (!total) return { skip: 'no kerb' };
   for (let i = 0; i < SLOTS; i++) {
-    const by = [0, 0, 0, 0, 0, 0];
+    const by = [0, 0, 0, 0, 0, 0, 0];
     for (const b of bays) by[b.slots[i]] += b.len;
     if (by[ST.OTHER] >= total / 2) return { skip: 'other' };
-    if (by[ST.PERMIT] + by[ST.NO] > total / 2) { week[i] = by[ST.PERMIT] >= by[ST.NO] ? ST.PERMIT : ST.NO; continue; }
-    week[i] = by[ST.PAID] >= by[ST.FREE] && by[ST.PAID] > 0 ? ST.PAID : ST.FREE;
+    const no = by[ST.NO] + by[ST.HELD];
+    if (by[ST.HELD] > total / 2) week[i] = ST.HELD;
+    else if (by[ST.PERMIT] + no > total / 2) week[i] = by[ST.PERMIT] >= no ? ST.PERMIT : ST.NO;
+    else week[i] = by[ST.PAID] >= by[ST.FREE] && by[ST.PAID] > 0 ? ST.PAID : ST.FREE;
   }
-  const has = (s) => week.includes(s), shut = has(ST.PERMIT) || has(ST.NO);
-  if (has(ST.PAID) && shut) return { skip: 'paid and restricted' };
-  const kind = has(ST.PAID) ? 'paid' : !shut ? 'free' : week.every((s) => s === ST.PERMIT || s === ST.NO) ? 'never' : 'timed';
+  const shutAt = (s) => s === ST.PERMIT || s === ST.NO || s === ST.HELD, shut = week.some(shutAt);
+  if (week.includes(ST.PAID) && shut) return { skip: 'paid and restricted' };
+  const kind = week.includes(ST.PAID) ? 'paid' : !shut ? 'free' : week.every(shutAt) ? 'never' : 'timed';
   return { kind, week };
 }
 
-/** A side's CURB rules: paid runs (flag 128), permit runs (32 | 256) and other no parking runs (32), seven all-day rules for a
- *  side restricted at every hour (the never kind: 1 | 32), none for a free side. No rule carries flag 1 but the never kind's:
- *  bank holidays stop the paid, permit and loading hours (city.json holidayRule 'all'). */
+/** A side's CURB rules: paid runs (flag 128), permit runs (32 | 256), other no parking runs (32) and held ones (1 | 32: bank
+ *  holidays don't stop them), seven all-day rules for a side restricted at every hour (the never kind: 1 | 32), none for a free
+ *  side. Bank holidays stop every rule without flag 1: the paid, permit and loading hours (city.json holidayRule 'all'). */
 export function rulesOf({ kind, week }) {
   if (kind === 'free') return [];
   if (kind === 'never') return [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING]);
   if (kind === 'paid') return weekRules(week, ST.PAID, FLAG.PAID);
-  return [...weekRules(week, ST.PERMIT, FLAG.NO_PARKING | FLAG.PERMIT), ...weekRules(week, ST.NO, FLAG.NO_PARKING)]
+  return [...weekRules(week, ST.PERMIT, FLAG.NO_PARKING | FLAG.PERMIT), ...weekRules(week, ST.NO, FLAG.NO_PARKING),
+    ...weekRules(week, ST.HELD, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING)]
     .sort((a, b) => a[0] - b[0] || String(a[1]).localeCompare(String(b[1]), 'en', { numeric: true }));
 }
 
@@ -330,7 +340,7 @@ export function bankHolidays(govuk, years) {
   for (const e of ev) if (years.includes(+e.date.slice(0, 4))) out[e.date] = e.title.replace(/’/g, "'") + (/substitute/i.test(e.notes || '') ? ' (substitute day)' : '');
   return out;
 }
-export const HOLIDAY_NOTE = 'England and Wales bank holidays from GOV.UK. On them the Council doesn\'t enforce resident, permit, shared use, pay by phone, business permit, doctors\' and loading bays, nor single yellow lines without a loading ban; double yellow lines, loading bans, bus stops, Blue Badge and car club bays still apply (the Council\'s public holiday parking page as search engines quote it, 14 December 2026: read it before launch). Its PCNs agree (pcnCheck). 24 December is left out: the Council enforced these bays on 24 December 2025.';
+export const HOLIDAY_NOTE = 'England and Wales bank holidays from GOV.UK. On them the Council doesn\'t enforce resident and shared use bays, single yellow lines, paid for, business permit, doctors\', loading and market trader bays; it still enforces double yellow lines, loading bans, bus stops, car club, coach and diplomatic bays, Blue Badge, green badge and dedicated disabled bays, electric charging bays and suspended bays (its public holiday page, read 15 December 2026): those hours carry flag 1. Its PCNs agree (pcnCheck). Its Christmas table for 2026-27: 23 and 24 December enforced, 25 December no enforcement at all, 28 December and 1 January bank holidays.';
 
 /** Whether the Council enforces its permit and pay by phone bays on bank holidays, from last year's PCNs (codes 11, 05, 12, 16,
  *  19) by day: an ordinary weekday's average against each bank holiday, and the days around Christmas. */
@@ -510,7 +520,7 @@ async function main() {
     const uses = tally(bs, (x) => x.type);
     if (r.skip) { skipped.push({ c: id, side: lr, s: b.name, why: r.skip, cover: r1(c * 100), uses: Object.keys(uses) }); continue; }
     const rules = rulesOf(r);
-    const want = { paid: ['paid'], free: ['free'], never: ['permit', 'no', 'moto', 'loading'], timed: ['permit', 'no', 'loading'] }[r.kind];
+    const want = { paid: ['paid'], free: ['free'] }[r.kind] || ['permit', 'no', 'held', 'moto', 'loading'];
     const top = Object.entries(tally(bs.filter((x) => want.includes(x.use)), (x) => x.type)).sort((p, q) => q[1] - p[1])[0];
     lens[r.kind] += Math.min(bs.reduce((s, x) => s + x.len, 0), b.len);
     mainUse[r.kind] = mainUse[r.kind] || {}; if (top) mainUse[r.kind][top[0]] = (mainUse[r.kind][top[0]] || 0) + 1;
@@ -562,12 +572,12 @@ async function main() {
     c.onDrawnBlock++;
     if (hols[at.iso]) { c.bankHoliday++; continue; }
     const st = (s) => (s ? (s.kind === 'never' ? ST.NO : s.week[at.slot]) : null);
-    const shut = (s) => { const v = st(s); return v === ST.PAID || v === ST.PERMIT || v === ST.NO; };
+    const shut = (s) => { const v = st(s); return v === ST.PAID || v === ST.PERMIT || v === ST.NO || v === ST.HELD; };
     const mine = hit.d.sides[hit.a.side], theirs = hit.d.sides[hit.a.side === 'L' ? 'R' : 'L'];
     if (shut(mine)) c.sideRestricted++;
     else if (shut(theirs)) c.otherSideRestricted++;
     else { c.bothFree++; if (c.examples.length < 12) c.examples.push(`${p.contravention_code} ${p.contravention_date.slice(0, 16)} ${DOW[new Date(at.iso + 'T12:00:00Z').getUTCDay()]} on ${hit.d.x.s} (${hit.d.x.c} ${hit.a.side})`); }
-    const want = f === 'paid' ? [ST.PAID] : f === 'loading' ? [ST.NO] : [ST.PERMIT];
+    const want = f === 'paid' ? [ST.PAID] : f === 'loading' ? [ST.NO, ST.HELD] : [ST.PERMIT];
     if ([mine, theirs].some((s) => want.includes(st(s)))) c.asTheSign++;
   }
   for (const c of Object.values(check)) {
@@ -610,6 +620,8 @@ async function main() {
     out: { blocks: out2.length, sides: sideCount, bothSides: out2.filter((x) => x.d.length === 2).length, rules: ruleCount, byKind: kinds,
       km: Object.fromEntries(Object.entries(lens).map(([k, v]) => [k, km(v)])), mainUse,
       permitSides: [...kept.values()].reduce((t, k) => t + Object.values(k.sides).filter((s) => s.rules.some((r) => r[5] & 256)).length, 0),
+      // timed sides with held hours (1 | 32), which bank holidays no longer stop (the Council's holiday page, 15 December 2026)
+      heldSides: [...kept.values()].reduce((t, k) => t + Object.values(k.sides).filter((s) => s.kind === 'timed' && s.rules.some((r) => r[5] === (FLAG.NOT_SUSPENDED | FLAG.NO_PARKING))).length, 0),
       segmentsMB: +(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2) },
     // for the shared paid card (hours and price only for Camden), once it is on main: each pay by phone side's tariff as the Council
     // writes it (by the vehicle's emissions: EV, band 1, band 2, plus an air quality surcharge for petrol and diesel)
