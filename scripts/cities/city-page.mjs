@@ -42,6 +42,7 @@ const NL_V = ver('lib/i18n-nl.js');
 const IT_V = ver('lib/i18n-it.js');
 const PT_V = ver('lib/i18n-pt.js');
 const DA_V = ver('lib/i18n-da.js');
+const DE_V = ver('lib/i18n-de.js');
 const SNOW_V = ver('lib/snow-ui.js') + ver('lib/snow-core.js').slice(0, 4);
 // The basemap (scripts/cities/basemap-city.mjs): the parchment style, drawn live by MapLibre from the city's one vector file.
 const BASEMAPS = fs.existsSync(ROOT + 'basemap/cities/index.json') ? JSON.parse(fs.readFileSync(ROOT + 'basemap/cities/index.json', 'utf8')) : {};
@@ -325,6 +326,20 @@ function cityPage(id) {
     [words.source && `Built on ${words.source}.`, P.source && `Feito com ${P.source}.`], [words.source && cap1(words.source), P.source && cap1(P.source)], [words.source, P.source],
     // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): Lisboa
     [c.name, P.name]].filter(([en, x]) => en && x) : [];
+  // A city that offers German (city.json languages 'de-CH' + words_de: Basel), the same way through lib/i18n-de.js, in Switzerland's
+  // words for a Swiss city (the layer's 'de-CH' dialect; 'de', Germany's, for a city in Germany); its share texts and calendar events
+  // are German too (CURB_DE.text, the edits below)
+  const german = !french && !spanish && !dutch && (c.languages || []).some((l) => /^de\b/.test(l)) && c.words_de;
+  const D = c.words_de || {};
+  const deWords = german ? [...(D.phrases || []), [words.rule, D.rule], [`You're on ${c.name}'s map.`, `Du bist auf der Karte von ${c.name}.`],
+    [`You're on ${c.name}'s map,`, `Du bist auf der Karte von ${c.name},`],
+    ...(pub ? [[' Built on the City\'s open data.', D.built || ' Mit den offenen Daten der Stadt.']] : []),
+    [words.afterpass, D.afterpass], [words.dataNotes, D.dataNotes], [words.alerts, D.alerts], [words.tagline, D.tagline],
+    [c.paidNote, D.paidNote], [c.paidAfterpass, D.paidAfterpass], [c.discAfterpass, D.discAfterpass], [c.fineNote, D.fineNote],
+    [c.credit, D.credit], [c.credit && c.credit.replace(/\.$/, ''), D.credit && D.credit.replace(/\.$/, '')],
+    [words.what && words.tagline && `${c.name} ${words.what}, block by block: ${words.tagline}.`, D.share],
+    // the paid card's zones (segments.json `paid`: Basel's tariff areas and its Blue Zone), as the Canton names them
+    ...Object.entries(D.zones || {})].filter(([en, t]) => en && t) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;
@@ -506,12 +521,13 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       + (italian ? `\n<script src="/lib/i18n-it.js?v=${IT_V}"></script>\n<script>window.CURB_IT&&CURB_IT.startI18n(${JSON.stringify(itWords).replace(/</g, '\\u003c')});</script>` : '')
       + (portuguese ? `\n<script src="/lib/i18n-pt.js?v=${PT_V}"></script>\n<script>window.CURB_PT&&CURB_PT.startI18n(${JSON.stringify(ptWords).replace(/</g, '\\u003c')},${ptOpts});</script>` : '')
       + (danish ? `\n<script src="/lib/i18n-da.js?v=${DA_V}"></script>\n<script>window.CURB_DA&&CURB_DA.startI18n(${JSON.stringify(daWords).replace(/</g, '\\u003c')});</script>` : '')
+      + (german ? `\n<script src="/lib/i18n-de.js?v=${DE_V}"></script>\n<script>window.CURB_DE&&CURB_DE.startI18n(${JSON.stringify(deWords).replace(/</g, '\\u003c')},${(c.languages || []).includes('de-CH') ? "'de-CH'" : "'de'"});</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
     ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (threeLangs ? langItems
-      : french || spanish || swedish || dutch || italian || portuguese || danish ? langItem('imLang', '', french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>'
+      : french || spanish || swedish || dutch || italian || portuguese || danish || german ? langItem('imLang', '', french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>'
         : italian ? '<b>Italiano</b><small>Vedi la mappa in italiano</small>' : dutch ? '<b>Nederlands</b><small>Bekijk de kaart in het Nederlands</small>'
-        : danish ? '<b>Dansk</b><small>Se kortet på dansk</small>' : portuguese ? '<b>Português</b><small>Ver o mapa em português</small>' : '<b>Español</b><small>Ver el mapa en español</small>') : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
+        : danish ? '<b>Dansk</b><small>Se kortet på dansk</small>' : portuguese ? '<b>Português</b><small>Ver o mapa em português</small>' : german ? '<b>Deutsch</b><small>Karte auf Deutsch ansehen</small>' : '<b>Español</b><small>Ver el mapa en español</small>') : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
     ['retry it like the time core', "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');}",
       "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');\nif(window.nextSweep&&!window.CITY_CONFIGS)again('script[src^=\"/lib/city-configs.js\"]');\nif(window.nextSweep&&!window.PLACE)again('script[src^=\"/lib/city.js\"]');}"],
     ['fail without it', 'if(!window.L||!window.nextSweep){', 'if(!window.L||!window.nextSweep||!window.PLACE){'],
@@ -810,10 +826,10 @@ if(CAN_HOVER){
       "    +'&details='+encodeURIComponent(_frt('Street sweeping starts. Move your car.')+'\\n'+_frt('Block:')+' '+block);"],
     ['France: the words helper', 'function downloadICS(street,block,ns){', "const _frt=t=>window.CURB_FR&&CURB_FR.text?CURB_FR.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
-  // A page shown in a language other than English (French, Spanish, Swedish, Dutch, Italian, Portuguese, Danish: the layer sets
+  // A page shown in a language other than English (French, Spanish, Swedish, Dutch, Italian, Portuguese, Danish, German: the layer sets
   // <html lang>): the verdict headline gets room above an accented capital ("JUSQU’À", "MÅN", "ATÉ ÀS"), whose mark rose into the
   // kicker over it at Anton's line height. English pages carry no such rule, so they stay as they were (owner, 2026-12-15).
-  if (french || spanish || swedish || dutch || italian || portuguese || danish) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
+  if (french || spanish || swedish || dutch || italian || portuguese || danish || german) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
   // A page whose city has no parking hours (rule flag 32: Chicago's winter nights, Toronto's North York nights, Austin's, Paris's
   // delivery bays, Camden's permit holders' hours): while they are on, the car pill and its label say the rule the car is under,
   // "No parking now" ("Permit holders only now" for permit holders' hours), as the verdict, the hover card and the other side's row
@@ -874,6 +890,21 @@ if(CAN_HOVER){
     ['Danish: the Google calendar words', "    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\\nBlock: '+block);",
       "    +'&details='+encodeURIComponent(_dat('Street sweeping starts. Move your car.')+'\\n'+_dat('Block:')+' '+block);"],
     ['Danish: the words helper', 'function downloadICS(street,block,ns){', "const _dat=t=>window.CURB_DA?CURB_DA.text(t):t;\nfunction downloadICS(street,block,ns){"],
+  );
+  // German (lib/i18n-de.js, <html lang="de-CH"> in Basel): a watch, its test push, the parking timer and "I moved my car" save 'de', so
+  // its pushes are German (lib/notify-core.js, in its city's dialect); the texts that leave the page (the share sheet, a calendar event)
+  // are German while the page is
+  if (german) edits.push(
+    ['German: the page\'s language in what it saves', "['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{}",
+      "((l)=>['fr','es','de'].includes(l)?{lang:l}:{})((document.documentElement?.lang||'').slice(0,2))", 4],
+    ['German: the share text', 'async function shareOut(text,url,copied,event){\n  try{', 'async function shareOut(text,url,copied,event){\n  if(window.CURB_DE)text=CURB_DE.text(text);\n  try{'],
+    ['German: the calendar file', "    'SUMMARY:🧹 Move car: street sweeping ('+street+')','LOCATION:'+street+(block?' · '+block:''),\n    'DESCRIPTION:Street sweeping starts now. Move your car. Block: '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Move your car in 30 min','END:VALARM',",
+      "    'SUMMARY:'+_det('🧹 Move car: street sweeping ('+street+')'),'LOCATION:'+street+(block?' · '+block:''),\n    'DESCRIPTION:'+_det('Street sweeping starts now. Move your car.')+' '+_det('Block:')+' '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+_det('Move your car in 30 min'),'END:VALARM',"],
+    ['German: the Google calendar', "    +'&text='+encodeURIComponent('🧹 Move car: street sweeping ('+street+')')",
+      "    +'&text='+encodeURIComponent(_det('🧹 Move car: street sweeping ('+street+')'))"],
+    ['German: the Google calendar words', "    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\\nBlock: '+block);",
+      "    +'&details='+encodeURIComponent(_det('Street sweeping starts. Move your car.')+'\\n'+_det('Block:')+' '+block);"],
+    ['German: the words helper', 'function downloadICS(street,block,ns){', "const _det=t=>window.CURB_DE?CURB_DE.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   // a kind of side with a fine of its own (city.json kindFines: Brisbane's no stopping sides, "$345 to $518", a yellow line's or a

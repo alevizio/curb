@@ -1046,6 +1046,57 @@ try {
     await f.close();
   }
 
+  // a city that offers German (city.json languages 'de-CH': Basel; lib/i18n-de.js): the ⓘ menu switches language; in German a paid and a
+  // Blue Zone side read German, in Switzerland's words ("Gebührenpflichtig", "Blaue Zone", "Parkscheibe", "Busse", ss for ß), with the
+  // European checks of docs/multi-city/europe.md: dates day first ("Mi 16. Dez."), the 24 hour clock ("8–19 Uhr"), francs as the Canton
+  // writes them ("CHF 3.00 pro Stunde" on the paid card), Celsius; and the parking timer's save carries lang 'de', so its push is German
+  if (langs.some((l) => /^de\b/.test(l))) {
+    const swiss = langs.includes('de-CH');
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('de: ' + e.message));
+    const weather = [];
+    f.on('request', (r) => { if (/open-meteo\.com/.test(r.url())) weather.push(r.url()); });
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'de'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await f.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+    const sheets = [];
+    for (const kind of ['paid', 'disc']) {
+      const at = await f.evaluate(async (k) => { for (const bl of await PLACE.load()) if (PLACE.rowsOf(bl).some((r) => r.kind === k)) return { c: String(bl.c), m: PLACE.midpoint(bl.g) }; return null; }, kind);
+      if (!at) { console.log(`skip the German ${kind} side: the city has none`); continue; }
+      await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
+      await f.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.kind === x.k); if (o) openSheet(o.group, o.side.key); }, { ...at, k: kind });
+      await new Promise((r) => setTimeout(r, 600));
+      sheets.push({ kind, ...(await f.evaluate(() => ({ text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
+        verdict: document.querySelector('#sheetBody .verdict')?.innerText.replace(/\s+/g, ' ').trim() || '',
+        card: document.querySelector('#sheetBody .pcard')?.innerText.replace(/\s+/g, ' ').trim() || '' }))) });
+    }
+    // the parking timer from a sheet, its send stubbed: what it saves
+    const saved = await f.evaluate(async () => { let spot = null; window.timerSend = async (x) => { spot = x; return 'ok'; };
+      const o = segCache.find((x) => x.side.kind) || segCache[0]; if (o) await setTimer({ ...o.side, cnn: o.group.cnn, corridor: o.group.corridor, limits: o.group.limits }, Date.now() + 36e5, { mins: 60 });
+      return spot ? spot.lang || '' : null; });
+    const de = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' '),
+      legend: document.querySelector('.legend2')?.innerText.replace(/\s+/g, ' ') || '', bar: document.getElementById('barDate')?.textContent || '' }));
+    const all = sheets.map((x) => x.text).join(' ¦ ') + ' ' + de.menu;
+    check(de.lang === (swiss ? 'de-CH' : 'de') && de.item === 'English' && de.search === (swiss ? 'Strasse suchen…' : 'Straße suchen…')
+      && !/\b(Park until|Paid parking|Parking disc|Blue Zone|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar|Permit holders|any time|Schedule|now|until|tomorrow|tonight|today|posted sign|final word|no account)\b/.test(all),
+      `in German the page reads German (${sheets.map((x) => x.text.slice(0, 60)).join(' ¦ ')})`);
+    check(!/\d(:\d{2})? ?(AM|PM)\b|\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(all + ' ' + de.bar) && /\b\d{1,2}\u2060?–\u2060?\d{1,2}\s?Uhr\b/.test(all)
+      && /\b(Mo|Di|Mi|Do|Fr|Sa|So) \d{1,2}\. (Jan\.|Feb\.|März|Apr\.|Mai|Juni|Juli|Aug\.|Sept\.|Okt\.|Nov\.|Dez\.)/.test(de.bar),
+      `in German: dates day first and the 24 hour clock (${de.bar})`);
+    if (swiss) check(!/ß/.test(all + ' ' + de.legend), 'in German: Switzerland writes ss, never ß');
+    const paid = sheets.find((x) => x.kind === 'paid'), disc = sheets.find((x) => x.kind === 'disc');
+    if (paid) check(/^CHF \d+\.\d{2}( bis CHF \d+\.\d{2})? pro Stunde/.test(paid.card) && /^(Gebührenpflichtig Bis \d|Gratis bis)/i.test(paid.verdict),
+      `in German: a paid side and its card's price in francs (${paid.verdict} · ${paid.card})`);
+    if (disc) check(/^(Parkscheibe Bis \d|Gratis bis)/i.test(disc.verdict) && /max\. 1 Std\./.test(disc.card) && /Blaue Zone/.test(disc.card + ' ' + de.legend),
+      `in German: a Blue Zone side, its disc and its hour (${disc.verdict} · ${disc.card})`);
+    check(saved === 'de', `in German: the parking timer saves the page's language, so its push is German (${JSON.stringify(saved)})`);
+    check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `in German: the weather in Celsius (${weather.length} reads)`);
+    await f.close();
+  }
+
   // a city in French, Dutch and English (Brussels: city.json languages ['fr-BE', 'nl-BE', 'en']): the browser's first language picks the
   // page's (Dutch for nl-BE, English for en-US, else French), the menu offers the other two, and a save (here the parking timer's,
   // its send stubbed) carries the page's language, so its pushes are worded in it
