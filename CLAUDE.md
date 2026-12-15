@@ -497,7 +497,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   watch from COPY_PT by the city's dialect (PT_DIALECTS: a city in another Portuguese dialect fails notify-core-pt.test.mjs until
   its copy is written), "Já mudei o carro" on the web button. Lisbon: EMEL's paid and residents' lines (CC BY-SA) on OpenStreetMap
   streets (ODbL, segments.json marked), its four tariffs' August 2026 prices in the shared paid card (a test fails from 1 February
-  2027 until they are read again), the curbs paid by day and residents' at night and the ZAAC left out (Valencia's precedent). See
+  2027 until they are read again), the curbs paid by day and residents' at night and the ZAAC left out (Valencia's precedent). A side
+  whose lines cover under 60% of its curb is drawn only along them (scripts/cities/lisbon.mjs `sideSpans`): its block is cut into
+  pieces, ids `<block>.1`, `.2`, each carrying the sides drawn along it (one side draws on the centerline, the page's way). See
   docs/multi-city/lisbon.md.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,

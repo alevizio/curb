@@ -17,8 +17,9 @@
 // EMEL's tariffs page (the prices since 4 August 2026, its chart): green €0.85, yellow €1.25, red €1.70, brown €2.10 an hour,
 // the daily ticket €2.15 (green) and €3.15 (yellow). A residents' curb is theirs at every hour. Left out, with the reason in
 // report.json: the curbs paid by day and residents' only at night ("Tarifado + Residente noturno": the page has no view for a
-// side both paid and closed to visitors yet, as Valencia's orange zone), the ZAAC (no car enters without a card) and a line
-// whose hours aren't EMEL's usual ones.
+// side both paid and closed to visitors yet, as Valencia's orange zone), the ZAAC (the historic quarters' restricted car access
+// zones, RGEPVP art. 17) and a line whose hours aren't EMEL's usual ones. A side whose lines cover only part of its block is
+// drawn only along them, its block cut into pieces (sideSpans, cutsOf).
 //
 // Run: node scripts/cities/lisbon.mjs [--refresh]   (inputs cached in private/cache/lisbon/, gitignored)
 import fs from 'node:fs';
@@ -95,7 +96,7 @@ export function tariffOf(produto) {
  */
 export function useOf(row) {
   const tip = ws(row.tipologia), zone = ws(row.zonaNr), h = hoursOf(row.horario);
-  if (ws(row.zonaTipo) === 'ZAAC') return { use: 'zaac', why: 'restricted access zone (ZAAC): only cars with a card enter' };
+  if (ws(row.zonaTipo) === 'ZAAC') return { use: 'zaac', why: 'restricted car access zone (ZAAC, RGEPVP art. 18): entering and parking paid by its own tariff, 4 hours a day at most' };
   if (tip === 'Residente') return h && h.always ? { use: 'residents', zone } : { use: 'odd', why: `residents' hours "${row.horario}"` };
   if (tip === 'Tarifado + Residente noturno') return { use: 'night', why: 'paid by day, residents only at night: no view on the page yet' };
   if (tip !== 'Tarifado') return { use: 'odd', why: `type "${row.tipologia}"` };
@@ -144,26 +145,28 @@ export const nameKey = (s) => plain(s).split(' ').filter((w) => w && !GENERIC.ha
 
 /**
  * A grid of the blocks' segments, and `near(m, dir, key)`: the block whose line lies nearest the point `m` (metres), within `maxD`
- * m for one of the street `key`, `maxOther` m for another street, running within acos(cosMin) of `dir`. → { b, d, off (+ left,
- * - right looking along the block), named } or null.
+ * m for one of the street `key`, `maxOther` m for another street, running within acos(cosMin) of `dir`. → { b, d, t (metres along
+ * the block from its first node), off (+ left, - right looking along the block), named } or null.
  */
 export function blockIndex(xy, blocks, CELL = 50) {
   const cell = (v) => Math.floor(v / CELL), grid = new Map();
   for (const b of blocks) {
     const p = b.coords.map(xy); b.key = nameKey(b.name); b.len = lenOf(p);
+    let run = 0;
     for (let i = 1; i < p.length; i++) {
-      const [x1, y1] = p[i - 1], [x2, y2] = p[i];
+      const [x1, y1] = p[i - 1], [x2, y2] = p[i], at = run;
+      run += Math.hypot(x2 - x1, y2 - y1);
       for (let cx = cell(Math.min(x1, x2)) - 1; cx <= cell(Math.max(x1, x2)) + 1; cx++)
         for (let cy = cell(Math.min(y1, y2)) - 1; cy <= cell(Math.max(y1, y2)) + 1; cy++) {
           const k = cx + ',' + cy;
           if (!grid.has(k)) grid.set(k, []);
-          grid.get(k).push([x1, y1, x2, y2, b]);
+          grid.get(k).push([x1, y1, x2, y2, b, at]);
         }
     }
   }
   function near(m, dir, key, { maxD = 30, maxOther = 10, cosMin = 0.8 } = {}) {
     let best = null;
-    for (const [x1, y1, x2, y2, b] of grid.get(cell(m[0]) + ',' + cell(m[1])) || []) {
+    for (const [x1, y1, x2, y2, b, at] of grid.get(cell(m[0]) + ',' + cell(m[1])) || []) {
       const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
       if (!l2) continue;
       if (dir && Math.abs((dx * dir[0] + dy * dir[1]) / Math.sqrt(l2)) < cosMin) continue;
@@ -171,7 +174,7 @@ export function blockIndex(xy, blocks, CELL = 50) {
       const named = !!key && b.key === key;
       if (d > (named ? maxD : maxOther)) continue;
       const score = d + (named ? 0 : 100);
-      if (!best || score < best.score) best = { score, b, d, named, off: (dx * (m[1] - y1) - dy * (m[0] - x1) > 0 ? 1 : -1) * d };
+      if (!best || score < best.score) best = { score, b, d, named, t: at + s * Math.sqrt(l2), off: (dx * (m[1] - y1) - dy * (m[0] - x1) > 0 ? 1 : -1) * d };
     }
     return best;
   }
@@ -203,6 +206,52 @@ export function sideRule(len, blockLen) {
   const key = paidKey(tariff, daily, zone);
   return { use, tariff, daily, zone, key, share: len.tariff[tk] / Object.values(len.tariff).reduce((a, b) => a + b, 0),
     rules: paidRules(hours, key) };
+}
+
+export const WHOLE = 0.6;   // a side whose own lines cover less of its curb than this is drawn only along them
+export const GAP = 10;      // lines this close (a driveway, a corner's two spaces) draw as one stretch
+export const SNAP = 5;      // one space: a stretch ends at the block's end when it stops within it, and is never shorter
+/** Stretches [t0, t1] along a block (metres from its first node) clipped to it, sorted and joined where they overlap or lie
+ *  within `gap` m of each other. */
+export function spansOf(stretches, len, gap = GAP) {
+  const out = [];
+  for (const [a, b] of stretches.map(([p, q]) => [Math.max(0, p), Math.min(len, q)]).filter(([p, q]) => q > p).sort((x, y) => x[0] - y[0])) {
+    const last = out[out.length - 1];
+    if (last && a <= last[1] + gap) last[1] = Math.max(last[1], b); else out.push([a, b]);
+  }
+  return out;
+}
+/** Where a kept side is drawn: all its block when its own lines cover WHOLE of its curb or more (the block less 20 m of corners,
+ *  at least half of it, as sideRule measures), else only along them (EMEL's 40 m of Rua Garcia da Orta's 120 m north side, no
+ *  stopping past them), so the map never shows a rule far past the end of EMEL's lines. */
+export function sideSpans(stretches, len) {
+  const own = spansOf(stretches, len, 0).reduce((t, [a, b]) => t + b - a, 0);
+  if (own >= WHOLE * Math.max(len - 20, len / 2)) return [[0, len]];
+  return spansOf(spansOf(stretches, len).map(([a, b]) => {
+    if (a < SNAP) a = 0;
+    if (len - b < SNAP) b = len;
+    return b - a >= SNAP ? [a, b] : b === len ? [Math.max(0, len - SNAP), len] : [a, Math.min(len, a + SNAP)];
+  }), len, 0);
+}
+/** Where a block is cut for its sides' stretches: its ends and the stretches' ends, no two cuts within SNAP of each other. */
+export function cutsOf(len, spans) {
+  const cuts = [0];
+  for (const x of [...new Set(spans.flat())].sort((p, q) => p - q)) if (x - cuts[cuts.length - 1] >= SNAP && len - x >= SNAP) cuts.push(x);
+  return [...cuts, len];
+}
+/** The part of a line (lon/lat points) from `a` to `b` metres along it. */
+export function sliceLine(xy, coords, a, b) {
+  const p = coords.map(xy), out = [];
+  const at = (i, f) => [coords[i - 1][0] + f * (coords[i][0] - coords[i - 1][0]), coords[i - 1][1] + f * (coords[i][1] - coords[i - 1][1])];
+  let run = 0;
+  for (let i = 1; i < p.length && run < b; i++) {
+    const d = Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]), s0 = run;
+    run += d;
+    if (!d || run <= a) continue;
+    if (!out.length) out.push(at(i, Math.max(0, (a - s0) / d)));
+    out.push(run <= b ? coords[i] : at(i, (b - s0) / d));
+  }
+  return out;
 }
 
 /** The cross streets at each block's two ends: the other named roads through each end node (its own street, by name key, left
@@ -270,9 +319,10 @@ async function main() {
       if (!hit) continue;
       placedPieces++; got++; if (hit.named) named++;
       const k = hit.b.id + '|' + (hit.off > 0 ? 'L' : 'R');
-      if (!bySide.has(k)) bySide.set(k, { use: {}, tariff: {}, hours: {}, zone: {}, hood: {}, street: {} });
+      if (!bySide.has(k)) bySide.set(k, { use: {}, tariff: {}, hours: {}, zone: {}, hood: {}, street: {}, at: {} });
       const s = bySide.get(k), add = (o, x, n = p.len) => { o[x] = (o[x] || 0) + n; };
       add(s.use, u.use); add(s.hood, ws(r.freguesia)); add(s.street, ws(r.localizacao));
+      (s.at[u.use] ||= []).push([hit.t - p.len / 2, hit.t + p.len / 2]);
       if (u.use === 'paid') {
         const tk = u.tariff + '|' + (u.daily ? 'd' : 'h');
         add(s.tariff, tk); add(s.hours[tk] ||= {}, u.hours); add(s.zone[tk] ||= {}, u.zone);
@@ -287,35 +337,58 @@ async function main() {
   for (const [k, s] of bySide) {
     const b = blockById.get(k.split('|')[0]), r = sideRule(s, b.len);
     if (r.skip) { skipped.push({ side: k, street: b.name, why: r.skip }); continue; }
-    sideOut.set(k, { ...r, s });
+    sideOut.set(k, { ...r, s, spans: sideSpans(s.at[r.use], b.len) });
   }
 
-  // 4. blocks out: names, cross streets, the parish; each paid side's rate in the file's `paid` table
+  // 4. blocks out: names, cross streets, the parish; each paid side's rate in the file's `paid` table. A block with a side drawn
+  // only along its lines is cut where its sides begin and end: each piece ("<block>.1", ".2", ...) carries the sides drawn along it
+  // (a piece with one side draws it on the centerline, as a block with one side does)
   const cross = crossNames(blocks);
   const byBlock = new Map();
   for (const [k, v] of sideOut) { const [id, lr] = k.split('|'); if (!byBlock.has(id)) byBlock.set(id, []); byBlock.get(id).push([lr, v]); }
-  const out = [], paid = {}, counts = { paid: 0, residents: 0 }, byTariff = {}, mixedTariff = [];
-  let unnamedStreet = 0;
+  const out = [], paid = {}, counts = { paid: 0, residents: 0 }, byTariff = {}, mixedTariff = [], partial = { paid: 0, residents: 0, examples: [] };
+  let unnamedStreet = 0, nSides = 0, cutBlocks = 0;
   for (const [id, sides] of byBlock) {
     const b = blockById.get(id), [a, z] = cross.get(b);
     const hoodLen = {}, streetLen = {};
     for (const [, v] of sides) { for (const [h, n] of Object.entries(v.s.hood)) hoodLen[h] = (hoodLen[h] || 0) + n; for (const [h, n] of Object.entries(v.s.street)) streetLen[h] = (streetLen[h] || 0) + n; }
     if (!b.name) unnamedStreet++;
-    out.push({ c: id, s: b.name || topOf(streetLen), l: [...new Set([a, z].filter(Boolean))].join(' - '), ...(topOf(hoodLen) ? { h: topOf(hoodLen) } : {}),
-      g: b.coords.map(([lo, la]) => [r6(lo), r6(la)]),
-      d: sides.sort((x, y) => x[0].localeCompare(y[0])).map(([lr, v]) => {
-        counts[v.use]++;
-        if (v.use === 'paid') {
-          paid[v.key] = paidEntry(v.tariff, v.daily, v.zone);
-          const t = (v.daily ? 'daily ' : '') + v.tariff; byTariff[t] = (byTariff[t] || 0) + 1;
-          if (v.share < 0.8) mixedTariff.push(`${b.name} (${id} ${lr}): ${Object.entries(v.s.tariff).map(([t2, n]) => `${t2} ${Math.round(n)} m`).join(', ')}`);
-        }
-        return [lr, compass(xy, b.coords, lr) + ' side', v.rules];
-      }) });
+    sides.sort((x, y) => x[0].localeCompare(y[0]));
+    for (const [lr, v] of sides) {
+      nSides++; counts[v.use]++;
+      if (v.use === 'paid') {
+        paid[v.key] = paidEntry(v.tariff, v.daily, v.zone);
+        const t = (v.daily ? 'daily ' : '') + v.tariff; byTariff[t] = (byTariff[t] || 0) + 1;
+        if (v.share < 0.8) mixedTariff.push(`${b.name} (${id} ${lr}): ${Object.entries(v.s.tariff).map(([t2, n]) => `${t2} ${Math.round(n)} m`).join(', ')}`);
+      }
+    }
+    const base = { s: b.name || topOf(streetLen), l: [...new Set([a, z].filter(Boolean))].join(' - '), ...(topOf(hoodLen) ? { h: topOf(hoodLen) } : {}) };
+    const cuts = cutsOf(b.len, sides.flatMap(([, v]) => v.spans));
+    if (cuts.length === 2) {   // every side drawn along all the block
+      out.push({ c: id, ...base, g: b.coords.map(([lo, la]) => [r6(lo), r6(la)]), d: sides.map(([lr, v]) => [lr, compass(xy, b.coords, lr) + ' side', v.rules]) });
+      continue;
+    }
+    cutBlocks++;
+    // a piece carries the sides whose stretches cover half of it; a side too short for any piece (two cuts within a space of
+    // its ends) goes on the piece it overlaps most
+    const pieces = cuts.slice(1).map((q, i) => ({ p: cuts[i], q, here: [] }));
+    const over = (v, { p, q }) => v.spans.reduce((t, [s0, s1]) => t + Math.max(0, Math.min(q, s1) - Math.max(p, s0)), 0);
+    for (const side of sides) {
+      const mine = pieces.filter((x) => 2 * over(side[1], x) >= x.q - x.p);
+      const on = mine.length ? mine : [pieces.reduce((best, x) => (over(side[1], x) > over(side[1], best) ? x : best))];
+      on.forEach((x) => x.here.push(side));   // in the sides' order, L before R
+      if (on.reduce((t, x) => t + x.q - x.p, 0) < b.len - 1) { partial[side[1].use]++; partial.examples.push(`${b.name} (${id} ${side[0]}): ${on.map((x) => `${Math.round(x.p)}-${Math.round(x.q)}`).join(', ')} of ${Math.round(b.len)} m`); }
+    }
+    let n = 0;
+    for (const { p, q, here } of pieces) {
+      if (!here.length) continue;
+      const g = sliceLine(xy, b.coords, p, q);
+      out.push({ c: `${id}.${++n}`, ...base, g: g.map(([lo, la]) => [r6(lo), r6(la)]),
+        d: here.map(([lr, v]) => [lr, compass(xy, g, lr) + ' side', v.rules]) });
+    }
   }
   out.sort((x, y) => x.c.localeCompare(y.c, 'en', { numeric: true }));
-  const nSides = out.reduce((n, x) => n + x.d.length, 0);
-  log(`${out.length} blocks, ${nSides} sides: ${counts.paid} paid, ${counts.residents} residents only; ${skipped.length} sides left out`);
+  log(`${out.length} blocks and pieces, ${nSides} sides: ${counts.paid} paid, ${counts.residents} residents only; ${partial.paid + partial.residents} drawn only along their lines (${cutBlocks} blocks cut); ${skipped.length} sides left out`);
 
   // the welcome card's neighborhoods: the parishes (freguesias), framed by their blocks (2nd to 98th percentile)
   const byHood = {};
@@ -356,10 +429,12 @@ async function main() {
       pieces, placedPieces, onOwnStreet: named, linesNotPlaced: unplaced.length, notPlacedExamples: unplaced.slice(0, 20),
     },
     sides: { placed: bySide.size, kept: nSides, skipped: tally(skipped, (x) => x.why), skippedExamples: skipped.slice(0, 15).map((x) => `${x.street} (${x.side}): ${x.why}`),
-      mixedTariff: mixedTariff.length, mixedTariffExamples: mixedTariff.slice(0, 10) },
-    out: { blocks: out.length, sides: nSides, bothSides: out.filter((x) => x.d.length === 2).length, ...counts, byTariff,
+      mixedTariff: mixedTariff.length, mixedTariffExamples: mixedTariff.slice(0, 10),
+      alongLines: { rule: `a side whose own lines cover under ${WHOLE * 100}% of its curb (the block less 20 m of corners, at least half) is drawn only along them (lines under ${GAP} m apart as one stretch), the block cut into pieces where its sides begin and end`,
+        paid: partial.paid, residents: partial.residents, blocksCut: cutBlocks, examples: partial.examples.slice(0, 15) } },
+    out: { blocks: byBlock.size, entries: out.length, sides: nSides, bothSides: out.filter((x) => x.d.length === 2).length, ...counts, byTariff,
       paidKeys: Object.keys(paid).length, unnamedStreet, parishes: neighborhoods.length,
-      byHours: tally(out.flatMap((x) => x.d.filter((d) => d[2][0][5] & FLAG.PAID).map((d) => d[2])), (rs) => [...new Set(rs.map((q) => `${q[1]}-${q[2]}`))].join(' ') + (rs.some((q) => q[0] === 6) ? ' +Sat' : '')),
+      byHours: tally([...sideOut.values()].filter((v) => v.use === 'paid').map((v) => v.rules), (rs) => [...new Set(rs.map((q) => `${q[1]}-${q[2]}`))].join(' ') + (rs.some((q) => q[0] === 6) ? ' +Sat' : '')),
       segmentsMB: +(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2) },
     holidays: { kept: Object.keys(city.holidays).length, rule: 'Portugal\'s thirteen public holidays (Código do Trabalho, art. 234) and Lisbon\'s, 13 June (Santo António). The RGEPVP\'s art. 8 pays "de segunda-feira a sexta-feira, exceto feriados": every paid rule stops on them; residents\' curbs don\'t.' },
   };

@@ -2,7 +2,8 @@
 // and the built data's shape.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { hoursOf, tariffOf, useOf, paidRules, residentRules, paidEntry, paidKey, sideRule, holidaysOf, nameKey, TARIFFS, DAILY, PRICES_CHECKED, FLAG } from './lisbon.mjs';
+import { hoursOf, tariffOf, useOf, paidRules, residentRules, paidEntry, paidKey, sideRule, holidaysOf, nameKey, spansOf, sideSpans, cutsOf, sliceLine,
+  TARIFFS, DAILY, PRICES_CHECKED, FLAG } from './lisbon.mjs';
 
 // EMEL's rows as the API serves them (the fields the build reads)
 const row = (o) => ({ localizacao: 'Rua Rodrigues Sampaio', tipologia: 'Tarifado', horario: '2ª A 6ª 9-19H', zonaTipo: 'ZEDL', zonaNr: '007',
@@ -83,6 +84,28 @@ describe('a side\'s rule', () => {
   });
 });
 
+describe('a side drawn only along its lines', () => {
+  it('joins stretches a driveway apart, clipped to the block', () => {
+    expect(spansOf([[40, 45], [0, 5], [5, 10]], 100)).toEqual([[0, 10], [40, 45]]);
+    expect(spansOf([[0, 5], [12, 17]], 100)).toEqual([[0, 17]]);   // 7 m apart: one stretch
+    expect(spansOf([[-3, 2], [98, 104]], 100)).toEqual([[0, 2], [98, 100]]);
+  });
+  it('draws a side whole when its lines cover most of its curb, else only along them (Rua Garcia da Orta: 40 of 120 m)', () => {
+    expect(sideSpans([[10, 75]], 90)).toEqual([[0, 90]]);   // 65 m of the 70 between the corners
+    expect(sideSpans([[2, 40]], 120)).toEqual([[0, 40]]);   // a stretch ending within a space of the block's end reaches it
+    expect(sideSpans([[50, 52]], 100)).toEqual([[50, 55]]);   // never shorter than a space
+  });
+  it('cuts the block at its sides\' ends, never two cuts within a space of each other', () => {
+    expect(cutsOf(120, [[0, 40], [0, 120]])).toEqual([0, 40, 120]);
+    expect(cutsOf(100, [[0, 50], [52, 100]])).toEqual([0, 50, 100]);
+    expect(cutsOf(4, [[0, 2]])).toEqual([0, 4]);
+  });
+  it('takes the part of a line between two distances along it', () => {
+    expect(sliceLine((p) => p, [[0, 0], [10, 0], [10, 10]], 5, 15)).toEqual([[5, 0], [10, 0], [10, 5]]);
+    expect(sliceLine((p) => p, [[0, 0], [10, 0]], 0, 10)).toEqual([[0, 0], [10, 0]]);
+  });
+});
+
 describe('Portugal\'s holidays, and Lisbon\'s', () => {
   it('the thirteen national ones, Easter\'s with Easter, and Santo António on 13 June', () => {
     const h = holidaysOf([2026, 2027]);
@@ -111,6 +134,19 @@ describe('the built data', () => {
       const paid = rules.every((r) => r[5] === FLAG.PAID && seg.paid[r[7]]), res = JSON.stringify(rules) === JSON.stringify(residentRules());
       expect(paid || res, `${b.c} ${lr}`).toBe(true);
     }
+  });
+  it.runIf(built)('a side whose lines cover part of its block is drawn only there: Rua Garcia da Orta\'s north side, its 40 m', () => {
+    const seg = read('segments.json'), K = Math.cos((38.72 * Math.PI) / 180);
+    const len = (g) => g.slice(1).reduce((t, p, i) => t + Math.hypot((p[0] - g[i][0]) * K, p[1] - g[i][1]) * 111320, 0);
+    const ids = seg.b.map((b) => b.c);
+    expect(new Set(ids).size).toBe(ids.length);
+    const north = seg.b.filter((b) => /^Rua Garcia d[ae] Orta$/.test(b.s) && b.l === 'Travessa Nova de Santos - Rua das Trinas' && b.d.some((d) => d[1] === 'North side'));
+    expect(north).toHaveLength(1);
+    expect(north[0].c).toMatch(/\.1$/);
+    expect(len(north[0].g)).toBeGreaterThan(35);
+    expect(len(north[0].g)).toBeLessThan(45);
+    const r = read('report.json').sides.alongLines;
+    expect(r.paid + r.residents).toBeGreaterThan(500);
   });
   it.runIf(built)('city.json: Portugal, Portugal\'s Portuguese with its words for every English sentence, the fines', () => {
     const c = read('city.json');

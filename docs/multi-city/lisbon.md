@@ -3,7 +3,7 @@
 Built 15 December 2026 by [city-build.md](city-build.md), on the European groundwork of [europe.md](europe.md), with CURB's first
 Portuguese (lib/i18n-pt.js, Portugal's `'pt-PT'`). **A local preview, not public** (`scripts/cities/public.mjs` doesn't list it).
 Build: `node scripts/cities/lisbon.mjs [--refresh]` (inputs cached in `private/cache/lisbon/`), tests: `npx vitest run
-scripts/cities/lisbon.test.mjs lib/i18n-pt.test.mjs lib/notify-core-pt.test.mjs`. Output: `data/lisbon/segments.json` (2.3 MB),
+scripts/cities/lisbon.test.mjs lib/i18n-pt.test.mjs lib/notify-core-pt.test.mjs`. Output: `data/lisbon/segments.json` (2.6 MB),
 `city.json`, `report.json`. The build's numbers below are in `report.json`. No people's names.
 
 ## Short version
@@ -16,11 +16,15 @@ scripts/cities/lisbon.test.mjs lib/i18n-pt.test.mjs lib/notify-core-pt.test.mjs`
   tariff, placed on OpenStreetMap streets (ODbL). `segments.json` is a derived database of both, its `_meta.license` says so.
 - **4,439 blocks, 6,519 sides**: 5,607 paid (green 2,684, yellow 1,538, red 1,085, brown 184, daily ticket 116) and 912 residents
   only. 21 of the City's 24 parishes; Ajuda, Alcântara and Marvila have no line in the data.
+- **A side is drawn only along EMEL's lines when they cover under 60% of its curb**: 1,197 sides (1,012 paid, 185 residents), their
+  1,058 blocks cut into 2,384 pieces (5,765 blocks and pieces in all), so the map never draws a rule far past the end of EMEL's
+  lines. Where a piece carries one side, the page draws it on the centerline, as it draws any block with one side (546 blocks).
 - **Left out, the owner's Valencia call**: the curbs paid by day and residents' only at night (717 rows, "Tarifado + Residente
   noturno"), and the historic quarters' restricted access zones (ZAAC, 119 rows). Loading bays aren't in EMEL's data (only counted).
-- **Street View: 16 sides, 7 agree, 1 disagrees in part, 8 can't be told** (below), in imagery from 2024 to 2026: pay stations'
+- **Street View: 16 sides, 7 agree, 1 disagreed in part, 8 can't be told** (below), in imagery from 2024 to 2026: pay stations'
   tariff bands and zones, a paid sign's hours and a residents' sign read. Rua Garcia da Orta's north side is paid along EMEL's
-  40 m line and no stopping past it, where the map draws all 120 m.
+  40 m line and no stopping past it, where the map drew all 120 m: it is now drawn along the 40 m, and a second round over six
+  sides drawn only along their lines found 4 agree, 2 can't be told, none past the end of the parking.
 - **In Portugal's Portuguese**: the page, the readable pages and the pushes; English on a browser whose first language is English.
 
 ## How parking works
@@ -74,6 +78,11 @@ EMEL's datasets are CC BY-SA (dados.emel.pt's metadata: "Creative Commons Attrib
 - **A side's rule** is the use with the most curb (paid, residents, or one left out), kept with 5 m of it and a quarter of the
   block's curb less 20 m of corners, or 30 m; a side mostly paid-by-day-residents-at-night or ZAAC is left out (410 and 76 sides).
   A paid side takes its tariff by length, then that tariff's hours and zone (where a side mixes tariffs, the longer wins).
+- **Where a side is drawn** (`sideSpans`, `cutsOf`): along all its block when its own lines cover 60% or more of its curb (the
+  block less 20 m of corners, at least half of it), else only along them, lines under 10 m apart as one stretch, a stretch never
+  shorter than a space (5 m) and reaching the block's end when it stops within a space of it. Such a block is cut where its sides
+  begin and end, no two cuts within 5 m: each piece, `<block>.1`, `.2`..., carries the sides whose stretches cover half of it (two
+  short sides go on the piece they overlap most), with the block's name, cross streets and parish.
 - **Rules**: paid, one rule a day and window, flag 128, the rate named at rule[7] (`paid`: 221 entries by tariff and zone; the
   card reads "€0.85 an hour · 4 hours max", the hours, "Green tariff · zone 23G", and a daily ticket zone "Green tariff, daily
   ticket: €2.15 a day · zone 23H"); a window to 1 AM crosses midnight. Residents: seven all-day rules, flag 1 | 32 | 256, the permit kind ("Permit holders
@@ -95,7 +104,7 @@ draws them, between the two cross streets.
 | 5 | Avenida Almirante Reis, east (Praça do Chile to Rua Eduardo Brazão) | Jul 2026 | no stopping except in the bays; pay station, its sign "P 008", band "TARIFA VERMELHA"; cars in the bays | red, zone 008 | agrees (tariff and zone) |
 | 6 | Rua Tomás Ribeiro, northeast (Rua Pedro Nunes to Rua Viriato) | Jul 2024 | pay station sign with a red band; cars along the curb | red, zone 010 | agrees (tariff colour) |
 | 7 | Avenida de Roma, southwest (89, Alvalade) | Apr 2026 | pay station sign with a red band; cars in bays along the curb | red, zone 03N | agrees (tariff colour) |
-| 8 | Rua Garcia da Orta, north (Travessa Nova de Santos to Rua das Trinas) | Sep 2024 | cars along the wall at the west end, then a no stopping sign where the street narrows | yellow, the whole 120 m side | disagrees in part: EMEL's line is 40 m, the side's rule covers all of it |
+| 8 | Rua Garcia da Orta, north (Travessa Nova de Santos to Rua das Trinas) | Sep 2024 | cars along the wall at the west end, then a no stopping sign where the street narrows | yellow, the whole 120 m side | disagreed in part (EMEL's line is 40 m); now drawn along its 40 m: agrees |
 | 9 | Rua Pascoal de Melo, south (Rua Rebelo da Silva to Rua da Ilha do Pico) | Jun 2026 | P sign with a car and a three line plate, seen edge on; cars along the curb | yellow, weekdays 9 to 19 | can't tell |
 | 10 | Rua Morais Soares, south (Rua Carrilho Videira to Calçada do Poço dos Mouros) | Apr 2026 | bays marked along the curb, cars; no sign or pay station in view | red, zone 19C | can't tell |
 | 11 | Passeio do Báltico, east (Rua dos Argonautas to Avenida de Ulisses) | Aug 2024 | angled bays all along, full; no pay station in view | green daily ticket, zone 18E | can't tell |
@@ -105,9 +114,20 @@ draws them, between the two cross streets.
 | 15 | Avenida São João de Deus, south (Avenida de Madrid to Avenida de Roma) | Apr 2026 | cars along it; a sign seen from behind | residents only | can't tell |
 | 16 | Rua Ferreira Borges, southeast (36 m by Amoreiras) | Aug 2024 | angled parking | green, zone 10C | can't tell |
 
-7 agree and 1 disagrees in part, of the 8 the imagery can tell: one in eight, under the one in six that would stop the city. Its
-cause is a known limit (below): a side takes its rule when EMEL's spaces cover a quarter of its curb, so a short line can paint a
-long side.
+7 agreed and 1 disagreed in part, of the 8 the imagery could tell: one in eight, under the one in six that would stop the city.
+Its cause, a side taking its rule when EMEL's spaces cover a quarter of its curb and drawn along all of it, is fixed: a side whose
+lines cover under 60% of its curb is drawn only along them (above).
+
+The second round, on sides drawn only along their lines (the drawn stretch, then the rest of the block):
+
+| Side | Imagery | Drawn stretch | The rest | Verdict |
+|---|---|---|---|---|
+| Rua Garcia da Orta, north (120 m, drawn 0 to 39 m) | Sep 2024 | cars along the wall | a no stopping sign, then a narrow street with no space | agrees |
+| Rua das Amoreiras, northeast (Travessa das Águas Livres to Rua Silva de Carvalho, 184 m, drawn 80 to 147 m) | Jun 2026 | bays with cars, a pay station "P 018", band "TARIFA VERMELHA" | tram rails by a narrow pavement, no parking | agrees |
+| Rua da Guiné, both sides (Rua do Zaire to Rua de Angola, 89 m, drawn 28 to 65 m) | Apr 2026 | cars along both curbs | the corner by Rua de Angola, a crossing | agrees |
+| Rua do Forno do Tijolo, northeast (Rua da Guiné to Rua Palmira, 92 m, drawn 23 to 63 m) | Jun 2024 | cars along the curb by the shops | the corner by Rua Palmira, a crossing and bins | agrees |
+| Rua de São Bento, southwest (151 m, drawn 96 to 141 m) | Aug 2024 | a garage door, a skip, a van further on | shops, no parking | can't tell (the drawn stretch) |
+| Avenida da República, east (by Avenida João Crisóstomo, 96 m, drawn 20 to 60 m) | Oct 2024 | angled bays with cars | the crossing by Saldanha, which curb not clear | can't tell |
 
 ## What the page and the push say, in Portugal's Portuguese
 
@@ -144,11 +164,13 @@ só residentes das 19h às 9h. Sem o dístico de residente da zona? Mude o carro
 ## What the map can and cannot say
 
 - It can say: this side is paid until 7 PM (or 1 AM) at its tariff's price for 2 or 4 hours, in its EMEL zone; free until Monday
-  9 AM; a daily ticket zone's price; residents only at every hour.
+  9 AM; a daily ticket zone's price; residents only at every hour; along a block whose spaces cover only part of it, where they
+  are (within a space).
 - It cannot say: the sides paid by day and residents' at night (left out until a "paid, then residents only" view exists: the
   owner's list, after Valencia), the ZAAC, the restricted car access zones (art. 17: Bairro Alto, Alfama, Santa Catarina / Bica,
-  Castelo, Madragoa), loading, disabled and other reserved bays (not in the data), where on a block its spaces are when they cover
-  only part of it (Rua Garcia da Orta: the rest of that side is no stopping), a resident's own zone.
+  Castelo, Madragoa, Oceanos; entering and parking paid by their own tariff, art. 18), loading, disabled and other reserved bays
+  (not in the data), the gaps along a side whose lines cover 60% or more of its curb (drawn whole), which side of a one-sided
+  piece the curb is on (the sheet names it), a resident's own zone.
 
 ## Unverified
 

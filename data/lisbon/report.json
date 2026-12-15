@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T13:28:46.803Z",
+ "generated": "2026-12-15T14:15:28.144Z",
  "preview": true,
  "in": {
   "rows": 11979,
@@ -48,7 +48,7 @@
   "paid": "Tarifado: paid in its hours (art. 8 of the RGEPVP and its Annex V: Monday to Friday 9 to 19, some streets to 1 AM and on Saturdays 9 to 13), holidays off, the rate and longest stay of its tariff (EMEL, since 4 August 2026)",
   "residents": "Residente, \"24 HORAS\": the zone's residents' at every hour, holidays too (flag 1 | 32 | 256)",
   "leftOut": {
-   "restricted access zone (ZAAC): only cars with a card enter": 105,
+   "restricted car access zone (ZAAC, RGEPVP art. 18): entering and parking paid by its own tariff, 4 hours a day at most": 105,
    "paid hours \"24H\"": 1,
    "product \"Tarifa Amarela + Residente Noturno\"": 2,
    "paid by day, residents only at night: no view on the page yet": 435
@@ -122,12 +122,36 @@
    "Avenida Almirante Gago Coutinho (1619593018-11401656022 R): verde|h 20 m, verde|d 51 m",
    "Rua das Musas (258159537-258159014 L): verde|d 40 m, verde|h 95 m",
    "Rua das Musas (258159537-258159014 R): verde|h 70 m, verde|d 40 m"
-  ]
+  ],
+  "alongLines": {
+   "rule": "a side whose own lines cover under 60% of its curb (the block less 20 m of corners, at least half) is drawn only along them (lines under 10 m apart as one stretch), the block cut into pieces where its sides begin and end",
+   "paid": 1012,
+   "residents": 185,
+   "blocksCut": 1058,
+   "examples": [
+    "Rua Almeida Brandão (256497097-3157326622 L): 12-80 of 146 m",
+    "Rua de Santa Bárbara (247123462-11987647640 R): 22-52, 83-110, 128-148, 171-177 of 177 m",
+    "Rua Carlos George (982880336-983797539 L): 12-81, 131-167, 179-204 of 241 m",
+    "Rua Major Figueiredo Rodrigues (416018560-7227472701 R): 93-135 of 147 m",
+    "Rua Olavo D'Eça Leal (4000075871-850719645-397185719 L): 23-60, 103-126 of 170 m",
+    "Rua Olavo D'Eça Leal (4000075871-850719645-397185719 R): 66-103 of 170 m",
+    "Rua Franscisco Santos (3706957365-3706957366 R): 0-9 of 64 m",
+    "Rua Frederico de Brito (689136832-5679961392 L): 0-36 of 61 m",
+    "Praça Francisco Sá Carneiro (595651314-470938734 R): 34-39 of 39 m",
+    "Travessa do Carvalho (256332541-256332728 L): 0-10, 10-18 of 76 m",
+    "Travessa do Carvalho (256332541-256332728 R): 10-18, 18-38 of 76 m",
+    "Rua Sanches Coelho (1545705695-1545705660 L): 22-65, 106-147, 187-226 of 249 m",
+    "Autoparque Paris (Nascente) (1511469276-1511469288 L): 71-107, 123-142, 142-155 of 163 m",
+    "Autoparque Paris (Nascente) (1511469276-1511469288 R): 15-54, 116-123, 142-155 of 163 m",
+    "Rua Engenheiro Manuel Rocha (1662678926-1662679075-153628568 R): 83-107, 123-179 of 192 m"
+   ]
+  }
  },
  "out": {
   "blocks": 4439,
+  "entries": 5765,
   "sides": 6519,
-  "bothSides": 2080,
+  "bothSides": 2207,
   "paid": 5607,
   "residents": 912,
   "byTariff": {
@@ -143,11 +167,11 @@
   "parishes": 21,
   "byHours": {
    "9-19": 5187,
-   "9-1 9-13 +Sat": 227,
    "9-1": 103,
+   "9-1 9-13 +Sat": 227,
    "9-19 9-13 +Sat": 90
   },
-  "segmentsMB": 2.25
+  "segmentsMB": 2.69
  },
  "holidays": {
   "kept": 28,
