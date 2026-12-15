@@ -180,7 +180,7 @@
  "credit": "Parking data from Camden Council, under the Open Government Licence v3.0. Streets © OpenStreetMap contributors (ODbL).",
  "creditUrl": "https://opendata.camden.gov.uk/d/7hiv-3r9k",
  "paidNote": "Quote the location number on the bay's sign · check the sign for the maximum stay",
- "paidAfterpass": "Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. Check the bay's sign for the maximum stay.",
+ "paidAfterpass": "Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days.",
  "noPermitAfterpass": "Parking against the sign: a £160 penalty charge notice, £80 if paid within 14 days.",
  "words": {
   "what": "parking rules",

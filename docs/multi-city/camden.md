@@ -219,6 +219,8 @@ For the Council:
   "London" or "Greater London", never the name alone (Camden, New Jersey, stays a request like any other), nor "London" alone;
   client errors count GB; /about, README and llms.txt count 48 cities in the US, Canada, Spain and the UK; the share card's
   words are city.json's `og`.
+- After launch (15 December, from the screenshots): the pay by phone sheet says the maximum stay once, in the card's line
+  ("check the sign for the maximum stay"), no longer in the line under it too (city.json paidAfterpass).
 - The camden.gov.uk pages (holidays, suspensions, payment) sit behind a bot check that this build's tools may not pass: read them in
   a browser and confirm the holiday rule and the Christmas days above.
   READ 15-Dec-2026 in a browser (www.camden.gov.uk/parking-public-holidays, its Christmas and New Year table for 2026-27):

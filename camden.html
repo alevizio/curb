@@ -2389,7 +2389,7 @@ function openSheet(group, activeKey){
     ${_holNote}
     <div id="hillStripSlot">${hillStrip(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     ${factsHtml}
-    <div class="afterpass">${_kind==='paid'?`Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. Check the bay's sign for the maximum stay.`:!active.rows.some(r=>r.flags&256)?`Parking against the sign: a £160 penalty charge notice, £80 if paid within 14 days.`:`Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.`}</div>
+    <div class="afterpass">${_kind==='paid'?`Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days.`:!active.rows.some(r=>r.flags&256)?`Parking against the sign: a £160 penalty charge notice, £80 if paid within 14 days.`:`Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.`}</div>
     ${canRemind?'<hr class="shdiv">':''}
     <div class="actions">
       ${canRemind?`<button class="btn ${alertOn?'on':''}" id="alertBtn">${alertOn?'✓ Alerts on':ICONS.bell+' Sweep alerts'}</button>`:''}

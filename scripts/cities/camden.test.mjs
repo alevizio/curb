@@ -208,5 +208,8 @@ describe('the bank holidays and the city\'s facts', () => {
     expect(c.words.afterpass).toMatch(/^Permit holders only/);
     expect(c.noPermitAfterpass).toMatch(/£160 penalty charge notice/);
     expect(c.noPermitAfterpass).not.toMatch(/permit|hours/i);
+    // the maximum stay once, in the card's line (owner, 2026-12-15: no maximum stay in the data; check the sign)
+    expect(c.paidNote).toMatch(/check the sign for the maximum stay/);
+    expect(c.paidAfterpass).not.toMatch(/maximum stay/);
   });
 });
