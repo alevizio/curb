@@ -493,9 +493,10 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   København (words_da.name); the paid card's zone lines in words_da.zones. Same switch and rule as French. Its readable pages load the
   layer (city-pages.mjs `danishOf`; their slugs spell æ and ø out, "oesterbro"). Pages save `lang: 'da'`; lib/notify-core.js words that
   watch from COPY_DA and BAN_COPY_DA ("Islevhusvej (ulige side): parkering forbudt kl. 15–18. Flyt bilen inden da."), "Jeg har flyttet
-  bilen" on the web button. A city whose paid sides all charge around the clock (Copenhagen's four zones) says "Paid parking / Any
-  time" and "Daily, all day" (city-page.mjs), not "Until 12AM". A city in Denmark takes an address with the number last ("Istedgade
-  20"). See docs/multi-city/copenhagen.md.
+  bilen" on the web button. A paid side that charges around the clock (Copenhagen's four zones; since 2026-12-15 also 716 of
+  Amsterdam's paid sides and two of Austin's, in a city with other paid hours too) says "Paid parking / Any time" and "Daily, all
+  day" (city-page.mjs; paid-around-the-clock.test.mjs), not "Until 12AM" ("Tot 24:00"). A city in Denmark takes an address with the
+  number last ("Istedgade 20"). See docs/multi-city/copenhagen.md.
   Dutch the same way through lib/i18n-nl.js (city.json `languages: ['nl','en']`, Gent's `['nl-BE','en']`, + `words_nl`; Amsterdam,
   Den Haag and Gent, public since 2026-12-15): the 24 hour clock ("9:00–19:00", an end at midnight "24:00"), dates day first ("di 15
   dec"), euros with a no-break space and a decimal comma ("€ 6,98 per uur"), "betaald parkeren", "parkeerverbod", "alleen

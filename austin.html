@@ -1654,6 +1654,7 @@ function paidHours(row){
   const by=[1,2,3,4,5,6,0].map(d=>[d,rules.filter(r=>normDay(r.weekday)===d).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
   const out=[];
   for(const [d,w] of by){const g=out[out.length-1]; if(g&&g.w===w&&(g.to+1)%7===d)g.to=d; else out.push({from:d,to:d,w});}
+  if(out.length===1&&out[0].to===(out[0].from+6)%7&&out[0].w===fmtHour(0)+' to '+fmtHour(24))return [['Daily','all day']];
   return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);
 }
 // A paid side's days from its own rules, the head when no paid window is coming: "Mon to Sat", "Mon to Fri", "Daily", "Saturday"
@@ -2249,7 +2250,7 @@ function openSheet(group, activeKey){
   const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
   if(_kind==='paid'){const pn=paidNext(active.rows[0]);
-    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
+    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head=(paidHours(active.rows[0])[0]||[])[0]==='Daily'?'Any time':'Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);

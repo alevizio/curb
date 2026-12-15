@@ -683,13 +683,17 @@ if(CAN_HOVER){
     ['car pill: its label\'s words', "(sw?'sweeping now':", '(sw?nowW.toLowerCase():'],
     ['car pill: the words', "${sw?'Sweeping now':", '${sw?nowW:'],
   );
-  // a city whose paid sides all charge around the clock (Copenhagen's four zones, every hour of every day): the head says so, "Any
-  // time", not the midnight its day's window ends at ("Until 12AM" reads as free after midnight), and the card's hours "Daily, all
-  // day". A city with any other paid hours (Amsterdam's) keeps its page as it was.
+  // a paid side that charges around the clock, every hour of every day (Copenhagen's four zones, 716 of Amsterdam's paid sides, two
+  // of Austin's): the head says so, "Any time", not the midnight its day's window ends at ("Until 12AM", "Tot 24:00" read as free
+  // after midnight), and the card's hours "Daily, all day". Where every paid side does (Copenhagen), every paid head says it; in a
+  // city with other paid hours too, only the heads of the sides whose hours read "Daily" (paidHours, below). A city with no such
+  // side keeps its page as it was.
   const paidSides = data.b.flatMap((b) => b.d.map(([, , rules]) => rules)).filter((rules) => rules.length && rules.every((r) => r[5] & 128));
-  if (paidSides.length && paidSides.every((rules) => [0, 1, 2, 3, 4, 5, 6].every((d) => rules.some((r) => r[0] === d && +r[1] === 0 && +r[2] === 24)))) edits.push(
+  const roundClock = paidSides.filter((rules) => [0, 1, 2, 3, 4, 5, 6].every((d) => rules.some((r) => r[0] === d && +r[1] === 0 && +r[2] === 24))).length;
+  if (roundClock) edits.push(
     ['paid around the clock: the head', "if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}",
-      "if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Any time';}"],
+      "if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head="
+        + (roundClock === paidSides.length ? "'Any time'" : "(paidHours(active.rows[0])[0]||[])[0]==='Daily'?'Any time':'Until '+fmtHour(pn.toH)") + ';}'],
     ['paid around the clock: the hours', "  return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);",
       "  if(out.length===1&&out[0].to===(out[0].from+6)%7&&out[0].w===fmtHour(0)+' to '+fmtHour(24))return [['Daily','all day']];\n  return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);"]);
   // a longest stay of hours and a half on the paid card (Brussels's grey zone, 4 h 30): "4½ hours max", not "270 min max"
