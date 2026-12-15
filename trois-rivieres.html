@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>64 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>65 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1152,7 +1152,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">64 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">65 cities</b>.</p>
   <p>You're on Trois-Rivières's map. From November 15 to April 15, no parking at the curb from 1 to 7 AM on the nights the City closes your zone (A, B or C) for snow removal or de-icing. The City announces zone closures by 5 PM, and parking reopens at 7 AM the next morning. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1223,8 +1223,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="trois-rivieres";</script>
-<script src="/lib/city-configs.js?v=0ad86812"></script>
-<script src="/lib/city.js?v=e8d375cb"></script>
+<script src="/lib/city-configs.js?v=b1d6990b"></script>
+<script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/winter-ui.js?v=9a5388e1"></script>
 <script src="/lib/i18n-fr.js?v=8bd672bd"></script>
 <script>window.CURB_FR&&CURB_FR.startI18n([["From November 15 to April 15, no parking at the curb from 1 to 7 AM on the nights the City closes your zone (A, B or C) for snow removal or de-icing. The City announces zone closures by 5 PM, and parking reopens at 7 AM the next morning.","Du 15 novembre au 15 avril, le stationnement en bordure de rue est interdit de 1 h à 7 h les nuits où la Ville ferme votre zone (A, B ou C) pour le déneigement ou le déglaçage. La Ville annonce la fermeture des zones au plus tard à 17 h, et la réouverture se fait à 7 h le lendemain."],[" Tap where you parked for the rules."," Touchez la bordure où vous êtes stationné pour voir les règles."],["You're on Trois-Rivières's map.","Vous êtes sur la carte de Trois-Rivières."],["Trois-Rivières neighborhoods","Les arrondissements de Trois-Rivières"],[" Built on the City's open data."," Fait avec les données ouvertes de la Ville."],["A $60 ticket, or $355 if the car is moved or towed. Zone status is on the City's site from 5 PM, by al3Rte alerts or at 819 377-5308.","Un constat de 60 $, ou 355 $ si le véhicule est déplacé ou remorqué. L'état des zones est sur le site de la Ville dès 17 h, par les alertes al3Rte ou au 819 377-5308."],["Zones A, B and C come from the City's Stationnement de nuit open data, placed on its road network (both on Données Québec, CC BY 4.0). Both sides of every public street in a closed zone close; lanes, highways and private roads are left out. A street along the line between two zones is shown in both. Part of rues Houssart and du Charretier stays open all night.","Les zones A, B et C viennent des données ouvertes Stationnement de nuit de la Ville, placées sur son réseau routier (les deux sur Données Québec, CC BY 4.0). Les deux côtés de chaque rue publique d'une zone fermée sont interdits; les ruelles, les autoroutes et les chemins privés sont omis. Une rue qui longe la limite de deux zones est montrée dans les deux. Une partie des rues Houssart et du Charretier est permise toute la nuit."],["Night Parking Closure","Fermeture de zone"],["The City has until 5 PM every day to announce zone closures.","La Ville a jusqu'à 17 h chaque jour pour annoncer la fermeture des zones."],["No closure posted for tonight.","Aucune fermeture affichée pour cette nuit."],["The City's page is not updated on weekends and holidays: from 5 PM, 819 377-5308 has the zones' status.","Aucune mise à jour n'est faite les fins de semaine et les jours fériés : dès 17 h, l'état des zones est au 819 377-5308."]]);</script>
@@ -3877,6 +3877,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"santa-monica","name":"Santa Monica","region":"California","path":"/santa-monica","center":[34.011,-118.4654],"bounds":[[33.9958,-118.5172],[34.0519,-118.4468]]},
 {"id":"glendale","name":"Glendale","region":"California","path":"/glendale","center":[34.1469,-118.2469],"bounds":[[34.1173,-118.3065],[34.2234,-118.2261]]},
 {"id":"revere","name":"Revere","region":"Massachusetts","path":"/revere","center":[42.4085,-71.012],"bounds":[[42.392,-71.033],[42.4474,-70.9608]]},
+{"id":"sydney","name":"Sydney","region":"Australia","path":"/sydney","center":[-33.8915,151.2595],"bounds":[[-33.9197,151.1519],[-33.7528,151.2967]]},
 {"id":"grand-rapids","name":"Grand Rapids","region":"Michigan","path":"/grand-rapids","center":[42.974,-85.688],"bounds":[[42.8837,-85.7517],[43.029,-85.5687]]},
 {"id":"berkeley","name":"Berkeley","region":"California","path":"/berkeley","center":[37.8765,-122.29],"bounds":[[37.8463,-122.3198],[37.9049,-122.2346]]},
 {"id":"austin","name":"Austin","region":"Texas","path":"/austin","center":[30.2686,-97.7428],"bounds":[[30.1435,-97.8864],[30.4591,-97.6026]]},

@@ -1,6 +1,6 @@
 # Sydney
 
-Built 15 December 2026 (`scripts/cities/sydney.mjs` → `data/sydney/`), following [city-build.md](city-build.md) and Brisbane's
+Built 15 December 2026 (`scripts/cities/sydney.mjs` → `data/sydney/`), **public since 15 December 2026** (`scripts/cities/public.mjs`; owner: data + licence + gates = publish), following [city-build.md](city-build.md) and Brisbane's
 Australian English ([brisbane.md](brisbane.md)). CURB's second city in Australia and its first with southern hemisphere daylight saving
 (Australia/Sydney: the first Sunday of October to the first Sunday of April). It covers parts of Sydney, and says so: Waverley (Bondi,
 Bronte, Bondi Junction), the Chatswood CBD and the New Year's Eve clearways outside the CBD. Every number below is in
@@ -124,6 +124,16 @@ For the owner:
 3. **Waverley's age**: its data is about five years old; 9 of 9 sides read in Street View agree, the line says how old it is.
 
 For the councils (not written to): Willoughby's survey infers 30 clearway faces' hours; Waverley's 2021 meter fees.
+
+## Launch (15 December 2026)
+
+`sydney` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s order
+(configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node scripts/cities/og-city.mjs
+sydney` (the share card: a CLEARWAY / NEW YEAR'S EVE / 3 PM - 3 AM sign, "from Waverley and Willoughby open data") and `npm run
+build:llms`, with: its pin and card on Oceania's map on /cities (the card's tags Waverley, Chatswood and New Year's Eve, and its note on
+the main road clearways), /sydney/about and 22 street pages, a first visit in Sydney opening it (one in Melbourne shown Oceania's maps),
+Request a city knowing Sydney by Australia or New South Wales and never answering for Sydney, Nova Scotia (api/_live-cities.js), and the
+README's and /about's 65 cities.
 
 ## Build
 

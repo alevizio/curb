@@ -1,7 +1,7 @@
 {
-  "name": "CURB Sydney (preview)",
+  "name": "CURB Sydney",
   "short_name": "CURB Sydney",
-  "description": "Sydney parking rules, block by block. A preview on Waverley's and Willoughby's open data.",
+  "description": "Sydney parking rules, block by block, from Waverley's and Willoughby's open data.",
   "start_url": "/sydney",
   "scope": "/",
   "display": "standalone",

@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>64 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>65 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1152,7 +1152,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">64 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">65 cities</b>.</p>
   <p>You're on Sherbrooke's map. From November 15 to March 31, no overnight parking on the street from midnight to 7 AM. The City can lift the ban for a night: it posts the notice on its site by 4 PM. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1223,8 +1223,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="sherbrooke";</script>
-<script src="/lib/city-configs.js?v=0ad86812"></script>
-<script src="/lib/city.js?v=e8d375cb"></script>
+<script src="/lib/city-configs.js?v=b1d6990b"></script>
+<script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/winter-ui.js?v=9a5388e1"></script>
 <script src="/lib/i18n-fr.js?v=8bd672bd"></script>
 <script>window.CURB_FR&&CURB_FR.startI18n([["From November 15 to March 31, no overnight parking on the street from midnight to 7 AM. The City can lift the ban for a night: it posts the notice on its site by 4 PM.","Du 15 novembre au 31 mars, le stationnement de nuit dans les rues est interdit de minuit à 7 h. La Ville peut lever l'interdiction pour une nuit : l'avis est publié sur son site au plus tard à 16 h."],[" Tap where you parked for the rules."," Touchez la bordure où vous êtes stationné pour voir les règles."],["You're on Sherbrooke's map.","Vous êtes sur la carte de Sherbrooke."],["Sherbrooke neighborhoods","Les arrondissements de Sherbrooke"],[" Built on the City's open data."," Fait avec les données ouvertes de la Ville."],["A ticket of at least $130, and the car can be towed. Without a notice lifting the ban, don't park on the street overnight. A lifted ban doesn't apply where signs forbid parking.","Un constat d'au moins 130 $, et le véhicule peut être remorqué. Sans avis de levée, ne vous stationnez pas dans la rue la nuit. La levée ne vaut pas là où la signalisation interdit le stationnement."],["Streets come from the City's Segments de rue open data (CC BY 4.0): both sides of every public street, leaving out highways, ramps, entrances and private roads. A few downtown streets where the bylaw allows overnight parking are shown with the ban.","Les rues viennent des données ouvertes Segments de rue de la Ville (CC BY 4.0) : les deux côtés de chaque chemin public, sans les autoroutes, les bretelles, les entrées et les chemins privés. Quelques rues du centre-ville où le règlement permet le stationnement de nuit sont montrées avec l'interdiction."],["Night Parking Ban","Interdiction de stationner de nuit"],["As early as 4 PM every day, the City posts whether the ban is lifted for the coming night.","Dès 16 h, chaque jour, la Ville indique si une levée de l'interdiction est en vigueur pour la nuit à venir."],["The overnight street parking ban is maintained tonight.","L'interdiction de stationner de nuit est maintenue cette nuit."],["The City lifted the ban for tonight. A lifted ban does not apply where signs forbid parking.","La Ville a levé l'interdiction pour cette nuit. Les levées d'interdiction ne s'appliquent pas aux endroits où le stationnement est interdit par la signalisation."]]);</script>
@@ -3877,6 +3877,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"santa-monica","name":"Santa Monica","region":"California","path":"/santa-monica","center":[34.011,-118.4654],"bounds":[[33.9958,-118.5172],[34.0519,-118.4468]]},
 {"id":"glendale","name":"Glendale","region":"California","path":"/glendale","center":[34.1469,-118.2469],"bounds":[[34.1173,-118.3065],[34.2234,-118.2261]]},
 {"id":"revere","name":"Revere","region":"Massachusetts","path":"/revere","center":[42.4085,-71.012],"bounds":[[42.392,-71.033],[42.4474,-70.9608]]},
+{"id":"sydney","name":"Sydney","region":"Australia","path":"/sydney","center":[-33.8915,151.2595],"bounds":[[-33.9197,151.1519],[-33.7528,151.2967]]},
 {"id":"grand-rapids","name":"Grand Rapids","region":"Michigan","path":"/grand-rapids","center":[42.974,-85.688],"bounds":[[42.8837,-85.7517],[43.029,-85.5687]]},
 {"id":"berkeley","name":"Berkeley","region":"California","path":"/berkeley","center":[37.8765,-122.29],"bounds":[[37.8463,-122.3198],[37.9049,-122.2346]]},
 {"id":"austin","name":"Austin","region":"Texas","path":"/austin","center":[30.2686,-97.7428],"bounds":[[30.1435,-97.8864],[30.4591,-97.6026]]},

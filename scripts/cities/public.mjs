@@ -102,6 +102,12 @@ export const PUBLIC = [
   // clearways, no stopping yellow lines and meters (CC BY 4.0, monthly, credited), each clearway at its own signs' hours from the
   // Council's sign register, on OpenStreetMap streets (ODbL, segments.json marked); Oceania's map on /cities
   'brisbane',
+  // owner, 2026-12-15 (UTC): data + licence + gates = publish (Street View 9 of 10, the tenth fixed): Sydney, Australia's second, in
+  // Australian English, without Transport for NSW's 2018 clearway file (owner pick "A": Street View found clearways extended since);
+  // Waverley's kerbs and the Chatswood CBD's signs (Waverley and Willoughby councils, CC BY 4.0 on the Transport for NSW Open Data Hub),
+  // the New Year's Eve and Australia Day special event clearways typed from Transport for NSW's pages, on OpenStreetMap streets (ODbL,
+  // segments.json marked); its title, about page and /cities card name what it covers
+  'sydney',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

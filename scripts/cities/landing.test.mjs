@@ -46,7 +46,8 @@ describe('a city\'s landing page', () => {
       const holidays = Object.keys(c.holidays || {}).length > 0;
       expect(qs).toEqual(expect.arrayContaining(['Is a blank street free?', ...(holidays ? ['Is parking free on holidays?'] : []), 'What does a ticket cost?']));
       expect(page).toContain('<p class="today rise d2" id="today" hidden></p>');
-      expect(page).not.toMatch(/rules? rule|parking rules works?\b|sweep/i);
+      // (one with street sweeping bans too, Sydney's Chatswood: city.json kindFines.sweep, says so)
+      expect(page).not.toMatch(c.kindFines && c.kindFines.sweep ? /rules? rule|parking rules works?\b/i : /rules? rule|parking rules works?\b|sweep/i);
     });
   }
 });

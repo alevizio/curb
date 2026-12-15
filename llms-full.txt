@@ -1179,6 +1179,32 @@ Sources:
 - Aires de livraison: utilisation réglementée (strasbourg.eu) (license: City page): https://www.strasbourg.eu/aires-livraison-utilisation-reglementee
 - Jours fériés, Alsace-Moselle included (service-public.fr) (license: Licence Ouverte 2.0): https://www.service-public.fr/particuliers/vosdroits/F2405
 
+## Sydney, Australia
+
+Map: https://curb.guide/sydney. Rules page: https://curb.guide/sydney/about. JSON: https://curb.guide/data/sydney/city.json
+
+Parking rules. CURB's Sydney covers Waverley (Bondi, Bronte, Bondi Junction) and the Chatswood CBD kerb by kerb: time limits, meters, no stopping and Chatswood's street sweeping, and the New Year's Eve special event clearways outside the CBD. The main roads' clearways are left out until Transport for NSW refreshes its 2018 file.
+
+Clearway: no stopping in its hours. A car left there is towed ($251, moved to a nearby street) and fined $339.
+
+Fine: Stopping in a clearway or a no stopping zone: $339, and a car left in a clearway is towed ($251, moved to a nearby street). Parking in a street sweeping ban, staying past a time limit or not paying a meter: $144. A loading zone: $241. Revenue NSW's 2026-27 amounts. Tow: yes.
+
+Waverley and Willoughby councils, Transport for NSW holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Australia Day (Mon, Jan 26, 2026); Good Friday (Fri, Apr 3, 2026); Easter Saturday (Sat, Apr 4, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Anzac Day (Sat, Apr 25, 2026); Anzac Day (additional day) (Mon, Apr 27, 2026); King's Birthday (Mon, Jun 8, 2026); Labour Day (Mon, Oct 5, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); Boxing Day (additional day) (Mon, Dec 28, 2026); New Year's Day (Fri, Jan 1, 2027); Australia Day (Tue, Jan 26, 2027); Good Friday (Fri, Mar 26, 2027); Easter Saturday (Sat, Mar 27, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Anzac Day (Sun, Apr 25, 2027); Anzac Day (additional day) (Mon, Apr 26, 2027); King's Birthday (Mon, Jun 14, 2027); Labour Day (Mon, Oct 4, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027); Christmas Day (additional day) (Mon, Dec 27, 2027); Boxing Day (additional day) (Tue, Dec 28, 2027).
+
+The City's own page: https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/parking/restricted-parking
+
+Sources:
+- Waverley Council Data: on street car parking, about 2021 (Transport for NSW Open Data Hub) (license: CC BY 4.0, Waverley Council): https://opendata.transport.nsw.gov.au/data/dataset/waverley-council-data
+- Willoughby Street Parking Signs, Chatswood CBD, May 2026 (Transport for NSW Open Data Hub) (license: CC BY 4.0, Willoughby City Council): https://opendata.transport.nsw.gov.au/data/dataset/willoughby-street-parking-signs
+- Sydney New Year's Eve 2026: road closures and special event clearways (Transport for NSW) (license: Transport for NSW page, typed by hand): https://transportnsw.info/events/2026/12/sydney-new-years-eve-2026
+- Australia Day in Sydney 2027: special event clearways (Live Traffic NSW, Transport for NSW) (license: Transport for NSW page, typed by hand): https://www.livetraffic.com/incident-details/294699
+- OpenStreetMap streets and suburbs (the blocks the kerbs are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Restricted parking and clearways (NSW Government) (license: NSW Government page): https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/parking/restricted-parking
+- If your car gets towed: the $251 tow-away charge (NSW Government) (license: NSW Government page): https://www.nsw.gov.au/driving-boating-and-transport/demerits-penalties-and-offences/offences/if-your-car-gets-towed/what-to-do
+- Penalty notice data 2026-27: fines by offence (Revenue NSW) (license: Revenue NSW): https://www.revenue.nsw.gov.au/help-centre/resources-library/statistics
+- NSW public holidays, 2026 and 2027 (nsw.gov.au) (license: NSW Government page): https://www.nsw.gov.au/about-nsw/public-holidays
+- Parking meters on public holidays: signs naming no days, or "and public holidays" (North Sydney Council) (license: Council page): https://www.northsydney.nsw.gov.au/parking-meters/parking-meters-public-holidays
+
 ## Syracuse, New York
 
 Map: https://curb.guide/syracuse. Rules page: https://curb.guide/syracuse/about. JSON: https://curb.guide/data/syracuse/city.json

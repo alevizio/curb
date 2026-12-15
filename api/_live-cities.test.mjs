@@ -258,8 +258,16 @@ describe('liveCity', () => {
       expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('brisbane') ? 'brisbane' : null);
     }
     for (const [city, region] of [['Brisbane', 'CA'], ['Brisbane', 'California'], ['Brisbane, CA', '']]) expect(id(city, region), `${city} | ${region}`).toBeNull();
-    expect(id('Sydney', 'Australia')).toBeNull();
+    expect(id('Melbourne', 'Australia')).toBeNull();
     expect(id('Gold Coast', 'Queensland')).toBeNull();
+  });
+  it('Sydney is found by Australia or New South Wales, and never for Sydney, Nova Scotia', () => {
+    for (const [city, region] of [['Sydney', ''], ['Sydney', 'Australia'], ['Sydney, Australia', ''], ['Sydney NSW', ''], ['Sydney', 'New South Wales'],
+      ['Sydney', 'NSW'], ['Sydney', 'AU']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('sydney') ? 'sydney' : null);
+    }
+    for (const [city, region] of [['Sydney', 'NS'], ['Sydney', 'Nova Scotia'], ['Sydney, NS', ''], ['Sydney', 'Canada']]) expect(id(city, region), `${city} | ${region}`).toBeNull();
+    expect(id('Newcastle', 'New South Wales')).toBeNull();
   });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');

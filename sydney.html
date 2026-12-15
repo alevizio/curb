@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Sydney Parking Rules Map (preview) | CURB</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Sydney parking rules, street by street: Waverley's kerbs (Bondi, Bronte), the Chatswood CBD and the New Year's Eve clearways, from Waverley's and Willoughby's open data. A CURB preview.">
+<title>Sydney Parking Map: Bondi, Chatswood, NYE Clearways | CURB</title>
+<meta name="description" content="Sydney parking rules, street by street: Waverley's kerbs (Bondi, Bronte), the Chatswood CBD and the New Year's Eve clearways. Free, with alerts, from Waverley's and Willoughby's open data.">
 <link rel="canonical" href="https://curb.guide/sydney">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Sydney","url":"https://curb.guide/sydney","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"isAccessibleForFree":true,"description":"Sydney parking rules, block by block: Waverley's kerbs (Bondi, Bronte), the Chatswood CBD and the New Year's Eve clearways. Free, with alerts, from Waverley's and Willoughby's open data.","image":"https://curb.guide/og-sydney.png?v=1","areaServed":{"@type":"City","name":"Sydney, Australia"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+</script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -1001,7 +1003,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <style>:root{--disc:#0B8FCF}.verdict.disc .head{color:var(--disc)}.curbtip.disc .tip-head{color:var(--disc)}</style>
 </head>
 <body>
-<h1 class="srh">Sydney parking rules map: Waverley's kerbs (Bondi, Bronte), the Chatswood CBD and the New Year's Eve clearways by block (a CURB preview)</h1>
+<h1 class="srh">Sydney parking rules map: Waverley's kerbs (Bondi, Bronte), the Chatswood CBD and the New Year's Eve clearways on every block, with alerts</h1>
 <main id="map" aria-label="Sydney parking map"></main>
 
 <div class="top">
@@ -1041,7 +1043,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>64 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>65 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1052,6 +1054,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-tx"><b>Support CURB</b><small>Keep it free &amp; ad-free</small></span>
         </a>
         <div class="im-sec" role="presentation">Sydney</div>
+        <a class="im-item" href="/sydney/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How parking works in Sydney</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Parking rules by Sydney neighborhood</small></span>
@@ -1141,17 +1147,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">64 cities</b>.</p>
-  <p>You're on Sydney's map, <b>a preview</b>. CURB's Sydney covers Waverley (Bondi, Bronte, Bondi Junction) and the Chatswood CBD kerb by kerb: time limits, meters, no stopping and Chatswood's street sweeping, and the New Year's Eve special event clearways outside the CBD. The main roads' clearways are left out until Transport for NSW refreshes its 2018 file. Tap where you parked for the rules.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">65 cities</b>.</p>
+  <p>You're on Sydney's map. CURB's Sydney covers Waverley (Bondi, Bronte, Bondi Junction) and the Chatswood CBD kerb by kerb: time limits, meters, no stopping and Chatswood's street sweeping, and the New Year's Eve special event clearways outside the CBD. The main roads' clearways are left out until Transport for NSW refreshes its 2018 file. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
-  <a class="wabout" href="/about">How it works →</a>
+  <a class="wabout" href="/sydney/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Sydney neighborhoods</summary><ul><li><a href="/sydney?bbox=151.2569,-33.8981,151.2682,-33.8882" data-bbox="151.2569,-33.8981,151.2682,-33.8882">Bondi</a></li><li><a href="/sydney?bbox=151.2669,-33.8942,151.2840,-33.8851" data-bbox="151.2669,-33.8942,151.2840,-33.8851">Bondi Beach</a></li><li><a href="/sydney?bbox=151.2424,-33.8970,151.2566,-33.8902" data-bbox="151.2424,-33.8970,151.2566,-33.8902">Bondi Junction</a></li><li><a href="/sydney?bbox=151.2589,-33.9083,151.2695,-33.8987" data-bbox="151.2589,-33.9083,151.2695,-33.8987">Bronte</a></li><li><a href="/sydney?bbox=151.2101,-33.8294,151.2117,-33.8291" data-bbox="151.2101,-33.8294,151.2117,-33.8291">Cammeray</a></li><li><a href="/sydney?bbox=151.2409,-33.8963,151.2409,-33.8948" data-bbox="151.2409,-33.8963,151.2409,-33.8948">Centennial Park</a></li><li><a href="/sydney?bbox=151.1774,-33.8002,151.1892,-33.7932" data-bbox="151.1774,-33.8002,151.1892,-33.7932">Chatswood</a></li><li><a href="/sydney?bbox=151.2599,-33.9103,151.2640,-33.9084" data-bbox="151.2599,-33.9103,151.2640,-33.9084">Clovelly</a></li><li><a href="/sydney?bbox=151.2273,-33.8298,151.2355,-33.8245" data-bbox="151.2273,-33.8298,151.2355,-33.8245">Cremorne</a></li><li><a href="/sydney?bbox=151.2007,-33.8291,151.2096,-33.8277" data-bbox="151.2007,-33.8291,151.2096,-33.8277">Crows Nest</a></li><li><a href="/sydney?bbox=151.2963,-33.7549,151.2967,-33.7529" data-bbox="151.2963,-33.7549,151.2967,-33.7529">Dee Why</a></li><li><a href="/sydney?bbox=151.2734,-33.8781,151.2833,-33.8647" data-bbox="151.2734,-33.8781,151.2833,-33.8647">Dover Heights</a></li><li><a href="/sydney?bbox=151.1520,-33.8605,151.1634,-33.8475" data-bbox="151.1520,-33.8605,151.1634,-33.8475">Drummoyne</a></li><li><a href="/sydney?bbox=151.2122,-33.8504,151.2138,-33.8493" data-bbox="151.2122,-33.8504,151.2138,-33.8493">Milsons Point</a></li><li><a href="/sydney?bbox=151.2357,-33.8246,151.2409,-33.8243" data-bbox="151.2357,-33.8246,151.2409,-33.8243">Mosman</a></li><li><a href="/sydney?bbox=151.2119,-33.8312,151.2213,-33.8294" data-bbox="151.2119,-33.8312,151.2213,-33.8294">Neutral Bay</a></li><li><a href="/sydney?bbox=151.2700,-33.8890,151.2842,-33.8780" data-bbox="151.2700,-33.8890,151.2842,-33.8780">North Bondi</a></li><li><a href="/sydney?bbox=151.2419,-33.8997,151.2526,-33.8949" data-bbox="151.2419,-33.8997,151.2526,-33.8949">Queens Park</a></li><li><a href="/sydney?bbox=151.2692,-33.8768,151.2727,-33.8690" data-bbox="151.2692,-33.8768,151.2727,-33.8690">Rose Bay</a></li><li><a href="/sydney?bbox=151.1641,-33.8689,151.1762,-33.8608" data-bbox="151.1641,-33.8689,151.1762,-33.8608">Rozelle</a></li><li><a href="/sydney?bbox=151.2653,-33.9016,151.2743,-33.8949" data-bbox="151.2653,-33.9016,151.2743,-33.8949">Tamarama</a></li><li><a href="/sydney?bbox=151.2781,-33.8642,151.2846,-33.8577" data-bbox="151.2781,-33.8642,151.2846,-33.8577">Vaucluse</a></li><li><a href="/sydney?bbox=151.2516,-33.9068,151.2607,-33.8968" data-bbox="151.2516,-33.9068,151.2607,-33.8968">Waverley</a></li><li><a href="/sydney?bbox=151.2414,-33.8926,151.2445,-33.8899" data-bbox="151.2414,-33.8926,151.2445,-33.8899">Woollahra</a></li></ul></details>
+  <details class="whoods"><summary>Sydney neighborhoods</summary><ul><li><a href="/sydney?bbox=151.2569,-33.8981,151.2682,-33.8882" data-bbox="151.2569,-33.8981,151.2682,-33.8882">Bondi</a></li><li><a href="/sydney?bbox=151.2669,-33.8942,151.2840,-33.8851" data-bbox="151.2669,-33.8942,151.2840,-33.8851">Bondi Beach</a></li><li><a href="/sydney?bbox=151.2424,-33.8970,151.2566,-33.8902" data-bbox="151.2424,-33.8970,151.2566,-33.8902">Bondi Junction</a></li><li><a href="/sydney?bbox=151.2589,-33.9083,151.2695,-33.8987" data-bbox="151.2589,-33.9083,151.2695,-33.8987">Bronte</a></li><li><a href="/sydney?bbox=151.2101,-33.8294,151.2117,-33.8291" data-bbox="151.2101,-33.8294,151.2117,-33.8291">Cammeray</a></li><li><a href="/sydney?bbox=151.2409,-33.8963,151.2409,-33.8948" data-bbox="151.2409,-33.8963,151.2409,-33.8948">Centennial Park</a></li><li><a href="/sydney?bbox=151.1774,-33.8002,151.1892,-33.7932" data-bbox="151.1774,-33.8002,151.1892,-33.7932">Chatswood</a></li><li><a href="/sydney?bbox=151.2599,-33.9103,151.2640,-33.9084" data-bbox="151.2599,-33.9103,151.2640,-33.9084">Clovelly</a></li><li><a href="/sydney?bbox=151.2273,-33.8298,151.2355,-33.8245" data-bbox="151.2273,-33.8298,151.2355,-33.8245">Cremorne</a></li><li><a href="/sydney?bbox=151.2007,-33.8291,151.2096,-33.8277" data-bbox="151.2007,-33.8291,151.2096,-33.8277">Crows Nest</a></li><li><a href="/sydney?bbox=151.2963,-33.7549,151.2967,-33.7529" data-bbox="151.2963,-33.7549,151.2967,-33.7529">Dee Why</a></li><li><a href="/sydney?bbox=151.2734,-33.8781,151.2833,-33.8647" data-bbox="151.2734,-33.8781,151.2833,-33.8647">Dover Heights</a></li><li><a href="/sydney?bbox=151.1520,-33.8605,151.1634,-33.8475" data-bbox="151.1520,-33.8605,151.1634,-33.8475">Drummoyne</a></li><li><a href="/sydney?bbox=151.2122,-33.8504,151.2138,-33.8493" data-bbox="151.2122,-33.8504,151.2138,-33.8493">Milsons Point</a></li><li><a href="/sydney?bbox=151.2357,-33.8246,151.2409,-33.8243" data-bbox="151.2357,-33.8246,151.2409,-33.8243">Mosman</a></li><li><a href="/sydney?bbox=151.2119,-33.8312,151.2213,-33.8294" data-bbox="151.2119,-33.8312,151.2213,-33.8294">Neutral Bay</a></li><li><a href="/sydney?bbox=151.2700,-33.8890,151.2842,-33.8780" data-bbox="151.2700,-33.8890,151.2842,-33.8780">North Bondi</a></li><li><a href="/sydney?bbox=151.2419,-33.8997,151.2526,-33.8949" data-bbox="151.2419,-33.8997,151.2526,-33.8949">Queens Park</a></li><li><a href="/sydney?bbox=151.2692,-33.8768,151.2727,-33.8690" data-bbox="151.2692,-33.8768,151.2727,-33.8690">Rose Bay</a></li><li><a href="/sydney?bbox=151.1641,-33.8689,151.1762,-33.8608" data-bbox="151.1641,-33.8689,151.1762,-33.8608">Rozelle</a></li><li><a href="/sydney?bbox=151.2653,-33.9016,151.2743,-33.8949" data-bbox="151.2653,-33.9016,151.2743,-33.8949">Tamarama</a></li><li><a href="/sydney?bbox=151.2781,-33.8642,151.2846,-33.8577" data-bbox="151.2781,-33.8642,151.2846,-33.8577">Vaucluse</a></li><li><a href="/sydney?bbox=151.2516,-33.9068,151.2607,-33.8968" data-bbox="151.2516,-33.9068,151.2607,-33.8968">Waverley</a></li><li><a href="/sydney?bbox=151.2414,-33.8926,151.2445,-33.8899" data-bbox="151.2414,-33.8926,151.2445,-33.8899">Woollahra</a></li></ul></details><a class="whoodlink" href="/sydney/n">Sydney, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://opendata.transport.nsw.gov.au/data/dataset/waverley-council-data" target="_blank" rel="noopener">Contains Waverley Council and Willoughby City Council data from the Transport for NSW Open Data Hub (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL)</a>. The posted sign always wins.</p>
 </div>
 
@@ -1212,7 +1218,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="sydney";</script>
-<script src="/lib/city-configs.js?v=c0de81a2"></script>
+<script src="/lib/city-configs.js?v=b1d6990b"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-gb.js?v=bd3c9b7a"></script>
 <script>window.CURB_GB&&CURB_GB.startI18n([["No parking","Clearway"],["no parking","clearway"],["NO PARKING","CLEARWAY"]],{dialect:'en-AU'});</script>
@@ -3879,6 +3885,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"santa-monica","name":"Santa Monica","region":"California","path":"/santa-monica","center":[34.011,-118.4654],"bounds":[[33.9958,-118.5172],[34.0519,-118.4468]]},
 {"id":"glendale","name":"Glendale","region":"California","path":"/glendale","center":[34.1469,-118.2469],"bounds":[[34.1173,-118.3065],[34.2234,-118.2261]]},
 {"id":"revere","name":"Revere","region":"Massachusetts","path":"/revere","center":[42.4085,-71.012],"bounds":[[42.392,-71.033],[42.4474,-70.9608]]},
+{"id":"sydney","name":"Sydney","region":"Australia","path":"/sydney","center":[-33.8915,151.2595],"bounds":[[-33.9197,151.1519],[-33.7528,151.2967]]},
 {"id":"grand-rapids","name":"Grand Rapids","region":"Michigan","path":"/grand-rapids","center":[42.974,-85.688],"bounds":[[42.8837,-85.7517],[43.029,-85.5687]]},
 {"id":"berkeley","name":"Berkeley","region":"California","path":"/berkeley","center":[37.8765,-122.29],"bounds":[[37.8463,-122.3198],[37.9049,-122.2346]]},
 {"id":"austin","name":"Austin","region":"Texas","path":"/austin","center":[30.2686,-97.7428],"bounds":[[30.1435,-97.8864],[30.4591,-97.6026]]},
@@ -4053,7 +4060,7 @@ function placeFix(p,quiet){
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
     else if(!mapAt(c.latitude,c.longitude)){ showAllCities(c.latitude,c.longitude); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
-    else toast("You're outside Sydney, and this preview only covers Sydney. Search a street or tap a curb.");
+    else toast("You're outside Sydney, and this map only covers Sydney. Search a street or tap a curb.");
     return;
   }
   if(!(acc>ACC_MAX)){  // unknown (null/0/NaN) is trusted, as before

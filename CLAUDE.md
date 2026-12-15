@@ -507,6 +507,14 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   segments.json marked), each clearway at its own signs' hours (the Council's sign register: the Clearways layer's hours disagree on
   about one line in five), holidays by Queensland Road Rules s 318(3) (a sign naming days is off on public holidays); a no stopping
   side's own fine and line (city.json kindFines, noStopAfterpass: city-page.mjs). See docs/multi-city/brisbane.md.
+  Sydney (public since 2026-12-15, owner pick "A": without Transport for NSW's 2018 clearway file, which Street View found missing
+  extended clearways) covers what its data holds and says so (city.json words.title, covers and cardNote: public.mjs seoWords,
+  city-pages.mjs): Waverley's kerbs (about 2021) and the Chatswood CBD's signs (May 2026, its street sweeping bans among them, each
+  face's rule run the way its arrow points), both CC BY 4.0 on the Transport for NSW Open Data Hub, and the New Year's Eve and
+  Australia Day special event clearways typed from Transport for NSW's pages (rules on their dates, flag 1 | 2 | 32), on OpenStreetMap
+  streets (ODbL, segments.json marked). Each side carries its sources (segments.json d[3], lib/city.js row.src) and says where its rules
+  come from and how old they are (city.json srcAfterpass: city-page.mjs); a sweeping side has its own fine and line (kindFines.sweep,
+  sweepAfterpass). CURB's first city with southern hemisphere daylight saving. See docs/multi-city/sydney.md.
   Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, public since
   2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
   as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Sydney (New South Wales, Australia) for CURB (research in docs/multi-city/sydney.md), in Australian English (lib/i18n-gb.js, 'en-AU',
-// as Brisbane). Builds data/sydney/ from:
+// Sydney (New South Wales, Australia) for CURB, public since 2026-12-15 (research in docs/multi-city/sydney.md), in Australian English
+// (lib/i18n-gb.js, 'en-AU', as Brisbane). Builds data/sydney/ from:
 //
 //   1. Waverley Council's kerb data (Transport for NSW Open Data Hub, CC BY 4.0, about 2021): kerb lines with their side and the sign's
 //      text ("2P 8am-6pm mon-sat permit holders excepted area 21"): time limits, meters, no stopping, unrestricted kerbs, a clearway.

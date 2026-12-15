@@ -1103,6 +1103,18 @@
       "destination": "/sydney.html"
     },
     {
+      "source": "/sydney/about",
+      "destination": "/sydney/about.html"
+    },
+    {
+      "source": "/sydney/n",
+      "destination": "/sydney/n/index.html"
+    },
+    {
+      "source": "/sydney/n/:slug",
+      "destination": "/sydney/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

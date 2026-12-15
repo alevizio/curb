@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>64 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>65 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1151,7 +1151,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">64 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">65 cities</b>.</p>
   <p>You're on Stockholm's map. Each side of the street has its service time, when parking is banned for street cleaning: in the inner city one night a week, midnight to 6 AM, in the outer areas one weekday, 8 AM to 4 PM, often from November 1 to May 15. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1222,8 +1222,8 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="stockholm";</script>
-<script src="/lib/city-configs.js?v=0ad86812"></script>
-<script src="/lib/city.js?v=e8d375cb"></script>
+<script src="/lib/city-configs.js?v=b1d6990b"></script>
+<script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-sv.js?v=bbbfa21f"></script>
 <script>window.CURB_SV&&CURB_SV.startI18n([["Each side of the street has its service time, when parking is banned for street cleaning: in the inner city one night a week, midnight to 6 AM, in the outer areas one weekday, 8 AM to 4 PM, often from November 1 to May 15.","Varje sida av gatan har sin servicetid, när det är parkeringsförbud för gatustädning: i innerstaden en natt i veckan, kl. 0–6, i ytterområdena en vardag, kl. 8–16, ofta från 1 november till 15 maj."],[" Tap where you parked for the rules."," Tryck på gatukanten där du parkerade för att se reglerna."],["You're on Stockholm's map.","Du är på kartan över Stockholm."],["You're on Stockholm's map,","Du är på kartan över Stockholm,"],["Stockholm neighborhoods","Stadsdelar i Stockholm"],[" Built on the City's open data."," Byggd på stadens öppna data."],["Service time holds on holidays too. A parked car gets a SEK 1,100 fine, and can be moved.","Servicetiden gäller även på helgdagar. En parkerad bil får en felparkeringsavgift på 1 100 kr och kan flyttas."],["Service times come from the City of Stockholm's parking data, one line per stretch of curb on the side it applies to. Each line was put on its side of the street, from OpenStreetMap's streets. A night from midnight is the night before: \"Tuesday night\" is Wednesday 0 to 6 AM.","Servicetiderna kommer från Stockholms stads parkeringsdata, en linje per sträcka på den sida där den gäller. Varje linje är lagd på sin sida av gatan, efter OpenStreetMaps gator. En natt från midnatt räknas som natten före: ”natten mot onsdag” är onsdag kl. 0–6."],["Alerts and calendar reminders run on Stockholm time: a service night gets one alert around 9 PM the evening before, a day gets one the evening before and one 30 minutes before.","Aviseringar och kalenderpåminnelser följer Stockholmstid: en servicenatt ger en avisering runt kl. 21 kvällen före, en dag ger en kvällen före och en 30 minuter före."],["Service days from the City of Stockholm. Streets © OpenStreetMap contributors (ODbL)","Servicetider från Stockholms stad. Gator © OpenStreetMaps bidragsgivare (ODbL)"],["Built on the City of Stockholm's open data.","Byggd på Stockholms stads öppna data."],["The City of Stockholm's open data","Stockholms stads öppna data"],["the City of Stockholm's open data","Stockholms stads öppna data"],["A car that blocks the work can also be moved: from SEK 2,750 to the City's pound, SEK 3,450 for a move at once","En bil som står i vägen för arbetet kan också flyttas: från 2 750 kr till stadens uppställningsplats, 3 450 kr för en omgående flytt"],["Stockholm street sweeping, block by block: every swept curb colored by its next sweep.","Stockholm: servicetider, sträcka för sträcka, varje gatukant färgad efter sin nästa servicetid."]]);</script>
 <script src="/lib/curb-timer.js?v=3"></script>
@@ -3870,6 +3870,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"santa-monica","name":"Santa Monica","region":"California","path":"/santa-monica","center":[34.011,-118.4654],"bounds":[[33.9958,-118.5172],[34.0519,-118.4468]]},
 {"id":"glendale","name":"Glendale","region":"California","path":"/glendale","center":[34.1469,-118.2469],"bounds":[[34.1173,-118.3065],[34.2234,-118.2261]]},
 {"id":"revere","name":"Revere","region":"Massachusetts","path":"/revere","center":[42.4085,-71.012],"bounds":[[42.392,-71.033],[42.4474,-70.9608]]},
+{"id":"sydney","name":"Sydney","region":"Australia","path":"/sydney","center":[-33.8915,151.2595],"bounds":[[-33.9197,151.1519],[-33.7528,151.2967]]},
 {"id":"grand-rapids","name":"Grand Rapids","region":"Michigan","path":"/grand-rapids","center":[42.974,-85.688],"bounds":[[42.8837,-85.7517],[43.029,-85.5687]]},
 {"id":"berkeley","name":"Berkeley","region":"California","path":"/berkeley","center":[37.8765,-122.29],"bounds":[[37.8463,-122.3198],[37.9049,-122.2346]]},
 {"id":"austin","name":"Austin","region":"Texas","path":"/austin","center":[30.2686,-97.7428],"bounds":[[30.1435,-97.8864],[30.4591,-97.6026]]},
