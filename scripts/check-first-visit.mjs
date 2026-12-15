@@ -3,10 +3,9 @@
 // (centered on the visitor), outside every map it stays and offers the cities page; a later visit, a refusal, a crawler, an
 // automated browser and the iPhone app are never sent anywhere. Also the locate button: outside San Francisco but inside a
 // public city, its toast offers that city's map. And Europe (owner, 2026-12-14; Barcelona, Camden, Stockholm, Amsterdam, Den Haag,
-// Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon and Copenhagen public since 2026-12-15): zoomed out
-// over it, Barcelona's pin sits on Europe's outlines (never fetched while no map is there: the page with all fifteen taken out), a first
-// visit there
-// opens it and one elsewhere in Europe is shown Europe's maps.
+// Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen and Malmö public since 2026-12-15): zoomed
+// out over it, Barcelona's pin sits on Europe's outlines (never fetched while no map is there: the page with all sixteen taken out), a
+// first visit there opens it and one elsewhere in Europe is shown Europe's maps.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
@@ -26,6 +25,7 @@ const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30
   florence: { latitude: 43.7731, longitude: 11.256, accuracy: 30 },
   lisbon: { latitude: 38.7369, longitude: -9.1427, accuracy: 30 },
   copenhagen: { latitude: 55.6786, longitude: 12.5737, accuracy: 30 },
+  malmo: { latitude: 55.605, longitude: 13.0038, accuracy: 30 },
   lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 } };
 
 const fails = [];
@@ -184,10 +184,10 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe with no map there (its fifteen maps taken out of CITY_MAPS): zoomed out over it, the Americas' outlines alone
+  // Europe with no map there (its sixteen maps taken out of CITY_MAPS): zoomed out over it, the Americas' outlines alone
   // (Europe's never fetched)
-  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen)"[^\n]*\n/gm, '');
-  check(home.split('\n').length - noEU.split('\n').length === 15, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon and Copenhagen in CITY_MAPS');
+  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo)"[^\n]*\n/gm, '');
+  check(home.split('\n').length - noEU.split('\n').length === 16, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen and Malmö in CITY_MAPS');
   v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
@@ -213,7 +213,7 @@ try {
   v = await visit({ at: 'stockholm' });
   check(v.out.path === '/stockholm', `a first visit in Stockholm opens /stockholm (landed on ${v.out.path})`);
   await v.ctx.close();
-  for (const id of ['amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen']) {
+  for (const id of ['amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo']) {
     v = await visit({ at: id });
     check(v.out.path === '/' + id, `a first visit in ${id} opens /${id} (landed on ${v.out.path})`);
     await v.ctx.close();

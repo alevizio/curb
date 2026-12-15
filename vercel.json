@@ -1055,6 +1055,18 @@
       "destination": "/malmo.html"
     },
     {
+      "source": "/malmo/about",
+      "destination": "/malmo/about.html"
+    },
+    {
+      "source": "/malmo/n",
+      "destination": "/malmo/n/index.html"
+    },
+    {
+      "source": "/malmo/n/:slug",
+      "destination": "/malmo/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

@@ -17,6 +17,7 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Florence | street cleaning days (Alia, by the Comune), on the data's own segments, both sides | CC BY-NC-SA 4.0 per the Comune, CC BY 4.0 per dati.gov.it (the file marked share-alike) | Italian (built and public 15 December: [florence.md](florence.md)) |
 | Lisbon | EMEL's paid and residents' lines, on OpenStreetMap streets | CC BY-SA; streets ODbL (marked) | Portugal's Portuguese (built and public 15 December: [lisbon.md](lisbon.md)) |
 | Copenhagen | every stretch of legal street parking by side, the paid zones' prices, residents' licence zones, the Kommune's centerlines | CC BY 4.0 ("Indeholder data fra data.kk.dk") | Danish (built and public 15 December: [copenhagen.md](copenhagen.md); its 3 hour zones wait on a time limit kind) |
+| Malmö | miljöparkering, a ban a few hours once a month on a date, every curb with one, on OpenStreetMap streets | CC0 (credit Malmö stad); streets ODbL (marked) | Swedish, in the City's word miljöparkering (built and public 15 December: [malmo.md](malmo.md)) |
 
 The owner's decisions of 14 December: /cities gets a map per continent; a city in a language CURB lacks is translated
 before it goes public; share-alike sources are fine, with the data files marked.
@@ -155,6 +156,19 @@ only" view), loading bays with their lines from EMEL, and a lone side drawn on i
 
 Still open: the 3 hour zones (a time limit kind, decision 12) and a native reader's pass over the Danish.
 
+## Built with Malmö (public 15 December 2026)
+
+| Need | Done in |
+|---|---|
+| A ban once a month on a date, weekends and holidays included: rules on listed dates, one list per day of the month ("d24"), each list from the build month's 1st (a list starting later read as off season) | scripts/cities/malmo.mjs `monthDates`, `tupleOf` |
+| A side's own day where the order's words give the two sides different dates and the City's field one (Bennets väg) | scripts/cities/malmo.mjs `sideDays` |
+| The street pages in the signs' words: "8 AM to 12 PM on the 24th of every month", "8–12 den 24:e varje månad" | city-hoods.mjs `monthDay`, lib/i18n-sv.js |
+| A city's own word for its rule in Swedish (miljöparkering where Stockholm's say servicetid) on the map, the readable pages and the pushes, and a short card label ("Städning") | city.json `words_sv.terms` and `fact`, lib/i18n-sv.js `setTerms`, city-page.mjs, city-pages.mjs, lib/notify-core.js `svTermed`, scripts/check-city.mjs |
+| Request a city's names (Malmo, Malmø, Malmoe, by Sweden or Skåne) | api/_live-cities.js |
+
+Still open: a native reader's pass over Malmö's words, its paid hours and residents' zones (not in the dataset), and the two slips in
+the City's data to ask about (malmo.md, Open questions).
+
 ## What each city still needs
 
 Estimates are working time with tests, before review.
@@ -166,7 +180,7 @@ Estimates are working time with tests, before review.
 | Spanish of Spain. The Spanish layer and pushes are Buenos Aires Spanish: voseo ("Tocá", "Podés", "Mové el auto"), "auto", "estacionar", "cuadra", "mano", "Medido". Spain: tú, "coche", "aparcar", "calle" or "tramo", "acera", "zona azul / verde / ORA / SER". A dialect table over the same EXACT, RULES and COPY_ES keys, chosen by city.json (`languages: ['es-ES']`), then a native read | `lib/i18n-es.js:6`, `:41` (EXACT), `:136`; `lib/notify-core.js:231` (COPY_ES) | Barcelona, Madrid, Valencia | 1.5 days |
 | French of France. The French layer and pushes are Québec French: "auto", "stationné", "bordure", "balai", no space before "?" ("Nouveau?"). France: "voiture", "garé", "trottoir", a narrow no-break space before ? ! : ; | `lib/i18n-fr.js:1`, `:41`; `lib/notify-core.js:145` (COPY_FR) | Paris, Rennes, Strasbourg | 1 day |
 | British English: dates day first (see dates), "kerb" in the words (the name CURB stays), "street" where the page says "block", a Penalty Charge Notice for a ticket | an en-GB layer on the i18n machinery, `lib/i18n-fr.js` as the model | Camden | 1 day |
-| Swedish: built (lib/i18n-sv.js, COPY_SV in lib/notify-core.js, the readable pages through the same layer as they render), the French pages' switch and rule; a native read after launch | `lib/i18n-sv.js`, `scripts/cities/city-pages.mjs` swedishOf | Stockholm | done, read pending |
+| Swedish: built (lib/i18n-sv.js, COPY_SV in lib/notify-core.js, the readable pages through the same layer as they render), the French pages' switch and rule; a native read after launch | `lib/i18n-sv.js`, `scripts/cities/city-pages.mjs` swedishOf | Stockholm, Malmö | done, read pending |
 | Catalan and Valencian are co-official: the data's names (zones, streets) stay as the City writes them; a Catalan page is a separate decision | city.json words_es | Barcelona, Valencia | decision |
 | The readable pages (/<id>/about, /<id>/n, /cities) are English only, as Montréal's are. Spanish or French versions need a words table per language, `lang` and hreflang | `scripts/cities/city-pages.mjs:308` (aboutPage), `:617` (hubPage), `scripts/cities/city-hoods.mjs` | the six in Spanish or French | 2 days, decision first |
 | check-city.mjs checks a French page only, with Québec words; no Spanish check | `scripts/check-city.mjs:216` | all but Camden | 1 hour |

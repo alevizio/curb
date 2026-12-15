@@ -232,6 +232,16 @@ describe('liveCity', () => {
     }
     expect(id('Aarhus', 'Denmark')).toBeNull();
   });
+  it('Malmö is found as Malmo (without its dots), Malmø or Malmoe, by Sweden or Skåne, and never for Malmo, Nebraska or Minnesota', () => {
+    for (const [city, region] of [['Malmö', ''], ['Malmo', ''], ['MALMO', ''], ['Malmø', ''], ['Malmoe', ''], ['Malmö', 'Sweden'], ['Malmo, Sweden', ''],
+      ['Malmö', 'Sverige'], ['Malmo', 'SE'], ['Malmö', 'Skåne'], ['Malmo', 'Skane'], ['Malmö', 'Skåne län'], ['Malmö, Skåne, Sverige', ''], ['Malmo Sweden', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('malmo') ? 'malmo' : null);
+    }
+    for (const [city, region] of [['Malmo', 'NE'], ['Malmo', 'Nebraska'], ['Malmo, NE', ''], ['Malmo', 'Minnesota'], ['Malmo, MN', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Lund', 'Skåne')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');

@@ -85,6 +85,11 @@ export const PUBLIC = [
   // Kommune's parking stretches by side of the street (CC BY 4.0, "Indeholder data fra data.kk.dk") on its own street centerlines;
   // the 3 hour zones left out until a time limit kind exists
   'copenhagen',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it" (its turn after Copenhagen, 2026-12-15): Malmö,
+  // Sweden's second, in Swedish with the City's own word (miljöparkering) on its page, readable pages and alerts; the City's
+  // Miljöparkering lines (CC0, credit "Malmö stad"; the City pointed us to them on 15 December), a ban once a month on a date, on
+  // OpenStreetMap streets (ODbL, segments.json marked); 11 of 11 signs read in Street View agree (malmo.md)
+  'malmo',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

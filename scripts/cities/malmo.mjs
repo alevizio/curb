@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Malmö for CURB: a LOCAL PREVIEW, not public (research in docs/multi-city/malmo.md).
+// Malmö for CURB, public since 2026-12-15 (research in docs/multi-city/malmo.md).
 //
 // What the City publishes, and what this build reads (Malmö stad, Fastighets- och gatukontoret; the open data portal's licence
 // is CC0, "Datan är fri att återanvändas, modifieras och delas"):

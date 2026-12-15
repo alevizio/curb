@@ -1,7 +1,7 @@
 # Malmö
 
 Built 15 December 2026 (`scripts/cities/malmo.mjs` → `data/malmo/`), following [city-build.md](city-build.md) and Stockholm's build
-([stockholm.md](stockholm.md)): OpenStreetMap streets, the Swedish layer. A **local preview**, not public. Every number below is in
+([stockholm.md](stockholm.md)): OpenStreetMap streets, the Swedish layer. **Public since 15 December 2026** (`scripts/cities/public.mjs`). Every number below is in
 `data/malmo/report.json`. No people's names.
 
 ## Short version
@@ -112,7 +112,7 @@ dates (Kungsgatan, Kapellgatan), which the map tells apart.
 
 In English, a side reads like Chicago's dated sides: the verdict and the next date ("Park until / Thu 8AM"), the badge the next date
 ("DEC 24"), the schedule line the dates after it ("then Jan 24 and Feb 24"), and the line under the facts: "Miljöparkering holds on weekends
-and holidays too. A parked car gets a SEK 800 fine." The street pages (at launch) say "8 AM to 12 PM on the 24th of every month"
+and holidays too. A parked car gets a SEK 800 fine." The street pages say "8 AM to 12 PM on the 24th of every month"
 (city-hoods.mjs, a day of the month month after month).
 
 In Swedish (lib/i18n-sv.js with city.json `words_sv.terms`: miljöparkering, miljöparkeringen, miljöparkeringar, städdag where Stockholm's
@@ -136,17 +136,20 @@ morgon."; "Nästa miljöparkering: sön 24/1 kl. 8."
 For the owner:
 1. Malmö's dates are a new pattern: listed dates today (the badge shows the next date). A sheet line in the signs' words ("den 24:e
    varje månad") instead of "then Jan 24 and Feb 24" would need a page change; the street pages already say it.
-2. Launch: Malmö in Swedish like Stockholm (the readable pages and pushes are ready; see Launch).
 
 For the City (none sent):
 1. Bennets väg: the order gives the south side the 11th and the north side the 12th, the dataset both the 11th: is the field a slip?
 2. Pilåkersvägen's nine lines say "den 16:e oktober" in the order's words, the sign "den 16:e varje månad": the same slip?
 
-## Launch
+## Launch (15 December 2026)
 
-Not public. The launch commit: `malmo` into `PUBLIC` in scripts/cities/public.mjs, then the generators in its order (configs.mjs,
-city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `npm run build:llms`, about.html's count and
-list by hand, and Malmö's county ("Skåne län") and a first visit check (api/_live-cities.js, scripts/check-first-visit.mjs) as Stockholm's.
+`malmo` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s order
+(configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node scripts/cities/og-city.mjs
+malmo` (the share card in Swedish: "Vet var du kan parkera i Malmö", a "MILJÖPARKERING / DEN 24:E VARJE MÅNAD / 8–12" sign, "med data
+från Malmö stad") and `npm run build:llms`, with: Malmö on /cities under Sweden beside Stockholm and on Europe's picture, Request a city's
+names (Malmö, Malmo, Malmø, Malmoe, by Sweden or Skåne, never for Malmo, Nebraska or Minnesota: api/_live-cities.js), the first visit
+checks' sixteenth map in Europe, and the README's and /about's 62 cities. App events from Sweden already counted (Stockholm). Before it,
+the rebase onto Copenhagen's launch, its generated pages built again rather than merged.
 
 ## Build
 

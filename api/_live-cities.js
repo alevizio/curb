@@ -60,7 +60,9 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   lisbon: ['lisboa', 'lisbon', 'distrito de lisboa', 'lisbon district', 'area metropolitana de lisboa', 'lisbon metropolitan area', 'grande lisboa'],
   // the Capital Region in Danish and English, and Greater Copenhagen (the folding keeps the ø: "københavn")
   copenhagen: ['hovedstaden', 'region hovedstaden', 'capital region', 'capital region of denmark', 'københavn', 'kobenhavn', 'copenhagen',
-    'greater copenhagen', 'storkøbenhavn', 'storkobenhavn'] };
+    'greater copenhagen', 'storkøbenhavn', 'storkobenhavn'],
+  // its county and region, Skåne, in Swedish (folded: "Skåne län" is "skane lan") and English
+  malmo: ['skane', 'skane lan', 'region skane', 'skane county', 'scania'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);
@@ -81,6 +83,8 @@ const ALIASES = {
   lisbon: ['lisboa', 'lissabon', 'lisbonne', 'lisbona'],   // in Portuguese, German and Dutch, French and Italian
   // in Danish (and typed without its ø), German and Dutch, French and Spanish, Portuguese, Italian and Swedish
   copenhagen: ['københavn', 'kobenhavn', 'kopenhagen', 'copenhague', 'copenhaga', 'copenaghen', 'kopenhamn'],
+  // in Danish and Norwegian, and its ö typed "oe" ("Malmo" is its own name folded)
+  malmo: ['malmø', 'malmoe'],
 };
 
 export const LIVE = [

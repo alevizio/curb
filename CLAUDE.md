@@ -454,7 +454,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   occurrence's whole window ("Krukmakargatan (södra sidan): servicetid i natt kl. 0–6"), "Jag har flyttat bilen" on the web button.
   A season with days (segments.json rule[8], "11-01/05-15": lib/city.js `suspended`) is Stockholm's too. See
   docs/multi-city/stockholm.md.
-  Malmö (a local preview, 2026-12-15) speaks the same Swedish in its own word for its rule: city.json `words_sv.terms` (miljöparkering,
+  Malmö (public since 2026-12-15) speaks the same Swedish in its own word for its rule: city.json `words_sv.terms` (miljöparkering,
   miljöparkeringen, miljöparkeringar, städdag where the layer says servicetid, servicetiden, servicetider, servicedag) goes to the
   layer's startI18n `terms` (city-page.mjs, city-pages.mjs), which puts them in after every rule in the case written (the card's fact
   label takes words_sv.fact, "Städning": "Miljöparkering" runs into the next column), and through

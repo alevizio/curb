@@ -1,7 +1,7 @@
 {
-  "name": "CURB Malmö (preview)",
+  "name": "CURB Malmö",
   "short_name": "CURB Malmö",
-  "description": "Malmö street sweeping, block by block. A preview on the City of Malmö's open data.",
+  "description": "Malmö street cleaning, block by block, from the City of Malmö's open data.",
   "start_url": "/malmo",
   "scope": "/",
   "display": "standalone",
