@@ -507,7 +507,7 @@ if(CAN_HOVER){
   // sheet's facts, the Share texts, the report prefill, the hover card's color and the car pill, which now reads the car's side's
   // weekly rule (listed dates carry no weekday, so the pill skipped them). The page's own words would read one evening's window.
   if (winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly)) edits.push(
-    ['weekly: the facts', '  const factsHtml=(_facts.length?', '  if(WS&&WS.facts)_facts.splice(0,_facts.length,...WS.facts);\n  const factsHtml=(_facts.length?'],
+    ['weekly: the facts', '  const factsHtml=_pcard+(_facts.length?', '  if(WS&&WS.facts)_facts.splice(0,_facts.length,...WS.facts);\n  const factsHtml=_pcard+(_facts.length?'],
     ['weekly: the hover card\'s color', 'const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);', 'const tipCls=()=>kind?KIND[kind].cls:(window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns);'],
     ['weekly: the citywide hover card\'s color', 'el.classList.add(verdictClass(side.ns));', 'el.classList.add((window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns));'],
     ['weekly: share this block', "    const text=`${group.corridor||'This block'} (${fmtLimits(group.limits)}): sweeps ",

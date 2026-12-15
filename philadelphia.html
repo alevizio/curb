@@ -462,6 +462,11 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .asched{font-size:13px;font-weight:700;margin:3px 0 2px}
   .asched.green{color:var(--green-text)} .asched.amber{color:var(--amber-text)} .asched.red{color:var(--red-text)}
   .afterpass{font-size:11.5px;color:var(--ink-soft);margin:1px 0 5px;line-height:1.45}
+  /* the paid card's lines (paidCard): the rate and longest stay, the hours, the zone */
+  .pcard{margin:12px 0 0;display:flex;flex-direction:column;gap:3px}
+  .pcard .pprice{font-size:16px;font-weight:800;line-height:1.25;color:var(--meter)}
+  .pcard .phours{font-size:13.5px;font-weight:700;line-height:1.35}
+  .pcard .pzone{font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink-soft)}
   .afterpass a{color:var(--meter);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
   .holcard{display:flex;gap:11px;align-items:center;margin:9px 0 2px;border:2px solid var(--green);border-radius:15px;padding:10px 12px;background:rgba(31,158,90,.10);--pop-blue:var(--pop-green)}
   .holcard .hic{flex:none;width:34px;height:34px;display:grid;place-items:center;color:var(--green-text)}
@@ -969,7 +974,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .tixr .tb i{display:block;height:100%;border-radius:3px;background:var(--ink-soft)}
   .tixl{font-size:12.5px;font-weight:600;line-height:1.4;margin-top:6px}
   .tixsrc{font-size:11px;font-weight:600;line-height:1.4;color:var(--ink-soft);margin-top:9px}
-  .sheet p,.sheet .hs,.sheet .ho,.afterpass,.asched,.toast,.mb-date,.holcard .hs,.hillstrip small,.towx,.towdet dd,.towdet li{text-wrap:pretty}
+  .sheet p,.sheet .hs,.sheet .ho,.afterpass,.asched,.pcard div,.toast,.mb-date,.holcard .hs,.hillstrip small,.towx,.towdet dd,.towdet li{text-wrap:pretty}
   @media (max-width:767px){
     .mapbar{left:0;right:0}
     .layers{left:auto;right:12px;top:auto;bottom:calc(var(--barH,104px) + 14px)}
@@ -1213,7 +1218,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="philadelphia";</script>
 <script src="/lib/city-configs.js?v=317eeac7"></script>
-<script src="/lib/city.js?v=586218e9"></script>
+<script src="/lib/city.js?v=88839d53"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -1639,18 +1644,43 @@ const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;
 const KIND={free:{rank:2,head:'All day',kicker:'Free parking',v:'Free all day',badge:'FREE',fact:'Free',cls:'ok'},
   never:{rank:1,head:'Any time',kicker:'No parking',v:'No parking, any time',badge:'NO PARKING',fact:'Never',cls:'never'},
   nostop:{rank:1,head:'Any time',kicker:'No parking or stopping',v:'No parking or stopping, any time',badge:'NO STOPPING',fact:'No stopping',cls:'nostop'},
-  paid:{rank:2,head:'Mon to Sat',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}};
+  paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}};   // a paid head is the side's own (openSheet)
 const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='never'?'--gray':'--ink');
-// A paid side's next paid window (its rows' kindRules, lib/city.js): "Paid until 8 PM" while it runs, "Free until Mon 8AM" before
-const paidNext=row=>((row&&row.kindRules)||[]).map(r=>nextSweep(r)).filter(Boolean).sort((a,b)=>a.start-b.start)[0]||null;
+// A paid side's next paid window (its rows' kindRules, lib/city.js): "Paid until 8 PM" while it runs, "Free until Mon 8AM" before;
+// `rule` is the rule it comes from (its rate, paidCard)
+const paidNext=row=>((row&&row.kindRules)||[]).map(r=>{const n=nextSweep(r);return n&&Object.assign(n,{rule:r});}).filter(Boolean).sort((a,b)=>a.start-b.start)[0]||null;
 // A paid side's hours from its own rules: days with the same windows grouped, Monday first ("Mon to Fri" · "8AM to 8PM",
 // "Saturday" · "8AM to 1PM"; Mendoza's "Mon to Sat" · "8:30AM to 1:30PM, 4:30PM to 9PM")
 const WEEKDAY_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WK3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 function paidHours(row){
-  const by=[1,2,3,4,5,6,0].map(d=>[d,((row&&row.kindRules)||[]).filter(r=>normDay(r.weekday)===d).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
+  // this season's rules only, where a city's paid hours change with the months (Barcelona's beach zone, lib/city.js row.months)
+  const mo=sfTodayParts().mo, rules=((row&&row.kindRules)||[]).filter(r=>!r.months||r.months.includes(mo));
+  const by=[1,2,3,4,5,6,0].map(d=>[d,rules.filter(r=>normDay(r.weekday)===d).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
   const out=[];
   for(const [d,w] of by){const g=out[out.length-1]; if(g&&g.w===w&&(g.to+1)%7===d)g.to=d; else out.push({from:d,to:d,w});}
   return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);
+}
+// A paid side's days from its own rules, the head when no paid window is coming: "Mon to Sat", "Mon to Fri", "Daily", "Saturday"
+// (owner, 2026-12-14: never another city's days; it said Buenos Aires's "Mon to Sat" for every city)
+function paidDays(row){
+  const days=[1,2,3,4,5,6,0].filter(d=>((row&&row.kindRules)||[]).some(r=>normDay(r.weekday)===d));
+  if(!days.length)return 'Posted sign';
+  if(days.length===7)return 'Daily';
+  const run=days.every((d,i)=>!i||d===(days[i-1]+1)%7);
+  return days.length===1?WEEKDAY_LONG[days[0]]:run?WK3[days[0]]+' to '+WK3[days[days.length-1]]:days.map(d=>WK3[d]).join(', ');
+}
+// The paid card (owner pick 2026-12-14, "Hours + price"): the rate an hour and the longest stay where the city's data has them
+// (lib/city.js row.paid, from segments.json `paid`: Barcelona's by environmental label, "€2.50 to €3.75"), the hours from the
+// side's own rules and the zone ("Àrea Blava (visitors)"); the rate of the paid window now or next. '' for a side whose
+// rules carry none (Austin, Buenos Aires): their card keeps its hours as facts, as before.
+function paidCard(row,pn){
+  const p=(pn&&pn.rule&&pn.rule.paid)||((row&&row.kindRules)||[]).map(r=>r.paid).find(Boolean);
+  if(!p)return '';
+  const rate=Array.isArray(p.rate)?p.rate[0]+' to '+p.rate[1]:p.rate||'';
+  const max=p.max>0?(p.max%60?p.max+' min':p.max/60+(p.max===60?' hour':' hours'))+' max':'';
+  const price=[rate&&rate+' an hour',max].filter(Boolean).join(' · ');
+  const hours=paidHours(row).map(([d,w])=>d+', '+w).join(' · ');
+  return `<div class="pcard">${price?`<div class="pprice">${price}</div>`:''}${hours?`<div class="phours">${hours}</div>`:''}${p.zone?`<div class="pzone">${p.zone}</div>`:''}</div>`;
 }
 // the other side's badge: its next paid window on a 24 h clock ("8 TO 20"; Mar del Plata's summer "8 TO 23")
 const h24=h=>Math.floor(h)+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'');
@@ -2223,7 +2253,7 @@ function openSheet(group, activeKey){
   const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
   if(_kind==='paid'){const pn=paidNext(active.rows[0]);
-    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}}
+    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
@@ -2325,16 +2355,18 @@ function openSheet(group, activeKey){
   }
   else if(_season)_facts.push([_season.fact,_season.short,_arp.cls]);  // no date left, a season the City extended: "TO Dec 17"
   const _cfg=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
+  // the paid card's lines when the side's rules carry a rate (paidCard), else city.json paidFacts when the hours change with the
+  // season (Mar del Plata), else the side's own rules
+  const _pcard=_kind==='paid'?paidCard(active.rows[0],paidNext(active.rows[0])):'';
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
-  // city.json paidFacts when the hours change with the season (Mar del Plata), else the side's own rules
-  else if(_kind==='paid'){_facts.push(...((_cfg&&_cfg.paidFacts)||paidHours(active.rows[0])).map(([l,v])=>[l,v,'']));}
+  else if(_kind==='paid'){if(!_pcard)_facts.push(...((_cfg&&_cfg.paidFacts)||paidHours(active.rows[0])).map(([l,v])=>[l,v,'']));}
   else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
   const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
   if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
   else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',KIND[_otherKind].fact,_otherKind==='free'?'green':'']);
-  const factsHtml=(_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'')
+  const factsHtml=_pcard+(_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'')
     +(_kind==='paid'&&_cfg&&_cfg.paidNote?`<div class="asched">${_cfg.paidNote}</div>`:'');   // city.json paidNote: when it's free, how to pay
   const calPref=(()=>{try{return localStorage.getItem('curbCalPref')||'';}catch(_){return '';}})();
   // Crowdsourced "Correct a Sign": opens the repo's existing wrong-data issue FORM with this block's
