@@ -14,8 +14,8 @@
    12.4514
   ],
   [
-   55.7291,
-   12.6344
+   55.7335,
+   12.6453
   ]
  ],
  "languages": [
@@ -25,15 +25,15 @@
  "neighborhoods": [
   {
    "name": "Amager Vest",
-   "bbox": "12.5689,55.6314,12.6134,55.6675"
+   "bbox": "12.5731,55.6353,12.6129,55.6674"
   },
   {
    "name": "Amager Øst",
-   "bbox": "12.5985,55.6405,12.6289,55.6768"
+   "bbox": "12.6010,55.6412,12.6372,55.6689"
   },
   {
    "name": "Bispebjerg",
-   "bbox": "12.5129,55.7024,12.5548,55.7266"
+   "bbox": "12.5149,55.6978,12.5584,55.7258"
   },
   {
    "name": "Brønshøj-Husum",
@@ -49,19 +49,19 @@
   },
   {
    "name": "Valby",
-   "bbox": "12.4796,55.6457,12.5266,55.6692"
+   "bbox": "12.4802,55.6461,12.5262,55.6728"
   },
   {
    "name": "Vanløse",
-   "bbox": "12.4666,55.6789,12.5111,55.6993"
+   "bbox": "12.4672,55.6793,12.5214,55.6991"
   },
   {
    "name": "Vesterbro-Kongens Enghave",
-   "bbox": "12.5306,55.6502,12.5651,55.6734"
+   "bbox": "12.5213,55.6466,12.5644,55.6730"
   },
   {
    "name": "Østerbro",
-   "bbox": "12.5572,55.6951,12.5905,55.7153"
+   "bbox": "12.5575,55.6957,12.5902,55.7290"
   }
  ],
  "holidays": {
@@ -88,6 +88,10 @@
  },
  "holidaysSource": "https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
  "holidayRule": "all",
+ "limit": {
+  "name": "Time limit",
+  "about": "free parking with a time limit"
+ },
  "fine": "DKK 510",
  "tow": "sometimes",
  "fineSource": "https://www.borger.dk/transport-trafik-rejser/biler-og-koerekort/biler/parkering",
@@ -122,6 +126,12 @@
    "fetched": "2026-12-15"
   },
   {
+   "name": "Zoner med tidsrestriktion: the time limited zones and their residents' licence zones (Københavns Kommune)",
+   "url": "https://www.opendata.dk/city-of-copenhagen/parkeringszoner-information",
+   "license": "CC BY 4.0 (Københavns Kommune)",
+   "fetched": "2026-12-15"
+  },
+  {
    "name": "Vejmidter: the Kommune's street centerlines (Københavns Kommune)",
    "url": "https://www.opendata.dk/city-of-copenhagen/vejmidter",
    "license": "CC BY 4.0 (Københavns Kommune)",
@@ -131,6 +141,18 @@
    "name": "Prices, paid hours and holidays: the City's parking pages (kk.dk)",
    "url": "https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
    "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "The 3 hour zones: their hours, the parking disc and the residents' licence (kk.dk)",
+   "url": "https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner/tidsbegraensede-parkeringszoner",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Setting the parking disc: to the next quarter hour (FDM)",
+   "url": "https://fdm.dk/alt-om-biler/love-regler/parkering/stil-din-p-skive-rigtigt",
+   "license": "Motoring association page",
    "fetched": "2026-12-15"
   },
   {
@@ -144,15 +166,16 @@
  "creditUrl": "https://www.opendata.dk/city-of-copenhagen/parkeringspladser",
  "paidNote": "Pay in a parking app, at the meter or on 33 66 18 18, even for a few minutes. The first hour of your first parking is free from Saturday 5 PM to Monday 8 AM and on public holidays",
  "paidAfterpass": "Not paying: a DKK 510 parking fine (parkeringsafgift).",
+ "discAfterpass": "In a 3 hour zone, on weekdays in its hours (8 AM to 7 PM or 10 PM, as its sign says), set the parking disc (P-skive) to the next quarter hour when you park: then it's free for up to 3 hours (1 hour, Monday to Saturday 8 AM to 5 PM, in Den Hvide Kødby). Weekends and public holidays have no limit. The zone's free residents' licence lifts the limit. No disc, or staying longer: a DKK 510 parking fine.",
  "words": {
   "what": "parking rules",
-  "tagline": "the paid zones, no parking hours and reserved bays of every street",
+  "tagline": "the paid zones, 3 hour zones, no parking hours and reserved bays of every street",
   "source": "the City of Copenhagen's open data",
-  "rule": "Copenhagen's four paid zones charge every hour of every day: by day DKK 45 an hour in red and green, DKK 26 in blue and DKK 17 in yellow, then DKK 18 in the evening and DKK 6 at night. A residents' licence parks free in its own zone.",
+  "rule": "Copenhagen's four paid zones charge every hour of every day: by day DKK 45 an hour in red and green, DKK 26 in blue and DKK 17 in yellow, then DKK 18 in the evening and DKK 6 at night. A residents' licence parks free in its own zone. Much of the rest is in 3 hour zones: free for up to 3 hours with a parking disc on weekdays.",
   "afterpass": "No parking or stopping in the sign's hours, or a bay kept for others: a DKK 510 parking fine, DKK 1,020 in a disabled bay.",
-  "dataNotes": "The stretches come from the City of Copenhagen's parking data, each a line on its side of the street; each was put on its block, and a side shows the rule of most of its kerb, hour by hour. Prices are the paid zones'. The 3 hour zones (free with a parking disc on weekdays) aren't drawn yet. A street the map leaves blank is missing from the data, not free.",
-  "alerts": "Alerts and calendar reminders run on Copenhagen time. They come before a side's no parking hours start. Paid and free sides have none.",
-  "holidays": "The paid zones charge on public holidays too, but the first hour of your first parking is free on them. A sign's weekday and Saturday hours don't apply on a holiday; its red hours do. CURB's colors and alerts already know."
+  "dataNotes": "The stretches come from the City of Copenhagen's parking data, each a line on its side of the street; each was put on its block, and a side shows the rule of most of its kerb, hour by hour. Prices are the paid zones'; the 3 hour zones show their longest stay. A time limit posted outside those zones isn't drawn yet. A street the map leaves blank is missing from the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Copenhagen time. They come before a side's no parking hours start. Paid, free and time limited sides have none; the parking timer can ping you before your time is up.",
+  "holidays": "The paid zones charge on public holidays too, but the first hour of your first parking is free on them. A sign's weekday and Saturday hours don't apply on a holiday; its red hours do. The 3 hour zones have no limit on holidays. CURB's colors and alerts already know."
  },
  "og": {
   "h1": "Ved hvor du<br>må parkere<br>i København",
@@ -167,14 +190,15 @@
  },
  "words_da": {
   "name": "København",
-  "rule": "Københavns fire betalingszoner koster penge hele døgnet, alle ugens dage: om dagen 45 kr. i timen i rød og grøn zone, 26 kr. i blå og 17 kr. i gul, om aftenen 18 kr. og om natten 6 kr. Med beboerlicens parkerer du gratis i din egen zone.",
+  "rule": "Københavns fire betalingszoner koster penge hele døgnet, alle ugens dage: om dagen 45 kr. i timen i rød og grøn zone, 26 kr. i blå og 17 kr. i gul, om aftenen 18 kr. og om natten 6 kr. Med beboerlicens parkerer du gratis i din egen zone. Meget af resten er 3-timerszoner: gratis i op til 3 timer med P-skive på hverdage.",
   "afterpass": "Parkerings- eller standsningsforbud i skiltets tidsrum, eller en plads forbeholdt andre: en parkeringsafgift på 510 kr., 1.020 kr. på en handicapplads.",
   "credit": "Indeholder data fra data.kk.dk (CC BY 4.0).",
-  "dataNotes": "Strækningerne kommer fra Københavns Kommunes parkeringsdata, hver en linje på sin side af gaden; hver er lagt på sin vejstrækning, og en side viser reglen for det meste af kantstenen, time for time. Priserne er betalingszonernes. Zonerne med 3 timers parkering (gratis med P-skive på hverdage) er ikke tegnet endnu. En gade, kortet lader stå tom, mangler i data og er ikke gratis.",
-  "alerts": "Påmindelser og kalenderpåmindelser følger dansk tid. De kommer, før en sides parkeringsforbud begynder. Betalingssider og gratis sider får ingen.",
+  "dataNotes": "Strækningerne kommer fra Københavns Kommunes parkeringsdata, hver en linje på sin side af gaden; hver er lagt på sin vejstrækning, og en side viser reglen for det meste af kantstenen, time for time. Priserne er betalingszonernes; 3-timerszonerne viser deres længste parkeringstid. En tidsbegrænsning skiltet uden for de zoner er ikke tegnet endnu. En gade, kortet lader stå tom, mangler i data og er ikke gratis.",
+  "alerts": "Påmindelser og kalenderpåmindelser følger dansk tid. De kommer, før en sides parkeringsforbud begynder. Betalingssider, gratis sider og sider med tidsbegrænsning får ingen; parkeringsuret kan give dig besked, før din tid er gået.",
   "paidNote": "Betal i en parkeringsapp, i automaten eller på 33 66 18 18, også for få minutter. Første time af din første parkering er gratis fra lørdag kl. 17 til mandag kl. 8 og på helligdage",
   "paidAfterpass": "Ingen betaling: en parkeringsafgift på 510 kr.",
-  "holidays": "Betalingszonerne koster også penge på helligdage, men første time af din første parkering er gratis. Skiltets tider for hverdage og lørdage gælder ikke på en helligdag; de røde tider gør. CURBs farver og påmindelser ved det allerede.",
+  "discAfterpass": "I en 3-timerszone skal du på hverdage i zonens tider (kl. 8–19 eller 8–22, som skiltet viser) stille P-skiven frem til nærmeste kvarter, når du parkerer: så er det gratis i op til 3 timer (1 time, mandag–lørdag kl. 8–17, i Den Hvide Kødby). Weekender og helligdage er uden tidsbegrænsning. Zonens gratis beboerlicens fritager for tidsbegrænsningen. Uden P-skive, eller over tiden: en parkeringsafgift på 510 kr.",
+  "holidays": "Betalingszonerne koster også penge på helligdage, men første time af din første parkering er gratis. Skiltets tider for hverdage og lørdage gælder ikke på en helligdag; de røde tider gør. 3-timerszonerne er uden tidsbegrænsning på helligdage. CURBs farver og påmindelser ved det allerede.",
   "fineNote": "En parkeringsafgift er på 510 kr., 1.020 kr. på en handicapplads eller foran en indkørsel, 2.040 kr. for et køretøj over 3.500 kg (2026). Politiet, og kommunen efter tre afgifter for samme overtrædelse, kan lade en bil fjerne",
   "agency": "Københavns Kommune, Parkering",
   "source": "Københavns Kommunes åbne data",
@@ -183,11 +207,15 @@
    "Betalingszoner: the paid zones and their prices (Københavns Kommune)": "Betalingszoner: zonerne og deres priser (Københavns Kommune)",
    "Beboerzoner: the residents' licence zones (Københavns Kommune)": "Beboerzoner: zonerne for beboerlicens (Københavns Kommune)",
    "Prikgader: streets where a residents' licence doesn't park on weekdays 10 to 17 (Københavns Kommune)": "Prikgader: gader, hvor en beboerlicens ikke gælder på hverdage kl. 10–17 (Københavns Kommune)",
+   "Zoner med tidsrestriktion: the time limited zones and their residents' licence zones (Københavns Kommune)": "Zoner med tidsrestriktion: zonerne og deres beboerlicens (Københavns Kommune)",
    "Vejmidter: the Kommune's street centerlines (Københavns Kommune)": "Vejmidter: kommunens vejmidter (Københavns Kommune)",
    "Prices, paid hours and holidays: the City's parking pages (kk.dk)": "Priser, betalingstider og helligdage: kommunens sider om parkering (kk.dk)",
+   "The 3 hour zones: their hours, the parking disc and the residents' licence (kk.dk)": "Tidsbegrænsede parkeringszoner: tiderne, P-skiven og beboerlicensen (kk.dk)",
+   "Setting the parking disc: to the next quarter hour (FDM)": "Stil din P-skive rigtigt: frem til nærmeste kvarter (FDM)",
    "Parking fines: borger.dk": "Parkeringsafgifter: borger.dk",
    "Official page": "Officiel side",
-   "City page": "Kommunens side"
+   "City page": "Kommunens side",
+   "Motoring association page": "FDM's side"
   },
   "zones": {
    "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Amager Nord (AN), except weekdays 10 AM to 5 PM": "Blå zone: 26 kr. kl. 8–18, 18 kr. til 23, 6 kr. om natten · gratis med beboerlicens til Amager Nord (AN), dog ikke hverdage kl. 10–17",
@@ -211,7 +239,25 @@
    "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Valby (VA)": "Gul zone: 17 kr. kl. 8–18, 18 kr. til 23, 6 kr. om natten · gratis med beboerlicens til Valby (VA)",
    "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Nørrebro (YN)": "Gul zone: 17 kr. kl. 8–18, 18 kr. til 23, 6 kr. om natten · gratis med beboerlicens til Ydre Nørrebro (YN)",
    "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Østerbro (YØ)": "Gul zone: 17 kr. kl. 8–18, 18 kr. til 23, 6 kr. om natten · gratis med beboerlicens til Ydre Østerbro (YØ)",
-   "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night": "Gul zone: 17 kr. kl. 8–18, 18 kr. til 23, 6 kr. om natten"
+   "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night": "Gul zone: 17 kr. kl. 8–18, 18 kr. til 23, 6 kr. om natten",
+   "Zone Amager Strand (AS): no time limit with the zone's residents' licence": "Zone Amager Strand (AS): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Bispebjerg (BB): no time limit with the zone's residents' licence": "Zone Bispebjerg (BB): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Den Hvide Kødby (HK): no time limit with the zone's residents' licence": "Zone Den Hvide Kødby (HK): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Grøndal (GD): no time limit with the zone's residents' licence": "Zone Grøndal (GD): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Grønjord (GJ): no time limit with the zone's residents' licence": "Zone Grønjord (GJ): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Havnestad (HA): no time limit with the zone's residents' licence": "Zone Havnestad (HA): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Hellerup Station (HS): no time limit with the zone's residents' licence": "Zone Hellerup Station (HS): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Kongens Enghave (KE): no time limit with the zone's residents' licence": "Zone Kongens Enghave (KE): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Lergravsparken (LP): no time limit with the zone's residents' licence": "Zone Lergravsparken (LP): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Nordvest (NV): no time limit with the zone's residents' licence": "Zone Nordvest (NV): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Ryparken (RP): no time limit with the zone's residents' licence": "Zone Ryparken (RP): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Strandvejen (SJ): no time limit with the zone's residents' licence": "Zone Strandvejen (SJ): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Sundbyvester (SV): no time limit with the zone's residents' licence": "Zone Sundbyvester (SV): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Sundbyøster (SØ): no time limit with the zone's residents' licence": "Zone Sundbyøster (SØ): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Valby Syd (VS): no time limit with the zone's residents' licence": "Zone Valby Syd (VS): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Vanløse Station (VL): no time limit with the zone's residents' licence": "Zone Vanløse Station (VL): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Vigerslev Alle (VI): no time limit with the zone's residents' licence": "Zone Vigerslev Alle (VI): ingen tidsbegrænsning med zonens beboerlicens",
+   "Zone Ålholm (ÅH): no time limit with the zone's residents' licence": "Zone Ålholm (ÅH): ingen tidsbegrænsning med zonens beboerlicens"
   }
  }
 }

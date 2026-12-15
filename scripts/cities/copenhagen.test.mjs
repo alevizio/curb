@@ -4,7 +4,7 @@
 // junctions (the label lines stop 10 m short of the street they meet), and the built data.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { parseRestriction, stretchWeek, mixedShare, MIXED, zonePrices, rulesOf, krEntry, zoneWords, streetSegments, holidaysDK, cityJson, FINE } from './copenhagen.mjs';
+import { parseRestriction, stretchWeek, mixedShare, MIXED, zonePrices, rulesOf, krEntry, zoneWords, timedZone, timedZoneWords, ZONE_MAX, streetSegments, holidaysDK, cityJson, FINE } from './copenhagen.mjs';
 import { ST, FLAG, SLOTS, frame, blocksOf } from './dutch-curbs.mjs';
 import { wholeBlocks } from './public.mjs';
 
@@ -64,9 +64,27 @@ describe('a stretch for a car without a residents\' licence', () => {
     expect(w.slots[at(3, 12)]).toBe(ST.LIMITED);
     expect(w.slots[at(3, 22)]).toBe(ST.FREE);
     expect(w.slots[at(6, 12)]).toBe(ST.FREE);
+    // its longest stay, three hours where its text gives only the hours
+    expect([w.lim[at(3, 12)], w.lim[at(3, 22)], ZONE_MAX]).toEqual([180, 0, 180]);
     expect(stretchWeek({ p_ordning: null }, { zones }).slots.every((s) => s === ST.FREE)).toBe(true);
     // no scheme inside a paid zone is left to the sign
     expect(stretchWeek({ p_ordning: null }, { zones, inPaid: true }).use).toBe('other');
+  });
+  it('takes the shorter limit where two meet in a 3 hour zone ("1 time 9-18, 3 timer 8-22"), and none outside the zones', () => {
+    const w = stretchWeek({ p_ordning: '3 timers restriktion', restriktionstype: 'Tidsbegrænsning', restriktionstekst: '1 time 9-18, 3 timer 8-22' }, { zones });
+    expect([w.lim[at(1, 8)], w.lim[at(1, 12)], w.lim[at(1, 19)]]).toEqual([180, 60, 180]);
+    const kodby = stretchWeek({ p_ordning: '3 timers restriktion', restriktionstype: 'Tidsbegrænsning', restriktionstekst: '1 time 8-17 (8-17)' }, { zones });
+    expect([kodby.lim[at(6, 12)], kodby.slots[at(6, 12)]]).toEqual([60, ST.LIMITED]);
+    // a time limit posted outside the zones: limited, with no stay the data gives (its side stays out)
+    const free = stretchWeek({ p_ordning: null, restriktionstype: 'Tidsbegrænsning', restriktionstekst: '2 timer 9-18' }, { zones });
+    expect([free.slots[at(1, 12)], free.lim]).toEqual([ST.LIMITED, undefined]);
+  });
+  it('names a time limited side\'s zone and its residents\' licence, from the Kommune\'s zone outlines', () => {
+    expect(timedZone({ kategori: 'Zone med tidsrestriktion', navn: 'VS', beskrivelse: 'Zone med 3-timers restriktion Valby Syd' })).toEqual({ code: 'VS', name: 'Valby Syd' });
+    expect(timedZone({ kategori: 'Zone med tidsrestriktion', navn: 'HK', beskrivelse: 'Zone med 1-times restriktion Den Hvide Kødby' })).toEqual({ code: 'HK', name: 'Den Hvide Kødby' });
+    expect(timedZone({ kategori: 'Tidligere Zone med tidsrestriktion', navn: 'LP', beskrivelse: 'Zone med 3-timers restriktion Lergravsparken' })).toBe(null);
+    expect(timedZoneWords({ code: 'VS', name: 'Valby Syd' })).toEqual(['Zone Valby Syd (VS): no time limit with the zone\'s residents\' licence',
+      'Zone Valby Syd (VS): ingen tidsbegrænsning med zonens beboerlicens']);
   });
   it('leaves out a ban in a 3 hour zone written with the zone\'s own hours: Hessensgade\'s sign reads 6-18 (6-12)', () => {
     expect(stretchWeek({ p_ordning: '3 timers restriktion', restriktionstype: 'Standsningsforbud', restriktionstekst: '8-22' }, { zones }).use).toBe('other');
@@ -174,11 +192,23 @@ describe('Copenhagen\'s built data', () => {
     let paid = 0;
     for (const b of seg.b) for (const [, , rules] of b.d) for (const r of rules) if (r[5] & FLAG.PAID) { paid++; expect(seg.paid[r[7]], `${b.c} ${b.s}`).toBeTruthy(); }
     expect(paid).toBeGreaterThan(1000);
-    for (const e of Object.values(seg.paid)) expect(city.words_da.zones[e.zone], e.zone).toBeTruthy();
+    for (const e of Object.values(seg.paid)) if (e.zone) expect(city.words_da.zones[e.zone], e.zone).toBeTruthy();
     expect(seg.dates.holidays).toEqual(Object.keys(city.holidays));
   });
   // a block id ending in ".N" is a piece the readable pages join to the block before it (public.mjs wholeBlocks, Lisbon's cut
   // blocks): every Copenhagen block is a block of its own, so the readable pages keep them all
+  it.skipIf(!built)('draws the 3 hour zones as time limited sides, each rule naming its stay and the parking disc', () => {
+    const seg = JSON.parse(fs.readFileSync(new URL('segments.json', dir), 'utf8')), city = JSON.parse(fs.readFileSync(new URL('city.json', dir), 'utf8'));
+    let sides = 0;
+    for (const b of seg.b) for (const [, , r] of b.d) if (r.length && r.every((x) => x[5] & 512)) {
+      sides++;
+      for (const x of r) { expect(seg.paid[x[7]], `${b.c} ${b.s}`).toMatchObject({ disc: true }); expect([15, 30, 60, 120, 180]).toContain(seg.paid[x[7]].max); }
+      expect(r.every((x) => x[0] >= 1 && x[0] <= 6 && !(x[5] & 1)), `${b.c}: weekdays (Saturdays at Kødbyen), no holidays`).toBe(true);
+    }
+    expect(sides).toBeGreaterThan(2000);
+    expect(city.limit).toEqual({ name: 'Time limit', about: 'free parking with a time limit' });
+    expect(city.discAfterpass && city.words_da.discAfterpass).toBeTruthy();
+  });
   it.skipIf(!built)('names every block so the readable pages keep it apart', () => {
     const seg = JSON.parse(fs.readFileSync(new URL('segments.json', dir), 'utf8'));
     expect(seg.b.filter((b) => !/^k\d+-\d+-\d+$/.test(b.c)).map((b) => b.c)).toEqual([]);

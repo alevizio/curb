@@ -23,15 +23,17 @@
 // A side takes the rule of most of its stretches' kerb, quarter hour by quarter hour, for a car without a residents' licence
 // (scripts/cities/dutch-curbs.mjs): paid in its zone (flag 128 | 1, the paid card's price a span from the night's rate to the
 // day's), no parking at set hours (32: a no parking or no stopping sign, a bay reserved for commercial vehicles), never (a bay for
-// disabled drivers, car sharing, electric cars, taxis: 1 | 32 at every hour), or free (no scheme, no restriction). A 3 hour zone
-// (free with a parking disc on weekdays, residents exempt) is a time limit, which CURB doesn't draw yet: those sides are left out,
-// as Amsterdam's and Brussels's disc zones are. A text the parser can't read is left out too, never guessed (report.json).
+// disabled drivers, car sharing, electric cars, taxis: 1 | 32 at every hour), free (no scheme, no restriction), or time limited:
+// a 3 hour zone (the scheme "3 timers restriktion": free with a parking disc on weekdays 8 to 19 or 22, residents' licence exempt;
+// Den Hvide Kødby's 1 hour zone in it too), flag 512 in its hours, the card's entry naming its longest stay, the disc and the zone
+// (5. below). A posted time limit outside the zones stays out, as before. A text the parser can't read is left out too, never
+// guessed (report.json).
 //
 // Run: node scripts/cities/copenhagen.mjs [--refresh]   (inputs cached in private/cache/copenhagen/)
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ST, FLAG, SLOTS, windowSlots, weekRules, frame, inPolygon, bboxOf, covered, cover, MIN_COVER, blocksOf, placeBays, sideWeek,
-  pricedRules, priceTable, sideLabel, easter, shiftDay, fetchText, r6, r1, tally, normName } from './dutch-curbs.mjs';
+  limitRules, limitAt, pricedRules, priceTable, sideLabel, easter, shiftDay, fetchText, r6, r1, tally, normName } from './dutch-curbs.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = ROOT + 'data/copenhagen/';
@@ -46,6 +48,7 @@ export const SOURCES = {
   paid: { name: 'Betalingszoner: the paid zones and their prices (Københavns Kommune)', url: WFS + 'betalingszone', file: 'betalingszone.json', page: 'https://www.opendata.dk/city-of-copenhagen/parkeringszoner-information' },
   licence: { name: 'Beboerzoner: the residents\' licence zones (Københavns Kommune)', url: WFS + 'beboerzone', file: 'beboerzone.json', page: 'https://www.opendata.dk/city-of-copenhagen/parkeringszoner-information' },
   prik: { name: 'Prikgader: streets where a residents\' licence doesn\'t park on weekdays 10 to 17 (Københavns Kommune)', url: WFS + 'beboerlicens_gader', file: 'beboerlicens_gader.json', page: 'https://www.opendata.dk/city-of-copenhagen/parkeringszoner-information' },
+  timed: { name: 'Zoner med tidsrestriktion: the time limited zones and their residents\' licence zones (Københavns Kommune)', url: WFS + 'p_zoner_kbh', file: 'p_zoner_kbh.json', page: 'https://www.opendata.dk/city-of-copenhagen/parkeringszoner-information' },
   streets: { name: 'Vejmidter: the Kommune\'s street centerlines (Københavns Kommune)', url: WFS + 'vejmidte_geodk_labels', file: 'vejmidter.json', page: 'https://www.opendata.dk/city-of-copenhagen/vejmidter' },
 };
 export const PAGES = {
@@ -55,6 +58,7 @@ export const PAGES = {
   fine: 'https://www.borger.dk/transport-trafik-rejser/biler-og-koerekort/biler/parkering',
   terms: 'https://admin.opendata.dk/dataset/314992c9-0b2d-4aa1-88d7-fdeb8664bfba/resource/c9b3b4f7-57e1-419c-9285-ad966e12eb20/download/vilkar-parkeringspladser.pdf',
   signs: 'https://fdm.dk/alt-om-biler/love-regler/parkering/saadan-laeser-du-et-p-skilt-andre-faerdselstavler',
+  disc: 'https://fdm.dk/alt-om-biler/love-regler/parkering/stil-din-p-skive-rigtigt',
   removal: 'https://www.retsinformation.dk/eli/lta/2020/2142',
 };
 
@@ -197,11 +201,16 @@ const NO_MAX = new Int16Array(SLOTS);
 /** A 3 hour zone's own hours. A ban in one written with them is the zone's hours typed into the ban (3 stretches): Hessensgade's
  *  sign reads "6-18 (6-12)" where the data says "Standsningsforbud 8-22" (the Street View check), so those are left out. */
 const ZONE_HOURS = '8-22';
+/** A 3 hour zone's longest stay where its stretch's text gives only the hours ("8-22", 6,000 of them): three hours, kk.dk's "Op til
+ *  tre-timers parkering på hverdage". */
+export const ZONE_MAX = 180;
 
 /**
- * A stretch's week for a car without a licence: { slots (Uint8Array of ST), use, why, zone?, price?, max?, red: [{ from, to }]
+ * A stretch's week for a car without a licence: { slots (Uint8Array of ST), use, why, zone?, price?, max?, lim?, red: [{ from, to }]
  * (no parking hours that also hold on holidays) }. `zones` maps a zone's name to its prices by the quarter hour; `inPaid` says
- * whether the stretch lies inside a paid zone (a stretch with no scheme inside one is left to the sign, not read as free).
+ * whether the stretch lies inside a paid zone (a stretch with no scheme inside one is left to the sign, not read as free). `lim`:
+ * a 3 hour zone's longest stay in minutes, by the quarter hour, where it is time limited (the shorter where two limits meet: "1 time
+ * 9-18, 3 timer 8-22"); a time limit outside the zones gets none, so its side stays out.
  */
 export function stretchWeek(p, { zones, inPaid = false } = {}) {
   const scheme = p.p_ordning || '', use0 = scheme ? SCHEME[scheme] : 'free';
@@ -222,7 +231,7 @@ export function stretchWeek(p, { zones, inPaid = false } = {}) {
   const r = parseRestriction(type, text);
   if (!r.ok) return { slots: slots.fill(ST.OTHER), use: 'other', why: `restriction not read: ${r.why}`, text };
   if (r.otherwisePaid && use0 !== 'paid') return { slots: slots.fill(ST.OTHER), use: 'other', why: 'paid otherwise, outside a paid zone', text };
-  const red = [];
+  const red = [], lim = use0 === 'time' ? new Int16Array(SLOTS) : undefined;
   // a 3 hour zone's limit holds outside the hours of a ban its stretch's sign adds (the stretch's text names only the ban)
   const clauses = use0 === 'time' && !r.clauses.some((c) => c.kind === 'limit') ? [...parseRestriction('Tidsbegrænsning', ZONE_HOURS).clauses, ...r.clauses] : r.clauses;
   // time limits first, then the bans over them: a ban is stricter at the hours it holds
@@ -230,12 +239,15 @@ export function stretchWeek(p, { zones, inPaid = false } = {}) {
     for (const w of c.windows) for (const i of windowSlots(w)) {
       if (c.kind === 'limit') {
         if (slots[i] === ST.PAID) { if (max === NO_MAX) max = new Int16Array(SLOTS); max[i] = max[i] ? Math.min(max[i], c.mins) : c.mins; }
-        else if (slots[i] === ST.FREE) slots[i] = ST.LIMITED;
+        else if (slots[i] === ST.FREE || slots[i] === ST.LIMITED) {
+          slots[i] = ST.LIMITED;
+          if (lim) { const m = c.mins || ZONE_MAX; lim[i] = lim[i] ? Math.min(lim[i], m) : m; }
+        }
       } else slots[i] = ST.NO;
     }
     if (c.kind !== 'limit') red.push(...c.holiday);
   }
-  return { ...out, slots, max, red, text };
+  return { ...out, slots, max, ...(lim ? { lim } : {}), red, text };
 }
 
 // ---------- the side's rules ---------------------------------------------------------------------------------------------
@@ -294,6 +306,14 @@ export function zoneWords(zone, rates, licence, prik) {
   }
   return [en.join(' · '), da.join(' · ')];
 }
+// A time limited side's zone line, in English and in Danish: its zone (the Kommune's "Zone med 3-timers restriktion Valby Syd",
+// code VS) and the residents' licence that lifts the limit there (kk.dk: "en gratis beboerlicens, som fritager dem fra
+// tidsbegrænsningen i licenszonen"). → [english, danish]
+export const timedZoneWords = ({ code, name }) => [`Zone ${name} (${code}): no time limit with the zone's residents' licence`,
+  `Zone ${name} (${code}): ingen tidsbegrænsning med zonens beboerlicens`];
+// a time limited zone's outline (p_zoner_kbh, kategori "Zone med tidsrestriktion"; a former one, "Tidligere …", left out) → its code
+// and name ("Zone med 3-timers restriktion Valby Syd" → "Valby Syd")
+export const timedZone = (p) => (p.kategori === 'Zone med tidsrestriktion' ? { code: p.navn, name: String(p.beskrivelse || '').replace(/^Zone med \d+-time(?:rs|s)? restriktion /, '').trim() } : null);
 
 // ---------- streets: the Kommune's centerlines, cut at every junction ------------------------------------------------------
 
@@ -453,6 +473,8 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [], rates 
     // Denmark's public holidays as kk.dk lists them for parking (no Store bededag since 2024; Grundlovsdag and 24 December are
     // ordinary days): a sign's weekday and Saturday hours stop on them, its red hours hold, and the paid zones charge
     holidays, holidaysSource: PAGES.prices, holidayRule: 'all',
+    // the time limited kind (rule flag 512: city-page.mjs words it from here): its name, the readable pages' words for it
+    limit: { name: 'Time limit', about: 'free parking with a time limit' },
     fine: FINE, tow: 'sometimes', fineSource: PAGES.fine,
     fineNote: 'A parking fine (parkeringsafgift) is DKK 510, DKK 1,020 in a disabled bay or in front of a driveway, DKK 2,040 for a vehicle over 3,500 kg (2026). The police, and the City after three fines for the same offence, can have a car removed',
     agency: 'Københavns Kommune, Parkering', scheduleUrl: PAGES.prices,
@@ -463,22 +485,27 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [], rates 
       { name: SOURCES.paid.name, url: SOURCES.paid.page, license: LICENSE, fetched: fetched.paid },
       { name: SOURCES.licence.name, url: SOURCES.licence.page, license: LICENSE, fetched: fetched.licence },
       { name: SOURCES.prik.name, url: SOURCES.prik.page, license: LICENSE, fetched: fetched.prik },
+      { name: SOURCES.timed.name, url: SOURCES.timed.page, license: LICENSE, fetched: fetched.timed },
       { name: SOURCES.streets.name, url: SOURCES.streets.page, license: LICENSE, fetched: fetched.streets },
       { name: 'Prices, paid hours and holidays: the City\'s parking pages (kk.dk)', url: PAGES.prices, license: 'City page', fetched: read },
+      { name: 'The 3 hour zones: their hours, the parking disc and the residents\' licence (kk.dk)', url: PAGES.timed, license: 'City page', fetched: read },
+      { name: 'Setting the parking disc: to the next quarter hour (FDM)', url: PAGES.disc, license: 'Motoring association page', fetched: read },
       { name: 'Parking fines: borger.dk', url: PAGES.fine, license: 'Official page', fetched: read },
     ],
     credit: 'Contains data from data.kk.dk (CC BY 4.0).',
     creditUrl: SOURCES.stretches.page,
     paidNote: 'Pay in a parking app, at the meter or on 33 66 18 18, even for a few minutes. The first hour of your first parking is free from Saturday 5 PM to Monday 8 AM and on public holidays',
     paidAfterpass: 'Not paying: a DKK 510 parking fine (parkeringsafgift).',
+    // a time limited side's own line (city-page.mjs: under its facts)
+    discAfterpass: 'In a 3 hour zone, on weekdays in its hours (8 AM to 7 PM or 10 PM, as its sign says), set the parking disc (P-skive) to the next quarter hour when you park: then it\'s free for up to 3 hours (1 hour, Monday to Saturday 8 AM to 5 PM, in Den Hvide Kødby). Weekends and public holidays have no limit. The zone\'s free residents\' licence lifts the limit. No disc, or staying longer: a DKK 510 parking fine.',
     words: {
-      what: 'parking rules', tagline: 'the paid zones, no parking hours and reserved bays of every street',
+      what: 'parking rules', tagline: 'the paid zones, 3 hour zones, no parking hours and reserved bays of every street',
       source: 'the City of Copenhagen\'s open data',
-      rule: `Copenhagen's four paid zones charge every hour of every day: by day DKK ${R['Rød'].day} an hour in red and green, DKK ${R['Blå'].day} in blue and DKK ${R.Gul.day} in yellow, then DKK ${R['Rød'].evening} in the evening and DKK ${R['Rød'].night} at night. A residents' licence parks free in its own zone.`,
+      rule: `Copenhagen's four paid zones charge every hour of every day: by day DKK ${R['Rød'].day} an hour in red and green, DKK ${R['Blå'].day} in blue and DKK ${R.Gul.day} in yellow, then DKK ${R['Rød'].evening} in the evening and DKK ${R['Rød'].night} at night. A residents' licence parks free in its own zone. Much of the rest is in 3 hour zones: free for up to 3 hours with a parking disc on weekdays.`,
       afterpass: 'No parking or stopping in the sign\'s hours, or a bay kept for others: a DKK 510 parking fine, DKK 1,020 in a disabled bay.',
-      dataNotes: 'The stretches come from the City of Copenhagen\'s parking data, each a line on its side of the street; each was put on its block, and a side shows the rule of most of its kerb, hour by hour. Prices are the paid zones\'. The 3 hour zones (free with a parking disc on weekdays) aren\'t drawn yet. A street the map leaves blank is missing from the data, not free.',
-      alerts: 'Alerts and calendar reminders run on Copenhagen time. They come before a side\'s no parking hours start. Paid and free sides have none.',
-      holidays: 'The paid zones charge on public holidays too, but the first hour of your first parking is free on them. A sign\'s weekday and Saturday hours don\'t apply on a holiday; its red hours do. CURB\'s colors and alerts already know.',
+      dataNotes: 'The stretches come from the City of Copenhagen\'s parking data, each a line on its side of the street; each was put on its block, and a side shows the rule of most of its kerb, hour by hour. Prices are the paid zones\'; the 3 hour zones show their longest stay. A time limit posted outside those zones isn\'t drawn yet. A street the map leaves blank is missing from the data, not free.',
+      alerts: 'Alerts and calendar reminders run on Copenhagen time. They come before a side\'s no parking hours start. Paid, free and time limited sides have none; the parking timer can ping you before your time is up.',
+      holidays: 'The paid zones charge on public holidays too, but the first hour of your first parking is free on them. A sign\'s weekday and Saturday hours don\'t apply on a holiday; its red hours do. The 3 hour zones have no limit on holidays. CURB\'s colors and alerts already know.',
     },
     // the share card (scripts/cities/og-city.mjs) in Danish: a paid zone, every hour of every day
     og: { h1: 'Ved hvor du<br>må parkere<br>i København', h1Size: 62, sub: 'Betalingszoner, parkeringsforbud og reserverede pladser, for hver side af gaden, med påmindelser.',
@@ -486,14 +513,15 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [], rates 
       plate: 'Betaling <em>hele døgnet</em>' },
     words_da: {
       name: 'København',
-      rule: `Københavns fire betalingszoner koster penge hele døgnet, alle ugens dage: om dagen ${R['Rød'].day} kr. i timen i rød og grøn zone, ${R['Blå'].day} kr. i blå og ${R.Gul.day} kr. i gul, om aftenen ${R['Rød'].evening} kr. og om natten ${R['Rød'].night} kr. Med beboerlicens parkerer du gratis i din egen zone.`,
+      rule: `Københavns fire betalingszoner koster penge hele døgnet, alle ugens dage: om dagen ${R['Rød'].day} kr. i timen i rød og grøn zone, ${R['Blå'].day} kr. i blå og ${R.Gul.day} kr. i gul, om aftenen ${R['Rød'].evening} kr. og om natten ${R['Rød'].night} kr. Med beboerlicens parkerer du gratis i din egen zone. Meget af resten er 3-timerszoner: gratis i op til 3 timer med P-skive på hverdage.`,
       afterpass: 'Parkerings- eller standsningsforbud i skiltets tidsrum, eller en plads forbeholdt andre: en parkeringsafgift på 510 kr., 1.020 kr. på en handicapplads.',
       credit: 'Indeholder data fra data.kk.dk (CC BY 4.0).',
-      dataNotes: 'Strækningerne kommer fra Københavns Kommunes parkeringsdata, hver en linje på sin side af gaden; hver er lagt på sin vejstrækning, og en side viser reglen for det meste af kantstenen, time for time. Priserne er betalingszonernes. Zonerne med 3 timers parkering (gratis med P-skive på hverdage) er ikke tegnet endnu. En gade, kortet lader stå tom, mangler i data og er ikke gratis.',
-      alerts: 'Påmindelser og kalenderpåmindelser følger dansk tid. De kommer, før en sides parkeringsforbud begynder. Betalingssider og gratis sider får ingen.',
+      dataNotes: 'Strækningerne kommer fra Københavns Kommunes parkeringsdata, hver en linje på sin side af gaden; hver er lagt på sin vejstrækning, og en side viser reglen for det meste af kantstenen, time for time. Priserne er betalingszonernes; 3-timerszonerne viser deres længste parkeringstid. En tidsbegrænsning skiltet uden for de zoner er ikke tegnet endnu. En gade, kortet lader stå tom, mangler i data og er ikke gratis.',
+      alerts: 'Påmindelser og kalenderpåmindelser følger dansk tid. De kommer, før en sides parkeringsforbud begynder. Betalingssider, gratis sider og sider med tidsbegrænsning får ingen; parkeringsuret kan give dig besked, før din tid er gået.',
       paidNote: 'Betal i en parkeringsapp, i automaten eller på 33 66 18 18, også for få minutter. Første time af din første parkering er gratis fra lørdag kl. 17 til mandag kl. 8 og på helligdage',
       paidAfterpass: 'Ingen betaling: en parkeringsafgift på 510 kr.',
-      holidays: 'Betalingszonerne koster også penge på helligdage, men første time af din første parkering er gratis. Skiltets tider for hverdage og lørdage gælder ikke på en helligdag; de røde tider gør. CURBs farver og påmindelser ved det allerede.',
+      discAfterpass: 'I en 3-timerszone skal du på hverdage i zonens tider (kl. 8–19 eller 8–22, som skiltet viser) stille P-skiven frem til nærmeste kvarter, når du parkerer: så er det gratis i op til 3 timer (1 time, mandag–lørdag kl. 8–17, i Den Hvide Kødby). Weekender og helligdage er uden tidsbegrænsning. Zonens gratis beboerlicens fritager for tidsbegrænsningen. Uden P-skive, eller over tiden: en parkeringsafgift på 510 kr.',
+      holidays: 'Betalingszonerne koster også penge på helligdage, men første time af din første parkering er gratis. Skiltets tider for hverdage og lørdage gælder ikke på en helligdag; de røde tider gør. 3-timerszonerne er uden tidsbegrænsning på helligdage. CURBs farver og påmindelser ved det allerede.',
       fineNote: 'En parkeringsafgift er på 510 kr., 1.020 kr. på en handicapplads eller foran en indkørsel, 2.040 kr. for et køretøj over 3.500 kg (2026). Politiet, og kommunen efter tre afgifter for samme overtrædelse, kan lade en bil fjerne',
       agency: 'Københavns Kommune, Parkering',
       source: 'Københavns Kommunes åbne data',
@@ -503,10 +531,13 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [], rates 
         [SOURCES.paid.name]: 'Betalingszoner: zonerne og deres priser (Københavns Kommune)',
         [SOURCES.licence.name]: 'Beboerzoner: zonerne for beboerlicens (Københavns Kommune)',
         [SOURCES.prik.name]: 'Prikgader: gader, hvor en beboerlicens ikke gælder på hverdage kl. 10–17 (Københavns Kommune)',
+        [SOURCES.timed.name]: 'Zoner med tidsrestriktion: zonerne og deres beboerlicens (Københavns Kommune)',
         [SOURCES.streets.name]: 'Vejmidter: kommunens vejmidter (Københavns Kommune)',
         'Prices, paid hours and holidays: the City\'s parking pages (kk.dk)': 'Priser, betalingstider og helligdage: kommunens sider om parkering (kk.dk)',
+        'The 3 hour zones: their hours, the parking disc and the residents\' licence (kk.dk)': 'Tidsbegrænsede parkeringszoner: tiderne, P-skiven og beboerlicensen (kk.dk)',
+        'Setting the parking disc: to the next quarter hour (FDM)': 'Stil din P-skive rigtigt: frem til nærmeste kvarter (FDM)',
         'Parking fines: borger.dk': 'Parkeringsafgifter: borger.dk',
-        'Official page': 'Officiel side', 'City page': 'Kommunens side',
+        'Official page': 'Officiel side', 'City page': 'Kommunens side', 'Motoring association page': 'FDM\'s side',
       },
     },
   };
@@ -533,8 +564,9 @@ async function main() {
   const paidFc = await cached(SOURCES.paid.file, SOURCES.paid.url, refresh);
   const licFc = await cached(SOURCES.licence.file, SOURCES.licence.url, refresh);
   const prikFc = await cached(SOURCES.prik.file, SOURCES.prik.url, refresh);
+  const timedFc = await cached(SOURCES.timed.file, SOURCES.timed.url, refresh);
   const vm = await cached(SOURCES.streets.file, SOURCES.streets.url, refresh);
-  log(`${pp.features.length} stretches, ${paidFc.features.length} paid zone outlines, ${licFc.features.length} licence zone outlines, ${prikFc.features.length} prikgader, ${vm.features.length} centerlines`);
+  log(`${pp.features.length} stretches, ${paidFc.features.length} paid zone outlines, ${licFc.features.length} licence zone outlines, ${prikFc.features.length} prikgader, ${timedFc.features.length} zone outlines, ${vm.features.length} centerlines`);
   const F = frame(55.68, 12.57);
 
   // 1. the paid zones' prices, one set a zone (its outlines must agree)
@@ -550,6 +582,8 @@ async function main() {
   const paidOutlines = paidFc.features.map((f) => ({ g: f.geometry, bb: bboxOf(f.geometry) }));
   const licOutlines = licFc.features.map((f) => ({ code: f.properties.zone_kode, name: f.properties.zone_navn, g: f.geometry, bb: bboxOf(f.geometry) }));
   const prikOutlines = prikFc.features.map((f) => ({ street: normName(f.properties.vejnavn), from: +f.properties.fra_tid, to: +f.properties.til_tid, g: f.geometry, bb: bboxOf(f.geometry) }));
+  const timedOutlines = timedFc.features.map((f) => ({ zone: timedZone(f.properties), g: f.geometry })).filter((o) => o.zone && o.g).map((o) => ({ ...o, bb: bboxOf(o.g) }));
+  if (timedOutlines.length < 15) throw new Error(`p_zoner_kbh: ${timedOutlines.length} time limited zones (the layer changed)`);
   const inside = (pt, o) => pt[0] >= o.bb[0] && pt[0] <= o.bb[2] && pt[1] >= o.bb[1] && pt[1] <= o.bb[3] && inPolygon(pt, o.g);
 
   // 2. the streets: the centerlines cut at their junctions, then joined into blocks (Copenhagen's own: Frederiksberg's and the
@@ -582,22 +616,38 @@ async function main() {
     if (w.why && /^restriction not read/.test(w.why)) notRead.push({ type: p.restriktionstype || '', text: w.text || '' });
     const lic = w.zone ? licOutlines.find((o) => inside(at, o)) : null;
     const prik = lic ? prikOutlines.some((o) => o.street === normName(p.vejnavn) && inside(at, o)) : false;
-    for (const c of parts) stretches.push({ points: densify(c, F), slots: w.slots, use: w.use, why: w.why || '', zone: w.zone || '', price: w.price, max: w.max,
-      code: String(+p.vejkode), name: p.vejnavn, odd: p.vejside === 'Ulige husnr.', hood: p.bydel || '', spaces: +p.antal_pladser || 0,
+    // a 3 hour zone's stretch: the zone it lies in, for its residents' licence on the card
+    const tz = w.lim ? (timedOutlines.find((o) => inside(at, o)) || {}).zone : null;
+    for (const c of parts) stretches.push({ points: densify(c, F), slots: w.slots, use: w.use, why: w.why || '', zone: w.zone || '', price: w.price, max: w.max, lim: w.lim,
+      tzone: tz ? `${tz.code}|${tz.name}` : '', code: String(+p.vejkode), name: p.vejnavn, odd: p.vejside === 'Ulige husnr.', hood: p.bydel || '', spaces: +p.antal_pladser || 0,
       lic: lic ? lic.code : '', licName: lic ? lic.name : '', prik, text: String(p.restriktionstekst || '').trim(), type: p.restriktionstype || '', scheme: p.p_ordning || '' });
   }
   const { sides, out: noBlock } = placeBays(stretches, (s) => byCode.get(s.code) || [], F, { maxD: 25 });
   log(`${stretches.length} stretches placed on ${sides.size} sides; no block ${noBlock.length}; not used`, out0);
 
-  // 4. each side's rule; a paid side's card: its zone's prices, a span from the night's rate to the day's, and its licence
+  // 4. each side's rule; a paid side's card: its zone's prices, a span from the night's rate to the day's, and its licence; a time
+  //    limited side's: its longest stay, the parking disc and its zone
   const blockById = new Map(blocks.map((b) => [b.id, b]));
-  const kept = new Map(), skipped = [], lens = { paid: 0, never: 0, timed: 0, free: 0 }, paidFacts = [], prices = priceTable(), zoneDa = {};
+  const kept = new Map(), skipped = [], lens = { paid: 0, limit: 0, never: 0, timed: 0, free: 0 }, paidFacts = [], limitFacts = [], prices = priceTable(), zoneDa = {};
   for (const [key, bs] of sides) {
     const [id, lr] = key.split('|'), b = blockById.get(id), cv = cover(covered(bs.map((x) => [x.t0, x.t1]), b.len), b.len);
-    let r = cv < MIN_COVER ? { skip: `stretches cover under ${MIN_COVER * 100}% of its kerb` } : sideWeek(bs);
-    if (!r.skip && mixedShare(bs, r.kind === 'free' ? [ST.LIMITED, ST.OTHER] : [ST.LIMITED]) >= MIXED) r = { skip: r.kind === 'free' ? 'part of it a time limit or a private scheme' : 'part of it a time limit' };
+    let r = cv < MIN_COVER ? { skip: `stretches cover under ${MIN_COVER * 100}% of its kerb` } : sideWeek(bs, { limited: true });
+    // a time limited side: a 3 hour zone's longest stay at every limited quarter hour (a posted limit outside the zones has none in
+    // the data, so its side stays out), and no private scheme on 15% of its kerb (its rules unknown)
+    if (!r.skip && r.kind === 'limit') {
+      if (r.week.some((s, i) => s === ST.LIMITED && !limitAt(bs, i))) r = { skip: 'a time limit outside the 3 hour zones' };
+      else if (mixedShare(bs, [ST.OTHER]) >= MIXED) r = { skip: 'part of it a private scheme' };
+    } else if (!r.skip && mixedShare(bs, r.kind === 'free' ? [ST.LIMITED, ST.OTHER] : [ST.LIMITED]) >= MIXED) r = { skip: r.kind === 'free' ? 'part of it a time limit or a private scheme' : 'part of it a time limit' };
     if (r.skip) { skipped.push({ c: id, side: lr, s: b.street, why: r.skip, cover: r1(cv * 100), hood: majority(bs.map((x) => x.hood)), uses: Object.keys(tally(bs, (x) => x.why || x.scheme || x.use)) }); continue; }
-    let rules = rulesOf(r);
+    let rules;
+    if (r.kind === 'limit') {
+      // its zone, where most of its time limited kerb lies (the card's line and the zone's residents' licence)
+      const tz = majority(bs.map((x) => x.tzone)), [code, name] = tz.split('|');
+      const [en, da] = tz ? timedZoneWords({ code, name }) : [];
+      if (en) zoneDa[en] = da;
+      rules = limitRules(r.week, (i) => limitAt(bs, i), (max) => ({ max, disc: true, ...(en ? { zone: en } : {}) }), prices);
+      limitFacts.push({ c: id, side: lr, zone: code || '', max: [...new Set(rules.map((x) => prices.paid[x[7]].max))].join(',') });
+    } else rules = rulesOf(r);
     if (r.kind === 'paid') {
       const paid = bs.filter((x) => x.zone), zone = majority(paid.map((x) => x.zone)), code = majority(paid.map((x) => x.lic));
       const lic = code ? { code, name: paid.find((x) => x.lic === code).licName } : null, prik = paid.filter((x) => x.prik).length * 2 > paid.length;
@@ -613,7 +663,7 @@ async function main() {
   }
 
   // 5. blocks: the odd side (the house numbers the stretches give), the side labels the Kommune's data uses, the bydel
-  const out = [], kinds = { paid: 0, never: 0, timed: 0, free: 0 }, mainUse = {};
+  const out = [], kinds = { paid: 0, limit: 0, never: 0, timed: 0, free: 0 }, mainUse = {};
   let ruleCount = 0;
   for (const [id, { b, sides: sd }] of kept) {
     const lrs = ['L', 'R'].filter((lr) => sd[lr]);
@@ -640,7 +690,7 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, preview: true, sources: [SOURCES.stretches.page, SOURCES.paid.page, SOURCES.streets.page, PAGES.prices],
       license: `Parking stretches, zones and street centerlines: Københavns Kommune, ${LICENSE}; "${CREDIT}." This file is derived from them.`,
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = "k" + the block\'s first street piece (the Kommune\'s centerline id, its part and piece, joined by dashes); paid sides (flag 129: paid every hour, holidays too; the paid card\'s price at rule[7]), no parking hours (32; a Sunday\'s red hours 33, and again on each holiday from `dates.holidays`), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = "k" + the block\'s first street piece (the Kommune\'s centerline id, its part and piece, joined by dashes); paid sides (flag 129: paid every hour, holidays too; the paid card\'s price at rule[7]), time limited sides (flag 512 in a 3 hour zone\'s hours, weekdays: free with a parking disc up to the longest stay of the entry at rule[7]), no parking hours (32; a Sunday\'s red hours 33, and again on each holiday from `dates.holidays`), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
     dates: { holidays: Object.keys(holidays) },
     paid: prices.paid,
     b: out }));
@@ -656,7 +706,7 @@ async function main() {
   const city = cityJson({ bounds: [[Math.min(...lats) - 0.002, Math.min(...lngs) - 0.002], [Math.max(...lats) + 0.002, Math.max(...lngs) + 0.002]].map((q) => q.map((v) => +v.toFixed(4))),
     holidays, neighborhoods, rates,
     fetched: { stretches: fetched(SOURCES.stretches.file), paid: fetched(SOURCES.paid.file), licence: fetched(SOURCES.licence.file), prik: fetched(SOURCES.prik.file),
-      streets: fetched(SOURCES.streets.file), read: '2026-12-15' } });
+      timed: fetched(SOURCES.timed.file), streets: fetched(SOURCES.streets.file), read: '2026-12-15' } });
   city.words_da.zones = Object.fromEntries(Object.entries(zoneDa).sort());
   fs.writeFileSync(OUT + 'city.json', JSON.stringify(city, null, 1) + '\n');
   const km = (m) => +(m / 1000).toFixed(1);
@@ -671,7 +721,7 @@ async function main() {
     hoursText: { meaning: 'Danish signs: plain hours Monday to Friday, hours in brackets Saturdays, red hours (the data\'s "søndag") Sundays and public holidays; a sign with no hours holds at every hour.',
       restricted: restricted.length, read: restricted.length - notRead.length - bagged, notRead: notRead.length, bagged,
       notReadTexts: Object.entries(tally(notRead, (x) => `${x.type} | ${x.text}`)).sort((p, q) => q[1] - p[1]).map(([t, n]) => `${n} × ${t}`) },
-    meaning: 'A stretch for a car without a residents\' licence, a disabled card, a car share or an electric car: a paid zone paid every hour (its time limits, where the sign gives one, the card\'s longest stay); a 3 hour zone free with a time limit on weekdays (not drawn); no scheme free; a bay for disabled drivers (and the Kommune\'s "besøgsplads", for any disabled card), car sharing, electric cars, motorcycles, taxis, embassies or coaches no parking at any hour; a private scheme unknown (not drawn). The restriction\'s hours over that: no parking, no stopping and commercial vehicles only are no parking in their hours; a time limit is the paid card\'s longest stay in a paid zone and a time limit (not drawn) elsewhere.',
+    meaning: 'A stretch for a car without a residents\' licence, a disabled card, a car share or an electric car: a paid zone paid every hour (its time limits, where the sign gives one, the card\'s longest stay); a 3 hour zone free with a time limit with a parking disc in its hours, weekdays (its stretch\'s text, "8-22", the hours; three hours unless the text gives another limit: Den Hvide Kødby\'s "1 time 8-17 (8-17)"), free otherwise; no scheme free; a bay for disabled drivers (and the Kommune\'s "besøgsplads", for any disabled card), car sharing, electric cars, motorcycles, taxis, embassies or coaches no parking at any hour; a private scheme unknown (not drawn). The restriction\'s hours over that: no parking, no stopping and commercial vehicles only are no parking in their hours; a time limit is the paid card\'s longest stay in a paid zone, the 3 hour zone\'s own limit in one (the shorter where two meet), and a time limit the data gives no stay for (not drawn) elsewhere.',
     placement: { method: 'Each stretch (a point every 4 m along its line) on the block of its own street (the Kommune\'s centerlines with the same street code) nearest to it within 25 m, along it (not past its ends); its side is where most of its points lie.',
       used: stretches.length, notUsed: out0, noBlock: noBlock.length, noBlockExamples: noBlock.slice(0, 10).map((x) => `${x.name} (${x.code}) ${x.scheme}`) },
     sides: { placed: sides.size, drawn: sideCount, skipped: skipped.length, skippedWhy: tally(skipped, (x) => x.why),
@@ -684,7 +734,8 @@ async function main() {
       km: Object.fromEntries(Object.entries(lens).map(([k, v]) => [k, km(v)])), mainUse, segmentsMB: +(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2) },
     paidFacts: { sides: paidFacts.length, zones: tally(paidFacts, (x) => x.zone), licences: tally(paidFacts, (x) => x.lic || '(none)'), prikgader: paidFacts.filter((x) => x.prik).length,
       entries: prices.paid, examples: paidFacts.slice(0, 8) },
-    holidays: { kept: holidays, rule: 'Denmark\'s public holidays as kk.dk lists them (no Store bededag since 2024; Grundlovsdag and 24 December are ordinary days): a sign\'s weekday and Saturday hours stop on them (holidayRule all), its red hours hold on them (flag 1, and as rules on the holidays\' dates); the paid zones charge on them (flag 1), the first hour free.' },
+    limitFacts: { sides: limitFacts.length, zones: tally(limitFacts, (x) => x.zone || '(none)'), longestStays: tally(limitFacts, (x) => x.max), examples: limitFacts.slice(0, 8) },
+    holidays: { kept: holidays, rule: 'Denmark\'s public holidays as kk.dk lists them (no Store bededag since 2024; Grundlovsdag and 24 December are ordinary days): a sign\'s weekday and Saturday hours stop on them (holidayRule all), the 3 hour zones\' too ("Weekender og helligdage er undtaget af 3-timers tidsbegrænsningen"), its red hours hold on them (flag 1, and as rules on the holidays\' dates); the paid zones charge on them (flag 1), the first hour free.' },
   };
   fs.writeFileSync(OUT + 'report.json', JSON.stringify(report, null, 1) + '\n');
   for (const f of ['segments.json', 'city.json', 'report.json']) log(`wrote data/copenhagen/${f} (${Math.round(fs.statSync(OUT + f).size / 1024)} KB)`);
