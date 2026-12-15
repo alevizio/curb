@@ -89,6 +89,18 @@ function datesText(dates) {
   }
   return andList([...byYear].map(([y, months]) => `${[...months].map(([m, ds]) => `${MON[+m - 1]} ${andList(ds.map(String))}`).join(', ')}, ${y}`));
 }
+// one day of the month, month after month (Malmö's miljöparkering, "Gäller den 24:e varje månad"): that day, else null; a month without it
+// (the 30th in February) is skipped
+function monthDay(dates) {
+  const day = +dates[0].slice(8, 10);
+  if (dates.length < 3) return null;
+  for (let i = 1; i < dates.length; i++) {
+    const gap = (+dates[i].slice(0, 4) - +dates[i - 1].slice(0, 4)) * 12 + +dates[i].slice(5, 7) - +dates[i - 1].slice(5, 7);
+    if (+dates[i].slice(8, 10) !== day || !(gap === 1 || (gap === 2 && day > 28))) return null;
+  }
+  return day;
+}
+const nth = (d) => d + (d % 10 === 1 && d !== 11 ? 'st' : d % 10 === 2 && d !== 12 ? 'nd' : d % 10 === 3 && d !== 13 ? 'rd' : 'th');
 // the span of a long list, split where it pauses for over two weeks: "Dec 1, 2026 to Feb 28, 2027"
 function spansText(dates) {
   const spans = [];
@@ -102,7 +114,7 @@ function spansText(dates) {
 
 /** One side's rules (segments.json rule arrays, named lists already expanded) in plain words, joined by "; ". */
 export function sideText(rules, ctx) {
-  const weekly = new Map(), dated = new Map();
+  const weekly = new Map(), monthly = new Map(), dated = new Map();
   // (rule[8]: a season's days, "11-01/05-15", when it starts or ends inside a month: Stockholm)
   for (const [dow, from, to, weeks, months, flags, dates, , days] of rules) {
     if (dow >= 0) {
@@ -110,6 +122,8 @@ export function sideText(rules, ctx) {
       const g = weekly.get(k) || weekly.set(k, { from, to, weeks: weeks || 31, months: months || 0, flags: flags || 0, days: days || null, dows: [] }).get(k);
       if (!g.dows.includes(dow)) g.dows.push(dow);
     } else if (Array.isArray(dates) && dates.length) {
+      const day = !(flags & (4 | 8)) && monthDay(dates);
+      if (day) { const k = [from, to, flags || 0].join('|'); (monthly.get(k) || monthly.set(k, { from, to, flags: flags || 0, days: new Set() }).get(k)).days.add(day); continue; }
       const k = [from, to, flags || 0, dates.length > LISTED].join('|');
       const g = dated.get(k) || dated.set(k, { from, to, flags: flags || 0, dates: new Set() }).get(k);
       for (const d of dates) g.dates.add(d);
@@ -126,6 +140,8 @@ export function sideText(rules, ctx) {
     if (g.flags & 32) t = `No parking ${t.replace(/^Every day/, 'every day')}`;
     out.push(t + marks(g.flags));
   }
+  // "8 AM to 12 PM on the 7th of every month", "… on the 7th and 20th of every month"
+  for (const g of monthly.values()) out.push(`${g.flags & 32 ? 'No parking ' : ''}${hours(g.from, g.to)} on the ${andList([...g.days].sort((a, b) => a - b).map(nth))} of every month${marks(g.flags)}`);
   for (const g of dated.values()) {
     const dates = [...g.dates].sort();
     if (dates.length <= LISTED) { out.push(`${g.flags & 32 ? 'No parking ' : ''}${hours(g.from, g.to)} on ${datesText(dates)}${marks(g.flags)}`); continue; }

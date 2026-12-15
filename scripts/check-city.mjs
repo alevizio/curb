@@ -417,7 +417,9 @@ try {
   }
 
   // a city that offers Swedish (Stockholm): the ⓘ menu switches language; in Swedish a night side and a day side read Swedish, a
-  // night by its night ("natten mot ons"), the 24 hour clock, and a saved alert carries the language its pushes are worded in
+  // night by its night ("natten mot ons"), the 24 hour clock, and a saved alert carries the language its pushes are worded in.
+  // A city whose rules are all on listed dates (Malmö's day of the month) has its day side read; one with its own word for the
+  // rule (city.json words_sv.terms: Malmö's miljöparkering) reads that word, never Stockholm's servicetid
   if (langs.includes('sv')) {
     const f = await b.newPage();
     await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
@@ -425,10 +427,13 @@ try {
     await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'sv'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
     await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
     const sheets = [];
+    let nights = 0;
     for (const night of [true, false]) {
-      const q = await f.evaluate(async (n) => { const bl = await PLACE.load(); const x = bl.find((y) => y.d.some((d) => d[2].some((r) => r[0] >= 0 && !r[4] && (n ? r[1] === 0 : r[1] >= 8))));
+      const q = await f.evaluate(async (n) => { const bl = await PLACE.load(); const x = bl.find((y) => y.d.some((d) => d[2].some((r) => r[0] >= 0 && !r[4] && (n ? r[1] === 0 : r[1] >= 8))))
+        || (!n && bl.find((y) => y.d.some((d) => d[2].some((r) => r[0] === -1 && r[1] >= 8))));
         if (!x) return null; const m = PLACE.midpoint(x.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(x.c); }, night);
       if (!q) continue;
+      if (night) nights++;
       await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c && x.side.ns), { timeout: 30000, polling: 250 }, q).catch(() => {});
       sheets.push(await f.evaluate(async (c) => { const o = segCache.find((x) => String(x.group.cnn) === c && x.side.ns); if (!o) return '';
         openSheet(o.group, o.side.key); await new Promise((r) => setTimeout(r, 500));
@@ -437,8 +442,9 @@ try {
     }
     const sv = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
       search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' ') }));
-    const all = sheets.join(' ¦ ') + ' ' + sv.menu;
-    check(sv.lang === 'sv' && sv.item === 'English' && sheets.length === 2 && /natten mot (mån|tis|ons|tors|fre)/i.test(sheets[0]) && /Parkera till|Servicetid/i.test(all)
+    const all = sheets.join(' ¦ ') + ' ' + sv.menu, terms = (city.words_sv && city.words_sv.terms) || null, term = (terms && terms.servicetid) || 'servicetid';
+    check(sv.lang === 'sv' && sv.item === 'English' && sheets.length === nights + 1 && (!nights || /natten mot (mån|tis|ons|tors|fre)/i.test(sheets[0]))
+      && new RegExp(`Parkera till|${term}`, 'i').test(all) && (!terms || (new RegExp(term, 'i').test(all) && !/servicetid/i.test(all)))
       && /Sök en gata/.test(sv.search) && sheets.every((t) => /\[lang=sv\]$/.test(t))
       && !/\b(Park until|No sweeping until|every week|Other side|Sweep alerts|Calendar|Sweeps|tonight|tomorrow|AM|PM)\b|\bin \d+ (days|hr)\b/.test(all),
       `in Swedish the page reads Swedish (${sheets.map((t) => t.slice(0, 70)).join(' ¦ ')})`);

@@ -150,8 +150,10 @@ export function swedishOf(id) {
     [c.fineNote, sv.fineNote], [w.source, sv.source], [(c.credit || '').replace(/\.$/, ''), (sv.credit || '').replace(/\.$/, '')],
     ...Object.entries(sv.pages || {})].filter(([en, x]) => en && x);
 }
-const swedishScript = (words) => `<script src="/lib/i18n-sv.js?v=${ver('lib/i18n-sv.js')}"></script>
-<script>window.CURB_SV&&CURB_SV.startI18n(${jsonLd(words)},{read:true});</script>`;
+// (the City's own word for its rule, city.json words_sv.terms: Malmö's miljöparkering where the layer says servicetid)
+const swedishTerms = (id) => { try { return JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8')).words_sv?.terms || null; } catch { return null; } };
+const swedishScript = (words, terms) => `<script src="/lib/i18n-sv.js?v=${ver('lib/i18n-sv.js')}"></script>
+<script>window.CURB_SV&&CURB_SV.startI18n(${jsonLd(words)},{read:true${terms ? ',terms:' + jsonLd(terms) : ''}});</script>`;
 // An Italian city's readable pages (city.json languages 'it' and words_it: Florence) read in Italian, as its map does: lib/i18n-it.js
 // translates them as they render, by the same rule as Swedish, with a link by the breadcrumb to switch; the city's own sentences
 // go in as phrases (city.json words and words_it), its name last ("Florence" is Firenze)
@@ -217,7 +219,7 @@ export function page(o) {
 }
 function pageHtml({ path, title, description, image, body, ld, city = null, script = '', style = '', generator = 'scripts/cities/city-pages.mjs' }) {
   const sv = city && swedishOf(city.id);
-  if (sv) script = swedishScript(sv) + (script ? '\n' + script : '');
+  if (sv) script = swedishScript(sv, swedishTerms(city.id)) + (script ? '\n' + script : '');
   const itw = city && italianOf(city.id);
   if (itw) script = italianScript(itw) + (script ? '\n' + script : '');
   const ptw = city && portugueseOf(city.id);

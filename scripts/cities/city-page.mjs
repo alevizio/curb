@@ -366,7 +366,9 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&${threeLangs ? "CURB_LANG==='fr'&&" : ''}CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')}${france ? ",'fr-FR'" : ''});</script>` : '')
       + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')}${spain ? ",'es-ES'" : ''});</script>` : '')
       + (british ? `\n<script src="/lib/i18n-gb.js?v=${GB_V}"></script>\n<script>window.CURB_GB&&CURB_GB.startI18n([]);</script>` : '')
-      + (swedish ? `\n<script src="/lib/i18n-sv.js?v=${SV_V}"></script>\n<script>window.CURB_SV&&CURB_SV.startI18n(${JSON.stringify(svWords).replace(/</g, '\\u003c')});</script>` : '')
+      // (the City's own word for its rule, city.json words_sv.terms: Malmö's miljöparkering where the layer says servicetid, and
+      // words_sv.fact, the card's short label for it)
+      + (swedish ? `\n<script src="/lib/i18n-sv.js?v=${SV_V}"></script>\n<script>window.CURB_SV&&CURB_SV.startI18n(${JSON.stringify(svWords).replace(/</g, '\\u003c')}${sv.terms ? ',' + JSON.stringify({ terms: sv.terms, fact: sv.fact }) : ''});</script>` : '')
       + (dutch ? `\n<script src="/lib/i18n-nl.js?v=${NL_V}"></script>\n<script>window.CURB_NL&&${threeLangs ? "CURB_LANG==='nl'&&" : ''}CURB_NL.startI18n(${JSON.stringify(nlWords).replace(/</g, '\\u003c')},${nlOpts});</script>` : '')
       + (italian ? `\n<script src="/lib/i18n-it.js?v=${IT_V}"></script>\n<script>window.CURB_IT&&CURB_IT.startI18n(${JSON.stringify(itWords).replace(/</g, '\\u003c')});</script>` : '')
       + (portuguese ? `\n<script src="/lib/i18n-pt.js?v=${PT_V}"></script>\n<script>window.CURB_PT&&CURB_PT.startI18n(${JSON.stringify(ptWords).replace(/</g, '\\u003c')},${ptOpts});</script>` : '')
