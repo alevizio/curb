@@ -73,6 +73,10 @@ A **rule** is one of:
   `words.source` what the page (menu, welcome card, descriptions, manifest) and the share card's "from …" name when it is not
   the City's open data (Lodi: "the Borough's parking code"),
   and `credit` (with `creditUrl`) a credit line the City asks for, shown in the menu and the welcome card.
+- A paid rule (flag 128, a city with `kinds`) may name its rate at `rule[7]`, a key of the file's top level `paid`: `{ "MB2": {
+  "rate": ["€2.75", "€4.00"], "max": 120, "zone": "Àrea Verda (residents first)" } }` (rate one amount or a span, written the way
+  English writes money; max in minutes; zone the card's words, translated in city.json `words_es.zones`). `rule[6]` is then `0`
+  when the rule lists no dates. The paid card shows them (Barcelona: [barcelona.md](barcelona.md)).
 - `dates`: local dates `"YYYY-MM-DD"`, for cities that publish dates instead of a pattern (Chicago, Saint Paul,
   Norfolk). List every date the build knows, at least through the end of the current season. When thousands of sides
   share a list, store it once in the file's top level `dates: { name: [...] }` and name it in the rule.

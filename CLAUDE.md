@@ -399,6 +399,19 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   value; a save from the English page drops it), and lib/notify-core.js words that watch's pushes in French (COPY_FR, vous, times
   as i18n-fr.js writes them, the per night words from city.json words_fr.winter through lib/city-configs.js, the web button "J’ai
   déplacé mon auto"); the iPhone app's own notification buttons stay in English.
+  Spanish works the same way through lib/i18n-es.js (city.json `languages` + `words_es`), in two dialects (owner, 2026-12-14: a
+  city's language is complete before it goes public): Buenos Aires's (`'es'`: voseo, "auto", "estacionar", "cuadra", "mano") and
+  Spain's (`'es-ES'`, Barcelona: tú, vosotros in the plural, "coche", "aparcar", "acera", "tramo", "festivo", "el Ayuntamiento",
+  "por la noche"; EXACT_ES, ATTR_ES, PHRASES_ES and the keyed RULES_ES over the same tables, city-page.mjs starting the layer with
+  `'es-ES'`), both on the 24 hour clock with dates day first. Pages save `lang: 'es'`; lib/notify-core.js words a Spanish watch in
+  Spain's Spanish (COPY_ES_ES, BAN_COPY_ES_ES, "Acera impar") when its city's config carries `dialect: 'es-ES'` (configs.mjs, from
+  `languages`). A city in Spain (region "Spain") also takes an address written its way in its search ("Carrer de Mallorca, 401",
+  "Mallorca 401") and, when the street as typed finds nothing, the street words left out (lib/city.js looseKey).
+  The paid card (owner pick 2026-12-14, "Hours + price"; index.html `paidCard`): a paid rule may name its rate in segments.json's
+  top level `paid` table (rule[7], { rate: "€2.50" or [from, to], max: minutes, zone }, read by lib/city.js into row.paid); a side
+  whose rules carry one shows "€2.50 to €3.75 an hour · 2 hours max", its hours from its own rules ("Mon to Sat, 9AM to 8PM", this
+  season's only) and its zone ("Àrea Blava (visitors)") under the verdict; a side without one keeps its hours as facts (Austin, byte
+  for byte). A paid head with no window coming says the side's own days (`paidDays`), never Buenos Aires's "Mon to Sat".
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply
