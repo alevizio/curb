@@ -839,6 +839,25 @@ Sources:
 - MassGIS Roads (NG911 road centerlines) (license: MassGIS (Commonwealth of Massachusetts), public data): https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer
 - MassGIS Master Address Points (license: MassGIS (Commonwealth of Massachusetts), public data): https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer
 
+## Stockholm, Sweden
+
+Map: https://curb.guide/stockholm. Rules page: https://curb.guide/stockholm/about. JSON: https://curb.guide/data/stockholm/city.json
+
+Street cleaning. Each side of the street has its service time, when parking is banned for street cleaning: in the inner city one night a week, midnight to 6 AM, in the outer areas one weekday, 8 AM to 4 PM, often from November 1 to May 15.
+
+Service time holds on holidays too. A parked car gets a SEK 1,100 fine, and can be moved.
+
+Fine: SEK 1,100. Tow: sometimes.
+
+Stockholms stad, Trafikkontoret holidays in CURB's data: Nyårsdagen (Thu, Jan 1, 2026); Trettondedag jul (Tue, Jan 6, 2026); Långfredagen (Fri, Apr 3, 2026); Påskdagen (Sun, Apr 5, 2026); Annandag påsk (Mon, Apr 6, 2026); Första maj (Fri, May 1, 2026); Kristi himmelsfärdsdag (Thu, May 14, 2026); Sveriges nationaldag (Sat, Jun 6, 2026); Midsommardagen (Sat, Jun 20, 2026); Alla helgons dag (Sat, Oct 31, 2026); Juldagen (Fri, Dec 25, 2026); Annandag jul (Sat, Dec 26, 2026); Nyårsdagen (Fri, Jan 1, 2027); Trettondedag jul (Wed, Jan 6, 2027); Långfredagen (Fri, Mar 26, 2027); Påskdagen (Sun, Mar 28, 2027); Annandag påsk (Mon, Mar 29, 2027); Första maj (Sat, May 1, 2027); Kristi himmelsfärdsdag (Thu, May 6, 2027); Sveriges nationaldag (Sun, Jun 6, 2027); Midsommardagen (Sat, Jun 26, 2027); Alla helgons dag (Sat, Nov 6, 2027); Juldagen (Sat, Dec 25, 2027); Annandag jul (Sun, Dec 26, 2027).
+
+The City's own page: https://parkering.stockholm/en/parking-regulations/scheduled-street-maintenance/
+
+Sources:
+- Servicedagar: the City of Stockholm's parking API (Trafikkontoret, LTF-Tolken) (license: Free to reuse, no licence (Stockholms stad)): https://openparking.stockholm.se/Home/Parking
+- Streets: OpenStreetMap contributors (Overpass API) (license: ODbL 1.0): https://www.openstreetmap.org/copyright
+- Service time, fines and public holidays: the City's parking pages (parkering.stockholm) (license: City page): https://parkering.stockholm/parkeringsregler/servicetider/
+
 ## Syracuse, New York
 
 Map: https://curb.guide/syracuse. Rules page: https://curb.guide/syracuse/about. JSON: https://curb.guide/data/syracuse/city.json

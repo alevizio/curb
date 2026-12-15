@@ -1,8 +1,8 @@
 # Stockholm
 
 Built 15 December 2026 (`scripts/cities/stockholm.mjs` → `data/stockholm/`), following [city-build.md](city-build.md) and the European
-groundwork of [europe.md](europe.md), with OpenStreetMap streets as Camden's build places its bays. CURB's first city in Swedish. A
-**local preview**: not in `scripts/cities/public.mjs`. Every number below is in `data/stockholm/report.json`. No people's names.
+groundwork of [europe.md](europe.md), with OpenStreetMap streets as Camden's build places its bays. CURB's first city in Swedish,
+**public since 15 December 2026** (`scripts/cities/public.mjs`). Every number below is in `data/stockholm/report.json`. No people's names.
 
 ## Short version
 
@@ -140,18 +140,20 @@ For the City (none sent):
 
 ## Launch
 
-Ready (15 December), none of it shown until Stockholm is public:
+Public on 15 December, after Camden. Its page, about pages and alerts in Swedish, and with it:
 - /cities' Europe picture reaches north to 61° (hub-map.mjs), with Sweden and Denmark drawn as CURB's countries: Stockholm's pin
   lands top right, 7% under the top edge, with its label on a desktop and on a tap on a phone; Gothenburg, Malmö and Copenhagen
   fit too (scripts/cities/launch.test.mjs). Barcelona's pin moves down the taller picture and reads as before.
 - The share card in Swedish (`og-stockholm.png`, city.json `og`): "Vet var du kan parkera i Stockholm", the sign "SERVICETID /
   NATT MOT ONSDAG / 0–6", the plate "Parkera till natten mot ons".
 - Request a city knows Sweden ("Sverige", "SE") and Stockholm's county ("Stockholms län"): a request for Stockholm is answered
-  with its map once it is public (api/_live-cities.js), and app events from Sweden count (api/client-error.js).
+  with its map (api/_live-cities.js), and app events from Sweden count (api/client-error.js).
+- /about, the README and llms.txt count 49 cities in the US, Canada, Spain, the UK and Sweden; a first visit inside Stockholm's
+  bounds opens /stockholm.
 
-The launch commit (after rebasing onto main): `stockholm` into `PUBLIC` in scripts/cities/public.mjs, then the generators in its
-order (configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`) and `npm run
-build:llms`; about.html's count and list by hand; then `npm test`, check-city stockholm and the verify.yml checks.
+The launch commit: `stockholm` into `PUBLIC` in scripts/cities/public.mjs, then the generators in its order (configs.mjs,
+city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`) and `npm run build:llms`;
+about.html's count and list by hand.
 
 After launch: the paid and allowed parking rules (`ptillaten`, taxa, boende) on the shared paid card, and a native reader's pass
 over lib/i18n-sv.js and COPY_SV. Still English on the Swedish page: San Francisco's own layers and tickets (hidden on a city

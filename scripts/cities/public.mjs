@@ -47,6 +47,10 @@ export const PUBLIC = [
   // paid card's prices and no maximum stay; Camden Council's parking bays (OGL v3.0, credit Camden Council) on OpenStreetMap
   // streets (ODbL, segments.json marked), its bay suspensions read live
   'camden',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it" (its turn after Camden, 2026-12-15): Stockholm,
+  // Sweden's first, in Swedish (its page, about pages and alerts; English a tap away); the City's service days (Servicedagar,
+  // free to reuse with no licence, credited) on OpenStreetMap streets (ODbL, segments.json marked)
+  'stockholm',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

@@ -1,7 +1,7 @@
 {
-  "name": "CURB Stockholm (preview)",
+  "name": "CURB Stockholm",
   "short_name": "CURB Stockho",
-  "description": "Stockholm street sweeping, block by block. A preview on the City of Stockholm's open data.",
+  "description": "Stockholm street cleaning, block by block, from the City of Stockholm's open data.",
   "start_url": "/stockholm",
   "scope": "/",
   "display": "standalone",

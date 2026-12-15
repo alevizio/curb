@@ -63,11 +63,11 @@ describe('a public city', () => {
 });
 
 describe('the weather in the bottom bar', () => {
-  it('is the city\'s own, in Celsius in Canada, Spain and the UK and Fahrenheit in the US (owner, 2026-11-11)', () => {
+  it('is the city\'s own, in Celsius in Canada, Spain, the UK and Sweden and Fahrenheit in the US (owner, 2026-11-11)', () => {
     for (const id of PUBLIC) {
       const page = read(`${id}.html`), c = json(`data/${id}/city.json`);
       const asked = page.match(/api\.open-meteo\.com\/v1\/forecast\?([^']+)'/)[1];
-      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom'].includes(c.region);   // Canada by province, Spain and the UK
+      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom', 'Sweden'].includes(c.region);   // Canada by province, Spain, the UK and Sweden
       expect(asked, id).toBe(`latitude=${c.center[0]}&longitude=${c.center[1]}&current=temperature_2m,weather_code${celsius ? '' : '&temperature_unit=fahrenheit'}`);
     }
     expect(home).toContain('latitude=37.7749&longitude=-122.4194&current=temperature_2m,weather_code&temperature_unit=fahrenheit');
@@ -175,8 +175,8 @@ describe('/cities', () => {
     const [mx, my] = project(-73.5901, 45.5249);   // Montréal, top right, inside the frame
     expect(mx / W).toBeGreaterThan(0.7); expect(mx).toBeLessThan(W); expect(my).toBeGreaterThan(0);
   });
-  it('shows Europe once a city there is public (Barcelona and Camden, 2026-12-15): its section, picture, pins and countries (owner, 2026-12-14)', () => {
-    expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'europe')).toEqual(['barcelona', 'camden']);
+  it('shows Europe once a city there is public (Barcelona, Camden and Stockholm, 2026-12-15): its section, picture, pins and countries (owner, 2026-12-14)', () => {
+    expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'europe')).toEqual(['barcelona', 'camden', 'stockholm']);
     expect(hub).toContain('<section class="wrap sec" id="europe">');
     expect(hub).toMatch(/<img src="\/basemap\/europe\.svg\?v=[0-9a-f]{8}"/);
     expect(hub).toContain('<a href="#europe">Europe</a></nav>');
@@ -184,6 +184,8 @@ describe('/cities', () => {
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-spain">\s*<h3>Spain<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="barcelona">/);
     expect(hub).toMatch(/<a class="pin" href="\/camden" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Camden"/);
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-united-kingdom">\s*<h3>United Kingdom<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="camden">/);
+    expect(hub).toMatch(/<a class="pin" href="\/stockholm" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Stockholm"/);
+    expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-sweden">\s*<h3>Sweden<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="stockholm">/);
   });
   it('puts a European city on Europe\'s picture and its card under its country, never on North America\'s', () => {
     const eu = { id: 'barcelona', name: 'Barcelona', region: 'Spain', c: { center: [41.3874, 2.1686], sources: [{ name: 'Open Data BCN', url: 'https://opendata-ajuntament.barcelona.cat/', license: 'CC BY 4.0' }] },

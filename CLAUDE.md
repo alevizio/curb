@@ -423,7 +423,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   hours (city.json noPermitAfterpass for the others), its bay suspensions read live like SF's temporary no parking
   line (lib/camden-suspensions.js), and the bays the Council enforces on bank holidays held through them (flag 1 | 32). See
   docs/multi-city/camden.md.
-  Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, a LOCAL PREVIEW since
+  Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, public since
   2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
   as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a
   window from midnight named by its night, "natten mot ons 16/12, kl. 0–6" (CURB's "Tue night"). Same switch and rule as French
