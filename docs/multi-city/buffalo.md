@@ -144,8 +144,9 @@ welcome key's "no parking soon" (every rule is a no parking rule).
   the rest of the day, green out of season. Streets without a bus route are blank.
 - **Sheet** (Elmwood Ave, east side, 10 PM Monday December 14; screenshot buffalo-page-3-sheet-elmwood.png): "Park until / Mon night", the facts "No parking Tue 1:30 to 7AM",
   "When tonight", "Fine $50", "Other side Mon night", the line "Mon night 12/14 → Tue 1:30 to 7 AM · no parking · tonight", and
-  under it "A $50 ticket, $95 after 30 days. Bus routes have no signs for this rule. Some winters the City announces a later start or
-  an early end; this map follows the ordinance's dates. Posted signs still apply." From 1:30 AM: "No parking / Until 7 AM".
+  under the facts "Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters
+  the City announces a later start or an early end; this map follows the ordinance's dates." (also the about page's answer to "When
+  does it apply?"). From 1:30 AM: "No parking / Until 7 AM".
 - **Hover card and the other side's row**: the same night, "no parking", the morning's date and hours ("DEC 15 1:30 TO 7AM").
 - **Alert**: one push around 9 PM each night the side closes, at every level and voice: "Move your car tonight" / "Elmwood Ave
   (East): no parking 1:30 to 7 AM."; set after midnight, "Move your car by 1:30 AM". Christmas morning too. An alert carries the

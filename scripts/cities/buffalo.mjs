@@ -209,7 +209,8 @@ const CITY_LATE = {
     what: 'winter parking',   // the page's title and descriptions (scripts/cities/city-page.mjs): not a sweeping map
     tagline: 'the night parking ban on bus routes',
     rule: 'No parking on bus routes from 1:30 to 7 AM, every night from November 15 to April 1, holidays included (City Ordinance Chapter 479, Section 15.45). It covers both sides of the street, except where the City names one side.',
-    afterpass: 'A $50 ticket, $95 after 30 days. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance\'s dates. Posted signs still apply.',
+    // the sheet's line under the facts, and the about page's answer to "When does it apply?"
+    afterpass: 'Every night from November 15 to April 1, holidays included. Bus routes have no signs for this rule. Some winters the City announces a later start or an early end; this map follows the ordinance\'s dates.',
     dataNotes: 'The bus routes and the side the ban covers come from the City\'s NFTA Route Winter Parking Restrictions map and its 2026-27 bus route list. House numbers and neighborhoods come from the City\'s parking summonses on Open Data Buffalo, cross streets from the Census Bureau\'s TIGER/Line.',
     alerts: 'Alerts and calendar reminders run on Buffalo time: each night your side closes at 1:30 AM gets one alert around 9 PM.',
   },
