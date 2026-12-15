@@ -2387,7 +2387,7 @@ function openSheet(group, activeKey){
     ${_holNote}
     <div id="hillStripSlot">${hillStrip(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     ${factsHtml}
-    <div class="afterpass">${_kind==='paid'?`Not paying, or staying past the time paid: a $129 fine. On public holidays a sign that names its days doesn't apply.`:_kind==='nostop'?`No stopping at any time, public holidays too: a $345 fine on a yellow line, $518 in a clearway, and the car can be towed (you pay the tow company's release fee).`:`Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee. On public holidays a clearway sign that names its days doesn't apply.`}</div>
+    <div class="afterpass">${_kind==='paid'?`Not paying, or staying past the time paid: a $129 fine. On public holidays a sign that names its days doesn't apply.`:_kind==='nostop'?`No stopping at any time, public holidays too: a $345 fine on a yellow line, $518 in a clearway, and the car can be towed (you pay the tow company's release fee).`:`Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee. On public holidays a clearway sign that names its days doesn't apply, unless they are Mon to Sun.`}</div>
     ${canRemind?'<hr class="shdiv">':''}
     <div class="actions">
       ${canRemind?`<button class="btn ${alertOn?'on':''}" id="alertBtn">${alertOn?'✓ Alerts on':ICONS.bell+' Sweep alerts'}</button>`:''}

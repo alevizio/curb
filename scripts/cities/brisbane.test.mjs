@@ -51,6 +51,15 @@ describe('the rules', () => {
     expect(clearwayRules(clearwayOf('6:30-9:30AM MON - FRI'))[0]).toEqual([1, '6:30', '9:30', 31, 0, 34]);
     expect(clearwayRules(clearwayOf('7AM-7PM DAILY'))).toEqual([1, 2, 3, 4, 5, 6, 0].map((d) => [d, 7, 19, 31, 0, 35]));
   });
+  it('a clearway signed MON-SUN runs on public holidays too, as DAILY does (owner pick 2026-12-15); one naming fewer days doesn\'t', () => {
+    expect(clearwayRules(clearwayOf('7AM-7PM MON-SUN'))).toEqual([1, 2, 3, 4, 5, 6, 0].map((d) => [d, 7, 19, 31, 0, 35]));
+    expect(clearwayRules(clearwayOf('7AM-9AM 4PM-7PM MON-SUN')).every((r) => r[5] === 35)).toBe(true);
+    expect(clearwayRules(clearwayOf('7AM-7PM MON-SAT')).every((r) => r[5] === 34)).toBe(true);
+    expect(clearwayRules(clearwayOf('7AM-9AM MON-FRI, 8AM-12PM SAT-SUN')).every((r) => r[5] === 34)).toBe(true);
+    // (every other sign keeps s 318(3): a meter's hours naming every day stop on holidays)
+    const m = meterOf({ category: '', restrictions: 'NONE', operational_day: 'MON-SUN', operational_time: '7AM-7PM', max_stay_hrs: '2', tar_zone: 'Zone 1', tar_rate_weekday: 6.85, tar_rate_ah_we: 3.7, max_cap_chg: null });
+    expect(meterRules(m, () => 'k').every((r) => r[5] === FLAG.PAID)).toBe(true);
+  });
   it('no stopping at any time: seven all-day rules, holidays too, tow away (lib/city.js\'s nostop kind)', () => {
     expect(noStopRules()).toEqual([0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, FLAG.NOT_SUSPENDED | FLAG.TOW | FLAG.NO_PARKING | FLAG.NO_STOPPING]));
   });

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T20:45:09.829Z",
+ "generated": "2026-12-15T23:04:44.309Z",
  "preview": true,
  "in": {
   "clearways": 648,
@@ -169,7 +169,7 @@
  },
  "rules": {
   "nostop": "A yellow edge line (\"Yellow lines work the same way as full-time No stopping signs and apply at all times\", the Council's signs page) and a clearway \"AT ALL TIMES\": no stopping at any time, holidays too, tow away (seven all-day rules, flag 1 | 2 | 32 | 64)",
-  "clearway": "A clearway with hours: no stopping in them, tow away (flag 2 | 32). Queensland Road Rules s 318(3): a sign naming days of the week (MON-FRI, MON-SAT, even MON-SUN) has no effect on a public holiday, so its rules stop on them; \"DAILY\" or hours with no days run on holidays too (flag 1)",
+  "clearway": "A clearway with hours: no stopping in them, tow away (flag 2 | 32). Queensland Road Rules s 318(3): a sign naming days of the week (MON-FRI, MON-SAT) has no effect on a public holiday, so its rules stop on them; \"DAILY\", hours with no days and \"MON-SUN\" run on holidays too (flag 1: owner pick 2026-12-15, a sign for every day read as every day, the safer reading where a wrong \"free\" costs a tow; clearways only)",
   "paid": "A meter zone: paid in its hours on its days (flag 128), the weekday rate before 7 PM on weekdays, the after hours rate in the evening and at weekends, its longest stay, zone, 15 free minutes, daily cap and pay by app only in the card. Every meter's hours name days, so public holidays stop them (s 318(3); the Council's meter page says nothing of holidays: the sign wins)",
   "leftOut": {
    "clearways": {

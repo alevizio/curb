@@ -246,10 +246,10 @@
   "owner": "Council",
   "source": "Brisbane City Council's open data",
   "rule": "Brisbane's main roads are clearways in the peaks, usually 7 to 9am and 4 to 7pm on weekdays: no stopping, and cars are towed. Yellow lines along the kerb mean no stopping at any time. Meters charge in the CBD and the inner suburbs, mostly 7am to 7pm on weekdays, with 15 minutes free.",
-  "afterpass": "Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee. On public holidays a clearway sign that names its days doesn't apply.",
+  "afterpass": "Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company's release fee. On public holidays a clearway sign that names its days doesn't apply, unless they are Mon to Sun.",
   "dataNotes": "The clearways, the yellow no stopping lines and the meter zones come from Brisbane City Council's open data (CC BY 4.0). Each clearway and yellow line was put on its side of the OpenStreetMap street it runs along, and drawn where it runs 25 metres or more: the yellow lines at corners are left out. A meter zone colours its side of the block. Left out for now: time limits, loading, bus and taxi zones and permit areas, which are on signs, and event day rules near Suncorp Stadium and the Gabba. A street the map leaves blank is not in the data, not free.",
   "alerts": "Alerts and calendar reminders run on Brisbane time. They come before a clearway's hours start. No stopping and metered kerbs have none: start the parking timer at a meter, and it pings you before your time runs out.",
-  "holidays": "On Queensland's public holidays, the Ekka among them, a sign that names its days doesn't apply (Road Rules s 318): weekday clearways and meters are off. Yellow lines and clearways with no days still apply. CURB's colours and alerts already know.",
+  "holidays": "On Queensland's public holidays, the Ekka among them, a sign that names its days doesn't apply (Road Rules s 318): weekday clearways and meters are off. Yellow lines, clearways with no days and clearways signed Mon to Sun still apply. CURB's colours and alerts already know.",
   "faq": [
    [
     "What is a clearway?",

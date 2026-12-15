@@ -141,9 +141,11 @@ const hh = (h) => (h % 1 ? `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).
 /** A no stopping side, at any time (a yellow line, a clearway "AT ALL TIMES"): seven all-day rules that run on holidays too, tow
  *  away (flag 1 | 2 | 32 | 64: lib/city.js's 'nostop' kind, "No stopping at any time"). */
 export const noStopRules = () => ALL.map((d) => [d, 0, 24, 31, 0, FLAG.NOT_SUSPENDED | FLAG.TOW | FLAG.NO_PARKING | FLAG.NO_STOPPING]);
-/** A clearway in its hours: a no parking window that tows (flag 2 | 32), stopped by a public holiday when the sign names its days. */
+/** A clearway in its hours: a no parking window that tows (flag 2 | 32), stopped by a public holiday when the sign names its days.
+ *  A sign naming every day ("MON-SUN") runs on holidays too, as "DAILY" does (owner pick 2026-12-15: the safer reading over s 318(3)
+ *  read literally, as a wrong "free" costs a tow; clearways only, every other sign keeps s 318(3)). */
 export const clearwayRules = ({ windows }) => windows.flatMap((w) => w.days.map((d) => [d, hh(w.from), hh(w.to), 31, 0,
-  FLAG.TOW | FLAG.NO_PARKING | (w.named ? 0 : FLAG.NOT_SUSPENDED)])).sort((a, b) => (a[0] + 6) % 7 - (b[0] + 6) % 7 || parseFloat(a[1]) - parseFloat(b[1]));
+  FLAG.TOW | FLAG.NO_PARKING | (w.named && w.days.length < 7 ? 0 : FLAG.NOT_SUSPENDED)])).sort((a, b) => (a[0] + 6) % 7 - (b[0] + 6) % 7 || parseFloat(a[1]) - parseFloat(b[1]));
 
 // ---------- meters --------------------------------------------------------------------------------------------------------------
 
@@ -511,7 +513,7 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, preview: true, sources: [SOURCES.clearways.page, SOURCES.lines.page, SOURCES.meters.page, SOURCES.signs.page, SOURCES.osm.page],
       license: 'A derived database of OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright) and of Brisbane City Council\'s parking data (data.brisbane.qld.gov.au, CC BY 4.0, © Brisbane City Council); this file is offered under the ODbL 1.0.',
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".N" a piece of it); no stopping sides (seven all-day rules, flag 1 | 2 | 32 | 64: a yellow line, a clearway at all times), clearway sides (their hours, flag 2 | 32, 1 more where the sign names no days), metered sides (flag 128, holidays off; the rate named by rule[7] in `paid`); a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".N" a piece of it); no stopping sides (seven all-day rules, flag 1 | 2 | 32 | 64: a yellow line, a clearway at all times), clearway sides (their hours, flag 2 | 32, 1 more where the sign names no days or every day), metered sides (flag 128, holidays off; the rate named by rule[7] in `paid`); a side not listed is not in the data' },
     paid: Object.fromEntries(Object.entries(paid).filter(([k]) => usedPaid.has(k)).sort(([p], [q]) => p.localeCompare(q, 'en', { numeric: true }))),
     b: out }));
   const city = cityJson({ bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map((v) => +v.toFixed(4))),
@@ -524,7 +526,7 @@ async function main() {
       meterRestrictions: tally(meterFs, (f) => ws(f.properties.restrictions) || 'null'), osmWays: uniq.length, blocks: blocks.length },
     rules: {
       nostop: 'A yellow edge line ("Yellow lines work the same way as full-time No stopping signs and apply at all times", the Council\'s signs page) and a clearway "AT ALL TIMES": no stopping at any time, holidays too, tow away (seven all-day rules, flag 1 | 2 | 32 | 64)',
-      clearway: 'A clearway with hours: no stopping in them, tow away (flag 2 | 32). Queensland Road Rules s 318(3): a sign naming days of the week (MON-FRI, MON-SAT, even MON-SUN) has no effect on a public holiday, so its rules stop on them; "DAILY" or hours with no days run on holidays too (flag 1)',
+      clearway: 'A clearway with hours: no stopping in them, tow away (flag 2 | 32). Queensland Road Rules s 318(3): a sign naming days of the week (MON-FRI, MON-SAT) has no effect on a public holiday, so its rules stop on them; "DAILY", hours with no days and "MON-SUN" run on holidays too (flag 1: owner pick 2026-12-15, a sign for every day read as every day, the safer reading where a wrong "free" costs a tow; clearways only)',
       paid: 'A meter zone: paid in its hours on its days (flag 128), the weekday rate before 7 PM on weekdays, the after hours rate in the evening and at weekends, its longest stay, zone, 15 free minutes, daily cap and pay by app only in the card. Every meter\'s hours name days, so public holidays stop them (s 318(3); the Council\'s meter page says nothing of holidays: the sign wins)',
       leftOut: { clearways: tally(cwWhy, (x) => x), meters: tally(meterWhy, (x) => x),
         signs: 'The 51,984 parking signs (time limits, permits, loading, bus and taxi zones, no stopping or no parking at set hours) wait on a second pass: a sign is a point, and its rule runs from it along the kerb the way its arrow points to the next sign',
@@ -588,10 +590,10 @@ export function cityJson({ bounds, neighborhoods = [], fetched }) {
       what: 'parking rules', tagline: 'the clearways, no stopping lines and meters of every street',
       owner: 'Council', source: 'Brisbane City Council\'s open data',
       rule: 'Brisbane\'s main roads are clearways in the peaks, usually 7 to 9am and 4 to 7pm on weekdays: no stopping, and cars are towed. Yellow lines along the kerb mean no stopping at any time. Meters charge in the CBD and the inner suburbs, mostly 7am to 7pm on weekdays, with 15 minutes free.',
-      afterpass: 'Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company\'s release fee. On public holidays a clearway sign that names its days doesn\'t apply.',
+      afterpass: 'Clearway: no stopping in its hours. A car left there is towed: a $518 fine plus the tow company\'s release fee. On public holidays a clearway sign that names its days doesn\'t apply, unless they are Mon to Sun.',
       dataNotes: 'The clearways, the yellow no stopping lines and the meter zones come from Brisbane City Council\'s open data (CC BY 4.0). Each clearway and yellow line was put on its side of the OpenStreetMap street it runs along, and drawn where it runs 25 metres or more: the yellow lines at corners are left out. A meter zone colours its side of the block. Left out for now: time limits, loading, bus and taxi zones and permit areas, which are on signs, and event day rules near Suncorp Stadium and the Gabba. A street the map leaves blank is not in the data, not free.',
       alerts: 'Alerts and calendar reminders run on Brisbane time. They come before a clearway\'s hours start. No stopping and metered kerbs have none: start the parking timer at a meter, and it pings you before your time runs out.',
-      holidays: 'On Queensland\'s public holidays, the Ekka among them, a sign that names its days doesn\'t apply (Road Rules s 318): weekday clearways and meters are off. Yellow lines and clearways with no days still apply. CURB\'s colours and alerts already know.',
+      holidays: 'On Queensland\'s public holidays, the Ekka among them, a sign that names its days doesn\'t apply (Road Rules s 318): weekday clearways and meters are off. Yellow lines, clearways with no days and clearways signed Mon to Sun still apply. CURB\'s colours and alerts already know.',
       faq: [
         ['What is a clearway?', 'A stretch of road where you can\'t stop in the hours on its signs, so traffic can use the lane. A car left in a clearway is towed straight away: a $518 fine, and you pay the tow company to get it back. With no times on the sign, it applies at all times.'],
         ['What do yellow lines mean?', 'A continuous yellow line along the kerb means no stopping at any time, for every vehicle. A $345 fine, and the car can be towed.'],
