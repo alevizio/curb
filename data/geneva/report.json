@@ -1,0 +1,373 @@
+{
+ "generated": "2026-12-15T15:04:16.317Z",
+ "in": {
+  "lines": 13651,
+  "byType": {
+   "Gratuit 60 min": 5113,
+   "Gratuit jaune": 932,
+   "Cases 2 roues": 2672,
+   "Autre": 32,
+   "Stationnement interdit": 297,
+   "Payant 90 min": 819,
+   "Gratuit 180 min": 338,
+   "Gratuit 240 min": 742,
+   "Mobility": 10,
+   "Payant illimité": 66,
+   "Police": 36,
+   "Gratuit illimité": 455,
+   "Payant 60 min": 13,
+   "Ambulance": 10,
+   "Payant 30 min": 47,
+   "Gratuit 30 min": 96,
+   "Vélos": 1740,
+   "Gratuit jaune spécial": 38,
+   "Electrique": 22,
+   "Gratuit 120 min": 16,
+   "Cars": 29,
+   "Payant 120 min": 9,
+   "Habitant / nuit": 9,
+   "Gratuit 15 heures": 39,
+   "Payant 15 heures": 15,
+   "Vélo cargo": 23,
+   "(none)": 3,
+   "Moto": 28,
+   "Gratuit 8 heures": 2
+  },
+  "dropped": {
+   "noGeometry": 0
+  },
+  "communes": 48,
+  "osmWays": 15634,
+  "blocks": 19723
+ },
+ "placement": {
+  "pieces": 26131,
+  "byUse": {
+   "blue": 12872,
+   "yellow": 1547,
+   "other": 5564,
+   "paid": 2245,
+   "white": 2801,
+   "free": 1102
+  },
+  "placed": 24657,
+  "onTheirOwnStreet": 24396,
+  "unplaced": 1474,
+  "unplacedByUse": {
+   "other": 924,
+   "blue": 243,
+   "yellow": 106,
+   "paid": 87,
+   "white": 75,
+   "free": 39
+  },
+  "unplacedStreets": [
+   [
+    "(no name)",
+    755
+   ],
+   [
+    "Esplanade Alinghi",
+    27
+   ],
+   [
+    "Route de Pré-Bois",
+    25
+   ],
+   [
+    "Avenue du Bois-de-la-Chapelle",
+    23
+   ],
+   [
+    "Chemin de la Menuiserie",
+    21
+   ],
+   [
+    "Rue de la Mairie",
+    20
+   ],
+   [
+    "Chemin des Deux-Communes",
+    15
+   ],
+   [
+    "Esplanade des Récréations",
+    14
+   ],
+   [
+    "Avenue Eugène-Lance",
+    12
+   ],
+   [
+    "Esplanade des Trois-Chêne",
+    12
+   ],
+   [
+    "Route du Bois-de-Bay",
+    11
+   ],
+   [
+    "Rue de Bernex",
+    11
+   ]
+  ]
+ },
+ "sides": {
+  "withLines": 5885,
+  "drawn": 4241,
+  "skipped": 1644,
+  "skippedWhy": {
+   "free with a disc limit that holds at any hour (a view the page lacks)": 664,
+   "no space a car may use": 927,
+   "reserved spaces are most of the curb": 53
+  },
+  "skippedExamples": [
+   {
+    "side": "716362574-716362498|L",
+    "street": "Chemin de Chaumont",
+    "why": "free with a disc limit that holds at any hour (a view the page lacks)"
+   },
+   {
+    "side": "716362584-1703617333|R",
+    "street": "Chemin de Chaumont",
+    "why": "free with a disc limit that holds at any hour (a view the page lacks)"
+   },
+   {
+    "side": "716362492-1942028996|R",
+    "street": "Chemin de Sous-le-Clos",
+    "why": "free with a disc limit that holds at any hour (a view the page lacks)"
+   },
+   {
+    "side": "6339381844-35828858|R",
+    "street": "Rue Robert-Céard",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "1849118699-1849118710|L",
+    "street": "Chemin Edouard-Sarasin",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "1849118710-1849118701|L",
+    "street": "Chemin Edouard-Sarasin",
+    "why": "free with a disc limit that holds at any hour (a view the page lacks)"
+   },
+   {
+    "side": "1849118708-1849118698|L",
+    "street": "Chemin Edouard-Sarasin",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "1849118709-960247753|L",
+    "street": "Chemin Edouard-Sarasin",
+    "why": "free with a disc limit that holds at any hour (a view the page lacks)"
+   },
+   {
+    "side": "1849118709-960247753|R",
+    "street": "Chemin Edouard-Sarasin",
+    "why": "reserved spaces are most of the curb"
+   },
+   {
+    "side": "2169156873-2169156849|L",
+    "street": "Place Béla-Bartok",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "1889010775-25648759|L",
+    "street": "Place Franz-Liszt",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "2850367043-1889010775|L",
+    "street": "Place Franz-Liszt",
+    "why": "no space a car may use"
+   }
+  ],
+  "byUse": {
+   "blue": 2953,
+   "paid": 651,
+   "free": 287,
+   "yellow": 350
+  },
+  "paidByKey": {
+   "GE90": 485,
+   "CT90": 93,
+   "CTU": 20,
+   "GE60": 4,
+   "GE30": 24,
+   "CT30": 11,
+   "CT120": 4,
+   "CT60": 1,
+   "CT900": 9
+  },
+  "blueByMacaronZone": {
+   "ZB31A": 84,
+   "ZB18A": 12,
+   "ZBD": 147,
+   "ZB": 178,
+   "ZBG": 124,
+   "ZBK": 177,
+   "ZBB": 4,
+   "ZB33A": 56,
+   "ZBL": 140,
+   "ZB23A": 19,
+   "ZBJ": 154,
+   "ZBQ": 113,
+   "ZBH": 169,
+   "ZBE": 174,
+   "ZBF": 97,
+   "ZBI": 120,
+   "ZB8": 174,
+   "ZB28A": 91,
+   "ZB40A": 5,
+   "ZBP": 92,
+   "ZBO": 27,
+   "ZB13": 82,
+   "ZB12": 132,
+   "ZB28B": 123,
+   "ZB43A": 66,
+   "ZB40D": 7,
+   "ZB40C": 3,
+   "ZBM": 54,
+   "ZB43B": 57,
+   "ZB30A": 14,
+   "ZB30B": 63,
+   "ZB44B": 21,
+   "ZB44C": 15,
+   "ZB44A": 24,
+   "ZB40B": 4,
+   "ZBN": 11,
+   "ZB18B": 28,
+   "ZB45": 20,
+   "ZB5": 2,
+   "ZB43C": 23,
+   "ZB30C": 26,
+   "ZB41": 4,
+   "ZB17": 12,
+   "ZB36": 2,
+   "ZB2": 1,
+   "ZB34": 2
+  }
+ },
+ "out": {
+  "blocks": 2965,
+  "sides": 4241,
+  "bothSides": 1276,
+  "noStreetName": 28,
+  "byNeighborhood": {
+   "Versoix": 88,
+   "Genève-Eaux-Vives": 227,
+   "Genève-Cité": 567,
+   "Meinier": 16,
+   "Genève-Plainpalais": 401,
+   "Carouge": 156,
+   "Genève-Petit-Saconnex": 407,
+   "Meyrin": 83,
+   "Plan-les-Ouates": 80,
+   "Chancy": 8,
+   "Satigny": 24,
+   "Dardagny": 9,
+   "Aire-la-Ville": 6,
+   "Cartigny": 8,
+   "Vernier": 135,
+   "Russin": 10,
+   "Avully": 15,
+   "Bernex": 54,
+   "Soral": 11,
+   "Avusy": 6,
+   "Collex-Bossy": 7,
+   "Cologny": 26,
+   "Choulex": 1,
+   "Chêne-Bougeries": 93,
+   "Chêne-Bourg": 68,
+   "Thônex": 30,
+   "Hermance": 3,
+   "Collonge-Bellerive": 21,
+   "Grand-Saconnex": 30,
+   "Pregny-Chambésy": 10,
+   "Genthod": 11,
+   "Lancy": 179,
+   "Bardonnex": 12,
+   "Confignon": 25,
+   "Onex": 71,
+   "Perly-Certoux": 21,
+   "Veyrier": 20,
+   "Troinex": 3,
+   "Corsier": 1,
+   "Laconnex": 3,
+   "Presinge": 4,
+   "Anières": 1,
+   "Jussy": 1,
+   "Bellevue": 7,
+   "Gy": 3,
+   "Vandoeuvres": 1,
+   "Puplinge": 2
+  }
+ },
+ "rates": {
+  "ZB": "60 min at most, Blue Zone",
+  "ZB12": "60 min at most, Blue Zone, macaron zone 12 (Chêne-Bougeries): no time limit with that macaron",
+  "ZB13": "60 min at most, Blue Zone, macaron zone 13 (Chêne-Bourg): no time limit with that macaron",
+  "ZB17": "60 min at most, Blue Zone, macaron zone 17 (Cologny): no time limit with that macaron",
+  "ZB18A": "60 min at most, Blue Zone, macaron zone 18A (Confignon Village): no time limit with that macaron",
+  "ZB18B": "60 min at most, Blue Zone, macaron zone 18B (Confignon-Bernex): no time limit with that macaron",
+  "ZB2": "60 min at most, Blue Zone, macaron zone 2 (Anières): no time limit with that macaron",
+  "ZB23A": "60 min at most, Blue Zone, macaron zone 23A (Grand-Saconnex): no time limit with that macaron",
+  "ZB28A": "60 min at most, Blue Zone, macaron zone 28A (Grand-Lancy): no time limit with that macaron",
+  "ZB28B": "60 min at most, Blue Zone, macaron zone 28B (Petit-Lancy): no time limit with that macaron",
+  "ZB30A": "60 min at most, Blue Zone, macaron zone 30A (Meyrin - secteur Village): no time limit with that macaron",
+  "ZB30B": "60 min at most, Blue Zone, macaron zone 30B (Meyrin - secteur Cité): no time limit with that macaron",
+  "ZB30C": "60 min at most, Blue Zone, macaron zone 30C (Meyrin - secteur Cointrin): no time limit with that macaron",
+  "ZB31A": "60 min at most, Blue Zone, macaron zone 31A (Onex): no time limit with that macaron",
+  "ZB33A": "60 min at most, Blue Zone, macaron zone 33A (Plan-les-Ouates): no time limit with that macaron",
+  "ZB34": "60 min at most, Blue Zone, macaron zone 34 (Chambésy-Dessous): no time limit with that macaron",
+  "ZB36": "60 min at most, Blue Zone, macaron zone 36 (Puplinge): no time limit with that macaron",
+  "ZB40A": "60 min at most, Blue Zone, macaron zone 40A (Thônex): no time limit with that macaron",
+  "ZB40B": "60 min at most, Blue Zone, macaron zone 40B (Thônex): no time limit with that macaron",
+  "ZB40C": "60 min at most, Blue Zone, macaron zone 40C (Thônex): no time limit with that macaron",
+  "ZB40D": "60 min at most, Blue Zone, macaron zone 40D (Thônex): no time limit with that macaron",
+  "ZB41": "60 min at most, Blue Zone, macaron zone 41 (Troinex): no time limit with that macaron",
+  "ZB43A": "60 min at most, Blue Zone, macaron zone 43A (Vernier - Avanchets): no time limit with that macaron",
+  "ZB43B": "60 min at most, Blue Zone, macaron zone 43B (Vernier - Village): no time limit with that macaron",
+  "ZB43C": "60 min at most, Blue Zone, macaron zone 43C (Vernier - Aïre-Lignon): no time limit with that macaron",
+  "ZB44A": "60 min at most, Blue Zone, macaron zone 44A (Versoix): no time limit with that macaron",
+  "ZB44B": "60 min at most, Blue Zone, macaron zone 44B (Versoix): no time limit with that macaron",
+  "ZB44C": "60 min at most, Blue Zone, macaron zone 44C (Versoix): no time limit with that macaron",
+  "ZB45": "60 min at most, Blue Zone, macaron zone 45 (Veyrier): no time limit with that macaron",
+  "ZB5": "60 min at most, Blue Zone, macaron zone 5 (La Croix-de-Rozon): no time limit with that macaron",
+  "ZB8": "60 min at most, Blue Zone, macaron zone 8 (Carouge): no time limit with that macaron",
+  "ZBB": "60 min at most, Blue Zone, macaron zone B (Cité): no time limit with that macaron",
+  "ZBD": "60 min at most, Blue Zone, macaron zone D (Eaux-Vives): no time limit with that macaron",
+  "ZBE": "60 min at most, Blue Zone, macaron zone E (Tranchées Rive): no time limit with that macaron",
+  "ZBF": "60 min at most, Blue Zone, macaron zone F (Florissant): no time limit with that macaron",
+  "ZBG": "60 min at most, Blue Zone, macaron zone G (Champel): no time limit with that macaron",
+  "ZBH": "60 min at most, Blue Zone, macaron zone H (Cluse): no time limit with that macaron",
+  "ZBI": "60 min at most, Blue Zone, macaron zone I (Jonction): no time limit with that macaron",
+  "ZBJ": "60 min at most, Blue Zone, macaron zone J (Saint-Jean): no time limit with that macaron",
+  "ZBK": "60 min at most, Blue Zone, macaron zone K (Grand-Pré): no time limit with that macaron",
+  "ZBL": "60 min at most, Blue Zone, macaron zone L (Pâquis): no time limit with that macaron",
+  "ZBM": "60 min at most, Blue Zone, macaron zone M (Nations): no time limit with that macaron",
+  "ZBN": "60 min at most, Blue Zone, macaron zone N (Sécheron): no time limit with that macaron",
+  "ZBO": "60 min at most, Blue Zone, macaron zone O (Acacias - Vernets): no time limit with that macaron",
+  "ZBP": "60 min at most, Blue Zone, macaron zone P (Petit-Saconnex): no time limit with that macaron",
+  "ZBQ": "60 min at most, Blue Zone, macaron zone Q (Vieusseux-Charmilles-Jardins d'Aïre): no time limit with that macaron",
+  "CT120": "CHF 1.50 an hour, 120 min at most, Outside the Ville de Genève",
+  "CT30": "CHF 1.50 an hour, 30 min at most, Outside the Ville de Genève",
+  "CT60": "CHF 1.50 an hour, 60 min at most, Outside the Ville de Genève",
+  "CT90": "CHF 1.50 an hour, 90 min at most, Outside the Ville de Genève",
+  "CT900": "CHF 1.50 an hour, 900 min at most, Outside the Ville de Genève",
+  "CTU": "CHF 1.50 an hour, Outside the Ville de Genève",
+  "GE30": "CHF 2.80 an hour, 30 min at most, Ville de Genève",
+  "GE60": "CHF 2.80 an hour, 60 min at most, Ville de Genève",
+  "GE90": "CHF 2.80 an hour, 90 min at most, Ville de Genève"
+ },
+ "holidays": {
+  "count": 18
+ },
+ "terms": {
+  "source": "https://sitg.ge.ch/ressources/conditions-utilisation-donnees",
+  "level": "A - Accès libre",
+  "mention": "Portail des données SITG (État de Genève), extracted on 15.12.2026",
+  "version": "19 May 2026"
+ }
+}

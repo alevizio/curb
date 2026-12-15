@@ -1067,6 +1067,10 @@
       "destination": "/malmo/n/:slug.html"
     },
     {
+      "source": "/geneva",
+      "destination": "/geneva.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

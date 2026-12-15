@@ -1,0 +1,266 @@
+{
+ "id": "geneva",
+ "name": "Geneva",
+ "region": "Switzerland",
+ "tz": "Europe/Zurich",
+ "center": [
+  46.2017,
+  6.1466
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   46.139251,
+   5.965679
+  ],
+  [
+   46.3116,
+   6.265323
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "Nouvel An",
+  "2026-04-03": "Vendredi-Saint",
+  "2026-04-06": "Lundi de Pâques",
+  "2026-05-14": "Jeudi de l'Ascension",
+  "2026-05-25": "Lundi de Pentecôte",
+  "2026-08-01": "Fête nationale",
+  "2026-09-10": "Jeûne genevois",
+  "2026-12-25": "Noël",
+  "2026-12-31": "Restauration de la République",
+  "2027-01-01": "Nouvel An",
+  "2027-03-26": "Vendredi-Saint",
+  "2027-03-29": "Lundi de Pâques",
+  "2027-05-06": "Jeudi de l'Ascension",
+  "2027-05-17": "Lundi de Pentecôte",
+  "2027-08-01": "Fête nationale",
+  "2027-09-09": "Jeûne genevois",
+  "2027-12-25": "Noël",
+  "2027-12-31": "Restauration de la République"
+ },
+ "holidaysSource": "https://www.ge.ch/vacances-scolaires-jours-feries/jours-feries-officiels",
+ "holidayRule": "all",
+ "fine": "CHF 40",
+ "tow": "sometimes",
+ "fineSource": "https://www.fedlex.admin.ch/eli/cc/2019/93/fr",
+ "fineNote": "No parking disc, the meter not paid, or parked in a yellow space: a CHF 40 fixed fine (amende d'ordre). Overstaying: CHF 40 up to 2 hours over, CHF 60 up to 4, CHF 100 up to 10",
+ "agency": "Office cantonal des transports (État de Genève)",
+ "scheduleUrl": "https://www.geneve-parking.ch/fr/zones-blanches-et-zones-bleues",
+ "portal": "https://sitg.ge.ch/donnees/otc-stationnement-v-publique",
+ "currency": "CHF",
+ "kinds": true,
+ "languages": [
+  "fr-CH",
+  "en"
+ ],
+ "sources": [
+  {
+   "name": "Stationnement sur la voie publique (SITG, Office cantonal des transports)",
+   "url": "https://sitg.ge.ch/donnees/otc-stationnement-v-publique",
+   "license": "SITG terms of use, access level A (free use, commercial included, with the source): Portail des données SITG (État de Genève), extracted on 15.12.2026",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Communes genevoises (SITG)",
+   "url": "https://sitg.ge.ch/donnees/cad-commune",
+   "license": "SITG terms of use, access level A",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Zones de parcage avec macaron (SITG, Office cantonal des transports)",
+   "url": "https://sitg.ge.ch/jeudonnees/otc-macaron",
+   "license": "SITG terms of use, access level A",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets (the blocks the lines are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors; data/geneva/segments.json is offered under the ODbL",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Zones blanches et zones bleues: hours, tariffs and the disc (Fondation des Parkings)",
+   "url": "https://www.geneve-parking.ch/fr/zones-blanches-et-zones-bleues",
+   "license": "Foundation page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Stationnement et places de parking à Genève (Ville de Genève)",
+   "url": "https://www.geneve.ch/themes/mobilite-transport/stationnement-places-parking-geneve",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Stationner à Genève: yellow boxes (ge.ch)",
+   "url": "https://www.ge.ch/stationner-geneve",
+   "license": "Canton page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "RaLCR (rsGE H 1 05.01), art. 5: the hourly tariff",
+   "url": "https://silgeneve.ch/legis/program/books/rsg/htm/rsg_h1_05p01.htm",
+   "license": "Cantonal law",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Ordonnance sur la signalisation routière (OSR), art. 48a: the Blue Zone and the disc",
+   "url": "https://www.fedlex.admin.ch/eli/cc/1979/1961_1961_1961/fr",
+   "license": "Federal law",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Ordonnance sur les amendes d'ordre (OAO), annex 1: the fixed fines",
+   "url": "https://www.fedlex.admin.ch/eli/cc/2019/93/fr",
+   "license": "Federal law",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Jours fériés officiels (ge.ch)",
+   "url": "https://www.ge.ch/vacances-scolaires-jours-feries/jours-feries-officiels",
+   "license": "Canton page",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Map made from data of the Portail des données SITG (État de Genève), extracted on 15.12.2026. Streets: © OpenStreetMap contributors (ODbL)",
+ "creditUrl": "https://sitg.ge.ch/ressources/conditions-utilisation-donnees",
+ "paidNote": "Pay at the meter with your plate number (francs, euros or card), or by phone (zone code 1200 in the Ville de Genève)",
+ "paidAfterpass": "Not paying: a CHF 40 fixed fine. Staying past the posted stay: CHF 40 up to 2 hours over, CHF 60 up to 4, CHF 100 up to 10.",
+ "discAfterpass": "Blue Zone, Monday to Saturday 8 AM to 7 PM: set the parking disc to the mark after your arrival, then you have one hour; arrive between 11:30 AM and 1:30 PM and you can stay until 2:30 PM. From 7 PM, no disc if you leave by 8 AM. No disc or overstaying: a CHF 40 fixed fine.",
+ "freeAfterpass": "Free, with no time limit in the Canton's data: the sign on the street wins. Most free white zones with a disc limit are left off this map.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the Blue Zone, paid, free and no parking curbs",
+  "hood": "commune",
+  "rule": "Most of Geneva's street parking is the Blue Zone: one hour with the parking disc, Monday to Saturday 8 AM to 7 PM, free at night, on Sundays and on public holidays, and no limit with the macaron for its sector. Paid white zones cost CHF 2.80 an hour in the Ville de Genève and CHF 1.50 elsewhere, Monday to Saturday 8 AM to 7 PM, up to their posted stay. Yellow spaces are reserved, for loading or for the users their sign names.",
+  "afterpass": "Yellow spaces are reserved: for loading (a yellow box or a yellow line with crosses, where stopping to load or to let passengers out is allowed) or for the users their sign names. A car may not park there, day or night: a CHF 40 fixed fine.",
+  "dataNotes": "The curbs come from the Canton's map of public street parking (SITG, Office cantonal des transports), each line placed on the side of the OpenStreetMap street it runs along; a side shows the type of most of its curb. Free white zones whose disc limit holds at any hour, reserved spaces (two wheels, coaches, car sharing, charging, residents at night) and anything else are left out, and a street the map leaves blank is not in the data, not free.",
+  "alerts": "The Blue Zone, paid and yellow space sides have no alerts. The parking timer pings you about 10 minutes before your disc or ticket runs out, on Geneva time.",
+  "holidays": "The Blue Zone and the paid white zones are free on the canton's nine public holidays, as on a Sunday. Yellow spaces hold every day."
+ },
+ "og": {
+  "h1": "Sachez où<br>vous parquer<br>à Genève",
+  "h1Size": 60,
+  "sub": "La zone bleue, les places payantes, gratuites et les cases jaunes de chaque rue, avec leurs horaires et leurs tarifs.",
+  "from": "avec les données du Canton (SITG)",
+  "no": "ZONE BLEUE",
+  "days": "LUNDI AU SAMEDI",
+  "time": "8 <span class=\"to\">–</span> 19 <small>H</small>",
+  "tow": "",
+  "plate": "Disque <em>1 heure</em>"
+ },
+ "words_fr": {
+  "rule": "À Genève, la plupart des places sur la voie publique sont en zone bleue : une heure avec le disque de stationnement, du lundi au samedi de 8h à 19h, gratuit la nuit, le dimanche et les jours fériés, et sans limite avec le macaron de son secteur. Les zones blanches payantes coûtent CHF 2.80 l’heure en Ville de Genève et CHF 1.50 ailleurs, du lundi au samedi de 8h à 19h, jusqu’à la durée affichée. Les cases jaunes sont réservées, aux livraisons ou aux usagers qu’indique le panneau.",
+  "afterpass": "Les cases jaunes sont réservées : aux livraisons (case jaune ou ligne jaune avec des croix, où l’arrêt pour charger, décharger ou laisser descendre des passagers est permis) ou aux usagers qu’indique le panneau. Une voiture ne peut pas y stationner, de jour comme de nuit : amende d’ordre de CHF 40.",
+  "paidAfterpass": "Sans paiement : amende d’ordre de CHF 40. Durée affichée dépassée : CHF 40 jusqu’à 2 heures, CHF 60 jusqu’à 4, CHF 100 jusqu’à 10.",
+  "discAfterpass": "Zone bleue, du lundi au samedi de 8h à 19h : placez la flèche du disque sur le trait qui suit l’heure d’arrivée, puis vous avez une heure ; en arrivant entre 11h30 et 13h30, vous pouvez rester jusqu’à 14h30. Dès 19h, pas de disque si vous repartez avant 8h. Sans disque ou durée dépassée : amende d’ordre de CHF 40.",
+  "freeAfterpass": "Gratuit, sans limite de durée dans les données du Canton : le panneau sur place a raison. La plupart des zones blanches gratuites limitées au disque ne figurent pas sur cette carte.",
+  "paidNote": "Payez à l’horodateur avec votre numéro de plaque (francs, euros ou carte), ou par mobile (code 1200 en Ville de Genève)",
+  "dataNotes": "Les rues viennent de la carte cantonale du stationnement sur la voie publique (SITG, Office cantonal des transports), chaque ligne placée du côté de la rue OpenStreetMap qu’elle longe ; chaque côté montre le type de la plus grande partie de sa bordure. Les zones blanches gratuites dont la limite au disque vaut à toute heure, les places réservées (deux-roues, cars, autopartage, recharge, habitants la nuit) et le reste ne sont pas inclus, et une rue que la carte laisse en blanc n’est pas dans les données : elle n’est pas gratuite pour autant.",
+  "alerts": "Les côtés en zone bleue, payants ou en cases jaunes n’ont pas d’alertes. Le minuteur de stationnement vous prévient environ 10 minutes avant la fin de votre disque ou de votre ticket, à l’heure de Genève.",
+  "tagline": "la zone bleue, les places payantes, gratuites et interdites",
+  "credit": "Carte réalisée sur la base de données du Portail des données SITG (État de Genève), extraites le 15.12.2026. Rues : © les contributeurs d’OpenStreetMap (ODbL)",
+  "fineNote": "Sans disque, sans paiement à l’horodateur, ou garé dans une case jaune : amende d’ordre de CHF 40. Durée dépassée : CHF 40 jusqu’à 2 heures, CHF 60 jusqu’à 4, CHF 100 jusqu’à 10",
+  "holidays": "La zone bleue et les zones blanches payantes sont gratuites les neuf jours fériés officiels du canton, comme un dimanche. Les cases jaunes valent tous les jours.",
+  "zones": {
+   "Ville de Genève": "Ville de Genève",
+   "Outside the Ville de Genève": "Hors de la Ville de Genève",
+   "Blue Zone": "Zone bleue",
+   "Blue Zone, macaron zone 12 (Chêne-Bougeries): no time limit with that macaron": "Zone bleue, zone macaron 12 (Chêne-Bougeries) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 13 (Chêne-Bourg): no time limit with that macaron": "Zone bleue, zone macaron 13 (Chêne-Bourg) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 17 (Cologny): no time limit with that macaron": "Zone bleue, zone macaron 17 (Cologny) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 18A (Confignon Village): no time limit with that macaron": "Zone bleue, zone macaron 18A (Confignon Village) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 18B (Confignon-Bernex): no time limit with that macaron": "Zone bleue, zone macaron 18B (Confignon-Bernex) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 2 (Anières): no time limit with that macaron": "Zone bleue, zone macaron 2 (Anières) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 23A (Grand-Saconnex): no time limit with that macaron": "Zone bleue, zone macaron 23A (Grand-Saconnex) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 28A (Grand-Lancy): no time limit with that macaron": "Zone bleue, zone macaron 28A (Grand-Lancy) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 28B (Petit-Lancy): no time limit with that macaron": "Zone bleue, zone macaron 28B (Petit-Lancy) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 30A (Meyrin - secteur Village): no time limit with that macaron": "Zone bleue, zone macaron 30A (Meyrin - secteur Village) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 30B (Meyrin - secteur Cité): no time limit with that macaron": "Zone bleue, zone macaron 30B (Meyrin - secteur Cité) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 30C (Meyrin - secteur Cointrin): no time limit with that macaron": "Zone bleue, zone macaron 30C (Meyrin - secteur Cointrin) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 31A (Onex): no time limit with that macaron": "Zone bleue, zone macaron 31A (Onex) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 33A (Plan-les-Ouates): no time limit with that macaron": "Zone bleue, zone macaron 33A (Plan-les-Ouates) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 34 (Chambésy-Dessous): no time limit with that macaron": "Zone bleue, zone macaron 34 (Chambésy-Dessous) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 36 (Puplinge): no time limit with that macaron": "Zone bleue, zone macaron 36 (Puplinge) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 40A (Thônex): no time limit with that macaron": "Zone bleue, zone macaron 40A (Thônex) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 40B (Thônex): no time limit with that macaron": "Zone bleue, zone macaron 40B (Thônex) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 40C (Thônex): no time limit with that macaron": "Zone bleue, zone macaron 40C (Thônex) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 40D (Thônex): no time limit with that macaron": "Zone bleue, zone macaron 40D (Thônex) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 41 (Troinex): no time limit with that macaron": "Zone bleue, zone macaron 41 (Troinex) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 43A (Vernier - Avanchets): no time limit with that macaron": "Zone bleue, zone macaron 43A (Vernier - Avanchets) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 43B (Vernier - Village): no time limit with that macaron": "Zone bleue, zone macaron 43B (Vernier - Village) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 43C (Vernier - Aïre-Lignon): no time limit with that macaron": "Zone bleue, zone macaron 43C (Vernier - Aïre-Lignon) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 44A (Versoix): no time limit with that macaron": "Zone bleue, zone macaron 44A (Versoix) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 44B (Versoix): no time limit with that macaron": "Zone bleue, zone macaron 44B (Versoix) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 44C (Versoix): no time limit with that macaron": "Zone bleue, zone macaron 44C (Versoix) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 45 (Veyrier): no time limit with that macaron": "Zone bleue, zone macaron 45 (Veyrier) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 5 (La Croix-de-Rozon): no time limit with that macaron": "Zone bleue, zone macaron 5 (La Croix-de-Rozon) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone 8 (Carouge): no time limit with that macaron": "Zone bleue, zone macaron 8 (Carouge) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone B (Cité): no time limit with that macaron": "Zone bleue, zone macaron B (Cité) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone D (Eaux-Vives): no time limit with that macaron": "Zone bleue, zone macaron D (Eaux-Vives) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone E (Tranchées Rive): no time limit with that macaron": "Zone bleue, zone macaron E (Tranchées Rive) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone F (Florissant): no time limit with that macaron": "Zone bleue, zone macaron F (Florissant) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone G (Champel): no time limit with that macaron": "Zone bleue, zone macaron G (Champel) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone H (Cluse): no time limit with that macaron": "Zone bleue, zone macaron H (Cluse) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone I (Jonction): no time limit with that macaron": "Zone bleue, zone macaron I (Jonction) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone J (Saint-Jean): no time limit with that macaron": "Zone bleue, zone macaron J (Saint-Jean) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone K (Grand-Pré): no time limit with that macaron": "Zone bleue, zone macaron K (Grand-Pré) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone L (Pâquis): no time limit with that macaron": "Zone bleue, zone macaron L (Pâquis) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone M (Nations): no time limit with that macaron": "Zone bleue, zone macaron M (Nations) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone N (Sécheron): no time limit with that macaron": "Zone bleue, zone macaron N (Sécheron) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone O (Acacias - Vernets): no time limit with that macaron": "Zone bleue, zone macaron O (Acacias - Vernets) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone P (Petit-Saconnex): no time limit with that macaron": "Zone bleue, zone macaron P (Petit-Saconnex) : sans limite de temps avec ce macaron",
+   "Blue Zone, macaron zone Q (Vieusseux-Charmilles-Jardins d'Aïre): no time limit with that macaron": "Zone bleue, zone macaron Q (Vieusseux-Charmilles-Jardins d'Aïre) : sans limite de temps avec ce macaron"
+  },
+  "phrases": [
+   [
+    "You're on Geneva's map.",
+    "Vous êtes sur la carte de Genève."
+   ],
+   [
+    "Geneva communes",
+    "Les communes de Genève"
+   ],
+   [
+    "Parking rules by Geneva commune",
+    "Le stationnement à Genève, par commune"
+   ],
+   [
+    "You're on Geneva's map,",
+    "You're on Genève's map,"
+   ],
+   [
+    "outside Geneva,",
+    "outside Genève,"
+   ],
+   [
+    "only covers Geneva.",
+    "only covers Genève."
+   ],
+   [
+    "No matching Geneva street",
+    "No matching Genève street"
+   ],
+   [
+    "Geneva parking rules map",
+    "Genève parking rules map"
+   ],
+   [
+    "Geneva parking map",
+    "Genève parking map"
+   ],
+   [
+    "Geneva's rules & data sources",
+    "Genève's rules & data sources"
+   ],
+   [
+    "Geneva open data",
+    "Genève open data"
+   ],
+   [
+    " Built on the City's open data.",
+    " Fait avec les données du Canton (SITG)."
+   ]
+  ]
+ }
+}

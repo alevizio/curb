@@ -89,6 +89,11 @@
     "maxzoom": 13,
     "bytes": 7455540
   },
+  "geneva": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 13086222
+  },
   "gent": {
     "build": "20261214",
     "maxzoom": 13,
