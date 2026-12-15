@@ -55,7 +55,8 @@ export function sanitizeRule(rule) {
   // a rule that runs on holidays anyway (1), a side-switching rule, applied only while the City enforces it (4; lib/city.js),
   // one closing both sides (8), a City crew sweep that the City's other holidays stop too (16), a no parking rule that is
   // not a sweep (32: its night push says "no parking"), or one for cars without the zone's permit (256: Camden's "permit
-  // holders only", in its pushes); absent on every San Francisco and Boston rule
+  // holders only", Amsterdam's "vergunninghouders", Gent's residents' bays, in its pushes); absent on every San Francisco and
+  // Boston rule
   const flags = Number(rule.flags) & (61 | 256);
   if (flags) out.flags = flags;
   // A seasonal rule's months (Boston sweeps April to November): kept only when they leave some month out, so a
@@ -85,9 +86,10 @@ const blockId = (v, city) => (city !== 'boston' && CITY_IDS.includes(city)
 const unknownCity = (v) => v != null && v !== '' && !CITY_IDS.includes(v);
 // The language of the page the watch was turned on from (owner pick 2026-12-08, "Build French alerts"): French when that page
 // showed French (lib/i18n-fr.js), so its pushes are worded in French (lib/notify-core.js), Spanish when it showed Spanish
-// (lib/i18n-es.js, Buenos Aires), Swedish when it showed Swedish (lib/i18n-sv.js, Stockholm). Only 'fr', 'es' and 'sv' are
-// kept: anything else, and a save from the English page, leaves no field, so an English watch stores exactly as before.
-const LANGS = ['fr', 'es', 'sv'];
+// (lib/i18n-es.js, Buenos Aires), Swedish when it showed Swedish (lib/i18n-sv.js, Stockholm), Dutch when it showed Dutch
+// (lib/i18n-nl.js: Amsterdam, Den Haag, Gent). Only 'fr', 'es', 'sv' and 'nl' are kept: anything else, and a save from the
+// English page, leaves no field, so an English watch stores exactly as before.
+const LANGS = ['fr', 'es', 'sv', 'nl'];
 export const langField = (v) => (LANGS.includes(v) ? { lang: v } : {});
 // Montréal's snow loading (owner pick 2026-12-10, "Preview map + alerts"; lib/snow-ui.js on /montreal?neige=1): the watched
 // side's id as the City's Info-Neige writes it (COTE_RUE_ID = the block × 10 + 1 right | 2 left), so the sender can push its

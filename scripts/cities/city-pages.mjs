@@ -152,6 +152,18 @@ export function swedishOf(id) {
 }
 const swedishScript = (words) => `<script src="/lib/i18n-sv.js?v=${ver('lib/i18n-sv.js')}"></script>
 <script>window.CURB_SV&&CURB_SV.startI18n(${jsonLd(words)},{read:true});</script>`;
+// A Dutch-language city's readable pages (city.json words_nl: Amsterdam, Den Haag, Gent) in Dutch as they render, like its map
+// (lib/i18n-nl.js: Dutch unless the browser's first language is English, the map's choice kept on the device), its own sentences
+// as phrases, Gent's in Belgium's words
+function dutchLayer(id) {
+  let c; try { c = JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8')); } catch { return ''; }
+  const w = c.words || {}, n = c.words_nl, cut = (x) => String(x || '').replace(/\.$/, '');
+  if (!n) return '';
+  const pairs = [[w.rule, n.rule], [w.alerts, n.alerts], [w.dataNotes, n.dataNotes], [w.holidays, n.holidays], [c.fineNote && cut(c.fineNote) + '.', n.fineNote && cut(n.fineNote) + '.'],
+    [c.agency, n.agency], ...(w.faq || []).flatMap(([q, a], i) => [[q, ((n.faq || [])[i] || [])[0]], [a, ((n.faq || [])[i] || [])[1]]]),
+    ...(c.sources || []).map((x, i) => [x.name, ((n.sources || [])[i])])].filter(([en, t]) => en && t);
+  return `\n<script src="/lib/i18n-nl.js?v=${ver('lib/i18n-nl.js')}"></script>\n<script>window.CURB_NL&&CURB_NL.startI18n(${JSON.stringify(pairs).replace(/</g, '\\u003c')},${JSON.stringify({ ...((c.languages || []).includes('nl-BE') ? { be: true } : {}), ...(n.hood ? { hood: n.hood } : {}) })});</script>`;
+}
 // A British city's readable pages (city.json languages 'en-GB': Camden) in British English, as its map is: the text and the
 // attributes people read go through lib/i18n-gb.js (gbHtml) as the page is written
 const britishCity = (id) => { try { return (JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8')).languages || []).includes('en-GB'); } catch { return false; } };
@@ -201,7 +213,7 @@ ${jsonLd(ld)}
 <main>
 ${body}
 </main>
-${script}
+${script}${city ? dutchLayer(city.id) : ''}
 </body>
 </html>
 `;

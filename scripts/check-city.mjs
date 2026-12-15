@@ -408,6 +408,90 @@ try {
     await f.close();
   }
 
+  // a city that offers Dutch (city.json languages 'nl', or 'nl-BE' for a Flemish one: Amsterdam, Den Haag, Gent; lib/i18n-nl.js): the ⓘ
+  // menu switches language, and in Dutch a paid, a loading or permit and a never side read Dutch, with the European checks of
+  // docs/multi-city/europe.md: dates day first ("di 15 dec"), the 24 hour clock ("9:00–19:00"), euros as Dutch writes them ("€ 6,98
+  // per uur" on the paid card), Celsius; Belgium's words on a Flemish page ("betalend parkeren", "alleen bewoners"); a permit side's
+  // alert keeping its flag (256); and a city with its City's temporary bans (city.json suspensions: Gent) shows one on the street's
+  // card, from a fixture standing in for the live data
+  if (langs.some((l) => /^nl\b/.test(l))) {
+    const be = langs.includes('nl-BE');
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('nl: ' + e.message));
+    const weather = [];
+    f.on('request', (r) => { if (/open-meteo\.com/.test(r.url())) weather.push(r.url()); });
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'nl'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    // a ban on the paid side's street, on now (lib/gent-bans.js reads the City's records near the street): answered by a fixture
+    let banOn = null;
+    if (city.suspensions) {
+      await f.setRequestInterception(true);
+      f.on('request', (r) => {
+        if (!r.url().includes(`/datasets/${city.suspensions.dataset}/records`) || !banOn) return r.continue();
+        const d = (t) => { const x = new Date(t); return `${String(x.getUTCDate()).padStart(2, '0')}/${String(x.getUTCMonth() + 1).padStart(2, '0')}/${x.getUTCFullYear()}`; };
+        const [lo, la] = banOn.pt, box = [[lo - 0.00004, la - 0.00002], [lo + 0.00004, la - 0.00002], [lo + 0.00004, la + 0.00002], [lo - 0.00004, la + 0.00002], [lo - 0.00004, la - 0.00002]];
+        r.respond({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({ total_count: 1, results: [{
+          dossierid: 900001, status: 'Vergund', sdatum: d(Date.now() - 864e5), startuur: '07:00', edatum: d(Date.now() + 2 * 864e5), einduur: '17:00', type: 'werfwagen',
+          geometry: { type: 'Feature', geometry: { type: 'Polygon', coordinates: [box] }, properties: {} } }] }) });
+      });
+    }
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await f.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+    // a paid side with a priced rule, and a point 5 m off its line on its side (the fixture's ban), at street zoom
+    const q = await f.evaluate(async () => {
+      for (const bl of await PLACE.load()) for (const [lr, , rules] of bl.d) if (rules.length && rules.every((r) => r[5] & 128) && rules.some((r) => r[7])) {
+        const m = PLACE.midpoint(bl.g), i = Math.max(1, Math.min(bl.g.length - 1, Math.floor(bl.g.length / 2))), a = bl.g[i - 1], z = bl.g[i], k = Math.cos(m[1] * Math.PI / 180);
+        const dx = (z[0] - a[0]) * k, dy = z[1] - a[1], n = Math.hypot(dx, dy) || 1, s = lr === 'L' ? 1 : -1;
+        return { c: String(bl.c), lr, m, pt: [m[0] + (s * -dy / n) * 5 / 111320 / k, m[1] + (s * dx / n) * 5 / 111320] };
+      }
+      return null;
+    });
+    banOn = q;
+    const sheets = [];
+    if (q) {
+      await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), q);
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, q.c).catch(() => {});
+      await f.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.kind === 'paid') || segCache.find((y) => y.side.kind === 'paid'); if (o) openSheet(o.group, o.side.key); }, q);
+      if (city.suspensions) await f.waitForFunction(() => document.querySelector('#towSlot .tow'), { timeout: 20000, polling: 250 }).catch(() => {});
+      await new Promise((r) => setTimeout(r, 500));
+      sheets.push(await f.evaluate(() => ({ text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(), card: document.querySelector('#sheetBody .pcard')?.innerText.replace(/\s+/g, ' ').trim() || '',
+        tow: document.getElementById('towSlot')?.textContent.replace(/\s+/g, ' ').trim() || '' })));
+    }
+    // a side with no parking or permit hours, and a never side
+    const spots = [];
+    for (const want of ['ban', 'never']) {
+      const at = await f.evaluate(async (want) => { for (const bl of await PLACE.load()) for (const [lr, , rules] of bl.d) {
+        const never = rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 1)), ban = !never && rules.some((r) => r[5] & 32);
+        if (want === 'ban' ? ban : never) return { c: String(bl.c), lr, m: PLACE.midpoint(bl.g) }; } return null; }, want);
+      if (!at) continue;
+      await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
+      const v = await f.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.rows.some((r) => r.cnnrightleft === x.lr)); if (!o) return null;
+        openSheet(o.group, o.side.key); const sp = o.side.ns ? alertSpotFor(o.group, o.side, o.side.ns, o.side.row) : null;
+        return { flags: sp ? (sp.rules || []).map((r) => r.flags || 0) : [] }; }, at);
+      await new Promise((r) => setTimeout(r, 500));
+      spots.push({ want, ...v, text: await f.evaluate(() => document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim()) });
+    }
+    const nl = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' '),
+      bar: document.getElementById('barDate')?.textContent || '' }));
+    const all = [...sheets.map((x) => x.text), ...spots.map((x) => x.text)].join(' ¦ ') + ' ' + nl.menu;
+    check(nl.lang === (be ? 'nl-BE' : 'nl') && nl.item === 'English' && nl.search === 'Zoek een straat…'
+      && !/\b(Park until|Paid parking|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar|Permit holders|any time|Schedule|now|until|tomorrow|tonight|today|posted sign|final word|no account)\b/.test(all),
+      `in Dutch the page reads Dutch (${[...sheets.map((x) => x.text), ...spots.map((x) => x.text)].map((t) => t.slice(0, 50)).join(' ¦ ')})`);
+    check(!/\d(:\d{2})? ?(AM|PM)\b|\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(all + ' ' + nl.bar) && /\b\d{1,2}:\d{2}\b/.test(all)
+      && /\b(ma|di|wo|do|vr|za|zo) \d{1,2} (jan|feb|mrt|apr|mei|jun|jul|aug|sep|okt|nov|dec)\b/.test(nl.bar),
+      `in Dutch: dates day first and the 24 hour clock (${nl.bar})`);
+    if (sheets.length) check(/^€\s\d+,\d{2}( tot €\s\d+,\d{2})? per uur/.test(sheets[0].card) && (be ? /Betalend parkeren|Gratis tot/i.test(sheets[0].text) : /Betaald parkeren|Gratis tot/i.test(sheets[0].text)),
+      `in Dutch: the paid card's price as Dutch writes euros (${sheets[0].card})`);
+    const permit = spots.find((x) => x.want === 'ban' && x.flags.some((fl) => fl & 256));
+    if (permit) check(new RegExp(be ? 'alleen bewoners|Alleen bewoners' : 'alleen vergunninghouders|Alleen vergunninghouders').test(permit.text), `in Dutch: a permit side says ${be ? '"alleen bewoners"' : '"alleen vergunninghouders"'} and its alert keeps the flag (flags ${permit.flags})`);
+    if (city.suspensions && sheets.length) check(/^Tijdelijk parkeerverbod · nu tot (ma|di|wo|do|vr|za|zo) \d{1,2} \w{3} · 7:00–17:00/.test(sheets[0].tow) && /Bron: Stad Gent/.test(sheets[0].tow) && /Het bord op straat gaat voor/.test(sheets[0].tow),
+      `in Dutch: a temporary parking ban on the street shows on its card, with its details and source (${sheets[0].tow.slice(0, 80)})`);
+    check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `in Dutch: the weather in Celsius (${weather.length} reads)`);
+    await f.close();
+  }
+
   // a city with a winter rule (city.json winter: Madison): as the City's switch says today, then on an enforced night (a weekly
   // rule, Duluth's, is checked below)
   if (city.winter && !city.winter.declared && !city.winter.weekly && !city.winter.daily && !city.winter.semiweekly) {

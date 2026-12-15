@@ -33,8 +33,9 @@ const cap1 = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 const ver = (f) => createHash('sha1').update(fs.readFileSync(ROOT + f)).digest('hex').slice(0, 8);
 const CONFIGS_V = ver('lib/city-configs.js'), CITY_V = ver('lib/city.js'), FR_V = ver('lib/i18n-fr.js'), WINTER_V = ver('lib/winter-ui.js');
 const ES_V = fs.existsSync(ROOT + 'lib/i18n-es.js') ? ver('lib/i18n-es.js') : '';
-const GB_V = ver('lib/i18n-gb.js'), SUSP_V = ver('lib/camden-suspensions.js');
+const GB_V = ver('lib/i18n-gb.js');
 const SV_V = ver('lib/i18n-sv.js');
+const NL_V = ver('lib/i18n-nl.js');
 const SNOW_V = ver('lib/snow-ui.js') + ver('lib/snow-core.js').slice(0, 4);
 // The basemap (scripts/cities/basemap-city.mjs): the parchment style, drawn live by MapLibre from the city's one vector file.
 const BASEMAPS = fs.existsSync(ROOT + 'basemap/cities/index.json') ? JSON.parse(fs.readFileSync(ROOT + 'basemap/cities/index.json', 'utf8')) : {};
@@ -75,9 +76,10 @@ function cityPage(id) {
   // A British city (city.json languages: ['en-GB'], Camden): lib/i18n-gb.js rewrites the page in British English as it renders
   // (dates day first, "8.30am", "kerb", "Pay by phone"), for everyone: no language switch. Its own words are British already.
   const british = (c.languages || []).includes('en-GB');
-  // A city whose Council publishes its parking bay suspensions (city.json `suspensions`, Camden): its card shows them where
-  // San Francisco's shows its temporary no-parking signs (lib/camden-suspensions.js, read live per street like lib/tow.js).
-  const susp = !!c.suspensions;
+  // A city whose Council publishes its parking bay suspensions (city.json `suspensions`, Camden), or its City its temporary parking
+  // bans (Gent, with the script that reads them: `suspensions.script`): its card shows them where San Francisco's shows its
+  // temporary no-parking signs (lib/camden-suspensions.js, lib/gent-bans.js: read live per street like lib/tow.js).
+  const susp = c.suspensions ? c.suspensions.script || 'camden-suspensions' : '';
   // A city with permit holders' hours (rule flag 256, Camden): its no parking words are the sign's, "Permit holders only"
   const permits = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 256)));
   // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js; a city in
@@ -110,6 +112,21 @@ function cityPage(id) {
   // A rule whose season starts or ends inside a month (segments.json's 9th element, Stockholm's "11-01/05-15"): its days ride
   // in the sheet's season words and in a saved alert's rules (lib/city.js, api/_spot.js)
   const seasonDays = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => typeof r[8] === 'string')));
+  // A city that offers Dutch (city.json languages 'nl' or 'nl-BE' + words_nl: Amsterdam, Den Haag, Gent), the same way through
+  // lib/i18n-nl.js; a Flemish city's page (nl-BE: Gent) with Belgium's words.
+  const dutch = !french && !spanish && (c.languages || []).some((l) => /^nl\b/.test(l)) && c.words_nl;
+  const flemish = !!dutch && (c.languages || []).includes('nl-BE');
+  // the layer's options: Belgium's words, and the city's word for its neighborhoods (Den Haag's "wijk"; else the layer's own)
+  const nlOpts = dutch ? JSON.stringify({ ...(flemish ? { be: true } : {}), ...(c.words_nl.hood ? { hood: c.words_nl.hood } : {}) }) : '';
+  const nlWords = dutch ? [[words.rule, c.words_nl.rule], [' Tap where you parked for the rules.', ' Tik waar je geparkeerd staat voor de regels.'],
+    [`You're on ${c.name}'s map.`, `Je bent op de kaart van ${c.name}.`],
+    ...(pub ? [[' Built on the City\'s open data.', ' Gemaakt met de open data van de gemeente.']] : []),
+    [words.afterpass, c.words_nl.afterpass], [words.dataNotes, c.words_nl.dataNotes], [words.alerts, c.words_nl.alerts],
+    // the credit: in the menu with its period ("…. The posted sign is always the final word."), on the welcome card without
+    [c.paidNote, c.words_nl.paidNote], [c.paidAfterpass, c.words_nl.paidAfterpass], [c.credit, c.words_nl.credit],
+    [c.credit && c.credit.replace(/\.$/, ''), c.words_nl.credit && c.words_nl.credit.replace(/\.$/, '')],
+    // the paid card's zones (segments.json `paid`: Gent's "Red zone"), as the City's signs name them
+    ...Object.entries(c.words_nl.zones || {})].filter(([en, t]) => en && t) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;
@@ -260,11 +277,12 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')}${spain ? ",'es-ES'" : ''});</script>` : '')
       + (british ? `\n<script src="/lib/i18n-gb.js?v=${GB_V}"></script>\n<script>window.CURB_GB&&CURB_GB.startI18n([]);</script>` : '')
       + (swedish ? `\n<script src="/lib/i18n-sv.js?v=${SV_V}"></script>\n<script>window.CURB_SV&&CURB_SV.startI18n(${JSON.stringify(svWords).replace(/</g, '\\u003c')});</script>` : '')
+      + (dutch ? `\n<script src="/lib/i18n-nl.js?v=${NL_V}"></script>\n<script>window.CURB_NL&&CURB_NL.startI18n(${JSON.stringify(nlWords).replace(/</g, '\\u003c')},${nlOpts});</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
-    ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french || spanish || swedish ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
+    ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french || spanish || swedish || dutch ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></span>
-          <span class="im-tx">${french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>' : '<b>Español</b><small>Ver el mapa en español</small>'}</span>
+          <span class="im-tx">${french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>' : dutch ? '<b>Nederlands</b><small>Bekijk de kaart in het Nederlands</small>' : '<b>Español</b><small>Ver el mapa en español</small>'}</span>
         </button>
 ` : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
     ['retry it like the time core', "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');}",
@@ -332,8 +350,9 @@ const placeSides=rows=>new Set(rows.map(r=>r.cnn+r.cnnrightleft)).size;
     ['no SF ticket, sweeper or route files', /loadEnforcement\(\);[^\n]*\nloadSweeps\(\);[^\n]*\nloadRoutes\(\);[^\n]*\n/, ''],
     ['no SF hill file', /loadGrades\(\);[^\n]*\n/, ''],
     ['no SF hill words', '<script src="/lib/hill.js?v=3"></script>\n', ''],
-    // the temporary no-parking line: DataSF, SF only; a city with its Council's suspensions (Camden) reads those instead
-    ['no SF tow words', '<script src="/lib/tow.js?v=2"></script>\n', susp ? `<script src="/lib/camden-suspensions.js?v=${SUSP_V}"></script>\n` : ''],
+    // the temporary no-parking line: DataSF, SF only; a city with its Council's suspensions (Camden) or its City's temporary bans
+    // (Gent) reads those instead
+    ['no SF tow words', '<script src="/lib/tow.js?v=2"></script>\n', susp ? `<script src="/lib/${susp}.js?v=${ver(`lib/${susp}.js`)}"></script>\n` : ''],
     ['no SF tow permits', '  loadTow(group.cnn);\n', susp ? '  loadTow(group.cnn);\n' : ''],
     ['no SF ticket history words', '<script src="/lib/tickets.js?v=1"></script>\n', ''],
     ['no SF schedule fixes', '<script src="/lib/sf-fixes.js?v=2"></script>\n', ''],
@@ -518,8 +537,9 @@ if(CAN_HOVER){
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines
   if (british) edits.push(['British English', '<html lang="en">', '<html lang="en-GB">']);
-  // permit holders' hours (rule flag 256, Camden): a no parking rule for a car without the zone's permit, worded as its sign is
-  // ("Permit holders only") wherever the page says "no parking" for it: the verdict, the facts ("Permit only", the column is narrow), the schedule line, the other
+  // permit holders' hours (rule flag 256: Camden; Amsterdam's vergunninghouders, Gent's residents): a no parking rule for a car
+  // without the zone's permit, worded as its sign is ("Permit holders only"; lib/i18n-nl.js says "Alleen vergunninghouders", in
+  // Gent "Alleen bewoners") wherever the page says "no parking" for it: the verdict, the facts ("Permit only", the column is narrow), the schedule line, the other
   // side's badge and line, the hover card. `ban` becomes the rule's words; its other rules keep "No parking".
   if (permits) edits.push(
     ['permit: words', 'const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;',
