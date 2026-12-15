@@ -56,6 +56,11 @@ export const PUBLIC = [
   // City's parking bays (Amsterdam and Den Haag CC0, with RDW's paid areas, CC0; Gent under the Modellicentie Gratis Hergebruik,
   // credit Stad Gent) on the countries' own road files (NWB, CC0; Gent's road segments), Gent's temporary bans read live
   'amsterdam', 'den-haag', 'gent',
+  // owner, 2026-12-15 (their turn after the Dutch cities): Valencia and Madrid, in Spain's Spanish with the shared paid card;
+  // Valencia's ORA blue and green zones from the colour of its road markings, its orange zone left out until the page has a
+  // "paid, then residents only" view; Madrid's SER spaces, priced by environmental label. Each City's data (CC BY 4.0, credited)
+  // on OpenStreetMap streets (ODbL, segments.json marked)
+  'valencia', 'madrid',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

@@ -40,7 +40,10 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
   // their provinces, in Dutch and English; Gent's Flanders too
   amsterdam: ['north holland', 'noord holland'], 'den-haag': ['south holland', 'zuid holland'],
-  gent: ['east flanders', 'oost vlaanderen', 'flanders', 'vlaanderen'] };
+  gent: ['east flanders', 'oost vlaanderen', 'flanders', 'vlaanderen'],
+  // their autonomous communities in Spanish, Valencian and English, and Valencia's province
+  valencia: ['comunitat valenciana', 'comunidad valenciana', 'valencian community', 'pais valencia', 'valencia'],
+  madrid: ['comunidad de madrid', 'community of madrid', 'madrid'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);

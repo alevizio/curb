@@ -459,6 +459,29 @@ Sources:
 - Snow Emergency Zone map (City of Madison) (license: City page): https://www.cityofmadison.com/live-work/winter/parking/declared-snow-emergencies
 - Winter parking rules, MGO 12.1335 (license: facts): https://www.cityofmadison.com/live-work/winter/parking
 
+## Madrid, Spain
+
+Map: https://curb.guide/madrid. Rules page: https://curb.guide/madrid/about. JSON: https://curb.guide/data/madrid/city.json
+
+Parking rules. Inside Madrid's SER area every space on the street is paid, Monday to Friday 9 AM to 9 PM and Saturday 9 AM to 3 PM (in August and on 24 and 31 December, 9 AM to 3 PM). Anyone may park in a blue space for up to 4 hours; green spaces are for the barrio's residents first, and anyone else pays more, 2 hours at most. The price goes by the car's environmental label. Sundays and holidays are free.
+
+The sign and the meter win.
+
+Fine: €90. Tow: not stated.
+
+Ayuntamiento de Madrid (Servicio de Estacionamiento Regulado) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Epiphany / Three Kings' Day (Tue, Jan 6, 2026); Maundy Thursday (Thu, Apr 2, 2026); Good Friday (Fri, Apr 3, 2026); Labour Day (Fri, May 1, 2026); Community of Madrid Day (Sat, May 2, 2026); San Isidro (Fri, May 15, 2026); Assumption of Mary (Sat, Aug 15, 2026); National Day of Spain (Mon, Oct 12, 2026); All Saints' Day (Monday after) (Mon, Nov 2, 2026); Our Lady of La Almudena (Mon, Nov 9, 2026); Constitution Day (Monday after) (Mon, Dec 7, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Epiphany / Three Kings' Day (Wed, Jan 6, 2027); Saint Joseph's Day (Fri, Mar 19, 2027); Maundy Thursday (Thu, Mar 25, 2027); Good Friday (Fri, Mar 26, 2027); Labour Day (Sat, May 1, 2027); San Isidro (Sat, May 15, 2027); Assumption of Mary (Monday after) (Mon, Aug 16, 2027); National Day of Spain (Tue, Oct 12, 2027); All Saints' Day (Mon, Nov 1, 2027); Our Lady of La Almudena (Tue, Nov 9, 2027); Constitution Day (Mon, Dec 6, 2027); Immaculate Conception (Wed, Dec 8, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Servicio-de-Estacionamiento-Regulado-SER-Horario-delimitacion-territorial-y-ambitos-diferenciados-/?vgnextfmt=default&vgnextoid=6f18e4ce78dd6410VgnVCM1000000b205a0aRCRD&vgnextchannel=220e31d3b28fe410VgnVCM1000000b205a0aRCRD
+
+Sources:
+- Servicio de Estacionamiento Regulado (SER): calles y número de plazas, datos.madrid.es (license: CC BY 4.0, Ayuntamiento de Madrid): https://datos.madrid.es/dataset/218228-0-ser-calles
+- Zonas del Servicio de Estacionamiento Regulado (SER), datos.madrid.es (license: CC BY 4.0, Ayuntamiento de Madrid): https://datos.madrid.es/dataset/200077-0-zona-ser
+- Multas de circulación: detalle (the check of the hours and sides), datos.madrid.es (license: CC BY 4.0, Ayuntamiento de Madrid): https://datos.madrid.es/dataset/210104-0-multas-circulacion-detalle
+- OpenStreetMap streets (the blocks the SER's spaces are placed on) (license: ODbL 1.0, © OpenStreetMap contributors; data/madrid/segments.json is offered under the ODbL): https://www.openstreetmap.org/copyright
+- SER: horario, delimitación territorial y ámbitos diferenciados (madrid.es) (license: City page): https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Servicio-de-Estacionamiento-Regulado-SER-Horario-delimitacion-territorial-y-ambitos-diferenciados-/?vgnextfmt=default&vgnextoid=6f18e4ce78dd6410VgnVCM1000000b205a0aRCRD&vgnextchannel=220e31d3b28fe410VgnVCM1000000b205a0aRCRD
+- Ordenanza Fiscal Reguladora de la Tasa por Estacionamiento de Vehículos en Determinadas Zonas de la Capital (2026 text) (license: City regulation): https://sede.madrid.es/eli/es-md-01860896/odnz/1998/12/18/(22)/con/20251010/spa/html
+- Fiestas laborales 2026 and 2027 (BOE), and the City's local days (license: Official gazette): https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254
+
 ## Malden, Massachusetts
 
 Map: https://curb.guide/malden. Rules page: https://curb.guide/malden/about. JSON: https://curb.guide/data/malden/city.json
@@ -1006,6 +1029,26 @@ Sources:
 - Street Sweeping Routes (Public Works, Road Maintenance Division) (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://data.lacounty.gov/datasets/los-angeles-county-public-works-road-maintenance-division-street-sweeping-routes
 - CAMS Address Lines (LA County eGIS) (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0
 - Unincorporated LA County communities (Board of Supervisors boundaries) (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/Unincorporated_LA_County/FeatureServer/0
+
+## Valencia, Spain
+
+Map: https://curb.guide/valencia. Rules page: https://curb.guide/valencia/about. JSON: https://curb.guide/data/valencia/city.json
+
+Parking rules. Valencia's ORA paints its curbs by colour. In the blue zone everyone pays at the meter, 2 hours at most, Monday to Saturday 9 AM to 2 PM and 4 PM to 8 PM; it is free outside those hours and on holidays. The green zone is for residents only, at every hour. The orange zone, paid for visitors in its hours and residents only the rest of the time, is not on this map yet.
+
+Zona Verde: residents only, at every hour of every day.
+
+Ajuntament de València (the ORA) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Epiphany / Three Kings' Day (Tue, Jan 6, 2026); Sant Vicent Màrtir (Thu, Jan 22, 2026); Saint Joseph's Day (Thu, Mar 19, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); Sant Vicent Ferrer (Mon, Apr 13, 2026); Labour Day (Fri, May 1, 2026); Saint John's Day (Wed, Jun 24, 2026); Assumption of Mary (Sat, Aug 15, 2026); Valencian Community Day (Fri, Oct 9, 2026); National Day of Spain (Mon, Oct 12, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Epiphany / Three Kings' Day (Wed, Jan 6, 2027); Sant Vicent Màrtir (Fri, Jan 22, 2027); Saint Joseph's Day (Fri, Mar 19, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); Sant Vicent Ferrer (Mon, Apr 5, 2027); Labour Day (Sat, May 1, 2027); Valencian Community Day (Sat, Oct 9, 2027); National Day of Spain (Tue, Oct 12, 2027); All Saints' Day (Mon, Nov 1, 2027); Constitution Day (Mon, Dec 6, 2027); Immaculate Conception (Wed, Dec 8, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://ora-valencia.es/horarios-y-tarifas/
+
+Sources:
+- Aparcamientos ORA and Señalización Horizontal (the ORA's road markings and the ordinary bays beside them), València Open Data (license: CC BY 4.0, Ajuntament de València): https://opendata.vlci.valencia.es/dataset/aparcaments-ora-aparcamientos-ora
+- Distritos and Barrios, València Open Data (license: CC BY 4.0, Ajuntament de València): https://opendata.vlci.valencia.es/dataset/districtes-distritos
+- OpenStreetMap streets (the blocks the ORA bays are placed on) (license: ODbL 1.0, © OpenStreetMap contributors; data/valencia/segments.json is offered under the ODbL): https://www.openstreetmap.org/copyright
+- ORA València: horarios y tarifas, preguntas frecuentes (license: The ORA service's page): https://ora-valencia.es/horarios-y-tarifas/
+- Ordenanza Fiscal Reguladora de la Tasa por Estacionamiento de Vehículos en la Vía Pública (license: City regulation): https://sede.valencia.es/sede/descarga/doc/DOCUMENT_1_ORD0043_C
+- Fiestas laborales 2026 and 2027 (BOE), and the City's local days (license: Official gazette): https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254
 
 ## Washington, DC, District of Columbia
 

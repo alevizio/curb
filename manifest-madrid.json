@@ -1,7 +1,7 @@
 {
-  "name": "CURB Madrid (preview)",
+  "name": "CURB Madrid",
   "short_name": "CURB Madrid",
-  "description": "Madrid parking rules, block by block. A preview on the City's open data.",
+  "description": "Madrid parking rules, block by block, from the City's open data.",
   "start_url": "/madrid",
   "scope": "/",
   "display": "standalone",

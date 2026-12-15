@@ -1,7 +1,7 @@
 # Valencia, Spain
 
 Built 2026-12-15 by [city-build.md](city-build.md), after Barcelona ([barcelona.md](barcelona.md)) and beside Madrid
-([madrid.md](madrid.md)). A local preview: not in `scripts/cities/public.mjs`.
+([madrid.md](madrid.md)). **Public since 15 December 2026** (`scripts/cities/public.mjs`), without the orange zone (below).
 Build: `node scripts/cities/valencia.mjs [--refresh]` (inputs cached in `private/cache/valencia/`, about 110 MB: the ordinary
 white bays are 188,220 strokes), tests: `npx vitest run scripts/cities/valencia.test.mjs`. Output: `data/valencia/segments.json`
 (0.31 MB), `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
@@ -140,6 +140,8 @@ with the card (€2.10 an hour, 2 hours max), then "No parking · residents only
 C: show it as residents-only hours
 only (no price, and "Park until 7 PM" would hide the 2 hour limit). B is the one that says the rule.
 
+Decided 15 December 2026: A for the launch; B is on the owner's list.
+
 ## Unverified
 
 - Whether the blue zone keeps its hours in August (the ORA's pages name no August hours).
@@ -162,4 +164,5 @@ Contact through the portal (no role address found).
 - `node scripts/cities/valencia.mjs`, the basemap (`basemap/cities/valencia.pmtiles`, `pmtiles extract` from Protomaps build
   20261214, box -0.43, 39.43, -0.31, 39.51, z0 to 13), `node scripts/cities/configs.mjs`, `node scripts/cities/city-page.mjs
   valencia`, `node scripts/check-city.mjs valencia <site>`.
-- To go public: [launch-when-approved.md](launch-when-approved.md), the owner's call (and the orange zone's).
+- Public on 15 December 2026 by [launch-when-approved.md](launch-when-approved.md), without the orange zone (option A, the
+  owner's call; a "paid, then residents only" view is on the owner's list).

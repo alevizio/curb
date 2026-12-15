@@ -1,6 +1,6 @@
 # CURB, curb.guide
 
-> Free, open source (MIT) street sweeping and parking maps for 52 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands and Belgium. Every curb side is
+> Free, open source (MIT) street sweeping and parking maps for 54 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands and Belgium. Every curb side is
 > colored by its next street sweep (or the city's other towable or ticketed rule, like alternate side or winter night
 > parking), with free alerts the evening before and 30 minutes before. No account, no ads. Each map is built from the
 > schedule its city publishes. The posted street sign always has the final word.
@@ -36,6 +36,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Lodi, New Jersey](https://curb.guide/lodi): street sweeping, up to $50 ticket. Rules in plain words: https://curb.guide/lodi/about. Rules as JSON: https://curb.guide/data/lodi/city.json
 - [Los Angeles, California](https://curb.guide/los-angeles): street sweeping, $73 ticket. Rules in plain words: https://curb.guide/los-angeles/about. Rules as JSON: https://curb.guide/data/los-angeles/city.json
 - [Madison, Wisconsin](https://curb.guide/madison): street sweeping, $35 ticket, tow on some streets. Rules in plain words: https://curb.guide/madison/about. Rules as JSON: https://curb.guide/data/madison/city.json
+- [Madrid, Spain](https://curb.guide/madrid): parking rules, €90 ticket. Rules in plain words: https://curb.guide/madrid/about. Rules as JSON: https://curb.guide/data/madrid/city.json
 - [Malden, Massachusetts](https://curb.guide/malden): street sweeping, $25 ticket, tow on some streets. Rules in plain words: https://curb.guide/malden/about. Rules as JSON: https://curb.guide/data/malden/city.json
 - [Milwaukee, Wisconsin](https://curb.guide/milwaukee): night parking, $30 ticket, tow on some streets. Rules in plain words: https://curb.guide/milwaukee/about. Rules as JSON: https://curb.guide/data/milwaukee/city.json
 - [Montréal, Quebec](https://curb.guide/montreal): street cleaning, tow on some streets. Rules in plain words: https://curb.guide/montreal/about. Rules as JSON: https://curb.guide/data/montreal/city.json
@@ -63,6 +64,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Toronto, Ontario](https://curb.guide/toronto): winter parking, $50 ticket, tow on some streets. Rules in plain words: https://curb.guide/toronto/about. Rules as JSON: https://curb.guide/data/toronto/city.json
 - [Trois-Rivières, Quebec](https://curb.guide/trois-rivieres): night parking, $60 ticket, tow on some streets. Rules in plain words: https://curb.guide/trois-rivieres/about. Rules as JSON: https://curb.guide/data/trois-rivieres/city.json
 - [Unincorporated LA County, California](https://curb.guide/la-county): street sweeping, $60 ticket. Rules in plain words: https://curb.guide/la-county/about. Rules as JSON: https://curb.guide/data/la-county/city.json
+- [Valencia, Spain](https://curb.guide/valencia): parking rules. Rules in plain words: https://curb.guide/valencia/about. Rules as JSON: https://curb.guide/data/valencia/city.json
 - [Washington, DC, District of Columbia](https://curb.guide/washington-dc): street cleaning, $45 ticket, tow on some streets. Rules in plain words: https://curb.guide/washington-dc/about. Rules as JSON: https://curb.guide/data/washington-dc/city.json
 - [Winnipeg, Manitoba](https://curb.guide/winnipeg): winter parking, $100 ticket, tow on some streets. Rules in plain words: https://curb.guide/winnipeg/about. Rules as JSON: https://curb.guide/data/winnipeg/city.json
 

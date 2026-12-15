@@ -133,7 +133,7 @@ describe('liveCity', () => {
     }
     expect(id('Barcelona', 'Venezuela')).toBeNull();
     expect(id('Barcelona', 'Anzoátegui')).toBeNull();
-    expect(id('Madrid', 'Spain')).toBeNull();
+    expect(id('Bilbao', 'Spain')).toBeNull();   // Madrid until 2026-12-15, when it got its map
   });
   it('Camden is found with its country or London, never by its name alone: Camden, New Jersey is a request like any other', () => {
     for (const [city, region] of [['Camden', 'UK'], ['Camden', 'United Kingdom'], ['Camden', 'London'], ['Camden, London', ''], ['Camden London', ''],
@@ -164,6 +164,21 @@ describe('liveCity', () => {
     expect(id('Amsterdam', 'NY')).toBeNull();   // Amsterdam, New York
     expect(id('Ghent', 'Kentucky')).toBeNull();
     expect(id('Rotterdam', 'Netherlands')).toBeNull();
+  });
+  it('Valencia and Madrid are found by their names in Spanish, Valencian and English, their country or autonomous community', () => {
+    for (const [city, region, want] of [['Valencia', '', 'valencia'], ['València', '', 'valencia'], ['Valencia', 'Spain', 'valencia'],
+      ['València', 'Espanya', 'valencia'], ['Valencia, España', '', 'valencia'], ['Valencia', 'Comunitat Valenciana', 'valencia'],
+      ['Valencia', 'Comunidad Valenciana, España', 'valencia'], ['València', 'País Valencià', 'valencia'], ['Valencia', 'Valencia', 'valencia'],
+      ['Valencia Spain', '', 'valencia'], ['Madrid', '', 'madrid'], ['Madrid', 'Spain', 'madrid'], ['Madrid', 'España', 'madrid'],
+      ['Madrid, ES', '', 'madrid'], ['Madrid', 'Comunidad de Madrid', 'madrid'], ['Madrid', 'Community of Madrid, Spain', 'madrid'], ['Madrid', 'Madrid', 'madrid']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes(want) ? want : null);
+    }
+    expect(id('Valencia', 'Venezuela')).toBeNull();
+    expect(id('Valencia', 'Carabobo')).toBeNull();
+    expect(id('Valencia', 'CA')).toBeNull();   // Valencia, California
+    expect(id('Madrid', 'Iowa')).toBeNull();
+    expect(id('Madrid', 'NM')).toBeNull();
+    expect(id('Sevilla', 'España')).toBeNull();
   });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');

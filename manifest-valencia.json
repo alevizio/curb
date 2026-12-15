@@ -1,7 +1,7 @@
 {
-  "name": "CURB Valencia (preview)",
+  "name": "CURB Valencia",
   "short_name": "CURB Valenci",
-  "description": "Valencia parking rules, block by block. A preview on the City's open data.",
+  "description": "Valencia parking rules, block by block, from the City's open data.",
   "start_url": "/valencia",
   "scope": "/",
   "display": "standalone",

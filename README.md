@@ -1,6 +1,6 @@
 # CURB
 
-**Street sweeping and parking maps for 52 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands and Belgium.** Live at **[curb.guide](https://curb.guide)**.
+**Street sweeping and parking maps for 54 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands and Belgium.** Live at **[curb.guide](https://curb.guide)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2F5BD0)](LICENSE)
 [![Live](https://img.shields.io/badge/live-curb.guide-1F9E5A)](https://curb.guide)
@@ -58,6 +58,8 @@ see [CONTRIBUTING.md](CONTRIBUTING.md) · Security: [SECURITY.md](SECURITY.md)
 **Spain**
 
 - **Catalonia:** [Barcelona](https://curb.guide/barcelona)
+- **Community of Madrid:** [Madrid](https://curb.guide/madrid)
+- **Valencian Community:** [Valencia](https://curb.guide/valencia)
 
 **United Kingdom**
 

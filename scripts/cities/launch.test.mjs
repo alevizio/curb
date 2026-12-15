@@ -175,9 +175,9 @@ describe('/cities', () => {
     const [mx, my] = project(-73.5901, 45.5249);   // Montréal, top right, inside the frame
     expect(mx / W).toBeGreaterThan(0.7); expect(mx).toBeLessThan(W); expect(my).toBeGreaterThan(0);
   });
-  it('shows Europe once a city there is public (Barcelona, Camden, Stockholm, Amsterdam, Den Haag and Gent, 2026-12-15): its section, picture, pins and countries (owner, 2026-12-14)', () => {
+  it('shows Europe once a city there is public (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia and Madrid, 2026-12-15): its section, picture, pins and countries (owner, 2026-12-14)', () => {
     expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'europe'))
-      .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent']);
+      .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid']);
     expect(hub).toContain('<section class="wrap sec" id="europe">');
     expect(hub).toMatch(/<img src="\/basemap\/europe\.svg\?v=[0-9a-f]{8}"/);
     expect(hub).toContain('<a href="#europe">Europe</a></nav>');
@@ -192,6 +192,11 @@ describe('/cities', () => {
     }
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-netherlands">\s*<h3>Netherlands<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="(amsterdam|den-haag)">/);
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-belgium">\s*<h3>Belgium<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="gent">/);
+    for (const [id, name] of [['valencia', 'Valencia'], ['madrid', 'Madrid']]) {
+      expect(hub).toMatch(new RegExp(`<a class="pin" href="/${id}" style="left:\\d+\\.\\d\\d%;top:\\d+\\.\\d\\d%" data-name="${name}"`));
+    }
+    const spain = hub.slice(hub.indexOf('id="in-spain"'), hub.indexOf('<div class="region"', hub.indexOf('id="in-spain"')));
+    expect([...spain.matchAll(/<article class="ccard" id="([a-z-]+)">/g)].map((m) => m[1])).toEqual(['barcelona', 'madrid', 'valencia']);
   });
   it('puts a European city on Europe\'s picture and its card under its country, never on North America\'s', () => {
     const eu = { id: 'barcelona', name: 'Barcelona', region: 'Spain', c: { center: [41.3874, 2.1686], sources: [{ name: 'Open Data BCN', url: 'https://opendata-ajuntament.barcelona.cat/', license: 'CC BY 4.0' }] },

@@ -414,6 +414,11 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   for byte). A paid head with no window coming says the side's own days (`paidDays`), never Buenos Aires's "Mon to Sat".
   Barcelona (public 2026-12-15): the Àrea Blava, the Àrea Verda and the residents-only curbs from the City's sections (Open Data
   BCN, CC BY 4.0) placed on OpenStreetMap streets (ODbL, segments.json marked), in Spain's Spanish. See docs/multi-city/barcelona.md.
+  Valencia and Madrid (public 2026-12-15), in Spain's Spanish the same way: Valencia's ORA blue zone (paid) and green zone (residents
+  only, the never kind) from the colour of its road markings (CC BY 4.0), its orange zone left out until the page has a "paid, then
+  residents only" view (owner's list); Madrid's SER spaces (CC BY 4.0) on their streets, the paid card's price a span by the car's
+  environmental label (city.json paidNote says so). Both on OpenStreetMap streets (ODbL, segments.json marked). See
+  docs/multi-city/valencia.md and madrid.md.
   British English works through lib/i18n-gb.js (city.json `languages: ['en-GB']`; lib/cities.js `gb`): the page as it renders, and at
   build time the readable pages and the map page's head (gbHtml): "kerb" (never in "curb.guide"), "Pay by phone" for paid, "PCN",
   "bank holiday", dates day first, "8.30am"; a readable page's description is measured as it reads (city-hoods.mjs pickDesc).

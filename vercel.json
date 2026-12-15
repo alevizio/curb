@@ -915,6 +915,30 @@
       "destination": "/madrid.html"
     },
     {
+      "source": "/valencia/about",
+      "destination": "/valencia/about.html"
+    },
+    {
+      "source": "/madrid/about",
+      "destination": "/madrid/about.html"
+    },
+    {
+      "source": "/valencia/n",
+      "destination": "/valencia/n/index.html"
+    },
+    {
+      "source": "/valencia/n/:slug",
+      "destination": "/valencia/n/:slug.html"
+    },
+    {
+      "source": "/madrid/n",
+      "destination": "/madrid/n/index.html"
+    },
+    {
+      "source": "/madrid/n/:slug",
+      "destination": "/madrid/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

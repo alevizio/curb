@@ -1,7 +1,7 @@
 # Madrid, Spain
 
 Built 2026-12-15 by [city-build.md](city-build.md), after Barcelona ([barcelona.md](barcelona.md)) and beside Valencia
-([valencia.md](valencia.md)). A local preview: not in `scripts/cities/public.mjs`.
+([valencia.md](valencia.md)). **Public since 15 December 2026** (`scripts/cities/public.mjs`).
 Build: `node scripts/cities/madrid.mjs [--refresh]` (inputs cached in `private/cache/madrid/`, about 190 MB with three months of
 fines), tests: `npx vitest run scripts/cities/madrid.test.mjs`. Output: `data/madrid/segments.json` (7.3 MB, 0.58 MB gzipped:
 twelve rules a side), `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
@@ -172,5 +172,5 @@ Contact: dgtransparenciayc@madrid.es (the datasets' maintainer). Not written to.
 - `node scripts/cities/madrid.mjs`, then the basemap (`basemap/cities/madrid.pmtiles`, cut with `pmtiles extract` from
   Protomaps build 20261214, box -3.78, 40.355, -3.6, 40.51, z0 to 13), `node scripts/cities/configs.mjs`, `node
   scripts/cities/city-page.mjs madrid`, and `node scripts/check-city.mjs madrid <site>`.
-- To go public: the steps of [launch-when-approved.md](launch-when-approved.md) (public.mjs, the generators, og-city, llms), the
-  owner's call.
+- Public on 15 December 2026 by the steps of [launch-when-approved.md](launch-when-approved.md) (public.mjs, the generators,
+  og-city, llms).
