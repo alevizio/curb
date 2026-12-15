@@ -1217,7 +1217,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script>window.CURB_CITY="gent";</script>
 <script src="/lib/city-configs.js?v=4893bfdc"></script>
 <script src="/lib/city.js?v=c7d3a345"></script>
-<script src="/lib/i18n-nl.js?v=0578604d"></script>
+<script src="/lib/i18n-nl.js?v=2840c3d8"></script>
 <script>window.CURB_NL&&CURB_NL.startI18n([["Gent's streets are paid by zone: red and orange every day 9 AM to 11 PM, holidays too; yellow and green Monday to Saturday 9 AM to 7 PM; residents' bays are for residents' cards only.","In Gent betaal je per zone: rood en oranje elke dag van 9 tot 23 uur, ook op feestdagen; geel en groen van maandag tot en met zaterdag van 9 tot 19 uur; bewonersplaatsen zijn alleen voor wagens met een bewonerskaart."],[" Tap where you parked for the rules."," Tik waar je geparkeerd staat voor de regels."],["You're on Gent's map.","Je bent op de kaart van Gent."],["Residents' bays: without a residents' card, a €108 parking fee. Reserved bays: a €58 fine. Both are checked on Sundays and holidays too.","Bewonersplaatsen: zonder bewonerskaart een parkeerretributie van € 108. Voorbehouden plaatsen: een GAS-boete van € 58. Ook op zon- en feestdagen wordt gecontroleerd."],["The bays come from Gent's street parking data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. The zones' hours are the City's. Blue zone streets (a parking disc) aren't drawn yet. A street the map leaves blank is missing from the data, not free.","De plaatsen komen uit de straatparkeerdata van Gent; elke plaats staat op de kant van de straat waar ze ligt, en een kant toont de regel van de meeste plaatsen, uur na uur. De uren van de zones zijn die van de stad. Straten in de blauwe zone (met parkeerschijf) staan er nog niet op. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis."],["Alerts and calendar reminders run on Gent time. Paid and free sides have none.","Meldingen en agendaherinneringen volgen de Gentse tijd. Betalende en gratis kanten krijgen er geen."],["Pay with a parking app or at the parking meter, with your licence plate","Betaal met een parkeerapp of aan de parkeerautomaat, met je nummerplaat"],["Not paying: a €48 parking fee (retributie) from the City.","Niet betaald: een parkeerretributie van € 48."],["Parking data: Stad Gent, under the Modellicentie Gratis Hergebruik.","Parkeerdata: Stad Gent, onder de Modellicentie Gratis Hergebruik."],["Parking data: Stad Gent, under the Modellicentie Gratis Hergebruik","Parkeerdata: Stad Gent, onder de Modellicentie Gratis Hergebruik"],["Red zone","Rode zone"],["Orange zone","Oranje zone"],["Yellow zone","Gele zone"],["Green zone","Groene zone"]],{"be":true});</script>
 <script src="/lib/gent-bans.js?v=fbab8149"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
@@ -1607,7 +1607,7 @@ function statusFor(ns){
 function relPhrase(ns,ban){
   if(!ns)return {txt:'see posted sign',short:'see posted sign',rel:'',cls:'green'};
   const now=new Date();
-  if(now>=ns.start&&now<ns.end){const t=(ban?'No parking now':'Sweeping now')+' · until '+fmtHour(ns.toH);return {txt:t,short:t,rel:'now',cls:'red'};}
+  if(now>=ns.start&&now<ns.end){const t=(ban?(ban===true?'No parking':ban)+' now':'Sweeping now')+' · until '+fmtHour(ns.toH);return {txt:t,short:t,rel:'now',cls:'red'};}
   const hrs=(ns.start-now)/36e5;
   // Words from lib/sweep-core.js (sweepWords): SF calendar days, never hours/24, and a sweep starting before
   // 6 AM reads by its night, "Mon night 10/5 → Tue 12 to 2 AM · tonight" (day sweeps: "Tue 10/6, 9AM to 11AM")
@@ -1641,12 +1641,14 @@ const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;
 // Buenos Aires (city.json `kinds`, lib/city.js): a side the City says is free all day, or never allowed (no stopping either),
 // is one row carrying its kind, with no next time. Its own color and words (owner pick 2026-12-13, look A): green free, gray
 // never, ink no stopping. San Francisco's and the other cities' rows never carry a kind.
-const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;
+const isPermitRow=r=>!!r&&(Number(r.flags)&256)!==0, banWord=r=>isPermitRow(r)?'Permit holders only':'No parking';
+const sideKind=rows=>{const k=(rows&&rows[0]&&rows[0].kind)||null;return k==='never'&&isPermitRow(rows[0])?'permit':k;};
 const KIND={free:{rank:2,head:'All day',kicker:'Free parking',v:'Free all day',badge:'FREE',fact:'Free',cls:'ok'},
   never:{rank:1,head:'Any time',kicker:'No parking',v:'No parking, any time',badge:'NO PARKING',fact:'Never',cls:'never'},
   nostop:{rank:1,head:'Any time',kicker:'No parking or stopping',v:'No parking or stopping, any time',badge:'NO STOPPING',fact:'No stopping',cls:'nostop'},
-  paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}};   // a paid head is the side's own (openSheet)
-const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='never'?'--gray':'--ink');
+  paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'},
+  permit:{rank:1,head:'Any time',kicker:'Permit holders only',v:'Permit holders only, any time',badge:'PERMIT HOLDERS',fact:'Permit only',cls:'never'}};   // a paid head is the side's own (openSheet)
+const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='never'||k==='permit'?'--gray':'--ink');
 // A paid side's next paid window (its rows' kindRules, lib/city.js): "Paid until 8 PM" while it runs, "Free until Mon 8AM" before;
 // `rule` is the rule it comes from (its rate, paidCard)
 const paidNext=row=>((row&&row.kindRules)||[]).map(r=>{const n=nextSweep(r);return n&&Object.assign(n,{rule:r});}).filter(Boolean).sort((a,b)=>a.start-b.start)[0]||null;
@@ -2161,15 +2163,15 @@ function previewHtml(group, side){
     <div class="tip-side">${side.blockside||'Curbside'}</div>`;
   const ns=side.ns, now=new Date(), so=seasonFor(side.rows,ns);
   const r=side.row||side.rows[0];  // the rule that produced ns — rows[0] can be a different weekday
-  const ban=isBanRow(r);
-  const head=so?so.kicker+' '+so.month:!ns?'Posted sign':(now>=ns.start&&now<ns.end)?(ban?'No parking until '+fmtHour(ns.toH):'Sweeping now'):sweepWords(ns,now).head;
+  const ban=isBanRow(r)&&banWord(r);
+  const head=so?so.kicker+' '+so.month:!ns?'Posted sign':(now>=ns.start&&now<ns.end)?(ban?(ban===true?'No parking':ban)+' until '+fmtHour(ns.toH):'Sweeping now'):sweepWords(ns,now).head;
   const rp=relPhrase(ns,ban);
   const day=dayTag(r);
   const rpp=nearestRpp(side.mid);
   const e=enfFor(group.cnn, normDay(r.weekday));
   return `<div class="tip-head${so?' sn':''}">${head}</div>
     <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
-    <div class="tip-side">${side.blockside||'Curbside'} · ${ban?'no parking':'sweeps'} ${day} ${fmtHour(r.fromhour)} to ${fmtHour(r.tohour)}</div>
+    <div class="tip-side">${side.blockside||'Curbside'} · ${ban?(ban===true?'no parking':ban.toLowerCase()):'sweeps'} ${day} ${fmtHour(r.fromhour)} to ${fmtHour(r.tohour)}</div>
     <div class="tip-next ${rp.cls}">${so?so.next:rp.txt}</div>
     ${e?`<div class="tip-enf">${ICONS.target} Ticketed ~${fmtMin(e.avg)} · earliest ${fmtMin(e.lo)}</div>`:''}
     ${rpp?`<div class="tip-rpp">Permit Zone ${rpp.area}${rpp.hrlimit?' · '+rpp.hrlimit+'hr limit':''} · holders exempt</div>`:''}
@@ -2207,7 +2209,7 @@ function alertSpotFor(group, side, armNs, armRow){
   // earliest next sweep across them each tick (the "forever-watch"). `rule` = the row that produced
   // `ns`, kept for back-compat; cnn+sideKey identify this curb (also the saved-alert key).
   const ruleOf=r=>({weekday:r.weekday,fromhour:r.fromhour,tohour:r.tohour,
-    week1:r.week1,week2:r.week2,week3:r.week3,week4:r.week4,week5:r.week5,holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&61?{flags:r.flags&61}:{})});
+    week1:r.week1,week2:r.week2,week3:r.week3,week4:r.week4,week5:r.week5,holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&317?{flags:r.flags&317}:{})});
   const r0=armRow;
   // the block's avg ticket time flavors the copy
   const _et=enfFor(group.cnn, r0&&normDay(r0.weekday));
@@ -2248,7 +2250,7 @@ function openSheet(group, activeKey){
   let vClass=verdictClass(ns),kicker='Park until',head='';
   const _ban=isBanRow(active.row);  // the next restriction is a no parking rule, not a sweep (flag 32)
   if(!ns){kicker='Schedule';head='Posted sign';}
-  else if(now>=ns.start&&now<ns.end){if(_ban){kicker='No parking';head='Until '+fmtHour(ns.toH);}else{kicker='Restricted';head='Sweeping now';}}
+  else if(now>=ns.start&&now<ns.end){if(_ban){kicker=banWord(active.row);head='Until '+fmtHour(ns.toH);}else{kicker='Restricted';head='Sweeping now';}}
   else{head=sweepWords(ns,now).head;}  // "Tue 9AM", or "Mon night" for a sweep starting before 6 AM
   // past its season's break: "No sweeping until" / "April" / "next Mon 4/5" (while the City extends it: "Sweeping extended to" / "Dec 17")
   const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
@@ -2263,7 +2265,7 @@ function openSheet(group, activeKey){
     if(k)return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
       <div class="badge"><div class="d">${k==='paid'?paidBadge(s.rows[0]):'24 H'}</div><div class="t"></div><div class="sc">${KIND[k].badge}</div></div>
       <div class="smeta"><div class="nm">${s.blockside||'Curbside'}</div><div class="nx ${k==='free'?'green':''}">${KIND[k].v}</div></div></div>`;
-    const r=s.row||s.rows[0]; const ban=isBanRow(r); const rp=relPhrase(s.ns,ban), so=seasonFor(s.rows,s.ns);
+    const r=s.row||s.rows[0]; const ban=isBanRow(r)&&banWord(r); const rp=relPhrase(s.ns,ban), so=seasonFor(s.rows,s.ns);
     const weeks=[r.week1,r.week2,r.week3,r.week4,r.week5].map(x=>String(x)==="1");
     const allW=weeks.every(Boolean);
     const wkHtml=weeks.map((on,i)=>`<span class="wk ${on?'on':'off'}">${i+1}</span>`).join('');
@@ -2272,7 +2274,7 @@ function openSheet(group, activeKey){
     const e=enfFor(group.cnn, normDay(r.weekday));
     const sw=swpFor(group.cnn, normDay(r.weekday));
     return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
-      <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">${ban?'NO PARKING':'STREET CLEANING'}</div></div>
+      <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">${ban?(ban===true||!isPermitRow(r)?'NO PARKING':'PERMIT HOLDERS'):'STREET CLEANING'}</div></div>
       <div class="smeta">
         <div class="nm">${s.blockside||'Curbside'}${hol?' · holiday schedule':allW?' · every week':''}</div>
         <div class="nx ${rp.cls}${so?' sn':''}">${so?so.line:rp.short||rp.txt}</div>
@@ -2320,7 +2322,7 @@ function openSheet(group, activeKey){
   const _banSeason=_ban&&_ar.months&&window.PLACE?PLACE.seasonText(_ar.months):null;
   // a ban on all seven days: "every night" (Chicago 3 to 7 AM), "every day" when it starts in the day (Mar del Plata 7 AM to midnight)
   const _banRows=active.rows.filter(r=>isBanRow(r)&&!r.dates);
-  const _banWords=!_ban?'':'no parking'+(!_ar.dates&&new Set(_banRows.map(r=>normDay(r.weekday))).size===7?(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night'):'')+(_banSeason?', '+_banSeason:'');
+  const _banWords=!_ban?'':banWord(_ar).toLowerCase()+(!_ar.dates&&new Set(_banRows.map(r=>normDay(r.weekday))).size===7?(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night'):'')+(_banSeason?', '+_banSeason:'');
   const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · '+_season.sched:_arp.rel?' · '+_arp.rel:''}</div>`:'';
   // The "park after the sweeper passes" rule — most useful when a sweep is active now or imminent (within 24h).
   const _soon=ns&&((now>=ns.start&&now<ns.end)||(ns.start-now)<864e5);
@@ -2349,7 +2351,7 @@ function openSheet(group, activeKey){
 
   const _facts=[], _sweeping=!!ns&&now>=ns.start&&now<ns.end;
   if(ns){
-    _facts.push([_ban?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
+    _facts.push([_ban?(isPermitRow(active.row)?'Permit only':'No parking'):'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
     if(_sweeping){const m=Math.max(1,Math.round((ns.end-now)/6e4));_facts.push(['Ends in',m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':''),'red']);}
     else if(_season)_facts.push([_season.fact,_season.short,_arp.cls]);
     else if(_arp.rel)_facts.push([/^in /.test(_arp.rel)?'In':'When',_arp.rel.replace(/^in /,''),_arp.cls]);

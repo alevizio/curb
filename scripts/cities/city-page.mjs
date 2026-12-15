@@ -82,6 +82,8 @@ function cityPage(id) {
   const susp = c.suspensions ? c.suspensions.script || 'camden-suspensions' : '';
   // A city with permit holders' hours (rule flag 256, Camden): its no parking words are the sign's, "Permit holders only"
   const permits = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 256)));
+  // ...and a side for permit holders at every hour (seven all-day rules flagged 256: Gent's residents' streets), a kind of its own
+  const permitKind = permits && data.b.some((b) => b.d.some(([, , rules]) => rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 256))));
   // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js; a city in
   // Spain lists 'es-ES' (Barcelona) and gets Spain's Spanish, the layer's other dialect (tú, "coche", "aparcar").
   const spain = !french && (c.languages || []).includes('es-ES');
@@ -554,6 +556,16 @@ if(CAN_HOVER){
     ['permit: the hover head', "(ban?'No parking until '+fmtHour(ns.toH):'Sweeping now')", "(ban?(ban===true?'No parking':ban)+' until '+fmtHour(ns.toH):'Sweeping now')"],
     ['permit: the hover line', "${ban?'no parking':'sweeps'}", "${ban?(ban===true?'no parking':ban.toLowerCase()):'sweeps'}"],
     ['permit: the other side\'s badge', "${ban?'NO PARKING':'STREET CLEANING'}", "${ban?(ban===true||!isPermitRow(r)?'NO PARKING':'PERMIT HOLDERS'):'STREET CLEANING'}"],
+  );
+  if (permitKind) edits.push(
+    // a side for permit holders at every hour (seven all-day rules flagged 1 | 32 | 256: Gent's residents' streets) is a never row
+    // to lib/city.js; the page makes it its own kind, worded as its sign ("Permit holders only" / "Any time") and gray like a never
+    // side, so a resident isn't told "No parking". A never side without the flag (a reserved bay) stays no parking.
+    ['permit: a side for permit holders at every hour', 'const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;',
+      "const sideKind=rows=>{const k=(rows&&rows[0]&&rows[0].kind)||null;return k==='never'&&isPermitRow(rows[0])?'permit':k;};"],
+    ['permit: its words', "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}};",
+      "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'},\n  permit:{rank:1,head:'Any time',kicker:'Permit holders only',v:'Permit holders only, any time',badge:'PERMIT HOLDERS',fact:'Permit only',cls:'never'}};"],
+    ['permit: its color', "k==='never'?'--gray'", "k==='never'||k==='permit'?'--gray'"],
   );
   // a declared rule (Toronto's snow routes) or one that switches on a cycle (Duluth's weeks, Syracuse's days): the toast when its
   // alerts turn on says what they do

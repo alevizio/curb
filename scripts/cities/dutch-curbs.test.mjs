@@ -48,6 +48,10 @@ describe('CURB rules from a week', () => {
   });
   it('gives a never side seven all-day rules that run on holidays, a free side none', () => {
     expect(rulesOf({ kind: 'never', week: weekOf(ST.NO) })).toEqual([0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, 33]));
+    // residents only at every hour (Gent's residents' streets) stays permit holders only, said so at every hour
+    expect(rulesOf({ kind: 'never', week: weekOf(ST.PERMIT) })).toEqual([0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, 289]));
+    const mixed = weekOf(ST.PERMIT, [{ days: [1], from: 420, to: 600 }], ST.NO);
+    expect(rulesOf({ kind: 'never', week: mixed })[0][5]).toBe(33);
     expect(rulesOf({ kind: 'free', week: weekOf(ST.FREE) })).toEqual([]);
   });
 });

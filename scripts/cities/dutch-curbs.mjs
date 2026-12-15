@@ -241,14 +241,18 @@ export function sideWeek(bays) {
 
 /**
  * A side's CURB rules: paid runs (flag 128), permit runs (32 | 256) and other no parking runs (32), seven all-day rules for a
- * side restricted at every hour (the never kind: 1 | 32), none for a free side. Holidays (city.json holidayRule 'all') stop the
- * paid hours; the permit and no parking hours are traffic signs, which run on holidays too (flag 1). On a holiday the City
- * prices as a Sunday (`sundays`: those dates, Amsterdam's "ZONDAG" days), a paid side gets its Sunday hours on those dates as
- * listed rules (flag 1, so the holiday doesn't stop them): `[-1, from, to, 0, 0, 129, [dates]]`.
+ * side restricted at every hour (the never kind: 1 | 32; 1 | 32 | 256 where it is for permit holders at every hour, Gent's
+ * residents' streets, so the page says "Permit holders only, any time"), none for a free side. Holidays (city.json holidayRule
+ * 'all') stop the paid hours; the permit and no parking hours are traffic signs, which run on holidays too (flag 1). On a holiday
+ * the City prices as a Sunday (`sundays`: those dates, Amsterdam's "ZONDAG" days), a paid side gets its Sunday hours on those dates
+ * as listed rules (flag 1, so the holiday doesn't stop them): `[-1, from, to, 0, 0, 129, [dates]]`.
  */
 export function rulesOf({ kind, week }, { sundays = [], sundaysName = '' } = {}) {
   if (kind === 'free') return [];
-  if (kind === 'never') return [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING]);
+  if (kind === 'never') {
+    const flags = FLAG.NOT_SUSPENDED | FLAG.NO_PARKING | (week.every((s) => s === ST.PERMIT) ? FLAG.PERMIT : 0);
+    return [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, flags]);
+  }
   if (kind === 'paid') {
     const rules = weekRules(week, ST.PAID, FLAG.PAID);
     // (the dates themselves, or the name of the file's list of them: segments.json `dates`, as Madison's winter sides do)

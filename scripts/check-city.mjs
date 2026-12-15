@@ -156,9 +156,13 @@ try {
   // Buenos Aires (city.json kinds): a side free all day and a side never allowed each open with their own words and color,
   // no countdown, no alerts
   if (city.kinds) {
-    for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i], ['paid', /^(Paid parking Until \d|Free until \w+ \d)/i]]) {
+    for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i], ['permit', /^Permit holders only Any time$/i],
+      ['paid', /^(Paid parking Until \d|Free until \w+ \d)/i]]) {
       const at = await p.evaluate(async (k) => {
-        for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => r.kind === k)) return { c: String(b.c), m: PLACE.midpoint(b.g) };
+        // a side for permit holders at every hour (Gent's residents' streets) is a never row with flag 256 (lib/city.js), and its
+        // own kind on the page (city-page.mjs's permit edits)
+        const is = (r) => (k === 'permit' ? r.kind === 'never' && (r.flags & 256) : k === 'never' ? r.kind === 'never' && !(r.flags & 256) : r.kind === k);
+        for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some(is)) return { c: String(b.c), m: PLACE.midpoint(b.g) };
         return null;
       }, kind);
       // a city with no side of a kind has nothing to test for it (Mendoza and Mar del Plata draw no free side)
@@ -457,12 +461,13 @@ try {
       sheets.push(await f.evaluate(() => ({ text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(), card: document.querySelector('#sheetBody .pcard')?.innerText.replace(/\s+/g, ' ').trim() || '',
         tow: document.getElementById('towSlot')?.textContent.replace(/\s+/g, ' ').trim() || '' })));
     }
-    // a side with no parking or permit hours, and a never side
+    // a side with no parking or permit hours, a never side, and one for permit holders at every hour (Gent's residents' streets)
     const spots = [];
-    for (const want of ['ban', 'never']) {
+    for (const want of ['ban', 'never', 'always']) {
       const at = await f.evaluate(async (want) => { for (const bl of await PLACE.load()) for (const [lr, , rules] of bl.d) {
         const never = rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 1)), ban = !never && rules.some((r) => r[5] & 32);
-        if (want === 'ban' ? ban : never) return { c: String(bl.c), lr, m: PLACE.midpoint(bl.g) }; } return null; }, want);
+        const always = never && rules.every((r) => r[5] & 256);
+        if (want === 'ban' ? ban : want === 'always' ? always : never && !always) return { c: String(bl.c), lr, m: PLACE.midpoint(bl.g) }; } return null; }, want);
       if (!at) continue;
       await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
       await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
@@ -470,7 +475,8 @@ try {
         openSheet(o.group, o.side.key); const sp = o.side.ns ? alertSpotFor(o.group, o.side, o.side.ns, o.side.row) : null;
         return { flags: sp ? (sp.rules || []).map((r) => r.flags || 0) : [] }; }, at);
       await new Promise((r) => setTimeout(r, 500));
-      spots.push({ want, ...v, text: await f.evaluate(() => document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim()) });
+      spots.push({ want, ...v, ...(await f.evaluate(() => ({ text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
+        verdict: document.querySelector('#sheetBody .verdict')?.innerText.replace(/\s+/g, ' ').trim() || '' }))) });
     }
     const nl = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
       search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' '),
@@ -486,6 +492,9 @@ try {
       `in Dutch: the paid card's price as Dutch writes euros (${sheets[0].card})`);
     const permit = spots.find((x) => x.want === 'ban' && x.flags.some((fl) => fl & 256));
     if (permit) check(new RegExp(be ? 'alleen bewoners|Alleen bewoners' : 'alleen vergunninghouders|Alleen vergunninghouders').test(permit.text), `in Dutch: a permit side says ${be ? '"alleen bewoners"' : '"alleen vergunninghouders"'} and its alert keeps the flag (flags ${permit.flags})`);
+    const always = spots.find((x) => x.want === 'always');
+    if (always) check(new RegExp(`^alleen ${be ? 'bewoners' : 'vergunninghouders'} altijd$`, 'i').test(always.verdict),
+      `in Dutch: a side for permit holders at every hour reads as theirs at every hour, not as no parking (${always.verdict})`);
     if (city.suspensions && sheets.length) check(/^Tijdelijk parkeerverbod · nu tot (ma|di|wo|do|vr|za|zo) \d{1,2} \w{3} · 7:00–17:00/.test(sheets[0].tow) && /Bron: Stad Gent/.test(sheets[0].tow) && /Het bord op straat gaat voor/.test(sheets[0].tow),
       `in Dutch: a temporary parking ban on the street shows on its card, with its details and source (${sheets[0].tow.slice(0, 80)})`);
     check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `in Dutch: the weather in Celsius (${weather.length} reads)`);

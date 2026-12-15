@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T08:58:56.441Z",
+ "generated": "2026-12-15T09:26:05.564Z",
  "preview": true,
  "in": {
   "bays": 260373,
@@ -147,7 +147,7 @@
     "E7 no, E7 no": 1
    }
   },
-  "permitSides": 0,
+  "permitSides": 12,
   "segmentsMB": 6.15
  },
  "paidFacts": {

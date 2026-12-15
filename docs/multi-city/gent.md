@@ -9,7 +9,8 @@ Built 15 December 2026 (`scripts/cities/gent.mjs` → `data/gent/`), the same wa
 - **The City publishes its street parking bays** (Straatparkeerplaatsen-Gent, 33,351, Modellicentie Gratis Hergebruik, "Stad Gent") with
   their regime (blue zone, red, orange, yellow, green, free, residents only, reserved), type and tariff zone, and **its own road segments**
   (Wegsegmenten Gent, with the same CRAB street codes), so the streets are the City's, not OpenStreetMap's.
-- 3,506 blocks, 4,843 sides: paid 2,882, never 416 (residents' and reserved bays), free 1,545. The paid card says the zone's price ("€ 2,20
+- 3,506 blocks, 4,843 sides: paid 2,882, restricted at every hour 416 (229 residents' streets, "Alleen bewoners / Altijd"; 187 reserved
+  bays, "Parkeerverbod / Altijd"), free 1,545. The paid card says the zone's price ("€ 2,20
   tot € 4,60 per uur" in the red zone, a span from the evening rate to the day rate) and the zone by name ("Rode zone").
 - **The zones' hours** (stad.gent, the Retributiereglement from 1 April 2026): red and orange every day 9 to 23, holidays too; yellow and
   green Monday to Saturday 9 to 19, free on Sundays, Belgium's ten public holidays and 11 July. The blue zone (a parking disc, 2 hours, 9 to
@@ -57,7 +58,10 @@ Licence: Modellicentie Gratis Hergebruik v1.0: attribution required ("de naam va
 - **Bays to sides**: each bay on the blocks of its own CRAB street code, nearest within 30 m, along it: 31,175 placed, 2,176 not.
 - **A bay's week**: a zone bay paid in its zone's hours; a free bay free; a residents' bay permit holders only at every hour; a reserved bay
   no parking; a blue zone or short stay bay a time limit; a market bay unknown.
-- **Rules**: paid runs flagged 128 (129 in red and orange), priced at rule[7]; a side restricted at every hour the never kind.
+- **Rules**: paid runs flagged 128 (129 in red and orange), priced at rule[7]; a side restricted at every hour is seven all-day rules,
+  flagged 1 | 32 | 256 (289) where it is residents only at every hour and 1 | 32 (33) otherwise (reserved bays: no parking). The page
+  words a 289 side as its sign: "Alleen bewoners" / "Altijd" on the card, "Altijd alleen bewoners" for the other side and the hover card
+  (English "Permit holders only, any time"), gray like a never side (city-page.mjs's permit edits, on pages whose data has flag 256).
 
 ## Result (15 December 2026)
 
@@ -102,9 +106,8 @@ weg.", "🚗 Verplaats je wagen · ~20 min". The clock is the same as the Nether
 ## Open questions
 
 For the owner:
-1. **Residents' streets read "Altijd parkeerverbod"** (the never kind) for a visitor; a "residents only" kind needs a shared change.
-2. **The blue zone** (761 bays, a parking disc) and **short stay bays**: a time limit kind would draw them.
-3. Does a ban's time window run each day? (The City's data doesn't say; the line gives dates and hours as written.)
+1. **The blue zone** (761 bays, a parking disc) and **short stay bays**: a time limit kind would draw them.
+2. Does a ban's time window run each day? (The City's data doesn't say; the line gives dates and hours as written.)
 
 For the City (data.stad.gent contact form; mobiliteit@stad.gent):
 1. The hours of the time window bays (ptype 7xx: markets, school buses, loading "van-tot").
