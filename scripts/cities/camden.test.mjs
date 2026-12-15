@@ -199,9 +199,14 @@ describe('the bank holidays and the city\'s facts', () => {
     expect(c.sources.filter((s) => /Camden Council/.test(s.name)).every((s) => s.license === 'Open Government Licence v3.0')).toBe(true);
     expect(c.credit).toMatch(/Open Government Licence v3\.0/);
     // British words and dates in its own sentences: no American date or clock
-    const words = JSON.stringify(c.words) + c.paidNote + c.paidAfterpass + c.fineNote;
+    const words = JSON.stringify(c.words) + c.paidNote + c.paidAfterpass + c.noPermitAfterpass + c.fineNote;
     expect(words).not.toMatch(/\b\d{1,2}\/\d{1,2}\b|\b\d{1,2}(:\d{2})? ?(AM|PM)\b|\bcurb\b|\bcolor\b|\bticket\b/);
     // "Pay by phone", what every pay sign read says, never "pay and display" (owner, 2026-12-15)
     expect(words + JSON.stringify(c.og)).not.toMatch(/pay and display/i);
+    // the line under the facts: the permit line on a permit side only, a side with no permit hours (a Blue Badge, car club or
+    // loading bay) its own, never about permits or hours it doesn't have (city-page.mjs reads noPermitAfterpass)
+    expect(c.words.afterpass).toMatch(/^Permit holders only/);
+    expect(c.noPermitAfterpass).toMatch(/£160 penalty charge notice/);
+    expect(c.noPermitAfterpass).not.toMatch(/permit|hours/i);
   });
 });

@@ -210,6 +210,11 @@ For the Council:
   og:image, twitter:image) of the map and the readable pages, and the British words made 14 neighbourhood pages' descriptions longer
   than 160 characters after they were picked. The rule now leaves "curb.guide" alone, and a British page's description is
   measured as it reads (city-hoods.mjs pickDesc).
+- Fixed at launch, found in its screenshots: the permit line under the facts ("Permit holders only: ... Outside the hours
+  anyone can park.") showed on the 302 sides with no permit hours too, where it is wrong: 209 Blue Badge, car club, charging
+  and other bays at any time, 91 loading, doctors', market trader and other timed bays, and 2 free sides. They now read
+  city.json `noPermitAfterpass`, "Parking against the sign: a £160 penalty charge notice, £80 if paid within 14 days."
+  (city-page.mjs, for a side none of whose rules carry the permit flag 256); check-city reads one.
 - The usual first city of a country (europe.md): Request a city answers "Camden" with "UK", "United Kingdom", "England",
   "London" or "Greater London", never the name alone (Camden, New Jersey, stays a request like any other), nor "London" alone;
   client errors count GB; /about, README and llms.txt count 48 cities in the US, Canada, Spain and the UK; the share card's

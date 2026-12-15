@@ -416,6 +416,9 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [] }) {
     // stay; the data's maximum stay disagreed with 2 of them, so it is left out and the page sends people to the sign for it
     paidNote: 'Quote the location number on the bay\'s sign · check the sign for the maximum stay',
     paidAfterpass: 'Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. Check the bay\'s sign for the maximum stay.',
+    // the line under the facts of a side with no permit hours (a Blue Badge, car club or loading bay), where the permit line
+    // (words.afterpass) would be wrong: about 300 of the 2,595 sides
+    noPermitAfterpass: 'Parking against the sign: a £160 penalty charge notice, £80 if paid within 14 days.',
     words: {
       what: 'parking rules', tagline: 'the permit, pay by phone and loading bays of every street',
       // the about pages' word for the Council (scripts/cities/city-pages.mjs): "the Council's holidays", not "the City's"

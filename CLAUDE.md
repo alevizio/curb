@@ -419,7 +419,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   "bank holiday", dates day first, "8.30am"; a readable page's description is measured as it reads (city-hoods.mjs pickDesc).
   Pushes in British English (lib/notify-core.js COPY_GB, BAN_COPY_GB), with no language switch. Camden (London, public
   2026-12-15): Camden Council's parking bays (OGL v3.0) placed on OpenStreetMap streets (ODbL, segments.json marked), prices in
-  the shared paid card and no maximum stay (owner, 2026-12-15), its bay suspensions read live like SF's temporary no parking
+  the shared paid card and no maximum stay (owner, 2026-12-15), the permit line under a side's facts only where it has permit
+  hours (city.json noPermitAfterpass for the others), its bay suspensions read live like SF's temporary no parking
   line (lib/camden-suspensions.js), and the bays the Council enforces on bank holidays held through them (flag 1 | 32). See
   docs/multi-city/camden.md.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in

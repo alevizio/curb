@@ -361,6 +361,20 @@ try {
         const kicker = await g.evaluate(() => document.querySelector('#sheetBody .verdict .kicker')?.textContent || '');
         check(/^(Pay by phone|Free until)$/.test(kicker), `en-GB: a paid side reads "Pay by phone" (${kicker})`);
       }
+      // a side with no permit hours (a Blue Badge or car club bay at any time) reads its own line under the facts, never the
+      // permit line (city.json noPermitAfterpass)
+      if (city.noPermitAfterpass) {
+        const nq = await g.evaluate(async () => { for (const bl of await PLACE.load()) if (PLACE.rowsOf(bl).some((r) => r.kind === 'never')) return { c: String(bl.c), m: PLACE.midpoint(bl.g) }; return null; });
+        check(!!nq, 'en-GB: a no parking side exists');
+        if (nq) {
+          await g.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), nq);
+          await g.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c && x.side.kind === 'never'), { timeout: 30000, polling: 250 }, nq.c).catch(() => {});
+          await g.evaluate((c) => { const o = segCache.find((x) => String(x.group.cnn) === c && x.side.kind === 'never'); if (o) openSheet(o.group, o.side.key); }, nq.c);
+          await new Promise((r) => setTimeout(r, 400));
+          const line = await g.evaluate(() => document.querySelector('#sheetBody .afterpass')?.textContent.replace(/\s+/g, ' ').trim() || '');
+          check(line === city.noPermitAfterpass, `en-GB: a no parking side reads its own line, not the permit line (${line})`);
+        }
+      }
     }
     await g.close();
   }

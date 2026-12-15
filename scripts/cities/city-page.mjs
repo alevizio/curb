@@ -342,8 +342,10 @@ function freqLabel(weeks){`],
       "${_soon?`<div class=\"afterpass\">Once the sweeper has passed, you can re-park here, even before the posted window ends. <a href=\"https://www.sfmta.com/getting-around/drive-park/how-avoid-parking-tickets\" target=\"_blank\" rel=\"noopener\">SFMTA rule ↗</a></div>`:''}",
       (bans ? '<div class="afterpass">' : "<div class=\"afterpass\">${PLACE.seasonText(_ar&&_ar.months)?'Swept '+PLACE.seasonText(_ar.months)+'. ':''}")
         // a city with paid sides can give them their own line (city.json paidAfterpass: Mar del Plata's fine for not
-        // paying), so its no parking sides don't read about paying
-        + (c.paidAfterpass ? "${_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:`' + tpl(words.afterpass || '') + '`}'
+        // paying), so its no parking sides don't read about paying; one whose line is its permit sides' can give the sides
+        // with no permit hours theirs (noPermitAfterpass: Camden's Blue Badge, car club and loading bays)
+        + (c.paidAfterpass ? "${_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:'
+          + (c.noPermitAfterpass ? "!active.rows.some(r=>r.flags&256)?`" + tpl(c.noPermitAfterpass) + '`:' : '') + '`' + tpl(words.afterpass || '') + '`}'
           // a city with a side-switching rule beside another (city.json words.winterAfterpass: Buffalo's alternate parking beside
           // its bus route ban): each side reads its own rule's line, a side with both reads both
           : words.winterAfterpass ? "${active.rows.some(PLACE.isWinterRule)?`" + tpl(words.winterAfterpass) + "`:''}"
