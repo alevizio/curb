@@ -8,16 +8,16 @@ Every number below is in `data/camden/report.json`. No people's names.
 
 ## Short version
 
-- **The Council publishes every parking bay** with its restriction, hours, maximum stay, tariff and zone (Parking Bays, 8,861
+- **The Council publishes every parking bay** with its restriction, hours, tariff and zone (Parking Bays, 8,861
   bays, Open Government Licence v3.0). CURB puts each bay on its side of the street and shows the rule of most of the side's
-  bays, hour by hour: permit holders only (1,918 sides), pay and display (375), loading or a bay no car may use (the rest of the
+  bays, hour by hour: permit holders only (1,918 sides), pay by phone (375), loading or a bay no car may use (the rest of the
   2,009 timed sides), never (209), free (2). 2,595 sides on 1,711 streets.
 - **The Council's own penalty charge notices agree with it**: 96.9% of this year's permit bay PCNs and 98.7% of its pay and
   display PCNs were written while CURB's data reads the street as restricted; on bank holidays the Council writes almost none.
 - **Yellow lines aren't in the data.** A side is drawn only where bays cover 40% of its kerb; a street with too few bays stays
   blank, and the page says a blank street isn't free.
 - **Bay suspensions show live** on the street's card, SF's temporary no-parking line, from the Council's suspensions data.
-- **The page and its alerts are British English**: "Tue 15 Dec", "8.30am to 6.30pm", "permit holders only", "pay and display",
+- **The page and its alerts are British English**: "Tue 15 Dec", "8.30am to 6.30pm", "permit holders only", "Pay by phone",
   "PCN £160", "kerb", "bank holiday". American English is unchanged for every other city.
 - **Street View: 14 bays read.** The rule CURB shows (who may park, the days, the hours, the zone) matched the sign on 13; the
   14th is 2021 imagery from before the zone's hours changed. On any field, 5 of 14 disagree: the maximum stay (2 of 6 pay plates),
@@ -31,14 +31,14 @@ may park only in a bay whose sign allows it; outside them anyone may park in a p
 | Bay (`restriction_type`) | For a car without a permit | On the map |
 |---|---|---|
 | permit holders only, resident permit holders only | no parking in its hours | permit holders only (flag 32 \| 256) |
-| paid-for; shared use (paid-for / permit holders, / resident permit holders) | pay by phone in its hours, up to the maximum stay on the sign | pay and display (flag 128) |
+| paid-for; shared use (paid-for / permit holders, / resident permit holders) | pay by phone in its hours, up to the maximum stay on the sign | pay by phone (flag 128) |
 | loading | loading only in its hours | no parking (flag 32) |
 | disabled (Blue Badge, dedicated, green permit), car club, electric charging, doctor, ambulance, taxi rank, diplomatic, police, trader, cycle and bike hire, buses | not for this car in its hours (most say "at any time") | no parking, or never |
 | solo motorcycles, paid-for (solo motorcycles only) | never | never |
 | free | free | free |
 
 Outside its hours a bay is free: a bay's sign governs only its hours. A side's rule, quarter hour by quarter hour: restricted
-where more than half its bays' kerb is restricted (the larger of permit and other no parking names it), else pay and display or
+where more than half its bays' kerb is restricted (the larger of permit and other no parking names it), else pay by phone or
 free as most of the open kerb is (`sideWeek`). A side paid at some hours and restricted at others is left out (6), as Austin's.
 
 **Penalty charges.** Camden is a band A borough (its PCN data says "Band A (Higher)" and "(Lower)"): £160 for a higher level
@@ -46,16 +46,16 @@ contravention (a permit bay without a permit, a yellow line), £110 for a lower 
 days (the Mayor's decision MD3328, in force from April 2025). city.json `fine` is £160. A car in a suspended bay can be removed:
 13 of this year's 4,187 suspended bay PCNs (codes 21, 21R) came with a removal, so `tow` is "sometimes".
 
-**Bank holidays.** England and Wales bank holidays from GOV.UK (OGL), 2026 and 2027, stop the permit, pay and display and loading
+**Bank holidays.** England and Wales bank holidays from GOV.UK (OGL), 2026 and 2027, stop the permit, pay by phone and loading
 hours (`holidayRule: 'all'`; only the never sides carry flag 1). The Council's public holiday page, as search engines quote it,
 says resident, shared use, paid-for, business permit, doctors' and loading bays aren't enforced on bank holidays, while double
 yellow lines, loading bans, Blue Badge and car club bays are. Its PCNs agree: on the 8 bank holidays of 2025-26 it wrote 4 permit or
-pay and display PCNs in all, against 443 on an ordinary weekday. **24 December is left out**: search summaries of that page differ
+pay by phone PCNs in all, against 443 on an ordinary weekday. **24 December is left out**: search summaries of that page differ
 on it, and on 24 December 2025 the Council wrote 218 such PCNs.
 
 **Payment.** Every pay plate read in Street View says "Pay by phone 020 3003 2532 quoting location NNNNN" and a maximum stay; none
-said "pay and display" or "pay at machine". The data's `cashless_identifier` is that location number. The page says "pay and
-display" (the owner's word) for the kind and "Pay by phone, quoting the location number on the bay's sign" under it.
+said "pay and display" or "pay at machine". The data's `cashless_identifier` is that location number. So the page says "Pay by
+phone" for these bays everywhere (decision 2 below), and "Quote the location number on the bay's sign" under it.
 
 ## What the Council publishes
 
@@ -84,7 +84,7 @@ display" (the owner's word) for the kind and "Pay by phone, quoting the location
 
 ## Result (15 December 2026)
 
-1,711 streets, 2,595 sides (884 streets with both): permit holders only 1,918 sides, other timed no parking 91, pay and display 375
+1,711 streets, 2,595 sides (884 streets with both): permit holders only 1,918 sides, other timed no parking 91, pay by phone 375
 (15.9 km), never 209, free 2. 14,822 rules; segments.json 0.85 MB; the basemap 12.2 MB (planet build 20261214, z0 to 13).
 `scripts/check-city.mjs camden` passes, with the British checks below.
 
@@ -95,10 +95,10 @@ Each PCN of 1 April to 11 December 2026 with the officer's GPS fix, on the neare
 | PCNs | On a drawn street | Written while the street reads restricted | While it reads free | A side of the bay's own kind then |
 |---|---|---|---|---|
 | Permit and shared use bays (12, 16, 19) | 34,147 | 96.9% (82.6% on the side the fix lies) | 3.1% | 74.8% |
-| Pay and display (11, 05) | 34,187 | 98.7% (76.9%) | 1.3% | 50.0% |
+| Pay by phone (11, 05) | 34,187 | 98.7% (76.9%) | 1.3% | 50.0% |
 | Loading bays (25) | 3,486 | 92.7% (71.0%) | 7.3% | 54.9% |
 
-The hours hold. Half of the pay and display PCNs land on streets drawn as permit holders only: there the pay bays are a minority
+The hours hold. Half of the pay by phone PCNs land on streets drawn as permit holders only: there the pay bays are a minority
 of the side, and the side shows the majority's rule (an open question below).
 
 ## Street View checks (15 December 2026)
@@ -124,14 +124,25 @@ Fourteen bays across 12 zones, read in Google Street View, each against its row 
 
 On what the map shows today (who may park, days, hours, zone), 13 of 14 agree, and the 14th is imagery from before the hours
 changed. On every field, 5 of 14 disagree, more than the 1 in 6 the owner set: the maximum stay is wrong on 2 of the 6 pay plates,
-in both directions, and missing on a loading bay. **The data's maximum stay must not reach the page as fact**: the paid card's
-"longest stay" needs the sign's word (see open questions). Also seen: a yellow "Parking suspension" notice on Percy Street (2023).
+in both directions, and missing on a loading bay. So the maximum stay is left out of Camden's data (decision 1 below). Also seen:
+a yellow "Parking suspension" notice on Percy Street (2023).
+
+## Decisions (15 December 2026, the owner, after the Street View checks)
+
+1. **No maximum stay in Camden's data.** The data's was wrong on 2 of the 6 pay signs read, in both directions, so the build never
+   reads `maximum_stay` and nothing in `data/camden/` carries one (report.json `paidFacts` keeps the tariffs only). The shared paid
+   card shows hours and price only for Camden; where it has a line about the stay, it says to check the sign, as Camden's own
+   words already do ("check the sign for the maximum stay").
+2. **"Pay by phone", not "pay and display"**, wherever Camden's map, sheets, about pages and pushes would say "pay and display" for
+   these bays: what every pay sign read says. In the British layer (`lib/i18n-gb.js`: "Paid parking" and "PAID" on the card, the
+   hover card, the readable pages' "pay by phone bays"), the suspension details ("Pay by phone, 2 spaces") and Camden's city.json
+   words. Not in the shared paid card's code. A test holds Camden's words free of "pay and display".
 
 ## What the page and the push say (British English)
 
 `lib/i18n-gb.js` rewrites the page as it renders, for everyone on a city whose city.json lists `languages: ['en-GB']`: dates day
 first ("Tue 15 Dec", "Mon night 14 Dec"), the clock as UK signs write it ("8.30am to 6.30pm", "noon", "midnight", badges
-included), "kerb", "colour", "neighbourhood", "street" for a block, "Pay and display", "No parking at any time", "Bank holiday",
+included), "kerb", "colour", "neighbourhood", "street" for a block, "Pay by phone", "No parking at any time", "Bank holiday",
 "PCN" for the fine, "Parking alerts", "Customise". city.json's own words are written British. No language switch; American
 English stays for every other city (the layer loads only on a British page). The permit words are the city page generator's,
 for a city whose rules carry flag 256: "Permit holders only / Until 6.30pm" in the verdict, "Permit only" in the facts (a narrow
@@ -141,7 +152,7 @@ A watch on a British city gets British pushes with no field of its own (`lib/cit
 holders only from 9am tomorrow" / "Belsize Park Gardens (Southwest side): permit holders only 9am to 6.30pm. Without a permit,
 move your car before then.", then "🚗 Move your car · ~30 min"; a loading side "No parking from 8.30am tomorrow"; "I moved my
 car" answers "Next restriction: Thu 17 Dec, 8.30am."; the timer "Your 2 hours on … end at 3.40pm." The saved rule keeps flag 256
-(`api/_spot.js`). Pay and display and free sides have no alerts, as in Austin.
+(`api/_spot.js`). Pay by phone and free sides have no alerts, as in Austin.
 
 **Suspensions** (`lib/camden-suspensions.js`, SF's `lib/tow.js` names): one line under the street's name while a suspension on it
 is on or starts within 3 days, "Bay suspended · now until Fri 22 Jan · north side", "Bay suspended · Thu 17 Dec, 8.30am to 6.30pm";
@@ -153,23 +164,21 @@ name. No suspension or a failed read: no line, never a line that says a street i
 
 ## What the map can and cannot say
 
-- It can say: this side is permit holders only until 6.30pm, free until Monday 8.30am, pay and display until 6pm, no parking at any
+- It can say: this side is permit holders only until 6.30pm, free until Monday 8.30am, pay by phone until 6pm, no parking at any
   time; a bay suspension on the street; with alerts before permit and loading hours.
-- It cannot say: yellow lines (not in the data), dropped kerbs, a bay's maximum stay or price (the shared paid card, next), which
+- It cannot say: yellow lines (not in the data), dropped kerbs, a bay's maximum stay (left out: check the sign), its price (the
+  shared paid card, next), which
   bays of a mixed side are which, house numbers. A blank street is not free.
 
 ## Open questions
 
 For the owner:
-1. **Maximum stay and price on the paid card**: the data's maximum stay disagreed with 2 of 6 signs (4 hours against 2, 2 against
-   3). Show "the sign gives the maximum stay" (today's words), or the data's with a warning? The tariff depends on the car: "EV:
-   £4.05 / 1: £4.87 (AQ surcharge: Petrol £1.21 / Diesel £2.43) / 2: £6.33 …" (four price bands by zone); which figure is "the
-   price per hour" (a range "£4.05 to £6.33 an hour", or "from £4.05")? `report.json` paidFacts holds each paid side's tariff and stay.
-2. **"Pay and display" or "Pay by phone"** for the kind: Camden's plates say "Pay by phone"; the page says "Pay and display" (the
-   word asked for) with "Pay by phone" under it. One line in `lib/i18n-gb.js` EXACT.
-3. **Mixed sides**: half the pay and display PCNs land on sides drawn as permit holders only, where pay bays are a minority. A line
-   on such a side's card ("Also pay and display bays here") would need a field in segments.json.
-4. Duluth, Rochester and Syracuse cite OpenStreetMap (ODbL) for odd and even sides and carry no licence mark; Camden's segments are
+1. **The price per hour on the paid card**: the tariff depends on the car, "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol £1.21 /
+   Diesel £2.43) / 2: £6.33 …" (four price bands by zone). Which figure is "the price per hour": a range ("£4.05 to £6.33 an
+   hour") or "from £4.05"? `report.json` paidFacts holds each paid side's tariff.
+2. **Mixed sides**: half the pay by phone PCNs land on sides drawn as permit holders only, where pay bays are a minority. A line
+   on such a side's card ("Also pay by phone bays here") would need a field in segments.json.
+3. Duluth, Rochester and Syracuse cite OpenStreetMap (ODbL) for odd and even sides and carry no licence mark; Camden's segments are
    OpenStreetMap's ways and carry one (europe.md's question).
 
 For the Council:
@@ -182,7 +191,8 @@ For the Council:
 
 ## Before launch (not done here)
 
-- The shared paid card on main, then Camden's prices and stays wired in (owner's resume), with question 1 above answered.
+- The shared paid card on main, then Camden's prices wired in (hours and price only, no stay: decision 1), with question 1 above
+  answered; then the launch commit (owner's resume).
 - The readable pages (`/camden/about`, `/camden/n`) are written at launch by `scripts/cities/city-pages.mjs` and `city-hoods.mjs`;
   their shared shell already runs a British city's pages through `lib/i18n-gb.js` (gbHtml: "Thursday 1 January 2026", "a PCN",
   "neighbourhood", a block a "section" since the pages count streets too) and the about page reads `words.owner` ("the Council's

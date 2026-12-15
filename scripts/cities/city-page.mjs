@@ -71,7 +71,7 @@ function cityPage(id) {
     // a winter rule's own words (city.json winter, words_fr.winter): its name, and a per night rule's sentences (lib/winter-ui.js)
     ...winterFr(c)].filter(([en, f]) => en && f) : [];
   // A British city (city.json languages: ['en-GB'], Camden): lib/i18n-gb.js rewrites the page in British English as it renders
-  // (dates day first, "8.30am", "kerb", "pay and display"), for everyone: no language switch. Its own words are British already.
+  // (dates day first, "8.30am", "kerb", "Pay by phone"), for everyone: no language switch. Its own words are British already.
   const british = (c.languages || []).includes('en-GB');
   // A city whose Council publishes its parking bay suspensions (city.json `suspensions`, Camden): its card shows them where
   // San Francisco's shows its temporary no-parking signs (lib/camden-suspensions.js, read live per street like lib/tow.js).

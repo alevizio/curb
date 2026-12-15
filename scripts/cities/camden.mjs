@@ -6,8 +6,9 @@
 //
 //   1. Parking Bays (7hiv-3r9k): 8,861 bays, each with its outline, `restriction_type` ("permit holders only",
 //      "resident permit holders only", "paid-for", "paid-for / permit holders", "loading", "disabled (blue badge)", ...),
-//      `times_of_operation` as the sign gives it ("mon-fri 08:30-18:30, sat 08:30-13:30", "at any time"), the maximum stay,
-//      the tariff, the road and the controlled parking zone (CPZ).
+//      `times_of_operation` as the sign gives it ("mon-fri 08:30-18:30, sat 08:30-13:30", "at any time"), the tariff, the road
+//      and the controlled parking zone (CPZ). Its maximum stay is never read: it disagreed with 2 of the 6 pay signs read in
+//      Street View (owner, 2026-12-15: leave it out; the page sends people to the sign).
 //   2. Camden Controlled Parking Zones (vf6e-iymu): the zones and their hours (single yellow lines follow them).
 //   3. Parking Services Penalty Charge Notices, current financial year (4k7m-4gkk): every PCN since 1 April, with the
 //      officer's GPS fix and the time, for the cross-check in the report.
@@ -17,7 +18,7 @@
 // them. Each bay goes on the block of its road nearest to it, on the side it lies (left or right looking along the
 // block), over the stretch of kerb it covers. A side takes the rule of most of its bays, quarter hour by quarter hour
 // (sideWeek), for a car without a permit: permit holders only (rules flagged 32 | 256), loading only or another bay a car
-// can't use (32), pay and display (128), free, or never. Yellow lines are not in the Council's data: a side is drawn
+// can't use (32), pay by phone (128), free, or never. Yellow lines are not in the Council's data: a side is drawn
 // only where bays cover enough of its kerb, and a street with none stays blank, never free.
 //
 // Run: node scripts/cities/camden.mjs [--refresh]   (inputs cached in private/cache/camden/)
@@ -92,7 +93,7 @@ export function parseHours(text) {
 // ---------- what each bay means for a car without a permit ---------------------------------------------------------
 
 // permit: permit holders only in its hours (residents' or any Camden permit for the zone; a visitor permit counts as one)
-// paid: pay and display (by phone or at the machine) in its hours; shared use bays are paid for a car without a permit
+// paid: pay by phone in its hours (every pay sign read says so); shared use bays are paid for a car without a permit
 // loading: loading only in its hours; no: a bay a car can't use in its hours (Blue Badge, car club, electric charging,
 // doctor, ambulance, taxi rank, diplomatic, police, trader, bicycles, buses); moto: solo motorcycles only, never a car;
 // free: free parking; other: not said. Outside its hours a bay is free (the general rule: a bay's sign governs only its hours).
@@ -329,9 +330,9 @@ export function bankHolidays(govuk, years) {
   for (const e of ev) if (years.includes(+e.date.slice(0, 4))) out[e.date] = e.title.replace(/’/g, "'") + (/substitute/i.test(e.notes || '') ? ' (substitute day)' : '');
   return out;
 }
-export const HOLIDAY_NOTE = 'England and Wales bank holidays from GOV.UK. On them the Council doesn\'t enforce resident, permit, shared use, pay and display, business permit, doctors\' and loading bays, nor single yellow lines without a loading ban; double yellow lines, loading bans, bus stops, Blue Badge and car club bays still apply (the Council\'s public holiday parking page as search engines quote it, 14 December 2026: read it before launch). Its PCNs agree (pcnCheck). 24 December is left out: the Council enforced these bays on 24 December 2025.';
+export const HOLIDAY_NOTE = 'England and Wales bank holidays from GOV.UK. On them the Council doesn\'t enforce resident, permit, shared use, pay by phone, business permit, doctors\' and loading bays, nor single yellow lines without a loading ban; double yellow lines, loading bans, bus stops, Blue Badge and car club bays still apply (the Council\'s public holiday parking page as search engines quote it, 14 December 2026: read it before launch). Its PCNs agree (pcnCheck). 24 December is left out: the Council enforced these bays on 24 December 2025.';
 
-/** Whether the Council enforces its permit and pay and display bays on bank holidays, from last year's PCNs (codes 11, 05, 12, 16,
+/** Whether the Council enforces its permit and pay by phone bays on bank holidays, from last year's PCNs (codes 11, 05, 12, 16,
  *  19) by day: an ordinary weekday's average against each bank holiday, and the days around Christmas. */
 export function holidayCheck(days, hols) {
   const n = Object.fromEntries((days || []).map((x) => [String(x.d).slice(0, 10), +x.n]));
@@ -339,7 +340,7 @@ export function holidayCheck(days, hols) {
   const weekdays = dates.filter((d) => { const w = new Date(d + 'T12:00:00Z').getUTCDay(); return w > 0 && w < 6 && !hols[d]; });
   const avg = Math.round(weekdays.reduce((t, d) => t + n[d], 0) / (weekdays.length || 1));
   const christmas = Object.fromEntries(['2025-12-23', '2025-12-24', '2025-12-29', '2025-12-30', '2025-12-31', '2026-01-02'].map((d) => [d, n[d] || 0]));
-  return { codes: '11, 05, 12, 16, 19 (pay and display, permit and shared use bays)', ordinaryWeekday: avg, bankHolidays: Object.fromEntries(inRange.map((d) => [d, n[d] || 0])), christmas,
+  return { codes: '11, 05, 12, 16, 19 (pay by phone, permit and shared use bays)', ordinaryWeekday: avg, bankHolidays: Object.fromEntries(inRange.map((d) => [d, n[d] || 0])), christmas,
     reading: `On the ${inRange.length} bank holidays the Council wrote ${inRange.reduce((t, d) => t + (n[d] || 0), 0)} such PCNs in all, against ${avg} on an ordinary weekday: it doesn't enforce these bays on bank holidays. On 24 December 2025 it wrote ${n['2025-12-24'] || 0}: Christmas Eve is enforced, so it is not a holiday here.` };
 }
 
@@ -361,14 +362,14 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [] }) {
   const read = '2026-12-14';
   return {
     id: 'camden', name: 'Camden', region: 'United Kingdom', tz: 'Europe/London',
-    center: [51.5418, -0.1468], zoom: 15, bounds,   // Camden Town, where the pay and display, the resident bays and the evening hours meet
+    center: [51.5418, -0.1468], zoom: 15, bounds,   // Camden Town, where the pay by phone bays, the resident bays and the evening hours meet
     languages: ['en-GB'],
     neighborhoods,   // the zones, framed by their outlines
     holidays, holidaysSource: SOURCES.holidays.page, holidayRule: 'all',
     fine: '£160', tow: 'sometimes', fineSource: PAGES.pcnPage,
-    fineNote: 'Camden is a band A borough: parking in a permit bay without a permit is a £160 penalty charge notice (PCN), £80 if paid within 14 days; not paying or overstaying in a pay and display bay is £110, £55 within 14 days. A car in a suspended bay can be moved or removed to the car pound',
+    fineNote: 'Camden is a band A borough: parking in a permit bay without a permit is a £160 penalty charge notice (PCN), £80 if paid within 14 days; not paying or overstaying in a pay by phone bay is £110, £55 within 14 days. A car in a suspended bay can be moved or removed to the car pound',
     agency: 'Camden Council, Parking Services', scheduleUrl: PAGES.cpz,
-    kinds: true,   // pay and display, never and free sides, as in Austin (lib/city.js, index.html KIND)
+    kinds: true,   // pay by phone, never and free sides, as in Austin (lib/city.js, index.html KIND)
     // the page reads the Council's parking bay suspensions live (lib/camden-suspensions.js, the SF tow line's place)
     suspensions: { dataset: SOURCES.suspensions.id, page: SOURCES.suspensions.page, license: 'OGL v3.0' },
     sources: [
@@ -385,26 +386,26 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [] }) {
     credit: 'Parking data from Camden Council, under the Open Government Licence v3.0. Streets © OpenStreetMap contributors (ODbL).',
     creditUrl: SOURCES.bays.page,
     // every pay plate read in Street View (6 of 6, 15 December 2026) says "Pay by phone ... quoting location NNNNN" and a maximum
-    // stay; the data's maximum stay disagreed with 2 of them, so the page sends people to the sign for it
-    paidNote: 'Pay by phone, quoting the location number on the bay\'s sign · the sign gives the maximum stay',
-    paidAfterpass: 'Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. The bay\'s sign gives the maximum stay.',
+    // stay; the data's maximum stay disagreed with 2 of them, so it is left out and the page sends people to the sign for it
+    paidNote: 'Quote the location number on the bay\'s sign · check the sign for the maximum stay',
+    paidAfterpass: 'Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. Check the bay\'s sign for the maximum stay.',
     words: {
-      what: 'parking rules', tagline: 'the permit, pay and display and loading bays of every street',
+      what: 'parking rules', tagline: 'the permit, pay by phone and loading bays of every street',
       // the about pages' word for the Council (scripts/cities/city-pages.mjs): "the Council's holidays", not "the City's"
       owner: 'Council',
       source: 'Camden Council\'s open data',
-      rule: 'Most Camden streets are permit holders only in the zone\'s hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, pay by phone in a pay and display bay or come back after the hours on the sign.',
+      rule: 'Most Camden streets are permit holders only in the zone\'s hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, park in a pay by phone bay or come back after the hours on the sign.',
       afterpass: 'Permit holders only: a car without the zone\'s permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.',
       dataNotes: 'The bays come from Camden Council\'s parking bay data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. Yellow lines aren\'t in the data: a single yellow line follows the zone\'s hours on its entry sign, a double yellow line is no waiting at any time. A street the map leaves blank is missing from the data, not free.',
-      alerts: 'Alerts and calendar reminders run on London time. They come before a side\'s permit or loading hours start. Pay and display and free sides have none.',
-      holidays: 'The Council doesn\'t enforce permit, resident, shared use, pay and display and loading bays on bank holidays. Double yellow lines, loading bans, Blue Badge and car club bays still apply. CURB\'s colours and alerts already know.',
+      alerts: 'Alerts and calendar reminders run on London time. They come before a side\'s permit or loading hours start. Pay by phone and free sides have none.',
+      holidays: 'The Council doesn\'t enforce permit, resident, shared use, pay by phone and loading bays on bank holidays. Double yellow lines, loading bans, Blue Badge and car club bays still apply. CURB\'s colours and alerts already know.',
       faq: [
-        ['Where can I park without a permit?', 'In a pay and display bay or a shared use bay, paying by phone with the location number on its sign, up to the maximum stay the sign gives. Outside a zone\'s hours, also in permit bays and on single yellow lines. Never on a double yellow line, in a Blue Badge, car club or electric charging bay.'],
+        ['Where can I park without a permit?', 'In a pay by phone bay or a shared use bay, quoting the location number on its sign, up to the maximum stay the sign gives. Outside a zone\'s hours, also in permit bays and on single yellow lines. Never on a double yellow line, in a Blue Badge, car club or electric charging bay.'],
         ['What are the zones?', 'Camden is split into controlled parking zones (CPZ), CA-B Belsize to CA-X Elm Village. Each has its hours on the signs where you drive in; a bay\'s own sign can give other hours, and the bay\'s sign wins.'],
         ['What is a bay suspension?', 'The Council suspends bays for removals, building and road works, filming and events, with yellow signs on the bay. CURB shows a suspension on the street\'s card while it\'s on or starts within 3 days. Parking in a suspended bay gets a penalty charge notice, and the car can be moved.'],
       ],
     },
-    og: { h1: 'Know where to<br>park in Camden', sub: 'Camden parking rules, street by street: the permit, pay and display and loading bays, with alerts.',
+    og: { h1: 'Know where to<br>park in Camden', sub: 'Camden parking rules, street by street: the permit, pay by phone and loading bays, with alerts.',
       from: 'from Camden Council open data', no: 'PERMIT HOLDERS', days: 'MON TO FRI', time: '8.30 <small>AM</small> <span class="to">to</span> 6.30 <small>PM</small>',
       tow: '', plate: 'Free until <em>Mon 8.30am</em>' },
   };
@@ -437,7 +438,7 @@ async function cached(name, fetcher, refresh) {
   fs.writeFileSync(f, JSON.stringify(v));
   return v;
 }
-// The PCNs the cross-check reads: parking in a permit, shared use or pay and display bay, a loading bay or a suspended one, with
+// The PCNs the cross-check reads: parking in a permit, shared use or pay by phone bay, a loading bay or a suspended one, with
 // the officer's GPS fix, a page at a time (never the vehicle, the case or anything about the person)
 async function fetchPcns() {
   const out = [];
@@ -495,7 +496,7 @@ async function main() {
     const key = hit.b.id + '|' + hit.p.side;
     if (!sides.has(key)) sides.set(key, []);
     sides.get(key).push({ len: Math.max(hit.p.t1 - hit.p.t0, 1), t0: hit.p.t0, t1: hit.p.t1, slots: w.slots, use: w.use, type: bay.restriction_type,
-      zone: bay.controlled_parking_zone, hours: bay.times_of_operation, stay: bay.maximum_stay, tariff: bay.tariff });
+      zone: bay.controlled_parking_zone, hours: bay.times_of_operation, tariff: bay.tariff });
     const z = zoneOf.get(hit.b.id) || {}; z[bay.controlled_parking_zone] = (z[bay.controlled_parking_zone] || 0) + 1; zoneOf.set(hit.b.id, z);
   }
   log(`bays placed on ${sides.size} sides`, Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.length])));
@@ -513,10 +514,10 @@ async function main() {
     const top = Object.entries(tally(bs.filter((x) => want.includes(x.use)), (x) => x.type)).sort((p, q) => q[1] - p[1])[0];
     lens[r.kind] += Math.min(bs.reduce((s, x) => s + x.len, 0), b.len);
     mainUse[r.kind] = mainUse[r.kind] || {}; if (top) mainUse[r.kind][top[0]] = (mainUse[r.kind][top[0]] || 0) + 1;
-    // a paid side's tariff and maximum stay, the most common among its paid bays (for the paid card, once it shows prices)
+    // a paid side's tariff, the most common among its paid bays (for the paid card, once it shows prices; never a maximum stay)
     if (r.kind === 'paid') {
       const paid = bs.filter((x) => x.use === 'paid'), most = (f) => Object.entries(tally(paid, f)).sort((p, q) => q[1] - p[1])[0]?.[0];
-      paidFacts.push({ c: id, side: lr, stay: most((x) => x.stay), tariff: most((x) => x.tariff) });
+      paidFacts.push({ c: id, side: lr, tariff: most((x) => x.tariff) });
     }
     if (!kept.has(id)) kept.set(id, { b, sides: {} });
     kept.get(id).sides[lr] = { rules, kind: r.kind, week: r.week };
@@ -539,7 +540,7 @@ async function main() {
   // 5. the cross-check: each PCN with the officer's GPS fix against the block it was written on (the nearest drawn block within
   // 15 m; the side of its line the fix lies, which GPS gets wrong now and then): at that time the side should be restricted for a
   // car without a permit (permit, paid or no parking), never free. A permit or shared use bay PCN (12, 16, 19) reads "as the
-  // sign" on a permit side, a pay and display one (11, 05) on a paid side, a loading bay one (25) on a no parking side. Bank
+  // sign" on a permit side, a pay by phone one (11, 05) on a paid side, a loading bay one (25) on a no parking side. Bank
   // holidays and PCNs on blocks CURB doesn't draw are counted apart.
   const drawn = out2.map((x) => ({ x, sides: Object.fromEntries(x.d.map(([lr]) => [lr, kept.get(x.c).sides[lr]])) }));
   const grid = new Map(), CELL = 150;
@@ -582,7 +583,7 @@ async function main() {
     _meta: { generated, preview: true, sources: [SOURCES.bays.page, SOURCES.osm.page],
       // the streets are OpenStreetMap's: this file is a derived database, offered under the ODbL (docs/multi-city/europe.md)
       license: 'Bays: Camden Council, Open Government Licence v3.0. Streets: © OpenStreetMap contributors, ODbL 1.0 (https://opendatacommons.org/licenses/odbl/1-0/); this file is offered under the ODbL.',
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = OpenStreetMap end node ids; pay and display sides (flag 128), permit holders only (32 | 256) and loading or other no parking hours (32), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = OpenStreetMap end node ids; pay by phone sides (flag 128), permit holders only (32 | 256) and loading or other no parking hours (32), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
     b: out2 }));
   const fetched = (file) => new Date(fs.statSync(CACHE + file).mtimeMs).toISOString().slice(0, 10);
   const lats = out2.flatMap((x) => x.g.map((q) => q[1])), lngs = out2.flatMap((x) => x.g.map((q) => q[0]));
@@ -610,9 +611,9 @@ async function main() {
       km: Object.fromEntries(Object.entries(lens).map(([k, v]) => [k, km(v)])), mainUse,
       permitSides: [...kept.values()].reduce((t, k) => t + Object.values(k.sides).filter((s) => s.rules.some((r) => r[5] & 256)).length, 0),
       segmentsMB: +(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2) },
-    // for the shared paid card (rates and maximum stays), once it is on main: each pay and display side's tariff as the Council
-    // writes it (by the vehicle's emissions: EV, band 1, band 2, plus an air quality surcharge for petrol and diesel) and its stay
-    paidFacts: { sides: paidFacts.length, stays: tally(paidFacts, (x) => x.stay), tariffs: tally(paidFacts, (x) => x.tariff), examples: paidFacts.slice(0, 5) },
+    // for the shared paid card (hours and price only for Camden), once it is on main: each pay by phone side's tariff as the Council
+    // writes it (by the vehicle's emissions: EV, band 1, band 2, plus an air quality surcharge for petrol and diesel)
+    paidFacts: { sides: paidFacts.length, tariffs: tally(paidFacts, (x) => x.tariff), examples: paidFacts.slice(0, 5) },
     holidays: { kept: Object.keys(city.holidays).length, source: city.holidaysSource, rule: HOLIDAY_NOTE, pcnCheck: holidayCheck(pcnDays, bankHolidays(govuk, [2025, 2026])) },
     ticketCheck: { source: SOURCES.pcns.page, period: pcns.length ? `${pcns[0].contravention_date.slice(0, 10)} to ${pcns[pcns.length - 1].contravention_date.slice(0, 10)}` : '',
       method: 'PCNs with the officer\'s GPS fix: the nearest drawn block within 15 m, at the time written. permit = codes 12, 16, 19 (a permit or shared use bay: restricted if permit, paid or no parking then); paid = 11, 05 (paid then); loading = 25 (no parking then).', ...check },

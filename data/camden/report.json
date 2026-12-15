@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T05:54:05.333Z",
+ "generated": "2026-12-15T05:58:49.925Z",
  "preview": true,
  "in": {
   "bays": 8861,
@@ -224,12 +224,6 @@
  },
  "paidFacts": {
   "sides": 375,
-  "stays": {
-   "2 hours": 320,
-   "1 hour": 38,
-   "4 hours": 16,
-   "30 minutes": 1
-  },
   "tariffs": {
    "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)": 156,
    "EV: £5.10 / 1: £6.13 (AQ surcharge: Petrol: £1.53 / Diesel: £3.06) / 2: £7.95 (AQ surcharge: Petrol: £1.98 / Diesel: £3.98)": 126,
@@ -239,31 +233,26 @@
    {
     "c": "o25609613-25609614",
     "side": "R",
-    "stay": "2 hours",
     "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
    },
    {
     "c": "o11610361-1670708180",
     "side": "L",
-    "stay": "2 hours",
     "tariff": "EV: £5.10 / 1: £6.13 (AQ surcharge: Petrol: £1.53 / Diesel: £3.06) / 2: £7.95 (AQ surcharge: Petrol: £1.98 / Diesel: £3.98)"
    },
    {
     "c": "o1261487300-1670708259",
     "side": "L",
-    "stay": "2 hours",
     "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
    },
    {
     "c": "o26867190-7824436377",
     "side": "R",
-    "stay": "2 hours",
     "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
    },
    {
     "c": "o26867190-684494676",
     "side": "R",
-    "stay": "2 hours",
     "tariff": "EV: £4.05 / 1: £4.87 (AQ surcharge: Petrol: £1.21 / Diesel: £2.43) / 2: £6.33(AQ surcharge: Petrol: £1.58 / Diesel: £3.17)"
    }
   ]
@@ -271,9 +260,9 @@
  "holidays": {
   "kept": 16,
   "source": "https://www.gov.uk/bank-holidays",
-  "rule": "England and Wales bank holidays from GOV.UK. On them the Council doesn't enforce resident, permit, shared use, pay and display, business permit, doctors' and loading bays, nor single yellow lines without a loading ban; double yellow lines, loading bans, bus stops, Blue Badge and car club bays still apply (the Council's public holiday parking page as search engines quote it, 14 December 2026: read it before launch). Its PCNs agree (pcnCheck). 24 December is left out: the Council enforced these bays on 24 December 2025.",
+  "rule": "England and Wales bank holidays from GOV.UK. On them the Council doesn't enforce resident, permit, shared use, pay by phone, business permit, doctors' and loading bays, nor single yellow lines without a loading ban; double yellow lines, loading bans, bus stops, Blue Badge and car club bays still apply (the Council's public holiday parking page as search engines quote it, 14 December 2026: read it before launch). Its PCNs agree (pcnCheck). 24 December is left out: the Council enforced these bays on 24 December 2025.",
   "pcnCheck": {
-   "codes": "11, 05, 12, 16, 19 (pay and display, permit and shared use bays)",
+   "codes": "11, 05, 12, 16, 19 (pay by phone, permit and shared use bays)",
    "ordinaryWeekday": 443,
    "bankHolidays": {
     "2025-04-18": 0,

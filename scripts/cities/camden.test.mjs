@@ -156,5 +156,7 @@ describe('the bank holidays and the city\'s facts', () => {
     // British words and dates in its own sentences: no American date or clock
     const words = JSON.stringify(c.words) + c.paidNote + c.paidAfterpass + c.fineNote;
     expect(words).not.toMatch(/\b\d{1,2}\/\d{1,2}\b|\b\d{1,2}(:\d{2})? ?(AM|PM)\b|\bcurb\b|\bcolor\b|\bticket\b/);
+    // "Pay by phone", what every pay sign read says, never "pay and display" (owner, 2026-12-15)
+    expect(words + JSON.stringify(c.og)).not.toMatch(/pay and display/i);
   });
 });

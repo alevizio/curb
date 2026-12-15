@@ -122,7 +122,7 @@
  "fine": "£160",
  "tow": "sometimes",
  "fineSource": "https://www.camden.gov.uk/changes-to-penalty-charge-fees",
- "fineNote": "Camden is a band A borough: parking in a permit bay without a permit is a £160 penalty charge notice (PCN), £80 if paid within 14 days; not paying or overstaying in a pay and display bay is £110, £55 within 14 days. A car in a suspended bay can be moved or removed to the car pound",
+ "fineNote": "Camden is a band A borough: parking in a permit bay without a permit is a £160 penalty charge notice (PCN), £80 if paid within 14 days; not paying or overstaying in a pay by phone bay is £110, £55 within 14 days. A car in a suspended bay can be moved or removed to the car pound",
  "agency": "Camden Council, Parking Services",
  "scheduleUrl": "https://www.camden.gov.uk/controlled-parking-zones",
  "kinds": true,
@@ -178,22 +178,22 @@
  ],
  "credit": "Parking data from Camden Council, under the Open Government Licence v3.0. Streets © OpenStreetMap contributors (ODbL).",
  "creditUrl": "https://opendata.camden.gov.uk/d/7hiv-3r9k",
- "paidNote": "Pay by phone, quoting the location number on the bay's sign · the sign gives the maximum stay",
- "paidAfterpass": "Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. The bay's sign gives the maximum stay.",
+ "paidNote": "Quote the location number on the bay's sign · check the sign for the maximum stay",
+ "paidAfterpass": "Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. Check the bay's sign for the maximum stay.",
  "words": {
   "what": "parking rules",
-  "tagline": "the permit, pay and display and loading bays of every street",
+  "tagline": "the permit, pay by phone and loading bays of every street",
   "owner": "Council",
   "source": "Camden Council's open data",
-  "rule": "Most Camden streets are permit holders only in the zone's hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, pay by phone in a pay and display bay or come back after the hours on the sign.",
+  "rule": "Most Camden streets are permit holders only in the zone's hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, park in a pay by phone bay or come back after the hours on the sign.",
   "afterpass": "Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.",
   "dataNotes": "The bays come from Camden Council's parking bay data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. Yellow lines aren't in the data: a single yellow line follows the zone's hours on its entry sign, a double yellow line is no waiting at any time. A street the map leaves blank is missing from the data, not free.",
-  "alerts": "Alerts and calendar reminders run on London time. They come before a side's permit or loading hours start. Pay and display and free sides have none.",
-  "holidays": "The Council doesn't enforce permit, resident, shared use, pay and display and loading bays on bank holidays. Double yellow lines, loading bans, Blue Badge and car club bays still apply. CURB's colours and alerts already know.",
+  "alerts": "Alerts and calendar reminders run on London time. They come before a side's permit or loading hours start. Pay by phone and free sides have none.",
+  "holidays": "The Council doesn't enforce permit, resident, shared use, pay by phone and loading bays on bank holidays. Double yellow lines, loading bans, Blue Badge and car club bays still apply. CURB's colours and alerts already know.",
   "faq": [
    [
     "Where can I park without a permit?",
-    "In a pay and display bay or a shared use bay, paying by phone with the location number on its sign, up to the maximum stay the sign gives. Outside a zone's hours, also in permit bays and on single yellow lines. Never on a double yellow line, in a Blue Badge, car club or electric charging bay."
+    "In a pay by phone bay or a shared use bay, quoting the location number on its sign, up to the maximum stay the sign gives. Outside a zone's hours, also in permit bays and on single yellow lines. Never on a double yellow line, in a Blue Badge, car club or electric charging bay."
    ],
    [
     "What are the zones?",
@@ -207,7 +207,7 @@
  },
  "og": {
   "h1": "Know where to<br>park in Camden",
-  "sub": "Camden parking rules, street by street: the permit, pay and display and loading bays, with alerts.",
+  "sub": "Camden parking rules, street by street: the permit, pay by phone and loading bays, with alerts.",
   "from": "from Camden Council open data",
   "no": "PERMIT HOLDERS",
   "days": "MON TO FRI",

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Camden Parking Rules Map (preview) | CURB</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Camden parking rules, street by street: the permit, pay and display and loading bays of every street, from Camden Council's open data. A CURB preview.">
+<meta name="description" content="Camden parking rules, street by street: the permit, pay by phone and loading bays of every street, from Camden Council's open data. A CURB preview.">
 <link rel="canonical" href="https://curb.guide/camden">
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
@@ -1000,7 +1000,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<h1 class="srh">Camden parking rules map: the permit, pay and display and loading bays of every street by block (a CURB preview)</h1>
+<h1 class="srh">Camden parking rules map: the permit, pay by phone and loading bays of every street by block (a CURB preview)</h1>
 <main id="map" aria-label="Camden parking map"></main>
 
 <div class="top">
@@ -1141,7 +1141,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
   <p class="wlead">Street sweeping maps for <b class="ncities">47 cities</b>.</p>
-  <p>You're on Camden's map, <b>a preview</b>. Most Camden streets are permit holders only in the zone's hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, pay by phone in a pay and display bay or come back after the hours on the sign. Tap where you parked for the rules.</p>
+  <p>You're on Camden's map, <b>a preview</b>. Most Camden streets are permit holders only in the zone's hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, park in a pay by phone bay or come back after the hours on the sign. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
@@ -1211,11 +1211,11 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="camden";</script>
-<script src="/lib/city-configs.js?v=684d77dc"></script>
+<script src="/lib/city-configs.js?v=143316ee"></script>
 <script src="/lib/city.js?v=c3f48348"></script>
-<script src="/lib/i18n-gb.js?v=c0c6fe51"></script>
+<script src="/lib/i18n-gb.js?v=1a8ae1cb"></script>
 <script>window.CURB_GB&&CURB_GB.startI18n([]);</script>
-<script src="/lib/camden-suspensions.js?v=5995e258"></script>
+<script src="/lib/camden-suspensions.js?v=7d25c2b4"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -2383,7 +2383,7 @@ function openSheet(group, activeKey){
     ${_holNote}
     <div id="hillStripSlot">${hillStrip(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     ${factsHtml}
-    <div class="afterpass">${_kind==='paid'?`Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. The bay's sign gives the maximum stay.`:`Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.`}</div>
+    <div class="afterpass">${_kind==='paid'?`Not paying or overstaying: a £110 penalty charge notice, £55 if paid within 14 days. Check the bay's sign for the maximum stay.`:`Permit holders only: a car without the zone's permit can be given a £160 penalty charge notice, £80 if paid within 14 days. Outside the hours anyone can park.`}</div>
     ${canRemind?'<hr class="shdiv">':''}
     <div class="actions">
       ${canRemind?`<button class="btn ${alertOn?'on':''}" id="alertBtn">${alertOn?'✓ Alerts on':ICONS.bell+' Sweep alerts'}</button>`:''}
@@ -2428,7 +2428,7 @@ function openSheet(group, activeKey){
     </details>`:''}
     <details class="noted">
       <summary>The <b>posted sign</b> wins. Temporary signs &amp; holidays override. <b class="dn">Data notes ▸</b></summary>
-      <p>The bays come from Camden Council's parking bay data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. Yellow lines aren't in the data: a single yellow line follows the zone's hours on its entry sign, a double yellow line is no waiting at any time. A street the map leaves blank is missing from the data, not free. Alerts and calendar reminders run on London time. They come before a side's permit or loading hours start. Pay and display and free sides have none.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
+      <p>The bays come from Camden Council's parking bay data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. Yellow lines aren't in the data: a single yellow line follows the zone's hours on its entry sign, a double yellow line is no waiting at any time. A street the map leaves blank is missing from the data, not free. Alerts and calendar reminders run on London time. They come before a side's permit or loading hours start. Pay by phone and free sides have none.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
     </details>
     <div class="signfix"><a href="${_report}" target="_blank" rel="noopener" id="signfixLink">Doesn't match the posted sign? <b>Report a fix →</b></a></div>`;
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then
@@ -4472,7 +4472,7 @@ function closeInfoMenu(){
   btn.onclick=()=>{const open=menu.hidden; if(open)paintAlertsMenu(); menu.hidden=!open; btn.setAttribute('aria-expanded',open);};
   document.getElementById('imGuide').onclick=()=>{closeInfoMenu();showWelcome();};
   document.getElementById('imShare').onclick=async()=>{closeInfoMenu();
-    const data={title:'CURB',text:"Camden parking rules, block by block: the permit, pay and display and loading bays of every street.",url:"https://curb.guide/camden"};
+    const data={title:'CURB',text:"Camden parking rules, block by block: the permit, pay by phone and loading bays of every street.",url:"https://curb.guide/camden"};
     try{ if(navigator.share)await navigator.share(data); else {await navigator.clipboard.writeText(data.url);toast('Link copied. Text it to a friend.');} track('app_shared'); }catch(_){}
   };
   document.addEventListener('click',e=>{ if(!menu.hidden&&!e.target.closest('.infowrap'))closeInfoMenu(); });
