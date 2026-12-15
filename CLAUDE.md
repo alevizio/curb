@@ -485,7 +485,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   carries 'fr' or 'nl' and its pushes come in it. Its readable pages are English. parking.brussels's spaces and rule table (CC BY
   4.0) on OpenStreetMap streets (ODbL, segments.json marked), a paid side's rules cut where its price changes; its blue (disc)
   zones left out. See docs/multi-city/brussels.md.
-  Portuguese the same way through lib/i18n-pt.js (city.json `languages: ['pt-PT','en']` + `words_pt`; Lisbon, a local preview since
+  Portuguese the same way through lib/i18n-pt.js (city.json `languages: ['pt-PT','en']` + `words_pt`; Lisbon, public since
   2026-12-15), in dialects: Portugal's (`'pt-PT'`, the base tables) and Brazil's (`'pt-BR'`, its words in the layer's `BR`, a start
   for São Paulo), city-page.mjs starting the layer with `{dialect, hood}` and configs.mjs writing the config's `dialect`. The third
   person EMEL and the phones write in ("Toque", "Mude o carro", "o seu carro"; never "tu" nor a spelled out "você"),

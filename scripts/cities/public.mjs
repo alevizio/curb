@@ -75,6 +75,11 @@ export const PUBLIC = [
   // in Italian, the Comune's street cleaning schedule (Alia's, CC BY-NC-SA 4.0, credited with the operator) on its own segments,
   // both sides; "settimane dispari/pari" read as the weekday on odd or even dates (Alia's FAQ and lookup, the signs)
   'florence',
+  // owner, 2026-12-14: "as soon as we can build a city we build it and publish it" (its turn after Florence, 2026-12-15): Lisbon,
+  // in Portugal's Portuguese (page and alerts; English a tap away) with the shared paid card; EMEL's paid and residents' lines (CC
+  // BY-SA, credited) on OpenStreetMap streets (ODbL, segments.json marked), a side drawn only along its lines where they cover part
+  // of it; the curbs paid by day and residents' at night left out, as Valencia's orange zone
+  'lisbon',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

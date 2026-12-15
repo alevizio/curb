@@ -212,6 +212,16 @@ describe('liveCity', () => {
     expect(id('Florence Graham', 'CA')).toBe('la-county');   // the LA County community keeps its map
     expect(id('Pisa', 'Italy')).toBeNull();
   });
+  it('Lisbon is found as Lisboa, by Portugal, and never for an American Lisbon', () => {
+    for (const [city, region] of [['Lisbon', ''], ['Lisboa', ''], ['Lisbon', 'Portugal'], ['Lisbon, Portugal', ''], ['Lisbon Portugal', ''], ['Lisboa', 'Lisboa'],
+      ['Lisbon', 'PT'], ['Lissabon', 'Portugal'], ['Lisbonne', 'Portugal'], ['Lisbona', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('lisbon') ? 'lisbon' : null);
+    }
+    for (const [city, region] of [['Lisbon', 'OH'], ['Lisbon', 'Maine'], ['Lisbon, NH', ''], ['Lisbon', 'Connecticut'], ['Lisbon', 'North Dakota']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Porto', 'Portugal')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');

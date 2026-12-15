@@ -1,7 +1,7 @@
 # Lisbon (Lisboa), Portugal
 
 Built 15 December 2026 by [city-build.md](city-build.md), on the European groundwork of [europe.md](europe.md), with CURB's first
-Portuguese (lib/i18n-pt.js, Portugal's `'pt-PT'`). **A local preview, not public** (`scripts/cities/public.mjs` doesn't list it).
+Portuguese (lib/i18n-pt.js, Portugal's `'pt-PT'`). **Public since 15 December 2026** (`scripts/cities/public.mjs`).
 Build: `node scripts/cities/lisbon.mjs [--refresh]` (inputs cached in `private/cache/lisbon/`), tests: `npx vitest run
 scripts/cities/lisbon.test.mjs lib/i18n-pt.test.mjs lib/notify-core-pt.test.mjs`. Output: `data/lisbon/segments.json` (2.6 MB),
 `city.json`, `report.json`. The build's numbers below are in `report.json`. No people's names.
@@ -187,13 +187,16 @@ Contact through dados.emel.pt (no role address found).
 2. Loading bays (cargas e descargas) with their lines, as the residents' and paid ones are?
 3. Are the "Tarifado + Residente noturno" curbs residents only every night, weekends included, from 19h (or 1h) to 9h?
 
-## Launch (not done: the owner sequences it)
+## Launch (15 December 2026)
 
-`lisbon` into PUBLIC in `scripts/cities/public.mjs`, then the generators in its order (configs.mjs, city-page.mjs, boston-page.mjs,
-city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node scripts/cities/og-city.mjs lisbon` (city.json `og` is in
-Portuguese) and `npm run build:llms`; with it Request a city's names for Portugal ("Portugal", "PT", "Lisboa") in
-api/_live-cities.js, app events from Portugal in api/client-error.js, about.html's count and list, and the README. Before it: the
-paid-by-day-residents-at-night view if the owner wants those 717 rows back.
+`lisbon` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s
+order (configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node
+scripts/cities/og-city.mjs lisbon` (the share card in Portuguese: "Saiba onde estacionar em Lisboa", an "ESTACIONAMENTO TARIFADO /
+2.ª A 6.ª / 9–19 H" sign) and `npm run build:llms`, with: Portugal drawn as one of CURB's countries on /cities' Europe picture
+(hub-map.mjs), Request a city's names (Lisboa, Lissabon, Lisbonne, Lisbona, by Lisbon district or Portugal, never for an
+American Lisbon: api/_live-cities.js), app events from Portugal (api/client-error.js), the first visit checks' fourteenth map in
+Europe, and the README's and /about's 60 cities. The curbs paid by day and residents' at night (717 rows) stay out until the
+"paid, then residents only" view exists, with Valencia's orange zone.
 
 ## Build
 

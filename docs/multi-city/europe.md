@@ -15,7 +15,7 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Gent | every bay and the City's road segments; temporary bans read live | Modellicentie Gratis Hergebruik (credit Stad Gent) | Dutch, Belgium's words (public 15 December: [gent.md](gent.md)) |
 | Brussels (the Brussels-Capital Region) | every parking space and the rule table (parking.brussels), on OpenStreetMap streets | CC BY 4.0 (credit parking.brussels); streets ODbL (marked) | French, Belgium's Dutch and English (built and public 15 December: [brussels.md](brussels.md)) |
 | Florence | street cleaning days (Alia, by the Comune), on the data's own segments, both sides | CC BY-NC-SA 4.0 per the Comune, CC BY 4.0 per dati.gov.it (the file marked share-alike) | Italian (built and public 15 December: [florence.md](florence.md)) |
-| Lisbon | EMEL's paid and residents' lines, on OpenStreetMap streets | CC BY-SA; streets ODbL (marked) | Portugal's Portuguese (a local preview, 15 December: [lisbon.md](lisbon.md)) |
+| Lisbon | EMEL's paid and residents' lines, on OpenStreetMap streets | CC BY-SA; streets ODbL (marked) | Portugal's Portuguese (built and public 15 December: [lisbon.md](lisbon.md)) |
 
 The owner's decisions of 14 December: /cities gets a map per continent; a city in a language CURB lacks is translated
 before it goes public; share-alike sources are fine, with the data files marked.
@@ -128,13 +128,18 @@ everyone).
 
 Still open: a native reader's pass over the Italian, paid parking (the ZCS zones are open data) and Alia's yearly holiday notices.
 
-## Built with Lisbon (a local preview, 15 December 2026)
+## Built with Lisbon (public 15 December 2026)
 
 | Need | Done in |
 |---|---|
 | Portuguese, page, readable pages and pushes, in dialects a city picks with city.json `languages: ['pt-PT', 'en']` (Brazil's 'pt-BR' a start): the third person, "estacionamento", "Só residentes", "coima", "9h–19h", "0,85 €/hora" | lib/i18n-pt.js (EXACT, RULES, BR), lib/notify-core.js (COPY_PT by dialect, PT_DIALECTS), api/_spot.js, api/send-notifications.js, api/test-notification.js, city-page.mjs, city-pages.mjs `portugueseOf`, configs.mjs |
 | check-city's Portugal check | scripts/check-city.mjs |
 | A paid card's zone by the City's number and tariff ("Tarifa verde · zona 007"), a daily ticket zone's price | segments.json `paid`, lib/i18n-pt.js |
+| A side drawn only along its city's lines where they cover part of its block, the block cut into pieces (`<block>.1`, `.2`) | scripts/cities/lisbon.mjs `sideSpans`, `cutsOf` |
+| Portugal on /cities' Europe picture, Request a city's names (Lisboa, Lissabon, by Portugal) and app events from Portugal | hub-map.mjs, api/_live-cities.js, api/client-error.js |
+
+Still open: a native reader's pass over the Portuguese, the curbs paid by day and residents' at night (the "paid, then residents
+only" view), loading bays with their lines from EMEL, and a lone side drawn on its curb rather than the centerline.
 
 ## What each city still needs
 

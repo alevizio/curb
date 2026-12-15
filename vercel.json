@@ -1023,6 +1023,18 @@
       "destination": "/lisbon.html"
     },
     {
+      "source": "/lisbon/about",
+      "destination": "/lisbon/about.html"
+    },
+    {
+      "source": "/lisbon/n",
+      "destination": "/lisbon/n/index.html"
+    },
+    {
+      "source": "/lisbon/n/:slug",
+      "destination": "/lisbon/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

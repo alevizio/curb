@@ -1,7 +1,7 @@
 {
-  "name": "CURB Lisbon (preview)",
+  "name": "CURB Lisbon",
   "short_name": "CURB Lisbon",
-  "description": "Lisbon parking rules, block by block. A preview on EMEL's open data.",
+  "description": "Lisbon parking rules, block by block, from EMEL's open data.",
   "start_url": "/lisbon",
   "scope": "/",
   "display": "standalone",

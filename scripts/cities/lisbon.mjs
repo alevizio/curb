@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Lisbon (Lisboa, Portugal) for CURB: a LOCAL PREVIEW, not public (research in docs/multi-city/lisbon.md), in European
-// Portuguese (lib/i18n-pt.js, 'pt-PT'). Builds data/lisbon/ from:
+// Lisbon (Lisboa, Portugal) for CURB, public since 2026-12-15 (research in docs/multi-city/lisbon.md), in European Portuguese
+// (lib/i18n-pt.js, 'pt-PT'). Builds data/lisbon/ from:
 //
 //   1. EMEL's "Lugares de estacionamento na via pública para residentes ou público em geral" (dados.emel.pt, CC BY-SA, EMEL, the
 //      City's parking company): 11,979 lines drawn along the curb of the paid zones (ZEDL) and the historic quarters' restricted

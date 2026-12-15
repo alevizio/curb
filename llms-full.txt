@@ -443,6 +443,29 @@ Sources:
 - Hoboken Streets (City of Hoboken GIS): street lines, and an older copy of the schedule for the comparison (license: No license stated (public City of Hoboken layer)): https://services8.arcgis.com/LDmC4ZVHdfKcEzxl/arcgis/rest/services/Hoboken_Streets/FeatureServer/0
 - Street Cleaning Schedule (City of Hoboken), compared only (license: City web page): https://www.hobokennj.gov/resources/street-cleaning-schedule
 
+## Lisbon, Portugal
+
+Map: https://curb.guide/lisbon. Rules page: https://curb.guide/lisbon/about. JSON: https://curb.guide/data/lisbon/city.json
+
+Parking rules. Lisbon's street parking is run by EMEL: paid on weekdays, 9 AM to 7 PM (on some streets to 1 AM, and Saturday mornings), at one of four tariffs, green, yellow, red or brown, for 2 or 4 hours at most; free at night, on weekends and on holidays. Some curbs are for the zone's residents at every hour.
+
+Residents only, at any hour: a car without the zone's EMEL resident permit gets a fine (coima) of €60 to €300, and can be towed.
+
+Fine: €60. Tow: sometimes.
+
+EMEL (Câmara Municipal de Lisboa) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Good Friday (Fri, Apr 3, 2026); Easter Sunday (Sun, Apr 5, 2026); Freedom Day (Sat, Apr 25, 2026); Labour Day (Fri, May 1, 2026); Corpus Christi (Thu, Jun 4, 2026); Portugal Day (Wed, Jun 10, 2026); St Anthony's Day (Sat, Jun 13, 2026); Assumption Day (Sat, Aug 15, 2026); Republic Day (Mon, Oct 5, 2026); All Saints' Day (Sun, Nov 1, 2026); Restoration of Independence (Tue, Dec 1, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Good Friday (Fri, Mar 26, 2027); Easter Sunday (Sun, Mar 28, 2027); Freedom Day (Sun, Apr 25, 2027); Labour Day (Sat, May 1, 2027); Corpus Christi (Thu, May 27, 2027); Portugal Day (Thu, Jun 10, 2027); St Anthony's Day (Sun, Jun 13, 2027); Assumption Day (Sun, Aug 15, 2027); Republic Day (Tue, Oct 5, 2027); All Saints' Day (Mon, Nov 1, 2027); Restoration of Independence (Wed, Dec 1, 2027); Immaculate Conception (Wed, Dec 8, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.emel.pt/pt/onde-estacionar/via-publica/tarifarios/
+
+Sources:
+- Lugares de estacionamento na via pública para residentes ou público em geral (EMEL, dados.emel.pt) (license: CC BY-SA, EMEL; data/lisbon/segments.json is offered under the ODbL and CC BY-SA): https://dados.emel.pt/dataset/regulatedandresidentsparkingspaces
+- OpenStreetMap streets (the blocks the lines are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Tarifários: the four tariffs, their prices since 4 August 2026 and the daily ticket (emel.pt) (license: EMEL page): https://www.emel.pt/pt/onde-estacionar/via-publica/tarifarios/
+- Regulamento Geral de Estacionamento e Paragem na Via Pública: the paid hours, holidays and longest stays (Boletim Municipal, 30 December 2020) (license: Boletim Municipal): https://www.emel.pt/fotos/legislacao/bm_5%C2%BAsupl_regulamento_emel_e_anexos_30_12_2020_5860625706018458d6913f.pdf
+- Código da Estrada, articles 50, 71, 163 and 164: fines, clamping and towing (license: Law): https://www.emel.pt/fotos/legislacao/codigo_da_estrada_148921037459d3bcaa45e9e.pdf
+- Taxas de bloqueamento, remoção e depósito 2026 (EMEL) (license: EMEL page): https://www.emel.pt/fotos/legislacao/taxas_de_bloqueamento_27022026_44589882769a196ba580f3.pdf
+- Código do Trabalho, article 234: the public holidays (and Lisbon's own, 13 June) (license: Law): https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475-49761875
+
 ## Lodi, New Jersey
 
 Map: https://curb.guide/lodi. Rules page: https://curb.guide/lodi/about. JSON: https://curb.guide/data/lodi/city.json

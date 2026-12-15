@@ -3,8 +3,8 @@
 // (centered on the visitor), outside every map it stays and offers the cities page; a later visit, a refusal, a crawler, an
 // automated browser and the iPhone app are never sent anywhere. Also the locate button: outside San Francisco but inside a
 // public city, its toast offers that city's map. And Europe (owner, 2026-12-14; Barcelona, Camden, Stockholm, Amsterdam, Den Haag,
-// Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels and Florence public since 2026-12-15): zoomed out over it, Barcelona's
-// pin sits on Europe's outlines (never fetched while no map is there: the page with all thirteen taken out), a first visit there
+// Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence and Lisbon public since 2026-12-15): zoomed out over it,
+// Barcelona's pin sits on Europe's outlines (never fetched while no map is there: the page with all fourteen taken out), a first visit there
 // opens it and one elsewhere in Europe is shown Europe's maps.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
@@ -23,6 +23,7 @@ const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30
   strasbourg: { latitude: 48.5833, longitude: 7.7458, accuracy: 30 }, rennes: { latitude: 48.1113, longitude: -1.68, accuracy: 30 },
   paris: { latitude: 48.8606, longitude: 2.3376, accuracy: 30 }, brussels: { latitude: 50.8467, longitude: 4.3525, accuracy: 30 },
   florence: { latitude: 43.7731, longitude: 11.256, accuracy: 30 },
+  lisbon: { latitude: 38.7369, longitude: -9.1427, accuracy: 30 },
   lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 } };
 
 const fails = [];
@@ -181,10 +182,10 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe with no map there (its thirteen maps taken out of CITY_MAPS): zoomed out over it, the Americas' outlines alone
+  // Europe with no map there (its fourteen maps taken out of CITY_MAPS): zoomed out over it, the Americas' outlines alone
   // (Europe's never fetched)
-  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence)"[^\n]*\n/gm, '');
-  check(home.split('\n').length - noEU.split('\n').length === 13, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels and Florence in CITY_MAPS');
+  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon)"[^\n]*\n/gm, '');
+  check(home.split('\n').length - noEU.split('\n').length === 14, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence and Lisbon in CITY_MAPS');
   v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
@@ -210,7 +211,7 @@ try {
   v = await visit({ at: 'stockholm' });
   check(v.out.path === '/stockholm', `a first visit in Stockholm opens /stockholm (landed on ${v.out.path})`);
   await v.ctx.close();
-  for (const id of ['amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence']) {
+  for (const id of ['amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon']) {
     v = await visit({ at: id });
     check(v.out.path === '/' + id, `a first visit in ${id} opens /${id} (landed on ${v.out.path})`);
     await v.ctx.close();
