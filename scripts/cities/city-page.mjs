@@ -27,12 +27,14 @@ const src = fs.readFileSync(ROOT + 'index.html', 'utf8');
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const js = (s) => JSON.stringify(String(s ?? ''));   // a JS string literal
 const tpl = (s) => esc(s).replace(/`/g, '&#96;').replace(/\$\{/g, '$&#123;');   // inside the page's template strings
+const cap1 = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 // The scripts' ?v= follows their content: the service worker serves a cached copy of the same URL first, which would
 // miss a city added since (or lib/city.js's last change).
 const ver = (f) => createHash('sha1').update(fs.readFileSync(ROOT + f)).digest('hex').slice(0, 8);
 const CONFIGS_V = ver('lib/city-configs.js'), CITY_V = ver('lib/city.js'), FR_V = ver('lib/i18n-fr.js'), WINTER_V = ver('lib/winter-ui.js');
 const ES_V = fs.existsSync(ROOT + 'lib/i18n-es.js') ? ver('lib/i18n-es.js') : '';
 const GB_V = ver('lib/i18n-gb.js'), SUSP_V = ver('lib/camden-suspensions.js');
+const SV_V = ver('lib/i18n-sv.js');
 const SNOW_V = ver('lib/snow-ui.js') + ver('lib/snow-core.js').slice(0, 4);
 // The basemap (scripts/cities/basemap-city.mjs): the parchment style, drawn live by MapLibre from the city's one vector file.
 const BASEMAPS = fs.existsSync(ROOT + 'basemap/cities/index.json') ? JSON.parse(fs.readFileSync(ROOT + 'basemap/cities/index.json', 'utf8')) : {};
@@ -92,6 +94,19 @@ function cityPage(id) {
     ...Object.entries(c.words_es.zones || {}),
     // the paid card's season facts, label and hours pair by pair
     ...(c.paidFacts || []).flatMap((f, i) => f.map((en, j) => [en, ((c.words_es.paidFacts || [])[i] || [])[j]]))].filter(([en, e]) => en && e) : [];
+  // A city that offers Swedish (city.json languages + words_sv: Stockholm), the same way through lib/i18n-sv.js; its share texts
+  // and calendar events are Swedish too (CURB_SV.text, the edits below)
+  const swedish = !french && !spanish && (c.languages || []).includes('sv') && c.words_sv;
+  const sv = c.words_sv || {}, credit0 = (c.credit || '').replace(/\.$/, '');
+  const svWords = swedish ? [[words.rule, sv.rule], [' Tap where you parked for the rules.', ' Tryck på gatukanten där du parkerade för att se reglerna.'],
+    [`You're on ${c.name}'s map.`, `Du är på kartan över ${c.name}.`], [`You're on ${c.name}'s map,`, `Du är på kartan över ${c.name},`],
+    [`${c.name} neighborhoods`, `Stadsdelar i ${c.name}`],
+    ...(pub ? [[' Built on the City\'s open data.', ' Byggd på stadens öppna data.']] : []),
+    [words.afterpass, sv.afterpass], [words.dataNotes, sv.dataNotes], [words.alerts, sv.alerts], [credit0, (sv.credit || '').replace(/\.$/, '')],
+    [words.source && `Built on ${words.source}.`, sv.source && `Byggd på ${sv.source}.`], [words.source && cap1(words.source), sv.source && cap1(sv.source)], [words.source, sv.source],
+    [c.fineNote, sv.fineNote],
+    [`${c.name} street sweeping, block by block: every swept curb colored by its next sweep.`, `${c.name}: servicetider, sträcka för sträcka, varje gatukant färgad efter sin nästa servicetid.`]]
+    .filter(([en, s]) => en && s) : [];
   // A rule whose season starts or ends inside a month (segments.json's 9th element, Stockholm's "11-01/05-15"): its days ride
   // in the sheet's season words and in a saved alert's rules (lib/city.js, api/_spot.js)
   const seasonDays = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => typeof r[8] === 'string')));
@@ -244,11 +259,12 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')});</script>` : '')
       + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')}${spain ? ",'es-ES'" : ''});</script>` : '')
       + (british ? `\n<script src="/lib/i18n-gb.js?v=${GB_V}"></script>\n<script>window.CURB_GB&&CURB_GB.startI18n([]);</script>` : '')
+      + (swedish ? `\n<script src="/lib/i18n-sv.js?v=${SV_V}"></script>\n<script>window.CURB_SV&&CURB_SV.startI18n(${JSON.stringify(svWords).replace(/</g, '\\u003c')});</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
-    ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french || spanish ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
+    ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french || spanish || swedish ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></span>
-          <span class="im-tx">${french ? '<b>Français</b><small>Voir la carte en français</small>' : '<b>Español</b><small>Ver el mapa en español</small>'}</span>
+          <span class="im-tx">${french ? '<b>Français</b><small>Voir la carte en français</small>' : swedish ? '<b>Svenska</b><small>Se kartan på svenska</small>' : '<b>Español</b><small>Ver el mapa en español</small>'}</span>
         </button>
 ` : '') + '        <button class="im-item" id="imAlerts" role="menuitem">'],
     ['retry it like the time core', "if(!window.nextSweep)again('script[src^=\"/lib/sweep-core.js\"]');}",
@@ -484,6 +500,20 @@ if(CAN_HOVER){
       `text:${js(sweeps ? `${name} street sweeping, block by block: every swept curb colored by its next sweep.` : `${name} ${what}, block by block: ${shows}.`)},url:${js(url)}`],
   ];
 
+  // Swedish (lib/i18n-sv.js): a watch turned on from the Swedish page says so (its pushes are Swedish, lib/notify-core.js), and the
+  // texts that leave the page (the share sheet, a calendar event) are Swedish while the page is
+  if (swedish) edits.push(
+    // (a watch, its test push, the parking timer and "I moved my car")
+    ['Swedish: the page\'s language in what it saves', "['fr','es'].includes(document.documentElement?.lang)", "['fr','es','sv'].includes(document.documentElement?.lang)", 4],
+    ['Swedish: the share text', 'async function shareOut(text,url,copied,event){\n  try{', 'async function shareOut(text,url,copied,event){\n  if(window.CURB_SV)text=CURB_SV.text(text);\n  try{'],
+    ['Swedish: the calendar file', "    'SUMMARY:🧹 Move car: street sweeping ('+street+')','LOCATION:'+street+' · '+block,\n    'DESCRIPTION:Street sweeping starts now. Move your car. Block: '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Move your car in 30 min','END:VALARM',",
+      "    'SUMMARY:'+_svt('🧹 Move car: street sweeping ('+street+')'),'LOCATION:'+street+' · '+block,\n    'DESCRIPTION:'+_svt('Street sweeping starts now. Move your car.')+' '+_svt('Block:')+' '+block,\n    'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+_svt('Move your car in 30 min'),'END:VALARM',"],
+    ['Swedish: the Google calendar', "    +'&text='+encodeURIComponent('🧹 Move car: street sweeping ('+street+')')",
+      "    +'&text='+encodeURIComponent(_svt('🧹 Move car: street sweeping ('+street+')'))"],
+    ['Swedish: the Google calendar words', "    +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\\nBlock: '+block);",
+      "    +'&details='+encodeURIComponent(_svt('Street sweeping starts. Move your car.')+'\\n'+_svt('Block:')+' '+block);"],
+    ['Swedish: the words helper', 'function downloadICS(street,block,ns){', "const _svt=t=>window.CURB_SV?CURB_SV.text(t):t;\nfunction downloadICS(street,block,ns){"],
+  );
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines

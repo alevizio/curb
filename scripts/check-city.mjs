@@ -379,6 +379,35 @@ try {
     await g.close();
   }
 
+  // a city that offers Swedish (Stockholm): the ⓘ menu switches language; in Swedish a night side and a day side read Swedish, a
+  // night by its night ("natten mot ons"), the 24 hour clock, and a saved alert carries the language its pushes are worded in
+  if (langs.includes('sv')) {
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('sv: ' + e.message));
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'sv'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    const sheets = [];
+    for (const night of [true, false]) {
+      const q = await f.evaluate(async (n) => { const bl = await PLACE.load(); const x = bl.find((y) => y.d.some((d) => d[2].some((r) => r[0] >= 0 && !r[4] && (n ? r[1] === 0 : r[1] >= 8))));
+        if (!x) return null; const m = PLACE.midpoint(x.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(x.c); }, night);
+      if (!q) continue;
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c && x.side.ns), { timeout: 30000, polling: 250 }, q).catch(() => {});
+      sheets.push(await f.evaluate(async (c) => { const o = segCache.find((x) => String(x.group.cnn) === c && x.side.ns); if (!o) return '';
+        openSheet(o.group, o.side.key); await new Promise((r) => setTimeout(r, 500));
+        const s = alertSpotFor(o.group, o.side, o.side.ns, o.side.row);
+        return document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim() + ` [lang=${s && s.lang}]`; }, q));
+    }
+    const sv = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' ') }));
+    const all = sheets.join(' ¦ ') + ' ' + sv.menu;
+    check(sv.lang === 'sv' && sv.item === 'English' && sheets.length === 2 && /natten mot (mån|tis|ons|tors|fre)/i.test(sheets[0]) && /Parkera till|Servicetid/i.test(all)
+      && /Sök en gata/.test(sv.search) && sheets.every((t) => /\[lang=sv\]$/.test(t))
+      && !/\b(Park until|No sweeping until|every week|Other side|Sweep alerts|Calendar|Sweeps|tonight|tomorrow|AM|PM)\b|\bin \d+ (days|hr)\b/.test(all),
+      `in Swedish the page reads Swedish (${sheets.map((t) => t.slice(0, 70)).join(' ¦ ')})`);
+    await f.close();
+  }
+
   // a city with a winter rule (city.json winter: Madison): as the City's switch says today, then on an enforced night (a weekly
   // rule, Duluth's, is checked below)
   if (city.winter && !city.winter.declared && !city.winter.weekly && !city.winter.daily && !city.winter.semiweekly) {
