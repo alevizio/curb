@@ -38,6 +38,9 @@ for (const id of ids) {
   // a Flemish city (city.json languages 'nl-BE': Gent): a Dutch watch's pushes in Belgium's words (lib/notify-core.js); a city in
   // French and Dutch (Brussels) keeps France's for its French watches
   if ((c.languages || []).includes('nl-BE') && !configs[id].dialect) configs[id].dialect = 'nl-BE';
+  // Portuguese of Portugal or of Brazil (city.json languages 'pt-PT': Lisbon; 'pt-BR'): a Portuguese watch's pushes in its words
+  const pt = (c.languages || []).find((l) => /^pt-(PT|BR)$/.test(l));
+  if (pt) configs[id].dialect = pt;
   // built, not public yet: "Request a city" must not answer that it is already on CURB (api/_live-cities.js, which is
   // deployed without scripts/ and so can't read public.mjs)
   if (!PUBLIC.includes(id)) configs[id].preview = true;

@@ -1019,6 +1019,10 @@
       "destination": "/florence/n/:slug.html"
     },
     {
+      "source": "/lisbon",
+      "destination": "/lisbon.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

@@ -1,0 +1,251 @@
+{
+ "id": "lisbon",
+ "name": "Lisbon",
+ "region": "Portugal",
+ "tz": "Europe/Lisbon",
+ "center": [
+  38.733,
+  -9.146
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   38.6921,
+   -9.2139
+  ],
+  [
+   38.7955,
+   -9.092
+  ]
+ ],
+ "languages": [
+  "pt-PT",
+  "en"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Alvalade",
+   "bbox": "-9.1683,38.7457,-9.1306,38.7619"
+  },
+  {
+   "name": "Areeiro",
+   "bbox": "-9.1425,38.7363,-9.1237,38.7455"
+  },
+  {
+   "name": "Arroios",
+   "bbox": "-9.1449,38.7200,-9.1313,38.7362"
+  },
+  {
+   "name": "Avenidas Novas",
+   "bbox": "-9.1598,38.7265,-9.1425,38.7464"
+  },
+  {
+   "name": "Beato",
+   "bbox": "-9.1257,38.7266,-9.1051,38.7398"
+  },
+  {
+   "name": "Belém",
+   "bbox": "-9.2139,38.6921,-9.2010,38.6973"
+  },
+  {
+   "name": "Benfica",
+   "bbox": "-9.1927,38.7481,-9.1887,38.7520"
+  },
+  {
+   "name": "Campo de Ourique",
+   "bbox": "-9.1738,38.7135,-9.1565,38.7231"
+  },
+  {
+   "name": "Campolide",
+   "bbox": "-9.1709,38.7233,-9.1579,38.7398"
+  },
+  {
+   "name": "Carnide",
+   "bbox": "-9.1973,38.7563,-9.1771,38.7642"
+  },
+  {
+   "name": "Estrela",
+   "bbox": "-9.1715,38.7021,-9.1531,38.7152"
+  },
+  {
+   "name": "Lumiar",
+   "bbox": "-9.1754,38.7585,-9.1518,38.7814"
+  },
+  {
+   "name": "Misericórdia",
+   "bbox": "-9.1535,38.7061,-9.1426,38.7161"
+  },
+  {
+   "name": "Olivais",
+   "bbox": "-9.1246,38.7652,-9.1068,38.7780"
+  },
+  {
+   "name": "Parque das Nações",
+   "bbox": "-9.1042,38.7554,-9.0926,38.7927"
+  },
+  {
+   "name": "Penha de França",
+   "bbox": "-9.1323,38.7227,-9.1158,38.7369"
+  },
+  {
+   "name": "Santa Clara",
+   "bbox": "-9.1632,38.7789,-9.1559,38.7837"
+  },
+  {
+   "name": "Santa Maria Maior",
+   "bbox": "-9.1423,38.7080,-9.1253,38.7198"
+  },
+  {
+   "name": "Santo António",
+   "bbox": "-9.1584,38.7155,-9.1419,38.7274"
+  },
+  {
+   "name": "São Domingos de Benfica",
+   "bbox": "-9.1881,38.7389,-9.1628,38.7563"
+  },
+  {
+   "name": "São Vicente",
+   "bbox": "-9.1333,38.7141,-9.1192,38.7223"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-25": "Freedom Day",
+  "2026-05-01": "Labour Day",
+  "2026-06-04": "Corpus Christi",
+  "2026-06-10": "Portugal Day",
+  "2026-06-13": "St Anthony's Day",
+  "2026-08-15": "Assumption Day",
+  "2026-10-05": "Republic Day",
+  "2026-11-01": "All Saints' Day",
+  "2026-12-01": "Restoration of Independence",
+  "2026-12-08": "Immaculate Conception",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-28": "Easter Sunday",
+  "2027-04-25": "Freedom Day",
+  "2027-05-01": "Labour Day",
+  "2027-05-27": "Corpus Christi",
+  "2027-06-10": "Portugal Day",
+  "2027-06-13": "St Anthony's Day",
+  "2027-08-15": "Assumption Day",
+  "2027-10-05": "Republic Day",
+  "2027-11-01": "All Saints' Day",
+  "2027-12-01": "Restoration of Independence",
+  "2027-12-08": "Immaculate Conception",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475-49761875",
+ "holidayRule": "all",
+ "fine": "€60",
+ "tow": "sometimes",
+ "fineSource": "https://www.emel.pt/fotos/legislacao/codigo_da_estrada_148921037459d3bcaa45e9e.pdf",
+ "fineNote": "In a residents' space without the zone's permit: a fine (coima) of €60 to €300, and the car can be towed. Not paying at a paid curb, or staying past the time paid: €30 to €150; two hours past it, the car can be clamped (€87) or towed (€111, then €32 a day at the pound)",
+ "agency": "EMEL (Câmara Municipal de Lisboa)",
+ "scheduleUrl": "https://www.emel.pt/pt/onde-estacionar/via-publica/tarifarios/",
+ "portal": "https://dados.emel.pt/dataset/regulatedandresidentsparkingspaces",
+ "currency": "EUR",
+ "kinds": true,
+ "pricesChecked": "2026-12-15",
+ "sources": [
+  {
+   "name": "Lugares de estacionamento na via pública para residentes ou público em geral (EMEL, dados.emel.pt)",
+   "url": "https://dados.emel.pt/dataset/regulatedandresidentsparkingspaces",
+   "license": "CC BY-SA, EMEL; data/lisbon/segments.json is offered under the ODbL and CC BY-SA",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets (the blocks the lines are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Tarifários: the four tariffs, their prices since 4 August 2026 and the daily ticket (emel.pt)",
+   "url": "https://www.emel.pt/pt/onde-estacionar/via-publica/tarifarios/",
+   "license": "EMEL page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Regulamento Geral de Estacionamento e Paragem na Via Pública: the paid hours, holidays and longest stays (Boletim Municipal, 30 December 2020)",
+   "url": "https://www.emel.pt/fotos/legislacao/bm_5%C2%BAsupl_regulamento_emel_e_anexos_30_12_2020_5860625706018458d6913f.pdf",
+   "license": "Boletim Municipal",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Código da Estrada, articles 50, 71, 163 and 164: fines, clamping and towing",
+   "url": "https://www.emel.pt/fotos/legislacao/codigo_da_estrada_148921037459d3bcaa45e9e.pdf",
+   "license": "Law",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Taxas de bloqueamento, remoção e depósito 2026 (EMEL)",
+   "url": "https://www.emel.pt/fotos/legislacao/taxas_de_bloqueamento_27022026_44589882769a196ba580f3.pdf",
+   "license": "EMEL page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Código do Trabalho, article 234: the public holidays (and Lisbon's own, 13 June)",
+   "url": "https://diariodarepublica.pt/dr/legislacao-consolidada/lei/2009-34546475-49761875",
+   "license": "Law",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Parking data: EMEL (CC BY-SA). Streets: © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://dados.emel.pt/dataset/regulatedandresidentsparkingspaces",
+ "paidNote": "Pay at the meter or in the ePark, Via Verde, EasyPark, MAKSU or PaySimplex app",
+ "paidAfterpass": "Not paying, or staying past the time paid: a fine (coima) of €30 to €150. Two hours past it, the car can be clamped or towed.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the paid and residents' curbs of every street",
+  "source": "EMEL's open data",
+  "rule": "Lisbon's street parking is run by EMEL: paid on weekdays, 9 AM to 7 PM (on some streets to 1 AM, and Saturday mornings), at one of four tariffs, green, yellow, red or brown, for 2 or 4 hours at most; free at night, on weekends and on holidays. Some curbs are for the zone's residents at every hour.",
+  "afterpass": "Residents only, at any hour: a car without the zone's EMEL resident permit gets a fine (coima) of €60 to €300, and can be towed.",
+  "dataNotes": "The curbs come from EMEL's on-street parking spaces (dados.emel.pt), lines drawn along the curb with their type, hours, zone and tariff. Each was put on its side of the OpenStreetMap street it runs along, and a side shows the rule of most of its curb. The prices are EMEL's since August 4, 2026. Left out: the curbs paid by day and for residents at night, the historic quarters' restricted access zones, and loading, disabled and other reserved spaces, which aren't in the data. A street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Lisbon time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out.",
+  "holidays": "Paid curbs are free on Portugal's public holidays and on Lisbon's own, June 13 (Santo António); residents' curbs stay theirs."
+ },
+ "words_pt": {
+  "name": "Lisboa",
+  "hood": "freguesia",
+  "rule": "O estacionamento na via pública em Lisboa é gerido pela EMEL: pago nos dias úteis, das 9h às 19h (em algumas ruas até à 1h, e ao sábado de manhã), numa de quatro tarifas, verde, amarela, vermelha ou castanha, por 2 ou 4 horas no máximo; gratuito à noite, aos fins de semana e nos feriados. Alguns lugares são só para os residentes da zona, a qualquer hora.",
+  "afterpass": "Só residentes, a qualquer hora: um carro sem o dístico de residente da zona, da EMEL, leva uma coima de 60 € a 300 € e pode ser rebocado.",
+  "dataNotes": "Os lugares vêm dos dados da EMEL sobre o estacionamento na via pública (dados.emel.pt), linhas desenhadas ao longo do passeio com o tipo, o horário, a zona e a tarifa. Cada uma foi posta no seu lado da rua do OpenStreetMap ao longo da qual corre, e cada lado mostra a regra da maior parte do seu passeio. Os preços são os da EMEL desde 4 de agosto de 2026. Ficam de fora: os lugares pagos de dia e só para residentes à noite, as zonas de acesso condicionado dos bairros históricos, e os lugares de cargas e descargas, para pessoas com mobilidade reduzida e outros reservados, que não estão nos dados. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja gratuita.",
+  "alerts": "Os alertas e os lembretes do calendário seguem a hora de Lisboa. Um lugar pago não tem alerta: ative o temporizador, e ele avisa-o antes de o seu tempo acabar.",
+  "holidays": "O estacionamento pago é gratuito nos feriados nacionais e no feriado de Lisboa, 13 de junho (Santo António); os lugares de residentes continuam só para eles.",
+  "source": "os dados abertos da EMEL",
+  "credit": "Dados de estacionamento: EMEL (CC BY-SA). Ruas: © contribuidores do OpenStreetMap (ODbL).",
+  "fineNote": "Num lugar de residentes sem o dístico da zona: coima de 60 € a 300 €, e a viatura pode ser rebocada. Não pagar num lugar pago, ou ficar além do tempo pago: 30 € a 150 €; duas horas depois, a viatura pode ser bloqueada (87 €) ou rebocada (111 €, mais 32 € por dia no parque)",
+  "paidNote": "Pague no parquímetro ou nas apps ePark, Via Verde, EasyPark, MAKSU ou PaySimplex",
+  "paidAfterpass": "Não pagar, ou ficar além do tempo pago: coima de 30 € a 150 €. Duas horas depois, a viatura pode ser bloqueada ou rebocada.",
+  "tagline": "os lugares pagos e de residentes de cada rua",
+  "pages": {
+   "Lugares de estacionamento na via pública para residentes ou público em geral (EMEL, dados.emel.pt)": "Lugares de estacionamento na via pública para residentes ou público em geral (EMEL, dados.emel.pt)",
+   "OpenStreetMap streets (the blocks the lines are placed on)": "Ruas do OpenStreetMap (os quarteirões onde as linhas foram postas)",
+   "Tarifários: the four tariffs, their prices since 4 August 2026 and the daily ticket (emel.pt)": "Tarifários: as quatro tarifas, os preços desde 4 de agosto de 2026 e o bilhete diário (emel.pt)",
+   "Regulamento Geral de Estacionamento e Paragem na Via Pública: the paid hours, holidays and longest stays (Boletim Municipal, 30 December 2020)": "Regulamento Geral de Estacionamento e Paragem na Via Pública: o horário pago, os feriados e o tempo máximo (Boletim Municipal, 30 de dezembro de 2020)",
+   "Código da Estrada, articles 50, 71, 163 and 164: fines, clamping and towing": "Código da Estrada, artigos 50.º, 71.º, 163.º e 164.º: coimas, bloqueamento e reboque",
+   "Taxas de bloqueamento, remoção e depósito 2026 (EMEL)": "Taxas de bloqueamento, remoção e depósito 2026 (EMEL)",
+   "Código do Trabalho, article 234: the public holidays (and Lisbon's own, 13 June)": "Código do Trabalho, artigo 234.º: os feriados (e o de Lisboa, 13 de junho)",
+   "CC BY-SA, EMEL; data/lisbon/segments.json is offered under the ODbL and CC BY-SA": "CC BY-SA, EMEL; data/lisbon/segments.json é disponibilizado sob a ODbL e a CC BY-SA",
+   "ODbL 1.0, © OpenStreetMap contributors": "ODbL 1.0, © contribuidores do OpenStreetMap",
+   "Boletim Municipal": "Boletim Municipal"
+  }
+ },
+ "og": {
+  "h1": "Saiba onde<br>estacionar<br>em Lisboa",
+  "h1Size": 62,
+  "sub": "O estacionamento pago e de residentes de cada rua, com o preço e o horário.",
+  "from": "com dados da EMEL",
+  "no": "ESTACIONAMENTO<br>TARIFADO",
+  "days": "2.ª A 6.ª",
+  "time": "9 <span class=\"to\">–</span> 19 <small>H</small>",
+  "tow": "",
+  "plate": "Pago <em>até às 19h</em>"
+ }
+}

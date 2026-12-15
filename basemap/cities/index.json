@@ -109,6 +109,11 @@
     "maxzoom": 13,
     "bytes": 14797075
   },
+  "lisbon": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 3436951
+  },
   "lodi": {
     "build": "20261111",
     "maxzoom": 13,

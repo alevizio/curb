@@ -1,0 +1,156 @@
+{
+ "generated": "2026-12-15T13:28:46.803Z",
+ "preview": true,
+ "in": {
+  "rows": 11979,
+  "lines": 8320,
+  "spaces": 102164,
+  "lastRecord": "2026-10-08",
+  "byType": {
+   "Residente": 1963,
+   "Tarifado": 9299,
+   "Tarifado + Residente noturno": 717
+  },
+  "byProduct": {
+   "Exclusivo para residentes": 1963,
+   "Tarifa Amarela": 2518,
+   "Tarifa Vermelha": 1809,
+   "Tarifa Verde": 4363,
+   "Bilhete Diário Tarifa Amarela": 105,
+   "Tarifa ZAAC": 119,
+   "Tarifa Castanha": 202,
+   "Bilhete Diário Tarifa Verde": 183,
+   "Tarifa Amarela + Residente Noturno": 411,
+   "Tarifa Vermelha + Residente Noturno": 194,
+   "Tarifa Verde + Residente Noturno": 112
+  },
+  "byHours": {
+   "24 HORAS": 2082,
+   "2ª A 6ª 9-19H": 8659,
+   "2ª A 6ª 9-1H DIA SEGUINTE | SAB. 9-13H": 241,
+   "2ª A 6ª 9-1H DIA SEGUINTE": 166,
+   "2ª A 6ª 9-19H | SAB. 9-13H": 113,
+   "24H": 1,
+   "2ª A 6ª 9-19H E RESIDENTES 19-9H": 701,
+   "2ª A 6ª 9-1H E RESIDENTES 1-9H": 16
+  },
+  "byZoneType": {
+   "ZEDL": 11776,
+   "CGEST": 84,
+   "ZAAC": 119
+  },
+  "parishes": 21,
+  "zones": 139,
+  "osmWays": 28351,
+  "blocks": 28876
+ },
+ "rules": {
+  "paid": "Tarifado: paid in its hours (art. 8 of the RGEPVP and its Annex V: Monday to Friday 9 to 19, some streets to 1 AM and on Saturdays 9 to 13), holidays off, the rate and longest stay of its tariff (EMEL, since 4 August 2026)",
+  "residents": "Residente, \"24 HORAS\": the zone's residents' at every hour, holidays too (flag 1 | 32 | 256)",
+  "leftOut": {
+   "restricted access zone (ZAAC): only cars with a card enter": 105,
+   "paid hours \"24H\"": 1,
+   "product \"Tarifa Amarela + Residente Noturno\"": 2,
+   "paid by day, residents only at night: no view on the page yet": 435
+  }
+ },
+ "placement": {
+  "method": "The rows of one line and rule taken once. Each line cut into 5 m pieces; each piece on the nearest OSM block of its street (the name less its street words) within 30 m running within 37° of it, else any street within 10 m; its side by which side of the block's line it lies. A side takes the use with the most curb, kept with 5 m of it and a quarter of the block's curb (less 20 m of corners) or 30 m.",
+  "pieces": 95346,
+  "placedPieces": 90163,
+  "onOwnStreet": 82141,
+  "linesNotPlaced": 706,
+  "notPlacedExamples": [
+   "Rua Cidade de Quelimane (Olivais, residents)",
+   "Rua L (Alvalade, residents)",
+   "Rua General Silva Freire (Olivais, residents)",
+   "Rua António Albino Machado (São Domingos de Benfica, residents)",
+   "Rua General Silva Freire (Olivais, residents)",
+   "Rua General Silva Freire (Olivais, residents)",
+   "Rua General Silva Freire (Olivais, residents)",
+   "Praceta A (São Vicente, residents)",
+   "Rua Mário Beirão (São Domingos de Benfica, residents)",
+   "Rua General Silva Freire (Olivais, residents)",
+   "Travessa do Outeiro (Estrela, residents)",
+   "Rua General Pimenta de Castro (Alvalade, residents)",
+   "Rua Major Figueiredo Rodrigues (Olivais, residents)",
+   "Rua da Quinta dos Frades (Lumiar, residents)",
+   "Avenida General Roçadas (Penha de França, residents)",
+   "Rua 1º Cabo José Martins Silvestre (Olivais, residents)",
+   "Avenida de Roma (Areeiro, residents)",
+   "Rua Major Figueiredo Rodrigues (Olivais, residents)",
+   "Rua Alferes Barrilaro Ruas (Olivais, residents)",
+   "Rua Alferes Barrilaro Ruas (Olivais, residents)"
+  ]
+ },
+ "sides": {
+  "placed": 7507,
+  "kept": 6519,
+  "skipped": {
+   "a few spaces on a long block": 282,
+   "less than one space of curb": 215,
+   "mostly night": 410,
+   "mostly zaac": 76,
+   "mostly odd": 5
+  },
+  "skippedExamples": [
+   "Rua Padre António Vieira (207721357-1135834275|L): a few spaces on a long block",
+   "Rua de São José (1131575357-212745532|L): less than one space of curb",
+   "Rua de Santa Engrácia (25763336-25763198|L): a few spaces on a long block",
+   "Rua Jerónimo Corte Real (256582912-256582913|L): a few spaces on a long block",
+   "Rua Rosália de Castro (256583325-256583523|R): a few spaces on a long block",
+   "Rua 7 (980003849-416835516|L): a few spaces on a long block",
+   "Rua de Dom Dinis (9681516554-207720895|L): a few spaces on a long block",
+   "Rua Maria Pia (3122747342-257294502|L): a few spaces on a long block",
+   "Largo do Terreirinho (1206787995-69480230|L): less than one space of curb",
+   "Rua Rosália de Castro (256583325-256583354|L): a few spaces on a long block",
+   "Rua Bernarda Ferreira de Lacerda (256583381-256583398|L): a few spaces on a long block",
+   "Rua de Santa Marta (1126815857-212751374|R): less than one space of curb",
+   "Rua João Lúcio (256583490-256583499|R): a few spaces on a long block",
+   "Rua dos Duques de Bragança (221297804-1600701262|R): a few spaces on a long block",
+   "Rua do Ataíde (256332842-256332818|R): less than one space of curb"
+  ],
+  "mixedTariff": 20,
+  "mixedTariffExamples": [
+   "Rua da Bica do Sapato (25831389-25762253 R): amarela|h 75 m, verde|h 77 m",
+   "Rua Dom Pedro de Cristo (1831382062-1831382107 R): verde|h 19 m, verde|d 17 m",
+   "Rua Rosa Araújo (247123557-298176960 R): vermelha|h 110 m, amarela|h 110 m",
+   "Rua Luís Monteiro (420358597-420358607 L): verde|h 224 m, verde|d 65 m",
+   "Rua Mateus Vicente (847074630-779159023 L): verde|h 51 m, verde|d 24 m",
+   "Avenida de Madrid (256581834-247039026 R): vermelha|h 225 m, amarela|h 205 m",
+   "Rua General Themudo Barata (1550951119-1550951115 R): verde|h 99 m, verde|d 188 m",
+   "Avenida Almirante Gago Coutinho (1619593018-11401656022 R): verde|h 20 m, verde|d 51 m",
+   "Rua das Musas (258159537-258159014 L): verde|d 40 m, verde|h 95 m",
+   "Rua das Musas (258159537-258159014 R): verde|h 70 m, verde|d 40 m"
+  ]
+ },
+ "out": {
+  "blocks": 4439,
+  "sides": 6519,
+  "bothSides": 2080,
+  "paid": 5607,
+  "residents": 912,
+  "byTariff": {
+   "amarela": 1538,
+   "verde": 2684,
+   "vermelha": 1085,
+   "daily verde": 75,
+   "castanha": 184,
+   "daily amarela": 41
+  },
+  "paidKeys": 221,
+  "unnamedStreet": 32,
+  "parishes": 21,
+  "byHours": {
+   "9-19": 5187,
+   "9-1 9-13 +Sat": 227,
+   "9-1": 103,
+   "9-19 9-13 +Sat": 90
+  },
+  "segmentsMB": 2.25
+ },
+ "holidays": {
+  "kept": 28,
+  "rule": "Portugal's thirteen public holidays (Código do Trabalho, art. 234) and Lisbon's, 13 June (Santo António). The RGEPVP's art. 8 pays \"de segunda-feira a sexta-feira, exceto feriados\": every paid rule stops on them; residents' curbs don't."
+ }
+}
