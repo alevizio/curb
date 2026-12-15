@@ -68,12 +68,18 @@ function cityPage(id) {
     [words.afterpass, c.words_fr.afterpass], [words.dataNotes, c.words_fr.dataNotes],
     // a winter rule's own words (city.json winter, words_fr.winter): its name, and a per night rule's sentences (lib/winter-ui.js)
     ...winterFr(c)].filter(([en, f]) => en && f) : [];
-  // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js.
-  const spanish = !french && (c.languages || []).includes('es') && c.words_es && ES_V;
-  const esWords = spanish ? [[words.rule, c.words_es.rule], [' Tap where you parked for the rules.', ' Tocá la cuadra donde estacionaste para ver las reglas.'],
+  // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js; a city in
+  // Spain lists 'es-ES' (Barcelona) and gets Spain's Spanish, the layer's other dialect (tú, "coche", "aparcar").
+  const spain = !french && (c.languages || []).includes('es-ES');
+  const spanish = !french && ((c.languages || []).includes('es') || spain) && c.words_es && ES_V;
+  const esWords = spanish ? [[words.rule, c.words_es.rule],
+    [' Tap where you parked for the rules.', spain ? ' Toca el tramo donde aparcaste para ver sus reglas.' : ' Tocá la cuadra donde estacionaste para ver las reglas.'],
     [`You're on ${c.name}'s map.`, `Estás en el mapa de ${c.name}.`], [`${c.name} neighborhoods`, `Barrios de ${c.name}`],
-    ...(pub ? [[' Built on the City\'s open data.', ' Hecho con los datos abiertos de la Ciudad.']] : []),
+    ...(pub ? [[' Built on the City\'s open data.', spain ? ' Hecho con los datos abiertos del Ayuntamiento.' : ' Hecho con los datos abiertos de la Ciudad.']] : []),
     [words.afterpass, c.words_es.afterpass], [words.dataNotes, c.words_es.dataNotes], [c.paidNote, c.words_es.paidNote], [c.paidAfterpass, c.words_es.paidAfterpass],
+    [words.alerts, c.words_es.alerts], [words.tagline, c.words_es.tagline], [c.credit, c.words_es.credit],
+    // the paid card's zones (segments.json `paid`: "Àrea Blava (visitors)"), in the City's own names
+    ...Object.entries(c.words_es.zones || {}),
     // the paid card's season facts, label and hours pair by pair
     ...(c.paidFacts || []).flatMap((f, i) => f.map((en, j) => [en, ((c.words_es.paidFacts || [])[i] || [])[j]]))].filter(([en, e]) => en && e) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
@@ -101,11 +107,22 @@ function cityPage(id) {
       return { name: n, bbox: [at(lo, 0.02), at(la, 0.02), at(lo, 0.98), at(la, 0.98)].map((v) => v.toFixed(4)).join(',') };
     });
   }
-  // An example address for the search hint: a numbered block of the street with the most blocks.
+  // An example address for the search hint: a numbered block of the street with the most blocks. Spain writes the number
+  // after the street ("Carrer de Mallorca, 401"): a city there takes both orders in its search, and street words left out
+  // (lib/city.js looseKey) when the street as typed finds nothing.
+  const numberLast = c.region === 'Spain';
   const count = data.b.reduce((m, b) => (b.n ? m.set(b.s, (m.get(b.s) || 0) + 1) : m), new Map());
   const top = [...count.entries()].sort((a, b) => b[1] - a[1])[0];
   const ex = top ? data.b.find((b) => b.s === top[0] && b.n) : null;
-  const example = ex ? `${ex.n[0] % 2 ? ex.n[0] : ex.n[0] + 1} ${ex.s}` : (data.b[0] && data.b[0].s) || 'Main St';
+  const exNum = ex && (ex.n[0] % 2 ? ex.n[0] : ex.n[0] + 1);
+  const example = ex ? (numberLast ? `${ex.s}, ${exNum}` : `${exNum} ${ex.s}`) : (data.b[0] && data.b[0].s) || 'Main St';
+  // the search's address forms ("214 Steiner St"; in Spain also "Mallorca 401", "Carrer de Mallorca, 401") as [_, number, street]
+  const addrMatch = numberLast ? 'v.match(/^(\\d{1,5})\\s+(.+)$/)||((x)=>x&&[x[0],x[2],x[1]])(v.match(/^(.+?)[\\s,]+(\\d{1,5})$/))' : 'v.match(/^(\\d{1,5})\\s+(.+)$/)';
+  const addrText = numberLast ? "hit.block.s+', '+m[1]" : "m[1]+' '+hit.block.s";
+  // the streets a typed name finds: the key as typed, else (Spain) the looser key
+  const streetHits = (list, x, key) => numberLast
+    ? `((q,lq)=>{const a=${list}.filter(${x}=>PLACE.streetKey(${key}).includes(q));return a.length||!lq?a:${list}.filter(${x}=>PLACE.looseKey(${key}).includes(lq));})(q,PLACE.looseKey(m?m[2]:v))`
+    : `${list}.filter(${x}=>PLACE.streetKey(${key}).includes(q))`;
   const rule = words.rule || `Every swept curb in ${name}, colored by its next street sweep.`;
   // What the map is about: street sweeping (every city so far) or another rule (Milwaukee: "night parking", city.json
   // words.what), for the title, descriptions, share text and the words for an empty area. A city with no sweeping has no day
@@ -120,7 +137,7 @@ function cityPage(id) {
     : `${sweeps ? 'No street-sweeping schedule here' : `No ${what} rule here`}. This ${mapWord} covers ${name}.`;
   const ld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: `CURB ${name}`, url,
     applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: c.currency || 'USD' }, isAccessibleForFree: true,   // city.json currency: EUR in Spain
     description: seo.description, image: `https://curb.guide/og-${id}.png?v=1`,
     areaServed: { '@type': 'City', name: c.region ? `${name}, ${c.region}` : name },
     publisher: { '@type': 'Organization', name: 'CURB', url: 'https://curb.guide/' } };
@@ -212,7 +229,7 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       `<script src="/lib/sweep-core.js?v=9"></script>\n<script>window.CURB_CITY=${js(id)};</script>\n<script src="/lib/city-configs.js?v=${CONFIGS_V}"></script>\n<script src="/lib/city.js?v=${CITY_V}"></script>`
       + (winter ? `\n<script src="/lib/winter-ui.js?v=${WINTER_V}"></script>` : '')
       + (french ? `\n<script src="/lib/i18n-fr.js?v=${FR_V}"></script>\n<script>window.CURB_FR&&CURB_FR.startI18n(${JSON.stringify(frWords).replace(/</g, '\\u003c')});</script>` : '')
-      + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')});</script>` : '')
+      + (spanish ? `\n<script src="/lib/i18n-es.js?v=${ES_V}"></script>\n<script>window.CURB_ES&&CURB_ES.startI18n(${JSON.stringify(esWords).replace(/</g, '\\u003c')}${spain ? ",'es-ES'" : ''});</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
     ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (french || spanish ? `        <button class="im-item" id="imLang" role="menuitem" data-no-i18n>
@@ -402,13 +419,13 @@ if(CAN_HOVER){
   const v=document.getElementById('q').value.trim();
   if(v.length<2){hideSug();return;}
   await ensureCorridors();
-  const items=[], m=v.match(/^(\\d{1,5})\\s+(.+)$/);
+  const items=[], m=${addrMatch};
   if(m){ try{ const hit=PLACE.findAddress(await PLACE.load(),m[1],m[2]);
     if(hit){ const mid=hit.at;
-      items.push({t:m[1]+' '+hit.block.s,kind:'addr',d:{latitude:mid[1],longitude:mid[0],cnn:hit.block.c,side:hit.side}}); } }catch(_){} }
+      items.push({t:${addrText},kind:'addr',d:{latitude:mid[1],longitude:mid[0],cnn:hit.block.c,side:hit.side}}); } }catch(_){} }
   if(v===document.getElementById('q').value.trim()){  // drop stale async results
     const q=PLACE.streetKey(m?m[2]:v);
-    (corridors||[]).filter(c=>PLACE.streetKey(c).includes(q)).slice(0,items.length?3:6).forEach(c=>items.push({t:c,kind:'street'}));
+    ${streetHits('(corridors||[])', 'c', 'c')}.slice(0,items.length?3:6).forEach(c=>items.push({t:c,kind:'street'}));
     sugItems=items; sugIdx=-1;
     renderSug(!items.length&&v.length>=3&&corridors!==null);
   }
@@ -421,13 +438,13 @@ if(CAN_HOVER){
   track('search_used');
   userPicked();
   let blocks; try{ blocks=await PLACE.load(); }catch(e){ toast('Search failed. Try again.'); return; }
-  const m=v.match(/^(\\d{1,5})\\s+(.+)$/);
+  const m=${addrMatch};
   if(m){ const hit=PLACE.findAddress(blocks,m[1],m[2]);
     if(hit){ const mid=hit.at;
-      document.getElementById('q').value=m[1]+' '+hit.block.s;
+      document.getElementById('q').value=${addrText};
       placeYou(mid[1],mid[0],true,hit.block.c); if(hit.side&&pendingOpen)pendingOpen.sideHint=hit.side; return; } }
   const q=PLACE.streetKey(m?m[2]:v), exact=blocks.filter(b=>PLACE.streetKey(b.s)===q);
-  const pool=exact.length?exact:blocks.filter(b=>PLACE.streetKey(b.s).includes(q));
+  const pool=exact.length?exact:${streetHits('blocks', 'b', 'b.s')};
   if(!pool.length){toast('No ${sweeps ? 'swept ' : ''}street matched "'+v+'".');return;}
   const all=pool.filter(b=>b.s===pool[0].s);
   map.flyToBounds(L.latLngBounds(all.flatMap(b=>b.g.map(([lo,la])=>[la,lo]))),{maxZoom:17,padding:[40,40],duration:.8});

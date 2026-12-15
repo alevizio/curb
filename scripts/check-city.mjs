@@ -4,6 +4,9 @@
 // search opens the right street, a shared link opens its block, the calendar carries the city's time zone, a saved
 // alert carries the city and every rule, and a city with a winter rule shows it as its switch says and on an enforced night
 // (a city whose City calls each night, city.json winter.nightly: each kind of night, by zone or window, in English and French).
+// A city whose paid sides carry a rate (segments.json `paid`: Barcelona) shows the paid card's rate, hours and zone; a city that
+// offers Spanish reads Spanish, Spain's (tú, "aparcar", "acera") where city.json lists 'es-ES'; a city in Spain finds an address
+// written its way ("Carrer de Mallorca, 401").
 // Usage: node scripts/check-city.mjs <id> [site]   (default site http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
@@ -195,6 +198,22 @@ try {
   check(!!spot && spot.rules >= 1 && spot.rules <= Math.max(1, spot.sideRules), `an alert carries its side's rules (${JSON.stringify(spot)})`);
   }
 
+  // a paid side whose rules carry a rate (owner pick 2026-12-14, "Hours + price"): the card says the rate an hour and the longest
+  // stay, the hours from the side's own rules and the zone, and no paid hours among the facts
+  const priced = await p.evaluate(async () => { for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => r.kind === 'paid' && r.kindRules.some((k) => k.paid))) return { c: String(b.c), m: PLACE.midpoint(b.g) }; return null; });
+  if (priced) {
+    await p.evaluate((q) => map.setView([q.m[1], q.m[0]], 17, { animate: false }), priced);
+    await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c), { timeout: 30000, polling: 250 }, priced).catch(() => {});
+    const v = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.kind === 'paid' && x.side.rows[0].kindRules.some((k) => k.paid)); if (!o) return null;
+      openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
+      const p0 = o.side.rows[0].kindRules.find((k) => k.paid).paid;
+      return { price: el('.pcard .pprice'), hours: el('.pcard .phours'), zone: el('.pcard .pzone'), facts: el('.facts'), want: p0 }; }, priced);
+    check(!!v && v.price === `${Array.isArray(v.want.rate) ? v.want.rate.join(' to ') : v.want.rate} an hour · ${v.want.max % 60 ? v.want.max + ' min' : v.want.max / 60 + (v.want.max === 60 ? ' hour' : ' hours')} max`
+      && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Daily|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b.*, \d/.test(v.hours) && v.zone === v.want.zone
+      && !/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) to (Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(v.facts),
+      `a paid side with a rate shows the rate, the longest stay, its hours and zone (${v && [v.price, v.hours, v.zone].join(' | ')})`);
+  } else if (city.kinds) console.log('no paid side carries a rate: its card keeps its hours as facts');
+
   // address search
   const addr = await p.evaluate(async () => { const b = (await PLACE.load()).find((x) => x.n && x.o); return b ? { q: (b.n[0] % 2 ? b.n[0] : b.n[0] + 1) + ' ' + b.s, s: b.s } : null; });
   if (addr) {
@@ -203,6 +222,16 @@ try {
     const where = await p.evaluate(() => document.querySelector('#sheetBody .where')?.innerText || '');
     check(where.includes(addr.s), `address search "${addr.q}" opens ${addr.s} (${where.replace(/\s+/g, ' ').trim().slice(0, 80)})`);
   } else console.log('skip address search: no block with house numbers and an odd side');
+  // in Spain the number comes after the street, and people leave out its words: "Mallorca 401" finds Carrer de Mallorca
+  if (addr && city.region === 'Spain') {
+    const n = addr.q.split(' ')[0], short = addr.s.replace(/^(Carrer|Calle|Avinguda|Avenida|Passeig|Paseo|Plaça|Plaza) (de la |de les |del |dels |de |d')?/i, '');
+    for (const q of [`${addr.s}, ${n}`, `${short} ${n}`]) {
+      await p.evaluate((q) => { document.getElementById('sheetClose').click(); document.getElementById('q').value = q; doSearch(); }, q);
+      await p.waitForFunction(() => document.getElementById('sheet').classList.contains('open'), { timeout: 20000, polling: 250 }).catch(() => {});
+      const where = await p.evaluate(() => document.querySelector('#sheetBody .where')?.innerText || '');
+      check(where.includes(addr.s), `an address written as in Spain, "${q}", opens ${addr.s} (${where.replace(/\s+/g, ' ').trim().slice(0, 80)})`);
+    }
+  }
 
   // a shared link (/<id>?b=<block>&side=<side>) opens that block's sheet, ids with letters or dashes included
   const link = await p.evaluate(async () => { const bl = await PLACE.load(); const b = bl.find((x) => /[^0-9]/.test(String(x.c))) || bl[Math.floor(bl.length / 2)];
@@ -226,6 +255,36 @@ try {
       sheet: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim() }));
     check(fr.lang === 'fr' && fr.item === 'English' && /Stationnez|Nettoyage en cours|voir le panneau|Pas de nettoyage avant|Stationnement (permis|interdit)|C’est permis/i.test(fr.sheet) && !/Park until|No sweeping until|every week|\bin \d+ days\b|\bnext (Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b|OK to park|No parking/i.test(fr.sheet),
       `in French the page reads French (${fr.sheet.slice(0, 80)})`);
+    await f.close();
+  }
+
+  // a city that offers Spanish: the ⓘ menu switches language, and in Spanish the page reads Spanish, in its dialect: Spain's
+  // (city.json languages 'es-ES': tú, "aparcar", "acera", "coche") or Buenos Aires's (voseo, "estacionar", "cuadra", "mano")
+  const langs = city.languages || [];
+  if (langs.includes('es') || langs.includes('es-ES')) {
+    const spain = langs.includes('es-ES');
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('es: ' + e.message));
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'es'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await f.waitForFunction(() => typeof segCache !== 'undefined' && segCache.length > 0, { timeout: 30000, polling: 250 }).catch(() => {});
+    const sheets = [];
+    for (const want of ['paid', 'ban', 'never']) {
+      const opened = await f.evaluate((want) => { const o = segCache.find((x) => want === 'paid' ? x.side.kind === 'paid' : want === 'never' ? x.side.kind === 'never' : !x.side.kind && x.side.ns);
+        if (o) openSheet(o.group, o.side.key); return !!o; }, want);
+      if (!opened) continue;
+      await new Promise((r) => setTimeout(r, 400));   // the layer translates as the sheet renders
+      sheets.push(await f.evaluate(() => document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim()));
+    }
+    const es = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' ') }));
+    const all = sheets.join(' ¦ ') + ' ' + es.menu;
+    const voseo = /\b(Estacioná|Tocá|Buscá|Mové|Movelo|Podés|auto|cuadra|cuadras|Mano|estacionar|feriados?)\b/;
+    check(es.lang === 'es' && es.item === 'English' && /Aparca|Aparcamiento|Estacioná|Estacionamiento|Prohibido/i.test(all)
+      && !/\b(Park until|Paid parking|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar)\b/.test(all)
+      && (spain ? !voseo.test(all) && /Busca una calle/.test(es.search) && /\b(aparcar|Aparcamiento|Acera|acera)\b/.test(all) : /Buscá una calle/.test(es.search)),
+      `in Spanish the page reads ${spain ? 'Spain\'s' : 'Buenos Aires\'s'} Spanish (${sheets.filter(Boolean).map((t) => t.slice(0, 60)).join(' ¦ ')})`);
     await f.close();
   }
 
