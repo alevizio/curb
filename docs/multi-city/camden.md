@@ -201,6 +201,21 @@ For the Council:
   llms.txt counts, the share card (`og` words are in city.json).
 - The camden.gov.uk pages (holidays, suspensions, payment) sit behind a bot check that this build's tools may not pass: read them in
   a browser and confirm the holiday rule and the Christmas days above.
+  READ 15-Dec-2026 in a browser (www.camden.gov.uk/parking-public-holidays, its Christmas and New Year table for 2026-27):
+  Wed 23 and Thu 24 December enforcement (CURB's 24 December stands); Fri 25 December no enforcement at all, not even double
+  yellow lines; Sat 26 and Sun 27 December enforcement (normal days); Mon 28 December and Fri 1 January "bank holiday
+  enforcement". That is data/camden/city.json's holidays exactly (2026-12-25, 2026-12-28, 2027-01-01). On a bank holiday the
+  Council still enforces double yellow lines, loading bans, bus stops, zig-zags, dropped footways, car club, coach and diplomatic
+  bays, dedicated disabled and blue and green badge bays, electric vehicle charging bays and suspended bays; it doesn't enforce
+  resident and shared use bays, single yellow lines, paid for bays, business permit, doctors', loading and market trader bays.
+  The suspensions page: yellow warning signs on the street are the source ("Refer to these signs for the exact location ... and
+  up-to-date information"), booked at least 3 days ahead, 17 advised; nothing on "Waiting for review". The zones page lists no
+  hours (a map search only), so CA-F's evening hours stay an open question for the Council.
+- FIX BEFORE LAUNCH (from that page): `IN_HOURS` maps loading and the bays a car can't use (Blue Badge, dedicated disabled, car
+  club, EV charging, diplomatic, coach...) to one status, ST.NO, and `rulesOf` flags 1 only the never kind, so on a timed side bank
+  holidays stop both. The Council enforces the second group on bank holidays: split ST.NO so those runs keep FLAG.NOT_SUSPENDED
+  (doctors', market trader and loading bays stop, as now), count the sides it changes, and test a bank holiday on such a side.
+  Christmas Day's "no enforcement at all" can stay as a bank holiday (CURB stricter, never looser).
 
 ## Build
 
