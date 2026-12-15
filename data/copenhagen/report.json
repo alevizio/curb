@@ -1,0 +1,619 @@
+{
+ "generated": "2026-12-15T15:03:53.961Z",
+ "preview": true,
+ "in": {
+  "stretches": 29665,
+  "spaces": 122797,
+  "schemes": {
+   "Grøn betalingszone": 1967,
+   "Delebil parkering med fast stamplads": 729,
+   "(none)": 7422,
+   "Privat ordning, privat fællesvej": 2447,
+   "Blå betalingszone": 4028,
+   "Handicap parkering": 866,
+   "Besøgsplads": 926,
+   "Elbil-plads med ladestandere": 712,
+   "El-delebilspladser": 171,
+   "Rød betalingszone": 334,
+   "3 timers restriktion": 6464,
+   "Gul betalingszone": 2486,
+   "Motorcykel parkering": 220,
+   "Besøgsplads, privat ordning, privat fællesvej": 82,
+   "Elbil-plads uden ladestandere": 449,
+   "Taxiholdeplads": 107,
+   "Handicap parkering, privat ordning, privat fællesvej": 40,
+   "Ambassade parkering": 89,
+   "Turistbus plads": 25,
+   "Off. reguleret, privat grund": 69,
+   "El-taxiholdeplads": 3,
+   "Privat ordning, diverse": 29
+  },
+  "sides": {
+   "Ulige husnr.": 13854,
+   "Lige husnr.": 14882,
+   "(none)": 204,
+   "Midt i gaden": 521,
+   "P-område/areal": 204
+  },
+  "restrictionTypes": {
+   "(none)": 21096,
+   "Erhvervspladser, nye": 230,
+   "Forbeholdt busser": 7,
+   "Standsningsforbud": 347,
+   "Tidsbegrænsning": 7523,
+   "Parkeringsforbud": 195,
+   "Flere restriktioner": 157,
+   "El-delebilspladser med pose": 81,
+   "Erhvervspladser, gamle": 22,
+   "Forbeholdt turistbusser": 7
+  },
+  "centerlines": 18378,
+  "streetSegments": 34882,
+  "blocks": 14656
+ },
+ "rates": {
+  "zones": {
+   "Rød": {
+    "day": 45,
+    "evening": 18,
+    "night": 6
+   },
+   "Grøn": {
+    "day": 45,
+    "evening": 18,
+    "night": 6
+   },
+   "Blå": {
+    "day": 26,
+    "evening": 18,
+    "night": 6
+   },
+   "Gul": {
+    "day": 17,
+    "evening": 18,
+    "night": 6
+   }
+  },
+  "source": "https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
+  "note": "kk.dk, Priser 2026: red and green DKK 45 an hour by day (8 to 18), blue 26, yellow 17; every zone DKK 18 in the evening (18 to 23) and DKK 6 at night (23 to 8). Priser 2027: red and green 47, blue 27."
+ },
+ "hoursText": {
+  "meaning": "Danish signs: plain hours Monday to Friday, hours in brackets Saturdays, red hours (the data's \"søndag\") Sundays and public holidays; a sign with no hours holds at every hour.",
+  "restricted": 8572,
+  "read": 8419,
+  "notRead": 72,
+  "bagged": 81,
+  "notReadTexts": [
+   "20 × Standsningsforbud | 7-9 15-18, personbiler i P-båse undtaget",
+   "8 × Standsningsforbud | 10-13 alle dage april-september",
+   "3 × Tidsbegrænsning | 19-07 kun lastbiler til Kødbyen",
+   "3 × Tidsbegrænsning | Cykel-P 7.30-17, juli undtaget",
+   "3 × Flere restriktioner | Lastbilparkering alle dage 19-07, øvrig tid 1 time",
+   "2 × Standsningsforbud | 7-17 (cykelparkering)",
+   "2 × Flere restriktioner | 8-22",
+   "2 × Forbeholdt turistbusser | April-september 10-15",
+   "2 × Forbeholdt turistbusser | Maj-september",
+   "2 ×  | 8-22",
+   "2 × Forbeholdt turistbusser | Maj-september 30 min. 9-14",
+   "1 × Flere restriktioner | P-forbud 8-10, 2 timer øvrig tid",
+   "1 × Parkeringsforbud | 7.30-17.30, juli undtaget",
+   "1 × Tidsbegrænsning | Reserveret til besøgende på kirkegården",
+   "1 × Tidsbegrænsning | 30 min 9-15 (9-11.30) 3 timer 8-19",
+   "1 × Forbeholdt turistbusser | Maj-september 10-15",
+   "1 × Tidsbegrænsning | Mandag 10-12 lastbil",
+   "1 × Forbeholdt busser | Maj-september 9-15 (9-15) (9-15 søndag)",
+   "1 × Parkeringsforbud | 6-18, reserveret til Politiets køretøjer",
+   "1 × Flere restriktioner | 7-9, skolebus undtaget",
+   "1 × Standsningsforbud | 7-18, Varelevering og bogbus undtaget",
+   "1 × Flere restriktioner | 8-10 14.30-17, 3 timer 8-19",
+   "1 × Standsningsforbud | 7.30-17, juli undtaget",
+   "1 × Tidsbegrænsning | Maj-oktober",
+   "1 × Standsningsforbud | Bus 7.30-9 15-16",
+   "1 × Tidsbegrænsning | Standsningsforbud 7-9 15-18, parkeringsforbud øvrig tid",
+   "1 × Flere restriktioner | Forbeholdt lastbiler 7-12 15 min. Øvrige tid 15 min.",
+   "1 × Standsningsforbud | Kun køretøjer med politiets godkendelse",
+   "1 × Parkeringsforbud | Restriktion ukendt",
+   "1 × Flere restriktioner | 7-9 12-15, 3 timer 8-22",
+   "1 × Flere restriktioner | Parkeringsforbud 7-18, 3 timers tidsbegrænsning 8-19",
+   "1 × Flere restriktioner | P-forbud 7-14 (7-12, Tidsbegrænsning 3 timer 8-22",
+   "1 × Flere restriktioner | Standsningsforbud 7-12 (9-12), 30 min. øvrig tid",
+   "1 × Flere restriktioner | Standsningsforbud Onsdag 7-14, parkering 1 time øvrig tid"
+  ]
+ },
+ "meaning": "A stretch for a car without a residents' licence, a disabled card, a car share or an electric car: a paid zone paid every hour (its time limits, where the sign gives one, the card's longest stay); a 3 hour zone free with a time limit on weekdays (not drawn); no scheme free; a bay for disabled drivers (and the Kommune's \"besøgsplads\", for any disabled card), car sharing, electric cars, motorcycles, taxis, embassies or coaches no parking at any hour; a private scheme unknown (not drawn). The restriction's hours over that: no parking, no stopping and commercial vehicles only are no parking in their hours; a time limit is the paid card's longest stay in a paid zone and a time limit (not drawn) elsewhere.",
+ "placement": {
+  "method": "Each stretch (a point every 4 m along its line) on the block of its own street (the Kommune's centerlines with the same street code) nearest to it within 25 m, along it (not past its ends); its side is where most of its points lie.",
+  "used": 28702,
+  "notUsed": {
+   "no line": 67,
+   "no side": 202,
+   "in the middle of the street": 521,
+   "closed for now": 47,
+   "a parking area": 204
+  },
+  "noBlock": 256,
+  "noBlockExamples": [
+   "Søbadeanstalten Amager Helgoland (118) ",
+   "Søbadeanstalten Amager Helgoland (118) Besøgsplads",
+   "Søbadeanstalten Amager Helgoland (118) Elbil-plads uden ladestandere",
+   "Søbadeanstalten Amager Helgoland (118) ",
+   "Amager Strandvej (120) Privat ordning, privat fællesvej",
+   "Amager Strandvej (120) Besøgsplads, privat ordning, privat fællesvej",
+   "Amager Strandvej (120) Privat ordning, privat fællesvej",
+   "Amager Strandvej (120) Privat ordning, privat fællesvej",
+   "Amager Strandvej (120) Handicap parkering, privat ordning, privat fællesvej",
+   "Amager Strandvej (120) Besøgsplads, privat ordning, privat fællesvej"
+  ]
+ },
+ "sides": {
+  "placed": 9782,
+  "drawn": 5309,
+  "skipped": 4473,
+  "skippedWhy": {
+   "stretches cover under 40% of its kerb": 1328,
+   "bays of an unknown rule": 676,
+   "paid and restricted": 158,
+   "a time limit (parking disc)": 2242,
+   "part of it a time limit or a private scheme": 27,
+   "part of it a time limit": 42
+  },
+  "skippedByHood": {
+   "Amager Vest": 570,
+   "Amager Øst": 834,
+   "Bispebjerg": 626,
+   "Brønshøj-Husum": 127,
+   "Indre By": 301,
+   "Nørrebro": 131,
+   "Valby": 588,
+   "Vanløse": 633,
+   "Vesterbro-Kongens Enghave": 343,
+   "Østerbro": 320
+  },
+  "drawnByHood": {
+   "Amager Vest": 449,
+   "Amager Øst": 301,
+   "Bispebjerg": 243,
+   "Brønshøj-Husum": 770,
+   "Indre By": 680,
+   "Nørrebro": 699,
+   "Valby": 451,
+   "Vanløse": 400,
+   "Vesterbro-Kongens Enghave": 408,
+   "Østerbro": 908
+  },
+  "skippedExamples": {
+   "stretches cover under 40% of its kerb": [
+    "Abildhøj (5728978.0.2 R, 30.3% of its kerb): free",
+    "Adelgade (5727507.0.5 R, 37.1% of its kerb): Grøn betalingszone",
+    "Admiralgade (5729231.0.2 L, 14.5% of its kerb): Rød betalingszone",
+    "Admiralgade (5729230.0.1 L, 39.6% of its kerb): Rød betalingszone",
+    "Agnetevej (5728136.0.5 R, 38.5% of its kerb): 3 timers restriktion",
+    "Ahlefeldtsgade (5739606.0.1 R, 29.2% of its kerb): Rød betalingszone",
+    "Ahlefeldtsgade (5739606.0.1 L, 20.1% of its kerb): Rød betalingszone",
+    "Aldersrogade (5726393.0.4 R, 28.8% of its kerb): Gul betalingszone"
+   ],
+   "bays of an unknown rule": [
+    "Abrikosvej (5729235.0.1 R, 70% of its kerb): a private scheme",
+    "Abrikosvej (5729235.0.2 R, 64.5% of its kerb): a private scheme",
+    "Agerlandsvej (5729257.0.1 R, 65.7% of its kerb): a private scheme",
+    "Agerlandsvej (5729257.0.3 R, 61.7% of its kerb): a private scheme",
+    "Agerlandsvej (5729257.0.2 R, 60.8% of its kerb): a private scheme",
+    "Ahrenkildes Allé (5729571.0.1 R, 67.5% of its kerb): a private scheme",
+    "Ahrenkildes Allé (5729571.0.1 L, 65.6% of its kerb): a private scheme",
+    "Alliancevej (5730596.0.1 R, 48% of its kerb): a private scheme"
+   ],
+   "paid and restricted": [
+    "Adelgade (5727508.0.2 L, 53.9% of its kerb): Grøn betalingszone, Besøgsplads",
+    "Amerikavej (5724949.0.2 R, 55.4% of its kerb): Blå betalingszone",
+    "Axeltorv (5728403.0.2 L, 66.7% of its kerb): Grøn betalingszone",
+    "Blegdamsvej (5726160.0.1 R, 61.9% of its kerb): Blå betalingszone",
+    "Blegdamsvej (5726162.0.1 R, 75.6% of its kerb): Blå betalingszone",
+    "Bodenhoffs Plads (5739553.0.2 L, 166.6% of its kerb): Grøn betalingszone",
+    "Bodenhoffs Plads (5739553.0.3 L, 82.1% of its kerb): Grøn betalingszone",
+    "Borups Allé (5740140.0.6 L, 81.4% of its kerb): Gul betalingszone"
+   ],
+   "a time limit (parking disc)": [
+    "Agerbo (5730719.0.1 L, 78.9% of its kerb): 3 timers restriktion",
+    "Agnetevej (5728136.0.3 R, 84.5% of its kerb): 3 timers restriktion",
+    "Agnetevej (5728136.0.2 R, 62.4% of its kerb): 3 timers restriktion",
+    "Agnetevej (5728136.0.4 L, 81.3% of its kerb): 3 timers restriktion",
+    "Agnetevej (5728136.0.2 L, 56.3% of its kerb): 3 timers restriktion",
+    "Agnetevej (5728136.0.4 R, 62.7% of its kerb): 3 timers restriktion",
+    "Agnetevej (5728136.0.3 L, 48.6% of its kerb): 3 timers restriktion",
+    "Agnetevej (5728136.0.5 L, 50.6% of its kerb): 3 timers restriktion"
+   ],
+   "part of it a time limit or a private scheme": [
+    "Amagerbrogade (5739990.0.58 L, 54.6% of its kerb): free, Besøgsplads",
+    "Amagerbrogade (5739990.0.55 L, 45.6% of its kerb): free",
+    "Amager Strandvej (5740080.0.2 R, 49.9% of its kerb): free, Besøgsplads",
+    "Borups Allé (5723107.0.2 L, 53.2% of its kerb): Besøgsplads, free, Elbil-plads med ladestandere, a car share bay whose sign is still bagged",
+    "Brønshøjvej (5740088.0.3 L, 71.6% of its kerb): free",
+    "Clara Pontoppidans Vej (5727345.0.6 L, 53% of its kerb): a private scheme, free",
+    "Engdals Allé (5725905.0.2 R, 104.2% of its kerb): a private scheme, free",
+    "Frederiksborgvej (5722953.0.15 R, 73.3% of its kerb): free"
+   ],
+   "part of it a time limit": [
+    "Bavnehøj Allé (5729060.0.1 R, 97.4% of its kerb): Motorcykel parkering, 3 timers restriktion, Elbil-plads med ladestandere, Elbil-plads uden ladestandere",
+    "Bogfinkevej (5728149.0.1 R, 84.7% of its kerb): El-delebilspladser, Besøgsplads, 3 timers restriktion",
+    "Borgmester Christiansens Gade (5740191.0.4 R, 77.5% of its kerb): 3 timers restriktion, El-delebilspladser",
+    "Borgmester Christiansens Gade (5740192.0.3 R, 80.7% of its kerb): Elbil-plads uden ladestandere, 3 timers restriktion",
+    "Elbagade (5739525.0.7 L, 43.2% of its kerb): Elbil-plads med ladestandere, 3 timers restriktion",
+    "Genforeningspladsen (5728765.0.1 L, 57.9% of its kerb): Elbil-plads med ladestandere, 3 timers restriktion",
+    "Genforeningspladsen (5728765.0.1 R, 56.5% of its kerb): 3 timers restriktion, Elbil-plads med ladestandere",
+    "Godthåbsvej (5740136.0.8 L, 45.8% of its kerb): Elbil-plads med ladestandere, 3 timers restriktion"
+   ]
+  },
+  "coverRule": "A side is drawn when its stretches cover 40% or more of its kerb (the block less 10 m at each end)"
+ },
+ "out": {
+  "blocks": 3706,
+  "sides": 5309,
+  "bothSides": 1603,
+  "rules": 23171,
+  "byKind": {
+   "paid": 2814,
+   "never": 456,
+   "timed": 36,
+   "free": 2003
+  },
+  "km": {
+   "paid": 169.1,
+   "never": 21.6,
+   "timed": 1.5,
+   "free": 134
+  },
+  "mainUse": {
+   "paid": {
+    "Grøn betalingszone": 496,
+    "Blå betalingszone": 1310,
+    "Besøgsplads": 69,
+    "Rød betalingszone": 58,
+    "Gul betalingszone": 798,
+    "Elbil-plads uden ladestandere": 24,
+    "El-delebilspladser": 7,
+    "Ambassade parkering": 6,
+    "Besøgsplads, privat ordning, privat fællesvej": 1,
+    "Delebil parkering med fast stamplads": 29,
+    "Elbil-plads med ladestandere": 6,
+    "Handicap parkering": 10
+   },
+   "free": {
+    "no scheme": 1960,
+    "Handicap parkering": 12,
+    "Delebil parkering med fast stamplads": 5,
+    "El-delebilspladser": 3,
+    "Besøgsplads": 6,
+    "Elbil-plads uden ladestandere": 3,
+    "Elbil-plads med ladestandere": 8,
+    "Motorcykel parkering": 3,
+    "Erhvervspladser, nye": 3
+   },
+   "never": {
+    "Elbil-plads med ladestandere": 93,
+    "Grøn betalingszone": 26,
+    "Besøgsplads": 37,
+    "Delebil parkering med fast stamplads": 46,
+    "Gul betalingszone": 41,
+    "Blå betalingszone": 124,
+    "Elbil-plads uden ladestandere": 29,
+    "Ambassade parkering": 8,
+    "Handicap parkering": 17,
+    "3 timers restriktion": 8,
+    "El-delebilspladser": 10,
+    "Erhvervspladser, nye": 1,
+    "Taxiholdeplads": 9,
+    "Turistbus plads": 1,
+    "no scheme": 3,
+    "Rød betalingszone": 3
+   },
+   "timed": {
+    "Standsningsforbud": 7,
+    "no scheme": 8,
+    "Parkeringsforbud": 20,
+    "Forbeholdt busser": 1
+   }
+  },
+  "segmentsMB": 1.64
+ },
+ "paidFacts": {
+  "sides": 2814,
+  "zones": {
+   "Grøn": 525,
+   "Blå": 1374,
+   "Rød": 66,
+   "Gul": 849
+  },
+  "licences": {
+   "VB": 362,
+   "IB": 391,
+   "IØ": 525,
+   "IN": 273,
+   "YN": 340,
+   "YØ": 331,
+   "AN": 309,
+   "CH": 89,
+   "VA": 191,
+   "(none)": 3
+  },
+  "prikgader": 60,
+  "entries": {
+   "p1": {
+    "rate": [
+     "DKK 6",
+     "DKK 45"
+    ],
+    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB)"
+   },
+   "p2": {
+    "rate": [
+     "DKK 6",
+     "DKK 45"
+    ],
+    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB)"
+   },
+   "p3": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB)"
+   },
+   "p4": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ)"
+   },
+   "p5": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Nørrebro (IN)"
+   },
+   "p6": {
+    "rate": [
+     "DKK 6",
+     "DKK 45"
+    ],
+    "zone": "Red zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB)"
+   },
+   "p7": {
+    "rate": [
+     "DKK 6",
+     "DKK 18"
+    ],
+    "zone": "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Nørrebro (YN)"
+   },
+   "p8": {
+    "rate": [
+     "DKK 6",
+     "DKK 18"
+    ],
+    "zone": "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Østerbro (YØ)"
+   },
+   "p9": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Amager Nord (AN)"
+   },
+   "p10": {
+    "rate": [
+     "DKK 6",
+     "DKK 45"
+    ],
+    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Christianshavn (CH)"
+   },
+   "p11": {
+    "rate": [
+     "DKK 6",
+     "DKK 18"
+    ],
+    "zone": "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Valby (VA)"
+   },
+   "p12": {
+    "rate": [
+     "DKK 6",
+     "DKK 45"
+    ],
+    "zone": "Red zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB), except weekdays 10 AM to 5 PM"
+   },
+   "p13": {
+    "rate": [
+     "DKK 6",
+     "DKK 45"
+    ],
+    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ)"
+   },
+   "p14": {
+    "rate": [
+     "DKK 6",
+     "DKK 18"
+    ],
+    "zone": "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night"
+   },
+   "p15": {
+    "rate": [
+     "DKK 6",
+     "DKK 18"
+    ],
+    "max": 120,
+    "zone": "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Nørrebro (YN)"
+   },
+   "p16": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Nørrebro (IN), except weekdays 10 AM to 5 PM"
+   },
+   "p17": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Amager Nord (AN), except weekdays 10 AM to 5 PM"
+   },
+   "p18": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Nørrebro (YN)"
+   },
+   "p19": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Østerbro (YØ)"
+   },
+   "p20": {
+    "rate": [
+     "DKK 6",
+     "DKK 45"
+    ],
+    "max": 15,
+    "zone": "Red zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB), except weekdays 10 AM to 5 PM"
+   },
+   "p21": {
+    "rate": [
+     "DKK 6",
+     "DKK 18"
+    ],
+    "max": 30,
+    "zone": "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Valby (VA)"
+   },
+   "p22": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ), except weekdays 10 AM to 5 PM"
+   },
+   "p23": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "max": 60,
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ)"
+   },
+   "p24": {
+    "rate": [
+     "DKK 6",
+     "DKK 45"
+    ],
+    "max": 15,
+    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB)"
+   },
+   "p25": {
+    "rate": [
+     "DKK 6",
+     "DKK 18"
+    ],
+    "zone": "Yellow zone: DKK 17 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Valby (VA), except weekdays 10 AM to 5 PM"
+   },
+   "p26": {
+    "rate": [
+     "DKK 6",
+     "DKK 45"
+    ],
+    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB), except weekdays 10 AM to 5 PM"
+   },
+   "p27": {
+    "rate": [
+     "DKK 6",
+     "DKK 26"
+    ],
+    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB), except weekdays 10 AM to 5 PM"
+   }
+  },
+  "examples": [
+   {
+    "c": "5727338.0.1",
+    "side": "L",
+    "zone": "Grøn",
+    "lic": "VB",
+    "prik": false
+   },
+   {
+    "c": "5727340.0.1",
+    "side": "R",
+    "zone": "Grøn",
+    "lic": "VB",
+    "prik": false
+   },
+   {
+    "c": "5727340.0.1",
+    "side": "L",
+    "zone": "Grøn",
+    "lic": "VB",
+    "prik": false
+   },
+   {
+    "c": "5727338.0.1",
+    "side": "R",
+    "zone": "Grøn",
+    "lic": "VB",
+    "prik": false
+   },
+   {
+    "c": "5739561.0.1",
+    "side": "R",
+    "zone": "Grøn",
+    "lic": "VB",
+    "prik": false
+   },
+   {
+    "c": "5725051.0.1",
+    "side": "L",
+    "zone": "Grøn",
+    "lic": "IB",
+    "prik": false
+   },
+   {
+    "c": "5725051.0.1",
+    "side": "R",
+    "zone": "Grøn",
+    "lic": "IB",
+    "prik": false
+   },
+   {
+    "c": "5727421.0.2",
+    "side": "L",
+    "zone": "Blå",
+    "lic": "VB",
+    "prik": false
+   }
+  ]
+ },
+ "holidays": {
+  "kept": {
+   "2026-01-01": "New Year's Day",
+   "2026-04-02": "Maundy Thursday",
+   "2026-04-03": "Good Friday",
+   "2026-04-05": "Easter Sunday",
+   "2026-04-06": "Easter Monday",
+   "2026-05-14": "Ascension Day",
+   "2026-05-24": "Whit Sunday",
+   "2026-05-25": "Whit Monday",
+   "2026-12-25": "Christmas Day",
+   "2026-12-26": "Boxing Day",
+   "2027-01-01": "New Year's Day",
+   "2027-03-25": "Maundy Thursday",
+   "2027-03-26": "Good Friday",
+   "2027-03-28": "Easter Sunday",
+   "2027-03-29": "Easter Monday",
+   "2027-05-06": "Ascension Day",
+   "2027-05-16": "Whit Sunday",
+   "2027-05-17": "Whit Monday",
+   "2027-12-25": "Christmas Day",
+   "2027-12-26": "Boxing Day"
+  },
+  "rule": "Denmark's public holidays as kk.dk lists them (no Store bededag since 2024; Grundlovsdag and 24 December are ordinary days): a sign's weekday and Saturday hours stop on them (holidayRule all), its red hours hold on them (flag 1, and as rules on the holidays' dates); the paid zones charge on them (flag 1), the first hour free."
+ }
+}

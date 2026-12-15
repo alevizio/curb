@@ -49,6 +49,11 @@
     "maxzoom": 13,
     "bytes": 10591710
   },
+  "copenhagen": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 5299336
+  },
   "culver-city": {
     "build": "20261202",
     "maxzoom": 13,
