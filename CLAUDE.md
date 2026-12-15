@@ -412,11 +412,35 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   whose rules carry one shows "€2.50 to €3.75 an hour · 2 hours max", its hours from its own rules ("Mon to Sat, 9AM to 8PM", this
   season's only) and its zone ("Àrea Blava (visitors)") under the verdict; a side without one keeps its hours as facts (Austin, byte
   for byte). A paid head with no window coming says the side's own days (`paidDays`), never Buenos Aires's "Mon to Sat".
+  "Paid, then residents only" (owner pick 2026-12-15, "Build the view"): a side paid in set hours and for permit holders only
+  outside them is its paid rules (flag 128, the rate at rule[7]) beside permit rules (flags 1 | 32 | 256), always cut at midnight
+  (lib/sweep-core.js nextSweep looks from today, so a window begun yesterday is never found). Valencia's orange zone is theirs at
+  every other hour, on holidays (which stop the paid rules) the paid hours too, as rules on the holidays' dates (segments.json
+  `dates`, "hol12345", "hol6"; scripts/cities/valencia.mjs residentsAround); Lisbon's curbs are theirs every night only, as their
+  signs read ("EXCLUSIVO A RESIDENTES COM DÍSTICO DA ZONA DAS 19.00H ÀS 9.00H", no days), free by day on weekends and holidays
+  (lisbon.mjs nightRules). lib/city.js gives each rule a row; city-page.mjs's mixed edits (only on a page that has such a side, so
+  every other page is byte for byte as before) read the side by the hour (MIX_JS: markMix, mixNow): in a paid window it is a paid
+  side, its verdict, card and color, its alerts armed for the residents' hours that begin when the paid ones end (only its permit
+  rules go in the watch); in the residents' hours, "Permit holders only until" / "Thu 9AM" (where they end, run on through the next
+  ones: "Solo residentes hasta / jue. 9 h", "Só residentes até / qui. 9h"), red, the card under it; in a free hour, "Park until" /
+  "Sat 7PM" as any side before its next rule. All read city.json `mixedAfterpass` (after `paidAfterpass` in the paid hours); its
+  residents' windows never show one by one (no facts, schedule line or holiday card: a window's own end isn't theirs), the citywide
+  view colors it by the hour, and the car pill and the citywide hover card leave it out, as a paid side's. A push says a night as
+  one ("de 20 a 9 h", "das 19h às 9h", lib/notify-core.js stretchEnd) and names the day where they run on longer ("solo residentes
+  de 15 h al lunes a las 9 h", "3 PM to Mon 9 AM"), and "I moved my car" answers with the stretch after (api/_schedule.js
+  sweepAfter); only such a side's residents' rules meet one another (notify-core.test.mjs). Spain's Spanish words for it are
+  Valencia's own (city.json words_es.phrases: "Solo residentes hasta", "Residentes"), so Barcelona's and Madrid's pages keep their
+  layer; a Spanish city that joins moves them into lib/i18n-es.js. The street pages say "Paid Mon to Fri 9 AM to 8 PM; Sat 9 AM to
+  3 PM; permit holders only the rest of the time" and "...; permit holders only every day 7 PM to 9 AM" (city-hoods.mjs). check-city
+  reads such a side an hour into a weeknight's paid window and an hour after it, in English and the city's language, and in a free
+  hour where it has one.
   Barcelona (public 2026-12-15): the Àrea Blava, the Àrea Verda and the residents-only curbs from the City's sections (Open Data
   BCN, CC BY 4.0) placed on OpenStreetMap streets (ODbL, segments.json marked), in Spain's Spanish. See docs/multi-city/barcelona.md.
-  Valencia and Madrid (public 2026-12-15), in Spain's Spanish the same way: Valencia's ORA blue zone (paid) and green zone (residents
-  only, the never kind) from the colour of its road markings (CC BY 4.0), its orange zone left out until the page has a "paid, then
-  residents only" view (owner's list); Madrid's SER spaces (CC BY 4.0) on their streets, the paid card's price a span by the car's
+  Valencia and Madrid (public 2026-12-15), in Spain's Spanish the same way: Valencia's ORA blue zone (paid), orange zone (paid, then
+  residents only, the view above; a side only where its orange bays mark a quarter of its curb or 30 m, Lisbon's rule, after Street
+  View found bike lanes and motorcycle bays under thinner sides) and green zone (residents only, the never kind) from the colour of
+  its road markings (CC BY 4.0);
+  Madrid's SER spaces (CC BY 4.0) on their streets, the paid card's price a span by the car's
   environmental label (city.json paidNote says so). Both on OpenStreetMap streets (ODbL, segments.json marked). See
   docs/multi-city/valencia.md and madrid.md.
   France's French is the French layer's other dialect (city.json `languages: ['fr-FR', 'en']`, city-page.mjs starting the layer with
@@ -547,7 +571,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   watch from COPY_PT by the city's dialect (PT_DIALECTS: a city in another Portuguese dialect fails notify-core-pt.test.mjs until
   its copy is written), "Já mudei o carro" on the web button. Lisbon: EMEL's paid and residents' lines (CC BY-SA) on OpenStreetMap
   streets (ODbL, segments.json marked), its four tariffs' August 2026 prices in the shared paid card (a test fails from 1 February
-  2027 until they are read again), the curbs paid by day and residents' at night and the ZAAC left out (Valencia's precedent). A side
+  2027 until they are read again), the curbs paid by day and residents' at night in the "paid, then residents only" view (the
+  residents' every night, weekends and holidays included, free by day on weekends and holidays, as the signs read), the ZAAC left out. A side
   whose lines cover under 60% of its curb is drawn only along them (scripts/cities/lisbon.mjs `sideSpans`): its block is cut into
   pieces, ids `<block>.1`, `.2`, each carrying the sides drawn along it (one side draws on the centerline, the page's way). See
   docs/multi-city/lisbon.md.

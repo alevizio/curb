@@ -1,10 +1,11 @@
 # Valencia, Spain
 
 Built 2026-12-15 by [city-build.md](city-build.md), after Barcelona ([barcelona.md](barcelona.md)) and beside Madrid
-([madrid.md](madrid.md)). **Public since 15 December 2026** (`scripts/cities/public.mjs`), without the orange zone (below).
+([madrid.md](madrid.md)). **Public since 15 December 2026** (`scripts/cities/public.mjs`); its orange zone joined the same day in
+the page's "paid, then residents only" view (below).
 Build: `node scripts/cities/valencia.mjs [--refresh]` (inputs cached in `private/cache/valencia/`, about 110 MB: the ordinary
 white bays are 188,220 strokes), tests: `npx vitest run scripts/cities/valencia.test.mjs`. Output: `data/valencia/segments.json`
-(0.31 MB), `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
+(0.47 MB), `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
 
 ## Short version
 
@@ -17,15 +18,19 @@ white bays are 188,220 strokes), tests: `npx vitest run scripts/cities/valencia.
   33,423 lines of "Aparcamientos ORA", read from "Señalización Horizontal", which holds the same lines to the vertex with the
   street each is on. Each stroke is placed on an OpenStreetMap street (ODbL), so `segments.json` is a derived database of
   OpenStreetMap, offered under the ODbL (`_meta.license`; city.json marks the source `derived`).
-- **596 sides on 472 blocks**: 513 blue (272 at the centre's rate, 241 at the rest's), 83 green.
-- **The orange zone is left out**: 273 sides, 14 km of curb (Ciutat Vella, Russafa, El Botànic, La Roqueta, La Petxina). A side
-  both paid and closed to visitors has no view on CURB's page yet: the paid card would say "Free until 9 AM" at night, when a
-  visitor's car would be fined. The owner's call (below).
+- **854 sides on 646 blocks**: 513 blue (272 at the centre's rate, 241 at the rest's), 258 orange, 83 green.
+- **The orange zone is paid, then residents only** (the owner's pick B, built 15 December 2026): 258 sides, 13.9 km of curb in
+  Ciutat Vella (66 sides, paid to 8 PM), Russafa, El Botànic, La Roqueta and La Petxina (192, to 7 PM). In its hours the page is a
+  paid side ("Aparcamiento de pago / hasta las 20 h", the card at €2.10 an hour, 2 hours max); outside them "Solo residentes hasta
+  / jue. 9 h" in red, the card under it and the zone's line; its alerts warn before the residents' hours. A side shows only where
+  its orange bays mark a quarter of its curb or 30 m (15 thinner sides left out).
 - **The paid card**: "€1.00 an hour · 2 hours max" in Ciutat Vella, L'Eixample and Extramurs, "€0.80 an hour" elsewhere, the
   first hour's price (the rate isn't by the car's label in Valencia), the side's hours and "Zona Azul (visitors)".
 - **In Spain's Spanish** (lib/i18n-es.js 'es-ES', Barcelona's dialect), English on a browser whose first language is English.
 - **Street View**: 10 places, 9 sides read: 8 agree, 1 disagreed and was fixed in the build (blue bays at one corner had made a
-  whole side blue; ordinary white bays now count against them), 3 more can't be told.
+  whole side blue; ordinary white bays now count against them), 3 more can't be told. The orange zone, 20 sides in two rounds:
+  the first found 2 of 9 read disagreeing (a few metres of orange at a corner had drawn a bike lane and motorcycle bays), the
+  coverage rule fixed both, and the second found 6 of 6 read agreeing.
 
 ## How parking works
 
@@ -85,7 +90,16 @@ tickets as Madrid has.
   left out so). Sides whose strokes lie, by their median, within half a metre of the centerline (a median parking strip, or a
   street drawn along its parking lane: Carrer de Ciril Amorós, Passeig de la Petxina's east end) are left out too: 53.
 - **Rules**: blue, twelve rules (eleven on the twelve streets), flag 128, the rate named at rule[7] (`centro` or `general`);
-  green, seven all-day rules (flag 1|32, the never kind). Holidays stop the blue rules (`holidayRule` all).
+  green, seven all-day rules (flag 1|32, the never kind). Holidays stop the blue rules (`holidayRule` all). Orange (`orangeRules`):
+  its rotation hours, flag 128 at `naranja` (€2.10, 120 min), Monday to Friday to 20 in district 1 (Ciutat Vella, from the side's
+  own strokes), to 19 elsewhere, Saturday 9 to 15; then the residents' hours around them (`residentsAround`): permit rules (flag
+  1|32|256) cut at midnight, a weeknight 8 PM to midnight and midnight to 9 AM, Saturday 3 PM to Monday 9 AM day by day, and on
+  the holidays' dates the paid hours too (rules on `dates` lists, `hol12345` for a weekday's, `hol6` for a Saturday's: a holiday
+  stops the paid rules, and the orange zone is residents only all day then).
+- **An orange side** needs its orange bays along a quarter of the block's curb (less 20 m of corners, at least half of it) or 30 m
+  (`orangeEnough`, Lisbon's rule for a side's lines): Street View found Gran Via de Ferran el Catòlic's 107 m northeast side drawn
+  orange from 6 m of strokes at its corner, a bike lane, and Carrer de les Garrigues's 127 m from 21 m, motorcycle bays. 15 sides
+  are left out so.
 - **Labels**: compass sides (the City's ORA lines carry no house numbers; "Portales de las calles" has them by street code, a
   later step); `h` the barrio of the block's middle (the City's names, accents restored).
 
@@ -108,6 +122,40 @@ The paint tells the colour: blue or green dashes along the bays; a "ZONA VERDE" 
 
 One disagreement in nine sides read (under the one in six that would stop the build); it was the build's, and is fixed.
 
+### The orange zone (15 December 2026)
+
+Orange dashes along the bays, often faded to a red orange; motorcycle bays are white, loading bays yellow zigzags. (The first
+round's imagery dates weren't written down; the second's are.)
+
+| Side | Imagery | What the street shows | Map | Verdict |
+|---|---|---|---|---|
+| Carrer de la Mare de Déu de la Misericòrdia, east | not noted | Orange bays along the curb | Orange | Agrees |
+| Carrer del Matemàtic Marzal, north (34366709) | not noted | Orange bays | Orange | Agrees |
+| Carrer del Cronista Carreres, north | not noted | Orange bays | Orange | Agrees |
+| Carrer del Dr Sumsi, southwest | not noted | Orange bays | Orange | Agrees |
+| Carrer de Pinzón, east | not noted | Orange bays | Orange | Agrees |
+| Carrer del Túria, west | not noted | Orange bays | Orange | Agrees |
+| Carrer de la Llanterna, north | May 2024 | A car and a van over orange dashes; a disabled bay | Orange | Agrees |
+| Carrer de les Garrigues, northeast (127 m) | not noted | Motorcycle bays; the data's 21 m of orange lies under a loading zigzag | Was orange | **Disagreed**: left out now (coverage rule) |
+| Gran Via de Ferran el Catòlic, northeast (107 m) | not noted | A bike lane; 6 m of orange strokes at the corner | Was orange | **Disagreed**: left out now (coverage rule) |
+| Carrer de Castelló, Carrer del Palleter, Carrer de Quart | not noted | Parked cars over the paint, or the pano at a corner | Orange (Palleter's west side left out now) | Can't tell |
+
+Two of nine read disagreed, over the one in six: both were whole sides drawn from a few metres of orange, so the build now asks
+for a quarter of the curb or 30 m (above). A second round, on sides it keeps:
+
+| Side | Imagery | What the street shows | Map | Verdict |
+|---|---|---|---|---|
+| Carrer de Julio Antonio, north (Convent de Jerusalem to Estrela), La Roqueta | May 2024 | Orange bay lines between the cars | Orange, to 7 PM | Agrees |
+| Carrer del Comte de Trénor, south (Pl. dels Furs), La Seu | Feb 2022 | Orange red bays beside white motorcycle bays, a P sign | Orange, to 8 PM | Agrees |
+| Carrer del Duc de Calàbria, southwest, Russafa | May 2024 | Faded orange red bay lines | Orange, to 7 PM | Agrees |
+| Carrer de Salvador Giner, east, El Carme | May 2024 | Orange red bay lines, yellow by the motorcycles | Orange, to 8 PM | Agrees |
+| Carrer de Pere III el Gran, southeast, Russafa | May 2024 | Orange dashes along the cars | Orange, to 7 PM | Agrees |
+| Carrer de Pelai, west (Julio Antonio to Ermita), La Roqueta | May 2024 | Orange bay lines | Orange, to 7 PM | Agrees |
+| Carrer de Martí l'Humà, northeast, La Petxina | May 2024 | Cars in angled bays, their lines hidden | Orange | Can't tell (La Petxina's zone began in July 2025, the City's notice of May 2025: after the pano) |
+| Carrer de Villanueva i Gascons, north, La Petxina | Mar 2023 | White bay lines | Orange | Can't tell (the same: the pano is two years older than the zone) |
+
+Six of six read agree.
+
 ## What the page says, in Spain's Spanish
 
 The page translates as it renders (`languages: ['es-ES', 'en']`). A blue side in L'Eixample, Tuesday 15 December, 11 AM:
@@ -121,15 +169,30 @@ The page translates as it renders (`languages: ['es-ES', 'en']`). A blue side in
     Paga en el parquímetro o con una app de aparcamiento con tu matrícula · 2 horas como máximo
     La señal y el parquímetro mandan.
 
-A green side reads "PROHIBIDO APARCAR / SIEMPRE" and "Zona Verde: solo residentes, a todas horas, todos los días." The parking
-timer now reads Spanish too ("Temporizador", "Activar ▸": lib/i18n-es.js had it in English on Barcelona's page as well). Paid
+A green side reads "PROHIBIDO APARCAR / SIEMPRE" and "Zona Verde: solo residentes, a todas horas, todos los días." An orange side
+in Ciutat Vella, Wednesday 16 December, 11 AM, then 10 PM (the screenshots `valencia-3-zona-naranja-paid-wed-11am.png` and
+`valencia-4-zona-naranja-night-wed-10pm.png`):
+
+    APARCAMIENTO DE PAGO                  SOLO RESIDENTES HASTA
+    HASTA LAS 20 H                        JUE. 9 H
+    Carrer de Sant Vicent Màrtir · ...    Carrer de Sant Vicent Màrtir · ...
+    2,10 €/h · máximo 2 horas             2,10 €/h · máximo 2 horas
+    Lun. a vie., de 9 a 20 h · Sábado, de 9 a 15 h
+    Zona Naranja (visitantes)             Zona Naranja (visitantes)
+    La señal y el parquímetro mandan. Zona Naranja: fuera de este horario, noches, domingos y festivos incluidos, solo pueden
+    aparcar los residentes con la tarjeta de la ORA.
+
+Saturday after 3 PM it reads "Solo residentes hasta / lun. 9 h"; Christmas Day "hasta / sáb. 9 h". Its alerts warn before 8 PM
+("Solo residentes mañana desde las 20 h", "solo residentes de 20 a 9 h"; Saturday's "de 15 h al lunes a las 9 h"). The parking
+timer now reads Spanish too ("Temporizador", "Activar ▸": lib/i18n-es.js had it in English on Barcelona's page as well). Blue
 sides have no alerts; green sides are never sides (no next time, no push).
 
 ## What the map can and cannot say
 
 - It can say: this side is the blue zone, paid until 2 PM (then 4 to 8 PM) at €1.00 or €0.80 the first hour, 2 hours at most;
-  free until Monday 9 AM; this side is the green zone, residents only, always.
-- It cannot say: the orange zone (left out); Fallas; motorcycle, loading and reduced mobility bays; the white ORA bays
+  free until Monday 9 AM; this side is the green zone, residents only, always; this side is the orange zone, paid until 8 PM, then
+  residents only until 9 AM (on Saturday from 3 PM to Monday 9 AM, holidays all day).
+- It cannot say: Fallas; motorcycle, loading and reduced mobility bays; the white ORA bays
   (EstacionamientoORA, white: 1,009 strokes, meaning unknown); a side whose bays sit on the centerline; addresses (no numbers yet).
 
 ## Decision for the owner: the orange zone
@@ -140,12 +203,17 @@ with the card (€2.10 an hour, 2 hours max), then "No parking · residents only
 C: show it as residents-only hours
 only (no price, and "Park until 7 PM" would hide the 2 hour limit). B is the one that says the rule.
 
-Decided 15 December 2026: A for the launch; B is on the owner's list.
+Decided 15 December 2026: A for the launch; B is on the owner's list. Built the same day: B ("Build the view"), the shared
+"paid, then residents only" view in scripts/cities/city-page.mjs (CLAUDE.md), with Lisbon's curbs paid by day and residents' at
+night.
 
 ## Unverified
 
 - Whether the blue zone keeps its hours in August (the ORA's pages name no August hours).
-- Fallas 2027's dates.
+- Fallas 2027's dates. In Fallas the orange zone is residents only all day; the map says paid in its hours then.
+- 63 blue sides have the same thin cover the orange rule now catches (blue bays under a quarter of the curb and under 30 m):
+  not checked on Street View, left as they are.
+- La Petxina's orange zone (from July 2025, as reported) on newer imagery: Street View there is from 2023 and 2024.
 - The meaning of the white ORA bays, and the fine's amount.
 - The side where all of a block's strokes lie on one side of OSM's line but the street has parking on both (Passeig de la
   Petxina): the map leaves the other side blank, not free.
@@ -165,4 +233,5 @@ Contact through the portal (no role address found).
   20261214, box -0.43, 39.43, -0.31, 39.51, z0 to 13), `node scripts/cities/configs.mjs`, `node scripts/cities/city-page.mjs
   valencia`, `node scripts/check-city.mjs valencia <site>`.
 - Public on 15 December 2026 by [launch-when-approved.md](launch-when-approved.md), without the orange zone (option A, the
-  owner's call; a "paid, then residents only" view is on the owner's list).
+  owner's call), which joined the same day in the "paid, then residents only" view (`node scripts/cities/valencia.mjs`, then
+  configs.mjs, `city-page.mjs valencia lisbon`, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`, `npm run build:llms`).
