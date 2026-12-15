@@ -1,0 +1,130 @@
+{
+ "generated": "2026-12-15T10:47:17.725Z",
+ "in": {
+  "placements": 65844,
+  "byUse": {
+   "other": 31929,
+   "mixed": 21263,
+   "delivery": 5582,
+   "deliveryAlways": 3711,
+   "rotation": 2018,
+   "market": 601,
+   "free": 740
+  },
+  "osmWays": 50777,
+  "blocks": 56043
+ },
+ "placement": {
+  "placed": 55403,
+  "onTheirOwnStreet": 54968,
+  "medians": 10375,
+  "mediansByUse": {
+   "mixed": 2433,
+   "other": 5444,
+   "deliveryAlways": 773,
+   "delivery": 996,
+   "market": 229,
+   "rotation": 313,
+   "free": 187
+  },
+  "unplaced": 66,
+  "unplacedByUse": {
+   "mixed": 10,
+   "other": 51,
+   "rotation": 3,
+   "delivery": 1,
+   "free": 1
+  },
+  "unplacedStreets": [
+   [
+    "RUE ELLA FITZGERALD",
+    5
+   ],
+   [
+    "PL DE LA PORTE MAILLOT",
+    5
+   ],
+   [
+    "RUE DELPHINE SEYRIG",
+    4
+   ],
+   [
+    "AV DES CHAMPS ELYSEES",
+    3
+   ],
+   [
+    "RUE ROBERT ESNAULT-PELTERIE",
+    3
+   ],
+   [
+    "RTE DE LA PYRAMIDE",
+    3
+   ],
+   [
+    "RUE DU COLONEL COLONNA D'ORNANO",
+    3
+   ],
+   [
+    "BD DE L' HOPITAL",
+    3
+   ],
+   [
+    "AV DES MINIMES",
+    3
+   ],
+   [
+    "AV D' IENA",
+    2
+   ],
+   [
+    "RUE DES DOCTEURS AUGUSTA ET JULES DEJERINE",
+    2
+   ],
+   [
+    "AV DE L' OPERA",
+    2
+   ]
+  ],
+  "sidedByTheirNumber": 156
+ },
+ "sides": {
+  "withPlacements": 15822,
+  "drawn": 10947,
+  "skipped": 4875,
+  "skippedWhy": {
+   "no space a car may use": 4014,
+   "reserved spaces are most of the curb": 561,
+   "market bays: no parking on market days, which this file doesn't give": 182,
+   "paid, outside the 20 arrondissements": 118
+  },
+  "byUse": {
+   "paid": 9186,
+   "free": 191,
+   "delivery": 695,
+   "deliveryAlways": 875
+  },
+  "paidByKey": {
+   "Z2M": 6116,
+   "Z1M": 2359,
+   "Z2R": 399,
+   "Z1R": 312
+  }
+ },
+ "out": {
+  "blocks": 7986,
+  "sides": 10947,
+  "bothSides": 2961,
+  "noStreetName": 3,
+  "noParity": 739
+ },
+ "rates": {
+  "Z1M": "€6.00 to €18.00 an hour (the first hour, the dearest), 6 h at most, Zone 1, mixed: residents' rate too",
+  "Z1R": "€6.00 to €18.00 an hour (the first hour, the dearest), 6 h at most, Zone 1, visitors' rate only",
+  "Z2M": "€4.00 to €12.00 an hour (the first hour, the dearest), 6 h at most, Zone 2, mixed: residents' rate too",
+  "Z2R": "€4.00 to €12.00 an hour (the first hour, the dearest), 6 h at most, Zone 2, visitors' rate only"
+ },
+ "holidays": {
+  "count": 22
+ },
+ "pending": "Draft deliberation 2026 DVD 114, before the Conseil de Paris on 15 to 18 December 2026: from 5 April 2027 a 4 hour limit and a new grid; from 1 July 2027 paid from 8 AM. Not built in."
+}

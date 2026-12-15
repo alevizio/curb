@@ -1,0 +1,213 @@
+{
+ "generated": "2026-12-15T10:47:15.695Z",
+ "in": {
+  "rows": 27211,
+  "cityRows": 16466,
+  "byOccupation": {
+   "gratuit": 6777,
+   "velo-moto": 1942,
+   "auto-partage": 123,
+   "payant": 5164,
+   "PMR": 1073,
+   "place violette": 59,
+   "livraison": 530,
+   "zone bleue": 301,
+   "depose minute": 98,
+   "taxi": 33,
+   "police": 7,
+   "convoyeurs de fond": 32,
+   "reserve": 79,
+   "depose ecole": 46,
+   "electrique": 76,
+   "ambulance": 22,
+   "autre": 18,
+   "bus-car": 74,
+   "poids-lourds": 5,
+   "(none)": 6,
+   "EFS": 1
+  },
+  "dropped": {
+   "noGeometry": 61,
+   "private": 129
+  },
+  "zones": 19,
+  "osmWays": 19847,
+  "blocks": 16954
+ },
+ "placement": {
+  "pieces": 28612,
+  "byUse": {
+   "free": 12626,
+   "other": 4400,
+   "paid": 10432,
+   "delivery": 637,
+   "blue": 517
+  },
+  "placed": 26496,
+  "onTheirOwnStreet": 25887,
+  "unplaced": 2116,
+  "unplacedByUse": {
+   "free": 1302,
+   "other": 478,
+   "paid": 258,
+   "blue": 75,
+   "delivery": 3
+  },
+  "unplacedStreets": [
+   [
+    "",
+    271
+   ],
+   [
+    "RUE DES CAVALIERS",
+    94
+   ],
+   [
+    "RUE DE MACON",
+    55
+   ],
+   [
+    "ROUTE DE LA FEDERATION",
+    51
+   ],
+   [
+    "RUE LA FAYETTE",
+    49
+   ],
+   [
+    "PLACE DU MARECHAL DE LATTRE DE TASSIGNY",
+    47
+   ],
+   [
+    "RUE MARIA MONTESSORI",
+    46
+   ],
+   [
+    "RUE DE L'EXTENWOERTH",
+    45
+   ],
+   [
+    "QUAI DU CANAL DE LA MARNE AU RHIN",
+    44
+   ],
+   [
+    "RUE JOB",
+    44
+   ],
+   [
+    "RUE BADEN-POWELL",
+    42
+   ],
+   [
+    "RUE DU BAN-DE-LA-ROCHE",
+    37
+   ]
+  ]
+ },
+ "sides": {
+  "withRows": 4992,
+  "drawn": 4220,
+  "skipped": 772,
+  "skippedWhy": {
+   "reserved spaces are most of the curb": 27,
+   "no space a car may use": 624,
+   "blue zone: its time limit is on each sign": 95,
+   "a Grande-Île delivery bay: deliveries 6 to 11:30, then paid, a side CURB can't show yet": 24,
+   "paid, outside every paid zone": 2
+  },
+  "skippedExamples": [
+   {
+    "side": "33598283-266390428|R",
+    "street": "Rue de Belfort",
+    "why": "reserved spaces are most of the curb"
+   },
+   {
+    "side": "493781207-493781199|R",
+    "street": "Rue de Zurich",
+    "why": "reserved spaces are most of the curb"
+   },
+   {
+    "side": "494224167-130154933|R",
+    "street": "Rue de Zurich",
+    "why": "reserved spaces are most of the curb"
+   },
+   {
+    "side": "1375593101-1375593106|R",
+    "street": "Rue du Faubourg de Pierre",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "502396521-502948451|L",
+    "street": "Dépose Minute",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "270658724-270658732|L",
+    "street": "Rue des Frênes",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "270658724-270658732|R",
+    "street": "Rue des Frênes",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "156917192-8232727167|L",
+    "street": "Place Saint-Aloïse",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "244498696-244498713|R",
+    "street": "Rue Heidenberg",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "130133549-130151448|L",
+    "street": "Rue Paul Janet",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "1639773092-156917184|R",
+    "street": "Route du Polygone",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "207155237-252180809|R",
+    "street": "Route de Mittelhausbergen",
+    "why": "blue zone: its time limit is on each sign"
+   }
+  ],
+  "byUse": {
+   "paid": 1992,
+   "free": 2114,
+   "delivery": 114
+  },
+  "paidByColour": {
+   "rouge": 362,
+   "vert": 1177,
+   "orange": 453
+  }
+ },
+ "out": {
+  "blocks": 2880,
+  "sides": 4220,
+  "bothSides": 1340,
+  "noStreetName": 12
+ },
+ "rates": {
+  "rouge": "€3.50 to €9.00 an hour (the first hour, the dearest), 3 h at most",
+  "orange": "€2.50 to €7.00 an hour (the first hour, the dearest), 4 h at most",
+  "vert": "€1.00 to €7.00 an hour (the first hour, the dearest), 5 h at most"
+ },
+ "holidays": {
+  "count": 26,
+  "alsaceMoselle": [
+   "Vendredi saint",
+   "Saint-Étienne"
+  ]
+ },
+ "notIn": {
+  "christmasMarket": "From 27 November to 24 December 2026 the Grande-Île is closed to street parking for the Christmas market (strasbourg.eu FAQ); the map shows its usual rule.",
+  "freeFirstHalfHour": "From 4 January 2027 the first 30 minutes are free once a day per car (council, 2 November 2026); the new grid is not published yet."
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "generated": "2026-12-15T10:57:28.800Z",
+ "in": {
+  "lines": 429,
+  "linesByZone": {
+   "Verte": 363,
+   "Rouge": 66
+  },
+  "linesWithSideCounts": 16,
+  "linesNoGeometry": 5,
+  "extension2026": 36,
+  "bays": 4235,
+  "baysByType": {
+   "Véhicule spécifique": 93,
+   "Payant zone verte": 2857,
+   "Livraison": 145,
+   "Payant zone rouge": 271,
+   "Vélos": 493,
+   "GIG/GIC": 354,
+   "Gratuit": 22
+  },
+  "osmWays": 11046,
+  "blocks": 8562
+ },
+ "placement": {
+  "linePieces": 8596,
+  "linePiecesPlaced": 8411,
+  "blocksCovered": 1161,
+  "paidBays": 3127,
+  "paidBaysPlaced": 3072,
+  "paidBaysUnplaced": 55,
+  "unplacedStreets": [
+   [
+    "Rue Raymond et Lucie Aubrac",
+    7
+   ],
+   [
+    "Rue Noël Blayau",
+    6
+   ],
+   [
+    "Avenue Jules Maniez",
+    5
+   ],
+   [
+    "Canal Saint-Martin",
+    5
+   ],
+   [
+    "Boulevard De Chézy",
+    4
+   ],
+   [
+    "Place Hoche",
+    3
+   ],
+   [
+    "Allée Marthe Niel",
+    3
+   ],
+   [
+    "Rue Keralio",
+    2
+   ],
+   [
+    "Rue De Lorgeril",
+    2
+   ],
+   [
+    "Rue Jules Guesde",
+    2
+   ]
+  ]
+ },
+ "sides": {
+  "drawn": 1915,
+  "how": {
+   "bays": 1109,
+   "bothFromLine": 766,
+   "baysNoLine": 40
+  },
+  "byZone": {
+   "verte": 1607,
+   "rouge": 308
+  }
+ },
+ "out": {
+  "blocks": 1165,
+  "sides": 1915,
+  "bothSides": 750,
+  "noStreetName": 6
+ },
+ "rates": {
+  "rouge": "€2.40 to €14.40 an hour (the first slice, the dearest), 4 h at most; FPS €41.60",
+  "verte": "€1.33 to €4.29 an hour (the first slice, the dearest), 8 h at most; FPS €26.20"
+ },
+ "holidays": {
+  "count": 22
+ }
+}

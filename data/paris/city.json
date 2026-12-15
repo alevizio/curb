@@ -1,0 +1,151 @@
+{
+ "id": "paris",
+ "name": "Paris",
+ "region": "France",
+ "tz": "Europe/Paris",
+ "center": [
+  48.8606,
+  2.3376
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   48.815985,
+   2.239699
+  ],
+  [
+   48.901671,
+   2.445007
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "Jour de l’An",
+  "2026-04-06": "Lundi de Pâques",
+  "2026-05-01": "Fête du Travail",
+  "2026-05-08": "Victoire 1945",
+  "2026-05-14": "Ascension",
+  "2026-05-25": "Lundi de Pentecôte",
+  "2026-07-14": "Fête nationale",
+  "2026-08-15": "Assomption",
+  "2026-11-01": "Toussaint",
+  "2026-11-11": "Armistice 1918",
+  "2026-12-25": "Noël",
+  "2027-01-01": "Jour de l’An",
+  "2027-03-29": "Lundi de Pâques",
+  "2027-05-01": "Fête du Travail",
+  "2027-05-06": "Ascension",
+  "2027-05-08": "Victoire 1945",
+  "2027-05-17": "Lundi de Pentecôte",
+  "2027-07-14": "Fête nationale",
+  "2027-08-15": "Assomption",
+  "2027-11-01": "Toussaint",
+  "2027-11-11": "Armistice 1918",
+  "2027-12-25": "Noël"
+ },
+ "holidaysSource": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2405",
+ "holidayRule": "all",
+ "fine": "€35",
+ "tow": "sometimes",
+ "fineSource": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34212",
+ "agency": "Ville de Paris",
+ "scheduleUrl": "https://www.paris.fr/pages/payer-son-stationnement-2129",
+ "portal": "https://opendata.paris.fr/",
+ "currency": "EUR",
+ "kinds": true,
+ "languages": [
+  "fr-FR",
+  "en"
+ ],
+ "sources": [
+  {
+   "name": "Stationnement sur voie publique - emplacements (opendata.paris.fr)",
+   "url": "https://opendata.paris.fr/explore/dataset/stationnement-voie-publique-emplacements/",
+   "license": "ODbL 1.0, Ville de Paris; data/paris/segments.json is offered under the ODbL",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets (the blocks the placements are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Payer son stationnement: hours, zones and the 6 hour limit (paris.fr)",
+   "url": "https://www.paris.fr/pages/payer-son-stationnement-2129",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Le forfait post-stationnement (paris.fr)",
+   "url": "https://www.paris.fr/pages/forfait-post-stationnement-et-recours-administratif-prealable-obligatoire-5260",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Le stationnement résidentiel (paris.fr)",
+   "url": "https://www.paris.fr/pages/stationnement-residentiel-mode-d-emploi-2078",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Livraisons: the delivery bays (paris.fr)",
+   "url": "https://www.paris.fr/pages/logistique-marchandises-livraisons-4738",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Délibération 2024 DVD 43-1: the visitor grid by zone and weight",
+   "url": "https://cdn.paris.fr/paris/2024/05/06/dvd-43-pj-NAS9.PDF",
+   "license": "City council",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Jours fériés (service-public.gouv.fr)",
+   "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2405",
+   "license": "Licence Ouverte 2.0",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Data: Ville de Paris (ODbL). Streets: © OpenStreetMap contributors (ODbL)",
+ "creditUrl": "https://opendata.paris.fr/explore/dataset/stationnement-voie-publique-emplacements/",
+ "paidNote": "Pay at the meter or in the PayByPhone, EasyPark or Indigo Neo app · cars over 1.6 t (2 t electric) pay three times as much; electric cars up to 2 t park free",
+ "paidAfterpass": "Not paying: a forfait post-stationnement (FPS) of €75 in arrondissements 1 to 11, €50 in 12 to 20, 30% less if paid within 9 days.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the paid, free and delivery curbs",
+  "rule": "Paris's street parking is paid Monday to Saturday, 9 AM to 8 PM, August included, 6 hours at most in one place; it's free on Sundays and public holidays. Zone 1 (the Centre and the 5th to the 11th arrondissements) costs more than zone 2 (the 12th to the 20th). Delivery bays are for deliveries Monday to Saturday, 7 AM to 8 PM.",
+  "afterpass": "Delivery bay: for deliveries Monday to Saturday, 7 AM to 8 PM, any car may park outside those hours; a bay marked with a double yellow line is for deliveries at all times. Parking there is a €35 fine, and the car can be towed.",
+  "dataNotes": "The curbs come from the City's parking placements (opendata.paris.fr), each placed on the side of the OpenStreetMap street it lies along, by its house numbers where it sits near the middle; a side shows the rule of most of its curb. Motorbike, disabled, car sharing and other reserved spaces, central medians and market bays are left out, and a street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Paris time. They come before a delivery bay's hours start. Paid and free sides have none.",
+  "holidays": "Paid parking is free on France's 11 public holidays, and so are the periodic delivery bays."
+ },
+ "og": {
+  "h1": "Sachez où<br>vous garer à<br>Paris",
+  "h1Size": 66,
+  "sub": "Les places payantes, gratuites et de livraison de chaque rue, avec leurs horaires et leurs tarifs.",
+  "from": "avec les données de la Ville de Paris",
+  "no": "PAYANT",
+  "days": "LUNDI AU SAMEDI",
+  "time": "9 <span class=\"to\">–</span> 20 <small>H</small>",
+  "tow": "",
+  "plate": "Payant <em>jusqu’à 20 h</em>"
+ },
+ "words_fr": {
+  "rule": "À Paris, le stationnement est payant du lundi au samedi, 9 h–20 h, août compris, 6 heures au plus au même endroit ; il est gratuit le dimanche et les jours fériés. La zone 1 (le Centre et les 5e à 11e arrondissements) coûte plus cher que la zone 2 (12e à 20e). Les aires de livraison sont réservées aux livraisons du lundi au samedi, 7 h–20 h.",
+  "afterpass": "Aire de livraison : réservée aux livraisons du lundi au samedi, 7 h–20 h, toute voiture peut s’y garer en dehors ; une aire marquée d’une double ligne jaune est réservée en permanence. S’y garer : amende de 35 € et mise en fourrière possible.",
+  "paidAfterpass": "Sans paiement : forfait post-stationnement (FPS) de 75 € dans les arrondissements 1 à 11, 50 € dans les 12 à 20, 30 % de moins s’il est payé sous 9 jours.",
+  "paidNote": "Payez à l’horodateur ou avec PayByPhone, EasyPark ou Indigo Neo · plus de 1,6 t (2 t en électrique) : tarif triple ; électrique jusqu’à 2 t : gratuit",
+  "dataNotes": "Les rues viennent des emplacements de stationnement de la Ville (opendata.paris.fr), chacun placé du côté de la rue OpenStreetMap qu’il longe, selon ses numéros quand il est près du milieu ; chaque côté montre la règle de la plus grande partie de sa bordure. Les places deux-roues, handicapées, d’autopartage et les autres places réservées, les terre-pleins et les emplacements de marché ne sont pas inclus, et une rue que la carte laisse en blanc n’est pas dans les données : elle n’est pas gratuite pour autant.",
+  "alerts": "Les alertes et les rappels du calendrier suivent l’heure de Paris. Elles arrivent avant les heures d’une aire de livraison. Les côtés payants et gratuits n’en ont pas.",
+  "tagline": "les places payantes, gratuites et de livraison",
+  "credit": "Données : Ville de Paris (ODbL). Rues : © les contributeurs d’OpenStreetMap (ODbL)",
+  "zones": {
+   "Zone 1, mixed: residents' rate too": "Zone 1, mixte : tarif résidentiel aussi",
+   "Zone 1, visitors' rate only": "Zone 1, rotatif : tarif visiteur seulement",
+   "Zone 2, mixed: residents' rate too": "Zone 2, mixte : tarif résidentiel aussi",
+   "Zone 2, visitors' rate only": "Zone 2, rotatif : tarif visiteur seulement"
+  }
+ }
+}

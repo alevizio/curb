@@ -1,0 +1,147 @@
+{
+ "id": "strasbourg",
+ "name": "Strasbourg",
+ "region": "France",
+ "tz": "Europe/Paris",
+ "center": [
+  48.5833,
+  7.7458
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   48.522112,
+   7.687372
+  ],
+  [
+   48.627224,
+   7.805125
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "Jour de l’An",
+  "2026-04-03": "Vendredi saint",
+  "2026-04-06": "Lundi de Pâques",
+  "2026-05-01": "Fête du Travail",
+  "2026-05-08": "Victoire 1945",
+  "2026-05-14": "Ascension",
+  "2026-05-25": "Lundi de Pentecôte",
+  "2026-07-14": "Fête nationale",
+  "2026-08-15": "Assomption",
+  "2026-11-01": "Toussaint",
+  "2026-11-11": "Armistice 1918",
+  "2026-12-25": "Noël",
+  "2026-12-26": "Saint-Étienne",
+  "2027-01-01": "Jour de l’An",
+  "2027-03-26": "Vendredi saint",
+  "2027-03-29": "Lundi de Pâques",
+  "2027-05-01": "Fête du Travail",
+  "2027-05-06": "Ascension",
+  "2027-05-08": "Victoire 1945",
+  "2027-05-17": "Lundi de Pentecôte",
+  "2027-07-14": "Fête nationale",
+  "2027-08-15": "Assomption",
+  "2027-11-01": "Toussaint",
+  "2027-11-11": "Armistice 1918",
+  "2027-12-25": "Noël",
+  "2027-12-26": "Saint-Étienne"
+ },
+ "holidaysSource": "https://www.service-public.fr/particuliers/vosdroits/F2405",
+ "holidayRule": "all",
+ "fine": "€35",
+ "tow": "sometimes",
+ "fineSource": "https://www.service-public.fr/particuliers/vosdroits/F34212",
+ "agency": "Ville et Eurométropole de Strasbourg",
+ "scheduleUrl": "https://www.strasbourg.eu/fr/stationnement-visiteur",
+ "portal": "https://data.strasbourg.eu/",
+ "currency": "EUR",
+ "kinds": true,
+ "languages": [
+  "fr-FR",
+  "en"
+ ],
+ "sources": [
+  {
+   "name": "Le stationnement des véhicules (data.strasbourg.eu)",
+   "url": "https://data.strasbourg.eu/explore/dataset/vo_st_stationmnt_vehi/",
+   "license": "Licence Ouverte 2.0, Ville et Eurométropole de Strasbourg",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Zones de stationnement payant (data.strasbourg.eu)",
+   "url": "https://data.strasbourg.eu/explore/dataset/stationnement-payant/",
+   "license": "Licence Ouverte 2.0, Ville et Eurométropole de Strasbourg",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets (the blocks the rows are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors; data/strasbourg/segments.json is offered under the ODbL",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Stationnement visiteur: hours, tariffs and the forfait post-stationnement (strasbourg.eu)",
+   "url": "https://www.strasbourg.eu/fr/stationnement-visiteur",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Arrêté P2024-106, stationnement payant, tous secteurs",
+   "url": "https://www.strasbourg.eu/documents/976405/1084289/2024_09_STATIONNEMENT+PAYANT+-+ARRETE+MODIFICATIF+GENERAL+TOUS+SECTEURS.pdf/658c3a69-20d6-08ef-4c2e-6e04863595f8",
+   "license": "City order",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Aires de livraison: utilisation réglementée (strasbourg.eu)",
+   "url": "https://www.strasbourg.eu/aires-livraison-utilisation-reglementee",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Jours fériés, Alsace-Moselle included (service-public.fr)",
+   "url": "https://www.service-public.fr/particuliers/vosdroits/F2405",
+   "license": "Licence Ouverte 2.0",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Data: Ville et Eurométropole de Strasbourg (Licence Ouverte 2.0). Streets: © OpenStreetMap contributors (ODbL)",
+ "creditUrl": "https://data.strasbourg.eu/explore/dataset/vo_st_stationmnt_vehi/",
+ "paidNote": "Pay at the meter or in the EasyPark or Indigo Neo app · the longest stay costs €17 in every zone",
+ "paidAfterpass": "Not paying: a forfait post-stationnement (FPS) of €35, €17 if paid within the time on the notice.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the paid, free and delivery curbs",
+  "rule": "Strasbourg's paid parking runs Monday to Saturday, 9 AM to 7 PM, in three zones: red (3 hours at most), orange (4 hours) and green (5 hours). It's free on Sundays and public holidays, Good Friday and 26 December included. Outside the paid zones most marked spaces are free, and delivery bays are for deliveries on working days, 7 AM to 7 PM.",
+  "afterpass": "Delivery bay: for deliveries on working days, 7 AM to 7 PM; any car may park outside those hours. Parking there in them is a €35 fine (stationnement gênant), and the car can be towed.",
+  "dataNotes": "The curbs come from the City's parking rows (data.strasbourg.eu), each placed on the side of the OpenStreetMap street it runs along; a side shows the use of most of its curb. Disabled, motorbike, car sharing and other reserved spaces and the blue zones are left out, and a street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Strasbourg time. They come before a delivery bay's hours start. Paid and free sides have none.",
+  "holidays": "Paid parking and delivery bays are free on France's public holidays and on Alsace-Moselle's two more, Good Friday and 26 December."
+ },
+ "og": {
+  "h1": "Sachez où<br>vous garer à<br>Strasbourg",
+  "h1Size": 60,
+  "sub": "Les places payantes, gratuites et de livraison de chaque rue, avec leurs horaires et leurs tarifs.",
+  "from": "avec les données de la Ville",
+  "no": "PAYANT",
+  "days": "LUNDI AU SAMEDI",
+  "time": "9 <span class=\"to\">–</span> 19 <small>H</small>",
+  "tow": "",
+  "plate": "Payant <em>jusqu’à 19 h</em>"
+ },
+ "words_fr": {
+  "rule": "À Strasbourg, le stationnement est payant du lundi au samedi, 9 h–19 h, en trois zones : rouge (3 heures au plus), orange (4 heures) et verte (5 heures). Il est gratuit le dimanche et les jours fériés, Vendredi saint et 26 décembre compris. Hors des zones payantes, la plupart des places marquées sont gratuites, et les aires de livraison sont réservées aux livraisons les jours ouvrables, 7 h–19 h.",
+  "afterpass": "Aire de livraison : réservée aux livraisons les jours ouvrables, 7 h–19 h ; en dehors, toute voiture peut s’y garer. S’y garer pendant ces heures : amende de 35 € (stationnement gênant) et mise en fourrière possible.",
+  "paidAfterpass": "Sans paiement : forfait post-stationnement (FPS) de 35 €, ou 17 € s’il est payé dans le délai indiqué sur l’avis.",
+  "paidNote": "Payez à l’horodateur ou avec l’app EasyPark ou Indigo Neo · la durée maximale coûte 17 € dans toutes les zones",
+  "dataNotes": "Les rues viennent des rangées de stationnement de la Ville (data.strasbourg.eu), chacune placée du côté de la rue OpenStreetMap qu’elle longe ; chaque côté montre l’usage de la plus grande partie de sa bordure. Les places réservées (personnes handicapées, deux-roues, autopartage…) et les zones bleues ne sont pas incluses, et une rue que la carte laisse en blanc n’est pas dans les données : elle n’est pas gratuite pour autant.",
+  "alerts": "Les alertes et les rappels du calendrier suivent l’heure de Strasbourg. Elles arrivent avant les heures d’une aire de livraison. Les côtés payants et gratuits n’en ont pas.",
+  "tagline": "les places payantes, gratuites et de livraison",
+  "credit": "Données : Ville et Eurométropole de Strasbourg (Licence Ouverte 2.0). Rues : © les contributeurs d’OpenStreetMap (ODbL)",
+  "zones": {
+   "Red zone": "Zone rouge",
+   "Orange zone": "Zone orange",
+   "Green zone": "Zone verte"
+  }
+ }
+}
