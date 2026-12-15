@@ -7,15 +7,16 @@
 //
 // A bay's week is 672 quarter hours (scripts/cities/austin.mjs SLOT), each a state for a car without a permit (ST): free,
 // paid, permit holders only, no parking (loading, a bay for disabled drivers, electric cars, car sharing, taxis), a time
-// limit (a parking disc zone: not drawn yet), or unknown.
+// limit (free up to a longest stay, often with a parking disc: drawn where a build asks sideWeek for it), or unknown.
 import { compass } from './santa-monica.mjs';
 import { SLOT, SLOTS, windowSlots, weekRules } from './austin.mjs';
 
 export { SLOT, SLOTS, windowSlots, weekRules, compass };
 
 export const ST = { UNKNOWN: 0, FREE: 1, PAID: 2, PERMIT: 3, NO: 4, LIMITED: 5, OTHER: 6 };
-// flags (docs/multi-city/city-build.md): 1 runs on holidays too, 32 a no parking rule, 128 paid, 256 permit holders only
-export const FLAG = { NOT_SUSPENDED: 1, NO_PARKING: 32, PAID: 128, PERMIT: 256 };
+// flags (docs/multi-city/city-build.md): 1 runs on holidays too, 32 a no parking rule, 128 paid, 256 permit holders only, 512 free
+// up to a time limit (lib/city.js's kind 'disc', Geneva's Blue Zone first)
+export const FLAG = { NOT_SUSPENDED: 1, NO_PARKING: 32, PAID: 128, PERMIT: 256, LIMIT: 512 };
 
 // ---------- geometry: metres around the city -------------------------------------------------------------------
 
@@ -220,23 +221,57 @@ export function placeBays(bays, candidates, F, { maxD = 30 } = {}) {
  * more than half the bays' kerb is (permit holders, or no parking: the larger names it), else paid or free as most of the kerb
  * open to parking is (a tie: paid). A side is left out where bays with a time limit or an unknown rule cover half its kerb, and
  * where it is paid at some hours and restricted at others (CURB draws one kind a side: Austin's and Camden's rule).
- * → { kind: 'free' | 'paid' | 'never' | 'timed', week: Uint8Array(672) } or { skip: why }.
+ * `limited`: a time limit is a use of its own, as paid is (Copenhagen's 3 hour zones, Brussels's blue zones): a quarter hour where
+ * most of the open kerb has one is time limited, and a side time limited in its hours and free outside them is of the 'limit' kind;
+ * one time limited beside paid or restricted hours is left out.
+ * → { kind: 'free' | 'paid' | 'limit' | 'never' | 'timed', week: Uint8Array(672) } or { skip: why }.
  */
-export function sideWeek(bays) {
+export function sideWeek(bays, { limited = false } = {}) {
   const total = bays.reduce((s, b) => s + b.len, 0), week = new Uint8Array(SLOTS);
   if (!total) return { skip: 'no kerb' };
   for (let i = 0; i < SLOTS; i++) {
     const by = [0, 0, 0, 0, 0, 0, 0];
     for (const b of bays) by[b.slots[i]] += b.len;
-    if (by[ST.LIMITED] >= total / 2) return { skip: 'a time limit (parking disc)' };
+    if (!limited && by[ST.LIMITED] >= total / 2) return { skip: 'a time limit (parking disc)' };
     if (by[ST.OTHER] + by[ST.UNKNOWN] >= total / 2) return { skip: 'bays of an unknown rule' };
     if (by[ST.PERMIT] + by[ST.NO] > total / 2) { week[i] = by[ST.PERMIT] >= by[ST.NO] ? ST.PERMIT : ST.NO; continue; }
+    if (limited && by[ST.LIMITED] > 0 && by[ST.LIMITED] >= by[ST.PAID] && by[ST.LIMITED] >= by[ST.FREE]) { week[i] = ST.LIMITED; continue; }
     week[i] = by[ST.PAID] >= by[ST.FREE] && by[ST.PAID] > 0 ? ST.PAID : ST.FREE;
   }
   const has = (s) => week.includes(s), shut = has(ST.PERMIT) || has(ST.NO);
   if (has(ST.PAID) && shut) return { skip: 'paid and restricted' };
-  const kind = has(ST.PAID) ? 'paid' : !shut ? 'free' : week.every((s) => s === ST.PERMIT || s === ST.NO) ? 'never' : 'timed';
+  if (has(ST.LIMITED) && (shut || has(ST.PAID))) return { skip: 'a time limit beside paid or restricted hours' };
+  const kind = has(ST.LIMITED) ? 'limit' : has(ST.PAID) ? 'paid' : !shut ? 'free' : week.every((s) => s === ST.PERMIT || s === ST.NO) ? 'never' : 'timed';
   return { kind, week };
+}
+
+/**
+ * A time limited side's rules (sideWeek's 'limit' kind): its time limited hours as runs flagged 512 (and `flags`: 1 where the
+ * limit holds on holidays too), cut where the longest stay changes (`maxAt(i)`: the side's, in minutes, at quarter hour i), each
+ * naming its entry in the file's `paid` table at rule[7] (`entryFor(max)`: { max, disc, zone }, the card's words; `table` as
+ * priceTable's). Lib/city.js reads such a side as one row of the 'disc' kind, its rules as its hours.
+ */
+export function limitRules(week, maxAt, entryFor, table, flags = 0) {
+  const byMax = new Map();
+  for (let i = 0; i < SLOTS; i++) if (week[i] === ST.LIMITED) {
+    const m = maxAt(i);
+    if (!byMax.has(m)) byMax.set(m, new Uint8Array(SLOTS));
+    byMax.get(m)[i] = ST.LIMITED;
+  }
+  const rules = [];
+  for (const [m, w] of byMax) {
+    const e = entryFor(m), json = JSON.stringify(e);
+    if (!table.keys.has(json)) { const k = 'p' + (table.keys.size + 1); table.keys.set(json, k); table.paid[k] = e; }
+    for (const r of weekRules(w, ST.LIMITED, FLAG.LIMIT | flags)) rules.push([...r, 0, table.keys.get(json)]);
+  }
+  return rules.sort((a, b) => a[0] - b[0] || String(a[1]).localeCompare(String(b[1]), 'en', { numeric: true }));
+}
+/** The longest stay most of a side's time limited kerb has at quarter hour i (`bays`: { len, slots, lim (minutes by the quarter
+ *  hour) }; a tie: the shorter), or 0 where most of it has none the data gives. */
+export function limitAt(bays, i) {
+  const by = new Map();
+  for (const b of bays) if (b.slots[i] === ST.LIMITED) { const m = b.lim?.[i] || 0; by.set(m, (by.get(m) || 0) + b.len); }
+  return [...by].sort((p, q) => q[1] - p[1] || (p[0] || Infinity) - (q[0] || Infinity))[0]?.[0] || 0;
 }
 
 /**

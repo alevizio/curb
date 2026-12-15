@@ -3,7 +3,7 @@
 // Netherlands' and Belgium's public holidays, and the Dutch hour words.
 import { describe, it, expect } from 'vitest';
 import { ST, FLAG, SLOTS, frame, sideWeek, rulesOf, weekOf, blocksOf, placeBays, covered, holidaysNL, holidaysBE, easter, normName, inPolygon,
-  paidEntry, pricedRules, priceTable } from './dutch-curbs.mjs';
+  paidEntry, pricedRules, priceTable, limitRules, limitAt } from './dutch-curbs.mjs';
 
 const at = (day, h, m = 0) => day * 96 + h * 4 + m / 15;   // a quarter hour of the week
 const MON_SAT = [1, 2, 3, 4, 5, 6];
@@ -31,6 +31,40 @@ describe('a side\'s rule from its bays', () => {
     for (const i of weekOf(0, [{ days: [1], from: 420, to: 1020 }], 1).map((v, k) => (v ? k : -1)).filter((k) => k >= 0)) market[i] = ST.NO;
     expect(sideWeek([{ len: 10, slots: market }])).toEqual({ skip: 'paid and restricted' });
     expect(sideWeek([{ len: 10, slots: weekOf(ST.LIMITED) }])).toEqual({ skip: 'a time limit (parking disc)' });
+  });
+});
+
+describe('a time limited side (sideWeek\'s `limited`: Copenhagen\'s 3 hour zones, Brussels\'s blue zones)', () => {
+  const MON_FRI = [1, 2, 3, 4, 5];
+  const zone = (from, to, mins) => { const slots = weekOf(ST.FREE, [{ days: MON_FRI, from, to }], ST.LIMITED), lim = new Int16Array(SLOTS);
+    slots.forEach((s, i) => { if (s === ST.LIMITED) lim[i] = mins; }); return { slots, lim }; };
+  it('is its own kind where most of its open kerb is time limited in its hours, free outside them', () => {
+    const r = sideWeek([{ len: 30, ...zone(480, 1320, 180) }, { len: 10, slots: weekOf(ST.FREE) }], { limited: true });
+    expect(r.kind).toBe('limit');
+    expect([r.week[at(1, 12)], r.week[at(1, 23)], r.week[at(6, 12)]]).toEqual([ST.LIMITED, ST.FREE, ST.FREE]);
+    // without `limited`, as every build before it: left out
+    expect(sideWeek([{ len: 30, ...zone(480, 1320, 180) }])).toEqual({ skip: 'a time limit (parking disc)' });
+  });
+  it('is left out where it is time limited at some hours and paid or restricted at others', () => {
+    const paid = weekOf(ST.FREE, [{ days: [6], from: 540, to: 1080 }], ST.PAID);
+    expect(sideWeek([{ len: 10, ...zone(480, 1320, 180) }, { len: 10, slots: paid }], { limited: true })).toEqual({ skip: 'a time limit beside paid or restricted hours' });
+  });
+  it('has its hours flagged 512, cut where the longest stay changes, each naming its entry (the stay, the disc, the zone)', () => {
+    const one = zone(540, 1080, 60), three = zone(480, 1320, 180);   // "1 time 9-18, 3 timer 8-22": the shorter in the day
+    for (let i = 0; i < SLOTS; i++) if (one.slots[i] === ST.LIMITED) three.lim[i] = 60;
+    const bays = [{ len: 20, ...three }], r = sideWeek(bays, { limited: true }), table = priceTable();
+    const rules = limitRules(r.week, (i) => limitAt(bays, i), (max) => ({ max, disc: true, zone: 'Zone X' }), table);
+    expect(rules.filter((x) => x[0] === 1).map((x) => [x[1], x[2], x[5], table.paid[x[7]].max])).toEqual([[8, 9, 512, 180], [9, 18, 512, 60], [18, 22, 512, 180]]);
+    expect(rules).toHaveLength(15);
+    expect(Object.values(table.paid)).toEqual([{ max: 180, disc: true, zone: 'Zone X' }, { max: 60, disc: true, zone: 'Zone X' }]);
+    // where the limit holds on holidays too (a zone that holds on Sundays)
+    expect(limitRules(r.week, () => 180, (max) => ({ max }), priceTable(), FLAG.NOT_SUSPENDED)[0][5]).toBe(513);
+  });
+  it('takes the stay most of the limited kerb has, the shorter on a tie, none where most has none', () => {
+    const a = zone(480, 1320, 180), b = zone(480, 1320, 60), c = { slots: zone(480, 1320, 0).slots, lim: new Int16Array(SLOTS) };
+    expect(limitAt([{ len: 30, ...a }, { len: 10, ...b }], at(1, 12))).toBe(180);
+    expect(limitAt([{ len: 10, ...a }, { len: 10, ...b }], at(1, 12))).toBe(60);
+    expect(limitAt([{ len: 10, ...a }, { len: 30, ...c }], at(1, 12))).toBe(0);
   });
 });
 
