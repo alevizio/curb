@@ -447,8 +447,23 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   blue"). A city in Switzerland takes an address with the number last ("Rue de Lausanne 12"). Geneva: the Canton's map of
   street parking (SITG, access level A, credited "Portail des données SITG (État de Genève)" with its extraction date: city.json
   `credit`, words.source) on OpenStreetMap streets (ODbL, segments.json marked); the free white zones whose disc limit holds at any
-  hour (664 sides) left out until a time limit kind exists, the paid hours (Monday to Saturday 8 to 19) as a summary of the Fondation
-  des Parkings' 2021 directive gives them, not yet read on a meter. See docs/multi-city/geneva.md.
+  hour (664 sides) left out (the time limit kind below could draw them with a `limit` in Geneva's city.json: the owner's call), the paid
+  hours (Monday to Saturday 8 to 19) as a summary of the Fondation des Parkings' 2021 directive gives them, not yet read on a meter. See
+  docs/multi-city/geneva.md.
+  The time limit kind (owner pick 2026-12-15, "Build it next") is the Blue Zone kind, shared: a side whose every rule is flagged 512 is
+  free up to a longest stay in its hours (segments.json `paid` { max, disc, zone } at rule[7]) and without a limit outside them, drawn in
+  the cerulean in every city, with no alerts (as a paid side). A city whose city.json has `limit: { name, about }` (Copenhagen's 3 hour
+  zones, "Time limit"; Brussels's blue zones, "Blue zone") says the stay while the limit holds: "Free for 3 hours" / "Until 2PM" (now
+  plus the limit, chained through windows that meet, so a shorter limit in the day ends sooner; the hours' next start when the stay
+  outlasts them, "Until Thu 8AM": city-page.mjs `limitStay`), the card "Parking disc · 3 hours max" with its hours and zone, the legend
+  and readable pages in `limit.name` and `limit.about` (city-hoods.mjs, city-pages.mjs), and the parking timer's first chip at the limit
+  ("Until 2 PM · 3 hr limit", `limitChip`, only when the limit ends inside the hours); outside them "Free until / Mon 8AM". The stay is
+  counted from now, never from the disc's rounded mark: never later than the sign allows. Geneva has no `limit`, so its page keeps
+  "Parking disc / Until 7PM" byte for byte. Builds: dutch-curbs.mjs `sideWeek(bays, { limited: true })` (a side most of whose open kerb
+  is time limited is kind 'limit'; one time limited at some hours and paid or restricted at others is left out), `limitRules` (flag 512,
+  cut where the stay changes) and `limitAt` (the stay most of the kerb has, the shorter on a tie). Danish words in lib/i18n-da.js, French
+  and Dutch as Brussels's phrases (brussels-words.mjs `blueZone`). Checks: time-limit.test.mjs (the generated pages in a VM, in each
+  language) and scripts/check-city.mjs (a time limited side in each of the city's languages).
   British English works through lib/i18n-gb.js (city.json `languages: ['en-GB']`; lib/cities.js `gb`): the page as it renders, and at
   build time the readable pages and the map page's head (gbHtml): "kerb" (never in "curb.guide"), "Pay by phone" for paid, "PCN",
   "bank holiday", dates day first, "8.30am"; a readable page's description is measured as it reads (city-hoods.mjs pickDesc).
@@ -495,7 +510,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   watch from COPY_DA and BAN_COPY_DA ("Islevhusvej (ulige side): parkering forbudt kl. 15–18. Flyt bilen inden da."), "Jeg har flyttet
   bilen" on the web button. A paid side that charges around the clock (Copenhagen's four zones; since 2026-12-15 also 716 of
   Amsterdam's paid sides and two of Austin's, in a city with other paid hours too) says "Paid parking / Any time" and "Daily, all
-  day" (city-page.mjs; paid-around-the-clock.test.mjs), not "Until 12AM" ("Tot 24:00"). A city in Denmark takes an address with the
+  day" (city-page.mjs; paid-around-the-clock.test.mjs), not "Until 12AM" ("Tot 24:00"). Its 3 hour zones (2,132 sides) are time limit
+  sides (the kind above: "Gratis i 3 timer / Til kl. 14", "P-skive · maks. 3 timer"). A city in Denmark takes an address with the
   number last ("Istedgade 20"). See docs/multi-city/copenhagen.md.
   Dutch the same way through lib/i18n-nl.js (city.json `languages: ['nl','en']`, Gent's `['nl-BE','en']`, + `words_nl`; Amsterdam,
   Den Haag and Gent, public since 2026-12-15): the 24 hour clock ("9:00–19:00", an end at midnight "24:00"), dates day first ("di 15
@@ -516,8 +532,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   The page shows the language kept in curbLang, else Dutch when the browser's first language is Dutch, English when it is English,
   French otherwise (`window.CURB_LANG`, set in the head); the ⓘ menu offers the other two (city-page.mjs `threeLangs`), a save
   carries 'fr' or 'nl' and its pushes come in it. Its readable pages are English. parking.brussels's spaces and rule table (CC BY
-  4.0) on OpenStreetMap streets (ODbL, segments.json marked), a paid side's rules cut where its price changes; its blue (disc)
-  zones left out. See docs/multi-city/brussels.md.
+  4.0) on OpenStreetMap streets (ODbL, segments.json marked), a paid side's rules cut where its price changes; its blue zones (3,717
+  sides) time limit sides (the kind above; the City of Brussels's 9 to 19, its regulation's, where the table says 9 to 21: brussels.mjs
+  `OWN_HOURS`), its 30 and 60 minute and shop & go spaces left out (no hours in the data). See docs/multi-city/brussels.md.
   Portuguese the same way through lib/i18n-pt.js (city.json `languages: ['pt-PT','en']` + `words_pt`; Lisbon, public since
   2026-12-15), in dialects: Portugal's (`'pt-PT'`, the base tables) and Brazil's (`'pt-BR'`, its words in the layer's `BR`, a start
   for São Paulo), city-page.mjs starting the layer with `{dialect, hood}` and configs.mjs writing the config's `dialect`. The third

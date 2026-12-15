@@ -18,9 +18,12 @@ scripts/cities/geneva.test.mjs lib/i18n-fr-ch.test.mjs`. Every number below is i
   while the disc is needed, "FREE UNTIL / MON 8AM" otherwise, its card "1 hour max · Mon to Sat, 8AM to 7PM", and the macaron zone the
   side lies in (SITG OTC_MACARON: 2,775 of the 2,953 sides, 45 zones): "Blue Zone, macaron zone I (Jonction): no time limit with that
   macaron". A cerulean apart from the paid curbs' blue, on the map and on the share card's sign
-  (owner pick 2026-12-15, "Launch with blue").
+  (owner pick 2026-12-15, "Launch with blue"). Since 15 December 2026 the kind is shared as the time limit kind (CLAUDE.md):
+  Copenhagen's 3 hour zones and Brussels's blue zones, whose city.json `limit` has their sides say the stay ("Free for 3 hours / Until
+  2PM"). Geneva's has no `limit`, so its page is byte for byte as launched.
 - **Left out**: 664 sides of free white zones whose disc limit (30 minutes to 15 hours) holds at any hour of any day (OSR art. 48a al. 2
-  b): the page has no view for a limit around the clock. Also reserved spaces (two wheels, bikes, coaches, police, car sharing, charging,
+  b): the page has no view for a limit around the clock. The time limit kind could draw them with a `limit` in Geneva's city.json, the
+  owner's call: its Blue Zone sides would then say the stay too. Also reserved spaces (two wheels, bikes, coaches, police, car sharing, charging,
   residents at night).
 - **In Switzerland's French**: France's words ("voiture", "stationnement payant"), written as the Canton writes them: "8h–19h",
   "11h30", no space before ":" or "?", "CHF 2.80 l’heure · 90 minutes maximum", "Zone bleue", "Disque de stationnement", "amende
@@ -198,7 +201,7 @@ d’ordre de CHF 40. …". A yellow space: "STATIONNEMENT INTERDIT / EN PERMANEN
 side: "STATIONNEMENT GRATUIT / TOUTE LA JOURNÉE" and its own line (city.json freeAfterpass).
 
 What the page shows of the Blue Zone, honestly: the disc's hours, its one hour and the macaron zone; the hour runs out on the driver's own
-disc, so no side counts it down, and the lunch rule (until 14:30) and the night rule are in the line under the card, not in the headline.
+disc, so no side counts it down (Copenhagen's and Brussels's pages, with city.json `limit`, count it from now), and the lunch rule (until 14:30) and the night rule are in the line under the card, not in the headline.
 None of these sides has alerts (as Basel's and Austin's paid sides); the parking timer is there for the disc or the ticket, its push in
 France's French (configs.mjs dialect 'fr-FR'). Screenshots: ~/Documents/curb-next-cities/shots/geneva-bluezone-fr.png, geneva-bluezone-en.png,
 geneva-paid-fr.png, geneva-paid-en.png.
@@ -230,7 +233,8 @@ geneva-paid-fr.png, geneva-paid-en.png.
   api/_live-cities.js), app events from Switzerland (api/client-error.js), the About page, the README and llms.txt.
 - The readable pages (/geneva/about, /geneva/n) are English, as France's; /geneva/about names the Blue Zone (city-pages.mjs counts its
   sides).
-- Still open: the free white zones with a disc limit around the clock (664 sides, left out until a time limit kind exists), the paid
+- Still open: the free white zones with a disc limit around the clock (664 sides; the time limit kind exists since 15 December 2026,
+  so they wait on the owner's call above), the paid
   hours read on a meter (Questions for the Canton, 1), and a native reader's pass over the Swiss French.
 
 ## Build

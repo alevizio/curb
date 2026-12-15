@@ -11,15 +11,24 @@ No people's names.
   en voirie" (94 rows: zone, days, hours, longest stay, prices, flat fee), both CC BY 4.0, credit parking.brussels. Each space names its
   street side (si_id): 99.8% of them are the 30,756 street sides of the agency's 2023 demand survey, lines along their own side of the
   street with the street in French and Dutch and its house numbers.
-- **14,997 sides on 10,369 blocks**: paid 12,479 (green zone 9,247, grey 2,985, red 185, orange 62), no parking at any time 587 (reserved
-  spaces), residents only at any time 15, free 1,916. The paid card says the zone's price an hour, a span from the first hour's to the
+- **18,711 sides on 13,088 blocks**: paid 12,479 (green zone 9,247, grey 2,985, red 185, orange 62), blue zone 3,717 (below), no parking
+  at any time 587 (reserved spaces), residents only at any time 15, free 1,913. The paid card says the zone's price an hour, a span from the first hour's to the
   dearest ("€1.80 to €3.70 an hour" in a green zone, "€3.60 to €5.60 an hour · 4½ hours max" in a grey one), the side's hours and the zone.
 - **Placed on OpenStreetMap's streets** (ODbL, as Madrid and Barcelona): 96.8% of the spaces sit on a block of their own street, 98.8% on
   the side their street side's line lies on (below).
-- **Left out, never drawn as free**: blue zones (a parking disc: 3,744 sides, Gent's open question), event days around the stadiums,
-  sides whose spaces cover under 40% of their kerb (3,754), and 198 sides of spaces the data doesn't explain ("Zone E1", "Autre", a
-  zone paid around the clock).
-- **Street View**: 15 sides looked at; 12 agree, 3 can't be told, none disagrees (the zone's colour couldn't be read on any).
+- **Blue zones** (since 15 December 2026, owner pick "Build it next"): free for 2 hours with the parking disc in the zone's hours, no
+  limit outside them, none with a residents' card. 3,717 sides, drawn in Geneva's Blue Zone cerulean: the time limit kind (CLAUDE.md,
+  city.json `limit`). Most are Monday to Saturday 9 to 18 (2,034 sides); the two Woluwes' Monday to Friday 9 to 18 (967); Evere's 9 to
+  21, Jette's 9 to 20, the City of Brussels's 9 to 19 as its regulation says, where the rule table says 9 to 21 (153); 19 of Auderghem's
+  15:30 to 19:30 on weekdays and 8:30 to 19:30 at weekends, holidays too. In its hours a side says the stay from now, "Gratuit pendant 2 heures /
+  Jusqu'à 13 h 10" ("2 uur gratis / Tot 13:10", "Free for 2 hours / Until 1:10PM"), or the hours' next start when the stay outlasts
+  them ("Jusqu'à jeu. 9 h"); its card "Disque de stationnement · 2 h maximum", the hours and "Zone bleue (sans limite avec une carte de
+  riverain)"; the parking timer's first chip is the limit. Outside them, "Gratuit jusqu'à / lun. 9 h".
+- **Left out, never drawn as free**: the 30 and 60 minute and shop & go spaces (time limits whose hours the data doesn't give), event
+  days around the stadiums, sides whose spaces cover under 40% of their kerb (3,754), and 225 sides of spaces the data doesn't explain
+  ("Zone E1", "Autre", a zone paid around the clock, the short stay spaces).
+- **Street View**: 15 sides looked at; 12 agree, 3 can't be told, none disagrees (the zone's colour couldn't be read on any). Six blue
+  zone sides, read for the time limit kind: 5 agree, 1 can't be told, none disagrees (below).
 
 ## How parking works
 
@@ -62,8 +71,12 @@ year-end afternoons; read 15 December 2026.
   the side its own street side's line lies on along the block: 98.8% of the spaces lie on that side themselves. Where a block has house
   numbers on both sides, 3,437 of 3,521 (97.6%) have one side odd and the other even (36 have the same parity on both): the odd side, `o`.
 - **A side's rule**: the rule of most of its spaces' kerb, quarter hour by quarter hour, for a car without a residents' card
-  (scripts/cities/dutch-curbs.mjs sideWeek, Gent's): paid (flag 128; 129 where its zone is paid every day), no parking at any time (a side of
-  reserved spaces: 1 | 32), residents only at any time (1 | 32 | 256), free. Paid hours are cut where the price changes.
+  (scripts/cities/dutch-curbs.mjs sideWeek, Gent's, with `limited`): paid (flag 128; 129 where its zone is paid every day), blue zone (flag
+  512 in its hours and free outside them; 513 where its zone holds on Sundays, so on holidays too; each rule naming its entry in
+  segments.json `paid`, { max: 120, disc: true, zone }: dutch-curbs.mjs `limitRules`), no parking at any time (a side of reserved spaces:
+  1 | 32), residents only at any time (1 | 32 | 256), free. Paid hours are cut where the price changes. A side time limited at some hours
+  and paid or restricted at others is left out; a space with a time limit and no hours (30 and 60 minutes, shop & go) is unknown, and so
+  is a side most of whose kerb is one.
 - **Names**: the block's street as the Region writes it, French above Dutch ("Rue de la Loi / Wetstraat"), else OpenStreetMap's; the
   commune (the welcome card's 19 "communes") from the spaces.
 
@@ -89,6 +102,24 @@ colour wasn't read; what was: that the side has parking where the map draws a pa
 | B15 | Rue Verwée, Schaerbeek, odd side | [Jul 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=50.866885,4.374040&heading=228&pitch=-3&fov=110): parking.brussels's office sign, one car by the building | No parking at any time | Can't tell |
 
 None of the 12 sides read disagrees, under the one in six that would stop the build.
+
+### Blue zones (15 December 2026)
+
+Read for the time limit kind, in Claude in Chrome (Google's imagery shows nothing headless); the crops are in the shots folder's
+`timelimit-sv/`. A blue zone is signed where it begins ("ZONE", a P and the disc), not on every block, so a side inside it reads by its
+parked cars and the absence of a meter.
+
+| | Side | Street View | The map | |
+|---|---|---|---|---|
+| Z1 | Avenue de l'Escrime (Avenue Orban to Rue Henrotte), Woluwe-Saint-Pierre, odd side (266518748-250057127) | May 2024: a "ZONE" sign, P with the disc | Blue zone, Mon to Sat 9 to 18, 2 hours | Agrees |
+| Z2 | Avenue Louis Gribaumont (Avenue des Ombrages to Rue de la Cambre), Woluwe-Saint-Lambert, odd side (9675099-141833098) | May 2024: cars, no meter; at the end where the map's paid block begins, an end of zone sign and a "ZONE" P sign | Blue zone, Mon to Fri 9 to 18, 2 hours | Agrees |
+| Z3 | Avenue Emile Van Ermengem, Jette, odd side (2333430775-9661093645) | Apr 2025: a "ZONE" sign, P with the disc, its hours unreadable | Blue zone, Mon to Sat 9 to 20, 2 hours | Can't tell the hours |
+| Z4 | Avenue Isidore Geyskens (Chaussée de Wavre to Rue Valduc), Auderghem, even side (141787798-141793030) | Jun 2024: cars along the kerb, no meter | Blue zone, Mon to Sat 9 to 18, 2 hours | Agrees |
+| Z5 | Avenue Winston Churchill (Rue Dodonée to Rue Gabrielle), Uccle, even side (145369-145370) | Apr 2024: cars along the kerb, no meter | Blue zone, Mon to Sat 9 to 18, 2 hours | Agrees |
+| Z6 | Avenue Léopold Wiener (Rue Théophile Vander Elst to Rue du Loutrier), Watermael-Boitsfort, odd side (142079437-1609440211) | Jun 2024: a car, no meter | Blue zone, Mon to Sat 9 to 18, 2 hours | Agrees |
+
+None disagrees (the stop was more than 1 in 6). Screenshots of Avenue de l'Escrime's sheet at 11 AM on a Wednesday, in French and English:
+the shots folder's `timelimit-brussels-escrime-blue-zone-fr-wed-11am.png` and `-en-`.
 
 ## The page's languages
 
@@ -128,8 +159,9 @@ A paid side in French, Tuesday 15 December at 11 AM, and the same side in Dutch:
 ## Open questions
 
 For the owner:
-1. **Blue zones** (3,744 sides, 21% of the spaces) and the 30 and 60 minute and shop & go zones: a time limit kind would draw them (Gent's
-   question too).
+1. **The 30 and 60 minute and shop & go spaces**: time limits whose hours the data doesn't give, left out (unknown). The blue zones
+   are drawn since 15 December 2026, their stay counted from now: the disc set to the next half hour mark allows a little more (up
+   to half an hour), never less.
 2. **24 and 31 December**: the agency's 13 communes made parking free from 1 PM in 2025 (BX1); not announced for 2026, so not drawn.
 3. The Dutch pages of Amsterdam, Den Haag and Gent save no `lang` (`<html lang>` is "nl" or "nl-BE", and the save keeps only 'fr' and 'es'),
    so their pushes are English. Brussels's page saves its Dutch; the same edit would fix theirs (it changes their pages).
@@ -138,7 +170,7 @@ For the Region (data@parking.brussels; not written to):
 1. Which holidays stop each commune's zones (the City of Brussels's regulation says so; the other communes' pages don't)?
 2. Is Rue d'Aerschot's green zone (PB15A32, Monday to Sunday 00:00 to 23:59) paid around the clock?
 3. The hours of delivery zones and of the spaces typed "Zone E1" and "Autre".
-4. The City of Brussels's blue zone: the data says 9 to 21, its regulation 9 to 19.
+4. The City of Brussels's blue zone: the data says 9 to 21, its regulation 9 to 19 (CURB draws 9 to 19: brussels.mjs `OWN_HOURS`).
 5. Is demand_by_street_side_2023 the reference for si_id (99.8% of the spaces' street sides are in it)?
 
 ## Build
@@ -146,4 +178,5 @@ For the Region (data@parking.brussels; not written to):
 `node scripts/cities/brussels.mjs [--refresh]` (inputs cached in `private/cache/brussels/`: the three WFS layers as CSV and the Overpass
 answer), then `node scripts/cities/configs.mjs`, the basemap (`basemap/cities/brussels.pmtiles`, cut with `pmtiles extract` from Protomaps
 build 20261214, box 4.245, 50.762, 4.485, 50.918, z0 to 13), `node scripts/cities/city-page.mjs brussels` and `node scripts/check-city.mjs
-brussels <site>`. Tests: `scripts/cities/brussels.test.mjs`. Words: `scripts/cities/brussels-words.mjs`.
+brussels <site>`. Tests: `scripts/cities/brussels.test.mjs`, `time-limit.test.mjs` (the blue zones in French, Dutch and English). Words:
+`scripts/cities/brussels-words.mjs`.
