@@ -6,6 +6,7 @@
 // a French page said "RESTRICTED / SWEEPING NOW" on a side being swept, and most layers left more of the window in English.
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import vm from 'node:vm';
 import { renderOne } from './lib/notify-core.js';
 import { cityPage, El, Text, parse, words } from './lib/fixtures/city-page-vm.mjs';
 
@@ -111,6 +112,33 @@ describe('a side inside its window, on every page in another language: no Englis
         }
       }
       expect(found).toEqual([]);
+    }, 30000);
+  }
+});
+
+// The car pill while the car's side is inside its no parking hours (rule flag 32), on every page whose city has them, English
+// pages included (Austin, Chicago, Toronto): the rule ("No parking now", "Permit holders only now"), never "Sweeping now", as the
+// verdict and the hover card say it (scripts/cities/city-page.mjs). The page's own drawCar puts the car on the city's first such
+// side, 7 minutes into its window.
+const CITIES = (() => { const g = {}; vm.createContext(g); vm.runInContext(read('./lib/city-configs.js'), g); return Object.keys(g.CITY_CONFIGS); })();
+const BAN_PAGES = CITIES.filter((id) => existsSync(new URL(`./${id}.html`, import.meta.url))
+  && JSON.parse(read(`./data/${id}/segments.json`)).b.some((b) => b.d.some(([, , rules]) => rules.some((r) => (r[5] & 32) && r[0] >= 0 && !(r[1] === 0 && r[2] === 24)))));
+
+describe('the car pill says a no parking rule, on every page that has one', () => {
+  it('finds the pages', () => expect(BAN_PAGES).toEqual(expect.arrayContaining(['austin', 'chicago', 'toronto', 'paris', 'camden'])));
+  for (const id of BAN_PAGES) {
+    it(id, async () => {
+      const P = cityPage(id, 'en');
+      P.g.__all = await P.run('PLACE.load()');
+      const at = P.run(`(() => { for (const b of __all) for (const r of PLACE.rowsOf(b)) { if (r.kind || !r.weekday || !isBanRow(r)) continue;
+        const x = nextSweep(r); if (x) return { c: String(b.c), k: sideKeyOf(r), start: +x.start, permit: (r.flags & 256) !== 0 }; } return null; })()`);
+      P.clock.now = at.start + 7 * 60e3;
+      Object.assign(P.g, { __c: at.c, __k: at.k });
+      await P.run(`(async () => { CAR.link = { cnn: __c, side: __k, style: 'd' }; CAR.on = ''; await drawCar(); })()`);
+      const rule = at.permit ? 'Permit holders only' : 'No parking';
+      expect(P.els.carPill.hidden).toBe(false);
+      expect(words(parse(P.els.carPill.innerHTML, new El('div', {}, null)))).toBe(`The car ${rule} now now`);
+      expect(P.els.carPill.attrs['aria-label']).toBe(`The car: ${rule.toLowerCase()} now. Open its side`);
     }, 30000);
   }
 });

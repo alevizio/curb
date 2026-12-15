@@ -3596,12 +3596,12 @@ function updateCarPill(){
   const pill=document.getElementById('carPill'), btn=document.getElementById('carBtn');
   const on=!!(CAR.marker&&CAR.at), now=new Date();
   btn.hidden=!on;
-  let ns=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start))ns=n;});
+  let ns=null,nr=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start)){ns=n;nr=r;}});
   if(!on||!ns){pill.hidden=true;return;}
   const sw=now>=ns.start&&now<ns.end, rp=relPhrase(ns), own=!CAR.link, by=sweepWords(ns,now).head, so=seasonFor(CARINFO.rows,ns);
-  const h=hillFor(CARINFO.cnn,CARINFO.lr);
-  pill.setAttribute('aria-label',(own?'Your car':'The car')+': '+(sw?'sweeping now':so?so.kicker.toLowerCase()+' '+so.month+', '+so.next:'move by '+by+', '+rp.rel)+(h?'. '+h.strip.replace(/\u00a0/g,' '):'')+'. Open its side');
-  pill.innerHTML=`<span class="cp-main">${carTop(0,carStyle())}<span class="cp-k">${own?'Your car':'The car'}</span><span class="cp-t${so?' sn':''}">${sw?'Sweeping now':so?so.kicker+' '+so.month:'Move by '+by}</span><span class="cp-c ${rp.cls}">${sw?'now':so?so.next:rp.rel.replace(/^in /,'')}</span></span>`
+  const h=hillFor(CARINFO.cnn,CARINFO.lr), nowW=isBanRow(nr)?'No parking now':'Sweeping now';
+  pill.setAttribute('aria-label',(own?'Your car':'The car')+': '+(sw?nowW.toLowerCase():so?so.kicker.toLowerCase()+' '+so.month+', '+so.next:'move by '+by+', '+rp.rel)+(h?'. '+h.strip.replace(/\u00a0/g,' '):'')+'. Open its side');
+  pill.innerHTML=`<span class="cp-main">${carTop(0,carStyle())}<span class="cp-k">${own?'Your car':'The car'}</span><span class="cp-t${so?' sn':''}">${sw?nowW:so?so.kicker+' '+so.month:'Move by '+by}</span><span class="cp-c ${rp.cls}">${sw?'now':so?so.next:rp.rel.replace(/^in /,'')}</span></span>`
     +(h?`<span class="cp-hill">${hillPic(h)}<span>${h.strip}</span></span>`:'');
   pill.hidden=false;
 }

@@ -671,11 +671,11 @@ if(CAN_HOVER){
   // <html lang>): the verdict headline gets room above an accented capital ("JUSQU’À", "MÅN", "ATÉ ÀS"), whose mark rose into the
   // kicker over it at Anton's line height. English pages carry no such rule, so they stay as they were (owner, 2026-12-15).
   if (french || spanish || swedish || dutch || italian || portuguese || danish) edits.push(['room above accented capitals', '</head>', '<style>html:not([lang^="en"]) .verdict .head{padding-top:.2em}</style>\n</head>']);
-  // A page with a language layer (British English too) whose city has no parking hours (rule flag 32): while they are on, the car
-  // pill and its label say the rule the car is under, "No parking now" ("Permit holders only now" for permit holders' hours), as
-  // the hover card and the other side's row do, so the layer words it as the sign does; "Sweeping now" is left to a sweep. English
-  // pages keep their pill as it was.
-  if ((french || spanish || swedish || dutch || italian || portuguese || danish || british) && bans) edits.push(
+  // A page whose city has no parking hours (rule flag 32: Chicago's winter nights, Toronto's North York nights, Austin's, Paris's
+  // delivery bays, Camden's permit holders' hours): while they are on, the car pill and its label say the rule the car is under,
+  // "No parking now" ("Permit holders only now" for permit holders' hours), as the verdict, the hover card and the other side's row
+  // do, and a page's layer words it as the sign does; "Sweeping now" is left to a sweep. Pages with no such rule keep their pill.
+  if (bans) edits.push(
     ['car pill: the rule it is under', '  let ns=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start))ns=n;});',
       '  let ns=null,nr=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start)){ns=n;nr=r;}});'],
     ['car pill: its words while the rule is on', '  const h=hillFor(CARINFO.cnn,CARINFO.lr);',
