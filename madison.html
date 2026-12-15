@@ -1042,7 +1042,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>49 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>52 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1147,7 +1147,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">49 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">52 cities</b>.</p>
   <p>You're on Madison's map. Posted street sweeping (Clean Streets Clean Lakes), one weekday morning or midday a week per side; and from November 15 to March 15, 1 to 7 AM, park on the odd-numbered side on odd dates and the even side on even dates, outside the Snow Emergency Zone. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1218,7 +1218,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="madison";</script>
-<script src="/lib/city-configs.js?v=fd65dac2"></script>
+<script src="/lib/city-configs.js?v=3cc10608"></script>
 <script src="/lib/city.js?v=c7d3a345"></script>
 <script src="/lib/winter-ui.js?v=9a5388e1"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
@@ -3828,6 +3828,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"winnipeg","name":"Winnipeg","region":"Manitoba","path":"/winnipeg","center":[49.8899,-97.1453],"bounds":[[49.7135,-97.3388],[49.9894,-96.959]]},
 {"id":"montreal","name":"Montréal","region":"Quebec","path":"/montreal","center":[45.5249,-73.5901],"bounds":[[45.4314,-73.7537],[45.7018,-73.4791]]},
 {"id":"toronto","name":"Toronto","region":"Ontario","path":"/toronto","center":[43.6588,-79.3925],"bounds":[[43.5865,-79.6393],[43.8555,-79.1219]]},
+{"id":"amsterdam","name":"Amsterdam","region":"Netherlands","path":"/amsterdam","center":[52.3667,4.886],"bounds":[[52.2872,4.7626],[52.4265,5.0586]]},
 {"id":"denver","name":"Denver","region":"Colorado","path":"/denver","center":[39.745,-104.95],"bounds":[[39.6144,-105.1099],[39.9141,-104.5997]]},
 {"id":"oakland","name":"Oakland","region":"California","path":"/oakland","center":[37.8135,-122.2555],"bounds":[[37.72554,-122.303556],[37.853888,-122.138676]]},
 {"id":"la-county","name":"Unincorporated LA County","region":"California","path":"/la-county","center":[34.0352,-118.1598],"bounds":[[33.84663,-118.25645],[34.21669,-117.83765]]},
@@ -3836,6 +3837,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"riverside","name":"Riverside","region":"California","path":"/riverside","center":[33.961,-117.3915],"bounds":[[33.8676,-117.5284],[34.0237,-117.2738]]},
 {"id":"stockholm","name":"Stockholm","region":"Sweden","path":"/stockholm","center":[59.3165,18.0715],"bounds":[[59.2291,17.7939],[59.422,18.1955]]},
 {"id":"boston","name":"Boston","region":"Massachusetts","path":"/boston","center":[42.355,-71.0656],"bounds":[[42.24,-71.18],[42.4,-70.99]]},
+{"id":"den-haag","name":"Den Haag","region":"Netherlands","path":"/den-haag","center":[52.0786,4.3007],"bounds":[[52.0138,4.2096],[52.1192,4.4235]]},
 {"id":"trois-rivieres","name":"Trois-Rivières","region":"Quebec","path":"/trois-rivieres","center":[46.3445,-72.544],"bounds":[[46.279,-72.7717],[46.4614,-72.4255]]},
 {"id":"saint-paul","name":"Saint Paul","region":"Minnesota","path":"/saint-paul","center":[44.9395,-93.146],"bounds":[[44.8858,-93.2128],[44.997,-92.9994]]},
 {"id":"sherbrooke","name":"Sherbrooke","region":"Quebec","path":"/sherbrooke","center":[45.401,-71.8924],"bounds":[[45.3002,-72.1087],[45.5241,-71.8121]]},
@@ -3843,6 +3845,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"barcelona","name":"Barcelona","region":"Spain","path":"/barcelona","center":[41.3917,2.1649],"bounds":[[41.349481,2.103435],[41.452997,2.220925]]},
 {"id":"santa-ana","name":"Santa Ana","region":"California","path":"/santa-ana","center":[33.7395,-117.8605],"bounds":[[33.6922,-117.946],[33.7806,-117.829]]},
 {"id":"pittsburgh","name":"Pittsburgh","region":"Pennsylvania","path":"/pittsburgh","center":[40.462,-79.948],"bounds":[[40.3717,-80.0794],[40.4983,-79.8741]]},
+{"id":"gent","name":"Gent","region":"Belgium","path":"/gent","center":[51.0543,3.7232],"bounds":[[50.9939,3.6393],[51.1599,3.8184]]},
 {"id":"san-diego","name":"San Diego","region":"California","path":"/san-diego","center":[32.7172,-117.16],"bounds":[[32.5438,-117.2815],[33.0529,-116.9278]]},
 {"id":"duluth","name":"Duluth","region":"Minnesota","path":"/duluth","center":[46.8051,-92.0866],"bounds":[[46.6541,-92.2779],[46.8805,-91.9257]]},
 {"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.8261,-78.912],[42.9644,-78.799]]},

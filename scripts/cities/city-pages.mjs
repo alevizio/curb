@@ -159,7 +159,7 @@ function dutchLayer(id) {
   let c; try { c = JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8')); } catch { return ''; }
   const w = c.words || {}, n = c.words_nl, cut = (x) => String(x || '').replace(/\.$/, '');
   if (!n) return '';
-  const pairs = [[w.rule, n.rule], [w.alerts, n.alerts], [w.dataNotes, n.dataNotes], [w.holidays, n.holidays], [c.fineNote && cut(c.fineNote) + '.', n.fineNote && cut(n.fineNote) + '.'],
+  const pairs = [[w.rule, n.rule], [w.afterpass, n.afterpass], [w.alerts, n.alerts], [w.dataNotes, n.dataNotes], [w.holidays, n.holidays], [c.fineNote && cut(c.fineNote) + '.', n.fineNote && cut(n.fineNote) + '.'],
     [c.agency, n.agency], ...(w.faq || []).flatMap(([q, a], i) => [[q, ((n.faq || [])[i] || [])[0]], [a, ((n.faq || [])[i] || [])[1]]]),
     ...(c.sources || []).map((x, i) => [x.name, ((n.sources || [])[i])])].filter(([en, t]) => en && t);
   return `\n<script src="/lib/i18n-nl.js?v=${ver('lib/i18n-nl.js')}"></script>\n<script>window.CURB_NL&&CURB_NL.startI18n(${JSON.stringify(pairs).replace(/</g, '\\u003c')},${JSON.stringify({ ...((c.languages || []).includes('nl-BE') ? { be: true } : {}), ...(n.hood ? { hood: n.hood } : {}) })});</script>`;

@@ -153,6 +153,7 @@ describe('a rule in plain words', () => {
     const week = (from, to, flags) => [0, 1, 2, 3, 4, 5, 6].map((d) => [d, from, to, 31, 0, flags]);
     expect(kindWords('free', [], ctx)).toBe('Free all day');
     expect(kindWords('never', week(0, 24, 33), ctx)).toBe('No parking, any time');
+    expect(kindWords('never', week(0, 24, 289), ctx)).toBe('Permit holders only, any time');   // Gent's residents' streets, as the map says
     expect(kindWords('paid', [[1, 8, 18, 31, 0, 128], [2, 8, 18, 31, 0, 128], [6, 11, 24, 31, 0, 128]], ctx)).toBe('Paid Mon and Tue 8 AM to 6 PM; Sat 11 AM to 12 AM');
     expect(kindWords('paid', week(8, 24, 128), ctx)).toBe('Paid every day 8 AM to 12 AM');
     expect(kindWords(undefined, [[1, 17, 8, 31, 0, 33]], ctx)).toBe('No parking Mon 5 PM to 8 AM');   // no parking hours read as any rule

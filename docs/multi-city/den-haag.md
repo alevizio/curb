@@ -1,7 +1,7 @@
 # Den Haag (The Hague)
 
 Built 15 December 2026 (`scripts/cities/den-haag.mjs` → `data/den-haag/`), the same way as [amsterdam.md](amsterdam.md) (the shared
-`scripts/cities/dutch-curbs.mjs`), in Dutch (`lib/i18n-nl.js`). A **local preview**: not in `scripts/cities/public.mjs`. Every number
+`scripts/cities/dutch-curbs.mjs`), in Dutch (`lib/i18n-nl.js`). **Public since 15 December 2026** (`scripts/cities/public.mjs`). Every number
 below is in `data/den-haag/report.json`. No people's names.
 
 ## Short version

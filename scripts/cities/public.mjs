@@ -51,6 +51,11 @@ export const PUBLIC = [
   // Sweden's first, in Swedish (its page, about pages and alerts; English a tap away); the City's service days (Servicedagar,
   // free to reuse with no licence, credited) on OpenStreetMap streets (ODbL, segments.json marked)
   'stockholm',
+  // owner, 2026-12-14: translate before launch (its turn after Stockholm, 2026-12-15): Amsterdam, Den Haag and Gent, the first in
+  // the Netherlands and Belgium, in Dutch (Gent in Belgium's words; English a tap away) with the shared paid card's prices; each
+  // City's parking bays (Amsterdam and Den Haag CC0, with RDW's paid areas, CC0; Gent under the Modellicentie Gratis Hergebruik,
+  // credit Stad Gent) on the countries' own road files (NWB, CC0; Gent's road segments), Gent's temporary bans read live
+  'amsterdam', 'den-haag', 'gent',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

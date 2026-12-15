@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Amsterdam Parking Rules Map (preview) | CURB</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Amsterdam parking rules, block by block: the paid, permit and loading bays of every street, from Amsterdam's open data. A CURB preview.">
+<title>Amsterdam Parking Rules Map | CURB</title>
+<meta name="description" content="Amsterdam parking rules, block by block: the paid, permit and loading bays of every street. Free, with alerts, from Amsterdam's open data.">
 <link rel="canonical" href="https://curb.guide/amsterdam">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Amsterdam","url":"https://curb.guide/amsterdam","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isAccessibleForFree":true,"description":"Amsterdam parking rules, block by block: the paid, permit and loading bays of every street. Free, with alerts, from Amsterdam's open data.","image":"https://curb.guide/og-amsterdam.png?v=1","areaServed":{"@type":"City","name":"Amsterdam, Netherlands"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+</script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -1000,7 +1002,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<h1 class="srh">Amsterdam parking rules map: the paid, permit and loading bays of every street by block (a CURB preview)</h1>
+<h1 class="srh">Amsterdam parking rules map: the paid, permit and loading bays of every street on every block, with alerts</h1>
 <main id="map" aria-label="Amsterdam parking map"></main>
 
 <div class="top">
@@ -1044,7 +1046,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>49 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>52 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1055,6 +1057,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-tx"><b>Support CURB</b><small>Keep it free &amp; ad-free</small></span>
         </a>
         <div class="im-sec" role="presentation">Amsterdam</div>
+        <a class="im-item" href="/amsterdam/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How parking works in Amsterdam</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Parking rules by Amsterdam neighborhood</small></span>
@@ -1144,17 +1150,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">49 cities</b>.</p>
-  <p>You're on Amsterdam's map, <b>a preview</b>. Almost every Amsterdam street is paid parking, around the clock in the centre and usually from 9 AM elsewhere; loading, permit holders' and other signed bays have their own hours on their signs. Tap where you parked for the rules.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">52 cities</b>.</p>
+  <p>You're on Amsterdam's map. Almost every Amsterdam street is paid parking, around the clock in the centre and usually from 9 AM elsewhere; loading, permit holders' and other signed bays have their own hours on their signs. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
-  <a class="wabout" href="/about">How it works →</a>
+  <a class="wabout" href="/amsterdam/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Amsterdam neighborhoods</summary><ul><li><a href="/amsterdam?bbox=4.8780,52.3593,4.9302,52.3872" data-bbox="4.8780,52.3593,4.9302,52.3872">Centrum</a></li><li><a href="/amsterdam?bbox=4.7756,52.3430,4.8408,52.3905" data-bbox="4.7756,52.3430,4.8408,52.3905">Nieuw-West</a></li><li><a href="/amsterdam?bbox=4.8781,52.3815,4.9717,52.4223" data-bbox="4.8781,52.3815,4.9717,52.4223">Noord</a></li><li><a href="/amsterdam?bbox=4.9106,52.3374,5.0089,52.3767" data-bbox="4.9106,52.3374,5.0089,52.3767">Oost</a></li><li><a href="/amsterdam?bbox=5.0149,52.2971,5.0524,52.3213" data-bbox="5.0149,52.2971,5.0524,52.3213">Weesp</a></li><li><a href="/amsterdam?bbox=4.8407,52.3590,4.8822,52.3927" data-bbox="4.8407,52.3590,4.8822,52.3927">West</a></li><li><a href="/amsterdam?bbox=4.8068,52.3921,4.8786,52.4174" data-bbox="4.8068,52.3921,4.8786,52.4174">Westpoort</a></li><li><a href="/amsterdam?bbox=4.8461,52.3237,4.9085,52.3578" data-bbox="4.8461,52.3237,4.9085,52.3578">Zuid</a></li><li><a href="/amsterdam?bbox=4.9409,52.2904,4.9949,52.3264" data-bbox="4.9409,52.2904,4.9949,52.3264">Zuidoost</a></li></ul></details>
+  <details class="whoods"><summary>Amsterdam neighborhoods</summary><ul><li><a href="/amsterdam?bbox=4.8780,52.3593,4.9302,52.3872" data-bbox="4.8780,52.3593,4.9302,52.3872">Centrum</a></li><li><a href="/amsterdam?bbox=4.7755,52.3430,4.8408,52.3905" data-bbox="4.7755,52.3430,4.8408,52.3905">Nieuw-West</a></li><li><a href="/amsterdam?bbox=4.8781,52.3815,4.9716,52.4223" data-bbox="4.8781,52.3815,4.9716,52.4223">Noord</a></li><li><a href="/amsterdam?bbox=4.9106,52.3374,5.0089,52.3767" data-bbox="4.9106,52.3374,5.0089,52.3767">Oost</a></li><li><a href="/amsterdam?bbox=5.0149,52.2971,5.0524,52.3213" data-bbox="5.0149,52.2971,5.0524,52.3213">Weesp</a></li><li><a href="/amsterdam?bbox=4.8407,52.3590,4.8822,52.3927" data-bbox="4.8407,52.3590,4.8822,52.3927">West</a></li><li><a href="/amsterdam?bbox=4.8068,52.3921,4.8786,52.4174" data-bbox="4.8068,52.3921,4.8786,52.4174">Westpoort</a></li><li><a href="/amsterdam?bbox=4.8461,52.3237,4.9085,52.3578" data-bbox="4.8461,52.3237,4.9085,52.3578">Zuid</a></li><li><a href="/amsterdam?bbox=4.9409,52.2904,4.9948,52.3265" data-bbox="4.9409,52.2904,4.9948,52.3265">Zuidoost</a></li></ul></details><a class="whoodlink" href="/amsterdam/n">Amsterdam, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://data.amsterdam.nl/datasets/9fTTpWWRaYqQaQ/parkeervakken/" target="_blank" rel="noopener">Parking data: Gemeente Amsterdam and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0)</a>. The posted sign always wins.</p>
 </div>
 
@@ -1215,10 +1221,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="amsterdam";</script>
-<script src="/lib/city-configs.js?v=4893bfdc"></script>
+<script src="/lib/city-configs.js?v=3cc10608"></script>
 <script src="/lib/city.js?v=c7d3a345"></script>
-<script src="/lib/i18n-nl.js?v=2840c3d8"></script>
-<script>window.CURB_NL&&CURB_NL.startI18n([["Almost every Amsterdam street is paid parking, around the clock in the centre and usually from 9 AM elsewhere; loading, permit holders' and other signed bays have their own hours on their signs.","Bijna elke straat in Amsterdam is betaald parkeren, in het centrum de klok rond en elders meestal vanaf 9.00 uur; laad- en losplaatsen, plekken voor vergunninghouders en andere vakken met een bord hebben eigen tijden op hun bord."],[" Tap where you parked for the rules."," Tik waar je geparkeerd staat voor de regels."],["You're on Amsterdam's map.","Je bent op de kaart van Amsterdam."],["Loading, permit holders' and other signed bays: a car without the right to park there gets a €130 fine plus €9 costs, and can be towed.","Laden en lossen, vergunninghouders en andere vakken met een bord: een auto zonder recht om daar te staan krijgt een boete van € 130 plus € 9 kosten en kan worden weggesleept."],["The bays come from Amsterdam's parking bay data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. Paid hours come from the national parking register (RDW). A street the map leaves blank is missing from the data, not free.","De vakken komen uit de parkeervakkendata van Amsterdam; elk vak staat op de kant van de straat waar het ligt, en een kant toont de regel van de meeste vakken, uur na uur. De betaaltijden komen uit het Nationaal Parkeerregister (RDW). Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis."],["Alerts and calendar reminders run on Amsterdam time. They come before a side's permit or loading hours start. Paid and free sides have none.","Meldingen en agenda-herinneringen volgen de Amsterdamse tijd. Ze komen voordat de vergunning- of laad- en lostijden van een kant beginnen. Betaalde en gratis kanten krijgen er geen."],["Pay with a parking app or at the parking meter, with your licence plate","Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken"],["Not paying: a parking ticket (naheffingsaanslag) of €79.10 plus at least an hour's parking tax.","Niet betaald: een naheffingsaanslag (parkeerbon) van € 79,10 plus minstens een uur parkeerbelasting."],["Parking data: Gemeente Amsterdam and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0).","Parkeerdata: Gemeente Amsterdam en RDW (CC0). Straten: NWB, Rijkswaterstaat (CC0)."],["Parking data: Gemeente Amsterdam and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0)","Parkeerdata: Gemeente Amsterdam en RDW (CC0). Straten: NWB, Rijkswaterstaat (CC0)"]],{});</script>
+<script src="/lib/i18n-nl.js?v=8b9550ea"></script>
+<script>window.CURB_NL&&CURB_NL.startI18n([["Almost every Amsterdam street is paid parking, around the clock in the centre and usually from 9 AM elsewhere; loading, permit holders' and other signed bays have their own hours on their signs.","Bijna elke straat in Amsterdam is betaald parkeren, in het centrum de klok rond en elders meestal vanaf 9.00 uur; laad- en losplaatsen, plekken voor vergunninghouders en andere vakken met een bord hebben eigen tijden op hun bord."],[" Tap where you parked for the rules."," Tik waar je geparkeerd staat voor de regels."],["You're on Amsterdam's map.","Je bent op de kaart van Amsterdam."],[" Built on the City's open data."," Gemaakt met de open data van de gemeente."],["Loading, permit holders' and other signed bays: a car without the right to park there gets a €130 fine plus €9 costs, and can be towed.","Laden en lossen, vergunninghouders en andere vakken met een bord: een auto zonder recht om daar te staan krijgt een boete van € 130 plus € 9 kosten en kan worden weggesleept."],["The bays come from Amsterdam's parking bay data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. Paid hours come from the national parking register (RDW). A street the map leaves blank is missing from the data, not free.","De vakken komen uit de parkeervakkendata van Amsterdam; elk vak staat op de kant van de straat waar het ligt, en een kant toont de regel van de meeste vakken, uur na uur. De betaaltijden komen uit het Nationaal Parkeerregister (RDW). Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis."],["Alerts and calendar reminders run on Amsterdam time. They come before a side's permit or loading hours start. Paid and free sides have none.","Meldingen en agenda-herinneringen volgen de Amsterdamse tijd. Ze komen voordat de vergunning- of laad- en lostijden van een kant beginnen. Betaalde en gratis kanten krijgen er geen."],["Pay with a parking app or at the parking meter, with your licence plate","Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken"],["Not paying: a parking ticket (naheffingsaanslag) of €79.10 plus at least an hour's parking tax.","Niet betaald: een naheffingsaanslag (parkeerbon) van € 79,10 plus minstens een uur parkeerbelasting."],["Parking data: Gemeente Amsterdam and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0).","Parkeerdata: Gemeente Amsterdam en RDW (CC0). Straten: NWB, Rijkswaterstaat (CC0)."],["Parking data: Gemeente Amsterdam and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0)","Parkeerdata: Gemeente Amsterdam en RDW (CC0). Straten: NWB, Rijkswaterstaat (CC0)"]],{});</script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -3822,6 +3828,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"winnipeg","name":"Winnipeg","region":"Manitoba","path":"/winnipeg","center":[49.8899,-97.1453],"bounds":[[49.7135,-97.3388],[49.9894,-96.959]]},
 {"id":"montreal","name":"Montréal","region":"Quebec","path":"/montreal","center":[45.5249,-73.5901],"bounds":[[45.4314,-73.7537],[45.7018,-73.4791]]},
 {"id":"toronto","name":"Toronto","region":"Ontario","path":"/toronto","center":[43.6588,-79.3925],"bounds":[[43.5865,-79.6393],[43.8555,-79.1219]]},
+{"id":"amsterdam","name":"Amsterdam","region":"Netherlands","path":"/amsterdam","center":[52.3667,4.886],"bounds":[[52.2872,4.7626],[52.4265,5.0586]]},
 {"id":"denver","name":"Denver","region":"Colorado","path":"/denver","center":[39.745,-104.95],"bounds":[[39.6144,-105.1099],[39.9141,-104.5997]]},
 {"id":"oakland","name":"Oakland","region":"California","path":"/oakland","center":[37.8135,-122.2555],"bounds":[[37.72554,-122.303556],[37.853888,-122.138676]]},
 {"id":"la-county","name":"Unincorporated LA County","region":"California","path":"/la-county","center":[34.0352,-118.1598],"bounds":[[33.84663,-118.25645],[34.21669,-117.83765]]},
@@ -3830,6 +3837,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"riverside","name":"Riverside","region":"California","path":"/riverside","center":[33.961,-117.3915],"bounds":[[33.8676,-117.5284],[34.0237,-117.2738]]},
 {"id":"stockholm","name":"Stockholm","region":"Sweden","path":"/stockholm","center":[59.3165,18.0715],"bounds":[[59.2291,17.7939],[59.422,18.1955]]},
 {"id":"boston","name":"Boston","region":"Massachusetts","path":"/boston","center":[42.355,-71.0656],"bounds":[[42.24,-71.18],[42.4,-70.99]]},
+{"id":"den-haag","name":"Den Haag","region":"Netherlands","path":"/den-haag","center":[52.0786,4.3007],"bounds":[[52.0138,4.2096],[52.1192,4.4235]]},
 {"id":"trois-rivieres","name":"Trois-Rivières","region":"Quebec","path":"/trois-rivieres","center":[46.3445,-72.544],"bounds":[[46.279,-72.7717],[46.4614,-72.4255]]},
 {"id":"saint-paul","name":"Saint Paul","region":"Minnesota","path":"/saint-paul","center":[44.9395,-93.146],"bounds":[[44.8858,-93.2128],[44.997,-92.9994]]},
 {"id":"sherbrooke","name":"Sherbrooke","region":"Quebec","path":"/sherbrooke","center":[45.401,-71.8924],"bounds":[[45.3002,-72.1087],[45.5241,-71.8121]]},
@@ -3837,6 +3845,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"barcelona","name":"Barcelona","region":"Spain","path":"/barcelona","center":[41.3917,2.1649],"bounds":[[41.349481,2.103435],[41.452997,2.220925]]},
 {"id":"santa-ana","name":"Santa Ana","region":"California","path":"/santa-ana","center":[33.7395,-117.8605],"bounds":[[33.6922,-117.946],[33.7806,-117.829]]},
 {"id":"pittsburgh","name":"Pittsburgh","region":"Pennsylvania","path":"/pittsburgh","center":[40.462,-79.948],"bounds":[[40.3717,-80.0794],[40.4983,-79.8741]]},
+{"id":"gent","name":"Gent","region":"Belgium","path":"/gent","center":[51.0543,3.7232],"bounds":[[50.9939,3.6393],[51.1599,3.8184]]},
 {"id":"san-diego","name":"San Diego","region":"California","path":"/san-diego","center":[32.7172,-117.16],"bounds":[[32.5438,-117.2815],[33.0529,-116.9278]]},
 {"id":"duluth","name":"Duluth","region":"Minnesota","path":"/duluth","center":[46.8051,-92.0866],"bounds":[[46.6541,-92.2779],[46.8805,-91.9257]]},
 {"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.8261,-78.912],[42.9644,-78.799]]},
@@ -4020,7 +4029,7 @@ function placeFix(p,quiet){
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
     else if(!mapAt(c.latitude,c.longitude)){ showAllCities(c.latitude,c.longitude); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
-    else toast("You're outside Amsterdam, and this preview only covers Amsterdam. Search a street or tap a curb.");
+    else toast("You're outside Amsterdam, and this map only covers Amsterdam. Search a street or tap a curb.");
     return;
   }
   if(!(acc>ACC_MAX)){  // unknown (null/0/NaN) is trusted, as before

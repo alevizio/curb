@@ -1,7 +1,7 @@
 {
-  "name": "CURB Den Haag (preview)",
+  "name": "CURB Den Haag",
   "short_name": "CURB Den Haa",
-  "description": "Den Haag parking rules, block by block. A preview on Den Haag's open data.",
+  "description": "Den Haag parking rules, block by block, from Den Haag's open data.",
   "start_url": "/den-haag",
   "scope": "/",
   "display": "standalone",

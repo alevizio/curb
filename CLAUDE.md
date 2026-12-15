@@ -433,6 +433,19 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   occurrence's whole window ("Krukmakargatan (södra sidan): servicetid i natt kl. 0–6"), "Jag har flyttat bilen" on the web button.
   A season with days (segments.json rule[8], "11-01/05-15": lib/city.js `suspended`) is Stockholm's too. See
   docs/multi-city/stockholm.md.
+  Dutch the same way through lib/i18n-nl.js (city.json `languages: ['nl','en']`, Gent's `['nl-BE','en']`, + `words_nl`; Amsterdam,
+  Den Haag and Gent, public since 2026-12-15): the 24 hour clock ("9:00–19:00", an end at midnight "24:00"), dates day first ("di 15
+  dec"), euros with a no-break space and a decimal comma ("€ 6,98 per uur"), "betaald parkeren", "parkeerverbod", "alleen
+  vergunninghouders", "je"; Gent's page in Belgium's words (`{be:true}`: "betalend parkeren", "ma t.e.m. za", "alleen bewoners",
+  "wagen") and a city's own word for its neighborhoods (`words_nl.hood`: Den Haag's "wijk"). Same switch and rule as French. Its
+  readable pages load the layer (city-pages.mjs `dutchLayer`). Pages save `lang: 'nl'`; lib/notify-core.js words that watch from
+  COPY_NL and BAN_COPY_NL ("Parkeerverbod vanaf 9:00 morgen"; Belgium's "Verplaats je wagen" where the city's `dialect` is nl-BE).
+  The three are built from each City's bays (scripts/cities/dutch-curbs.mjs: a side takes the rule of most of its bays, quarter hour
+  by quarter hour) on the countries' own road files (NWB, Gent's segments), never OpenStreetMap; their prices fill the shared paid
+  card. A side for permit holders at every hour (seven all-day rules flagged 1 | 32 | 256: Gent's residents' streets) is its own
+  kind on a page that has one ("Permit holders only" / "Any time", city-page.mjs `permitKind`), not "No parking". Gent's live
+  temporary parking bans show on a street's card where SF's tow line goes (lib/gent-bans.js, lib/tow.js's names; city.json
+  `suspensions.script`). See docs/multi-city/amsterdam.md, den-haag.md and gent.md.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply

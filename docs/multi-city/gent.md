@@ -1,8 +1,7 @@
 # Gent (Ghent, Belgium)
 
 Built 15 December 2026 (`scripts/cities/gent.mjs` → `data/gent/`), the same way as [amsterdam.md](amsterdam.md) (the shared
-`scripts/cities/dutch-curbs.mjs`), in Flemish Dutch (`lib/i18n-nl.js` with Belgium's words). A **local preview**: not in
-`scripts/cities/public.mjs`. Every number below is in `data/gent/report.json`. No people's names.
+`scripts/cities/dutch-curbs.mjs`), in Flemish Dutch (`lib/i18n-nl.js` with Belgium's words). **Public since 15 December 2026** (`scripts/cities/public.mjs`). Every number below is in `data/gent/report.json`. No people's names.
 
 ## Short version
 

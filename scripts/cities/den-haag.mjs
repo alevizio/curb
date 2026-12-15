@@ -253,6 +253,10 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods }) {
       dataNotes: 'The spots come from Den Haag\'s parking spot data; each spot was put on the side of the street it lies on, and a side shows the rule of most of its spots, hour by hour. Paid hours come from the national parking register (RDW) for each paid area. A street the map leaves blank is missing from the data, not free.',
       alerts: 'Alerts and calendar reminders run on Den Haag time. They come before a side\'s loading or no parking hours start. Paid and free sides have none.',
     },
+    // the share card (scripts/cities/og-city.mjs) in Dutch: the centre's paid hours
+    og: { h1: 'Weet waar je<br>kunt parkeren<br>in Den Haag', h1Size: 62, sub: 'Betaald parkeren en laad- en losplaatsen, per straatkant, met meldingen.',
+      from: 'met data van de Gemeente Den Haag', no: 'BETAALD<br>PARKEREN', days: 'MA T/M ZA', time: '9 <span class="to">–</span> 24 <small>UUR</small>', tow: '',
+      plate: 'Betaald <em>tot 24:00</em>' },
     words_nl: {
       rule: 'De meeste straten in Den Haag zijn betaald parkeren in de tijden van hun gebied: in het centrum maandag tot en met zaterdag vanaf 9.00 uur, in veel wijken alleen \'s avonds (18.00 tot 24.00 uur); feestdagen zijn gewone dagen.',
       afterpass: 'Laden en lossen, parkeerverbod en gereserveerde plekken: een auto die daar niet mag staan krijgt een boete van € 130 plus € 9 kosten en kan worden weggesleept.',

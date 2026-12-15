@@ -42,7 +42,9 @@ describe('a city\'s landing page', () => {
       const qs = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity.map((q) => q.name);
       expect(qs.slice(0, 2)).toEqual([`Do you pay to park in ${c.name} today?`, `How does parking work in ${c.name}?`]);
       for (const [q] of c.words.faq || []) expect(qs).toContain(q);
-      expect(qs).toEqual(expect.arrayContaining(['Is a blank street free?', 'Is parking free on holidays?', 'What does a ticket cost?']));
+      // (a City that names no holidays, Den Haag: no question about them; its holidays section says so)
+      const holidays = Object.keys(c.holidays || {}).length > 0;
+      expect(qs).toEqual(expect.arrayContaining(['Is a blank street free?', ...(holidays ? ['Is parking free on holidays?'] : []), 'What does a ticket cost?']));
       expect(page).toContain('<p class="today rise d2" id="today" hidden></p>');
       expect(page).not.toMatch(/rules? rule|parking rules works?\b|sweep/i);
     });

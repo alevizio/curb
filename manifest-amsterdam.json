@@ -1,7 +1,7 @@
 {
-  "name": "CURB Amsterdam (preview)",
+  "name": "CURB Amsterdam",
   "short_name": "CURB Amsterd",
-  "description": "Amsterdam parking rules, block by block. A preview on Amsterdam's open data.",
+  "description": "Amsterdam parking rules, block by block, from Amsterdam's open data.",
   "start_url": "/amsterdam",
   "scope": "/",
   "display": "standalone",

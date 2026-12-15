@@ -2,8 +2,7 @@
 
 Built 15 December 2026 (`scripts/cities/amsterdam.mjs` → `data/amsterdam/`), following [city-build.md](city-build.md), the paid curb
 pattern of [austin.md](austin.md) (city.json `kinds`), the bays-to-sides method of Camden (build/camden, `docs/multi-city/camden.md`)
-and the European groundwork of [europe.md](europe.md). CURB's first city in Dutch (`lib/i18n-nl.js`). A **local preview**: not in
-`scripts/cities/public.mjs`. Every number below is in `data/amsterdam/report.json`. No people's names.
+and the European groundwork of [europe.md](europe.md). CURB's first city in Dutch (`lib/i18n-nl.js`). **Public since 15 December 2026** (`scripts/cities/public.mjs`). Every number below is in `data/amsterdam/report.json`. No people's names.
 
 ## Short version
 

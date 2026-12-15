@@ -2,10 +2,9 @@
 // for the location once, right away; inside a public city's bounds it opens that city's map, in San Francisco it stays
 // (centered on the visitor), outside every map it stays and offers the cities page; a later visit, a refusal, a crawler, an
 // automated browser and the iPhone app are never sent anywhere. Also the locate button: outside San Francisco but inside a
-// public city, its toast offers that city's map. And Europe (owner, 2026-12-14; Barcelona, Camden and Stockholm public since
-// 2026-12-15): zoomed out over it, Barcelona's pin sits on Europe's outlines (never fetched while no map is there: the page with
-// all three taken out),
-// a first visit there opens it and one elsewhere in Europe is shown Europe's maps.
+// public city, its toast offers that city's map. And Europe (owner, 2026-12-14; Barcelona, Camden, Stockholm, Amsterdam, Den Haag
+// and Gent public since 2026-12-15): zoomed out over it, Barcelona's pin sits on Europe's outlines (never fetched while no map is
+// there: the page with all six taken out), a first visit there opens it and one elsewhere in Europe is shown Europe's maps.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
@@ -17,7 +16,9 @@ const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30
   sf: { latitude: 37.7596, longitude: -122.4148, accuracy: 20 }, miami: { latitude: 25.7617, longitude: -80.1918, accuracy: 40 },
   boston: { latitude: 42.3601, longitude: -71.0589, accuracy: 20 }, oakland: { latitude: 37.8044, longitude: -122.2712, accuracy: 25 },
   barcelona: { latitude: 41.3851, longitude: 2.1734, accuracy: 30 }, camden: { latitude: 51.5390, longitude: -0.1426, accuracy: 30 },
-  stockholm: { latitude: 59.3293, longitude: 18.0686, accuracy: 30 }, lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 } };
+  stockholm: { latitude: 59.3293, longitude: 18.0686, accuracy: 30 }, amsterdam: { latitude: 52.3728, longitude: 4.8936, accuracy: 30 },
+  'den-haag': { latitude: 52.0799, longitude: 4.3113, accuracy: 30 }, gent: { latitude: 51.0543, longitude: 3.7174, accuracy: 30 },
+  lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 } };
 
 const fails = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) fails.push(what); };
@@ -175,10 +176,10 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe with no map there (Barcelona, Camden and Stockholm taken out of CITY_MAPS): zoomed out over it, the Americas' outlines alone
+  // Europe with no map there (its six maps taken out of CITY_MAPS): zoomed out over it, the Americas' outlines alone
   // (Europe's never fetched)
-  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm)"[^\n]*\n/gm, '');
-  check(home.split('\n').length - noEU.split('\n').length === 3, 'index.html lists Barcelona, Camden and Stockholm in CITY_MAPS');
+  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent)"[^\n]*\n/gm, '');
+  check(home.split('\n').length - noEU.split('\n').length === 6, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag and Gent in CITY_MAPS');
   v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
@@ -204,6 +205,11 @@ try {
   v = await visit({ at: 'stockholm' });
   check(v.out.path === '/stockholm', `a first visit in Stockholm opens /stockholm (landed on ${v.out.path})`);
   await v.ctx.close();
+  for (const id of ['amsterdam', 'den-haag', 'gent']) {
+    v = await visit({ at: id });
+    check(v.out.path === '/' + id, `a first visit in ${id} opens /${id} (landed on ${v.out.path})`);
+    await v.ctx.close();
+  }
   v = await visit({ at: 'lyon' });
   const [lat, lng] = v.out.center || [];
   check(v.out.path === '/' && /isn't in your area yet/.test(v.out.toast) && v.out.zoom <= 6 && lat > 35 && lng > -11 && lng < 20,

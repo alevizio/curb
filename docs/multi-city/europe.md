@@ -11,6 +11,8 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Valencia, Madrid | ORA lines, SER points | CC BY | Spanish |
 | Paris, Rennes | parking data | ODbL (share-alike: mark the data files) | French |
 | Stockholm | service days (servicedagar), on OpenStreetMap streets | free reuse, no licence; streets ODbL (marked) | Swedish (public 15 December: [stockholm.md](stockholm.md)) |
+| Amsterdam, Den Haag | every bay, RDW's paid areas, on the national road file (NWB) | CC0 | Dutch (public 15 December: [amsterdam.md](amsterdam.md), [den-haag.md](den-haag.md)) |
+| Gent | every bay and the City's road segments; temporary bans read live | Modellicentie Gratis Hergebruik (credit Stad Gent) | Dutch, Belgium's words (public 15 December: [gent.md](gent.md)) |
 
 The owner's decisions of 14 December: /cities gets a map per continent; a city in a language CURB lacks is translated
 before it goes public; share-alike sources are fine, with the data files marked.

@@ -25,17 +25,22 @@ const cityKey = (s) => plain(s).split(' ').map((w) => ({ st: 'saint', ste: 'sain
 const CODES = {
   Alberta: 'AB', California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Manitoba: 'MB', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
-  Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden',
+  Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
 // a European city's country in the languages people type it in, and the region its city.json (which names the country) doesn't
 const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp']),
   'United Kingdom': new Set(['united kingdom', 'uk', 'gb', 'great britain', 'britain', 'england']),
-  Sweden: new Set(['sweden', 'sverige', 'se', 'swe']) };
+  Sweden: new Set(['sweden', 'sverige', 'se', 'swe']),
+  Netherlands: new Set(['netherlands', 'the netherlands', 'nederland', 'holland', 'nl', 'nld', 'pays bas', 'niederlande']),
+  Belgium: new Set(['belgium', 'belgie', 'belgique', 'belgien', 'be', 'bel']) };
 // the province too; London for Camden, and Stockholm's county, "Stockholms län"
 const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'],
-  stockholm: ['stockholm', 'stockholms lan', 'stockholm county'] };
+  stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
+  // their provinces, in Dutch and English; Gent's Flanders too
+  amsterdam: ['north holland', 'noord holland'], 'den-haag': ['south holland', 'zuid holland'],
+  gent: ['east flanders', 'oost vlaanderen', 'flanders', 'vlaanderen'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);
@@ -47,6 +52,9 @@ const ALIASES = {
   'la-county': ['la county', 'los angeles county', 'unincorporated los angeles county'],
   'washington-dc': ['washington', 'dc', 'district of columbia'],
   philadelphia: ['philly'],
+  // The Hague in English and French, and its formal name; Ghent in English and French
+  'den-haag': ['the hague', 'hague', 's gravenhage', 'la haye'],
+  gent: ['ghent', 'gand'],
 };
 
 export const LIVE = [

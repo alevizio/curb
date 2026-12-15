@@ -1,7 +1,7 @@
 {
-  "name": "CURB Gent (preview)",
+  "name": "CURB Gent",
   "short_name": "CURB Gent",
-  "description": "Gent parking rules, block by block. A preview on Stad Gent's open data.",
+  "description": "Gent parking rules, block by block, from Stad Gent's open data.",
   "start_url": "/gent",
   "scope": "/",
   "display": "standalone",

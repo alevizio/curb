@@ -17,6 +17,27 @@ Map: https://curb.guide/boston. Rules page: https://curb.guide/boston/about
 
 Street cleaning on posted days per street side, plus paid and permit curbs from the City's curb data.
 
+## Amsterdam, Netherlands
+
+Map: https://curb.guide/amsterdam. Rules page: https://curb.guide/amsterdam/about. JSON: https://curb.guide/data/amsterdam/city.json
+
+Parking rules. Almost every Amsterdam street is paid parking, around the clock in the centre and usually from 9 AM elsewhere; loading, permit holders' and other signed bays have their own hours on their signs.
+
+Loading, permit holders' and other signed bays: a car without the right to park there gets a €130 fine plus €9 costs, and can be towed.
+
+Fine: €139. Tow: sometimes.
+
+Gemeente Amsterdam, Parkeren holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Easter Monday (Mon, Apr 6, 2026); King's Day (Mon, Apr 27, 2026); Liberation Day (Tue, May 5, 2026); Ascension Day (Thu, May 14, 2026); Whit Monday (Mon, May 25, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Easter Monday (Mon, Mar 29, 2027); King's Day (Tue, Apr 27, 2027); Liberation Day (Wed, May 5, 2027); Ascension Day (Thu, May 6, 2027); Whit Monday (Mon, May 17, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://lokaleregelgeving.overheid.nl/CVDR733886
+
+Sources:
+- Parkeervakken (Gemeente Amsterdam) (license: CC0 1.0): https://data.amsterdam.nl/datasets/9fTTpWWRaYqQaQ/parkeervakken/
+- Open Data Parkeren: paid areas, their hours, prices and special days (RDW) (license: CC0 1.0): https://opendata.rdw.nl/browse?category=Parkeren
+- Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK) (license: CC0 1.0): https://www.pdok.nl/introductie/-/article/nationaal-wegen-bestand-nwb-
+- Nadere regels Parkeerverordening Amsterdam 2025 (the areas' hours, the holidays priced as Sundays, King's Day free) (license: Official publication): https://lokaleregelgeving.overheid.nl/CVDR733886
+- Feitenboekje parkeren en overlast 2026 (Openbaar Ministerie): the fines (license: Official publication): https://www2.om.nl/boetebase/
+
 ## Austin, Texas
 
 Map: https://curb.guide/austin. Rules page: https://curb.guide/austin/about. JSON: https://curb.guide/data/austin/city.json
@@ -188,6 +209,27 @@ Sources:
 - CAMS Address Lines (LA County eGIS) (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0
 - City and Unincorporated Boundaries (Legal) (LA County eGIS), for which map a first visit opens (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/City_and_Unincorporated_Boundaries_(Legal)/FeatureServer/0
 
+## Den Haag, Netherlands
+
+Map: https://curb.guide/den-haag. Rules page: https://curb.guide/den-haag/about. JSON: https://curb.guide/data/den-haag/city.json
+
+Parking rules. Most Den Haag streets are paid parking in their area's hours: Monday to Saturday from 9 AM in the centre, only in the evening (6 PM to midnight) in many neighbourhoods; holidays are ordinary days.
+
+Loading, no parking and reserved spots: a car that may not park there gets a €130 fine plus €9 costs, and can be towed.
+
+Fine: €139. Tow: sometimes.
+
+The City's own page: https://zoek.officielebekendmakingen.nl/gmb-2025-575489.html
+
+Sources:
+- Parkeerplekken Den Haag (Gemeente Den Haag) (license: CC0 1.0): https://data.overheid.nl/dataset/parkeerplekken
+- Parkeertariefgebieden Den Haag (Gemeente Den Haag) (license: CC0 1.0): https://data.overheid.nl/dataset/parkeertariefgebieden
+- Parkeervergunninggebieden Den Haag (Gemeente Den Haag) (license: CC0 1.0): https://data.overheid.nl/dataset/parkeervergunninggebieden
+- Open Data Parkeren: the paid areas' hours and prices (RDW) (license: CC0 1.0): https://opendata.rdw.nl/browse?category=Parkeren
+- Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK) (license: CC0 1.0): https://www.pdok.nl/introductie/-/article/nationaal-wegen-bestand-nwb-
+- Aanwijzingsbesluit betaald parkeren Den Haag 2026 (every street's hours, price and maximum stay) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2025-575489.html
+- Feitenboekje parkeren en overlast 2026 (Openbaar Ministerie): the fines (license: Official publication): https://www2.om.nl/boetebase/
+
 ## Denver, Colorado
 
 Map: https://curb.guide/denver. Rules page: https://curb.guide/denver/about. JSON: https://curb.guide/data/denver/city.json
@@ -277,6 +319,28 @@ Sources:
 - Revised General Ordinances 18-131(n), street cleaning (City of Everett, on ecode360) (license: City of Everett ordinance (public law)): https://ecode360.com/39554819
 - MassGIS Roads (NG911 road centerlines) (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/MassGIS_Roads_Hosted_Feature_Layer/FeatureServer
 - MassGIS Master Address Points (license: MassGIS (Bureau of Geographic Information), Commonwealth of Massachusetts EOTSS: "a public resource and may be used by anyone for their purposes", credit requested): https://arcgisserver.digital.mass.gov/arcgisserver/rest/services/AGOL/MassGIS_Master_Address_Points/FeatureServer
+
+## Gent, Belgium
+
+Map: https://curb.guide/gent. Rules page: https://curb.guide/gent/about. JSON: https://curb.guide/data/gent/city.json
+
+Parking rules. Gent's streets are paid by zone: red and orange every day 9 AM to 11 PM, holidays too; yellow and green Monday to Saturday 9 AM to 7 PM; residents' bays are for residents' cards only.
+
+Residents' bays: without a residents' card, a €108 parking fee. Reserved bays: a €58 fine. Both are checked on Sundays and holidays too.
+
+Fine: €108. Tow: sometimes.
+
+Stad Gent, Mobiliteitsbedrijf holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Easter Monday (Mon, Apr 6, 2026); Labour Day (Fri, May 1, 2026); Ascension Day (Thu, May 14, 2026); Whit Monday (Mon, May 25, 2026); Flemish Community Day (Sat, Jul 11, 2026); Belgian National Day (Tue, Jul 21, 2026); Assumption Day (Sat, Aug 15, 2026); All Saints' Day (Sun, Nov 1, 2026); Armistice Day (Wed, Nov 11, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Easter Monday (Mon, Mar 29, 2027); Labour Day (Sat, May 1, 2027); Ascension Day (Thu, May 6, 2027); Whit Monday (Mon, May 17, 2027); Flemish Community Day (Sun, Jul 11, 2027); Belgian National Day (Wed, Jul 21, 2027); Assumption Day (Sun, Aug 15, 2027); All Saints' Day (Mon, Nov 1, 2027); Armistice Day (Thu, Nov 11, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://stad.gent/nl/mobiliteit-openbare-werken/parkeren/parkeren-op-straat/parkeertarieven-op-straat
+
+Sources:
+- Straatparkeerplaatsen-Gent (Mobiliteitsbedrijf Gent) (license: Modellicentie Gratis Hergebruik v1.0): https://data.stad.gent/explore/dataset/straatparkeerplaatsen-gent/
+- Wegsegmenten Gent (Dienst Wegen, Bruggen en Waterlopen) (license: Modellicentie Gratis Hergebruik v1.0): https://data.stad.gent/explore/dataset/wegsegmenten-gent/
+- Parkeertariefzones Gent (Mobiliteitsbedrijf Gent) (license: Modellicentie Gratis Hergebruik v1.0): https://data.stad.gent/explore/dataset/parkeertariefzones-gent/
+- Gegunde parkeerverboden Gent (Mobiliteitsbedrijf Gent), read live by the page (license: Modellicentie Gratis Hergebruik v1.0): https://data.stad.gent/explore/dataset/gegunde-parkeerverboden-gent/
+- Parkeertarieven op straat: the zones' hours (Stad Gent) (license: City page): https://stad.gent/nl/mobiliteit-openbare-werken/parkeren/parkeren-op-straat/parkeertarieven-op-straat
+- Retributiereglement straatparkeren from 1 April 2026 (Stad Gent): zones, fees, holidays (license: Official publication): https://apidg.gent.be/supporting/dss-public/v1/sharedfiles/dbe32448-c033-4421-9870-8d8be70eee41
 
 ## Glendale, California
 

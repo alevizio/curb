@@ -95,6 +95,17 @@
   "alerts": "Alerts and calendar reminders run on Amsterdam time. They come before a side's permit or loading hours start. Paid and free sides have none.",
   "holidays": "On public holidays paid parking keeps Sunday's hours, so a street with no Sunday hours is free then; on King's Day parking is free everywhere. Loading, permit holders' and other signed bays apply on holidays too. CURB's colors and alerts already know."
  },
+ "og": {
+  "h1": "Weet waar je<br>kunt parkeren<br>in Amsterdam",
+  "h1Size": 62,
+  "sub": "Betaald parkeren, laad- en losplaatsen en vergunninghouders, per straatkant, met meldingen.",
+  "from": "met data van de Gemeente Amsterdam",
+  "no": "BETAALD<br>PARKEREN",
+  "days": "MA T/M ZA",
+  "time": "9 <span class=\"to\">–</span> 24 <small>UUR</small>",
+  "tow": "",
+  "plate": "Betaald <em>tot 24:00</em>"
+ },
  "words_nl": {
   "rule": "Bijna elke straat in Amsterdam is betaald parkeren, in het centrum de klok rond en elders meestal vanaf 9.00 uur; laad- en losplaatsen, plekken voor vergunninghouders en andere vakken met een bord hebben eigen tijden op hun bord.",
   "afterpass": "Laden en lossen, vergunninghouders en andere vakken met een bord: een auto zonder recht om daar te staan krijgt een boete van € 130 plus € 9 kosten en kan worden weggesleept.",

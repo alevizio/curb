@@ -871,6 +871,42 @@
       "destination": "/gent.html"
     },
     {
+      "source": "/amsterdam/about",
+      "destination": "/amsterdam/about.html"
+    },
+    {
+      "source": "/den-haag/about",
+      "destination": "/den-haag/about.html"
+    },
+    {
+      "source": "/gent/about",
+      "destination": "/gent/about.html"
+    },
+    {
+      "source": "/amsterdam/n",
+      "destination": "/amsterdam/n/index.html"
+    },
+    {
+      "source": "/amsterdam/n/:slug",
+      "destination": "/amsterdam/n/:slug.html"
+    },
+    {
+      "source": "/den-haag/n",
+      "destination": "/den-haag/n/index.html"
+    },
+    {
+      "source": "/den-haag/n/:slug",
+      "destination": "/den-haag/n/:slug.html"
+    },
+    {
+      "source": "/gent/n",
+      "destination": "/gent/n/index.html"
+    },
+    {
+      "source": "/gent/n/:slug",
+      "destination": "/gent/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

@@ -154,6 +154,17 @@ describe('liveCity', () => {
     expect(id('Stockholm', 'Wisconsin')).toBeNull();   // Stockholm, WI
     expect(id('Göteborg', 'Sverige')).toBeNull();
   });
+  it('Amsterdam, Den Haag and Gent are found by their names in Dutch, English and French, their country or province', () => {
+    for (const [city, region, want] of [['Amsterdam', '', 'amsterdam'], ['Amsterdam', 'Netherlands', 'amsterdam'], ['Amsterdam', 'Nederland', 'amsterdam'],
+      ['Amsterdam, NL', '', 'amsterdam'], ['Amsterdam', 'Noord-Holland', 'amsterdam'], ['Den Haag', '', 'den-haag'], ['The Hague', 'Netherlands', 'den-haag'],
+      ["'s-Gravenhage", '', 'den-haag'], ['La Haye', 'Pays-Bas', 'den-haag'], ['The Hague', 'Zuid-Holland', 'den-haag'], ['Gent', '', 'gent'],
+      ['Ghent', 'Belgium', 'gent'], ['Gent', 'België', 'gent'], ['Gand', 'Belgique', 'gent'], ['Ghent', 'East Flanders', 'gent'], ['Gent, Vlaanderen', '', 'gent']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes(want) ? want : null);
+    }
+    expect(id('Amsterdam', 'NY')).toBeNull();   // Amsterdam, New York
+    expect(id('Ghent', 'Kentucky')).toBeNull();
+    expect(id('Rotterdam', 'Netherlands')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');

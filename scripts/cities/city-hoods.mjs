@@ -177,7 +177,10 @@ function sideWords(rules, ctx) {
 // a side of a city of kinds of curb (city.json `kinds`), as its map says it (lib/city.js, index.html KIND): free all day, never
 // open, or paid in its hours; a side with no parking hours reads as any other
 const KIND_WORDS = { free: 'Free all day', never: 'No parking, any time', nostop: 'No parking or stopping, any time' };
-export const kindWords = (kind, rules, ctx) => KIND_WORDS[kind] || (kind === 'paid' ? `Paid ${sideWords(rules, ctx).replace(/^Every day/, 'every day')}` : sideWords(rules, ctx));
+// (a never side whose rules are for permit holders, flag 256: Gent's residents' streets, as the map's permit kind says it)
+const permitAlways = (kind, rules) => kind === 'never' && rules.length > 0 && rules.every((r) => r[5] & 256);
+export const kindWords = (kind, rules, ctx) => (permitAlways(kind, rules) ? 'Permit holders only, any time' : KIND_WORDS[kind])
+  || (kind === 'paid' ? `Paid ${sideWords(rules, ctx).replace(/^Every day/, 'every day')}` : sideWords(rules, ctx));
 function blockItem(b, ctx, withHood) {
   const kinds = ctx.place && new Map(ctx.place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));
   const texts = b.d.map(([lr, label, rules]) => [label, kinds ? kindWords(kinds.get(lr), rules, ctx) : sideWords(rules, ctx)]).filter(([, t]) => t);

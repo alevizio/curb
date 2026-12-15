@@ -196,12 +196,14 @@ describe('the late-2023 scraper and other reports that are not CURB visitors', (
     expect(normalize(REPORT, SCRAPER[0], AT, 'US')).toMatchObject({ k: 'error' });
   });
 
-  it('drops app events sent from outside the US, Canada, Spain, the UK and Sweden, never a script error', () => {
+  it('drops app events sent from outside the US, Canada, Spain, the UK, Sweden, the Netherlands and Belgium, never a script error', () => {
     expect(normalize(LOAD, PEOPLE[1], AT, 'PK')).toBeNull();
     expect(normalize(LOAD, PEOPLE[1], AT, 'CA')).not.toBeNull();
     expect(normalize(LOAD, PEOPLE[1], AT, 'ES')).not.toBeNull();   // Barcelona
     expect(normalize(LOAD, PEOPLE[1], AT, 'GB')).not.toBeNull();   // Camden
     expect(normalize(LOAD, PEOPLE[1], AT, 'SE')).not.toBeNull();   // Stockholm
+    expect(normalize(LOAD, PEOPLE[1], AT, 'NL')).not.toBeNull();   // Amsterdam, Den Haag
+    expect(normalize(LOAD, PEOPLE[1], AT, 'BE')).not.toBeNull();   // Gent
     expect(normalize(LOAD, PEOPLE[1], AT, 'FR')).toBeNull();
     expect(normalize(LOAD, PEOPLE[1], AT, '')).not.toBeNull(); // no country header (a preview, a test): kept
     expect(normalize(REPORT, PEOPLE[1], AT, 'PK')).toMatchObject({ k: 'error' });
