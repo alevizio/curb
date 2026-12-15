@@ -1,0 +1,310 @@
+{
+ "id": "sydney",
+ "name": "Sydney",
+ "region": "Australia",
+ "tz": "Australia/Sydney",
+ "center": [
+  -33.8915,
+  151.2595
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   -33.9197,
+   151.1519
+  ],
+  [
+   -33.7528,
+   151.2967
+  ]
+ ],
+ "languages": [
+  "en-AU"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Bondi",
+   "bbox": "151.2569,-33.8981,151.2682,-33.8882"
+  },
+  {
+   "name": "Bondi Beach",
+   "bbox": "151.2669,-33.8942,151.2840,-33.8851"
+  },
+  {
+   "name": "Bondi Junction",
+   "bbox": "151.2424,-33.8970,151.2566,-33.8902"
+  },
+  {
+   "name": "Bronte",
+   "bbox": "151.2589,-33.9083,151.2695,-33.8987"
+  },
+  {
+   "name": "Cammeray",
+   "bbox": "151.2101,-33.8294,151.2117,-33.8291"
+  },
+  {
+   "name": "Centennial Park",
+   "bbox": "151.2409,-33.8963,151.2409,-33.8948"
+  },
+  {
+   "name": "Chatswood",
+   "bbox": "151.1774,-33.8002,151.1892,-33.7932"
+  },
+  {
+   "name": "Clovelly",
+   "bbox": "151.2599,-33.9103,151.2640,-33.9084"
+  },
+  {
+   "name": "Cremorne",
+   "bbox": "151.2273,-33.8298,151.2355,-33.8245"
+  },
+  {
+   "name": "Crows Nest",
+   "bbox": "151.2007,-33.8291,151.2096,-33.8277"
+  },
+  {
+   "name": "Dee Why",
+   "bbox": "151.2963,-33.7549,151.2967,-33.7529"
+  },
+  {
+   "name": "Dover Heights",
+   "bbox": "151.2734,-33.8781,151.2833,-33.8647"
+  },
+  {
+   "name": "Drummoyne",
+   "bbox": "151.1520,-33.8605,151.1634,-33.8475"
+  },
+  {
+   "name": "Milsons Point",
+   "bbox": "151.2122,-33.8504,151.2138,-33.8493"
+  },
+  {
+   "name": "Mosman",
+   "bbox": "151.2357,-33.8246,151.2409,-33.8243"
+  },
+  {
+   "name": "Neutral Bay",
+   "bbox": "151.2119,-33.8312,151.2213,-33.8294"
+  },
+  {
+   "name": "North Bondi",
+   "bbox": "151.2700,-33.8890,151.2842,-33.8780"
+  },
+  {
+   "name": "Queens Park",
+   "bbox": "151.2419,-33.8997,151.2526,-33.8949"
+  },
+  {
+   "name": "Rose Bay",
+   "bbox": "151.2692,-33.8768,151.2727,-33.8690"
+  },
+  {
+   "name": "Rozelle",
+   "bbox": "151.1641,-33.8689,151.1762,-33.8608"
+  },
+  {
+   "name": "Tamarama",
+   "bbox": "151.2653,-33.9016,151.2743,-33.8949"
+  },
+  {
+   "name": "Vaucluse",
+   "bbox": "151.2781,-33.8642,151.2846,-33.8577"
+  },
+  {
+   "name": "Waverley",
+   "bbox": "151.2516,-33.9068,151.2607,-33.8968"
+  },
+  {
+   "name": "Woollahra",
+   "bbox": "151.2414,-33.8926,151.2445,-33.8899"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-26": "Australia Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-04": "Easter Saturday",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-25": "Anzac Day",
+  "2026-04-27": "Anzac Day (additional day)",
+  "2026-06-08": "King's Birthday",
+  "2026-10-05": "Labour Day",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2026-12-28": "Boxing Day (additional day)",
+  "2027-01-01": "New Year's Day",
+  "2027-01-26": "Australia Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-27": "Easter Saturday",
+  "2027-03-28": "Easter Sunday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-25": "Anzac Day",
+  "2027-04-26": "Anzac Day (additional day)",
+  "2027-06-14": "King's Birthday",
+  "2027-10-04": "Labour Day",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "Boxing Day",
+  "2027-12-27": "Christmas Day (additional day)",
+  "2027-12-28": "Boxing Day (additional day)"
+ },
+ "holidaysSource": "https://www.nsw.gov.au/about-nsw/public-holidays",
+ "holidayRule": "all",
+ "fine": "$339",
+ "tow": "yes",
+ "fineSource": "https://www.revenue.nsw.gov.au/help-centre/resources-library/statistics",
+ "kindFines": {
+  "nostop": "$339",
+  "paid": "$144",
+  "disc": "$144",
+  "sweep": "$144"
+ },
+ "fineNote": "Stopping in a clearway or a no stopping zone: $339, and a car left in a clearway is towed ($251, moved to a nearby street). Parking in a street sweeping ban, staying past a time limit or not paying a meter: $144. A loading zone: $241. Revenue NSW's 2026-27 amounts",
+ "agency": "Waverley and Willoughby councils, Transport for NSW",
+ "scheduleUrl": "https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/parking/restricted-parking",
+ "portal": "https://opendata.transport.nsw.gov.au/",
+ "currency": "AUD",
+ "kinds": true,
+ "limit": {
+  "name": "Time limit",
+  "about": "free parking with a time limit"
+ },
+ "sources": [
+  {
+   "name": "Waverley Council Data: on street car parking, about 2021 (Transport for NSW Open Data Hub)",
+   "url": "https://opendata.transport.nsw.gov.au/data/dataset/waverley-council-data",
+   "license": "CC BY 4.0, Waverley Council",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Willoughby Street Parking Signs, Chatswood CBD, May 2026 (Transport for NSW Open Data Hub)",
+   "url": "https://opendata.transport.nsw.gov.au/data/dataset/willoughby-street-parking-signs",
+   "license": "CC BY 4.0, Willoughby City Council",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Sydney New Year's Eve 2026: road closures and special event clearways (Transport for NSW)",
+   "url": "https://transportnsw.info/events/2026/12/sydney-new-years-eve-2026",
+   "license": "Transport for NSW page, typed by hand",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Australia Day in Sydney 2027: special event clearways (Live Traffic NSW, Transport for NSW)",
+   "url": "https://www.livetraffic.com/incident-details/294699",
+   "license": "Transport for NSW page, typed by hand",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets and suburbs (the blocks the kerbs are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Restricted parking and clearways (NSW Government)",
+   "url": "https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/parking/restricted-parking",
+   "license": "NSW Government page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "If your car gets towed: the $251 tow-away charge (NSW Government)",
+   "url": "https://www.nsw.gov.au/driving-boating-and-transport/demerits-penalties-and-offences/offences/if-your-car-gets-towed/what-to-do",
+   "license": "NSW Government page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Penalty notice data 2026-27: fines by offence (Revenue NSW)",
+   "url": "https://www.revenue.nsw.gov.au/help-centre/resources-library/statistics",
+   "license": "Revenue NSW",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "NSW public holidays, 2026 and 2027 (nsw.gov.au)",
+   "url": "https://www.nsw.gov.au/about-nsw/public-holidays",
+   "license": "NSW Government page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parking meters on public holidays: signs naming no days, or \"and public holidays\" (North Sydney Council)",
+   "url": "https://www.northsydney.nsw.gov.au/parking-meters/parking-meters-public-holidays",
+   "license": "Council page",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Contains Waverley Council and Willoughby City Council data from the Transport for NSW Open Data Hub (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://opendata.transport.nsw.gov.au/data/dataset/waverley-council-data",
+ "paidNote": "Pay at the meter or in the Council's app · the sign shows its hours and price",
+ "paidAfterpass": "Not paying, or staying past the time paid: a $144 fine. On public holidays a sign that names its days doesn't apply.",
+ "discAfterpass": "Staying longer than the sign allows: a $144 fine. Permit holders of the area on the sign are excepted. On public holidays a sign that names its days doesn't apply.",
+ "freeAfterpass": "Unrestricted: no time limit on the sign.",
+ "noStopAfterpass": "No stopping at any time, public holidays too: a $339 fine.",
+ "sweepAfterpass": "Street sweeping: don't park here in its hours, a $144 fine. On public holidays a sign that names its day doesn't apply.",
+ "srcAfterpass": {
+  "waverley": "From Waverley Council's kerb data, about 2021: the sign on the street wins.",
+  "chatswood": "From Willoughby Council's survey of the Chatswood CBD's signs, May 2026: the sign on the street wins.",
+  "nye": "A New Year's Eve special event clearway, typed from Transport for NSW's page: look for the yellow signs.",
+  "ausday": "An Australia Day special event clearway, typed from Transport for NSW's page: look for the yellow signs."
+ },
+ "covers": [
+  "Waverley: Bondi, Bronte",
+  "Chatswood CBD",
+  "New Year's Eve clearways"
+ ],
+ "cardNote": "Main road clearways left out until Transport for NSW refreshes its 2018 file",
+ "words": {
+  "title": "Sydney Parking Map: Bondi, Chatswood, NYE Clearways | CURB",
+  "what": "parking rules",
+  "tagline": "Waverley's kerbs (Bondi, Bronte), the Chatswood CBD and the New Year's Eve clearways",
+  "owner": "Council",
+  "source": "Waverley's and Willoughby's open data",
+  "rule": "CURB's Sydney covers Waverley (Bondi, Bronte, Bondi Junction) and the Chatswood CBD kerb by kerb: time limits, meters, no stopping and Chatswood's street sweeping, and the New Year's Eve special event clearways outside the CBD. The main roads' clearways are left out until Transport for NSW refreshes its 2018 file.",
+  "afterpass": "Clearway: no stopping in its hours. A car left there is towed ($251, moved to a nearby street) and fined $339.",
+  "dataNotes": "Waverley's kerbs come from its Council's data (about 2021) and the Chatswood CBD's from Willoughby Council's survey of its signs (May 2026), both on the Transport for NSW Open Data Hub, each put on its side of the OpenStreetMap street. The New Year's Eve and Australia Day clearways are typed by hand from Transport for NSW's pages, where they name a street and its stretch. Left out: the main roads' clearways (Transport for NSW's file is from 2018, and Street View found newer hours), the CBD's event clearways (on a PDF map only), loading, bus and taxi zones and school zones. A street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Sydney time. They come before a clearway's or a sweeping ban's hours start, New Year's Eve's too. Time limited, metered and no stopping kerbs have none: start the parking timer, and it pings you before your time runs out.",
+  "holidays": "On NSW public holidays a sign that names its days doesn't apply unless it says public holidays: Bondi's Monday to Saturday time limits are off, its every-day ones and the clearways that name public holidays keep their hours. The Bank Holiday in August is not a public holiday. CURB's colours and alerts already know.",
+  "faq": [
+   [
+    "What does CURB cover in Sydney?",
+    "Waverley (Bondi, Bronte, Bondi Junction, Tamarama, Dover Heights) and the Chatswood CBD, kerb by kerb, from their councils' data, and the New Year's Eve special event clearways outside the CBD. Sydney's main road clearways are left out until Transport for NSW refreshes its 2018 file: check the signs there."
+   ],
+   [
+    "What is a special event clearway?",
+    "A clearway for one event, on its dates only, marked with temporary yellow signs: on New Year's Eve on Falcon Street and Military Road, Victoria Road and more. It applies to residents and permit holders too, and cars are towed: a $251 tow-away charge and a $339 fine."
+   ],
+   [
+    "What does 2P mean?",
+    "Two hours' parking in the hours on the sign. \"Permit holders excepted area 21\" lets cars with that area's permit stay longer. Staying past the limit is a $144 fine."
+   ]
+  ]
+ },
+ "words_au": {
+  "ban": "Clearway",
+  "phrases": [
+   [
+    "No parking",
+    "Clearway"
+   ],
+   [
+    "no parking",
+    "clearway"
+   ],
+   [
+    "NO PARKING",
+    "CLEARWAY"
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Know where to<br>park in Sydney",
+  "sub": "Bondi's and Chatswood's kerb rules and the New Year's Eve clearways, street by street, with alerts.",
+  "from": "from Waverley and Willoughby open data",
+  "no": "CLEARWAY",
+  "days": "NEW YEAR'S EVE",
+  "time": "3 <small>PM</small> <span class=\"to\">–</span> 3 <small>AM</small>",
+  "tow": "TOW AWAY",
+  "plate": "Park until <em>Thu 3pm</em>"
+ }
+}

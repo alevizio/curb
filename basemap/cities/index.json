@@ -285,6 +285,11 @@
     "maxzoom": 13,
     "bytes": 7428853
   },
+  "sydney": {
+    "build": "20261215",
+    "maxzoom": 13,
+    "bytes": 5736461
+  },
   "syracuse": {
     "build": "20261214",
     "maxzoom": 13,

@@ -102,6 +102,8 @@ function cityPage(id) {
   const name = c.name, url = 'https://curb.guide/' + id,
     portal = c.portal || (c.sources || []).flatMap((x) => [x.page, x.url]).find(readable) || c.scheduleUrl || '';
   const words = c.words || {};
+  // each source's line under a side's facts (city.json srcAfterpass: Sydney's, by segments.json d[3]), as a JS object literal
+  const srcLines = c.srcAfterpass ? JSON.stringify(Object.fromEntries(Object.entries(c.srcAfterpass).map(([k, v]) => [k, esc(v)]))).replace(/</g, '\\u003c').replace(/`/g, '\\u0060').replace(/\$\{/g, '$\\u007b') : '';
   // what the city calls its neighborhoods, in English (words.hood: Brussels's 19 communes), for the menu and the welcome card
   const hood = words.hood || 'neighborhood';
   // Where the schedule comes from, when it is not the City's open data (city.json words.source: Lodi's "the Borough's
@@ -549,6 +551,9 @@ function freqLabel(weeks){`],
           + (c.freeAfterpass ? "_kind==='free'?`" + tpl(c.freeAfterpass) + '`:' : '')
           // a no stopping side's own line (city.json noStopAfterpass: Brisbane's yellow lines, whose words.afterpass is its clearways')
           + (c.noStopAfterpass ? "_kind==='nostop'?`" + tpl(c.noStopAfterpass) + '`:' : '')
+          // a side whose rules are all sweeps gets its own line (city.json sweepAfterpass: Sydney's Chatswood sweeping bans, whose
+          // words.afterpass is its clearways')
+          + (c.sweepAfterpass ? "!_kind&&!active.rows.some(r=>r.flags&32)?`" + tpl(c.sweepAfterpass) + '`:' : '')
           // a side whose rules list dates gets the city's line for them (city.json datedAfterpass: Strasbourg's Christmas market)
           + (c.datedAfterpass ? "active.rows.some(r=>r.dates)?`" + tpl(c.datedAfterpass) + '`:' : '')
           + (c.noPermitAfterpass ? "_kind||!active.rows.some(r=>r.flags&256)?`" + tpl(c.noPermitAfterpass) + '`:' : '') + '`' + tpl(words.afterpass || '') + '`}'
@@ -557,7 +562,11 @@ function freqLabel(weeks){`],
           : words.winterAfterpass ? "${active.rows.some(PLACE.isWinterRule)?`" + tpl(words.winterAfterpass) + "`:''}"
             + "${active.rows.some(PLACE.isWinterRule)&&active.rows.some(r=>!PLACE.isWinterRule(r))?' ':''}"
             + "${active.rows.some(r=>!PLACE.isWinterRule(r))?`" + tpl(words.afterpass || '') + "`:''}"
-          : tpl(words.afterpass || (c.fine ? `Usually a ${c.fine} ticket.` : ''))) + '</div>'],
+          : tpl(words.afterpass || (c.fine ? `Usually a ${c.fine} ticket.` : '')))
+        // where the side's rules come from, and how old they are (city.json srcAfterpass, by the side's sources, segments.json d[3]:
+        // Sydney's "Clearway hours from Transport for NSW's 2018 data: the sign on the street wins.")
+        + (c.srcAfterpass ? "${((active.rows.find(r=>r.src)||{}).src||[]).map(k=>' '+(" + srcLines + "[k]||'')).join('')}" : '')
+        + '</div>'],
     ['data notes', /<p>\$\{ae\?'"Ticketed" times[\s\S]*?Schedules live from DataSF\.<\/p>/,
       `<p>${tpl(words.dataNotes || `Sweeping schedules come from ${name}'s open data.`)} ${words.alerts ? tpl(words.alerts) : `${sweeps ? 'Sweep alerts' : 'Alerts'} and calendar reminders run on ${tpl(name)} time: ${sweeps ? 'an overnight sweep gets' : 'a night your side closes gets'} one alert around 9 PM the evening before.`}</p>`],
     // ---- sweep alerts: the shared sender, each spot with its city (lib/cities.js) --------------------------------
@@ -795,8 +804,10 @@ if(CAN_HOVER){
   // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
   // a kind of side with a fine of its own (city.json kindFines: Brisbane's no stopping sides, "$345 to $518", a yellow line's or a
   // clearway's at all times, where its fine, $518, is a clearway's in its hours)
+  // (kindFines.sweep: a side whose rules are all sweeps, none a no parking window: Sydney's Chatswood sweeping bans, $144, where
+  // city.fine is a clearway's, $339)
   if (c.kindFines) edits.push(['a kind\'s own fine', "else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);",
-    `else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&${JSON.stringify(c.kindFines).replace(/</g, '\\u003c')}[_kind])||_cfg.fine,'']);`]);
+    `else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&${JSON.stringify(c.kindFines).replace(/</g, '\\u003c')}[_kind])${c.kindFines.sweep ? `||(!_kind&&!active.rows.some(r=>r.flags&32)&&${js(c.kindFines.sweep)})` : ''}||_cfg.fine,'']);`]);
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines
   if (british) edits.push(['British English', '<html lang="en">', `<html lang="${aussie ? 'en-AU' : 'en-GB'}">`]);

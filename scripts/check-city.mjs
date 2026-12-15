@@ -285,13 +285,13 @@ try {
 
   // a paid side whose rules carry a rate (owner pick 2026-12-14, "Hours + price"): the card says the rate an hour and the longest
   // stay, the hours from the side's own rules and the zone, and no paid hours among the facts
-  const priced = await p.evaluate(async () => { for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => r.kind === 'paid' && r.kindRules.some((k) => k.paid))) return { c: String(b.c), m: PLACE.midpoint(b.g) }; return null; });
+  const priced = await p.evaluate(async () => { for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => r.kind === 'paid' && r.kindRules.some((k) => k.paid && k.paid.rate))) return { c: String(b.c), m: PLACE.midpoint(b.g) }; return null; });
   if (priced) {
     await p.evaluate((q) => map.setView([q.m[1], q.m[0]], 17, { animate: false }), priced);
     await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c), { timeout: 30000, polling: 250 }, priced).catch(() => {});
-    const v = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.kind === 'paid' && x.side.rows[0].kindRules.some((k) => k.paid)); if (!o) return null;
+    const v = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.kind === 'paid' && x.side.rows[0].kindRules.some((k) => k.paid && k.paid.rate)); if (!o) return null;
       openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
-      const p0 = o.side.rows[0].kindRules.find((k) => k.paid).paid;
+      const p0 = o.side.rows[0].kindRules.find((k) => k.paid && k.paid.rate).paid;
       return { price: el('.pcard .pprice'), hours: el('.pcard .phours'), zone: el('.pcard .pzone'), facts: el('.facts'), want: p0 }; }, priced);
     // (a city whose data leaves the longest stay or the zone out, Camden: the card says the rate alone)
     const stay = v && v.want.max > 0 ? ` · ${v.want.max > 60 && v.want.max % 60 === 30 ? Math.floor(v.want.max / 60) + '½ hours' : v.want.max % 60 ? v.want.max + ' min' : v.want.max / 60 + (v.want.max === 60 ? ' hour' : ' hours')} max` : '';
@@ -299,7 +299,21 @@ try {
       && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Daily|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b.*, (\d|all day$)/.test(v.hours) && v.zone === (v.want.zone || '')
       && !/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun) to (Mon|Tue|Wed|Thu|Fri|Sat|Sun)\b/.test(v.facts),
       `a paid side with a rate shows the rate, the longest stay, its hours and zone (${v && [v.price, v.hours, v.zone].join(' | ')})`);
-  } else if (city.kinds) console.log('no paid side carries a rate: its card keeps its hours as facts');
+  } else if (city.kinds) {
+    // a paid side whose rules carry its longest stay and zone but no rate (Sydney's: Waverley's 2021 fees are left out): the card
+    // says the stay, the hours and the zone; else its hours stay as facts
+    const stayed = await p.evaluate(async () => { for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => r.kind === 'paid' && r.kindRules.some((k) => k.paid && k.paid.max && !k.paid.rate))) return { c: String(b.c), m: PLACE.midpoint(b.g) }; return null; });
+    if (!stayed) console.log('no paid side carries a rate: its card keeps its hours as facts');
+    else {
+      await p.evaluate((q) => map.setView([q.m[1], q.m[0]], 17, { animate: false }), stayed);
+      await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c), { timeout: 30000, polling: 250 }, stayed).catch(() => {});
+      const v = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.kind === 'paid'); if (!o) return null;
+        openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
+        return { price: el('.pcard .pprice'), hours: el('.pcard .phours'), zone: el('.pcard .pzone'), want: o.side.rows[0].kindRules.find((k) => k.paid).paid }; }, stayed);
+      check(!!v && /^\d+(½)? (hours?|min) max$/.test(v.price) && !/an hour/.test(v.price) && /^(Mon|Tue|Wed|Thu|Fri|Sat|Sun|Daily)\b.*, (\d|all day$)/.test(v.hours) && v.zone === (v.want.zone || ''),
+        `a paid side with no rate shows its longest stay, its hours and zone, never a price (${v && [v.price, v.hours, v.zone].join(' | ')})`);
+    }
+  }
 
   // address search
   const addr = await p.evaluate(async () => { const b = (await PLACE.load()).find((x) => x.n && x.o); return b ? { q: (b.n[0] % 2 ? b.n[0] : b.n[0] + 1) + ' ' + b.s, s: b.s } : null; });
@@ -544,16 +558,21 @@ try {
   if ((city.languages || []).includes('en-AU')) {
     const pick = await p.evaluate(async () => {
       const blocks = await PLACE.load(), mid = (bl) => ({ c: String(bl.c), m: PLACE.midpoint(bl.g) });
-      const cw = blocks.find((bl) => bl.d.some(([, , rules]) => rules.length < 7 && rules.some((r) => (r[5] & 32) && r[0] === 3 && r[1] === 7)));
-      const paid = blocks.find((bl) => bl.d.some(([, , rules]) => rules.every((r) => r[5] & 128)));
+      // (a clearway on Wednesdays from a whole hour: Brisbane's from 7am, Sydney's from 6am)
+      const isCw = (r) => (r[5] & 32) && r[0] === 3 && Number.isInteger(r[1]) && r[1] >= 5 && r[1] <= 9;
+      // (fewer than 7 rules, not a side no stopping at any time; or more with a public holiday's own hours, on listed dates: Sydney's)
+      const cw = blocks.find((bl) => bl.d.some(([, , rules]) => (rules.length < 7 || rules.some((r) => r[0] === -1)) && rules.some(isCw)));
+      const paid = blocks.find((bl) => bl.d.some(([, , rules]) => rules.length && rules.every((r) => r[5] & 128)));
       const ns = blocks.find((bl) => bl.d.every(([, , rules]) => rules.length === 7 && rules.every((r) => r[5] & 64)));
-      return { cw: cw && mid(cw), paid: paid && mid(paid), ns: ns && mid(ns) };
+      const from = cw && cw.d.flatMap(([, , rules]) => rules).find(isCw)[1];
+      const rated = !!paid && paid.d.some(([, , rules]) => rules.some((r) => r[7] && r[7].rate));
+      return { cw: cw && mid(cw), from, paid: paid && mid(paid), rated, ns: ns && mid(ns) };
     });
-    check(!!(pick.cw && pick.paid && pick.ns), 'en-AU: a clearway from 7am on Wednesdays, a metered side and a no stopping side exist');
+    check(!!(pick.cw && pick.paid && pick.ns), `en-AU: a clearway from ${pick.from || 7}am on Wednesdays, a metered side and a no stopping side exist`);
     if (pick.cw && pick.paid && pick.ns) {
-      // Wednesday 8am in the city: an hour into a 7am clearway (the next Wednesday, so no holiday)
-      const wed = await p.evaluate(() => { const t = new Date(); for (let i = 0; i < 14; i++) { const d = new Date(+t + i * 864e5), q = sfParts(d);
-        if (new Date(Date.UTC(q.y, q.mo - 1, q.da)).getUTCDay() === 3 && i > 0) return +sfWallToInstant(q.y, q.mo, q.da, 8, 0); } return null; });
+      // Wednesday an hour into the clearway in the city (8am into a 7am clearway; the next Wednesday, so no holiday)
+      const wed = await p.evaluate((h) => { const t = new Date(); for (let i = 0; i < 14; i++) { const d = new Date(+t + i * 864e5), q = sfParts(d);
+        if (new Date(Date.UTC(q.y, q.mo - 1, q.da)).getUTCDay() === 3 && i > 0) return +sfWallToInstant(q.y, q.mo, q.da, h + 1, 0); } return null; }, pick.from);
       const g = await b.newPage();
       await g.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await g.setBypassServiceWorker(true);
@@ -580,15 +599,18 @@ try {
       };
       const cw = await sheet(pick.cw, 'cw');
       check(cw.lang === 'en-AU' && !cw.item, `en-AU: the page says en-AU, with no language switch (${cw.lang})`);
-      check(/^Clearway$/.test(cw.kicker) && /^Until \d{1,2}(:\d\d)?(am|pm)$/.test(cw.head) && cw.facts.some((f) => /^Fine \$518$/.test(f)) && cw.after === city.words.afterpass,
+      // (its line, then where its hours come from where the city says so: city.json srcAfterpass, Sydney's 2018 data)
+      check(/^Clearway$/.test(cw.kicker) && /^Until \d{1,2}(:\d\d)?(am|pm)$/.test(cw.head) && cw.facts.some((f) => f === `Fine ${city.fine}`) && cw.after.startsWith(city.words.afterpass)
+        && (!city.srcAfterpass || Object.values(city.srcAfterpass).some((t) => cw.after.includes(t))),
         `en-AU: a clearway side in its window reads "Clearway / Until …", its fine and tow line (${cw.kicker} ${cw.head} · ${cw.facts.join(' · ')})`);
       check(!/\d ?(AM|PM)\b|\b\d{1,2}\/\d{1,2}\b|\d\.\d\d(am|pm)/.test(cw.text + ' ' + cw.bar) && /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(cw.bar)
         && !/\bcurb|\bcolor|\bneighborhood|\bticket\b|\bPCN\b|bank holiday|[Nn]o parking/.test(cw.text), `en-AU: Australian words, dates day first, the clock as "7am" (${cw.bar})`);
       const paid = await sheet(pick.paid, 'paid');
-      check(/^(Metered parking|Free until)$/.test(paid.kicker) && /^\$\d+\.\d\d an hour · \d+ hours? max/.test(paid.pcard) && paid.after === city.paidAfterpass,
-        `en-AU: a metered side reads "Metered parking" and its price (${paid.kicker} · ${paid.pcard})`);
+      // (its price where its data has one: Sydney's carries its longest stay only)
+      check(/^(Metered parking|Free until)$/.test(paid.kicker) && (pick.rated ? /^\$\d+\.\d\d an hour · \d+ hours? max/ : /^\d+(½)? (hours?|min) max/).test(paid.pcard) && paid.after.startsWith(city.paidAfterpass),
+        `en-AU: a metered side reads "Metered parking" and its price or its longest stay (${paid.kicker} · ${paid.pcard})`);
       const ns = await sheet(pick.ns, 'ns');
-      check(/No stopping/i.test(ns.kicker) && ns.facts.some((f) => f === `Fine ${city.kindFines.nostop}`) && ns.after === city.noStopAfterpass,
+      check(/No stopping/i.test(ns.kicker) && ns.facts.some((f) => f === `Fine ${city.kindFines.nostop}`) && ns.after.startsWith(city.noStopAfterpass),
         `en-AU: a no stopping side reads "No stopping", its own fine and line (${ns.kicker} ${ns.head} · ${ns.facts.join(' · ')})`);
       check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `en-AU: the weather in Celsius (${weather.length} reads)`);
       await g.close();
@@ -670,7 +692,7 @@ try {
   // says the disc and the limit, and it is drawn in the cerulean (the parking timer's chip: time-limit.test.mjs)
   if (city.limit) {
     const LIMIT_WORDS = {
-      en: [/^(Free for \d+ (hours?|min) Until \w|Free until \w+ \d)/i, /^Parking disc · \d+ (hours?|min) max$/],
+      en: [/^(Free for \d+ (hours?|min) Until \w|Free until \w+ \d)/i, /^(Parking disc · )?\d+ (hours?|min) max$/],
       da: [/^(Gratis i \d+ (timer|time|min\.) Til |Gratis til )/i, /^P-skive · maks\. \d+ (timer|time|min\.)$/],
       fr: [/^(Gratuit pendant \d+ heures Jusqu’à |Gratuit jusqu’à )/i, /^Disque de stationnement · \d+ h maximum$/],
       nl: [/^(\d+ uur gratis Tot |Gratis tot )/i, /^Parkeerschijf · max\. \d+ uur$/],
@@ -692,10 +714,11 @@ try {
         await new Promise((r) => setTimeout(r, 600));   // the layer translates as the sheet renders
         const el = (sel) => document.querySelector(sel)?.innerText.replace(/[\s\u00a0\u202f]+/g, ' ').replace(/\u2060/g, '').trim() || '';
         const pn = paidNext(o.side.rows[0]), on = !!pn && Date.now() >= +pn.start && Date.now() < +pn.end;
-        return { verdict: el('#sheetBody .verdict'), price: el('#sheetBody .pcard .pprice'), on, color: o.side.color };
+        return { verdict: el('#sheetBody .verdict'), price: el('#sheetBody .pcard .pprice'), on, color: o.side.color, disc: o.side.rows[0].kindRules.some((k) => k.paid && k.paid.disc) };
       }, at.c);
       const [verdict, price] = LIMIT_WORDS[lang];
-      check(!!v && verdict.test(v.verdict) && price.test(v.price) && (!v.on || /^(Free for|Gratis i|Gratuit pendant|\d+ uur gratis)/i.test(v.verdict)),
+      // (the disc on the card where its entry has one, never where it hasn't: Sydney's time limits)
+      check(!!v && verdict.test(v.verdict) && price.test(v.price) && (lang !== 'en' || /^Parking disc/.test(v.price) === v.disc) && (!v.on || /^(Free for|Gratis i|Gratuit pendant|\d+ uur gratis)/i.test(v.verdict)),
         `a time limited side in ${lang}: the stay while the limit holds, the disc and the limit on its card (${v && [v.verdict, v.price].join(' · ')})`);
       check(!!v && /#0b8fcf/i.test(v.color), `a time limited side in ${lang} is drawn in the cerulean, #0B8FCF (${v && v.color})`);
       await f.close();

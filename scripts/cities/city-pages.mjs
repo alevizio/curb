@@ -68,7 +68,8 @@ export function cityFacts(id) {
   const term = ruleTerm(c), sweeps = sweepsIn(c);
   // not twice (Toronto's winter parking), and not for a rule that switches on a cycle all year (Duluth's alternate side parking,
   // Syracuse's odd/even)
-  const covers = [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) && !(c.winter && (c.winter.weekly || c.winter.daily)) ? ['Winter rules'] : [])];   // Buffalo's half weeks keep it: its bus route ban
+  // (a city that covers only some of its streets names them instead, city.json covers: Sydney's Waverley, Chatswood and New Year's Eve)
+  const covers = c.covers || [cap(term), ...((winterish || c.winter) && !/winter/i.test(term) && !(c.winter && (c.winter.weekly || c.winter.daily)) ? ['Winter rules'] : [])];   // Buffalo's half weeks keep it: its bus route ban
   return { id, c, name: c.name, region: c.region || '', blocks: blocks.length, sides, generated: String(seg._meta.generated).slice(0, 10),
     term, sweeps, covers, nonWinter, flagged, season, listed: [...listed].sort(), path: '/' + id, about: `/${id}/about`,
     kinds: c.kinds ? kindsOf(c, seg) : null };
@@ -731,7 +732,7 @@ export function hubPage(facts) {
     return `<article class="ccard" id="${x.id}">
           <div class="chead"><h4><a href="${x.path}">${esc(x.name)}</a></h4><a class="go" href="${x.path}" aria-label="Open the ${esc(x.name)} map">Open the map →</a></div>
           <div class="tags">${x.covers.map((t) => `<span>${esc(t)}</span>`).join('')}</div>
-          <p class="upd">${x.live ? 'Sweeping schedules live from DataSF' : `Data built ${esc(day(x.generated))}`} · <a href="${x.about}">How it works</a></p>
+          <p class="upd">${x.live ? 'Sweeping schedules live from DataSF' : `Data built ${esc(day(x.generated))}`}${x.c && x.c.cardNote ? ` · ${esc(x.c.cardNote)}` : ''} · <a href="${x.about}">How it works</a></p>
           <details><summary>Sources (${srcs.length})</summary><ul>${list}</ul></details>
         </article>`;
   };

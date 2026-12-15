@@ -1099,6 +1099,10 @@
       "destination": "/brisbane/n/:slug.html"
     },
     {
+      "source": "/sydney",
+      "destination": "/sydney.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

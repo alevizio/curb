@@ -169,7 +169,9 @@ export function seoWords(c) {
   const term = ruleTerm(c), sweeps = sweepsIn(c), Term = term.replace(/\b\w/g, (ch) => ch.toUpperCase());
   const tagline = !sweeps && c.words.tagline;
   const long = `${c.name} ${Term} Map: ${sweeps ? 'Schedules by Block' : 'Tonight\'s Side by Block'} | CURB`;
-  const title = !tagline && long.length <= 60 ? long : `${c.name} ${Term} Map | CURB`;
+  // (a city that covers only some of its streets names them, city.json words.title: Sydney's Bondi, Chatswood and its New Year's Eve
+  // clearways)
+  const title = (c.words && c.words.title) || (!tagline && long.length <= 60 ? long : `${c.name} ${Term} Map | CURB`);
   const ticket = c.fine && (signFirst(c.fine) ? `a ${c.fine} ticket` : `a ticket of ${c.fine}`);
   const fine = ticket && !tagline ? (sweeps ? `A missed sweep is ${ticket}. ` : `The wrong side is ${ticket}. `) : '';
   // where the schedule comes from: the City's open data, or city.json words.source (Lodi's "the Borough's parking code")
