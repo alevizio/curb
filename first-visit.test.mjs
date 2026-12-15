@@ -105,12 +105,12 @@ describe('the continents (index.html CONTINENTS: Natural Earth\'s outlines under
   it('Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö and Geneva are the maps in Europe, and no "soon" pin is there, so its outlines load for them alone (2026-12-15)', () => {
     const { CITY_MAPS, CITY_SOON, continentAt } = maps();
     expect([...CITY_MAPS, ...CITY_SOON].filter((m) => continentAt(...m.center)?.id !== 'north-america').map((m) => m.id))
-      .toEqual(['amsterdam', 'brussels', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'florence', 'barcelona', 'copenhagen', 'gent', 'geneva', 'strasbourg', 'camden', 'malmo', 'rennes', 'valencia']);   // biggest map first
+      .toEqual(['brussels', 'amsterdam', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'florence', 'copenhagen', 'barcelona', 'gent', 'geneva', 'strasbourg', 'camden', 'malmo', 'rennes', 'valencia']);   // biggest map first (Brussels's blue zones and Copenhagen's 3 hour zones, 2026-12-15)
   });
   it('outside every map, the view of every map; on a continent with maps, of those alone', () => {
     // a visitor in Europe sees its maps, one in Florida North America's, one in Japan every map, at any zoom fitBounds picks
     // (never closer than 6)
-    expect(allView('lyon').ids).toEqual(['amsterdam', 'brussels', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'florence', 'barcelona', 'copenhagen', 'gent', 'geneva', 'strasbourg', 'camden', 'malmo', 'rennes', 'valencia']);
+    expect(allView('lyon').ids).toEqual(['brussels', 'amsterdam', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'florence', 'copenhagen', 'barcelona', 'gent', 'geneva', 'strasbourg', 'camden', 'malmo', 'rennes', 'valencia']);
     const us = allView('miami');
     for (const id of ['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva']) expect(us.ids).not.toContain(id);
     expect(us.ids.length).toBe(us.all - 17);
