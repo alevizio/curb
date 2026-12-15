@@ -1,0 +1,172 @@
+{
+ "id": "madrid",
+ "name": "Madrid",
+ "region": "Spain",
+ "tz": "Europe/Madrid",
+ "center": [
+  40.4265,
+  -3.7005
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   40.378036,
+   -3.742326
+  ],
+  [
+   40.489555,
+   -3.641305
+  ]
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-06": "Epiphany / Three Kings' Day",
+  "2026-04-02": "Maundy Thursday",
+  "2026-04-03": "Good Friday",
+  "2026-05-01": "Labour Day",
+  "2026-05-02": "Community of Madrid Day",
+  "2026-05-15": "San Isidro",
+  "2026-08-15": "Assumption of Mary",
+  "2026-10-12": "National Day of Spain",
+  "2026-11-02": "All Saints' Day (Monday after)",
+  "2026-11-09": "Our Lady of La Almudena",
+  "2026-12-07": "Constitution Day (Monday after)",
+  "2026-12-08": "Immaculate Conception",
+  "2026-12-25": "Christmas Day",
+  "2027-01-01": "New Year's Day",
+  "2027-01-06": "Epiphany / Three Kings' Day",
+  "2027-03-19": "Saint Joseph's Day",
+  "2027-03-25": "Maundy Thursday",
+  "2027-03-26": "Good Friday",
+  "2027-05-01": "Labour Day",
+  "2027-05-15": "San Isidro",
+  "2027-08-16": "Assumption of Mary (Monday after)",
+  "2027-10-12": "National Day of Spain",
+  "2027-11-01": "All Saints' Day",
+  "2027-11-09": "Our Lady of La Almudena",
+  "2027-12-06": "Constitution Day",
+  "2027-12-08": "Immaculate Conception",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+ "holidayRule": "all",
+ "cityHolidays": {
+  "2026-12-24": "Christmas Eve (the SER until 3 PM)",
+  "2026-12-31": "New Year's Eve (the SER until 3 PM)",
+  "2027-12-24": "Christmas Eve (the SER until 3 PM)",
+  "2027-12-31": "New Year's Eve (the SER until 3 PM)"
+ },
+ "cityHolidaysSource": "https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Servicio-de-Estacionamiento-Regulado-SER-Horario-delimitacion-territorial-y-ambitos-diferenciados-/?vgnextfmt=default&vgnextoid=6f18e4ce78dd6410VgnVCM1000000b205a0aRCRD&vgnextchannel=220e31d3b28fe410VgnVCM1000000b205a0aRCRD",
+ "fine": "€90",
+ "tow": null,
+ "fineSource": "https://datos.madrid.es/dataset/210104-0-multas-circulacion-detalle",
+ "fineNote": "The SER's fine for no ticket, half if paid within 20 days. Up to an hour past your ticket can be paid at the meter for €4; overstaying longer is a €30 fine",
+ "agency": "Ayuntamiento de Madrid (Servicio de Estacionamiento Regulado)",
+ "scheduleUrl": "https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Servicio-de-Estacionamiento-Regulado-SER-Horario-delimitacion-territorial-y-ambitos-diferenciados-/?vgnextfmt=default&vgnextoid=6f18e4ce78dd6410VgnVCM1000000b205a0aRCRD&vgnextchannel=220e31d3b28fe410VgnVCM1000000b205a0aRCRD",
+ "portal": "https://datos.madrid.es/",
+ "currency": "EUR",
+ "kinds": true,
+ "languages": [
+  "es-ES",
+  "en"
+ ],
+ "sources": [
+  {
+   "name": "Servicio de Estacionamiento Regulado (SER): calles y número de plazas, datos.madrid.es",
+   "url": "https://datos.madrid.es/dataset/218228-0-ser-calles",
+   "license": "CC BY 4.0, Ayuntamiento de Madrid",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Zonas del Servicio de Estacionamiento Regulado (SER), datos.madrid.es",
+   "url": "https://datos.madrid.es/dataset/200077-0-zona-ser",
+   "license": "CC BY 4.0, Ayuntamiento de Madrid",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Multas de circulación: detalle (the check of the hours and sides), datos.madrid.es",
+   "url": "https://datos.madrid.es/dataset/210104-0-multas-circulacion-detalle",
+   "license": "CC BY 4.0, Ayuntamiento de Madrid",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets (the blocks the SER's spaces are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors; data/madrid/segments.json is offered under the ODbL",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "SER: horario, delimitación territorial y ámbitos diferenciados (madrid.es)",
+   "url": "https://www.madrid.es/portales/munimadrid/es/Inicio/Movilidad-y-transportes/Servicio-de-Estacionamiento-Regulado-SER-Horario-delimitacion-territorial-y-ambitos-diferenciados-/?vgnextfmt=default&vgnextoid=6f18e4ce78dd6410VgnVCM1000000b205a0aRCRD&vgnextchannel=220e31d3b28fe410VgnVCM1000000b205a0aRCRD",
+   "license": "City page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Ordenanza Fiscal Reguladora de la Tasa por Estacionamiento de Vehículos en Determinadas Zonas de la Capital (2026 text)",
+   "url": "https://sede.madrid.es/eli/es-md-01860896/odnz/1998/12/18/(22)/con/20251010/spa/html",
+   "license": "City regulation",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Fiestas laborales 2026 and 2027 (BOE), and the City's local days",
+   "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+   "license": "Official gazette",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Data: Ayuntamiento de Madrid, datos.madrid.es (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)",
+ "creditUrl": "https://datos.madrid.es/",
+ "paidNote": "Pay at the meter or in an app with your plate · the price goes by your car's environmental label (0 Emisiones park free), and in blue spaces rises after the first hour",
+ "paidAfterpass": "The sign and the meter win.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the SER's blue and green spaces",
+  "rule": "Inside Madrid's SER area every space on the street is paid, Monday to Friday 9 AM to 9 PM and Saturday 9 AM to 3 PM (in August and on 24 and 31 December, 9 AM to 3 PM). Anyone may park in a blue space for up to 4 hours; green spaces are for the barrio's residents first, and anyone else pays more, 2 hours at most. The price goes by the car's environmental label. Sundays and holidays are free.",
+  "afterpass": "The sign and the meter win.",
+  "dataNotes": "The curbs come from the City's SER spaces (datos.madrid.es), one point per building number, each placed on the side of the OpenStreetMap street it lies on, or by its number's side where it lies on the line; a side shows the colour of most of its spaces. High rotation spaces are left out, and a street the map leaves blank is not in the data, not free.",
+  "alerts": "SER sides are paid, not closed: they have no alerts.",
+  "holidays": "The SER is free on Spain's, the Comunidad de Madrid's and the City's holidays, 14 a year, and on Sundays. On 24 and 31 December it runs 9 AM to 3 PM.",
+  "faq": [
+   [
+    "Where and when do you pay?",
+    "Everywhere inside the SER area: Monday to Friday 9 AM to 9 PM and Saturday 9 AM to 3 PM; in August, Monday to Saturday 9 AM to 3 PM, and on 24 and 31 December 9 AM to 3 PM. Sundays and holidays are free."
+   ],
+   [
+    "How much is it?",
+    "It goes by your car's environmental label: a blue space costs €0.30 (ECO) to €1.30 (B) the first hour, and more each hour after, up to 4 hours; a green space €0.50 to €2.45 an hour, 2 hours at most. 0 Emisiones cars don't pay. C label cars pay 10% less than the base rate until the end of 2026."
+   ],
+   [
+    "What if I stay too long?",
+    "Up to an hour past your ticket can be settled at the meter for €4. Past that, or with no ticket, the fine is €30 or €90, half if paid within 20 days."
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Sabe dónde<br>aparcar en<br>Madrid",
+  "h1Size": 62,
+  "sub": "Las plazas azules y verdes del SER, calle por calle, con su horario y su precio.",
+  "from": "con datos del Ayuntamiento",
+  "no": "PLAZA<br>VERDE",
+  "days": "LUNES A VIERNES",
+  "time": "9 <span class=\"to\">a</span> 21 <small>H</small>",
+  "tow": "",
+  "plate": "De pago <em>hasta 21 h</em>"
+ },
+ "words_es": {
+  "rule": "Dentro del área del SER de Madrid todas las plazas de la calle son de pago, de lunes a viernes de 9 a 21 h y los sábados de 9 a 15 h (en agosto y el 24 y el 31 de diciembre, de 9 a 15 h). En las plazas azules aparca cualquiera hasta 4 horas; las verdes son primero para los residentes del barrio, y el resto paga más, 2 horas como máximo. El precio depende de la etiqueta ambiental del coche. Domingos y festivos, gratis.",
+  "afterpass": "La señal y el parquímetro mandan.",
+  "paidAfterpass": "La señal y el parquímetro mandan.",
+  "paidNote": "Paga en el parquímetro o con una app con tu matrícula · el precio depende de la etiqueta ambiental del coche (los 0 Emisiones no pagan) y en las plazas azules sube después de la primera hora",
+  "dataNotes": "Las aceras salen de las plazas del SER del Ayuntamiento (datos.madrid.es), un punto por número de portal, cada uno en la acera de la calle de OpenStreetMap en la que está, o en la de su número si está sobre el eje; cada acera muestra el color de la mayor parte de sus plazas. Las plazas de alta rotación no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis.",
+  "zones": {
+   "Plaza azul (visitors)": "Plaza azul (visitantes)",
+   "Plaza verde (residents first)": "Plaza verde (prioridad para residentes)",
+   "Long stay area": "Ámbito disuasorio (larga estancia)",
+   "Hospital area": "Ámbito hospitalario"
+  },
+  "tagline": "las plazas azules y verdes del SER",
+  "alerts": "Las aceras del SER son de pago, no se cierran: no tienen alertas.",
+  "credit": "Datos: Ayuntamiento de Madrid, datos.madrid.es (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)"
+ }
+}

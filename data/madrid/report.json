@@ -1,0 +1,204 @@
+{
+ "generated": "2026-12-15T11:02:38.288Z",
+ "in": {
+  "points": 35172,
+  "spaces": 183835,
+  "byColour": {
+   "Azul": 4168,
+   "Verde": 30843,
+   "Naranja": 57,
+   "Rojo": 33,
+   "Alta": 71
+  },
+  "osmWays": 30164,
+  "blocks": 34722
+ },
+ "placement": {
+  "placed": 34370,
+  "spacesPlaced": 178938,
+  "unplaced": 802,
+  "unplacedStreets": {
+   "(Sin Asignar)": 50,
+   "JAIME EL CONQUISTADOR": 29,
+   "JUAN SEBASTIAN ELCANO": 29,
+   "BALBINA VALVERDE": 21,
+   "SAN SERAPIO": 21,
+   "TENIENTE COMPAIRED": 21,
+   "BALEARES": 20,
+   "VIA": 18,
+   "PEDRO RICO": 14,
+   "CUESTA": 14,
+   "PEDRO JUSTO DORADO DELLMANS": 13,
+   "A-2": 12,
+   "LEGANES": 11,
+   "CAMPO REAL": 11,
+   "AMAPOLAS": 10,
+   "CANALILLO": 10,
+   "PAZ": 10,
+   "DOCTOR RAMON CASTROVIEJO": 10,
+   "A-42": 10,
+   "TOREROS": 9,
+   "DOCTOR FEDERICO RUBIO Y GALI": 9,
+   "BARBARA DE BRAGANZA": 9,
+   "VILLARROBLEDO": 9,
+   "MARTIRES DE PARACUELLOS": 9,
+   "MELANCOLICOS": 9
+  },
+  "distanceFromCenterline": {
+   "p10": 1.6,
+   "median": 3.8,
+   "p90": 8.4
+  },
+  "withinTwoMetres": 6062,
+  "sidedByTheirNumber": 848,
+  "parityFit": {
+   "blocks": 7791,
+   "agree": 6146,
+   "spaces": 130956,
+   "spacesAgree": 112826,
+   "note": "blocks whose points lie 2 m or more off the line: how many have one odd side for 80% of their spaces, and the share of spaces on the side their number's parity has there",
+   "spacesShare": 0.862
+  }
+ },
+ "zoneTable": {
+  "inRange": 31837,
+  "sameBarrio": 31043,
+  "noRange": 54,
+  "noStreet": 602,
+  "noNumber": 2679,
+  "note": "each point's number against its street's odd or even ranges in \"Zonas del SER\"; sameBarrio: the range's zone is the point's own barrio"
+ },
+ "sides": {
+  "withPoints": 14086,
+  "drawn": 13649,
+  "skipped": 437,
+  "skippedWhy": {
+   "fewer than two spaces": 404,
+   "high rotation spaces (45 minutes at most, priced by the 45 minutes)": 33
+  },
+  "highRotationSpacesLeftOut": 384,
+  "byColour": {
+   "Azul": 1558,
+   "Verde": 12055,
+   "Naranja": 23,
+   "Rojo": 13
+  },
+  "mixedColours": 176,
+  "mixedExamples": [
+   "MENENDEZ PELAYO (29564145-14381692598|R)",
+   "MODESTO LAFUENTE (60030259-60030260|L)",
+   "RAFAEL CALVO (98959492-60018311|L)",
+   "TOLEDO (26495461-389931994|R)",
+   "ESPERANZA (26501347-26501346|L)",
+   "JOAQUIN MARIA LOPEZ (26025848-26025849|L)",
+   "FERNANDO EL CATOLICO (26025875-26025873|L)",
+   "HILARION ESLAVA (26025892-26025880|L)"
+  ]
+ },
+ "out": {
+  "blocks": 9179,
+  "sides": 13649,
+  "bothSides": 4470,
+  "noParity": 2825,
+  "parityConflicts": 1058,
+  "parityConflictExamples": [
+   "Calle Párroco Julio Morate (249398356-249398359)",
+   "Calle Alonso Carbonell (3666062286-249397677)",
+   "Calle de Ricardo Goizueta (1837483555-3326469039)",
+   "Calle del Acuerdo (26067266-26067265)",
+   "Calle de Bustamante (319001515-31010474)",
+   "Calle de Vara del Rey (31010701-31010514)",
+   "Calle Villa del Prado (31010703-31010512)",
+   "Calle de Valverde (25906425-25906426)"
+  ]
+ },
+ "fines": {
+  "2026-05": {
+   "serFines": 38771,
+   "noTicket": 30022,
+   "overstay": 8749,
+   "amounts": {
+    "noTicket 90": 30022,
+    "overstay 30": 8749
+   },
+   "inTheSerHours": 38771,
+   "hours": {
+    "10": 5046,
+    "11": 4270,
+    "12": 2087,
+    "13": 4087,
+    "14": 3255,
+    "15": 1919,
+    "16": 2358,
+    "17": 3242,
+    "18": 2716,
+    "19": 3179,
+    "20": 2665,
+    "09": 3947
+   },
+   "noTicketAtAnAddressCurbDraws": 27746,
+   "noTicketAtAnAddressCurbDrawsShare": 0.924
+  },
+  "2026-06": {
+   "serFines": 46768,
+   "noTicket": 35917,
+   "overstay": 10851,
+   "amounts": {
+    "noTicket 90": 35917,
+    "overstay 30": 10851
+   },
+   "inTheSerHours": 46768,
+   "hours": {
+    "10": 6127,
+    "11": 5228,
+    "12": 2713,
+    "13": 4645,
+    "14": 3905,
+    "15": 2119,
+    "16": 2917,
+    "17": 3852,
+    "18": 3133,
+    "19": 3944,
+    "20": 3313,
+    "09": 4872
+   },
+   "noTicketAtAnAddressCurbDraws": 32986,
+   "noTicketAtAnAddressCurbDrawsShare": 0.918
+  },
+  "2025-08": {
+   "serFines": 34551,
+   "noTicket": 29382,
+   "overstay": 5169,
+   "amounts": {
+    "noTicket 90": 29382,
+    "overstay 30": 5169
+   },
+   "inTheSerHours": 34551,
+   "hours": {
+    "10": 8148,
+    "11": 6334,
+    "12": 3847,
+    "13": 5947,
+    "14": 3174,
+    "09": 7101
+   },
+   "noTicketAtAnAddressCurbDraws": 27250,
+   "noTicketAtAnAddressCurbDrawsShare": 0.927
+  },
+  "note": "the SER's own fines (denunciante SER) for no ticket (90 €) and overstaying (30 €): their hours against the SER's (9 to 21, in August 9 to 15; the file has no day, so Saturday's 15 to 21 can't be told apart), and the no ticket fines whose address (street and number) is a point CURB placed on a side it draws"
+ },
+ "rates": {
+  "azul": "€0.30 to €1.30 the first hour (ECO to B label), 4 hours at most",
+  "verde": "€0.50 to €2.45 the first hour (ECO to B label), 2 hours at most",
+  "disuasorio": "€0.15 to €0.60 the first hour (ECO to B label), 12 hours at most",
+  "hospital": "€0.15 to €0.70 the first hour (ECO to B label), 4 hours at most"
+ },
+ "holidays": {
+  "count": 28,
+  "source": [
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-21667",
+   "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254",
+   "https://diario.madrid.es/blog/2026/10/10/calendario-laboral-2027-todos-los-dias-festivos-en-la-ciudad-de-madrid/"
+  ]
+ }
+}

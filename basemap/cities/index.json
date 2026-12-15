@@ -115,6 +115,11 @@
     "bytes": 5299445,
     "rev": 2
   },
+  "madrid": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 4150164
+  },
   "malden": {
     "build": "20261130",
     "maxzoom": 13,

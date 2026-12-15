@@ -911,6 +911,10 @@
       "destination": "/valencia.html"
     },
     {
+      "source": "/madrid",
+      "destination": "/madrid.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },
