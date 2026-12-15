@@ -437,8 +437,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   Barcelona (public 2026-12-15): the Àrea Blava, the Àrea Verda and the residents-only curbs from the City's sections (Open Data
   BCN, CC BY 4.0) placed on OpenStreetMap streets (ODbL, segments.json marked), in Spain's Spanish. See docs/multi-city/barcelona.md.
   Valencia and Madrid (public 2026-12-15), in Spain's Spanish the same way: Valencia's ORA blue zone (paid), orange zone (paid, then
-  residents only, the view above; a side only where its orange bays mark a quarter of its curb or 30 m, Lisbon's rule, after Street
-  View found bike lanes and motorcycle bays under thinner sides) and green zone (residents only, the never kind) from the colour of
+  residents only, the view above; a blue or orange side only where its bays mark a quarter of its curb or 30 m, Lisbon's rule,
+  after Street View found bike lanes and motorcycle bays under thinner sides) and green zone (residents only, the never kind) from the colour of
   its road markings (CC BY 4.0);
   Madrid's SER spaces (CC BY 4.0) on their streets, the paid card's price a span by the car's
   environmental label (city.json paidNote says so). Both on OpenStreetMap streets (ODbL, segments.json marked). See

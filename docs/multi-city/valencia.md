@@ -5,7 +5,7 @@ Built 2026-12-15 by [city-build.md](city-build.md), after Barcelona ([barcelona.
 the page's "paid, then residents only" view (below).
 Build: `node scripts/cities/valencia.mjs [--refresh]` (inputs cached in `private/cache/valencia/`, about 110 MB: the ordinary
 white bays are 188,220 strokes), tests: `npx vitest run scripts/cities/valencia.test.mjs`. Output: `data/valencia/segments.json`
-(0.47 MB), `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
+(0.44 MB), `city.json`, `report.json`. Every number below is in `report.json`. No people's names.
 
 ## Short version
 
@@ -18,12 +18,12 @@ white bays are 188,220 strokes), tests: `npx vitest run scripts/cities/valencia.
   33,423 lines of "Aparcamientos ORA", read from "Señalización Horizontal", which holds the same lines to the vertex with the
   street each is on. Each stroke is placed on an OpenStreetMap street (ODbL), so `segments.json` is a derived database of
   OpenStreetMap, offered under the ODbL (`_meta.license`; city.json marks the source `derived`).
-- **854 sides on 646 blocks**: 513 blue (272 at the centre's rate, 241 at the rest's), 258 orange, 83 green.
+- **796 sides on 607 blocks**: 455 blue (234 at the centre's rate, 221 at the rest's), 258 orange, 83 green.
 - **The orange zone is paid, then residents only** (the owner's pick B, built 15 December 2026): 258 sides, 13.9 km of curb in
   Ciutat Vella (66 sides, paid to 8 PM), Russafa, El Botànic, La Roqueta and La Petxina (192, to 7 PM). In its hours the page is a
   paid side ("Aparcamiento de pago / hasta las 20 h", the card at €2.10 an hour, 2 hours max); outside them "Solo residentes hasta
   / jue. 9 h" in red, the card under it and the zone's line; its alerts warn before the residents' hours. A side shows only where
-  its orange bays mark a quarter of its curb or 30 m (15 thinner sides left out).
+  its orange bays mark a quarter of its curb or 30 m (15 thinner sides left out); blue sides the same (58 left out).
 - **The paid card**: "€1.00 an hour · 2 hours max" in Ciutat Vella, L'Eixample and Extramurs, "€0.80 an hour" elsewhere, the
   first hour's price (the rate isn't by the car's label in Valencia), the side's hours and "Zona Azul (visitors)".
 - **In Spain's Spanish** (lib/i18n-es.js 'es-ES', Barcelona's dialect), English on a browser whose first language is English.
@@ -96,10 +96,10 @@ tickets as Madrid has.
   1|32|256) cut at midnight, a weeknight 8 PM to midnight and midnight to 9 AM, Saturday 3 PM to Monday 9 AM day by day, and on
   the holidays' dates the paid hours too (rules on `dates` lists, `hol12345` for a weekday's, `hol6` for a Saturday's: a holiday
   stops the paid rules, and the orange zone is residents only all day then).
-- **An orange side** needs its orange bays along a quarter of the block's curb (less 20 m of corners, at least half of it) or 30 m
-  (`orangeEnough`, Lisbon's rule for a side's lines): Street View found Gran Via de Ferran el Catòlic's 107 m northeast side drawn
-  orange from 6 m of strokes at its corner, a bike lane, and Carrer de les Garrigues's 127 m from 21 m, motorcycle bays. 15 sides
-  are left out so.
+- **A blue or orange side** needs its bays of that colour along a quarter of the block's curb (less 20 m of corners, at least half
+  of it) or 30 m (`oraEnough`, Lisbon's rule for a side's lines): Street View found Gran Via de Ferran el Catòlic's 107 m northeast
+  side drawn orange from 6 m of strokes at its corner, a bike lane, and Carrer de les Garrigues's 127 m from 21 m, motorcycle bays.
+  15 orange and 58 blue sides are left out so (the blue ones checked below); the blue sides read earlier all stay.
 - **Labels**: compass sides (the City's ORA lines carry no house numbers; "Portales de las calles" has them by street code, a
   later step); `h` the barrio of the block's middle (the City's names, accents restored).
 
@@ -156,6 +156,21 @@ for a quarter of the curb or 30 m (above). A second round, on sides it keeps:
 
 Six of six read agree.
 
+### Blue sides the same rule leaves out (15 December 2026)
+
+58 blue sides had their blue bays along under a quarter of the curb and under 30 m. Six of them, at the strokes and along the rest:
+
+| Side | Imagery | What the street shows | Verdict on leaving it out |
+|---|---|---|---|
+| Carrer de Fèlix Pizcueta, northeast (Colón to Ciril Amorós, 149 m; 9 m of blue at its south end) | May 2024 | A pavement with no bays along it; the motorcycles park across the street | Agrees |
+| Avinguda de Peris i Valero, northwest (Cadis to Sueca, 133 m; 13 m of blue) | Sep 2026 | Two cars where the strokes are; a bike lane and a crossing along the rest | Agrees |
+| Carrer del Pintor Vilar, north (Hug de Montcada to Almassora, 86 m; 16 m) | May 2024 | A pedestrian corner and bins past the few bays | Agrees |
+| Carrer del Comte d'Altea, northwest (Salamanca to Av. de Jacinto Benavente, 128 m; 16 m at its end) | May 2024 | A two way bike lane along the curb, a garage ramp | Agrees |
+| Carrer de Jesús, southeast (Sant Francesc de Borja to Salas Quiroga, 98 m) | May 2024 | Roadworks barriers along it | Can't tell |
+| Carrer d'Emili Baró, east (Rector Zaragoza to Francesc Martínez, 55 m; 5 m) | May 2024 | A bus stop on its first half, then cars, the bay paint unreadable | Can't tell |
+
+Four of four read agree: those sides were mostly something else, so the map now leaves them blank (no data), never paid.
+
 ## What the page says, in Spain's Spanish
 
 The page translates as it renders (`languages: ['es-ES', 'en']`). A blue side in L'Eixample, Tuesday 15 December, 11 AM:
@@ -211,8 +226,6 @@ night.
 
 - Whether the blue zone keeps its hours in August (the ORA's pages name no August hours).
 - Fallas 2027's dates. In Fallas the orange zone is residents only all day; the map says paid in its hours then.
-- 63 blue sides have the same thin cover the orange rule now catches (blue bays under a quarter of the curb and under 30 m):
-  not checked on Street View, left as they are.
 - La Petxina's orange zone (from July 2025, as reported) on newer imagery: Street View there is from 2023 and 2024.
 - The meaning of the white ORA bays, and the fine's amount.
 - The side where all of a block's strokes lie on one side of OSM's line but the street has parking on both (Passeig de la
