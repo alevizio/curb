@@ -8,7 +8,7 @@ of them still needs that a US or Canadian city doesn't. The cities queued on 14 
 | Barcelona | paid zones: trams and horaris | CC BY 4.0 | Spanish |
 | Camden (London) | bays and suspensions | OGL v3 | English |
 | Strasbourg | parking rows | Licence Ouverte | French |
-| Valencia, Madrid | ORA lines, SER points | CC BY | Spanish |
+| Valencia, Madrid | ORA lines, SER points | CC BY | Spanish (built 15 December as local previews: [valencia.md](valencia.md), [madrid.md](madrid.md)) |
 | Paris, Rennes | parking data | ODbL (share-alike: mark the data files) | French |
 | Stockholm | service days (servicedagar), on OpenStreetMap streets | free reuse, no licence; streets ODbL (marked) | Swedish (public 15 December: [stockholm.md](stockholm.md)) |
 | Amsterdam, Den Haag | every bay, RDW's paid areas, on the national road file (NWB) | CC0 | Dutch (public 15 December: [amsterdam.md](amsterdam.md), [den-haag.md](den-haag.md)) |
