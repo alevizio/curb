@@ -99,15 +99,17 @@ try {
 
   // a no parking rule that is not a sweep (flag 32: Chicago's winter overnight ban, 2026-12-01) reads "no parking" on the sheet
   // and the hover card, never as a sweep nor its season; a winter page (Toronto) words its own
-  // (a timed ban, not a never side, nor the residents' hours of a side paid by day, which the checks below read: `mix`)
+  // (a timed ban, not a never side, nor the residents' hours of a side paid by day, which the checks below read: `mix`, nor a side
+  // with a loading zone's hours, flag 1024, which read as a loading zone: the check below)
   const ban = city.winter ? null : await p.evaluate(async () => {
-    for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some((r) => (r.flags & 32) && !r.kind && !r.mix)) return { c: String(b.c), m: PLACE.midpoint(b.g) };
+    for (const b of await PLACE.load()) { const rows = PLACE.rowsOf(b), loads = new Set(rows.filter((r) => r.flags & 1024).map(sideKeyOf));
+      if (rows.some((r) => (r.flags & 32) && !r.kind && !r.mix && !loads.has(sideKeyOf(r)))) return { c: String(b.c), m: PLACE.midpoint(b.g) }; }
     return null;
   });
   if (ban) {
     await p.evaluate((q) => map.setView([q.m[1], q.m[0]], 17, { animate: false }), ban);
     await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c), { timeout: 30000, polling: 250 }, ban).catch(() => {});
-    const b = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.ns && isBanRow(x.side.row) && !x.side.rows[0].mix); if (!o) return null;
+    const b = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.ns && isBanRow(x.side.row) && !x.side.rows.some((r) => r.flags & 1024) && !x.side.rows[0].mix); if (!o) return null;
       openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
       return { permit: (Number(o.side.row.flags) & 256) !== 0, facts: el('.facts'), sched: el('.asched'), peek: el('.peek'), tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, ban);
     // (a permit holders' rule, flag 256 in Camden, reads as its sign: "Permit only" in the facts, "· permit holders only")
@@ -160,6 +162,8 @@ try {
   // no countdown, no alerts
   if (city.kinds) {
     for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i], ['permit', /^Permit holders only Any time$/i],
+      // (a loading zone at all times, seven all-day rules flagged 1024: Perth's, its own kind on the page)
+      ['loading', /^Loading zone (At )?any time$/i],
       // (a city whose paid sides charge around the clock, Copenhagen's: "Paid parking Any time", city-page.mjs)
       ['paid', /^(Paid parking (Until \d|Any time)|Free until \w+ \d)/i],
       // a time limited side (rule flag 512): Geneva's Blue Zone "Parking disc / Until 7PM"; a city whose city.json has `limit` says the
@@ -168,7 +172,8 @@ try {
       const at = await p.evaluate(async (k) => {
         // a side for permit holders at every hour (Gent's residents' streets) is a never row with flag 256 (lib/city.js), and its
         // own kind on the page (city-page.mjs's permit edits)
-        const is = (r) => (k === 'permit' ? r.kind === 'never' && (r.flags & 256) : k === 'never' ? r.kind === 'never' && !(r.flags & 256) : r.kind === k);
+        const is = (r) => (k === 'permit' ? r.kind === 'never' && (r.flags & 256) : k === 'loading' ? r.kind === 'never' && (r.flags & 1024)
+          : k === 'never' ? r.kind === 'never' && !(r.flags & (256 | 1024)) : r.kind === k);
         for (const b of await PLACE.load()) if (PLACE.rowsOf(b).some(is)) return { c: String(b.c), m: PLACE.midpoint(b.g) };
         return null;
       }, kind);
@@ -290,14 +295,17 @@ try {
   // and Northbridge; city-page.mjs's mixed edits, MIX_JS `lim`), an hour into a paid window a day on, an hour into a time limited one
   // and an hour after a paid window ends where nothing else begins: a paid side (its card and line, the meter's colour); the time
   // limit kind ("Free for 1 hour / Until …", its card and line, the cerulean, the parking timer's chip); "Free until" the next paid or
-  // time limited hours, green. Never alerts.
+  // time limited hours, green. Never alerts. A loading zone (rule flag 1024, owner pick 2026-12-16: Perth's), an hour into its hours
+  // a day on: "Loading zone / Until …" in red, "Loading zone" in the facts with its own fine (city.json kindFines.loading), its limit and
+  // who it is for on the schedule line, its line (city.json loadingAfterpass), alerts for it, the hover card's "Loading zone until";
+  // never the city's word for its no parking hours ("Clearway"), nor "no parking".
   const at = await p.evaluate(async () => {
     const first = (rs, t) => rs.map((r) => nextSweep(r, new Date(t))).filter(Boolean).sort((a, z) => a.start - z.start)[0];
     const on = (rs, t) => rs.some((r) => { const n = nextSweep(r, new Date(t)); return n && +n.start <= t; });
     const out = {}, day = Date.now() + 864e5;
     for (const bl of await PLACE.load()) {
       const rows = PLACE.rowsOf(bl);
-      const lim = rows.find((r) => r.mixLim);
+      const lim = rows.find((r) => r.mixLim), ld = rows.find((r) => (r.flags & 1024) && !r.kind);
       if (lim && !out.lim) {
         out.limSeen = true;
         const { mixPaid: paid, mixLim: lims } = lim;
@@ -309,6 +317,10 @@ try {
         const pw = first(paid, day);
         if (pw && lw && free) out.lim = { c: String(bl.c), k: sideKeyOf(lim), m: PLACE.midpoint(bl.g), paid: +pw.start + 36e5, limit: +lw.start + 36e5, free };
       }
+      if (ld && !out.ld) {
+        const w = first(rows.filter((r) => sideKeyOf(r) === sideKeyOf(ld) && (r.flags & 1024)), day);
+        if (w && w.end - w.start > 2 * 36e5) out.ld = { c: String(bl.c), k: sideKeyOf(ld), m: PLACE.midpoint(bl.g), in: +w.start + 36e5 };
+      }
     }
     return out;
   });
@@ -316,7 +328,7 @@ try {
     const w = await b.newPage();
     await w.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await w.setBypassServiceWorker(true);
-    w.on('pageerror', (e) => errors.push('paid, then time limited: ' + e.message));
+    w.on('pageerror', (e) => errors.push('paid, then time limited, or a loading zone: ' + e.message));
     await w.evaluateOnNewDocument((t) => {
       try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {}
       const D = Date, off = t - D.now(); class FD extends D { constructor(...a) { super(...(a.length ? a : [D.now() + off])); } static now() { return D.now() + off; } } window.Date = FD;
@@ -348,6 +360,13 @@ try {
     check(!!free && free.color === free.green && free.ov === free.green && /^Free until \w+ \d/i.test(free.verdict) && !free.alerts && /^Free until /.test(free.tip),
       `paid, then time limited: after its paid hours "Free until" the next ones, green, no alerts (${free && free.verdict})`);
   } else if (at.limSeen) check(false, 'paid, then time limited: a side with a paid, a time limited and a free hour to read');
+  if (at.ld) {
+    const ld = await lookAt(at.ld, at.ld.in);
+    check(!!ld && /^Loading zone Until \d/i.test(ld.verdict) && ld.color === ld.red && ld.facts.some((f) => /^Loading zone \w/.test(f))
+      && (!(city.kindFines && city.kindFines.loading) || ld.facts.includes(`Fine ${city.kindFines.loading}`)) && /loading zone, (\d+ min )?for vehicles loading/.test(ld.sched)
+      && (!city.loadingAfterpass || same(ld.after, city.loadingAfterpass)) && ld.alerts && /^Loading zone until /.test(ld.tip) && !/clearway|no parking/i.test(`${ld.verdict} ${ld.facts[0]} ${ld.sched} ${ld.after} ${ld.tip}`),
+      `a loading zone in its hours: "Loading zone", its fine, limit and line, alerts, never "${(city.words_au && city.words_au.ban) || 'No parking'}" (${ld && [ld.verdict, ld.facts.join(' · '), ld.sched].join(' | ')})`);
+  }
 
   // calendar time zone and a saved alert: on a curb with a coming rule. A city whose every rule follows the City's
   // declaration (Calgary's and Winnipeg's snow routes) has none while it waits; its declared checks below cover both.
@@ -654,7 +673,8 @@ try {
       const blocks = await PLACE.load(), mid = (bl) => ({ c: String(bl.c), m: PLACE.midpoint(bl.g) });
       // (a clearway on Wednesdays from 5 to 9am: Brisbane's from 7am, Sydney's from 6am, Perth's from 7:30am, "7:30")
       const hourOf = (h) => { const m = /^(\d{1,2}):(\d\d)$/.exec(String(h)); return m ? +m[1] + m[2] / 60 : +h; };
-      const isCw = (r) => (r[5] & 32) && r[0] === 3 && hourOf(r[1]) >= 5 && hourOf(r[1]) <= 9;
+      // (never a loading zone's hours, flag 1024, which read as a loading zone)
+      const isCw = (r) => (r[5] & 32) && !(r[5] & 1024) && r[0] === 3 && hourOf(r[1]) >= 5 && hourOf(r[1]) <= 9;
       // (a clearway side: not no stopping or for permit holders at any time, not paid around its clearway; in a city whose every
       // clearway is a metered kerb's, Perth's, one paid around its clearway, read in the clearway's hours)
       const cwSide = (paid) => (bl) => bl.d.some(([, , rules]) => !rules.every((r) => r[5] & 320) && rules.some((r) => r[5] & 128) === paid && rules.some(isCw));
@@ -686,7 +706,7 @@ try {
         await g.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), q);
         await g.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, q.c).catch(() => {});
         // (never a side paid, then clearway: the checks above read it)
-        await g.evaluate((c, k, mix) => { const o = segCache.find((x) => String(x.group.cnn) === c && (k === 'cw' && mix ? !!x.side.rows[0].mix : !x.side.rows[0].mix) && (k === 'cw' ? x.side.ns && x.side.rows.some((r) => r.flags & 32) : k === 'paid' ? x.side.kind === 'paid' : x.side.kind === 'nostop'));
+        await g.evaluate((c, k, mix) => { const o = segCache.find((x) => String(x.group.cnn) === c && (k === 'cw' && mix ? !!x.side.rows[0].mix : !x.side.rows[0].mix) && (k === 'cw' ? x.side.ns && x.side.rows.some((r) => (r.flags & 32) && !(r.flags & 1024)) : k === 'paid' ? x.side.kind === 'paid' : x.side.kind === 'nostop'));
           if (o) openSheet(o.group, o.side.key); }, q.c, pickSide, !!pick.cwMix);
         await new Promise((r) => setTimeout(r, 600));   // the layer words the card as it renders
         return g.evaluate(() => ({ lang: document.documentElement.lang, item: !!document.getElementById('imLang'), bar: document.getElementById('barDate')?.textContent || '',

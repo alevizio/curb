@@ -34,6 +34,10 @@ describe('saved rules', () => {
     expect(sanitizeRule({ ...sf, flags: 35 }).flags).toBe(33);          // holidays too (1) and no parking (32); towable (2) is not kept
     expect(sanitizeRule({ ...sf, flags: 32 }).flags).toBe(32);
   });
+  it('mark a loading zone\'s hours (1024: Perth\'s), so its pushes say "loading zone"', () => {
+    expect(sanitizeRule({ ...sf, flags: 1056 }).flags).toBe(1056);
+    expect(sanitizeRule({ ...sf, flags: 1057 | 2 }).flags).toBe(1057);
+  });
   it('mark a winter rule (Madison\'s alternate side parking) and keep a whole season of its dates', () => {
     const odd = [];
     for (let t = Date.parse('2026-11-15T12:00Z'); t <= Date.parse('2027-03-15T12:00Z'); t += 2 * 864e5) odd.push(new Date(t).toISOString().slice(0, 10));

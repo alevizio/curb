@@ -54,10 +54,10 @@ export function sanitizeRule(rule) {
   };
   // a rule that runs on holidays anyway (1), a side-switching rule, applied only while the City enforces it (4; lib/city.js),
   // one closing both sides (8), a City crew sweep that the City's other holidays stop too (16), a no parking rule that is
-  // not a sweep (32: its night push says "no parking"), or one for cars without the zone's permit (256: Camden's "permit
-  // holders only", Amsterdam's "vergunninghouders", Gent's residents' bays, in its pushes); absent on every San Francisco and
-  // Boston rule
-  const flags = Number(rule.flags) & (61 | 256);
+  // not a sweep (32: its night push says "no parking"), one for cars without the zone's permit (256: Camden's "permit
+  // holders only", Amsterdam's "vergunninghouders", Gent's residents' bays, in its pushes), or a loading zone's (1024: Perth's,
+  // "loading zone" in its pushes); absent on every San Francisco and Boston rule
+  const flags = Number(rule.flags) & (61 | 256 | 1024);
   if (flags) out.flags = flags;
   // A seasonal rule's months (Boston sweeps April to November): kept only when they leave some month out, so a
   // rule swept all year, every SF rule among them, stores exactly as before.

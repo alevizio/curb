@@ -173,4 +173,8 @@ describe('a rule in plain words', () => {
     const weekends = [...[1, 2, 3, 4, 5].map((d) => [d, 8, 18, 31, 0, 128, 0, 'p10']), ...[6, 0].map((d) => [d, 9, 21, 31, 0, 512, 0, 'p11'])];
     expect(kindWords(undefined, weekends, { ...ctx, limitName: 'Time limit' })).toBe('Paid Mon to Fri 8 AM to 6 PM; Time limit Sat and Sun 9 AM to 9 PM');
   });
+  it('says a loading zone\'s hours as its sign does, never as no parking (Perth\'s, flag 1024)', () => {
+    expect(sideText([1, 2, 3, 4, 5, 6].map((d) => [d, 8, 18, 31, 0, 1056, 0, 'p4']), ctx)).toBe('Loading zone Mon to Sat 8 AM to 6 PM');
+    expect(kindWords('never', [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, 1057, 0, 'p4']), ctx)).toBe('Loading zone, any time');
+  });
 });

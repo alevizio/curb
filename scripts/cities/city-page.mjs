@@ -191,6 +191,12 @@ function cityPage(id) {
   const limitV = withDisc ? `${limitName}, with a parking disc` : limitName;
   // ...and a side for permit holders at every hour (seven all-day rules flagged 256: Gent's residents' streets), a kind of its own
   const permitKind = permits && data.b.some((b) => b.d.some(([, , rules]) => rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 256))));
+  // A loading zone (rule flag 1024 on a no parking rule, owner pick 2026-12-16: Perth's): no parking for other cars in its hours, as
+  // Paris's delivery bays are, worded as its sign ("Loading zone", its limit, for vehicles loading) wherever the page says "no
+  // parking" for it, so a city's own word for its no parking hours (Perth's "Clearway") never names it; one at all times is a kind of
+  // its own, as a permit side's (its seven all-day rules a never row to lib/city.js)
+  const loading = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 1024)));
+  const loadingKind = loading && data.b.some((b) => b.d.some(([, , rules]) => rules.length === 7 && rules.every((r) => r[1] === 0 && r[2] === 24 && (r[5] & 1024))));
   // ...and a side paid in set hours and for permit holders only outside them (owner pick 2026-12-15, "Build the view":
   // Valencia's orange zone, Lisbon's curbs paid by day and residents' at night): its paid rules (flag 128) beside permit ones; else
   // a side paid in set hours and no parking in others (owner pick 2026-12-15, "paid, then clearway": Brisbane's meters under a
@@ -361,7 +367,7 @@ function cityPage(id) {
   const alertsWord = words.tagline ? 'with alerts' : 'with an alert the night your side closes';
   // A city with no parking rules that are not sweeps (flag 32: Toronto's North York night ban): its alerts keep the flag,
   // and the page says "no parking" where it would say swept
-  const bans = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 32))), flagMask = (bans ? 61 : 29) | (permits ? 256 : 0);
+  const bans = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 32))), flagMask = (bans ? 61 : 29) | (permits ? 256 : 0) | (loading ? 1024 : 0);
   const zones = !!(c.winter && c.winter.nightly && c.winter.nightly.zones);   // closures by zone (Trois-Rivières)
   // no sweeping at all, only no parking and declared rules (Toronto; not Chicago, whose winter ban sits beside its sweeps)
   const onlyBans = bans && data.b.every((b) => b.d.every(([, , rules]) => rules.every((r) => r[5] & 36)));
@@ -585,6 +591,9 @@ function freqLabel(weeks){`],
           + (c.freeAfterpass ? "_kind==='free'?`" + tpl(c.freeAfterpass) + '`:' : '')
           // a no stopping side's own line (city.json noStopAfterpass: Brisbane's yellow lines, whose words.afterpass is its clearways')
           + (c.noStopAfterpass ? "_kind==='nostop'?`" + tpl(c.noStopAfterpass) + '`:' : '')
+          // a loading zone's own line while its rule is the side's (city.json loadingAfterpass: Perth's, whose words.afterpass is its
+          // clearways')
+          + (loading && c.loadingAfterpass ? "isLoadingRow(active.row)?`" + tpl(c.loadingAfterpass) + '`:' : '')
           // a side whose rules are all sweeps gets its own line (city.json sweepAfterpass: Sydney's Chatswood sweeping bans, whose
           // words.afterpass is its clearways')
           + (c.sweepAfterpass ? "!_kind&&!active.rows.some(r=>r.flags&32)?`" + tpl(c.sweepAfterpass) + '`:' : '')
@@ -782,7 +791,7 @@ if(CAN_HOVER){
     ['car pill: the rule it is under', '  let ns=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start))ns=n;});',
       '  let ns=null,nr=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start)){ns=n;nr=r;}});'],
     ['car pill: its words while the rule is on', '  const h=hillFor(CARINFO.cnn,CARINFO.lr);',
-      `  const h=hillFor(CARINFO.cnn,CARINFO.lr), nowW=isBanRow(nr)?${permits ? "banWord(nr)+' now'" : "'No parking now'"}:'Sweeping now';`],
+      `  const h=hillFor(CARINFO.cnn,CARINFO.lr), nowW=isBanRow(nr)?${permits || loading ? "banWord(nr)+' now'" : "'No parking now'"}:'Sweeping now';`],
     ['car pill: its label\'s words', "(sw?'sweeping now':", '(sw?nowW.toLowerCase():'],
     ['car pill: the words', "${sw?'Sweeping now':", '${sw?nowW:'],
   );
@@ -841,7 +850,7 @@ if(CAN_HOVER){
   // (kindFines.sweep: a side whose rules are all sweeps, none a no parking window: Sydney's Chatswood sweeping bans, $144, where
   // city.fine is a clearway's, $339)
   if (c.kindFines) edits.push(['a kind\'s own fine', "else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);",
-    `else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&${JSON.stringify(c.kindFines).replace(/</g, '\\u003c')}[_kind])${c.kindFines.sweep ? `||(!_kind&&!active.rows.some(r=>r.flags&32)&&${js(c.kindFines.sweep)})` : ''}||_cfg.fine,'']);`]);
+    `else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&${JSON.stringify(c.kindFines).replace(/</g, '\\u003c')}[_kind])${c.kindFines.sweep ? `||(!_kind&&!active.rows.some(r=>r.flags&32)&&${js(c.kindFines.sweep)})` : ''}${loading && c.kindFines.loading ? `||(isLoadingRow(active.row)&&${js(c.kindFines.loading)})` : ''}||_cfg.fine,'']);`]);
   if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines
   if (british) edits.push(['British English', '<html lang="en">', `<html lang="${aussie ? 'en-AU' : 'en-GB'}">`]);
@@ -849,29 +858,37 @@ if(CAN_HOVER){
   // without the zone's permit, worded as its sign is ("Permit holders only"; lib/i18n-nl.js says "Alleen vergunninghouders", in
   // Gent "Alleen bewoners") wherever the page says "no parking" for it: the verdict, the facts ("Permit only", the column is narrow), the schedule line, the other
   // side's badge and line, the hover card. `ban` becomes the rule's words; its other rules keep "No parking".
-  if (permits) edits.push(
+  // A loading zone's rule (flag 1024, `loading`) the same way, "Loading zone" ("Loading zone" in the facts too), its schedule line
+  // with its limit and who it is for, "loading zone, 30 min for vehicles loading" (its rule's `paid` entry's max).
+  if (permits || loading) edits.push(
     ['permit: words', 'const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;',
-      "const isPermitRow=r=>!!r&&(Number(r.flags)&256)!==0, banWord=r=>isPermitRow(r)?'Permit holders only':'No parking';\nconst sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;"],
+      (loading ? "const isPermitRow=r=>!!r&&(Number(r.flags)&256)!==0, isLoadingRow=r=>!!r&&(Number(r.flags)&1024)!==0, banWord=r=>isPermitRow(r)?'Permit holders only':isLoadingRow(r)?'Loading zone':'No parking';"
+        : "const isPermitRow=r=>!!r&&(Number(r.flags)&256)!==0, banWord=r=>isPermitRow(r)?'Permit holders only':'No parking';") + "\nconst sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;"],
     ['permit: the verdict', "if(_ban){kicker='No parking';head='Until '+fmtHour(ns.toH);}", "if(_ban){kicker=banWord(active.row);head='Until '+fmtHour(ns.toH);}"],
-    ['permit: the fact', "_facts.push([_ban?'No parking':'Sweeps',", "_facts.push([_ban?(isPermitRow(active.row)?'Permit only':'No parking'):'Sweeps',"],
+    ['permit: the fact', "_facts.push([_ban?'No parking':'Sweeps',", `_facts.push([_ban?(isPermitRow(active.row)?'Permit only':${loading ? "isLoadingRow(active.row)?'Loading zone':" : ''}'No parking'):'Sweeps',`],
     ['permit: the schedule line', "const _banWords=!_ban?'':'no parking'+", "const _banWords=!_ban?'':banWord(_ar).toLowerCase()+"],
+    ...(loading ? [['loading: its limit, for vehicles loading', "+(_banSeason?', '+_banSeason:'');",
+      "+(_banSeason?', '+_banSeason:'')+(isLoadingRow(_ar)?', '+(_ar.paid&&_ar.paid.max?_ar.paid.max+' min ':'')+'for vehicles loading':'');"]] : []),
     ['permit: the other side', 'const r=s.row||s.rows[0]; const ban=isBanRow(r);', 'const r=s.row||s.rows[0]; const ban=isBanRow(r)&&banWord(r);'],
     ['permit: the hover card', '  const ban=isBanRow(r);\n', '  const ban=isBanRow(r)&&banWord(r);\n'],
     ['permit: "now" words', "const t=(ban?'No parking now':'Sweeping now')+' · until '+fmtHour(ns.toH);",
       "const t=(ban?(ban===true?'No parking':ban)+' now':'Sweeping now')+' · until '+fmtHour(ns.toH);"],
     ['permit: the hover head', "(ban?'No parking until '+fmtHour(ns.toH):'Sweeping now')", "(ban?(ban===true?'No parking':ban)+' until '+fmtHour(ns.toH):'Sweeping now')"],
     ['permit: the hover line', "${ban?'no parking':'sweeps'}", "${ban?(ban===true?'no parking':ban.toLowerCase()):'sweeps'}"],
-    ['permit: the other side\'s badge', "${ban?'NO PARKING':'STREET CLEANING'}", "${ban?(ban===true||!isPermitRow(r)?'NO PARKING':'PERMIT HOLDERS'):'STREET CLEANING'}"],
+    ['permit: the other side\'s badge', "${ban?'NO PARKING':'STREET CLEANING'}", `\${ban?(ban===true||!isPermitRow(r)?${loading ? "(isLoadingRow(r)?'LOADING ZONE':'NO PARKING')" : "'NO PARKING'"}:'PERMIT HOLDERS'):'STREET CLEANING'}`],
   );
-  if (permitKind) edits.push(
+  // (a loading zone at all times, seven all-day rules flagged 1 | 32 | 1024, the same way: "Loading zone" / "Any time", gray)
+  const kindLoading = loadingKind ? ",\n  loading:{rank:1,head:'Any time',kicker:'Loading zone',v:'Loading zone, any time',badge:'LOADING ZONE',fact:'Loading zone',cls:'never'}" : '';
+  if (permitKind || loadingKind) edits.push(
     // a side for permit holders at every hour (seven all-day rules flagged 1 | 32 | 256: Gent's residents' streets) is a never row
     // to lib/city.js; the page makes it its own kind, worded as its sign ("Permit holders only" / "Any time") and gray like a never
     // side, so a resident isn't told "No parking". A never side without the flag (a reserved bay) stays no parking.
     ['permit: a side for permit holders at every hour', 'const sideKind=rows=>(rows&&rows[0]&&rows[0].kind)||null;',
-      "const sideKind=rows=>{const k=(rows&&rows[0]&&rows[0].kind)||null;return k==='never'&&isPermitRow(rows[0])?'permit':k;};"],
+      `const sideKind=rows=>{const k=(rows&&rows[0]&&rows[0].kind)||null;return ${permitKind ? "k==='never'&&isPermitRow(rows[0])?'permit':" : ''}${loadingKind ? "k==='never'&&isLoadingRow(rows[0])?'loading':" : ''}k;};`],
     ['permit: its words', "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}};",
-      "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'},\n  permit:{rank:1,head:'Any time',kicker:'Permit holders only',v:'Permit holders only, any time',badge:'PERMIT HOLDERS',fact:'Permit only',cls:'never'}};"],
-    ['permit: its color', "k==='never'?'--gray'", "k==='never'||k==='permit'?'--gray'"],
+      "paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'}"
+      + (permitKind ? ",\n  permit:{rank:1,head:'Any time',kicker:'Permit holders only',v:'Permit holders only, any time',badge:'PERMIT HOLDERS',fact:'Permit only',cls:'never'}" : '') + kindLoading + '};'],
+    ['permit: its color', "k==='never'?'--gray'", `k==='never'${permitKind ? "||k==='permit'" : ''}${loadingKind ? "||k==='loading'" : ''}?'--gray'`],
   );
   // The free, time limited kind (rule flag 512: Basel's design, Geneva's Blue Zone first): worded and drawn like a paid side, "Free
   // until / Mon 8AM" outside its hours, the paid card with its longest stay and hours, the other side's badge "8 TO 19", in its own

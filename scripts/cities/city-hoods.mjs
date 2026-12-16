@@ -137,7 +137,8 @@ export function sideText(rules, ctx) {
     let t = `${wk && one ? `${wk} ${DAY[g.dows[0]]}` : daysText(g.dows)} ${hours(g.from, g.to)}${wk && !one ? `, ${wk} weeks` : ''}`;
     const season = g.months ? seasonText(monthsOf(g.months), g.days) : null;
     if (season) t += `, ${season}`;
-    if (g.flags & 32) t = `No parking ${t.replace(/^Every day/, 'every day')}`;
+    // (a loading zone's hours, flag 1024: Perth's, as its sign says them, never a city's word for its no parking hours)
+    if (g.flags & 32) t = `${g.flags & 1024 ? 'Loading zone' : 'No parking'} ${t.replace(/^Every day/, 'every day')}`;
     out.push(t + marks(g.flags));
   }
   // "8 AM to 12 PM on the 7th of every month", "… on the 7th and 20th of every month"
@@ -199,8 +200,10 @@ function sideWords(rules, ctx) {
 // open, or paid (or time limited, by the city's name for it: city.json limit.name, Geneva's "Blue Zone") in its hours; a side with
 // no parking hours reads as any other
 const KIND_WORDS = { free: 'Free all day', never: 'No parking, any time', nostop: 'No parking or stopping, any time' };
-// (a never side whose rules are for permit holders, flag 256: Gent's residents' streets, as the map's permit kind says it)
+// (a never side whose rules are for permit holders, flag 256: Gent's residents' streets, as the map's permit kind says it; one
+// whose rules are a loading zone's, flag 1024, Perth's at all times, as the map's loading kind says it)
 const permitAlways = (kind, rules) => kind === 'never' && rules.length > 0 && rules.every((r) => r[5] & 256);
+const loadingAlways = (kind, rules) => kind === 'never' && rules.length > 0 && rules.every((r) => r[5] & 1024);
 // (a side paid in set hours and for permit holders only outside them, its paid rules beside permit ones: Valencia's orange zone,
 // Lisbon's curbs paid by day and residents' at night, as the map's mixed view says it; city-page.mjs's mixed edits): "the rest of
 // the time" where its permit hours fill every hour the paid ones leave (Valencia's), "every day 7 PM to 9 AM" where they are the
@@ -229,7 +232,7 @@ const paidThenLimit = (rules) => rules.some((r) => r[5] & 128) && rules.some((r)
 export const kindWords = (kind, rules, ctx) => (paidThenPermit(rules) ? `${paidWords(rules, ctx)}; permit holders only ${permitWords(rules, ctx)}`
   : paidThenLimit(rules) ? `${paidWords(rules, ctx)}; ${ctx.limitName || 'Blue Zone'} ${sideWords(rules.filter((r) => !(r[5] & 128)), ctx).replace(/^Every day/, 'every day')}`
   : paidThenBan(rules) ? `${paidWords(rules, ctx)}; ${sideWords(rules.filter((r) => !(r[5] & 128)), ctx)}`
-  : permitAlways(kind, rules) ? 'Permit holders only, any time' : KIND_WORDS[kind])
+  : permitAlways(kind, rules) ? 'Permit holders only, any time' : loadingAlways(kind, rules) ? 'Loading zone, any time' : KIND_WORDS[kind])
   || (kind === 'paid' || kind === 'disc' ? `${kind === 'paid' ? 'Paid' : ctx.limitName || 'Blue Zone'} ${sideWords(rules, ctx).replace(/^Every day/, 'every day')}` : sideWords(rules, ctx));
 function blockItem(b, ctx, withHood) {
   const kinds = ctx.place && new Map(ctx.place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));

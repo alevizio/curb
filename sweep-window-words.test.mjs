@@ -119,7 +119,7 @@ describe('a side inside its window, on every page in another language: no Englis
 });
 
 // The car pill while the car's side is inside its no parking hours (rule flag 32), on every page whose city has them, English
-// pages included (Austin, Chicago, Toronto): the rule ("No parking now", "Permit holders only now"), never "Sweeping now", as the
+// pages included (Austin, Chicago, Toronto): the rule ("No parking now", "Permit holders only now", Perth's "Loading zone now"), never "Sweeping now", as the
 // verdict and the hover card say it (scripts/cities/city-page.mjs). The page's own drawCar puts the car on the city's first such
 // side, 7 minutes into its window.
 const CITIES = (() => { const g = {}; vm.createContext(g); vm.runInContext(read('./lib/city-configs.js'), g); return Object.keys(g.CITY_CONFIGS); })();
@@ -134,11 +134,11 @@ describe('the car pill says a no parking rule, on every page that has one', () =
       const P = cityPage(id, 'en');
       P.g.__all = await P.run('PLACE.load()');
       const at = P.run(`(() => { for (const b of __all) for (const r of PLACE.rowsOf(b)) { if (r.kind || !r.weekday || !isBanRow(r)) continue;
-        const x = nextSweep(r); if (x) return { c: String(b.c), k: sideKeyOf(r), start: +x.start, permit: (r.flags & 256) !== 0 }; } return null; })()`);
+        const x = nextSweep(r); if (x) return { c: String(b.c), k: sideKeyOf(r), start: +x.start, permit: (r.flags & 256) !== 0, loading: (r.flags & 1024) !== 0 }; } return null; })()`);
       P.clock.now = at.start + 7 * 60e3;
       Object.assign(P.g, { __c: at.c, __k: at.k });
       await P.run(`(async () => { CAR.link = { cnn: __c, side: __k, style: 'd' }; CAR.on = ''; await drawCar(); })()`);
-      const rule = at.permit ? 'Permit holders only' : 'No parking';
+      const rule = at.permit ? 'Permit holders only' : at.loading ? 'Loading zone' : 'No parking';
       expect(P.els.carPill.hidden).toBe(false);
       expect(words(parse(P.els.carPill.innerHTML, new El('div', {}, null)))).toBe(`The car ${rule} now now`);
       expect(P.els.carPill.attrs['aria-label']).toBe(`The car: ${rule.toLowerCase()} now. Open its side`);
