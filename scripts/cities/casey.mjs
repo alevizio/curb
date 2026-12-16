@@ -183,8 +183,9 @@ const hh = (h) => (h % 1 ? `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).
 const byDay = (a, b) => (a[0] + 7) % 7 - (b[0] + 7) % 7 || parseFloat(a[1]) - parseFloat(b[1]);
 /** A restriction → its rules (segments.json rule arrays). A no stopping window is flag 32 (no parking for the page, worded "No
  *  stopping" in this city: city.json words_au), a loading zone's 32 | 1024 with its limit at rule[7], a time limit's 512 with its
- *  longest stay at rule[7]; flag 1 where the data says "All Days" (kept in force on public holidays) and on school days (their dates
- *  are the school calendar's); a sign naming its days stops on public holidays (r 318). No stopping at any time is seven all-day
+ *  longest stay at rule[7]; flag 1 where the data says "All Days" (kept in force on public holidays); a school day rule is on the
+ *  list of school days, which leaves the public holidays out (no flag 1: the street pages never say "also on holidays" for it); a
+ *  sign naming its days stops on public holidays (r 318). No stopping at any time is seven all-day
  *  rules, flag 1 | 32 | 64. `keyOf(entry)` gives an entry's key in segments.json `paid`. */
 export function rulesOf(r, keyOf) {
   if (r.use === 'nostop') return ALL.map((d) => [d, 0, 24, 31, 0, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING | FLAG.NO_STOPPING]);
@@ -192,7 +193,7 @@ export function rulesOf(r, keyOf) {
   const entry = r.use === 'stop' ? null : { max: r.max, ...(r.exc && /PERMIT|ZONE \d/i.test(r.exc) ? { zone: permitWords(r.exc) } : {}) };
   const rules = [];
   for (const w of r.wins) {
-    if (w.school) { rules.push([-1, hh(w.from), hh(w.to), 0, 0, kind | FLAG.NOT_SUSPENDED, 'school', ...(entry ? [keyOf({ ...entry, zone: ['School days', entry.zone].filter(Boolean).join(' · ') })] : [])]); continue; }
+    if (w.school) { rules.push([-1, hh(w.from), hh(w.to), 0, 0, kind, 'school', ...(entry ? [keyOf({ ...entry, zone: ['School days', entry.zone].filter(Boolean).join(' · ') })] : [])]); continue; }
     for (const d of w.days) rules.push([d, hh(w.from), hh(w.to), 31, 0, kind | (w.every ? FLAG.NOT_SUSPENDED : 0), ...(entry ? [0, keyOf(entry)] : [])]);
   }
   return dedupe(rules).sort((a, b) => (a[0] < 0) - (b[0] < 0) || byDay(a, b));
@@ -399,7 +400,7 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, sources: [SOURCES.zones.page, PAGES.terms, SOURCES.osm.page],
       license: 'A derived database of OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright) and of the City of Casey\'s Parking Restriction Zones (data.casey.vic.gov.au, CC BY 3, City of Casey); this file is offered under the ODbL 1.0.',
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".N" a piece of it); no stopping at any time (seven all-day rules, flag 1 | 32 | 64: no stopping signs, yellow edge lines, bus and mail zones); no stopping in its hours (flag 32, worded "No stopping": city.json words_au); loading zones (flag 32 | 1024, their limit at rule[7] in `paid`); time limits (flag 512, the time limit kind, the longest stay in `paid`); flag 1 where the data says "All Days" (kept in force on public holidays) or the rule runs on school days (rules on the list `school` in `dates`, the government school terms less public holidays); a sign naming its days stops on public holidays (Road Safety Road Rules 2017 r 318); a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".N" a piece of it); no stopping at any time (seven all-day rules, flag 1 | 32 | 64: no stopping signs, yellow edge lines, bus and mail zones); no stopping in its hours (flag 32, worded "No stopping": city.json words_au); loading zones (flag 32 | 1024, their limit at rule[7] in `paid`); time limits (flag 512, the time limit kind, the longest stay in `paid`); flag 1 where the data says "All Days" (kept in force on public holidays); school zones on the list `school` in `dates` (the government school terms less public holidays); a sign naming its days stops on public holidays (Road Safety Road Rules 2017 r 318); a side not listed is not in the data' },
     dates: { school },
     paid: Object.fromEntries(Object.entries(paid).filter(([k]) => usedPaid.has(k)).sort(([p], [q]) => p.localeCompare(q, 'en', { numeric: true }))),
     b: out }));
@@ -494,11 +495,11 @@ export function cityJson({ bounds, neighborhoods = [], fetched, meta = {} }) {
       rule: 'CURB\'s Casey covers the City of Casey, all of it (Narre Warren, Berwick, Cranbourne, Hampton Park, Endeavour Hills, Clyde North and the rest), wherever the City\'s own data places a parking sign: no stopping zones, most of them at all times; school zones, no stopping on school days, mostly 8 to 9:15am and 3 to 4pm; bus zones, where a car can\'t stop; time limits in the shopping streets; a few loading zones.',
       afterpass: 'No stopping in its hours: a $209 fine ($125 in a bus zone). A school zone\'s sign holds on school days only, the government school terms. The sign at the kerb wins.',
       when: 'Each kerb follows its own sign. Most no stopping zones hold at all times; school zones on school days, the Victorian government school terms less public holidays; time limits mostly 9am to 5pm on weekdays. On public holidays a sign that names its days doesn\'t apply (Road Rule 318).',
-      dataNotes: `Every kerb comes from the City of Casey's Parking Restriction Zones (CC BY 3), modified on ${dayWords(meta.modified || '2026-12-07')}, put on its side of the OpenStreetMap street; the school days from the Department of Education's term dates. Left out: car parks, no parking signs, accessible bays and permit zones, signs that hold when flags are displayed, on bin days or on market or football days, and lines whose days or times the data doesn't give clearly. A kerb the map leaves blank is not in the data, not free.`,
+      dataNotes: `Every kerb comes from the City of Casey's Parking Restriction Zones (CC BY 3), modified on ${dayWords(meta.modified || '2026-12-07')}, put on its side of the OpenStreetMap street; the school days from the Department of Education's term dates. Left out: car parks, No Parking signs, accessible bays and permit zones, signs that hold when flags are displayed, on bin days or on market or football days, and lines whose days or times the data doesn't give clearly. A kerb the map leaves blank is not in the data, not free.`,
       alerts: 'Alerts and calendar reminders run on Melbourne time. They come before a no stopping sign\'s hours start, a school zone\'s on school days only. Time limited kerbs have none: start the parking timer, and it pings you before your time runs out.',
       holidays: 'On Victoria\'s public holidays, Melbourne Cup Day and the Friday before the AFL Grand Final among them, a sign that names its days doesn\'t apply (Road Rule 318). Signs with no days still apply, and CURB keeps those whose days the data gives as every day. School zones follow the school terms: off on public holidays and in the school holidays. CURB\'s colours and alerts already know.',
       faq: [
-        ['What does CURB cover in Casey?', 'The City of Casey, all of it, wherever the City\'s own parking data places a sign: no stopping zones, school zones, bus zones, time limits and loading zones, from Doveton and Endeavour Hills to Cranbourne, Clyde North and Tooradin. Car parks aren\'t in it, nor are no parking signs, accessible bays and permit zones: check the signs there.'],
+        ['What does CURB cover in Casey?', 'The City of Casey, all of it, wherever the City\'s own parking data places a sign: no stopping zones, school zones, bus zones, time limits and loading zones, from Doveton and Endeavour Hills to Cranbourne, Clyde North and Tooradin. Car parks aren\'t in it, nor are No Parking signs, accessible bays and permit zones: check the signs there.'],
         ['When do school zone signs apply?', 'On school days: the Victorian government school terms (the Department of Education\'s dates), Monday to Friday, never on a public holiday or in the school holidays. Most run 8 to 9:15am and 3 to 4pm. A private school\'s term can start or end on other days: the sign wins.'],
         ['Can I stop in a bus zone?', 'Not in a car: only buses may stop in a bus zone (Road Rule 183), so CURB shows it as no stopping. A $125 fine.'],
         ['What does 2P mean?', 'Two hours\' parking in the hours on the sign. Staying longer is a fine of $41 to $104, the Council\'s to set.'],

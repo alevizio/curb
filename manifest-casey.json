@@ -1,7 +1,7 @@
 {
-  "name": "CURB Casey (preview)",
+  "name": "CURB Casey",
   "short_name": "CURB Casey",
-  "description": "Casey parking rules, block by block. A preview on the City of Casey's open data.",
+  "description": "Casey parking rules, block by block, from the City of Casey's open data.",
   "start_url": "/casey",
   "scope": "/",
   "display": "standalone",

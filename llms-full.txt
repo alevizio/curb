@@ -220,6 +220,31 @@ Sources:
 - UK bank holidays, England and Wales (GOV.UK) (license: Open Government Licence v3.0): https://www.gov.uk/bank-holidays
 - London penalty charge levels from 7 April 2025 (Mayor's decision MD3328) (license: GLA page): https://www.london.gov.uk/md3328-london-councils-request-approval-increase-parking-and-traffic-enforcement-penalty-charges-and
 
+## Casey, Australia
+
+Map: https://curb.guide/casey. Rules page: https://curb.guide/casey/about. JSON: https://curb.guide/data/casey/city.json
+
+Parking rules. CURB's Casey covers the City of Casey, all of it (Narre Warren, Berwick, Cranbourne, Hampton Park, Endeavour Hills, Clyde North and the rest), wherever the City's own data places a parking sign: no stopping zones, most of them at all times; school zones, no stopping on school days, mostly 8 to 9:15am and 3 to 4pm; bus zones, where a car can't stop; time limits in the shopping streets; a few loading zones.
+
+No stopping in its hours: a $209 fine ($125 in a bus zone). A school zone's sign holds on school days only, the government school terms. The sign at the kerb wins.
+
+Fine: Stopping at a no stopping sign or in a loading zone without a goods vehicle: $209 (1 penalty unit, set by law). On a yellow edge line, or in a bus or mail zone: $125 (0.6 units). Staying past a time limit: $41 to $104 (0.2 to 0.5 units, the Council's to set; it doesn't publish which). At $209.10 a penalty unit from 1 July 2026. Tow: no.
+
+the City of Casey holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Australia Day (Mon, Jan 26, 2026); Labour Day (Mon, Mar 9, 2026); Good Friday (Fri, Apr 3, 2026); Saturday before Easter Sunday (Sat, Apr 4, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Anzac Day (Sat, Apr 25, 2026); King's Birthday (Mon, Jun 8, 2026); Friday before the AFL Grand Final (Fri, Sep 25, 2026); Melbourne Cup (Tue, Nov 3, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); Boxing Day (additional day) (Mon, Dec 28, 2026); New Year's Day (Fri, Jan 1, 2027); Australia Day (Tue, Jan 26, 2027); Labour Day (Mon, Mar 8, 2027); Good Friday (Fri, Mar 26, 2027); Saturday before Easter Sunday (Sat, Mar 27, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Anzac Day (Sun, Apr 25, 2027); King's Birthday (Mon, Jun 14, 2027); Melbourne Cup (Tue, Nov 2, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027); Christmas Day (additional day) (Mon, Dec 27, 2027); Boxing Day (additional day) (Tue, Dec 28, 2027).
+
+The City's own page: https://data.casey.vic.gov.au/explore/dataset/city-of-casey-parking-zones/information/
+
+Sources:
+- City of Casey Parking Restriction Zones (City of Casey), modified 2026-12-07 (license: CC BY 3, City of Casey): https://data.casey.vic.gov.au/explore/dataset/city-of-casey-parking-zones/information/
+- OpenStreetMap streets and suburbs (the blocks the lines are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- School term dates and holidays in Victoria, 2026 and 2027 (Department of Education, updated 2 October 2026): the school days (license: Victorian Government page): https://www.vic.gov.au/school-term-dates-and-holidays-victoria
+- Safe School Parking: school zone restrictions don't apply on weekends or in the school holidays (City of Casey) (license: City of Casey page): https://www.casey.vic.gov.au/safe-school-parking
+- Road Safety (General) Regulations 2019 (Victoria), schedule 6: the parking fines in penalty units (license: Law): https://www.legislation.vic.gov.au/in-force/statutory-rules/road-safety-general-regulations-2019
+- Parking fines refund: which fines councils set (0.2 to 0.5 penalty units) and which the law fixes (Merri-bek City Council) (license: Merri-bek City Council page): https://www.merri-bek.vic.gov.au/my-council/news-and-publications/news/parking-fines-refund-scheme2/
+- Road Safety Road Rules 2017 (Victoria): r 318, signs on public holidays; r 183 and r 186, bus and mail zones (license: Law): https://www.legislation.vic.gov.au/in-force/statutory-rules/road-safety-road-rules-2017
+- Victorian public holidays 2026 (Business Victoria) (license: Victorian Government page): https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+- Victorian public holidays 2027 (Business Victoria) (license: Victorian Government page): https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
 ## Chicago, Illinois
 
 Map: https://curb.guide/chicago. Rules page: https://curb.guide/chicago/about. JSON: https://curb.guide/data/chicago/city.json

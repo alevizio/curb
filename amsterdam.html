@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>69 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>70 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1151,7 +1151,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">69 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">70 cities</b>.</p>
   <p>You're on Amsterdam's map. Almost every Amsterdam street is paid parking, around the clock in the centre and usually from 9 AM elsewhere; loading, permit holders' and other signed bays have their own hours on their signs. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1222,7 +1222,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="amsterdam";</script>
-<script src="/lib/city-configs.js?v=29bcb0aa"></script>
+<script src="/lib/city-configs.js?v=1a1388f7"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-nl.js?v=f67486e8"></script>
 <script>window.CURB_NL&&CURB_NL.startI18n([["Almost every Amsterdam street is paid parking, around the clock in the centre and usually from 9 AM elsewhere; loading, permit holders' and other signed bays have their own hours on their signs.","Bijna elke straat in Amsterdam is betaald parkeren, in het centrum de klok rond en elders meestal vanaf 9.00 uur; laad- en losplaatsen, plekken voor vergunninghouders en andere vakken met een bord hebben eigen tijden op hun bord."],[" Tap where you parked for the rules."," Tik waar je geparkeerd staat voor de regels."],["You're on Amsterdam's map.","Je bent op de kaart van Amsterdam."],[" Built on the City's open data."," Gemaakt met de open data van de gemeente."],["Loading, permit holders' and other signed bays: a car without the right to park there gets a €130 fine plus €9 costs, and can be towed.","Laden en lossen, vergunninghouders en andere vakken met een bord: een auto zonder recht om daar te staan krijgt een boete van € 130 plus € 9 kosten en kan worden weggesleept."],["The bays come from Amsterdam's parking bay data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. Paid hours come from the national parking register (RDW). A street the map leaves blank is missing from the data, not free.","De vakken komen uit de parkeervakkendata van Amsterdam; elk vak staat op de kant van de straat waar het ligt, en een kant toont de regel van de meeste vakken, uur na uur. De betaaltijden komen uit het Nationaal Parkeerregister (RDW). Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis."],["Alerts and calendar reminders run on Amsterdam time. They come before a side's permit or loading hours start. Paid and free sides have none.","Meldingen en agenda-herinneringen volgen de Amsterdamse tijd. Ze komen voordat de vergunning- of laad- en lostijden van een kant beginnen. Betaalde en gratis kanten krijgen er geen."],["Pay with a parking app or at the parking meter, with your licence plate","Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken"],["Not paying: a parking ticket (naheffingsaanslag) of €79.10 plus at least an hour's parking tax.","Niet betaald: een naheffingsaanslag (parkeerbon) van € 79,10 plus minstens een uur parkeerbelasting."],["Parking data: Gemeente Amsterdam and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0).","Parkeerdata: Gemeente Amsterdam en RDW (CC0). Straten: NWB, Rijkswaterstaat (CC0)."],["Parking data: Gemeente Amsterdam and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0)","Parkeerdata: Gemeente Amsterdam en RDW (CC0). Straten: NWB, Rijkswaterstaat (CC0)"]],{});</script>
@@ -3859,6 +3859,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"duluth","name":"Duluth","region":"Minnesota","path":"/duluth","center":[46.8051,-92.0866],"bounds":[[46.6541,-92.2779],[46.8805,-91.9257]]},
 {"id":"geneva","name":"Geneva","region":"Switzerland","path":"/geneva","center":[46.2017,6.1466],"bounds":[[46.139251,5.965679],[46.3116,6.265323]]},
 {"id":"strasbourg","name":"Strasbourg","region":"France","path":"/strasbourg","center":[48.5833,7.7458],"bounds":[[48.522112,7.687372],[48.627224,7.805125]]},
+{"id":"casey","name":"Casey","region":"Australia","path":"/casey","center":[-38.0362,145.3478],"bounds":[[-38.2273,145.2275],[-37.9552,145.3852]]},
 {"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.8261,-78.912],[42.9644,-78.799]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},
 {"id":"san-jose","name":"San Jose","region":"California","path":"/san-jose","center":[37.3455,-121.8332],"bounds":[[37.2414,-122.0174],[37.4358,-121.7889]]},

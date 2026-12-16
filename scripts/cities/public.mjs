@@ -135,6 +135,12 @@ export const PUBLIC = [
   // segments.json marked), Zones A, B and C at the City's Fees and Charges 2026/27, free 1/4P bays and loading zones; no yellow lines
   // or clearways (no data, and its about page says so); its title, about page and /cities card say it covers the CBD
   'darwin',
+  // owner, 2026-12-16 (UTC): data + licence + gates + Street View = publish (11 sides read, all agree, 2 in part): Casey, Australia's
+  // seventh and Victoria's second, in Australian English; the City of Casey's Parking Restriction Zones ("CC BY 3" on its own portal,
+  // credited) on OpenStreetMap streets (ODbL, segments.json marked): no stopping zones and yellow lines, bus zones, school zones on the
+  // government school terms' days, time limits, loading zones, worded "No stopping"; its No Parking signs, car parks, accessible bays and
+  // permit zones left out (its about page says so); its title, about page and /cities card say it covers the whole City
+  'casey',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

@@ -1183,6 +1183,18 @@
       "destination": "/casey.html"
     },
     {
+      "source": "/casey/about",
+      "destination": "/casey/about.html"
+    },
+    {
+      "source": "/casey/n",
+      "destination": "/casey/n/index.html"
+    },
+    {
+      "source": "/casey/n/:slug",
+      "destination": "/casey/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

@@ -303,6 +303,16 @@ describe('liveCity', () => {
     expect(id('Palmerston', 'NT')).toBeNull();
     expect(id('Alice Springs', 'Northern Territory')).toBeNull();
   });
+  it('Casey is found by Australia or Victoria, never by its name alone, and never for Casey, Illinois or the Canberra suburb', () => {
+    for (const [city, region] of [['Casey', 'Australia'], ['Casey, Australia', ''], ['Casey VIC', ''], ['Casey', 'Victoria'], ['Casey', 'VIC'], ['Casey', 'AU'],
+      ['City of Casey', 'Victoria'], ['Casey', 'Melbourne']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('casey') ? 'casey' : null);
+    }
+    for (const [city, region] of [['Casey', ''], ['Casey', 'IL'], ['Casey', 'Illinois'], ['Casey, IL', ''], ['Casey', 'ACT'], ['Casey', 'Australian Capital Territory']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Frankston', 'VIC')).toBeNull();
+  });
   it('Melbourne is found by Australia or Victoria, and never for Melbourne, Florida', () => {
     for (const [city, region] of [['Melbourne', ''], ['Melbourne', 'Australia'], ['Melbourne, Australia', ''], ['Melbourne VIC', ''], ['Melbourne', 'Victoria'],
       ['Melbourne', 'VIC'], ['Melbourne', 'AU'], ['City of Melbourne', '']]) {

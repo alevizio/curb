@@ -87,9 +87,9 @@ describe('the rules', () => {
   it('no stopping at any time: seven all-day rules, public holidays too (flag 1 | 32 | 64)', () => {
     expect(rulesOf(restrictionOf(line({})), keyOf)).toEqual([0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, 97]));
   });
-  it('a school zone: rules on the list of school days (flag 32 | 1, the calendar decides)', () => {
+  it('a school zone: rules on the list of school days (flag 32; the list leaves the public holidays out)', () => {
     const r = rulesOf(restrictionOf(line({ daysop1: 'School Days', timesop1: '8:00am - 9:15am', daysop2: 'School Days', timesop2: '3:00pm - 4:00pm' })), keyOf);
-    expect(r).toEqual([[-1, 8, '9:15', 0, 0, 33, 'school'], [-1, 15, 16, 0, 0, 33, 'school']]);
+    expect(r).toEqual([[-1, 8, '9:15', 0, 0, 32, 'school'], [-1, 15, 16, 0, 0, 32, 'school']]);
   });
   it('days named on the sign stop on public holidays (r 318); "All Days" is kept in force (flag 1, the stricter reading)', () => {
     const wk = rulesOf(restrictionOf(line({ daysop1: 'Mon - Fri', timesop1: '7:00am - 9:00am', daysop2: 'Mon - Fri', timesop2: '3:00pm - 6:00pm' })), keyOf);
@@ -102,7 +102,7 @@ describe('the rules', () => {
     expect(r.map((x) => x.slice(0, 7))).toEqual([1, 2, 3, 4, 5].map((d) => [d, 9, 17, 31, 0, 512, 0]));
     expect(r[0][7]).toEqual({ max: 180, zone: 'Zone 13 permit holders excepted' });
     const s = rulesOf(restrictionOf(line({ restrtype: 'P2 Minute', daysop1: 'School Days', timesop1: '8:00am - 9:15am' })), keyOf);
-    expect(s).toEqual([[-1, 8, '9:15', 0, 0, 513, 'school', { max: 2, zone: 'School days' }]]);
+    expect(s).toEqual([[-1, 8, '9:15', 0, 0, 512, 'school', { max: 2, zone: 'School days' }]]);
   });
   it('a loading zone at all times: seven all-day rules, flag 1 | 32 | 1024, 30 minutes', () => {
     const r = rulesOf(restrictionOf(line({ restrtype: 'Loading Zone' })), keyOf);
@@ -155,7 +155,7 @@ describe('Casey\'s clock (AEDT, UTC+11, in summer; AEST, UTC+10, in winter) and 
   });
   it('a school zone after the last school day of 2026 next holds on the first of 2027', () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-18T06:00:00Z'));   // Fri 18 Dec, 5pm
-    expect(city().core.nextSweep(row('', 8, '9:15', 33, schoolDays('2026-12-01'))).start.toISOString()).toBe('2027-01-26T21:00:00.000Z');
+    expect(city().core.nextSweep(row('', 8, '9:15', 32, schoolDays('2026-12-01'))).start.toISOString()).toBe('2027-01-26T21:00:00.000Z');
   });
   it('Melbourne Cup Day stops a weekday sign (r 318)', () => {
     vi.useFakeTimers(); vi.setSystemTime(new Date('2027-11-01T12:00:00Z'));   // Mon 1 Nov 2027, 11pm; Tue 2 Nov is Melbourne Cup Day

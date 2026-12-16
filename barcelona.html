@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>69 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>70 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1151,7 +1151,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">69 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">70 cities</b>.</p>
   <p>You're on Barcelona's map. Most of Barcelona's curbs are the Àrea Verda, where residents of the zone park for 0.20 € a day and everyone else pays by the hour, 1 or 2 hours at most, usually Monday to Friday 8 AM to 8 PM; the Àrea Blava, in busy areas, is for everyone, 1 or 2 hours, usually 9 AM to 8 PM. Outside those hours and on the City's holidays, parking is free. Some streets of the old town, Gràcia and Sarrià are for residents only. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1222,7 +1222,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="barcelona";</script>
-<script src="/lib/city-configs.js?v=29bcb0aa"></script>
+<script src="/lib/city-configs.js?v=1a1388f7"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-es.js?v=6ca40a18"></script>
 <script>window.CURB_ES&&CURB_ES.startI18n([["Most of Barcelona's curbs are the Àrea Verda, where residents of the zone park for 0.20 € a day and everyone else pays by the hour, 1 or 2 hours at most, usually Monday to Friday 8 AM to 8 PM; the Àrea Blava, in busy areas, is for everyone, 1 or 2 hours, usually 9 AM to 8 PM. Outside those hours and on the City's holidays, parking is free. Some streets of the old town, Gràcia and Sarrià are for residents only.","La mayoría de las calles de Barcelona son Àrea Verda: los residentes de la zona aparcan por 0,20 € al día y el resto paga por horas, 1 o 2 horas como máximo, normalmente de lunes a viernes de 8 a 20 h; el Àrea Blava, en las zonas con más actividad, es para todos, 1 o 2 horas, normalmente de 9 a 20 h. Fuera de ese horario y en los festivos de la ciudad, aparcar es gratis. Algunas calles del casco antiguo, Gràcia y Sarrià son solo para residentes."],[" Tap where you parked for the rules."," Toca el tramo donde aparcaste para ver sus reglas."],["You're on Barcelona's map.","Estás en el mapa de Barcelona."],["Barcelona neighborhoods","Barrios de Barcelona"],[" Built on the City's open data."," Hecho con los datos abiertos del Ayuntamiento."],["Àrea Verda for residents only: other cars can't park in its hours.","Àrea Verda solo para residentes: el resto de coches no puede aparcar en su horario."],["The curbs come from the City's regulated parking sections (Open Data BCN), each placed on the side of the OpenStreetMap street it lies along; a side shows the rule of most of its curb. Loading and coach spaces are left out, and a street the map leaves blank is not in the data, not free.","Las calles salen de los tramos de aparcamiento regulado del Ayuntamiento (Open Data BCN), cada uno en la acera de la calle de OpenStreetMap junto a la que está; cada acera muestra la regla de la mayor parte de su bordillo. Las plazas de carga y descarga y de autocares no se incluyen, y una calle que el mapa deja en blanco no está en los datos, no es gratis."],["Pay at the meter or in the smou app · the rate goes by your car's environmental label","Paga en el parquímetro o con la app smou · el precio depende de la etiqueta ambiental del coche"],["The sign and the meter win.","La señal y el parquímetro mandan."],["Alerts and calendar reminders run on Barcelona time. They come before a residents-only side's hours start. Paid sides have none.","Las alertas y los recordatorios del calendario usan la hora de Barcelona. Llegan antes de que empiece el horario de una acera solo para residentes. Las aceras de pago no tienen."],["the Àrea Blava and Àrea Verda curbs","el Àrea Blava y el Àrea Verda"],["Data: Ajuntament de Barcelona, Open Data BCN (CC BY 4.0). Streets: © OpenStreetMap contributors (ODbL)","Datos: Ajuntament de Barcelona, Open Data BCN (CC BY 4.0). Calles: © colaboradores de OpenStreetMap (ODbL)"],["Àrea Blava (visitors)","Àrea Blava (visitantes)"],["Àrea Verda (residents first)","Àrea Verda (prioridad para residentes)"]],'es-ES');</script>
@@ -3856,6 +3856,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"duluth","name":"Duluth","region":"Minnesota","path":"/duluth","center":[46.8051,-92.0866],"bounds":[[46.6541,-92.2779],[46.8805,-91.9257]]},
 {"id":"geneva","name":"Geneva","region":"Switzerland","path":"/geneva","center":[46.2017,6.1466],"bounds":[[46.139251,5.965679],[46.3116,6.265323]]},
 {"id":"strasbourg","name":"Strasbourg","region":"France","path":"/strasbourg","center":[48.5833,7.7458],"bounds":[[48.522112,7.687372],[48.627224,7.805125]]},
+{"id":"casey","name":"Casey","region":"Australia","path":"/casey","center":[-38.0362,145.3478],"bounds":[[-38.2273,145.2275],[-37.9552,145.3852]]},
 {"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.8261,-78.912],[42.9644,-78.799]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},
 {"id":"san-jose","name":"San Jose","region":"California","path":"/san-jose","center":[37.3455,-121.8332],"bounds":[[37.2414,-122.0174],[37.4358,-121.7889]]},

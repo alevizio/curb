@@ -4,7 +4,7 @@ Built 16 December 2026 (UTC) (`scripts/cities/casey.mjs` → `data/casey/`), fol
 placing a council's kerb lines on their street in 5 m pieces ([brisbane.md](brisbane.md)), Perth's time limit kind and loading zones
 ([perth.md](perth.md)) and Melbourne's holidays and clock ([melbourne.md](melbourne.md)). CURB's seventh city in Australia, its second in
 Victoria (Australia/Melbourne: AEDT, UTC+11, from the first Sunday of October to the first Sunday of April; AEST, UTC+10, the rest of the
-year). It covers the City of Casey, all of it (Narre Warren, Berwick, Cranbourne, Hampton Park, Endeavour Hills, Clyde North and the
+year). **Public since 16 December 2026 (UTC)** (`scripts/cities/public.mjs`; owner: data + licence + gates + Street View = publish). It covers the City of Casey, all of it (Narre Warren, Berwick, Cranbourne, Hampton Park, Endeavour Hills, Clyde North and the
 rest, 29 suburbs with a kerb drawn), wherever the City's own data places a parking sign, and says so. Every number below is in
 `data/casey/report.json`. No people's names.
 
@@ -63,7 +63,7 @@ Contact for the data: the portal's [help and suggest form](https://data.casey.vi
   times of its own passes only when it names the same days).
 - **Rules** (`rulesOf`): no stopping at any time seven all-day rules, flag 1 | 32 | 64; no stopping hours flag 32; a loading zone's 32 |
   1024 with its 30 minutes; a time limit's 512 with its stay (a "Zone 13 Permit Area" exception on the card: "Zone 13 permit holders
-  excepted"); flag 1 where the data says "All Days"; school days `[-1, from, to, 0, 0, flags | 1, 'school']` on segments.json's `dates.school`
+  excepted"); flag 1 where the data says "All Days"; school days `[-1, from, to, 0, 0, flags, 'school']` on segments.json's `dates.school`
   (`schoolDays`: the terms' weekdays less Victoria's public holidays, from the first of the build's month).
 - **Placing** (Brisbane's way): each line in 5 m pieces, each on the nearest block of its street within 25 m running along it (another
   street's within 8 m: a corner's no stopping wraps round it), on the side where it lies (1.5 m or more from the centreline) or, nearer,
@@ -126,6 +126,16 @@ For the owner:
 
 For the City (not written to): the licence's version (CC BY 3.0 Australia or unported); which signs name every day and which none;
 the 83 lines with no times and the 16 with unreadable ones; the time limit fine (0.2 to 0.5 penalty units).
+
+## Launch (16 December 2026, UTC)
+
+`casey` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s order
+(configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node scripts/cities/og-city.mjs
+casey` (the share card: a NO STOPPING / SCHOOL DAYS / 8 - 9:15 AM sign, "Park until 8am", "from City of Casey open data") and `npm run
+build:llms`, with: its pin and card on Oceania's map on /cities (the card's tags Narre Warren, Berwick, Cranbourne, Hampton Park, Endeavour
+Hills and Clyde North, and its note, the whole City), /casey/about and its street pages, the sitemaps, a first visit in Casey opening it
+(one in Melbourne still opens Melbourne: the two maps' boxes don't meet), Request a city knowing Casey by Australia or Victoria, never by
+its name alone (Casey, Illinois; the Canberra suburb), app events from it counting, and the README's and /about's 70 cities.
 
 ## Build
 

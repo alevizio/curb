@@ -82,10 +82,14 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   melbourne: ['victoria', 'vic', 'greater melbourne', 'melbourne'],
   // its territory, the Northern Territory, by name and code, and the Top End (never "MN" or "CA": Darwin, Minnesota or California is a
   // request like any other)
-  darwin: ['northern territory', 'nt', 'top end', 'darwin'] };
+  darwin: ['northern territory', 'nt', 'top end', 'darwin'],
+  // its state, Victoria, by name and code, and Greater Melbourne and its south-east (never "IL" or "ACT": Casey, Illinois, and the
+  // Canberra suburb are requests like any other)
+  casey: ['victoria', 'vic', 'greater melbourne', 'melbourne', 'south east melbourne', 'south eastern melbourne'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
-const NEEDS_REGION = new Set(['camden']);
+// (Casey: a bare "Casey" is as likely Casey, Illinois)
+const NEEDS_REGION = new Set(['camden', 'casey']);
 // other names people type for a live city
 const ALIASES = {
   sf: ['sf'],
@@ -115,6 +119,8 @@ const ALIASES = {
   melbourne: ['city of melbourne'],
   // its council's name, and its CBD
   darwin: ['city of darwin', 'darwin city', 'darwin cbd'],
+  // its council's name
+  casey: ['city of casey'],
 };
 
 export const LIVE = [

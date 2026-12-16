@@ -590,7 +590,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   hours not in the data; darwin.mjs SCHOOL_STREETS, SCHOOL_M) and the stretches whose City sign-plate asset names another zone than most of
   its bays (plateMismatch, grown along the kerb across 10 m gaps: 4 stretches, 49 bays); the plates' layer (no licence read) is read only to
   leave bays out, never published.
-  Casey (a preview, built 2026-12-16 UTC; Street View 11 of 11) covers the City of Casey, all of it (Narre Warren, Berwick, Cranbourne and the
+  Casey (public since 2026-12-16 UTC, owner: data + licence + gates + Street View = publish; Street View 11 of 11) covers the City of Casey, all of it (Narre Warren, Berwick, Cranbourne and the
   rest), wherever its data places a sign, and says so (city.json words.title, covers, cardNote): the City's Parking Restriction Zones ("CC BY 3"
   on its own portal: 4,361 kerb lines with free text days and times and a sideroad) in 5 m pieces on OpenStreetMap streets (Brisbane's way;
   ODbL, segments.json marked), on the side where they lie or, near the centreline, the one their sideroad names (a piece whose sideroad

@@ -1,6 +1,6 @@
 # CURB
 
-**Street sweeping and parking maps for 69 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal, Denmark, Switzerland and Australia.** Live at **[curb.guide](https://curb.guide)**.
+**Street sweeping and parking maps for 70 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal, Denmark, Switzerland and Australia.** Live at **[curb.guide](https://curb.guide)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2F5BD0)](LICENSE)
 [![Live](https://img.shields.io/badge/live-curb.guide-1F9E5A)](https://curb.guide)
@@ -107,7 +107,7 @@ see [CONTRIBUTING.md](CONTRIBUTING.md) · Security: [SECURITY.md](SECURITY.md)
 - **New South Wales:** [Sydney](https://curb.guide/sydney) (Waverley, the Chatswood CBD and the New Year's Eve clearways)
 - **Northern Territory:** [Darwin](https://curb.guide/darwin) (the City of Darwin's CBD: Zones A, B and C, 1/4P and loading zones)
 - **Queensland:** [Brisbane](https://curb.guide/brisbane), [Gold Coast](https://curb.guide/gold-coast) (the City's parking bays: meters, time limits and loading zones)
-- **Victoria:** [Melbourne](https://curb.guide/melbourne) (the City of Melbourne's meters and loading zones: the CBD, Carlton, East and West Melbourne)
+- **Victoria:** [Melbourne](https://curb.guide/melbourne) (the City of Melbourne's meters and loading zones: the CBD, Carlton, East and West Melbourne), [Casey](https://curb.guide/casey) (the City of Casey's no stopping zones, school zones and time limits: Narre Warren, Berwick, Cranbourne and the rest)
 - **Western Australia:** [Perth](https://curb.guide/perth) (the City of Perth's streets, mostly the CBD)
 
 Each city's rule, fine, holidays and sources: **[curb.guide/cities](https://curb.guide/cities)**. Not on the list?

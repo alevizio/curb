@@ -8,7 +8,7 @@
 // out), a first visit there opens it and one elsewhere in Europe is shown Europe's maps. And Oceania (Brisbane, public since
 // 2026-12-15, Sydney, and Perth since 2026-12-16): its outlines and Brisbane's pin, a first visit in Brisbane opening /brisbane, one in
 // Sydney /sydney, one in Perth /perth, one on the Gold Coast /gold-coast (and Brisbane's still /brisbane), one in Melbourne
-// /melbourne, one in Darwin /darwin, and one in Adelaide shown Oceania's maps.
+// /melbourne (still, with Casey's map beside it), one in Darwin /darwin, one in Casey /casey, and one in Adelaide shown Oceania's maps.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
@@ -34,7 +34,7 @@ const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30
   brisbane: { latitude: -27.4698, longitude: 153.0251, accuracy: 30 }, sydney: { latitude: -33.8688, longitude: 151.2093, accuracy: 30 },
   melbourne: { latitude: -37.8136, longitude: 144.9631, accuracy: 30 }, perth: { latitude: -31.9523, longitude: 115.8613, accuracy: 30 },
   goldCoast: { latitude: -28.0026, longitude: 153.4310, accuracy: 30 }, adelaide: { latitude: -34.9285, longitude: 138.6007, accuracy: 30 },
-  darwin: { latitude: -12.4628, longitude: 130.8418, accuracy: 30 } };
+  darwin: { latitude: -12.4628, longitude: 130.8418, accuracy: 30 }, casey: { latitude: -38.0362, longitude: 145.3478, accuracy: 30 } };
 
 const fails = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) fails.push(what); };
@@ -192,10 +192,10 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe and Oceania with no map there (their twenty-three maps taken out of CITY_MAPS): zoomed out over Europe, the Americas'
+  // Europe and Oceania with no map there (their twenty-four maps taken out of CITY_MAPS): zoomed out over Europe, the Americas'
   // outlines alone (Europe's and Oceania's never fetched)
-  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo|geneva|brisbane|sydney|perth|gold-coast|melbourne|darwin)"[^\n]*\n/gm, '');
-  check(home.split('\n').length - noEU.split('\n').length === 23, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Brisbane, Sydney, Perth, the Gold Coast, Melbourne and Darwin in CITY_MAPS');
+  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo|geneva|brisbane|sydney|perth|gold-coast|melbourne|darwin|casey)"[^\n]*\n/gm, '');
+  check(home.split('\n').length - noEU.split('\n').length === 24, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Brisbane, Sydney, Perth, the Gold Coast, Melbourne, Darwin and Casey in CITY_MAPS');
   v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
@@ -261,6 +261,9 @@ try {
   await v.ctx.close();
   v = await visit({ at: 'darwin' });
   check(v.out.path === '/darwin', `a first visit in Darwin opens /darwin (landed on ${v.out.path})`);
+  await v.ctx.close();
+  v = await visit({ at: 'casey' });
+  check(v.out.path === '/casey', `a first visit in Casey opens /casey (landed on ${v.out.path})`);
   await v.ctx.close();
   v = await visit({ at: 'adelaide' });
   const [slat, slng] = v.out.center || [];

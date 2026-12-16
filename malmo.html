@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>69 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>70 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1151,7 +1151,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">69 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">70 cities</b>.</p>
   <p>You're on Malmö's map. Once a month each side of the street has a few hours of no parking for street cleaning (miljöparkering): the date and hours on its sign, 8 AM to 12 PM, 12 to 4 PM or 6 to 10 PM. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1222,7 +1222,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="malmo";</script>
-<script src="/lib/city-configs.js?v=29bcb0aa"></script>
+<script src="/lib/city-configs.js?v=1a1388f7"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-sv.js?v=bbbfa21f"></script>
 <script>window.CURB_SV&&CURB_SV.startI18n([["Once a month each side of the street has a few hours of no parking for street cleaning (miljöparkering): the date and hours on its sign, 8 AM to 12 PM, 12 to 4 PM or 6 to 10 PM.","En gång i månaden har varje sida av gatan några timmar med parkeringsförbud så att gatan kan städas (miljöparkering): det datum och den tid som står på skylten, kl. 8–12, 12–16 eller 18–22."],[" Tap where you parked for the rules."," Tryck på gatukanten där du parkerade för att se reglerna."],["You're on Malmö's map.","Du är på kartan över Malmö."],["You're on Malmö's map,","Du är på kartan över Malmö,"],["Malmö neighborhoods","Stadsdelar i Malmö"],[" Built on the City's open data."," Byggd på stadens öppna data."],["Miljöparkering holds on weekends and holidays too. A parked car gets a SEK 800 fine.","Miljöparkeringen gäller även på helger och röda dagar. En parkerad bil får en felparkeringsavgift på 800 kr."],["Cleaning days come from the City of Malmö's open data (Miljöparkering), one line per stretch of curb on the side it applies to. Each line was put on its side of the street, from OpenStreetMap's streets.","Städdagarna kommer från Malmö stads öppna data (Miljöparkering), en linje per sträcka på den sida där den gäller. Varje linje är lagd på sin sida av gatan, efter OpenStreetMaps gator."],["Alerts and calendar reminders run on Malmö time: a cleaning day gets one alert the evening before and one 30 minutes before.","Aviseringar och kalenderpåminnelser följer svensk tid: en städdag ger en avisering kvällen före och en 30 minuter före."],["Cleaning days: Malmö stad. Streets © OpenStreetMap contributors (ODbL)","Städdagar: Malmö stad. Gator © OpenStreetMaps bidragsgivare (ODbL)"],["Built on the City of Malmö's open data.","Byggd på Malmö stads öppna data."],["The City of Malmö's open data","Malmö stads öppna data"],["the City of Malmö's open data","Malmö stads öppna data"],["Malmö street sweeping, block by block: every swept curb colored by its next sweep.","Malmö: servicetider, sträcka för sträcka, varje gatukant färgad efter sin nästa servicetid."]],{"terms":{"servicetid":"miljöparkering","servicetiden":"miljöparkeringen","servicetider":"miljöparkeringar","servicetiderna":"miljöparkeringen","servicedag":"städdag"},"fact":"Städning"});</script>
@@ -3858,6 +3858,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"duluth","name":"Duluth","region":"Minnesota","path":"/duluth","center":[46.8051,-92.0866],"bounds":[[46.6541,-92.2779],[46.8805,-91.9257]]},
 {"id":"geneva","name":"Geneva","region":"Switzerland","path":"/geneva","center":[46.2017,6.1466],"bounds":[[46.139251,5.965679],[46.3116,6.265323]]},
 {"id":"strasbourg","name":"Strasbourg","region":"France","path":"/strasbourg","center":[48.5833,7.7458],"bounds":[[48.522112,7.687372],[48.627224,7.805125]]},
+{"id":"casey","name":"Casey","region":"Australia","path":"/casey","center":[-38.0362,145.3478],"bounds":[[-38.2273,145.2275],[-37.9552,145.3852]]},
 {"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.8261,-78.912],[42.9644,-78.799]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},
 {"id":"san-jose","name":"San Jose","region":"California","path":"/san-jose","center":[37.3455,-121.8332],"bounds":[[37.2414,-122.0174],[37.4358,-121.7889]]},

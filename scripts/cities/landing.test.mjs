@@ -40,12 +40,15 @@ describe('a city\'s landing page', () => {
     if (c.kinds) it(`${id}: asks if you pay today and where, says a blank street isn't free and what a holiday stops, as FAQ data too`, () => {
       const ld = JSON.parse(page.match(/<script type="application\/ld\+json">\n([^\n]+)\n<\/script>/)[1]);
       const qs = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity.map((q) => q.name);
-      expect(qs.slice(0, 2)).toEqual([`Do you pay to park in ${c.name} today?`, `How does parking work in ${c.name}?`]);
+      // (a city with no paid curb, Casey's: no "Do you pay" question nor its line for today; its rules' question first)
+      const paid = JSON.parse(read(`data/${id}/segments.json`)).b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 128)));
+      expect(qs.slice(0, paid ? 2 : 1)).toEqual([...(paid ? [`Do you pay to park in ${c.name} today?`] : []), `How does parking work in ${c.name}?`]);
       for (const [q] of c.words.faq || []) expect(qs).toContain(q);
       // (a City that names no holidays, Den Haag: no question about them; its holidays section says so)
       const holidays = Object.keys(c.holidays || {}).length > 0;
       expect(qs).toEqual(expect.arrayContaining(['Is a blank street free?', ...(holidays ? ['Is parking free on holidays?'] : []), 'What does a ticket cost?']));
-      expect(page).toContain('<p class="today rise d2" id="today" hidden></p>');
+      if (paid) expect(page).toContain('<p class="today rise d2" id="today" hidden></p>');
+      else expect(page).not.toContain('id="today"');
       // (one with street sweeping bans too, Sydney's Chatswood: city.json kindFines.sweep, says so)
       expect(page).not.toMatch(c.kindFines && c.kindFines.sweep ? /rules? rule|parking rules works?\b/i : /rules? rule|parking rules works?\b|sweep/i);
     });
