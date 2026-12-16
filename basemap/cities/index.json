@@ -165,6 +165,11 @@
     "maxzoom": 13,
     "bytes": 3262144
   },
+  "melbourne": {
+    "build": "20261215",
+    "maxzoom": 13,
+    "bytes": 3892448
+  },
   "milwaukee": {
     "build": "20261018",
     "maxzoom": 13,

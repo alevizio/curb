@@ -1,0 +1,210 @@
+{
+ "generated": "2026-12-16T04:32:37.156Z",
+ "in": {
+  "plates": 1821,
+  "zones": 622,
+  "codes": {
+   "MP2P": 1262,
+   "LZ30": 194,
+   "2P": 118,
+   "PP": 42,
+   "3P": 17,
+   "1P": 15,
+   "QP": 8,
+   "4P": 48,
+   "MP4P": 39,
+   "FP15": 8,
+   "DP2P": 3,
+   "MP3P": 51,
+   "MP1P": 8,
+   "FP2P": 1,
+   "SP": 4,
+   "5P": 2,
+   "FP1P": 1
+  },
+  "days": {
+   "Mon-Fri": 1214,
+   "Sat-Sun": 456,
+   "Mon-Sat": 67,
+   "Sat": 72,
+   "Mon-Sun": 8,
+   "Sun": 2,
+   "Mon-Thu": 1,
+   "Fri": 1
+  },
+  "links": 926,
+  "sensors": 6324,
+  "sensorZones": 537,
+  "platedZonesWithSensors": 458,
+  "sensorZonesWithoutPlates": 79,
+  "meta": {
+   "plates": {
+    "modified": "2026-06-25",
+    "processed": "2026-06-25",
+    "records": 1821
+   },
+   "links": {
+    "modified": "2026-06-25",
+    "processed": "2026-06-25",
+    "records": 926
+   },
+   "sensors": {
+    "modified": "2026-09-03",
+    "processed": "2026-12-16",
+    "records": 6324
+   }
+  },
+  "osmWays": 18263,
+  "blocks": 24341,
+  "localities": [
+   "Abbotsford",
+   "Albert Park",
+   "Ascot Vale",
+   "Brunswick",
+   "Brunswick East",
+   "Brunswick West",
+   "Carlton",
+   "Carlton North",
+   "Clifton Hill",
+   "Collingwood",
+   "Cremorne",
+   "Docklands",
+   "East Melbourne",
+   "Fitzroy",
+   "Fitzroy North",
+   "Flemington",
+   "Footscray",
+   "Kensington",
+   "Kew",
+   "Maribyrnong",
+   "Melbourne",
+   "Middle Park",
+   "Moonee Ponds",
+   "Newport",
+   "North Melbourne",
+   "Northcote",
+   "Parkville",
+   "Port Melbourne",
+   "Prahran",
+   "Princes Hill",
+   "Richmond",
+   "Seddon",
+   "South Melbourne",
+   "South Wharf",
+   "South Yarra",
+   "Southbank",
+   "Spotswood",
+   "St Kilda",
+   "St Kilda East",
+   "St Kilda West",
+   "Travancore",
+   "West Melbourne",
+   "Williamstown",
+   "Windsor",
+   "Yarraville"
+  ]
+ },
+ "codes": {
+  "decoded": "MP<n>P a meter with an n hour limit (flag 128); FP<n>P n hours free (flag 512, the time limit kind); LZ<n> a loading zone, n minutes (flag 32 | 1024): the City's documentation of the dataset (\"Restrictions_display indicates the parking period in hours, unless specific codes are used: FP1P Free Parking 1 hour, MP2P Meter Parking 2 hours limit, LZ30 Loading Zone 30 minutes limit, QP Quarter Parking (15 minutes)\")",
+  "leftOut": {
+   "2P": 118,
+   "PP": 42,
+   "3P": 17,
+   "1P": 15,
+   "QP": 8,
+   "4P": 48,
+   "FP15": 8,
+   "DP2P": 3,
+   "SP": 4,
+   "5P": 2
+  }
+ },
+ "zones": {
+  "read": 335,
+  "byUse": {
+   "paid": 192,
+   "paidload": 140,
+   "paidlim": 2,
+   "loading": 1
+  },
+  "out": {
+   "a hole in a day (a rule the data doesn't carry)": 75,
+   "a time limit whose code doesn't say whether it is paid (2P)": 83,
+   "a code the City doesn't define (PP)": 29,
+   "a time limit whose code doesn't say whether it is paid (3P)": 14,
+   "a time limit whose code doesn't say whether it is paid (1P)": 11,
+   "bays of different rules in one zone (two at once)": 14,
+   "a time limit whose code doesn't say whether it is paid (QP)": 2,
+   "a time limit whose code doesn't say whether it is paid (4P)": 28,
+   "a weekday starting after 7:30am (a rule the data doesn't carry before it)": 22,
+   "a code the City doesn't define (FP15)": 5,
+   "a code the City doesn't define (DP2P)": 3,
+   "a time limit whose code doesn't say whether it is paid (5P)": 1
+  },
+  "rule": "A zone is left out when a plate's code isn't defined, when two plates of different kinds hold at once (bays of different rules in one zone), when a weekday's plates leave a hole or start after 7:30am or end before 6:30pm, or name only some weekdays (a rule the data doesn't carry: a clearway, no stopping, no parking), when a weekend day's leave a hole, and when a loading zone is time limited at other hours (no view for it)"
+ },
+ "placement": {
+  "method": "Each bay sensor of a zone that has reported in the 120 days before the newest reading (an older one may mark a bay the City has removed) on the nearest block within 30 m of its zone's street (the City's zone to segment links; another street's only within 12 m), not past the block's ends, on the side it lies; one within 2 m of a two-way street's centreline is centre parking, left out (within 0.5 m of a one-way carriageway's line: no side). A bay is 3 m either side of its sensor; a zone's rule is drawn where its bays run 12 m or more, joined across 10 m gaps, run to the block's end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (a zone left out or with no plates, which leaves the piece blank, a loading zone, paid then a loading zone, paid, paid then time limited, a time limit). A plated zone with no sensor has no side: left out",
+  "liveDays": 120,
+  "placedSensors": 5298,
+  "unplaced": {
+   "silent for over 120 days (a bay that may be gone)": 916,
+   "in the middle of the road": 36,
+   "on a one-way carriageway's line (no side)": 55,
+   "no street within 30 m": 19
+  },
+  "platedZonesWithoutSensors": 164
+ },
+ "sides": {
+  "placed": 990,
+  "skipped": {
+   "out under 12 m": 219,
+   "paidload under 12 m": 79,
+   "paid under 12 m": 104,
+   "loading under 12 m": 1
+  }
+ },
+ "out": {
+  "entries": 452,
+  "blocks": 611,
+  "cutBlocks": 481,
+  "sides": 499,
+  "paid": 355,
+  "paidlim": 0,
+  "paidload": 142,
+  "limit": 0,
+  "loading": 2,
+  "paidByFeeArea": {
+   "outside": 198,
+   "central": 267,
+   "edge": 32
+  },
+  "blankPieceSides": 443,
+  "paidKeys": 10,
+  "localities": [
+   "Carlton",
+   "East Melbourne",
+   "Melbourne CBD",
+   "Southbank",
+   "West Melbourne"
+  ],
+  "segmentsMB": 0.25
+ },
+ "fees": {
+  "FEES": {
+   "central": {
+    "peak": 7.3,
+    "off": 4.2
+   },
+   "outside": {
+    "peak": 4.2,
+    "off": 2.1
+   }
+  },
+  "rule": "Central city (the City's map, traced: CENTRAL) $7.30 an hour on weekdays before 7pm, $4.20 after and at weekends; outside it $4.20 and $2.10; Southbank's off-peak from 4pm on weekdays; a block within 20 m of the central city's edge has no price"
+ },
+ "holidays": {
+  "kept": 28,
+  "rule": "Victoria's public holidays (Business Victoria), the weekend holidays and their additional days both (the City applies holiday rules on both); the Friday before the 2027 AFL Grand Final left out until the AFL sets it"
+ }
+}

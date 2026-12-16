@@ -133,7 +133,8 @@ describe('the car pill says a no parking rule, on every page that has one', () =
     it(id, async () => {
       const P = cityPage(id, 'en');
       P.g.__all = await P.run('PLACE.load()');
-      const at = P.run(`(() => { for (const b of __all) for (const r of PLACE.rowsOf(b)) { if (r.kind || !r.weekday || !isBanRow(r)) continue;
+      // (never a side paid, then no parking or residents only: its pill is a paid side's, hidden, as BAN_PAGES picks a page by)
+      const at = P.run(`(() => { for (const b of __all) for (const r of PLACE.rowsOf(b)) { if (r.kind || r.mix || !r.weekday || !isBanRow(r)) continue;
         const x = nextSweep(r); if (x) return { c: String(b.c), k: sideKeyOf(r), start: +x.start, permit: (r.flags & 256) !== 0, loading: (r.flags & 1024) !== 0 }; } return null; })()`);
       P.clock.now = at.start + 7 * 60e3;
       Object.assign(P.g, { __c: at.c, __k: at.k });

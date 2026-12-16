@@ -1147,6 +1147,10 @@
       "destination": "/gold-coast/n/:slug.html"
     },
     {
+      "source": "/melbourne",
+      "destination": "/melbourne.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

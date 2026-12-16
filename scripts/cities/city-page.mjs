@@ -67,7 +67,7 @@ const MAPLIBRE_LEAFLET = 'https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-lea
 const MIX_PERMIT = { test: (f) => (f & 256) && !(f & 128), what: 'for permit holders only outside them', res: '(r.flags&256)&&!(r.flags&128)', until: 'Permit holders only until', fact: 'Permit only' };
 const MIX_BAN = { test: (f) => (f & 32) && !(f & 384), what: 'no parking in others', res: '(r.flags&32)&&!(r.flags&384)', until: 'No parking until', fact: 'No parking' };
 const MIX_LIM = { test: (f) => (f & 512) && !(f & 128), res: '(r.flags&512)&&!(r.flags&128)' };
-const MIX_JS = (m, lim) => `// a side paid in set hours and ${[m && m.what, lim && 'free with a time limit in others'].filter(Boolean).join(', or ')} (scripts/cities/city-page.mjs MIX_JS)
+const MIX_JS = (m, lim, load) => `// a side paid in set hours and ${[m && m.what, lim && 'free with a time limit in others'].filter(Boolean).join(', or ')} (scripts/cities/city-page.mjs MIX_JS)
 function markMix(rows){
   const by={};
   for(const r of rows)if(!r.kind){const k=r.cnn+'|'+sideKeyOf(r);(by[k]=by[k]||[]).push(r);}
@@ -106,7 +106,7 @@ function mixKind(rows,m){if(!m||!m.lim)return null;
 // two lines); else "Park until Sat 7PM", when they begin (the other side's row, the hover card)${lim ? `; a side time limited in some
 // hours, the time limit's name in them, "Free until Sun 12PM" in a free hour` : ''}
 const mixEnd=m=>sweepWords({...m.until,fromH:m.until.toH,start:m.until.end},new Date()).head;
-const mixUntil=m=>${lim ? "m.lon?KIND.disc.v:mixFree(m)?'Free until '+sweepWords(m.nx,new Date()).head:" : ''}m.cur?'${(m || MIX_BAN).until} '+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
+const mixUntil=m=>${lim ? "m.lon?KIND.disc.v:mixFree(m)?'Free until '+sweepWords(m.nx,new Date()).head:" : ''}m.cur?${load ? `(m.cur.row&&(m.cur.row.flags&1024)?'Loading zone until ':'${(m || MIX_BAN).until} ')` : `'${(m || MIX_BAN).until} '`}+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
 const mixRes=rows=>{const m=mixNow(rows);return !!(m&&m.cur);};
 // its color in the citywide view, from any of its rows: paid in its hours, red in the residents', else by the residents' hours
 // ahead, as any side's (worked out once a minute a side)${lim ? '; the time limit\'s in its time limited hours, green in a free hour' : ''}
@@ -203,6 +203,10 @@ function cityPage(id) {
   // clearway in the peaks), its paid rules beside no parking ones (flag 32 without 256), the same view
   const MIX = (c.kinds && [MIX_PERMIT, MIX_BAN].find((m) => data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 128) && rules.some((r) => m.test(r[5])))))) || null;
   const mixed = !!MIX || mixLim;
+  // ...and a side paid, then a loading zone (MIX_BAN whose no parking rules are a loading zone's, flag 1024: Melbourne's kerbs, a
+  // loading zone on weekdays to 4pm and metered after), its loading hours "Loading zone until" in the other side's row and the hover
+  // card, "Loading zone" in the other side's fact, as its verdict already is (banWord)
+  const loadMix = MIX === MIX_BAN && loading && data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 128) && rules.some((r) => r[5] & 1024)));
   // A city that offers Spanish (city.json languages + words_es: Buenos Aires), the same way through lib/i18n-es.js; a city in
   // Spain lists 'es-ES' (Barcelona) and gets Spain's Spanish, the layer's other dialect (tú, "coche", "aparcar").
   const spain = !french && (c.languages || []).includes('es-ES');
@@ -954,7 +958,8 @@ function paidBadge(row){`],
   // it out, as they do a paid side.
   // A side paid, then no parking (MIX_BAN: Brisbane's clearways in the peaks) reads its no parking hours as any no parking side's:
   // the page's own verdict ("No parking / Until 9AM", "Clearway" by the city's words), the window's facts, line and holiday card, as
-  // a clearway's window is its own (never cut at midnight); "No parking until" in the other side's row and the hover card.
+  // a clearway's window is its own (never cut at midnight); "No parking until" in the other side's row and the hover card ("Loading
+  // zone until" in a loading zone's hours, `loadMix`: Melbourne's).
   // A side paid, then time limited (`mixLim`, MIX_JS `lim`: Perth's CBD and Northbridge) reads each hour as the kind mixKind gives it,
   // as a side of that kind does: paid (its card, the paid line), the time limit kind in its time limited hours ("Free for 3 hours /
   // Until 3PM", the cerulean, the parking timer's chip, the time limit's line), and in a free hour "Free until" whichever comes first,
@@ -962,7 +967,7 @@ function paidBadge(row){`],
   const permitMix = MIX === MIX_PERMIT;
   if (mixed) edits.push(
     ['mixed: the rows and the hour', "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}",
-      "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}\n" + MIX_JS(MIX, mixLim)],
+      "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}\n" + MIX_JS(MIX, mixLim, loadMix)],
     ['mixed: its color and alerts by the hour', '  const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};',
       (mixLim ? "  const mx=mixNow(rows); if(mx){const mk=mixKind(rows,mx);return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}"
         : "  const mx=mixNow(rows); if(mx)return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}")
@@ -993,7 +998,7 @@ function paidBadge(row){`],
     ['mixed: the other side\'s fact, residents', '  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);',
       "  const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)||(mixRes(o.rows)?'mix':null)).find(Boolean);"],
     ['mixed: the other side\'s fact, its words', "KIND[_otherKind].fact,_otherKind==='free'?'green':'']);",
-      `_otherKind==='mix'?'${(MIX || MIX_BAN).fact}':KIND[_otherKind].fact,_otherKind==='free'?'green':_otherKind==='mix'?'red':'']);`],
+      `_otherKind==='mix'?${loadMix ? "(o=>{const m=o&&mixNow(o.rows);return m&&m.cur&&m.cur.row&&(m.cur.row.flags&1024)?'Loading zone':'No parking';})(others.find(o=>mixRes(o.rows)))" : `'${(MIX || MIX_BAN).fact}'`}:KIND[_otherKind].fact,_otherKind==='free'?'green':_otherKind==='mix'?'red':'']);`],
     ['mixed: the hover card', 'function previewHtml(group, side){',
       'function previewHtml(group, side){\n  {const mx=mixNow(side.rows);if(mx)return `<div class="tip-head">${mx.on?KIND.paid.v:mixUntil(mx)}</div>\n'
       + '    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||\'This block\'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>\n'

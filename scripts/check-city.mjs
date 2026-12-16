@@ -209,7 +209,7 @@ try {
         for (let t = Date.now() + 864e5, i = 0; i < 40; i++) {
           const w = res.map((r) => nextSweep(r, new Date(t))).filter(Boolean).sort((a, z) => a.start - z.start)[0];
           if (!w) break;
-          if (on(side[0].kindRules, new Date(+w.end + 36e5))) return { ban: true, c: String(bl.c), k, m: PLACE.midpoint(bl.g), peak: +w.start + Math.min(36e5, (w.end - w.start) / 2), later: +w.end + 36e5 };
+          if (on(side[0].kindRules, new Date(+w.end + 36e5))) return { ban: true, load: res.every((r) => r.flags & 1024), c: String(bl.c), k, m: PLACE.midpoint(bl.g), peak: +w.start + Math.min(36e5, (w.end - w.start) / 2), later: +w.end + 36e5 };
           t = +w.end + 6e4;
         }
         continue;
@@ -257,11 +257,13 @@ try {
     };
     const alerts = (v) => v.alerts && v.arm === v.pnEnd && v.flags.length === v.res && v.flags.every((f) => (f & 288) === 288);
     if (mix.ban) {
-      // (the page's no parking words, as the city's own say them: Brisbane's "Clearway", words_au.phrases)
-      const word = (city.words_au && city.words_au.ban) || 'No parking', armed = (v, at) => v.alerts && v.arm === at && v.flags.length === v.res && v.flags.every((f) => (f & 32) && !(f & 384));
+      // (the page's no parking words, as the city's own say them: Brisbane's "Clearway", words_au.phrases; a loading zone's where they
+      // are a loading zone's hours, flag 1024, with its own fine: Melbourne's)
+      const word = mix.load ? 'Loading zone' : (city.words_au && city.words_au.ban) || 'No parking', armed = (v, at) => v.alerts && v.arm === at && v.flags.length === v.res && v.flags.every((f) => (f & 32) && !(f & 384));
+      const fine = (mix.load && city.kindFines && city.kindFines.loading) || city.fine;
       const peak = await look(mix.peak, 'en');
       check(!!peak && !peak.kind && peak.color === peak.red && peak.ov === peak.red && peak.verdict.toLowerCase() === `${word} ${peak.resHead}`.toLowerCase() && / an hour\b/.test(peak.card)
-        && peak.facts.includes(`Fine ${city.fine}`) && same(peak.after, city.mixedAfterpass) && !!peak.sched && armed(peak, peak.resAfter) && peak.tip.startsWith('No parking until '),
+        && peak.facts.includes(`Fine ${fine}`) && same(peak.after, city.mixedAfterpass) && !!peak.sched && armed(peak, peak.resAfter) && peak.tip.startsWith(mix.load ? 'Loading zone until ' : 'No parking until '),
         `paid, then ${word.toLowerCase()}: in its hours "${word} / ${peak && peak.resHead}", red, the card, its fine and line, alerts for the next (${peak && [peak.verdict, peak.facts.join(' · '), new Date(peak.arm || 0).toISOString()].join(' | ')})`);
       const later = await look(mix.later, 'en');
       check(!!later && later.kind === 'paid' && later.color === later.meter && later.ov === later.meter && /^(Paid|Metered) parking Until \d/i.test(later.verdict) && / an hour\b/.test(later.card)

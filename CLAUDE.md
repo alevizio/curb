@@ -560,6 +560,20 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   Broadbeach and Burleigh Heads held on them (the City's pages, the stricter reading), a "SAT, SUN & PUBLIC HOLS" window on the weekday
   holidays as a list (`hol12345`). check-city's en-AU block needs a clearway or a no stopping side only where city.json has words_au.ban or
   kindFines.nostop. See docs/multi-city/gold-coast.md.
+  Melbourne (a preview since 2026-12-16 UTC: Street View read 18 sides and 4 disagreed, more than the owner's 1 in 6, so not public until the
+  owner decides; docs/multi-city/melbourne.md) covers the City of Melbourne's metered kerbs and loading zones where its bay sensors place
+  them, and says so (city.json words.rule, covers, cardNote): the City's sign plates (CC BY 4.0 on its own portal: a zone's days, hours and
+  code) placed by its in-ground sensors (each a point with its zone; one silent for over 120 days before the newest is left out, its bay may
+  be gone) on OpenStreetMap streets (ODbL, segments.json marked). Codes as the dataset's description defines them: MP<n>P metered (the
+  shared paid card at the City's fee for the hour and area, $7.30 or $4.20 in the central city, $4.20 or $2.10 outside, none along its
+  edge), FP<n>P free, LZ<n> a loading zone; a plain "2P" leaves out whether it is paid (Street View found "2P METER" and "1P METER" typed
+  so), left out with PP, SP, DP2P and FP15. A zone whose weekday plates leave a hole, start after 7:30am or end before 6:30pm is left out
+  (a clearway or no stopping sign the data doesn't carry fills it: the City's own example). A side metered with a loading zone 7am to 4pm
+  on weekdays is the "paid, then no parking" view with its no parking hours a loading zone's (city-page.mjs `loadMix`, only on such a page:
+  "Loading zone until" in the other side's row and the hover card, "Loading zone" in its fact); check-city reads it with the loading word
+  and fine, and sweep-window-words.test.mjs's car pill test skips a mixed side (its pill is a paid side's, hidden). Holidays: Victoria's, the weekend holiday and its additional day both (the City's day in lieu), r 318 for every plate (all
+  name their days); 2027's Grand Final Friday left out until the AFL sets it. No clearways (no open data has them), no `words_au`, `tow:
+  'no'`, fine $104 (loading $209). Its clock is AEDT/AEST (melbourne.test.mjs across both changes).
   Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, public since
   2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
   as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a

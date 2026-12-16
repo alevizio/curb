@@ -1,0 +1,225 @@
+{
+ "id": "melbourne",
+ "name": "Melbourne",
+ "region": "Australia",
+ "tz": "Australia/Melbourne",
+ "center": [
+  -37.8136,
+  144.9631
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   -37.8265,
+   144.9502
+  ],
+  [
+   -37.7977,
+   144.9834
+  ]
+ ],
+ "languages": [
+  "en-AU"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Carlton",
+   "bbox": "144.9589,-37.8066,144.9683,-37.7983"
+  },
+  {
+   "name": "East Melbourne",
+   "bbox": "144.9717,-37.8149,144.9833,-37.8080"
+  },
+  {
+   "name": "Melbourne CBD",
+   "bbox": "144.9545,-37.8199,144.9727,-37.8022"
+  },
+  {
+   "name": "Southbank",
+   "bbox": "144.9578,-37.8265,144.9675,-37.8205"
+  },
+  {
+   "name": "West Melbourne",
+   "bbox": "144.9503,-37.8130,144.9557,-37.8088"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-26": "Australia Day",
+  "2026-03-09": "Labour Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-04": "Saturday before Easter Sunday",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-25": "Anzac Day",
+  "2026-06-08": "King's Birthday",
+  "2026-09-25": "Friday before the AFL Grand Final",
+  "2026-11-03": "Melbourne Cup",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2026-12-28": "Boxing Day (additional day)",
+  "2027-01-01": "New Year's Day",
+  "2027-01-26": "Australia Day",
+  "2027-03-08": "Labour Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-27": "Saturday before Easter Sunday",
+  "2027-03-28": "Easter Sunday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-25": "Anzac Day",
+  "2027-06-14": "King's Birthday",
+  "2027-11-02": "Melbourne Cup",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "Boxing Day",
+  "2027-12-27": "Christmas Day (additional day)",
+  "2027-12-28": "Boxing Day (additional day)"
+ },
+ "holidaysSource": "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027",
+ "holidayRule": "all",
+ "fine": "$104",
+ "tow": "no",
+ "fineSource": "https://www.melbourne.vic.gov.au/parking-fines",
+ "kindFines": {
+  "paid": "$104",
+  "loading": "$209"
+ },
+ "fineNote": "Staying past the time limit or not paying: $104 (half a penalty unit, the most a council may set). Stopping in a loading zone without a goods vehicle: $209 (one penalty unit, set by law). The City's fines run from $104 to $209 in 2026-27. A clearway (not on this map) tows: a $504.70 release fee and a $209 fine",
+ "agency": "the City of Melbourne",
+ "scheduleUrl": "https://www.melbourne.vic.gov.au/kerbside-parking-and-fees",
+ "portal": "https://data.melbourne.vic.gov.au/",
+ "currency": "AUD",
+ "kinds": true,
+ "sources": [
+  {
+   "name": "Sign plates located in each Parking zone (City of Melbourne), modified 2026-06-25",
+   "url": "https://data.melbourne.vic.gov.au/explore/dataset/sign-plates-located-in-each-parking-zone/",
+   "license": "CC BY 4.0, City of Melbourne",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "On-street Parking Bay Sensors (City of Melbourne): where each zone's bays are",
+   "url": "https://data.melbourne.vic.gov.au/explore/dataset/on-street-parking-bay-sensors/",
+   "license": "CC BY 4.0, City of Melbourne",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Parking zones linked to street segments (City of Melbourne)",
+   "url": "https://data.melbourne.vic.gov.au/explore/dataset/parking-zones-linked-to-street-segments/",
+   "license": "CC BY 4.0, City of Melbourne",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "OpenStreetMap streets and localities (the blocks the zones are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Kerbside parking and fees: the central city's and the other fees, the 15 free minutes (City of Melbourne)",
+   "url": "https://www.melbourne.vic.gov.au/kerbside-parking-and-fees",
+   "license": "City of Melbourne page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Parking signs and rules: public holidays and the day in lieu (City of Melbourne)",
+   "url": "https://www.melbourne.vic.gov.au/parking-signs-and-rules",
+   "license": "City of Melbourne page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Parking fines: $104 to $209 in 2026-27 (City of Melbourne)",
+   "url": "https://www.melbourne.vic.gov.au/parking-fines",
+   "license": "City of Melbourne page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Towed and impounded vehicles: a clearway's $504.70 release fee and $209 fine at 1 July 2026 (City of Melbourne)",
+   "url": "https://www.melbourne.vic.gov.au/towed-and-impounded-vehicles",
+   "license": "City of Melbourne page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Parking fines refund: which fines councils set (0.2 to 0.5 penalty units) and which the law fixes (Merri-bek City Council)",
+   "url": "https://www.merri-bek.vic.gov.au/my-council/news-and-publications/news/parking-fines-refund-scheme2/",
+   "license": "Merri-bek City Council page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Road Safety Road Rules 2017 (Victoria), r 318: signs on public holidays",
+   "url": "https://www.legislation.vic.gov.au/in-force/statutory-rules/road-safety-road-rules-2017",
+   "license": "Law",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Victorian public holidays 2026 (Business Victoria)",
+   "url": "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026",
+   "license": "Victorian Government page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Victorian public holidays 2027 (Business Victoria)",
+   "url": "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027",
+   "license": "Victorian Government page",
+   "fetched": "2026-12-16"
+  }
+ ],
+ "credit": "Parking data: City of Melbourne (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://data.melbourne.vic.gov.au/explore/dataset/sign-plates-located-in-each-parking-zone/",
+ "paidNote": "Pay at the meter (card, coins or phone wallet) or in the EasyPark app, free for up to 15 minutes in EasyPark · the sign shows its hours and time limit",
+ "paidAfterpass": "Not paying, or staying past the time limit: a $104 fine. Paying doesn't restart the time limit. On public holidays a sign that names its days doesn't apply: no fee, no limit. The sign at the kerb wins.",
+ "loadingAfterpass": "Loading zone: in its hours only for goods vehicles loading or unloading (trucks, G plates, couriers and delivery vans with signs), 30 minutes at most. Any other car: a $209 fine. The sign at the kerb wins.",
+ "mixedAfterpass": "Loading zone: in its hours only for goods vehicles loading or unloading (trucks, G plates, couriers and delivery vans with signs), 30 minutes at most. Any other car: a $209 fine. The sign at the kerb wins.",
+ "covers": [
+  "Melbourne CBD",
+  "Carlton",
+  "East Melbourne",
+  "West Melbourne",
+  "Southbank"
+ ],
+ "cardNote": "The City of Melbourne's meters and loading zones where its bay sensors place them: the CBD, Carlton, East and West Melbourne",
+ "words": {
+  "title": "Melbourne Parking Map: Meters and Loading Zones | CURB",
+  "what": "parking rules",
+  "tagline": "the meters and loading zones of the City of Melbourne's parking zones",
+  "owner": "City",
+  "source": "the City of Melbourne's open data",
+  "rule": "CURB's Melbourne covers the City of Melbourne (the CBD, Southbank, Docklands, Carlton and the rest of the municipality) zone by zone where the City's bay sensors place them: today the CBD, Carlton, East and West Melbourne and Southbank. Its meters, mostly 2 hours, 7am to 10pm in the CBD, and its loading zones, many of them metered after 4pm. It has no clearways or no stopping zones (no open data has them), and no free time limits: the City's code for them doesn't say whether a meter applies.",
+  "afterpass": "Meters: a $104 fine past the time limit or without paying. Loading zones: only for goods vehicles loading, 30 minutes at most; a $209 fine for any other car.",
+  "when": "Each zone follows its own signs. Meters in the CBD mostly run 7am to 10pm every day, $7.30 an hour on weekdays before 7pm and $4.20 after and at weekends; outside the central city $4.20 and $2.10. Loading zones mostly run 7am to 4pm on weekdays. On public holidays a sign that names its days doesn't apply (Road Rule 318), so parking there is free and unlimited.",
+  "dataNotes": "Every zone's rules come from the City of Melbourne's sign plates (CC BY 4.0), modified on 25 June 2026, put on the side of the OpenStreetMap street where the City's bay sensors lie; fees from the City's page by area. No open data has Melbourne's clearways or no stopping signs, so the map has none, and a zone whose signs leave a weekday hole such a sign likely fills is left out: a kerb the map leaves blank is not in the data, not free. Left out too: time limits whose code doesn't say whether a meter applies, zones with no sensor (no side), codes the City doesn't define, disability, permit, bus and taxi zones.",
+  "alerts": "Alerts and calendar reminders run on Melbourne time. They come before a loading zone's hours start. Metered kerbs have none: start the parking timer, and it pings you before your time runs out.",
+  "holidays": "On Victoria's public holidays, Melbourne Cup Day and the Friday before the AFL Grand Final among them, a sign that names its days doesn't apply (Road Rule 318): no fee and no time limit. The City applies it on a holiday that falls on a weekend and on its day in lieu too. Signs with no days still apply. CURB's colours and alerts already know.",
+  "faq": [
+   [
+    "What does CURB cover in Melbourne?",
+    "The City of Melbourne's own streets, zone by zone where the City's bay sensors place them: meters and loading zones in the CBD, Carlton, East and West Melbourne and Southbank (Docklands and the rest of the municipality where sensors place a zone). Other councils (Yarra, Port Phillip, Stonnington) aren't in it, nor are free time limits, whose code in the City's data doesn't say whether a meter applies: check the signs there."
+   ],
+   [
+    "Does CURB show clearways in Melbourne?",
+    "No. No open data has Melbourne's clearways or no stopping signs (Victoria's clearway layer is gone), so the map leaves them out, and a zone whose signs leave a peak hour hole is left out too. A blank kerb isn't free: read the signs. A car towed from a clearway costs a $504.70 release fee and a $209 fine."
+   ],
+   [
+    "Is parking free on public holidays in Melbourne?",
+    "Where the sign names its days, yes: it doesn't apply on a public holiday (Road Rule 318), and the City applies that on the day in lieu of a weekend holiday too. A sign with no days applies every day."
+   ],
+   [
+    "What does 2P Meter mean?",
+    "Two hours' parking in the hours on the sign, paid at the meter or in EasyPark. Paying doesn't extend the limit. Staying past it, or not paying, is a $104 fine."
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Know where to<br>park in<br>Melbourne",
+  "h1Size": 64,
+  "sub": "The City of Melbourne's meters, time limits and loading zones, street by street, with alerts.",
+  "from": "from City of Melbourne open data",
+  "no": "2P",
+  "days": "METER",
+  "time": "7 <small>AM</small> <span class=\"to\">–</span> 10 <small>PM</small>",
+  "tow": "",
+  "plate": "$7.30 an hour <em>to 7pm</em>"
+ }
+}
