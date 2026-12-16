@@ -182,6 +182,12 @@ try {
   await v.p.waitForFunction(() => document.querySelectorAll('.cpin').length > 3 && document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
   const pins = await v.p.evaluate(() => ({ n: document.querySelectorAll('.cpin').length, outlines: !!document.querySelector('.leaflet-outlines-pane path') }));
   check(pins.n > 3 && pins.outlines, `zoomed out, pins for the other maps on Natural Earth's outlines (${pins.n} pins, outlines ${pins.outlines})`);
+  // zoomed out to the pins no Layers button and its panel closed, back at the street level the button again (owner, 2026-12-16)
+  const layers = (c, z) => v.p.evaluate(async (c, z) => { map.setView(c, z, { animate: false }); await new Promise((r) => setTimeout(r, 300));
+    return { shown: getComputedStyle(document.getElementById('layersBtn')).display !== 'none', panel: !document.getElementById('layersPanel').hidden }; }, c, z);
+  await layers([37.77, -122.42], 12); await v.p.click('#layersBtn');
+  const lin = await layers([37.77, -122.42], 12), lout = await layers([37.77, -122.42], 9), lback = await layers([37.77, -122.42], 10);
+  check(lin.shown && lin.panel && !lout.shown && !lout.panel && lback.shown, `the Layers button at the street level, none zoomed out to the pins (its panel closed), back from zoom 10 (z12 ${JSON.stringify(lin)}, z9 ${JSON.stringify(lout)}, z10 ${JSON.stringify(lback)})`);
   await v.p.evaluate(() => map.setView([39.75, -104.99], 8, { animate: false }));
   await v.p.waitForFunction(() => [...document.querySelectorAll('.cpin span')].some((s) => s.textContent === 'Denver'), { timeout: 10000, polling: 250 }).catch(() => {});
   const denver = await v.p.evaluateHandle(() => [...document.querySelectorAll('.cpin')].find((x) => x.querySelector('span')?.textContent === 'Denver'));

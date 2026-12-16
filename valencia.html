@@ -148,6 +148,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
     color:var(--ink);background:rgba(242,236,223,.95);border:2px solid var(--ink);border-radius:14px;
     padding:10px 12px;cursor:pointer;box-shadow:var(--shadow);display:flex;align-items:center;gap:7px}
   .layersbtn[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+  .layersbtn[hidden]{display:none}
   #layerBadges{display:inline-flex;gap:4px;align-items:center}
   #layerBadges:empty{display:none}
   .lbdot{width:10px;height:10px;border-radius:50%;border:1.5px solid currentColor;display:inline-block}
@@ -4297,6 +4298,12 @@ function drawOutlines(){
     if(map.getZoom()<=OUTLINE_ZOOM)outlines.addTo(map);
   }).catch(e=>{outlinesP=null;console.warn('outlines:',e&&e.message);});
 }
+// Zoomed out to the pins a city's layers mean nothing: no Layers button there, and its panel closes (owner, 2026-12-16)
+function layersAtZoom(){
+  const out=map.getZoom()<=PIN_ZOOM;
+  document.getElementById('layersBtn').hidden=out;
+  if(out)closeLayersPanel();
+}
 function drawCityPins(){
   if(pinLayer){map.removeLayer(pinLayer);pinLayer=null;}
   if(EMBED||map.getZoom()>PIN_ZOOM){ if(cityPop)map.closePopup(cityPop); return; }
@@ -4328,13 +4335,13 @@ function drawCityPins(){
     });
   })).addTo(map);
 }
-map.on('zoomend',()=>{drawOutlines();drawCityPins();});
+map.on('zoomend',()=>{drawOutlines();drawCityPins();layersAtZoom();});
 // the curbs sit further apart zoomed out (sideOffset): redraw them and move the car the moment the zoom lands
 map.on('zoomend',()=>{
   if(!ovMode&&lastRows.length&&map.getZoom()>=MIN_ZOOM_DATA)drawSegments(lastRows);
   if(CAR.marker)CAR.marker.setLatLng(lineMid(offsetLine(CAR.line,sideOffset(CAR.line[0][0]),CAR.sign)).at);
 });
-map.whenReady(()=>{drawOutlines();drawCityPins();});
+map.whenReady(()=>{drawOutlines();drawCityPins();layersAtZoom();});
 
 /* ---------- day filter + today's date ---------- */
 let dayChips=[];
