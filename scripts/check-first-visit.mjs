@@ -100,6 +100,7 @@ async function visitOnce({ at, answer = 'allow', person = true, seen = false, ap
   return { p, ctx, out: out || {}, errors, basemaps };
 }
 const outlinePaths = (p) => p.evaluate(() => document.querySelectorAll('.leaflet-outlines-pane path').length);
+const landChars = (p) => p.evaluate(() => (document.querySelector('.leaflet-outlines-pane path')?.getAttribute('d') || '').length);
 const pinNamed = (p, name) => p.evaluate((n) => [...document.querySelectorAll('.cpin span')].some((s) => s.textContent === n), name);
 
 try {
@@ -188,6 +189,11 @@ try {
   await layers([37.77, -122.42], 12); await v.p.click('#layersBtn');
   const lin = await layers([37.77, -122.42], 12), lout = await layers([37.77, -122.42], 9), lback = await layers([37.77, -122.42], 10);
   check(lin.shown && lin.panel && !lout.shown && !lout.panel && lback.shown, `the Layers button at the street level, none zoomed out to the pins (its panel closed), back from zoom 10 (z12 ${JSON.stringify(lin)}, z9 ${JSON.stringify(lout)}, z10 ${JSON.stringify(lback)})`);
+  // the whole world as one map (owner, 2026-12-16): past the antimeridian, where CURB has no map, land on the one sea
+  await v.p.evaluate(() => map.setView([30, 200], 3, { animate: false }));
+  await new Promise((r) => setTimeout(r, 1000));
+  const world = { sea: await v.p.evaluate(() => getComputedStyle(document.getElementById('map')).backgroundColor), land: await landChars(v.p) };
+  check(world.sea === 'rgb(227, 216, 194)' && world.land > 1000, `zoomed out past the antimeridian, the world's land on one sea (sea ${world.sea}, land path ${world.land} chars)`);
   await v.p.evaluate(() => map.setView([39.75, -104.99], 8, { animate: false }));
   await v.p.waitForFunction(() => [...document.querySelectorAll('.cpin span')].some((s) => s.textContent === 'Denver'), { timeout: 10000, polling: 250 }).catch(() => {});
   const denver = await v.p.evaluateHandle(() => [...document.querySelectorAll('.cpin')].find((x) => x.querySelector('span')?.textContent === 'Denver'));
@@ -198,25 +204,25 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe and Oceania with no map there (their twenty-four maps taken out of CITY_MAPS): zoomed out over Europe, the Americas'
-  // outlines alone (Europe's and Oceania's never fetched)
+  // Europe and Oceania with no map there (their twenty-four maps taken out of CITY_MAPS): zoomed out over Europe, the world's
+  // land and the Americas' outlines alone (Europe's and Oceania's never fetched; the world file draws their windows)
   const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo|geneva|brisbane|sydney|perth|gold-coast|melbourne|darwin|casey)"[^\n]*\n/gm, '');
   check(home.split('\n').length - noEU.split('\n').length === 24, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Brisbane, Sydney, Perth, the Gold Coast, Melbourne, Darwin and Casey in CITY_MAPS');
   v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
   await new Promise((r) => setTimeout(r, 1000));
-  const paths = await outlinePaths(v.p);
-  check(paths === 3 && v.basemaps.join() === '/basemap/north-america.json?v=2', `with no map in Europe, zoomed out over it: only the Americas' outlines (${paths} paths, fetched ${v.basemaps.join(', ')})`);
+  const paths = await outlinePaths(v.p), land = await landChars(v.p);
+  check(paths === 3 && land > 1000 && v.basemaps.join() === '/basemap/world.json?v=1,/basemap/north-america.json?v=2', `with no map in Europe, zoomed out over it: the world's land, and only the Americas' outlines fetched (${paths} paths, land ${land} chars, fetched ${v.basemaps.join(', ')})`);
   await v.ctx.close();
 
   // Barcelona, public since 2026-12-15
   v = await visit({ at: 'sf', seen: true });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
-  await v.p.waitForFunction(() => document.querySelectorAll('.leaflet-outlines-pane path').length >= 5 && [...document.querySelectorAll('.cpin span')].some((s) => s.textContent === 'Barcelona'), { timeout: 15000, polling: 250 }).catch(() => {});
+  await v.p.waitForFunction(() => document.querySelectorAll('.leaflet-outlines-pane path').length >= 3 && [...document.querySelectorAll('.cpin span')].some((s) => s.textContent === 'Barcelona'), { timeout: 15000, polling: 250 }).catch(() => {});
   const eu = { paths: await outlinePaths(v.p), pin: await pinNamed(v.p, 'Barcelona') };
-  // (the Americas' 3 paths, Europe's 2 and Oceania's 3: every continent with a map draws its outlines)
-  check(eu.paths === 8 && eu.pin && v.basemaps.includes('/basemap/europe.json?v=1'), `zoomed out over Europe: Europe's outlines and Barcelona's pin (${eu.paths} paths, pin ${eu.pin}, fetched ${v.basemaps.join(', ')})`);
+  // (the land, its coasts and borders, the state lines: every continent's file in the same 3 paths, so no seam shows)
+  check(eu.paths === 3 && eu.pin && v.basemaps.includes('/basemap/europe.json?v=1') && v.basemaps.includes('/basemap/world.json?v=1'), `zoomed out over Europe: Europe's outlines and Barcelona's pin (${eu.paths} paths, pin ${eu.pin}, fetched ${v.basemaps.join(', ')})`);
   check(!v.errors.length, 'no page errors with a European city' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
   v = await visit({ at: 'barcelona' });
@@ -247,7 +253,7 @@ try {
   await v.p.waitForFunction(() => [...document.querySelectorAll('.cpin span')].some((s) => /^Brisbane( \+\d+)?$/.test(s.textContent)), { timeout: 15000, polling: 250 }).catch(() => {});
   await new Promise((r) => setTimeout(r, 1000));
   const oc = { paths: await outlinePaths(v.p), pin: await pinNamed(v.p, 'Brisbane') || await pinNamed(v.p, 'Brisbane +1') };
-  check(oc.paths === 8 && oc.pin && v.basemaps.includes('/basemap/oceania.json?v=1'), `zoomed out over Australia: Oceania's outlines and Brisbane's pin (${oc.paths} paths, pin ${oc.pin}, fetched ${v.basemaps.join(', ')})`);
+  check(oc.paths === 3 && oc.pin && v.basemaps.includes('/basemap/oceania.json?v=1'), `zoomed out over Australia: Oceania's outlines and Brisbane's pin (${oc.paths} paths, pin ${oc.pin}, fetched ${v.basemaps.join(', ')})`);
   check(!v.errors.length, 'no page errors with an Australian city' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
   v = await visit({ at: 'brisbane' });

@@ -6,10 +6,11 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { gzipSync } from 'node:zlib';
 import { PUBLIC, BOSTON, IN_PROGRESS, seoWords, ruleTerm, signFirst, fahrenheit } from './public.mjs';
 import { cityFacts, aboutPage, hubPage } from './city-pages.mjs';
 import { hoodLinks } from './city-hoods.mjs';
-import { project, W, H, CONTINENTS, continentOf } from './hub-map.mjs';
+import { project, W, H, CONTINENTS, continentOf, outside } from './hub-map.mjs';
 import { LIVE } from '../../api/_live-cities.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -346,6 +347,25 @@ describe('the generated pages are current', () => {
     expect(continentOf(2.1686, 41.3874)).toBe('europe');            // Barcelona
     expect(continentOf(-58.3816, -34.6037)).toBe('north-america');   // Buenos Aires: the Americas' outlines
     expect(continentOf(139.65, 35.68)).toBe('north-america');        // anywhere else: North America's picture, as before
+  });
+  it('the rest of the world is under them, light: every country outside the windows, and inside each for a window with no map (owner, 2026-12-16)', () => {
+    const world = json('basemap/world.json'), pts = (polys) => polys.flat(2), area = ([w, s, e, n]) => (e - w) * (n - s);
+    const wins = Object.values(CONTINENTS).map((c) => c.win);
+    expect(Object.keys(world.windows)).toEqual(Object.keys(CONTINENTS));
+    expect(world.land.length).toBeGreaterThan(100);
+    for (const [k, polys] of Object.entries(world.windows)) {
+      const [w, s, e, n] = CONTINENTS[k].win;
+      expect(polys.length, k).toBeGreaterThan(0);
+      expect(pts(polys).every(([x, y]) => x >= w && x <= e && y >= s && y <= n), k).toBe(true);
+      // the coarse land never pokes into a window from outside it (a country the continent skips, Greenland in Europe's, aside)
+      if (!CONTINENTS[k].skip.length) expect(pts(world.land).some(([x, y]) => x > w && x < e && y > s && y < n), k).toBe(false);
+    }
+    // the strips outside the windows cover the rest of the world, and none of a window
+    const cells = outside(wins);
+    expect(cells.reduce((t, c) => t + area(c), 0)).toBe(360 * 180 - wins.reduce((t, c) => t + area(c), 0));
+    for (const [w, s, e, n] of cells) for (const [W2, S2, E2, N2] of wins) expect(w < E2 && W2 < e && s < N2 && S2 < n).toBe(false);
+    expect(gzipSync(readFileSync(`${ROOT}basemap/world.json`)).length).toBeLessThan(100_000);
+    expect(home).toMatch(/\nconst WORLD='\/basemap\/world\.json\?v=\d+';\n/);
   });
   it('index.html\'s CITY_SOON is every city in progress that isn\'t public yet, a "soon" pin each (scripts/cities/configs.mjs)', () => {
     const block = home.match(/\/\* soon:start \*\/\n([\s\S]*?)\/\* soon:end \*\//)[1];

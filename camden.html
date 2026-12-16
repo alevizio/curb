@@ -105,6 +105,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   html,body{height:100%;overscroll-behavior:none}  /* full-screen map: no rubber-band bounce of the whole page */
   body{font-family:'Hanken Grotesk',sans-serif;color:var(--ink);overflow:hidden}
   #map{position:fixed;inset:0;background:#dfe7ee;z-index:0}
+  /* zoomed out to the world's outlines (drawOutlines): one sea everywhere, past every copy of the world and its poles, and
+     no basemap under it (its own sea and edges would show) */
+  #map.zout{background:#E3D8C2}
+  #map.zout .leaflet-tile-pane{visibility:hidden}
   .leaflet-container{font-family:'Hanken Grotesk',sans-serif}
 
   .top{position:fixed;top:0;left:0;right:0;z-index:600;
@@ -3901,14 +3905,15 @@ const CITY_SOON=[
 /* soon:end */
 ];
 // Natural Earth's outlines under the zoomed out pins, a file a continent (scripts/cities/hub-map.mjs CONTINENTS): the
-// window each covers, [[south, west], [north, east]], and the sea drawn under it. A continent's are drawn once a map or a
-// "soon" pin is on it: the Americas' on every map, Europe's from its first public city (owner, 2026-12-14), Oceania's from
-// Brisbane's (2026-12-15).
+// window each covers, [[south, west], [north, east]]. A continent's are drawn once a map or a "soon" pin is on it: the
+// Americas' on every map, Europe's from its first public city (owner, 2026-12-14), Oceania's from Brisbane's (2026-12-15).
+// The rest of the world, and a window whose continent has no map yet, is WORLD's coarser land (owner, 2026-12-16).
 const CONTINENTS=[
-  {id:'north-america',src:'/basemap/north-america.json?v=2',win:[[-57,-140],[66,-30]],sea:[[-80,-140],[66,-20]]},
-  {id:'europe',src:'/basemap/europe.json?v=1',win:[[27,-25],[72,45]],sea:[[27,-25],[72,45]]},
-  {id:'oceania',src:'/basemap/oceania.json?v=1',win:[[-50,105],[-5,180]],sea:[[-50,105],[-5,180]]},
+  {id:'north-america',src:'/basemap/north-america.json?v=2',win:[[-57,-140],[66,-30]]},
+  {id:'europe',src:'/basemap/europe.json?v=1',win:[[27,-25],[72,45]]},
+  {id:'oceania',src:'/basemap/oceania.json?v=1',win:[[-50,105],[-5,180]]},
 ];
+const WORLD='/basemap/world.json?v=1';
 // The continent a point is on: the one whose window holds it, else null
 function continentAt(lat,lng){
   return CONTINENTS.find(c=>lat>=c.win[0][0]&&lat<=c.win[1][0]&&lng>=c.win[0][1]&&lng<=c.win[1][1])||null;
@@ -4234,27 +4239,60 @@ if(CAN_HOVER){
 /* ---------- the other maps, zoomed out (owner, 2026-10-20) ---------- */
 // Zoomed out past the city (the maps aren't bounded), a pin for every other map in CITY_MAPS; a tap opens it, and pins
 // closer than a thumb merge into a numbered one that lists them (a tap zoomed in on them, past the outlines, onto an empty
-// map: owner, 2026-11-30). Under them, at every zoom with pins, Natural Earth's outlines (CONTINENTS above: each continent
-// with a map or a "soon" pin, loaded the first time), so the pins sit on a map: a city's own basemap only covers its streets.
+// map: owner, 2026-11-30). Under them, at every zoom with pins, Natural Earth's outlines, so the pins sit on a map: a city's
+// own basemap only covers its streets. The whole world reads as one map (owner, 2026-12-16): one sea (#map.zout) and WORLD's
+// land, with each continent's own file inside its window (CONTINENTS above: each continent with a map or a "soon" pin, all
+// loaded the first time), every copy of the world in view, so it goes on past the antimeridian.
 const PIN_ZOOM=9, OUTLINE_ZOOM=PIN_ZOOM, PIN_GAP=34;
-let pinLayer=null, outlines=null, outlinesP=null, cityPop=null;
+// Out from zoom 4, WORLD's land alone: a continent's detail is a pixel or two there, and a wide screen holds up to ten copies
+const DETAIL_ZOOM=4;
+let pinLayer=null, outlines=null, outlinesP=null, outlineSets=null, outlineKey='', cityPop=null;
 map.createPane('outlines').style.zIndex=250;  // over the basemap (200), under the curbs (400)
 map.getPane('outlines').style.pointerEvents='none';
-function drawOutlines(){
-  if(EMBED||map.getZoom()>OUTLINE_ZOOM){ if(outlines&&map.hasLayer(outlines))map.removeLayer(outlines); return; }
-  if(outlines){ if(!map.hasLayer(outlines))outlines.addTo(map); return; }
+// A ring's coastlines and borders: its edges but the straight cuts, where a window or the antimeridian cut the land (drawn,
+// they were the windows' hard rectangles), as lines
+const CUT_X=new Set([-180,180,...CONTINENTS.flatMap(c=>[c.win[0][1],c.win[1][1]])]), CUT_Y=new Set([-90,90,...CONTINENTS.flatMap(c=>[c.win[0][0],c.win[1][0]])]);
+function coastRuns(ring){
+  const n=ring.length, cut=i=>{const a=ring[i],b=ring[(i+1)%n]; return a[0]===b[0]&&CUT_X.has(a[0])||a[1]===b[1]&&CUT_Y.has(a[1]);};
+  const s=ring.findIndex((_,i)=>cut(i));   // start past a cut, so no line runs over the ring's start
+  if(s<0)return [[...ring,ring[0]]];
+  const runs=[]; let run=null;
+  for(let j=1;j<=n;j++){ const i=(s+j)%n; if(cut(i)){run=null;continue;} if(!run)runs.push(run=[ring[i]]); run.push(ring[(i+1)%n]); }
+  return runs;
+}
+function loadOutlines(){
   if(outlinesP)return;
-  // in CONTINENTS' order, the Americas first: a later continent's sea may cover the edge of an earlier one's, never its land
   const on=CONTINENTS.filter(c=>[...CITY_MAPS,...CITY_SOON].some(m=>continentAt(...m.center)===c));
-  outlinesP=Promise.all(on.map(c=>fetch(c.src).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}))).then(gs=>{
-    const o={pane:'outlines',interactive:false}, ll=r=>r.map(([lo,la])=>[la,lo]);
-    outlines=L.layerGroup(gs.flatMap((g,i)=>[
-      L.rectangle(on[i].sea,{...o,stroke:false,fillColor:'#E3D8C2',fillOpacity:1}),   // the sea, past the outlines' window (hub-map.mjs CONTINENTS win)
-      L.polygon(g.land.map(p=>p.map(ll)),{...o,color:'#17150F',opacity:.45,weight:1,fillColor:'#FBF7EF',fillOpacity:1}),
-      ...(g.states.length?[L.polyline(g.states.map(ll),{...o,color:'#17150F',opacity:.2,weight:1})]:[]),   // none in Europe's
-    ]));
-    if(map.getZoom()<=OUTLINE_ZOOM)outlines.addTo(map);
+  const get=src=>fetch(src).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});
+  outlinesP=Promise.all([get(WORLD),...on.map(c=>get(c.src))]).then(([w,...gs])=>{
+    // the land, edged in its own color so no seam shows where two pieces meet (the detail changing, the copies); the lines over it
+    const set=land=>({land,coast:land.flatMap(p=>p.flatMap(coastRuns))});
+    outlineSets={far:set([...w.land,...Object.values(w.windows).flat()]),
+      near:set([...w.land,...CONTINENTS.flatMap(c=>on.includes(c)?gs[on.indexOf(c)].land:w.windows[c.id])]),
+      states:gs.flatMap(g=>g.states)};
+    const o={pane:'outlines',interactive:false};
+    outlines=L.layerGroup([L.polygon([],{...o,color:'#FBF7EF',opacity:1,weight:1,fillColor:'#FBF7EF',fillOpacity:1}),
+      L.polyline([],{...o,color:'#17150F',opacity:.45,weight:1}),L.polyline([],{...o,color:'#17150F',opacity:.2,weight:1})]);
+    drawOutlines();
   }).catch(e=>{outlinesP=null;console.warn('outlines:',e&&e.message);});
+}
+function drawOutlines(){
+  const z=map.getZoom(), on=!EMBED&&z<=OUTLINE_ZOOM;
+  map.getContainer().classList.toggle('zout',on&&!!outlines);
+  if(!on){ if(outlines&&map.hasLayer(outlines))map.removeLayer(outlines); return; }
+  if(!outlines){ loadOutlines(); return; }
+  // the copies of the world in view, k: 360° east
+  const b=map.getBounds(), k0=Math.floor((b.getWest()+180)/360), k1=Math.floor((b.getEast()+180)/360), lv=z<DETAIL_ZOOM?'far':'near', key=lv+k0+':'+k1;
+  if(outlineKey!==key){
+    outlineKey=key;
+    const dxs=Array.from({length:k1-k0+1},(_,i)=>(k0+i)*360), s=outlineSets[lv];
+    const ll=(r,dx)=>r.map(([lo,la])=>[la,lo+dx]), copies=lines=>dxs.flatMap(dx=>lines.map(r=>ll(r,dx)));
+    const [land,coast,states]=outlines.getLayers();
+    land.setLatLngs(dxs.flatMap(dx=>s.land.map(p=>p.map(r=>ll(r,dx)))));
+    coast.setLatLngs(copies(s.coast));
+    states.setLatLngs(copies(outlineSets.states));
+  }
+  if(!map.hasLayer(outlines))outlines.addTo(map);
 }
 // Zoomed out to the pins a city's layers mean nothing: no Layers button there, and its panel closes (owner, 2026-12-16)
 function layersAtZoom(){
@@ -4293,7 +4331,8 @@ function drawCityPins(){
     });
   })).addTo(map);
 }
-map.on('zoomend',()=>{drawOutlines();drawCityPins();layersAtZoom();});
+map.on('zoomend',()=>{drawCityPins();layersAtZoom();});
+map.on('moveend',drawOutlines);
 // the curbs sit further apart zoomed out (sideOffset): redraw them and move the car the moment the zoom lands
 map.on('zoomend',()=>{
   if(!ovMode&&lastRows.length&&map.getZoom()>=MIN_ZOOM_DATA)drawSegments(lastRows);

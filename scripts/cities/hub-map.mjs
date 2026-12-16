@@ -6,20 +6,23 @@
 //   basemap/<continent>.json  the same outlines in longitude and latitude, simplified, for the maps' zoomed out view
 //                             (index.html CONTINENTS loads a continent's once a map is zoomed out past its city and a map or
 //                             a "soon" pin is on that continent)
+//   basemap/world.json        every country at 1:110m, outside the continents' windows and inside each (worldGeo below), so
+//                             the zoomed out view is the whole world (owner, 2026-12-16); rebuilt when a window changes
 // north-america: the contiguous US and southern Canada, and the Americas for the zoomed out view. europe (owner, 2026-12-14:
 // "/cities gets a map per continent"): western Europe, shown on /cities and drawn under the maps from its first public city.
 // oceania (owner, 2026-12-15, for Brisbane, the first city outside Europe and the Americas): Australia and New Zealand, the same way.
 // The Natural Earth files are cached in private/cache/natural-earth/ (gitignored): fetched when missing, again with --refresh.
-// Run: node scripts/cities/hub-map.mjs [continent ...] [--refresh] (every continent by default), then scripts/cities/city-pages.mjs
-// (the hub's ?v= follows the SVG).
-// When a <continent>.json changes, bump its ?v= in index.html (basemap/ is cached for 30 days) and rebuild the city pages.
+// Run: node scripts/cities/hub-map.mjs [continent ... | world] [--refresh] (every continent and the world by default), then
+// scripts/cities/city-pages.mjs (the hub's ?v= follows the SVG).
+// When a <continent>.json or world.json changes, bump its ?v= in index.html (basemap/ is cached for 30 days) and rebuild the
+// city pages.
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const CACHE = ROOT + 'private/cache/natural-earth/';
 const NE = 'https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/';
-const FILES = { land: 'ne_50m_admin_0_countries_lakes', states: 'ne_50m_admin_1_states_provinces_lines' };
+const FILES = { land: 'ne_50m_admin_0_countries_lakes', states: 'ne_50m_admin_1_states_provinces_lines', world: 'ne_110m_admin_0_countries_lakes' };
 
 // ---- a /cities map: Albers equal area, framed so every point of a box of longitude and latitude, projected, fits ----
 const D = Math.PI / 180;
@@ -53,7 +56,7 @@ function albersMap({ p1, p2, lat0, lng0, box }) {
    `main`: the countries CURB maps there (Natural Earth's ADM0_A3), drawn a shade lighter than their neighbors, with their
    state and province lines (Natural Earth's 1:50m lines cover none of Europe's: europe.json's `states` is empty).
    `win`: what the zoomed out view's outlines cover, [west, south, east, north] (index.html CONTINENTS: the same windows),
-   and `skip` the countries left to another continent's outlines (Greenland is the Americas'). */
+   and `skip` the countries left to another file's outlines (Greenland is the Americas' and, past their window, world.json's). */
 export const CONTINENTS = {
   'north-america': {
     map: albersMap({ p1: 29.5, p2: 45.5, lat0: 37.5, lng0: -96, box: { west: -125.5, east: -65.5, south: 23.5, north: 54.5 } }),
@@ -220,16 +223,62 @@ export function mapGeo(land, states, continent = 'north-america') {
   return out;
 }
 
+// ---- the rest of the world, under the zoomed out view (owner, 2026-12-16: "the whole world reads as one map") -------
+// basemap/world.json: every country at Natural Earth's 1:110m, in two parts. `land`: outside every continent's window, drawn
+// always. `windows[<continent>]`: inside that window, drawn while the continent's own file isn't (zoomed far out, or no map
+// there). A country a continent skips stays in `land` across its window (Greenland in Europe's).
+/** The world, [-180, -90, 180, 90], less the given windows (side by side, never overlapping): rectangles, in strips between
+ *  the windows' edges. */
+export function outside(wins) {
+  const xs = [...new Set([-180, 180, ...wins.flatMap(([w, , e]) => [w, e])])].sort((a, b) => a - b), out = [];
+  for (let i = 0; i < xs.length - 1; i++) {
+    const x0 = xs[i], x1 = xs[i + 1];
+    let y = -90;
+    for (const [, s, , n] of wins.filter(([w, , e]) => w <= x0 && e >= x1).sort((a, b) => a[1] - b[1])) {
+      if (s > y) out.push([x0, y, x1, s]);
+      y = Math.max(y, n);
+    }
+    if (y < 90) out.push([x0, y, x1, 90]);
+  }
+  return out;
+}
+/** { land: [[ring, hole...], ...], windows: { <continent>: [[ring, hole...], ...] } }, [lng, lat] rounded to 2 decimals. */
+export function worldGeo(land) {
+  const ids = Object.keys(CONTINENTS), r2 = (v) => Math.round(v * 100) / 100;
+  const out = { land: [], windows: Object.fromEntries(ids.map((k) => [k, []])) };
+  for (const f of land.features) {
+    const takers = ids.filter((k) => !CONTINENTS[k].skip.includes(f.properties.ADM0_A3));
+    const cells = [...outside(takers.map((k) => CONTINENTS[k].win)).map((c) => [c, out.land]), ...takers.map((k) => [CONTINENTS[k].win, out.windows[k]])];
+    for (const poly of rings(f.geometry)) for (const [cell, into] of cells) {
+      const kept = [];
+      for (const ring of poly) {
+        const r = simplify(clipRing(ring, cell), GEO_TOL).map(([x, y]) => [r2(x), r2(y)]);
+        if (r.length > 2 && Math.abs(area(r)) > 0.02) kept.push(r);
+        else if (!kept.length) break;   // as in mapGeo: an outer ring too small (or outside) takes its holes with it
+      }
+      if (kept.length) into.push(kept);
+    }
+  }
+  return out;
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const refresh = process.argv.includes('--refresh');
-  const land = await load(FILES.land, refresh), states = await load(FILES.states, refresh);
   const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-  for (const k of Object.keys(CONTINENTS).filter((x) => !only.length || only.includes(x))) {
+  const todo = Object.keys(CONTINENTS).filter((x) => !only.length || only.includes(x));
+  const land = todo.length && await load(FILES.land, refresh), states = todo.length && await load(FILES.states, refresh);
+  for (const k of todo) {
     const svg = mapSvg(land, states, k), geo = mapGeo(land, states, k);
     fs.writeFileSync(`${ROOT}basemap/${k}.svg`, svg);
     fs.writeFileSync(`${ROOT}basemap/${k}.json`, JSON.stringify({
       _meta: { source: 'Natural Earth 1:50m (public domain): admin 0 countries without boundary lakes, admin 1 state and province lines', by: 'scripts/cities/hub-map.mjs' },
       ...geo }) + '\n');
     console.error(`[hub-map] wrote basemap/${k}.svg (${W}x${CONTINENTS[k].map.H}, ${Math.round(svg.length / 1024)} KB) and basemap/${k}.json (${Math.round(fs.statSync(`${ROOT}basemap/${k}.json`).size / 1024)} KB)`);
+  }
+  if (!only.length || only.includes('world')) {
+    fs.writeFileSync(`${ROOT}basemap/world.json`, JSON.stringify({
+      _meta: { source: 'Natural Earth 1:110m (public domain): admin 0 countries without boundary lakes', by: 'scripts/cities/hub-map.mjs' },
+      ...worldGeo(await load(FILES.world, refresh)) }) + '\n');
+    console.error(`[hub-map] wrote basemap/world.json (${Math.round(fs.statSync(`${ROOT}basemap/world.json`).size / 1024)} KB)`);
   }
 }
