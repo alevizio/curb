@@ -733,8 +733,9 @@ try {
       check(first.lang === 'en-AU' && !first.item, `en-AU: the page says en-AU, with no language switch (${first.lang})`);
       check(!/\d ?(AM|PM)\b|\b\d{1,2}\/\d{1,2}\b|\d\.\d\d(am|pm)/.test(first.text + ' ' + first.bar) && /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(first.bar)
         && !/\bcurb|\bcolor|\bneighborhood|\bticket\b|\bPCN\b|bank holiday|[Nn]o parking/.test(first.text), `en-AU: Australian words, dates day first, the clock as "7am" (${first.bar})`);
-      // (its price where its data has one, or a span, the Gold Coast's "$4.20 to $6.40": Sydney's carries its longest stay only)
-      check(/^(Metered parking|Free until)$/.test(paid.kicker) && (pick.rated ? /^\$\d+\.\d\d( to \$\d+\.\d\d)? an hour( · \d+ (hours?|min) max|$| ·)/ : /^\d+(½)? (hours?|min) max/).test(paid.pcard) && paid.after.startsWith(city.paidAfterpass),
+      // (its price where its data has one, or a span, the Gold Coast's "$4.20 to $6.40": Sydney's carries its longest stay only; a price
+      // with no longest stay runs straight into the card's hours, Darwin's Zone C: "$2.00 an hourMon to Fri, …")
+      check(/^(Metered parking|Free until)$/.test(paid.kicker) && (pick.rated ? /^\$\d+\.\d\d( to \$\d+\.\d\d)? an hour( · \d+ (hours?|min) max|$| ·|(?=[A-Z]))/ : /^\d+(½)? (hours?|min) max/).test(paid.pcard) && paid.after.startsWith(city.paidAfterpass),
         `en-AU: a metered side reads "Metered parking" and its price or its longest stay (${paid.kicker} · ${paid.pcard})`);
       if (pick.ns) {
         const ns = await sheet(pick.ns, 'ns');

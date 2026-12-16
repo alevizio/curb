@@ -1163,6 +1163,10 @@
       "destination": "/melbourne/n/:slug.html"
     },
     {
+      "source": "/darwin",
+      "destination": "/darwin.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

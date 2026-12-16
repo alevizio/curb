@@ -64,6 +64,11 @@
     "maxzoom": 13,
     "bytes": 5800457
   },
+  "darwin": {
+    "build": "20261215",
+    "maxzoom": 13,
+    "bytes": 1250281
+  },
   "den-haag": {
     "build": "20261214",
     "maxzoom": 13,

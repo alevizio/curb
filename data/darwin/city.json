@@ -1,0 +1,195 @@
+{
+ "id": "darwin",
+ "name": "Darwin",
+ "region": "Australia",
+ "tz": "Australia/Darwin",
+ "center": [
+  -12.4625,
+  130.8418
+ ],
+ "zoom": 16,
+ "bounds": [
+  [
+   -12.4672,
+   130.8345
+  ],
+  [
+   -12.456,
+   130.8464
+  ]
+ ],
+ "languages": [
+  "en-AU"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Darwin City",
+   "bbox": "130.8357,-12.4662,130.8462,-12.4567"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-26": "Australia Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-04": "Easter Saturday",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-25": "Anzac Day",
+  "2026-05-04": "May Day",
+  "2026-06-08": "King's Birthday",
+  "2026-08-03": "Picnic Day",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2026-12-28": "Boxing Day (additional day)",
+  "2027-01-01": "New Year's Day",
+  "2027-01-26": "Australia Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-27": "Easter Saturday",
+  "2027-03-28": "Easter Sunday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-26": "Anzac Day",
+  "2027-05-03": "May Day",
+  "2027-06-14": "King's Birthday",
+  "2027-08-02": "Picnic Day",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "Boxing Day",
+  "2027-12-27": "Christmas Day (additional day)",
+  "2027-12-28": "Boxing Day (additional day)"
+ },
+ "holidaysSource": "https://nt.gov.au/nt-public-holidays",
+ "holidayRule": "all",
+ "fine": "$40",
+ "tow": "no",
+ "fineSource": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12230",
+ "kindFines": {
+  "paid": "$40",
+  "disc": "$40",
+  "loading": "$50"
+ },
+ "fineNote": "Staying past the time limit or not paying: $40. Stopping where it's prohibited, a yellow line or a loading zone without a goods vehicle: $50. The NT Traffic Regulations (reg 49); a courtesy letter adds $42 after 14 days",
+ "agency": "the City of Darwin",
+ "scheduleUrl": "https://www.darwin.nt.gov.au/resident-services/parking/on-street-parking-fees",
+ "portal": "https://www.arcgis.com/home/item.html?id=6f807097842e4ffa9fdd6639b7acaf31",
+ "currency": "AUD",
+ "kinds": true,
+ "limit": {
+  "name": "Time limit",
+  "about": "free parking with a time limit"
+ },
+ "sources": [
+  {
+   "name": "CBD Parking Spaces (City of Darwin), last edited 2025-10-27",
+   "url": "https://www.arcgis.com/home/item.html?id=6f807097842e4ffa9fdd6639b7acaf31",
+   "license": "CC BY 4.0, City of Darwin",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "PayStay Zones (City of Darwin): the zones paid only from 3:30pm",
+   "url": "https://www.arcgis.com/home/item.html?id=c0470bce519a4f718f79e304f937f430",
+   "license": "CC BY 4.0, City of Darwin",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "OpenStreetMap streets and localities (the blocks the bays are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "On-Street Parking Fees: the zones' prices, hours and longest stays, 1/4P at all times (City of Darwin)",
+   "url": "https://www.darwin.nt.gov.au/resident-services/parking/on-street-parking-fees",
+   "license": "City of Darwin page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Fees and Charges 2026/27: metered on-street car parking, \"excludes public holidays\" (City of Darwin)",
+   "url": "https://www.darwin.nt.gov.au/sites/default/files/2026-09/Car%20Parking%202026-27%20Fees%20and%20Charges.pdf",
+   "license": "City of Darwin",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "City Parking Location Map: \"Public holidays are FREE all day\" (City of Darwin)",
+   "url": "https://www.darwin.nt.gov.au/resident-services/parking/parking-zones/city-parking-location-map",
+   "license": "City of Darwin page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Parking Zones: loading zones, 1/4P, yellow lines and their $50 (City of Darwin)",
+   "url": "https://www.darwin.nt.gov.au/resident-services/parking/parking-zones",
+   "license": "City of Darwin page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Traffic Regulations 1999 (NT), reg 49: parking infringement penalties (as in force at 28 May 2026)",
+   "url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12230",
+   "license": "Law",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Traffic Regulations 1999 (NT), Schedule 3, Australian Road Rules r 179 and r 318: loading zones, signs on public holidays",
+   "url": "https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12346",
+   "license": "Law",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "NT public and regional holidays, 2026 and 2027 (NT Government)",
+   "url": "https://nt.gov.au/nt-public-holidays",
+   "license": "NT Government page",
+   "fetched": "2026-12-16"
+  }
+ ],
+ "credit": "Parking data: City of Darwin (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://www.arcgis.com/home/item.html?id=6f807097842e4ffa9fdd6639b7acaf31",
+ "paidNote": "Pay at the meter (by plate, tap and go) or in the PayStay app, with the zone number on the sign · the sign shows its hours and time limit",
+ "paidAfterpass": "Not paying, or staying past the time limit: a $40 fine. Free on Sundays and public holidays, and in Zones B and C on Saturdays, as the City says. The sign at the kerb wins.",
+ "discAfterpass": "1/4P: free for 15 minutes, at all times, public holidays too. Staying longer: a $40 fine. The sign at the kerb wins.",
+ "loadingAfterpass": "Loading zone: only for goods vehicles (trucks, vans and utes) loading or unloading, 15 minutes at most, or with the City's permit. Any other car stopped there: a $50 fine. The sign at the kerb wins.",
+ "covers": [
+  "Darwin CBD"
+ ],
+ "cardNote": "The City of Darwin's CBD bays: Zones A, B and C, 1/4P and loading zones",
+ "words": {
+  "title": "Darwin Parking Map: CBD Zones A, B and C | CURB",
+  "what": "parking rules",
+  "tagline": "the paid zones, 1/4P bays and loading zones of the City of Darwin's CBD",
+  "owner": "City",
+  "source": "the City of Darwin's open data",
+  "rule": "CURB's Darwin covers the City of Darwin's CBD, bay by bay: Zone A ($3.30 an hour, 2 hours at most, Monday to Friday 8am to 5pm, and $2.00 on Saturdays 8am to 2pm), Zone B ($2.40 an hour, 3 hours at most) and Zone C ($2.00 an hour, $10.00 a day), both Monday to Friday 8am to 5pm; free 1/4P bays, 15 minutes at all times; and loading zones. Parking is free on Sundays and public holidays.",
+  "afterpass": "Paid zones and 1/4P: a $40 fine past the time limit or without paying. Loading zones: only for goods vehicles loading, 15 minutes at most; a $50 fine for any other car.",
+  "when": "Zones A, B and C are paid Monday to Friday 8am to 5pm, and Zone A also on Saturdays 8am to 2pm; after 5pm, on Sundays and on public holidays parking in them is free. 1/4P bays hold at all times.",
+  "dataNotes": "Every bay comes from the City of Darwin's CBD Parking Spaces (CC BY 4.0), the layer its own parking map draws, put on its side of the OpenStreetMap street; prices, hours and longest stays from the City's Fees and Charges 2026/27. The City publishes no yellow lines or no stopping zones, so the map has none: a kerb the map leaves blank is not in the data, not free. Left out: motorcycle, bus, taxi, disability and permit bays, the 30 and 15 minute bays on Harry Chan Avenue, and the Zone B bays of Cavenagh and Lindsay Streets paid only from 3:30pm.",
+  "alerts": "Alerts and calendar reminders run on Darwin time. Paid and 1/4P bays have none: start the parking timer, and it pings you before your time runs out.",
+  "holidays": "On the Northern Territory's public holidays, Picnic Day among them, parking in Zones A, B and C is free all day, as the City says, and a sign that names its days doesn't apply (Road Rule 318). 1/4P bays still hold. The Darwin Show Day is a regional holiday the City's pages don't name: CURB keeps its rules. CURB's colours already know.",
+  "faq": [
+   [
+    "What does CURB cover in Darwin?",
+    "The City of Darwin's CBD, bay by bay, from the City's own data: the paid Zones A, B and C, the free 1/4P bays and the loading zones, from the Esplanade to McMinn Street. Off-street car parks, Cullen Bay, the Waterfront and the suburbs aren't in it: check the signs there."
+   ],
+   [
+    "Is parking free on public holidays in Darwin?",
+    "Yes, in Zones A, B and C: the City says public holidays are free all day, as are Sundays, and Zones B and C on Saturdays. 1/4P bays still hold you to 15 minutes. The Darwin Show Day is a regional holiday the City's pages don't name, so CURB keeps the zones paid that day."
+   ],
+   [
+    "What are Darwin's parking zones?",
+    "Zone A, around Smith Street Mall, is $3.30 an hour, 2 hours at most, Monday to Friday 8am to 5pm, and $2.00 on Saturdays 8am to 2pm. Zone B is $2.40 an hour, 3 hours at most, and Zone C, at the CBD's edge, $2.00 an hour or $10.00 a day, both Monday to Friday 8am to 5pm. Pay at the meter or in PayStay, with the zone number on the sign."
+   ],
+   [
+    "Does CURB show yellow lines in Darwin?",
+    "No. The City publishes no data on its yellow lines or no stopping zones, so the map leaves those kerbs blank. A blank kerb isn't free: read the signs. Stopping on a yellow line is a $50 fine."
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Know where to<br>park in Darwin",
+  "sub": "The City of Darwin's paid zones, 1/4P bays and loading zones, street by street.",
+  "from": "from City of Darwin open data",
+  "no": "2P",
+  "days": "MON – FRI",
+  "time": "8 <small>AM</small> <span class=\"to\">–</span> 5 <small>PM</small>",
+  "tow": "ZONE A",
+  "plate": "$3.30 an hour <em>to 5pm</em>"
+ }
+}

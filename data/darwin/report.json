@@ -1,0 +1,104 @@
+{
+ "generated": "2026-12-16T05:38:23.804Z",
+ "in": {
+  "bays": 2037,
+  "edited": "2025-10-27",
+  "zones": {
+   "Zone A": 626,
+   "ZONE DISABLED": 29,
+   "ZONE MOTORCYCLE": 159,
+   "2 x 15 minute parking bay": 2,
+   "ZONE FREE SHORT TERM PARKING": 71,
+   "ZONE LOADING": 53,
+   "ZONE OTHER": 21,
+   "ZONE PUBLIC BUS": 32,
+   "4 x 30 minute parking bay": 4,
+   "ZONE TAXI": 23,
+   "Zone C": 502,
+   "Zone B": 512,
+   "ZONE OFF-STREET": 1,
+   "City of Darwin Permit Parking Bay": 2
+  },
+  "paystay": 96,
+  "paystayEdited": "2026-08-20",
+  "osmWays": 416,
+  "blocks": 677,
+  "localities": [
+   "Darwin City",
+   "Darwin Harbour",
+   "Larrakeyah",
+   "Stuart Park",
+   "The Gardens"
+  ]
+ },
+ "dropped": {
+  "in an off-street car park's PayStay zone": 6,
+  "no outline": 2
+ },
+ "rules": {
+  "paid": "A Zone A, B or C bay: paid in its zone's hours (flag 128), its rate, longest stay and zone line in the card, from the City's Fees and Charges 2026/27: Zone A $3.30 an hour Monday to Friday 8am to 5pm and $2.00 Saturday 8am to 2pm, 2 hours at most; Zone B $2.40 Monday to Friday 8am to 5pm, 3 hours at most; Zone C $2.00 Monday to Friday 8am to 5pm, $10.00 a day, no longest stay. Every window stops on public holidays (the City: \"Public holidays are FREE all day\"). A Zone C bay in the one PayStay polygon priced as Zone B shows no price or longest stay",
+  "limit": "A 1/4P bay (ZONE FREE SHORT TERM PARKING): free for 15 minutes at all times, public holidays too (the City: \"time restrictions apply at all times\"), the time limit kind (flag 512 | 1)",
+  "loading": "A loading zone: no parking for other cars at all times (flag 32 | 1024 | 1: the data gives no hours, the stricter reading), 15 minutes for goods vehicles (the City's Parking Zones page)",
+  "holidays": "The NT's public holidays (nt.gov.au) stop the paid zones (the City's Fees and Charges: \"excludes public holidays\") and any sign naming its days (Australian Road Rules r 318(3), NT Traffic Regulations Schedule 3); 1/4P bays hold at all times. Christmas Eve's and New Year's Eve's part days (7pm to midnight) and the Darwin Show Day (a regional holiday the City's pages don't name) are left out: rules stay in force",
+  "leftOut": {
+   "bays": {
+    "disability permits": 29,
+    "motorcycles": 159,
+    "a time limit with no hours in the data": 6,
+    "other uses": 19,
+    "buses": 32,
+    "taxis": 23,
+    "a zone paid 15.5 to 17 only (another rule outside it)": 16
+   },
+   "paystay": "Bays in PayStay zones paid from 3:30pm only (Cavenagh Street and Lindsay Street): another rule holds before, not in the data",
+   "sweeping": "The City's street sweeping layers give a frequency only (monthly, bi-monthly), no days or bans: not a parking rule"
+  }
+ },
+ "placement": {
+  "method": "Each bay on the nearest block within 30 m that most of it lies along, favouring a block of its own street (the City's Street; another street only within 12 m) and one its long side runs along, on the side most of its outline lies; a bay within 2 m of the centreline is centre parking, left out. A side's rule of one use is drawn where its bays run 12 m or more, joined across 10 m gaps, run to the block's end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (a bay a car can't use, which leaves the piece blank, a loading zone, Zone A, B, C, 1/4P)",
+  "placedBays": 2007,
+  "unplaced": {
+   "no street within 30 m": 5,
+   "in the middle of the road": 17
+  },
+  "byUse": {
+   "paidA": 614,
+   "out": 284,
+   "limit": 68,
+   "loading": 45,
+   "paidC": 502,
+   "paidB": 494
+  }
+ },
+ "sides": {
+  "placed": 186,
+  "skipped": {
+   "loading under 12 m": 14,
+   "out under 12 m": 47,
+   "paidA under 12 m": 5,
+   "limit under 12 m": 6,
+   "paidB under 12 m": 4,
+   "paidC under 12 m": 5
+  }
+ },
+ "out": {
+  "entries": 284,
+  "blocks": 110,
+  "cutBlocks": 89,
+  "sides": 362,
+  "paidA": 136,
+  "paidB": 101,
+  "paidC": 92,
+  "limit": 15,
+  "loading": 18,
+  "blankPieceSides": 51,
+  "paidKeys": 6,
+  "localities": [
+   "Darwin City"
+  ],
+  "segmentsMB": 0.11
+ },
+ "holidays": {
+  "kept": 27
+ }
+}

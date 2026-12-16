@@ -574,6 +574,17 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   and fine, and sweep-window-words.test.mjs's car pill test skips a mixed side (its pill is a paid side's, hidden). Holidays: Victoria's, the weekend holiday and its additional day both (the City's day in lieu), r 318 for every plate (all
   name their days); 2027's Grand Final Friday left out until the AFL sets it. No clearways (no open data has them), no `words_au`, `tow:
   'no'`, fine $104 (loading $209). Its clock is AEDT/AEST (melbourne.test.mjs across both changes).
+  Darwin (a preview since 2026-12-16 UTC: Street View read 7 sides and 2 disagreed, more than the owner's 1 in 6, so not public until the
+  owner decides; docs/multi-city/darwin.md has the options) covers the City of Darwin's CBD bays and says so (city.json words.title, covers,
+  cardNote): the City's CBD Parking Spaces (CC BY 4.0, the layer its own parking map draws: one outline per bay, its zone) on OpenStreetMap
+  streets (ODbL, segments.json marked). Zones A, B and C at the City's Fees and Charges 2026/27 (A $3.30 Mon to Fri 8am to 5pm and $2.00 Sat
+  8am to 2pm, 2 hours; B $2.40, 3 hours; C $2.00, $10.00 a day, no longest stay; the PayStay layer's older prices not used), each a use of
+  its own so a side changing zone is cut; 1/4P bays the time limit kind at all times (flag 512 | 1, 15 min); loading zones at all times
+  (flag 32 | 1024 | 1, the data gives no hours), Perth's words. The PayStay Zones (CC BY 4.0) only leave out the two Zone B polygons paid
+  "1530" to "17" (darwin.mjs psHour reads its whole hours and HHMM both) and mark the Zone C polygon priced as Zone B (no price). Holidays:
+  the NT's (the additional days in; Christmas Eve's and New Year's Eve's evenings and the Darwin Show Day out), free in every zone (the City:
+  "Public holidays are FREE all day"), r 318(3) for signs naming days. No yellow lines or clearways (no data), no `words_au`, `tow: 'no'`,
+  fine $40 (NT Traffic Regulations reg 49; loading $50). check-city's en-AU price check takes a price with no longest stay (Zone C).
   Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, public since
   2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
   as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a
