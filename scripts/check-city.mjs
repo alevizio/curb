@@ -685,13 +685,16 @@ try {
       const ns = blocks.find((bl) => bl.d.every(([, , rules]) => rules.length === 7 && rules.every((r) => r[5] & 64)));
       const from = cw && hourOf(cw.d.flatMap(([, , rules]) => rules).find(isCw)[1]);
       const rated = !!paid && paid.d.some(([, , rules]) => rules.some((r) => r[7] && r[7].rate));
-      return { cw: cw && mid(cw), cwMix: !pure, from, paid: paid && mid(paid), rated, ns: ns && mid(ns) };
+      // (a city with no meter at all, Casey's: its Australian words read on its other sides)
+      const meters = blocks.some((bl) => bl.d.some(([, , rules]) => rules.some((r) => r[5] & 128)));
+      return { cw: cw && mid(cw), cwMix: !pure, from, paid: paid && mid(paid), rated, ns: ns && mid(ns), meters };
     });
     // (a city with no clearway or no stopping side, the Gold Coast's: city.json has no clearway word, words_au.ban, nor a no stopping
-    // fine, kindFines.nostop; its Australian words read on its metered side, a Wednesday at 10am)
-    const needCw = !!(city.words_au && city.words_au.ban), needNs = !!(city.kindFines && city.kindFines.nostop);
-    const picked = (pick.cw || !needCw) && pick.paid && (pick.ns || !needNs);
-    check(!!picked, `en-AU: ${needCw ? `a clearway from ${pick.from || 7}am on Wednesdays, ` : ''}a metered side${needNs ? ' and a no stopping side' : ''} exist`);
+    // fine, kindFines.nostop; its Australian words read on its metered side, a Wednesday at 10am. The city's own word for its no
+    // parking hours, words_au.ban: Brisbane's "Clearway", Casey's "No stopping")
+    const needCw = !!(city.words_au && city.words_au.ban), needNs = !!(city.kindFines && city.kindFines.nostop), ban = needCw ? city.words_au.ban : 'Clearway';
+    const picked = (pick.cw || !needCw) && (pick.paid || !pick.meters) && (pick.ns || !needNs) && (pick.cw || pick.paid || pick.ns);
+    check(!!picked, `en-AU: ${needCw ? `a ${ban.toLowerCase()} side from ${pick.from || 7}am on Wednesdays, ` : ''}${pick.meters ? 'a metered side' : 'no meters'}${needNs ? ' and a no stopping side' : ''} exist`);
     if (picked) {
       // Wednesday an hour into the clearway in the city (8am into a 7am clearway; the next Wednesday, so no holiday)
       const wed = await p.evaluate((h) => { const t = new Date(); for (let i = 0; i < 14; i++) { const d = new Date(+t + i * 864e5), q = sfParts(d);
@@ -724,21 +727,22 @@ try {
       const cw = pick.cw && await sheet(pick.cw, 'cw');
       if (cw) {
         // (its line, then where its hours come from where the city says so: city.json srcAfterpass, Sydney's 2018 data)
-        check(/^Clearway$/.test(cw.kicker) && /^Until \d{1,2}(:\d\d)?(am|pm)$/.test(cw.head) && cw.facts.some((f) => f === `Fine ${city.fine}`) && cw.after.startsWith(pick.cwMix ? city.mixedAfterpass : city.words.afterpass)
+        check(cw.kicker === ban && /^Until \d{1,2}(:\d\d)?(am|pm)$/.test(cw.head) && cw.facts.some((f) => f === `Fine ${city.fine}`) && cw.after.startsWith(pick.cwMix ? city.mixedAfterpass : city.words.afterpass)
           && (!city.srcAfterpass || Object.values(city.srcAfterpass).some((t) => cw.after.includes(t))),
-          `en-AU: a clearway side in its window reads "Clearway / Until …", its fine and tow line (${cw.kicker} ${cw.head} · ${cw.facts.join(' · ')})`);
+          `en-AU: a ${ban.toLowerCase()} side in its window reads "${ban} / Until …", its fine and line (${cw.kicker} ${cw.head} · ${cw.facts.join(' · ')})`);
       }
-      const paid = await sheet(pick.paid, 'paid');
-      const first = cw || paid;
+      const paid = pick.paid && await sheet(pick.paid, 'paid');
+      const nsSheet = pick.ns && await sheet(pick.ns, 'ns');
+      const first = cw || paid || nsSheet;
       check(first.lang === 'en-AU' && !first.item, `en-AU: the page says en-AU, with no language switch (${first.lang})`);
       check(!/\d ?(AM|PM)\b|\b\d{1,2}\/\d{1,2}\b|\d\.\d\d(am|pm)/.test(first.text + ' ' + first.bar) && /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(first.bar)
         && !/\bcurb|\bcolor|\bneighborhood|\bticket\b|\bPCN\b|bank holiday|[Nn]o parking/.test(first.text), `en-AU: Australian words, dates day first, the clock as "7am" (${first.bar})`);
       // (its price where its data has one, or a span, the Gold Coast's "$4.20 to $6.40": Sydney's carries its longest stay only; a price
       // with no longest stay runs straight into the card's hours, Darwin's Zone C: "$2.00 an hourMon to Fri, …")
-      check(/^(Metered parking|Free until)$/.test(paid.kicker) && (pick.rated ? /^\$\d+\.\d\d( to \$\d+\.\d\d)? an hour( · \d+ (hours?|min) max|$| ·|(?=[A-Z]))/ : /^\d+(½)? (hours?|min) max/).test(paid.pcard) && paid.after.startsWith(city.paidAfterpass),
+      if (paid) check(/^(Metered parking|Free until)$/.test(paid.kicker) && (pick.rated ? /^\$\d+\.\d\d( to \$\d+\.\d\d)? an hour( · \d+ (hours?|min) max|$| ·|(?=[A-Z]))/ : /^\d+(½)? (hours?|min) max/).test(paid.pcard) && paid.after.startsWith(city.paidAfterpass),
         `en-AU: a metered side reads "Metered parking" and its price or its longest stay (${paid.kicker} · ${paid.pcard})`);
-      if (pick.ns) {
-        const ns = await sheet(pick.ns, 'ns');
+      if (nsSheet) {
+        const ns = nsSheet;
         check(/No stopping/i.test(ns.kicker) && ns.facts.some((f) => f === `Fine ${city.kindFines.nostop}`) && ns.after.startsWith(city.noStopAfterpass),
           `en-AU: a no stopping side reads "No stopping", its own fine and line (${ns.kicker} ${ns.head} · ${ns.facts.join(' · ')})`);
       }

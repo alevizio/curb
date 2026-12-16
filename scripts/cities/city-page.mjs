@@ -587,8 +587,10 @@ function freqLabel(weeks){`],
         // theirs (noPermitAfterpass: Camden's Blue Badge, car club and loading bays, and its sides for permit holders at every
         // hour, which have no "outside the hours"); a side paid, then for permit holders only (`_mix`, the mixed edits) reads its
         // own (city.json mixedAfterpass), after the paid line in its paid hours
-        + (c.paidAfterpass ? "${" + (mixed && c.mixedAfterpass ? "_mix?`${_kind==='paid'?`" + tpl(c.paidAfterpass) + " `:''}" + tpl(c.mixedAfterpass) + '`:' : '')
-          + "_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:'
+        // (a city with no paid sides and lines of its own for its other kinds, Casey's no stopping, time limited and loading zone sides,
+        // reads them the same way, with no paid line)
+        + (c.paidAfterpass || c.discAfterpass || c.noStopAfterpass || (loading && c.loadingAfterpass) ? "${" + (mixed && c.mixedAfterpass ? "_mix?`${_kind==='paid'?`" + tpl(c.paidAfterpass) + " `:''}" + tpl(c.mixedAfterpass) + '`:' : '')
+          + (c.paidAfterpass ? "_kind==='paid'?`" + tpl(c.paidAfterpass) + '`:' : '')
           // a Blue Zone side's own line (city.json discAfterpass: Basel's disc and its fine)
           + (c.discAfterpass ? "_kind==='disc'?`" + tpl(c.discAfterpass) + '`:' : '')
           // a free side's own line (city.json freeAfterpass: Geneva's, whose words.afterpass is its yellow boxes')

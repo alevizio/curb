@@ -590,6 +590,19 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   hours not in the data; darwin.mjs SCHOOL_STREETS, SCHOOL_M) and the stretches whose City sign-plate asset names another zone than most of
   its bays (plateMismatch, grown along the kerb across 10 m gaps: 4 stretches, 49 bays); the plates' layer (no licence read) is read only to
   leave bays out, never published.
+  Casey (a preview, built 2026-12-16 UTC; Street View 11 of 11) covers the City of Casey, all of it (Narre Warren, Berwick, Cranbourne and the
+  rest), wherever its data places a sign, and says so (city.json words.title, covers, cardNote): the City's Parking Restriction Zones ("CC BY 3"
+  on its own portal: 4,361 kerb lines with free text days and times and a sideroad) in 5 m pieces on OpenStreetMap streets (Brisbane's way;
+  ODbL, segments.json marked), on the side where they lie or, near the centreline, the one their sideroad names (a piece whose sideroad
+  names the other side is left out): no stopping at any time (signs, yellow edge lines, bus zones: a car can't stop in one, r 183; flag 1 |
+  32 | 64), school zones on school days (rules on the list `school` in segments.json `dates`: the Department of Education's government
+  school terms less public holidays, casey.mjs TERMS), no stopping hours (flag 32), time limits (the time limit kind), loading zones (Perth's
+  words). Its no parking hours read "No stopping" (city.json words_au, Brisbane's way with "Clearway"), so its No Parking signs are left out
+  with car parks, accessible bays and permit zones, "When Flags Displayed", bin days, event days and unreadable times. Holidays: Victoria's
+  (melbourne.mjs HOLIDAYS), r 318, a sign the data gives as "All Days" kept in force (flag 1). Fines by the Road Safety (General) Regulations
+  sch 6: $209, $125 on a yellow line or in a bus zone, a time limit $41 to $104 (the Council's to set). A city with no paid sides gets its
+  kinds' own lines (city-page.mjs: disc, no stopping and loading lines no longer need paidAfterpass), and check-city's en-AU block reads a
+  city with no meters on its other sides with its own no parking word. See docs/multi-city/casey.md.
   Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, public since
   2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
   as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a

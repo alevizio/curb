@@ -1,0 +1,738 @@
+{
+ "generated": "2026-12-16T12:20:41.474Z",
+ "in": {
+  "lines": 4361,
+  "modified": "2026-12-07",
+  "licence": "CC BY 3",
+  "types": {
+   "No Stopping": 3049,
+   "No Parking": 120,
+   "Bus Zone": 186,
+   "2P": 257,
+   "Accessible": 289,
+   "Parking": 42,
+   "Permit Zone": 28,
+   "1/4P": 70,
+   "1/2P": 22,
+   "P": 18,
+   "1P": 77,
+   "Loading Zone": 13,
+   "3P": 114,
+   "P5 Minute": 16,
+   "4P": 10,
+   "null": 24,
+   "Taxi Zone": 4,
+   "Truck Zone": 2,
+   "Mail Zone": 7,
+   "P10 Minute": 7,
+   "P2 Minute": 6
+  },
+  "days1": {
+   "School Days": 466,
+   "All Days": 3316,
+   "Mon - Fri": 315,
+   "When Flags Displayed": 57,
+   "Wednesday": 5,
+   "Mon - Sat": 126,
+   "Fri": 7,
+   "Sat": 4,
+   "Thursday": 9,
+   "null": 29,
+   "Friday": 4,
+   "Tuesday": 1,
+   "Thur": 7,
+   "Fri - Sat": 1,
+   "Saturday": 1,
+   "Sun": 5,
+   "Sunday": 1,
+   "Sat - Sun": 2,
+   "Wed": 1,
+   "Thur - Sun": 1,
+   "Bin Collection Day": 1,
+   "During Garbage Collection Day": 2
+  },
+  "carPark": 901,
+  "osmWays": 23889,
+  "blocks": 40826,
+  "suburbs": 53
+ },
+ "rules": {
+  "read": {
+   "NO STOPPING → stop": 436,
+   "NO STOPPING → nostop": 2234,
+   "BUS ZONE → nostop": 154,
+   "2P → limit": 123,
+   "1/4P → limit": 25,
+   "1/2P → limit": 9,
+   "BUS ZONE → stop": 6,
+   "1P → limit": 23,
+   "P5 MINUTE → limit": 6,
+   "3P → limit": 56,
+   "P10 MINUTE → limit": 5,
+   "MAIL ZONE → stop": 2,
+   "LOADING ZONE → loading": 3,
+   "P2 MINUTE → limit": 4,
+   "4P → limit": 1,
+   "MAIL ZONE → nostop": 1
+  },
+  "leftOut": {
+   "no parking (the map words this city's no parking hours \"No stopping\")": 99,
+   "car park": 901,
+   "when flags displayed": 57,
+   "accessible bays (no kind fits: single spaces, for disability permit holders)": 30,
+   "unreadable times": 16,
+   "no times": 83,
+   "unrestricted parking (\"Parking\", \"P\"): no rule": 28,
+   "no restriction type": 23,
+   "no days": 17,
+   "held on days the data doesn't give (\"Except As Signed\")": 3,
+   "truck zones": 2,
+   "held on days the data doesn't give (\"Market Days\")": 4,
+   "held on days the data doesn't give (\"Football Days\")": 2,
+   "a loading zone on some days at all times (its hours likely missing)": 2,
+   "a proposed line": 1,
+   "garbage collection days": 3,
+   "permit zones (no kind fits: single spaces)": 2
+  },
+  "leftOutByType": {
+   "No Parking: no parking (the map words this city's no parking hours \"No stopping\")": 99,
+   "No Stopping: when flags displayed": 57,
+   "Accessible: accessible bays (no kind fits: single spaces, for disability permit holders)": 30,
+   "No Stopping: unreadable times": 13,
+   "Bus Zone: no times": 4,
+   "P: unrestricted parking (\"Parking\", \"P\"): no rule": 8,
+   "Parking: unrestricted parking (\"Parking\", \"P\"): no rule": 20,
+   "No Stopping: no times": 75,
+   "null: no restriction type": 23,
+   "Bus Zone: no days": 3,
+   "No Stopping: no days": 14,
+   "2P: held on days the data doesn't give (\"Except As Signed\")": 3,
+   "Truck Zone: truck zones": 2,
+   "No Stopping: held on days the data doesn't give (\"Market Days\")": 4,
+   "2P: no times": 3,
+   "1/4P: no times": 1,
+   "No Stopping: held on days the data doesn't give (\"Football Days\")": 2,
+   "3P: unreadable times": 1,
+   "Loading Zone: a loading zone on some days at all times (its hours likely missing)": 2,
+   "No Stopping: a proposed line": 1,
+   "No Stopping: garbage collection days": 3,
+   "Permit Zone: permit zones (no kind fits: single spaces)": 2,
+   "1/4P: unreadable times": 2
+  },
+  "holidays": "Victoria's public holidays (as Melbourne's: Business Victoria, the weekend holidays and their additional days both). Road Safety Road Rules 2017 r 318: a sign naming days of the week doesn't apply on a public holiday; \"All Days\" may be every day named or none, so kept in force (flag 1, the stricter reading); school days follow the school calendar, which leaves out the public holidays",
+  "school": {
+   "terms": [
+    [
+     "2026-01-27",
+     "2026-04-02"
+    ],
+    [
+     "2026-04-20",
+     "2026-06-26"
+    ],
+    [
+     "2026-07-13",
+     "2026-09-18"
+    ],
+    [
+     "2026-10-05",
+     "2026-12-18"
+    ],
+    [
+     "2027-01-27",
+     "2027-03-25"
+    ],
+    [
+     "2027-04-12",
+     "2027-06-25"
+    ],
+    [
+     "2027-07-12",
+     "2027-09-17"
+    ],
+    [
+     "2027-10-04",
+     "2027-12-17"
+    ]
+   ],
+   "source": "https://www.vic.gov.au/school-term-dates-and-holidays-victoria",
+   "days": 213,
+   "from": "2026-12-01",
+   "to": "2027-12-17"
+  }
+ },
+ "placement": {
+  "method": "Each line cut into 5 m pieces, each on the nearest block of its street within 25 m (another street's within 8 m) running along it, on the side where it lies (1.5 m or more from the centreline) or, nearer, on the side its sideroad names; a piece whose sideroad names the other side than where it lies is left out. A rule is drawn along its stretches joined across 10 m gaps where 12 m or longer, ends within 10 m of a corner run to it, all the block at 80% of its kerb; on each piece of a block a side takes no stopping at any time, else blank where a left out line lies, else its no stopping and loading zone hours, or its time limits; a time limit where no stopping or loading hours lie too is left blank",
+  "pieces": {
+   "pieces": 60731,
+   "agree": 37710,
+   "bySideroad": 1822,
+   "byGeometry": 14638,
+   "disagree": 1377,
+   "noSide": 839,
+   "notPlaced": 4345
+  },
+  "linesWithDisagreeingPieces": 152,
+  "disagreeExamples": [
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.2,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35241,
+     -38.04518
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.3,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35242,
+     -38.04518
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.3,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35242,
+     -38.04518
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.4,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35243,
+     -38.04517
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.4,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35244,
+     -38.04517
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.5,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35244,
+     -38.04517
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.5,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35244,
+     -38.04516
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.6,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35244,
+     -38.04516
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.6,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35245,
+     -38.04516
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.8,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35245,
+     -38.04515
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.8,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35247,
+     -38.04511
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.8,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35249,
+     -38.04507
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.8,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35251,
+     -38.04502
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.8,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35253,
+     -38.04498
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.8,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35254,
+     -38.04494
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.8,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35256,
+     -38.0449
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.8,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35258,
+     -38.04485
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.8,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.3526,
+     -38.04481
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.9,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35262,
+     -38.04477
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -2.9,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35264,
+     -38.04473
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35266,
+     -38.04468
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35267,
+     -38.04464
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3.1,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35269,
+     -38.0446
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3.1,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35271,
+     -38.04456
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3.2,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35273,
+     -38.04452
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3.3,
+    "geo": "Northwest",
+    "type": "No Stopping",
+    "at": [
+     145.35275,
+     -38.04447
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3.3,
+    "geo": "West",
+    "type": "No Stopping",
+    "at": [
+     145.35276,
+     -38.04443
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3.3,
+    "geo": "West",
+    "type": "No Stopping",
+    "at": [
+     145.35278,
+     -38.04439
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3.4,
+    "geo": "West",
+    "type": "No Stopping",
+    "at": [
+     145.3528,
+     -38.04435
+    ]
+   },
+   {
+    "named": true,
+    "i": 12,
+    "street": "Canning Dr",
+    "osm": "Canning Drive",
+    "sideroad": "East",
+    "off": -3.3,
+    "geo": "West",
+    "type": "No Stopping",
+    "at": [
+     145.35281,
+     -38.04431
+    ]
+   }
+  ],
+  "notPlacedBy": {
+   "": 360,
+   "Nature Cct": 270,
+   "Retreat Ave": 260,
+   "W Vista Pl": 241,
+   "South Gipssland Highway Service Lane": 152,
+   "Violet Way": 149,
+   "Sierra Blvd": 124,
+   "High St": 122,
+   "Alcazar Way": 117,
+   "Carpark Accessway (Kowan Reserve, Off Ravenhurst)": 101,
+   "Webb Street Lane Way": 94,
+   "Princes Hwy Service Rd": 93,
+   "New Holland Dr": 73,
+   "Parche Way": 72,
+   "Geoffson Pl": 70,
+   "Richardson Gr": 61,
+   "William Thwaites Blvd": 55,
+   "Parkhill Dr": 54,
+   "Wilson Botanic Park": 45,
+   "Centre Rd": 41,
+   "Springhill Dr": 41,
+   "Berkshire Pl": 39,
+   "Warana Dr": 36,
+   "Kidds Rd": 35,
+   "Sussex Avenue": 35,
+   "Tooradin Station Rd": 35,
+   "Codrington St": 35,
+   "Webb St": 34,
+   "Moondarra Drive": 34,
+   "Melville Park Dr": 33,
+   "Len Thomas Pl": 33,
+   "High St Service Rd": 33,
+   "Mapleshade Avenue": 33,
+   "Sladen St": 32,
+   "Cheshire Pl": 32,
+   "Sherwood Rd": 31,
+   "Somerville Rd": 30,
+   "Adams Ln": 30,
+   "Hammel Court": 28,
+   "Clarendon St": 27,
+   "Clyde Recreation Reserve": 27,
+   "Power Rd": 26,
+   "Lancaster Ave": 26,
+   "Austin Ave": 25,
+   "Linsell Blvd": 25,
+   "Jones Ct": 25,
+   "Eliburn Drive": 24,
+   "Reserve St": 24,
+   "Empire Way": 23,
+   "Aylmer Rd": 23,
+   "Lyall St": 23,
+   "Selandra Blvd": 21,
+   "Louise Baille Ave": 21,
+   "South Gippsland Hwy Service Rd": 21,
+   "Endeavour Dr": 21,
+   "Brindalee Pl": 21,
+   "Edeys Run": 21,
+   "Speargrass Close": 20,
+   "Gerda Grove": 20,
+   "Manuka Rd": 20
+  },
+  "placedMetres": 162510,
+  "ofMetres": 174971
+ },
+ "sides": {
+  "placed": 4442,
+  "skipped": {
+   "nostop under 12 m": 1898,
+   "out under 12 m": 122,
+   "stop under 12 m": 83,
+   "limit under 12 m": 42
+  }
+ },
+ "out": {
+  "entries": 2799,
+  "blocks": 2058,
+  "cutBlocks": 1070,
+  "sides": 3464,
+  "nostop": 2622,
+  "stop": 567,
+  "loading": 3,
+  "stopload": 0,
+  "limit": 272,
+  "bySign": {
+   "NO STOPPING": 3033,
+   "3P": 68,
+   "BUS ZONE": 156,
+   "2P": 135,
+   "1/4P": 17,
+   "1P": 26,
+   "1/2P": 9,
+   "LOADING ZONE": 3,
+   "P5 MINUTE": 8,
+   "P2 MINUTE": 5,
+   "P10 MINUTE": 6,
+   "4P": 1
+  },
+  "blankPieces": {
+   "out": 340,
+   "mixedLimit": 3,
+   "limitClash": 1
+  },
+  "paidKeys": 14,
+  "suburbs": [
+   "Beaconsfield",
+   "Berwick",
+   "Blind Bight",
+   "Clyde",
+   "Clyde North",
+   "Cranbourne",
+   "Cranbourne East",
+   "Cranbourne North",
+   "Cranbourne South",
+   "Cranbourne West",
+   "Dandenong",
+   "Devon Meadows",
+   "Doveton",
+   "Endeavour Hills",
+   "Eumemmerring",
+   "Hallam",
+   "Hampton Park",
+   "Harkaway",
+   "Junction Village",
+   "Lynbrook",
+   "Lyndhurst",
+   "Lysterfield",
+   "Lysterfield South",
+   "Narre Warren",
+   "Narre Warren North",
+   "Narre Warren South",
+   "Pearcedale",
+   "Tooradin",
+   "Warneet"
+  ],
+  "segmentsMB": 1.03
+ },
+ "holidays": {
+  "kept": 28
+ }
+}

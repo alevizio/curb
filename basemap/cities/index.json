@@ -49,6 +49,11 @@
     "maxzoom": 13,
     "bytes": 12172695
   },
+  "casey": {
+    "build": "20261215",
+    "maxzoom": 13,
+    "bytes": 5245386
+  },
   "chicago": {
     "build": "20261018",
     "maxzoom": 13,

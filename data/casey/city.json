@@ -1,0 +1,302 @@
+{
+ "id": "casey",
+ "name": "Casey",
+ "region": "Australia",
+ "tz": "Australia/Melbourne",
+ "center": [
+  -38.0362,
+  145.3478
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   -38.2273,
+   145.2275
+  ],
+  [
+   -37.9552,
+   145.3852
+  ]
+ ],
+ "languages": [
+  "en-AU"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Beaconsfield",
+   "bbox": "145.3588,-38.0530,145.3639,-38.0509"
+  },
+  {
+   "name": "Berwick",
+   "bbox": "145.3229,-38.0699,145.3646,-38.0147"
+  },
+  {
+   "name": "Clyde",
+   "bbox": "145.3190,-38.1336,145.3493,-38.1179"
+  },
+  {
+   "name": "Clyde North",
+   "bbox": "145.3187,-38.1177,145.3760,-38.0784"
+  },
+  {
+   "name": "Cranbourne",
+   "bbox": "145.2564,-38.1139,145.2896,-38.0866"
+  },
+  {
+   "name": "Cranbourne East",
+   "bbox": "145.2902,-38.1253,145.3196,-38.0972"
+  },
+  {
+   "name": "Cranbourne North",
+   "bbox": "145.2633,-38.0881,145.3299,-38.0715"
+  },
+  {
+   "name": "Cranbourne South",
+   "bbox": "145.2326,-38.1528,145.2460,-38.1252"
+  },
+  {
+   "name": "Cranbourne West",
+   "bbox": "145.2393,-38.1165,145.2597,-38.0798"
+  },
+  {
+   "name": "Devon Meadows",
+   "bbox": "145.2916,-38.1633,145.3028,-38.1535"
+  },
+  {
+   "name": "Doveton",
+   "bbox": "145.2278,-38.0014,145.2449,-37.9839"
+  },
+  {
+   "name": "Endeavour Hills",
+   "bbox": "145.2421,-37.9888,145.2778,-37.9666"
+  },
+  {
+   "name": "Eumemmerring",
+   "bbox": "145.2454,-38.0015,145.2510,-37.9937"
+  },
+  {
+   "name": "Hallam",
+   "bbox": "145.2530,-38.0199,145.2759,-37.9998"
+  },
+  {
+   "name": "Hampton Park",
+   "bbox": "145.2497,-38.0476,145.2807,-38.0298"
+  },
+  {
+   "name": "Junction Village",
+   "bbox": "145.2921,-38.1370,145.2942,-38.1322"
+  },
+  {
+   "name": "Lynbrook",
+   "bbox": "145.2473,-38.0707,145.2620,-38.0405"
+  },
+  {
+   "name": "Lyndhurst",
+   "bbox": "145.2453,-38.0764,145.2553,-38.0570"
+  },
+  {
+   "name": "Narre Warren",
+   "bbox": "145.2916,-38.0394,145.3179,-37.9965"
+  },
+  {
+   "name": "Narre Warren North",
+   "bbox": "145.2766,-38.0044,145.3260,-37.9663"
+  },
+  {
+   "name": "Narre Warren South",
+   "bbox": "145.2829,-38.0712,145.3255,-38.0482"
+  },
+  {
+   "name": "Pearcedale",
+   "bbox": "145.2299,-38.2048,145.2350,-38.2016"
+  },
+  {
+   "name": "Tooradin",
+   "bbox": "145.3766,-38.2154,145.3807,-38.2071"
+  },
+  {
+   "name": "Warneet",
+   "bbox": "145.3077,-38.2273,145.3139,-38.2204"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-26": "Australia Day",
+  "2026-03-09": "Labour Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-04": "Saturday before Easter Sunday",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-25": "Anzac Day",
+  "2026-06-08": "King's Birthday",
+  "2026-09-25": "Friday before the AFL Grand Final",
+  "2026-11-03": "Melbourne Cup",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2026-12-28": "Boxing Day (additional day)",
+  "2027-01-01": "New Year's Day",
+  "2027-01-26": "Australia Day",
+  "2027-03-08": "Labour Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-27": "Saturday before Easter Sunday",
+  "2027-03-28": "Easter Sunday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-25": "Anzac Day",
+  "2027-06-14": "King's Birthday",
+  "2027-11-02": "Melbourne Cup",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "Boxing Day",
+  "2027-12-27": "Christmas Day (additional day)",
+  "2027-12-28": "Boxing Day (additional day)"
+ },
+ "holidaysSource": "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027",
+ "holidayRule": "all",
+ "fine": "$209",
+ "tow": "no",
+ "fineSource": "https://www.legislation.vic.gov.au/in-force/statutory-rules/road-safety-general-regulations-2019",
+ "kindFines": {
+  "nostop": "$125 to $209",
+  "disc": "$41 to $104",
+  "loading": "$209"
+ },
+ "fineNote": "Stopping at a no stopping sign or in a loading zone without a goods vehicle: $209 (1 penalty unit, set by law). On a yellow edge line, or in a bus or mail zone: $125 (0.6 units). Staying past a time limit: $41 to $104 (0.2 to 0.5 units, the Council's to set; it doesn't publish which). At $209.10 a penalty unit from 1 July 2026",
+ "agency": "the City of Casey",
+ "scheduleUrl": "https://data.casey.vic.gov.au/explore/dataset/city-of-casey-parking-zones/information/",
+ "portal": "https://data.casey.vic.gov.au/",
+ "currency": "AUD",
+ "kinds": true,
+ "limit": {
+  "name": "Time limit",
+  "about": "free parking with a time limit"
+ },
+ "sources": [
+  {
+   "name": "City of Casey Parking Restriction Zones (City of Casey), modified 2026-12-07",
+   "url": "https://data.casey.vic.gov.au/explore/dataset/city-of-casey-parking-zones/information/",
+   "license": "CC BY 3, City of Casey",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "OpenStreetMap streets and suburbs (the blocks the lines are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "School term dates and holidays in Victoria, 2026 and 2027 (Department of Education, updated 2 October 2026): the school days",
+   "url": "https://www.vic.gov.au/school-term-dates-and-holidays-victoria",
+   "license": "Victorian Government page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Safe School Parking: school zone restrictions don't apply on weekends or in the school holidays (City of Casey)",
+   "url": "https://www.casey.vic.gov.au/safe-school-parking",
+   "license": "City of Casey page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Road Safety (General) Regulations 2019 (Victoria), schedule 6: the parking fines in penalty units",
+   "url": "https://www.legislation.vic.gov.au/in-force/statutory-rules/road-safety-general-regulations-2019",
+   "license": "Law",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Parking fines refund: which fines councils set (0.2 to 0.5 penalty units) and which the law fixes (Merri-bek City Council)",
+   "url": "https://www.merri-bek.vic.gov.au/my-council/news-and-publications/news/parking-fines-refund-scheme2/",
+   "license": "Merri-bek City Council page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Road Safety Road Rules 2017 (Victoria): r 318, signs on public holidays; r 183 and r 186, bus and mail zones",
+   "url": "https://www.legislation.vic.gov.au/in-force/statutory-rules/road-safety-road-rules-2017",
+   "license": "Law",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Victorian public holidays 2026 (Business Victoria)",
+   "url": "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026",
+   "license": "Victorian Government page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Victorian public holidays 2027 (Business Victoria)",
+   "url": "https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027",
+   "license": "Victorian Government page",
+   "fetched": "2026-12-16"
+  }
+ ],
+ "credit": "Parking data: City of Casey (CC BY 3). Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://data.casey.vic.gov.au/explore/dataset/city-of-casey-parking-zones/information/",
+ "noStopAfterpass": "No stopping at any time, public holidays too: a $209 fine at a no stopping sign, $125 on a yellow edge line or in a bus zone. The sign at the kerb wins.",
+ "discAfterpass": "Staying longer than the sign allows: a fine of $41 to $104. On public holidays a sign that names its days doesn't apply; CURB keeps the limit where the data doesn't say which days the sign names. The sign at the kerb wins.",
+ "loadingAfterpass": "Loading zone: in its hours only for goods vehicles loading or unloading, 30 minutes at most unless the sign says otherwise. Any other car: a $209 fine. The sign at the kerb wins.",
+ "covers": [
+  "Narre Warren",
+  "Berwick",
+  "Cranbourne",
+  "Hampton Park",
+  "Endeavour Hills",
+  "Clyde North"
+ ],
+ "cardNote": "The City of Casey's no stopping zones, school zones and time limits: Narre Warren, Berwick, Cranbourne and the rest of the City",
+ "words": {
+  "title": "Casey Parking Map: No Stopping and School Zones | CURB",
+  "what": "parking rules",
+  "tagline": "the no stopping zones, school zones and time limits of the City of Casey",
+  "owner": "City",
+  "source": "the City of Casey's open data",
+  "rule": "CURB's Casey covers the City of Casey, all of it (Narre Warren, Berwick, Cranbourne, Hampton Park, Endeavour Hills, Clyde North and the rest), wherever the City's own data places a parking sign: no stopping zones, most of them at all times; school zones, no stopping on school days, mostly 8 to 9:15am and 3 to 4pm; bus zones, where a car can't stop; time limits in the shopping streets; a few loading zones.",
+  "afterpass": "No stopping in its hours: a $209 fine ($125 in a bus zone). A school zone's sign holds on school days only, the government school terms. The sign at the kerb wins.",
+  "when": "Each kerb follows its own sign. Most no stopping zones hold at all times; school zones on school days, the Victorian government school terms less public holidays; time limits mostly 9am to 5pm on weekdays. On public holidays a sign that names its days doesn't apply (Road Rule 318).",
+  "dataNotes": "Every kerb comes from the City of Casey's Parking Restriction Zones (CC BY 3), modified on 7 December 2026, put on its side of the OpenStreetMap street; the school days from the Department of Education's term dates. Left out: car parks, no parking signs, accessible bays and permit zones, signs that hold when flags are displayed, on bin days or on market or football days, and lines whose days or times the data doesn't give clearly. A kerb the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Melbourne time. They come before a no stopping sign's hours start, a school zone's on school days only. Time limited kerbs have none: start the parking timer, and it pings you before your time runs out.",
+  "holidays": "On Victoria's public holidays, Melbourne Cup Day and the Friday before the AFL Grand Final among them, a sign that names its days doesn't apply (Road Rule 318). Signs with no days still apply, and CURB keeps those whose days the data gives as every day. School zones follow the school terms: off on public holidays and in the school holidays. CURB's colours and alerts already know.",
+  "faq": [
+   [
+    "What does CURB cover in Casey?",
+    "The City of Casey, all of it, wherever the City's own parking data places a sign: no stopping zones, school zones, bus zones, time limits and loading zones, from Doveton and Endeavour Hills to Cranbourne, Clyde North and Tooradin. Car parks aren't in it, nor are no parking signs, accessible bays and permit zones: check the signs there."
+   ],
+   [
+    "When do school zone signs apply?",
+    "On school days: the Victorian government school terms (the Department of Education's dates), Monday to Friday, never on a public holiday or in the school holidays. Most run 8 to 9:15am and 3 to 4pm. A private school's term can start or end on other days: the sign wins."
+   ],
+   [
+    "Can I stop in a bus zone?",
+    "Not in a car: only buses may stop in a bus zone (Road Rule 183), so CURB shows it as no stopping. A $125 fine."
+   ],
+   [
+    "What does 2P mean?",
+    "Two hours' parking in the hours on the sign. Staying longer is a fine of $41 to $104, the Council's to set."
+   ]
+  ]
+ },
+ "words_au": {
+  "ban": "No stopping",
+  "phrases": [
+   [
+    "No parking",
+    "No stopping"
+   ],
+   [
+    "no parking",
+    "no stopping"
+   ],
+   [
+    "NO PARKING",
+    "NO STOPPING"
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Know where to<br>park in Casey",
+  "sub": "The City of Casey's no stopping zones, school zones and time limits, street by street, with alerts.",
+  "from": "from City of Casey open data",
+  "no": "NO STOPPING",
+  "days": "SCHOOL DAYS",
+  "time": "8 <small>AM</small> <span class=\"to\">–</span> 9:15 <small>AM</small>",
+  "tow": "",
+  "plate": "Park until <em>8am</em>"
+ }
+}
