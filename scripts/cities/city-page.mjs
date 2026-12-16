@@ -927,7 +927,8 @@ function paidBadge(row){`],
       + "  const _mix=!!(active.rows[0]&&active.rows[0].mix);\n"
       + (permitMix ? "  if(_mix&&!_kind){const m=mixNow(active.rows,now);if(m&&m.cur){kicker='Permit holders only until';head=mixEnd(m);vClass='now';}}\n" : '')
       + '\n  // the active side IS the verdict at the top'],
-    ['mixed: the card in both', "  const _pcard=_kind==='paid'?paidCard(", "  const _pcard=_kind==='paid'||_mix?paidCard("],
+    // (after the time limit kind's card where the page has both: Perth's)
+    ['mixed: the card in both', `  const _pcard=_kind==='paid'${disc ? "||_kind==='disc'" : ''}?paidCard(`, `  const _pcard=_kind==='paid'${disc ? "||_kind==='disc'" : ''}||_mix?paidCard(`],
     ...(permitMix ? [
       ['mixed: no window facts', '  if(ns){\n    _facts.push([', '  if(ns&&!_mix){\n    _facts.push(['],
       ['mixed: no window line', '  const aSched=ns?', '  const aSched=ns&&!_mix?'],

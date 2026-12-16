@@ -1,0 +1,224 @@
+{
+ "id": "perth",
+ "name": "Perth",
+ "region": "Australia",
+ "tz": "Australia/Perth",
+ "center": [
+  -31.9545,
+  115.8585
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   -31.9901,
+   115.8114
+  ],
+  [
+   -31.9426,
+   115.8818
+  ]
+ ],
+ "languages": [
+  "en-AU"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Crawley",
+   "bbox": "115.8135,-31.9879,115.8259,-31.9713"
+  },
+  {
+   "name": "East Perth",
+   "bbox": "115.8685,-31.9621,115.8805,-31.9494"
+  },
+  {
+   "name": "Nedlands",
+   "bbox": "115.8114,-31.9777,115.8141,-31.9708"
+  },
+  {
+   "name": "Northbridge",
+   "bbox": "115.8522,-31.9483,115.8597,-31.9437"
+  },
+  {
+   "name": "Perth CBD",
+   "bbox": "115.8458,-31.9603,115.8695,-31.9474"
+  },
+  {
+   "name": "West Perth",
+   "bbox": "115.8356,-31.9549,115.8481,-31.9432"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-26": "Australia Day",
+  "2026-03-02": "Labour Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-25": "Anzac Day",
+  "2026-04-27": "Anzac Day (additional day)",
+  "2026-06-01": "Western Australia Day",
+  "2026-09-28": "King's Birthday",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2026-12-28": "Boxing Day (additional day)",
+  "2027-01-01": "New Year's Day",
+  "2027-01-26": "Australia Day",
+  "2027-03-01": "Labour Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-28": "Easter Sunday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-25": "Anzac Day",
+  "2027-04-26": "Anzac Day (additional day)",
+  "2027-06-07": "Western Australia Day",
+  "2027-09-27": "King's Birthday",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "Boxing Day",
+  "2027-12-27": "Christmas Day (additional day)",
+  "2027-12-28": "Boxing Day (additional day)"
+ },
+ "holidaysSource": "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia",
+ "holidayRule": "all",
+ "fine": "$200",
+ "tow": "yes",
+ "fineSource": "https://www.legislation.wa.gov.au/legislation/prod/gazettestore.nsf/FileURL/gg2023_167.pdf/$FILE/Gg2023_167.pdf",
+ "kindFines": {
+  "nostop": "$200",
+  "paid": "$60",
+  "disc": "$60"
+ },
+ "fineNote": "Stopping in a clearway in its hours: $200, and Main Roads WA tows the car (call 138 138; its compound is at 57 John Street, Northbridge). No standing: $200. Staying past the time limit or not paying: $60. A bay for permit holders without a permit: $120. The City of Perth Parking Local Law, 2023 amounts",
+ "agency": "the City of Perth",
+ "scheduleUrl": "https://www.cityofperthparking.com.au/parking-fees",
+ "portal": "https://catalogue.data.wa.gov.au/organization/city-of-perth",
+ "currency": "AUD",
+ "kinds": true,
+ "limit": {
+  "name": "Time limit",
+  "about": "free parking with a time limit"
+ },
+ "sources": [
+  {
+   "name": "Parking Bays Restrictions (City of Perth), republished 2026-12-15",
+   "url": "https://catalogue.data.wa.gov.au/dataset/perth-parking-bays-restrictions",
+   "license": "CC BY 4.0, City of Perth",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "OpenStreetMap streets and localities (the blocks the bays are placed on, the fee areas)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Parking fees: kerbside rates by area, from 30 March 2026 (City of Perth Parking)",
+   "url": "https://www.cityofperthparking.com.au/parking-fees",
+   "license": "City of Perth page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "City of Perth Parking 2025/2026 Fee Schedule, updated 1 October 2026",
+   "url": "https://cityofperthparking.com.au/cdn/ff/QqVHiODNk_er40RyDCsojix4lVsIYK-Hki9_cUi30nA/1790820553/public/2026-10/City%20of%20Perth%20Parking%20Fee%20Schedule%202025-26_30%20March%202026_OCM%2024.02.2026_update%2001.10.2026.pdf",
+   "license": "City of Perth",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "City of Perth Parking Local Law 2017 (Government Gazette, 28 February 2017)",
+   "url": "https://www.legislation.wa.gov.au/legislation/prod/gazettestore.nsf/FileURL/gg2017_048.pdf/$FILE/Gg2017_048.pdf",
+   "license": "Law",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "City of Perth Parking Amendment Local Law 2023: the modified penalties (Government Gazette, 15 December 2023)",
+   "url": "https://www.legislation.wa.gov.au/legislation/prod/gazettestore.nsf/FileURL/gg2023_167.pdf/$FILE/Gg2023_167.pdf",
+   "license": "Law",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Road Traffic Code 2000, r 303: signs on public holidays (as at 23 June 2021)",
+   "url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_43926.pdf/$FILE/Road%20Traffic%20Code%202000%20-%20%5B05-u0-00%5D.pdf",
+   "license": "Law",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Towing in Perth: clearways, bus lanes and no stopping zones (Main Roads WA)",
+   "url": "https://www.mainroads.wa.gov.au/about-main-roads/what-we-manage/towing/",
+   "license": "Main Roads WA page",
+   "fetched": "2026-12-15"
+  },
+  {
+   "name": "Public holidays in Western Australia, 2026 and 2027 (WA Government)",
+   "url": "https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia",
+   "license": "WA Government page",
+   "fetched": "2026-12-15"
+  }
+ ],
+ "credit": "Parking data: City of Perth (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://catalogue.data.wa.gov.au/dataset/perth-parking-bays-restrictions",
+ "paidNote": "Pay at the meter (by plate, card or phone) or in the EasyPark app · the sign shows its hours and time limit",
+ "paidAfterpass": "Not paying, or staying past the time limit: a $60 fine. Where the sign says no fee on Sundays, its time limit still holds. On public holidays a sign that names its days doesn't apply.",
+ "discAfterpass": "Staying longer than the sign allows: a $60 fine, and coming back to the same stretch within an hour counts. On public holidays a sign that names its days doesn't apply.",
+ "mixedAfterpass": "Clearway: no stopping in its hours. Main Roads WA tows a car left there, and the City fines it $200.",
+ "noStopAfterpass": "No standing at any time, public holidays too: a $200 fine.",
+ "covers": [
+  "Perth CBD",
+  "Northbridge",
+  "East and West Perth"
+ ],
+ "cardNote": "The City of Perth's own streets, mostly the CBD",
+ "words": {
+  "title": "Perth Parking Map: CBD Clearways, Meters, Time Limits | CURB",
+  "what": "parking rules",
+  "tagline": "the clearways, meters and time limits of the City of Perth's streets, mostly the CBD",
+  "owner": "City",
+  "source": "the City of Perth's open data",
+  "rule": "CURB's Perth covers the City of Perth's own streets, mostly the CBD, bay by bay: clearways in the peaks, usually 7:30 to 9am and 4:15 to 6pm on weekdays, where Main Roads WA tows; meters, mostly 8am to 6pm Monday to Saturday at $7.00 an hour in the CBD, with their time limits; free time limits; and resident permit zones.",
+  "afterpass": "Resident permit zones: no standing at any time for a car without the area's permit, a $120 fine. Clearways: no stopping in their hours; Main Roads WA tows (call 138 138) and the City fines $200.",
+  "when": "Each kerb follows its own sign. Clearways run in the weekday peaks; meters and time limits mostly 8am to 6pm Monday to Saturday, some into the evening or on Sundays. On public holidays a sign that names its days doesn't apply (Road Traffic Code r 303).",
+  "dataNotes": "Every bay comes from the City of Perth's Parking Bays Restrictions (CC BY 4.0), as republished on 15 December 2026, put on its side of the OpenStreetMap street; prices from the City's fee schedule by area. Left out: loading, bus and taxi zones, motorcycle and ACROD bays, bays paid on weekdays and only time limited at weekends, Main Roads' clearways outside the City's bays, and streets outside the City of Perth. A street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Perth time. They come before a clearway's hours start. Metered and time limited kerbs have none: start the parking timer, and it pings you before your time runs out.",
+  "holidays": "On Western Australia's public holidays a sign that names its days doesn't apply unless it says so (Road Traffic Code r 303): weekday clearways, meters and time limits are off. Signs with no days, like resident permit zones, still apply. CURB's colours and alerts already know.",
+  "faq": [
+   [
+    "What does CURB cover in Perth?",
+    "The City of Perth's own streets, bay by bay, from the City's data: the CBD, Northbridge, East Perth, West Perth and the streets around the University of Western Australia. Main Roads' highways and the other councils (Vincent, Subiaco, South Perth) aren't in it: check the signs there."
+   ],
+   [
+    "What is a clearway?",
+    "A stretch of road where you can't stop in the hours on its signs, usually 7:30 to 9am and 4:15 to 6pm on weekdays in the CBD. Main Roads WA tows a car left in one to its compound at 57 John Street, Northbridge (call 138 138), and the City fines it $200."
+   ],
+   [
+    "What does 2P mean?",
+    "Two hours' parking in the hours on the sign, paid or free as the sign says. Coming back to the same stretch of road within an hour counts as staying. Staying past the limit is a $60 fine."
+   ]
+  ]
+ },
+ "words_au": {
+  "ban": "Clearway",
+  "phrases": [
+   [
+    "No parking",
+    "Clearway"
+   ],
+   [
+    "no parking",
+    "clearway"
+   ],
+   [
+    "NO PARKING",
+    "CLEARWAY"
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Know where to<br>park in Perth",
+  "sub": "The City of Perth's clearways, meters and time limits, street by street, with alerts.",
+  "from": "from City of Perth open data",
+  "no": "CLEARWAY",
+  "days": "MON – FRI",
+  "time": "7:30 <small>AM</small> <span class=\"to\">–</span> 9 <small>AM</small>",
+  "tow": "TOW AWAY",
+  "plate": "Park until <em>Wed 7:30am</em>"
+ }
+}

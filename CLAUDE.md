@@ -524,6 +524,16 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   streets (ODbL, segments.json marked). Each side carries its sources (segments.json d[3], lib/city.js row.src) and says where its rules
   come from and how old they are (city.json srcAfterpass: city-page.mjs); a sweeping side has its own fine and line (kindFines.sweep,
   sweepAfterpass). CURB's first city with southern hemisphere daylight saving. See docs/multi-city/sydney.md.
+  Perth (built 2026-12-15) covers the City of Perth's own streets, mostly the CBD, and says so (city.json words.title, covers and
+  cardNote): the City's Parking Bays Restrictions (CC BY 4.0, one polygon per restriction per bay, joined back into bays, the sign's text
+  read by perth.mjs windowsOf) on OpenStreetMap streets (ODbL, segments.json marked): metered sides at the fee schedule's rate by OSM
+  locality ($7.00 in the CBD), metered kerbs that are clearways in the peaks (Brisbane's "paid, then clearway" view; Main Roads WA tows,
+  the local law fines $200), time limited sides (the time limit kind), resident permit zones and no standing at any time. Holidays by the
+  Road Traffic Code 2000 r 303 (a sign naming its days is off on public holidays). Left out, with the owner's questions in perth.md: bays
+  paid at some hours and free with a time limit at others (881, and St Georges Terrace's clearways, time limited between), loading zones
+  (they would read "Clearway"). A Sunday window a FEE Y row doesn't mark "NO FEE" stays paid (the stricter reading). Its page is the first
+  with both the time limit kind and the mixed view (city-page.mjs's mixed card edit follows the time limit kind's). See
+  docs/multi-city/perth.md.
   Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, public since
   2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
   as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a

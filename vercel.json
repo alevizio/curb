@@ -1115,6 +1115,10 @@
       "destination": "/sydney/n/:slug.html"
     },
     {
+      "source": "/perth",
+      "destination": "/perth.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

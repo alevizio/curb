@@ -200,6 +200,11 @@
     "maxzoom": 13,
     "bytes": 6879212
   },
+  "perth": {
+    "build": "20261215",
+    "maxzoom": 13,
+    "bytes": 5235664
+  },
   "philadelphia": {
     "build": "20261018",
     "maxzoom": 13,

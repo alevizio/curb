@@ -1,0 +1,170 @@
+{
+ "generated": "2026-12-16T00:12:17.932Z",
+ "in": {
+  "polygons": 8679,
+  "edited": {
+   "2026-12-15": 8679
+  },
+  "duplicateRows": 15,
+  "baysDrawnTwice": 160,
+  "bays": 7673,
+  "types": {
+   "ACROD PARKING": 102,
+   "AUTHORISED VEHICLES ONLY": 53,
+   "BUS ZONE": 149,
+   "BLUE CAT BUS": 2,
+   "CLEARWAY (AM)": 66,
+   "CLEARWAY (AM & PM)": 333,
+   "CLEARWAY (PM)": 87,
+   "INCIDENT RESPONSE VEHICLE PARKING": 5,
+   "LOADING ZONE": 232,
+   "MOTOR VEHICLE PARKING": 5302,
+   "MOTOR VEHICLE NO FEE": 816,
+   "ELECTRIC MOTOR VEHICLE PARKING": 3,
+   "MOTORCYCLE PARKING": 40,
+   "MOTORCYCLE NO FEE": 574,
+   "NO PARKING": 19,
+   "NO STANDING": 180,
+   "PICK UP/ SET DOWN AND TAXI": 3,
+   "PICK UP/ SET DOWN": 483,
+   "PICKUP/SET DOWN": 3,
+   "CHARTER VEHICLE": 95,
+   "TC 15M": 20,
+   "TC 5M": 14,
+   "TAXI ZONE": 71,
+   "WORK ZONE": 27
+  },
+  "descriptions": 188,
+  "osmWays": 6901,
+  "blocks": 11389,
+  "localities": [
+   "Burswood",
+   "Churchlands",
+   "Como",
+   "Crawley",
+   "Daglish",
+   "Dalkeith",
+   "East Perth",
+   "East Victoria Park",
+   "Floreat",
+   "Herdsman",
+   "Highgate",
+   "Inglewood",
+   "Jolimont",
+   "Karrakatta",
+   "Kensington",
+   "Kings Park",
+   "Leederville",
+   "Maylands",
+   "Menora",
+   "Mount Hawthorn",
+   "Mount Lawley",
+   "Nedlands",
+   "North Perth",
+   "Northbridge",
+   "Perth",
+   "Rivervale",
+   "Shenton Park",
+   "South Perth",
+   "Subiaco",
+   "Victoria Park",
+   "Wembley",
+   "West Leederville",
+   "West Perth"
+  ]
+ },
+ "rules": {
+  "paid": "A motor vehicle bay with a fee (\"MOTOR VEHICLE 3 HOUR MON-FRI 8AM-6PM\", FEE Y): paid in its hours (flag 128), its longest stay and its area's rate in the card (the City of Perth Parking fee schedule, 2025-26: Central City $7.00, Northbridge $6.00, West Perth and East Perth $5.40, Brown Street in Claisebrook $4.50 capped at $15 a day, Crawley / Nedlands $3.00 or $16 for 10 hours; a $2 minimum). A Sunday window the text doesn't mark no fee stays paid, the stricter reading of an uncertain fee (the schedule charges Mon-Sat, and Newcastle Street's sign says no fee payable on Sunday afternoons where the data doesn't), its time limit right either way",
+  "limit": "A motor vehicle bay with no fee and a limit (\"MOTOR VEHICLE 2 HOUR NO FEE MON-FRI 8AM-5PM\"): free up to its longest stay in its hours (flag 512, the time limit kind)",
+  "clearway": "A clearway (\"CLEARWAY MON-FRI 7.30AM-9AM, 4.15PM-6PM\"): no stopping in its hours, tow away (flag 2 | 32): Main Roads WA tows from the CBD's clearways. A bay time limited between them is left out (no view yet)",
+  "paidThenClearway": "A metered bay that is a clearway in the peaks (its two polygons, \"MOTOR VEHICLE 1 HOUR MON-FRI 9AM-4.15PM, SAT 8AM-6PM\" and the clearway's): paid around the clearway (flag 128), the clearway in its hours (flag 2 | 32): Brisbane's \"paid, then clearway\" view",
+  "permit": "\"NO STANDING AT ALL TIMES RESIDENT PERMITS EXCEPTED AREA 1\": for permit holders only at all hours (seven all-day rules, flag 1 | 32 | 256)",
+  "nostop": "\"NO STANDING AT ALL TIMES\" (police, ambulances or other vehicles excepted): no stopping at any time (seven all-day rules, flag 1 | 32 | 64)",
+  "holidays": "Road Traffic Code 2000 r 303: a sign that names its days doesn't apply on a public holiday unless it says so; one with no days (\"AT ALL TIMES\") applies every day (flag 1). No Perth sign in the data names public holidays",
+  "leftOut": {
+   "bays": {
+    "ACROD (disability) bay": 99,
+    "authorised vehicles": 53,
+    "bus zone": 142,
+    "motorcycle bay": 432,
+    "pick up and set down": 436,
+    "loading zone": 224,
+    "time limited around a clearway": 32,
+    "paid at some hours, time limited at others": 881,
+    "taxi zone": 57,
+    "charter vehicles": 31,
+    "motor vehicle \"MOTOR VEHICLE 1 HOUR\"": 2,
+    "work zone": 20,
+    "incident response vehicle parking": 5,
+    "no parking": 19,
+    "a motor vehicle bay for some cars only": 17,
+    "timed no standing": 14,
+    "motor vehicle \"MOTOR VEHICLE 15 MIN AT ALL TIMES NO FEE\"": 1,
+    "motor vehicle \"MOTOR VEHICLE 15 MIN AT ALL TIMES\"": 3
+   },
+   "unread": {
+    "motor vehicle \"MOTOR VEHICLE 1 HOUR\"": 2,
+    "motor vehicle \"MOTOR VEHICLE 15 MIN AT ALL TIMES NO FEE\"": 1,
+    "motor vehicle \"MOTOR VEHICLE 15 MIN AT ALL TIMES\"": 3
+   },
+   "loading": "Loading zones: a car can't stop in one in its hours (local law 2.8), but the page's word for a no parking window in Australia is the city's clearway word: left out until a loading zone has its own word (perth.md)",
+   "paidThenLimit": "Bays paid at some hours and time limited at others (\"MON - FRI 8AM-6PM (FEE), SAT-SUN 9AM-9PM (NO FEE)\"): the page has no view for them yet (perth.md)"
+  }
+ },
+ "placement": {
+  "method": "Each bay (its polygons joined back by outline) on the nearest block within 30 m that most of it lies along, favouring a block its long side runs along, on the side most of its outline lies; a bay within 2 m of the centreline is centre parking, left out. A side's rule of one use is drawn where its bays run 12 m or more, joined across 10 m gaps, run to the block's end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (no standing, permit holders, a bay a car can't use, which leaves the piece blank, paid around a clearway, a clearway, paid, a time limit)",
+  "placedBays": 7474,
+  "unplaced": {
+   "in the middle of the road": 151,
+   "no street within 30 m": 48
+  },
+  "byUse": {
+   "out": 2468,
+   "paidcw": 276,
+   "clearway": 1,
+   "limit": 635,
+   "paid": 3937,
+   "nostop": 15,
+   "permit": 142
+  }
+ },
+ "sides": {
+  "placed": 1017,
+  "skipped": {
+   "out under 12 m": 230,
+   "limit under 12 m": 20,
+   "paid under 12 m": 67,
+   "paidcw under 12 m": 11,
+   "nostop under 12 m": 3,
+   "clearway under 12 m": 1,
+   "permit under 12 m": 5
+  }
+ },
+ "out": {
+  "entries": 853,
+  "blocks": 621,
+  "cutBlocks": 514,
+  "sides": 1067,
+  "paid": 861,
+  "paidcw": 59,
+  "clearway": 0,
+  "limit": 109,
+  "permit": 30,
+  "nostop": 8,
+  "blankPieceSides": 680,
+  "paidKeys": 19,
+  "localities": [
+   "Crawley",
+   "East Perth",
+   "Nedlands",
+   "Northbridge",
+   "Perth CBD",
+   "West Perth"
+  ],
+  "segmentsMB": 0.33
+ },
+ "holidays": {
+  "kept": 27,
+  "rule": "Western Australia's public holidays, 2026 and 2027 (wa.gov.au), the substitute days among them; Road Traffic Code r 303 stops a sign that names its days"
+ }
+}
