@@ -198,7 +198,7 @@ try {
     const after = (row, t) => row.kindRules.map((r) => nextSweep(r, t)).filter(Boolean).sort((a, z) => a.start - z.start)[0];
     const on = (rs, t) => rs.some((r) => { const n = nextSweep(r, t); return n && +n.start <= +t; });
     for (const bl of await PLACE.load()) {
-      const rows = PLACE.rowsOf(bl).filter((r) => r.mix); if (!rows.length) continue;
+      const rows = PLACE.rowsOf(bl).filter((r) => r.mix && !r.mixLim); if (!rows.length) continue;
       if (!rows.some((r) => r.flags & 256)) {
         const k = sideKeyOf(rows[0]), side = rows.filter((r) => sideKeyOf(r) === k), res = side.filter((r) => !(r.flags & 128));
         for (let t = Date.now() + 864e5, i = 0; i < 40; i++) {
@@ -219,6 +219,7 @@ try {
     }
     return null;
   }) : null;
+  const same = (a, x) => String(a).replace(/\s+/g, ' ').trim() === String(x || '').replace(/\s+/g, ' ').trim();
   if (mix) {
     const look = async (clock, lang) => {
       const w = await b.newPage();
@@ -249,7 +250,6 @@ try {
       await w.close();
       return v && { ...v, ...t };
     };
-    const same = (a, x) => String(a).replace(/\s+/g, ' ').trim() === String(x || '').replace(/\s+/g, ' ').trim();
     const alerts = (v) => v.alerts && v.arm === v.pnEnd && v.flags.length === v.res && v.flags.every((f) => (f & 288) === 288);
     if (mix.ban) {
       // (the page's no parking words, as the city's own say them: Brisbane's "Clearway", words_au.phrases)
@@ -285,6 +285,69 @@ try {
       }
     }
   }
+
+  // A side paid in set hours and free with a time limit in others (`lim`, owner pick 2026-12-16, "paid, then time limited": Perth's CBD
+  // and Northbridge; city-page.mjs's mixed edits, MIX_JS `lim`), an hour into a paid window a day on, an hour into a time limited one
+  // and an hour after a paid window ends where nothing else begins: a paid side (its card and line, the meter's colour); the time
+  // limit kind ("Free for 1 hour / Until …", its card and line, the cerulean, the parking timer's chip); "Free until" the next paid or
+  // time limited hours, green. Never alerts.
+  const at = await p.evaluate(async () => {
+    const first = (rs, t) => rs.map((r) => nextSweep(r, new Date(t))).filter(Boolean).sort((a, z) => a.start - z.start)[0];
+    const on = (rs, t) => rs.some((r) => { const n = nextSweep(r, new Date(t)); return n && +n.start <= t; });
+    const out = {}, day = Date.now() + 864e5;
+    for (const bl of await PLACE.load()) {
+      const rows = PLACE.rowsOf(bl);
+      const lim = rows.find((r) => r.mixLim);
+      if (lim && !out.lim) {
+        out.limSeen = true;
+        const { mixPaid: paid, mixLim: lims } = lim;
+        // (a time limited window of two hours or more, so its limit runs out inside it an hour in)
+        let lw = first(lims, day);
+        for (let i = 0; lw && i < 14 && lw.end - lw.start < 2 * 36e5; i++) lw = first(lims, +lw.end + 6e4);
+        let free = null;
+        for (let t = day, i = 0; !free && i < 14; i++) { const w = first(paid, t); if (!w) break; const f = +w.end + 36e5; if (!on(paid, f) && !on(lims, f)) free = f; t = +w.end + 6e4; }
+        const pw = first(paid, day);
+        if (pw && lw && free) out.lim = { c: String(bl.c), k: sideKeyOf(lim), m: PLACE.midpoint(bl.g), paid: +pw.start + 36e5, limit: +lw.start + 36e5, free };
+      }
+    }
+    return out;
+  });
+  const lookAt = async (q, clock) => {
+    const w = await b.newPage();
+    await w.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await w.setBypassServiceWorker(true);
+    w.on('pageerror', (e) => errors.push('paid, then time limited: ' + e.message));
+    await w.evaluateOnNewDocument((t) => {
+      try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {}
+      const D = Date, off = t - D.now(); class FD extends D { constructor(...a) { super(...(a.length ? a : [D.now() + off])); } static now() { return D.now() + off; } } window.Date = FD;
+    }, clock);
+    await w.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await w.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), q);
+    await w.waitForFunction((x) => !ovMode && segCache.some((y) => String(y.group.cnn) === x.c && y.side.key === x.k), { timeout: 30000, polling: 250 }, q).catch(() => {});
+    const v = await w.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.key === x.k); if (!o) return null;
+      openSheet(o.group, o.side.key); const ov = overviewStyle({ rules: o.side.rows }, 2);
+      return { kind: o.side.kind || null, color: o.side.color, ov: ov && ov.color, meter: getCSS('--meter'), disc: getCSS('--disc'), green: getCSS('--green'), red: getCSS('--red'),
+        chip: typeof limitChip === 'function' && !!limitChip(o.side.rows[0], Date.now()), tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, q);
+    await new Promise((r) => setTimeout(r, 600));   // a language layer words the card as it renders
+    const t = await w.evaluate(() => { const el = (s) => document.querySelector('#sheetBody ' + s)?.innerText.replace(/\s+/g, ' ').trim() || '';
+      return { verdict: el('.verdict'), card: el('.pcard'), after: el('.afterpass'), sched: el('.asched'), alerts: !!document.getElementById('alertBtn'),
+        facts: [...document.querySelectorAll('#sheetBody .facts > div')].map((d) => [...d.children].map((x) => x.textContent).join(' ')) }; });
+    await w.close();
+    return v && { ...v, ...t };
+  };
+  if (at.lim) {
+    const paid = await lookAt(at.lim, at.lim.paid);
+    check(!!paid && paid.kind === 'paid' && paid.color === paid.meter && paid.ov === paid.meter && /^(Paid|Metered) parking Until \d/i.test(paid.verdict) && /an hour\b/.test(paid.card)
+      && same(paid.after, city.paidAfterpass) && !paid.alerts && /^Paid parking /.test(paid.tip),
+      `paid, then time limited: in its paid hours a paid side, its card and line, no alerts (${paid && [paid.verdict, paid.card].join(' | ')})`);
+    const limit = await lookAt(at.lim, at.lim.limit);
+    check(!!limit && limit.kind === 'disc' && limit.color === limit.disc && limit.ov === limit.disc && /^Free for \d+ (hours?|min) Until \d/i.test(limit.verdict) && /^\d+ (hours?|min) max\b/.test(limit.card)
+      && same(limit.after, city.discAfterpass) && !limit.alerts && limit.chip && limit.tip.startsWith(`${(city.limit && city.limit.name) || 'Blue Zone'} `),
+      `paid, then time limited: in its time limited hours the time limit kind, its card and line, the cerulean, the timer's chip (${limit && [limit.verdict, limit.card].join(' | ')})`);
+    const free = await lookAt(at.lim, at.lim.free);
+    check(!!free && free.color === free.green && free.ov === free.green && /^Free until \w+ \d/i.test(free.verdict) && !free.alerts && /^Free until /.test(free.tip),
+      `paid, then time limited: after its paid hours "Free until" the next ones, green, no alerts (${free && free.verdict})`);
+  } else if (at.limSeen) check(false, 'paid, then time limited: a side with a paid, a time limited and a free hour to read');
 
   // calendar time zone and a saved alert: on a curb with a coming rule. A city whose every rule follows the City's
   // declaration (Calgary's and Winnipeg's snow routes) has none while it waits; its declared checks below cover both.

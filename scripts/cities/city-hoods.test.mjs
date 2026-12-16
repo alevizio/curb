@@ -169,5 +169,8 @@ describe('a rule in plain words', () => {
     const peaks = [...[1, 2, 3, 4, 5].map((d) => [d, 9, 16, 31, 0, 128, 0, 'm18']), ...[6, 0].map((d) => [d, 7, 19, 31, 0, 128, 0, 'm19']),
       ...[1, 2, 3, 4, 5].flatMap((d) => [[d, 7, 9, 31, 0, 34], [d, 16, 19, 31, 0, 34]])];
     expect(kindWords(undefined, peaks, { ...ctx, markTow: true })).toBe('Paid Mon to Fri 9 AM to 4 PM; Sat and Sun 7 AM to 7 PM; No parking Mon to Fri 7 to 9 AM, tow-away; No parking Mon to Fri 4 to 7 PM, tow-away');
+    // ...and free with a time limit in others (Perth's, "paid, then time limited"), the time limit by the city's name for it
+    const weekends = [...[1, 2, 3, 4, 5].map((d) => [d, 8, 18, 31, 0, 128, 0, 'p10']), ...[6, 0].map((d) => [d, 9, 21, 31, 0, 512, 0, 'p11'])];
+    expect(kindWords(undefined, weekends, { ...ctx, limitName: 'Time limit' })).toBe('Paid Mon to Fri 8 AM to 6 PM; Time limit Sat and Sun 9 AM to 9 PM');
   });
 });
