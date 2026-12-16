@@ -835,6 +835,31 @@ Sources:
 - Road Centerlines of NJ, NG9-1-1 (NJ Office of GIS; block lines, names, address ranges) (license: NJOGIS conditions of use (njgin, "as is"); acknowledgement of NJOGIS requested): https://services2.arcgis.com/XVOqAjTOJ5P6ngMu/ArcGIS/rest/services/Tran_road/FeatureServer/0
 - Ward boundaries (City of Paterson) (license: Public layer, no license stated): https://services7.arcgis.com/24MTNeTGsw9FVZm6/arcgis/rest/services/Paterson_Ward_Lookup_Map/FeatureServer/0
 
+## Perth, Australia
+
+Map: https://curb.guide/perth. Rules page: https://curb.guide/perth/about. JSON: https://curb.guide/data/perth/city.json
+
+Parking rules. CURB's Perth covers the City of Perth's own streets, mostly the CBD, bay by bay: clearways in the peaks, usually 7:30 to 9am and 4:15 to 6pm on weekdays, where Main Roads WA tows; meters, mostly 8am to 6pm Monday to Saturday at $7.00 an hour in the CBD, with their time limits; free time limits; and resident permit zones.
+
+Resident permit zones: no standing at any time for a car without the area's permit, a $120 fine. Clearways: no stopping in their hours; Main Roads WA tows (call 138 138) and the City fines $200.
+
+Fine: Stopping in a clearway in its hours: $200, and Main Roads WA tows the car (call 138 138; its compound is at 57 John Street, Northbridge). No standing: $200. Staying past the time limit or not paying: $60. A bay for permit holders without a permit: $120. The City of Perth Parking Local Law, 2023 amounts. Tow: yes.
+
+the City of Perth holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Australia Day (Mon, Jan 26, 2026); Labour Day (Mon, Mar 2, 2026); Good Friday (Fri, Apr 3, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Anzac Day (Sat, Apr 25, 2026); Anzac Day (additional day) (Mon, Apr 27, 2026); Western Australia Day (Mon, Jun 1, 2026); King's Birthday (Mon, Sep 28, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); Boxing Day (additional day) (Mon, Dec 28, 2026); New Year's Day (Fri, Jan 1, 2027); Australia Day (Tue, Jan 26, 2027); Labour Day (Mon, Mar 1, 2027); Good Friday (Fri, Mar 26, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Anzac Day (Sun, Apr 25, 2027); Anzac Day (additional day) (Mon, Apr 26, 2027); Western Australia Day (Mon, Jun 7, 2027); King's Birthday (Mon, Sep 27, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027); Christmas Day (additional day) (Mon, Dec 27, 2027); Boxing Day (additional day) (Tue, Dec 28, 2027).
+
+The City's own page: https://www.cityofperthparking.com.au/parking-fees
+
+Sources:
+- Parking Bays Restrictions (City of Perth), republished 2026-12-15 (license: CC BY 4.0, City of Perth): https://catalogue.data.wa.gov.au/dataset/perth-parking-bays-restrictions
+- OpenStreetMap streets and localities (the blocks the bays are placed on, the fee areas) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Parking fees: kerbside rates by area, from 30 March 2026 (City of Perth Parking) (license: City of Perth page): https://www.cityofperthparking.com.au/parking-fees
+- City of Perth Parking 2025/2026 Fee Schedule, updated 1 October 2026 (license: City of Perth): https://cityofperthparking.com.au/cdn/ff/QqVHiODNk_er40RyDCsojix4lVsIYK-Hki9_cUi30nA/1790820553/public/2026-10/City%20of%20Perth%20Parking%20Fee%20Schedule%202025-26_30%20March%202026_OCM%2024.02.2026_update%2001.10.2026.pdf
+- City of Perth Parking Local Law 2017 (Government Gazette, 28 February 2017) (license: Law): https://www.legislation.wa.gov.au/legislation/prod/gazettestore.nsf/FileURL/gg2017_048.pdf/$FILE/Gg2017_048.pdf
+- City of Perth Parking Amendment Local Law 2023: the modified penalties (Government Gazette, 15 December 2023) (license: Law): https://www.legislation.wa.gov.au/legislation/prod/gazettestore.nsf/FileURL/gg2023_167.pdf/$FILE/Gg2023_167.pdf
+- Road Traffic Code 2000, r 303: signs on public holidays (as at 23 June 2021) (license: Law): https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_43926.pdf/$FILE/Road%20Traffic%20Code%202000%20-%20%5B05-u0-00%5D.pdf
+- Towing in Perth: clearways, bus lanes and no stopping zones (Main Roads WA) (license: Main Roads WA page): https://www.mainroads.wa.gov.au/about-main-roads/what-we-manage/towing/
+- Public holidays in Western Australia, 2026 and 2027 (WA Government) (license: WA Government page): https://www.wa.gov.au/service/employment/workplace-arrangements/public-holidays-western-australia
+
 ## Philadelphia, Pennsylvania
 
 Map: https://curb.guide/philadelphia. Rules page: https://curb.guide/philadelphia/about. JSON: https://curb.guide/data/philadelphia/city.json

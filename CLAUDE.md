@@ -524,7 +524,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   streets (ODbL, segments.json marked). Each side carries its sources (segments.json d[3], lib/city.js row.src) and says where its rules
   come from and how old they are (city.json srcAfterpass: city-page.mjs); a sweeping side has its own fine and line (kindFines.sweep,
   sweepAfterpass). CURB's first city with southern hemisphere daylight saving. See docs/multi-city/sydney.md.
-  Perth (built 2026-12-15) covers the City of Perth's own streets, mostly the CBD, and says so (city.json words.title, covers and
+  Perth (public since 2026-12-16 UTC, owner: data + licence + gates + Street View = publish) covers the City of Perth's own streets, mostly the CBD, and says so (city.json words.title, covers and
   cardNote): the City's Parking Bays Restrictions (CC BY 4.0, one polygon per restriction per bay, joined back into bays, the sign's text
   read by perth.mjs windowsOf) on OpenStreetMap streets (ODbL, segments.json marked): metered sides at the fee schedule's rate by OSM
   locality ($7.00 in the CBD), metered kerbs that are clearways in the peaks (Brisbane's "paid, then clearway" view; Main Roads WA tows,

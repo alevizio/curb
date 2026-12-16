@@ -6,8 +6,8 @@
 // Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö and Geneva public since 2026-12-15):
 // zoomed out over it, Barcelona's pin sits on Europe's outlines (never fetched while no map is there: the page with all seventeen taken
 // out), a first visit there opens it and one elsewhere in Europe is shown Europe's maps. And Oceania (Brisbane, public since
-// 2026-12-15, and Sydney): its outlines and Brisbane's pin, a first visit in Brisbane opening /brisbane, one in Sydney /sydney, and one
-// in Melbourne shown Oceania's maps.
+// 2026-12-15, Sydney, and Perth since 2026-12-16): its outlines and Brisbane's pin, a first visit in Brisbane opening /brisbane, one in
+// Sydney /sydney, one in Perth /perth, and one in Melbourne shown Oceania's maps.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
@@ -31,7 +31,7 @@ const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30
   geneva: { latitude: 46.2044, longitude: 6.1432, accuracy: 30 },
   lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 },
   brisbane: { latitude: -27.4698, longitude: 153.0251, accuracy: 30 }, sydney: { latitude: -33.8688, longitude: 151.2093, accuracy: 30 },
-  melbourne: { latitude: -37.8136, longitude: 144.9631, accuracy: 30 } };
+  melbourne: { latitude: -37.8136, longitude: 144.9631, accuracy: 30 }, perth: { latitude: -31.9523, longitude: 115.8613, accuracy: 30 } };
 
 const fails = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) fails.push(what); };
@@ -189,10 +189,10 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe and Oceania with no map there (their nineteen maps taken out of CITY_MAPS): zoomed out over Europe, the Americas'
+  // Europe and Oceania with no map there (their twenty maps taken out of CITY_MAPS): zoomed out over Europe, the Americas'
   // outlines alone (Europe's and Oceania's never fetched)
-  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo|geneva|brisbane|sydney)"[^\n]*\n/gm, '');
-  check(home.split('\n').length - noEU.split('\n').length === 19, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Brisbane and Sydney in CITY_MAPS');
+  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo|geneva|brisbane|sydney|perth)"[^\n]*\n/gm, '');
+  check(home.split('\n').length - noEU.split('\n').length === 20, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Brisbane, Sydney and Perth in CITY_MAPS');
   v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
@@ -245,6 +245,9 @@ try {
   await v.ctx.close();
   v = await visit({ at: 'sydney' });
   check(v.out.path === '/sydney', `a first visit in Sydney opens /sydney (landed on ${v.out.path})`);
+  await v.ctx.close();
+  v = await visit({ at: 'perth' });
+  check(v.out.path === '/perth', `a first visit in Perth opens /perth (landed on ${v.out.path})`);
   await v.ctx.close();
   v = await visit({ at: 'melbourne' });
   const [slat, slng] = v.out.center || [];

@@ -223,8 +223,8 @@ describe('/cities', () => {
     expect(page).toContain('<a href="#europe">Europe</a></nav>');
     expect(page).toContain("var box=document.getElementById('eumap'); if(!box)return;");   // its pins merge and label like North America's
   });
-  it('shows Oceania once a city there is public (Brisbane, then Sydney, 2026-12-15): its section, picture, pins and country', () => {
-    expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'oceania')).toEqual(['brisbane', 'sydney']);
+  it('shows Oceania once a city there is public (Brisbane, then Sydney, 2026-12-15, then Perth, 2026-12-16): its section, picture, pins and country', () => {
+    expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'oceania')).toEqual(['brisbane', 'sydney', 'perth']);
     expect(hub).toContain('<section class="wrap sec" id="oceania">');
     expect(hub).toMatch(/<img src="\/basemap\/oceania\.svg\?v=[0-9a-f]{8}"/);
     expect(hub).toContain('<a href="#europe">Europe</a><a href="#oceania">Oceania</a></nav>');
@@ -236,6 +236,11 @@ describe('/cities', () => {
     const card = hub.slice(hub.indexOf('<article class="ccard" id="sydney">'), hub.indexOf('</article>', hub.indexOf('<article class="ccard" id="sydney">')));
     expect(card).toContain("<span>Waverley: Bondi, Bronte</span><span>Chatswood CBD</span><span>New Year's Eve clearways</span>");
     expect(card).toContain('Main road clearways left out until Transport for NSW refreshes its 2018 file');
+    // Perth's pin, and its card: the City of Perth's own streets, mostly the CBD
+    expect(hub).toMatch(/<a class="pin" href="\/perth" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Perth"/);
+    const wa = hub.slice(hub.indexOf('<article class="ccard" id="perth">'), hub.indexOf('</article>', hub.indexOf('<article class="ccard" id="perth">')));
+    expect(wa).toContain('<span>Perth CBD</span><span>Northbridge</span><span>East and West Perth</span>');
+    expect(wa).toContain("The City of Perth's own streets, mostly the CBD");
   });
   it('puts an Australian city on Oceania\'s picture and its card under its country (Brisbane, the first outside Europe and the Americas, 2026-12-15)', () => {
     const au = { id: 'brisbane', name: 'Brisbane', region: 'Australia', c: { center: [-27.4698, 153.0251], sources: [{ name: 'Parking — Clearways', url: 'https://data.brisbane.qld.gov.au/', license: 'CC BY 4.0' }] },

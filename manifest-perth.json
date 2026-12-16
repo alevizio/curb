@@ -1,7 +1,7 @@
 {
-  "name": "CURB Perth (preview)",
+  "name": "CURB Perth",
   "short_name": "CURB Perth",
-  "description": "Perth parking rules, block by block. A preview on the City of Perth's open data.",
+  "description": "Perth parking rules, block by block, from the City of Perth's open data.",
   "start_url": "/perth",
   "scope": "/",
   "display": "standalone",

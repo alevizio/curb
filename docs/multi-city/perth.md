@@ -2,7 +2,8 @@
 
 Built 15 December 2026 (`scripts/cities/perth.mjs` → `data/perth/`), following [city-build.md](city-build.md), Brisbane's Australian
 English and its "paid, then clearway" view ([brisbane.md](brisbane.md)) and Sydney's time limit kind ([sydney.md](sydney.md)). CURB's
-third city in Australia and its first in Western Australia (Australia/Perth: UTC+8 all year, no daylight saving). It covers the City of
+third city in Australia and its first in Western Australia (Australia/Perth: UTC+8 all year, no daylight saving). **Public since 16
+December 2026 (UTC)** (`scripts/cities/public.mjs`; owner: data + licence + gates + Street View = publish). It covers the City of
 Perth's own streets, mostly the CBD, and says so. Every number below is in `data/perth/report.json`. No people's names.
 
 ## Short version
@@ -125,6 +126,16 @@ For the owner:
 
 For the City (not written to): the FEE flag of "MOTOR VEHICLE 1 HOUR MON-FRI 9AM-4.15PM, SAT 8AM-6PM, SUN 12PM-6PM NO FEE" (St Georges
 Terrace, 32 polygons) says no fee where its signs say fee payable; Sunday's fee on the 710 polygons whose text names Sunday without one.
+
+## Launch (16 December 2026, UTC)
+
+`perth` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s order
+(configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node scripts/cities/og-city.mjs
+perth` (the share card: a CLEARWAY / MON - FRI / 7:30 AM - 9 AM sign, "from City of Perth open data") and `npm run build:llms`, with: its
+pin and card on Oceania's map on /cities (the card's tags Perth CBD, Northbridge, East and West Perth, and its note, the City of Perth's own
+streets, mostly the CBD), /perth/about and 6 street pages, a first visit in Perth opening it (one in Melbourne shown Oceania's maps),
+Request a city knowing Perth by Australia or Western Australia and never answering for Perth, Scotland or Perth, Ontario
+(api/_live-cities.js), app events from Perth counting, and the README's and /about's 66 cities.
 
 ## Build
 

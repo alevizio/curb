@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Perth (the City of Perth, Western Australia) for CURB (research in docs/multi-city/perth.md), in Australian English (lib/i18n-gb.js,
+// Perth (the City of Perth, Western Australia) for CURB, public since 2026-12-16 (research in docs/multi-city/perth.md), in Australian English (lib/i18n-gb.js,
 // 'en-AU', as Brisbane and Sydney). Builds data/perth/ from:
 //
 //   1. The City of Perth's Parking Bays Restrictions (data.wa.gov.au / the City's GeoHub, CC BY 4.0, credit "City of Perth"): every

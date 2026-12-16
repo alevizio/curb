@@ -72,7 +72,9 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   // its state, Queensland, by name and code, and South East Queensland (never "CA": Brisbane, California is a request like any other)
   brisbane: ['queensland', 'qld', 'south east queensland', 'seq', 'brisbane'],
   // its state, New South Wales, by name and code, and Greater Sydney (never "NS": Sydney, Nova Scotia is a request like any other)
-  sydney: ['new south wales', 'nsw', 'greater sydney', 'sydney'] };
+  sydney: ['new south wales', 'nsw', 'greater sydney', 'sydney'],
+  // its state, Western Australia, by name and code, and Greater Perth (never Perth, Scotland or Perth, Ontario: requests like any other)
+  perth: ['western australia', 'wa', 'greater perth', 'perth'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);

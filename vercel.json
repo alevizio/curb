@@ -1119,6 +1119,18 @@
       "destination": "/perth.html"
     },
     {
+      "source": "/perth/about",
+      "destination": "/perth/about.html"
+    },
+    {
+      "source": "/perth/n",
+      "destination": "/perth/n/index.html"
+    },
+    {
+      "source": "/perth/n/:slug",
+      "destination": "/perth/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

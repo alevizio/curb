@@ -108,6 +108,12 @@ export const PUBLIC = [
   // the New Year's Eve and Australia Day special event clearways typed from Transport for NSW's pages, on OpenStreetMap streets (ODbL,
   // segments.json marked); its title, about page and /cities card name what it covers
   'sydney',
+  // owner, 2026-12-16 (UTC): data + licence + gates + Street View = publish (10 sides read: of the 9 drawn, 8 agree, 1 differs on
+  // Sunday's fee alone, the map asking a fee the sign doesn't): Perth, Australia's third and Western Australia's first, in Australian
+  // English; the City of Perth's Parking Bays Restrictions (CC BY 4.0, credited) on OpenStreetMap streets (ODbL, segments.json
+  // marked), the fee schedule's rates by area, holidays by Road Traffic Code r 303; its title, about page and /cities card say it
+  // covers the City of Perth's own streets, mostly the CBD
+  'perth',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

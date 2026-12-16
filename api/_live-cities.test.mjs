@@ -269,6 +269,16 @@ describe('liveCity', () => {
     for (const [city, region] of [['Sydney', 'NS'], ['Sydney', 'Nova Scotia'], ['Sydney, NS', ''], ['Sydney', 'Canada']]) expect(id(city, region), `${city} | ${region}`).toBeNull();
     expect(id('Newcastle', 'New South Wales')).toBeNull();
   });
+  it('Perth is found by Australia or Western Australia, and never for Perth, Scotland or Perth, Ontario', () => {
+    for (const [city, region] of [['Perth', ''], ['Perth', 'Australia'], ['Perth, Australia', ''], ['Perth WA', ''], ['Perth', 'Western Australia'],
+      ['Perth', 'WA'], ['Perth', 'AU']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('perth') ? 'perth' : null);
+    }
+    for (const [city, region] of [['Perth', 'Scotland'], ['Perth', 'UK'], ['Perth, Scotland', ''], ['Perth', 'Ontario'], ['Perth, ON', ''], ['Perth', 'Canada']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Fremantle', 'Western Australia')).toBeNull();
+  });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');
     expect(id('Los angeles, Califirnia')).toBe('los-angeles');
