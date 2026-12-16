@@ -23,7 +23,8 @@ const AT = { sf: [37.7596, -122.4148], chicago: [41.8818, -87.6278], hoboken: [4
   barcelona: [41.3851, 2.1734], camden: [51.5390, -0.1426], stockholm: [59.3293, 18.0686], amsterdam: [52.3728, 4.8936], denHaag: [52.0799, 4.3113],
   gent: [51.0543, 3.7174], valencia: [39.4699, -0.3763], madrid: [40.4168, -3.7038], strasbourg: [48.5833, 7.7458], rennes: [48.1113, -1.68],
   paris: [48.8606, 2.3376], brussels: [50.8467, 4.3525], florence: [43.7731, 11.256], lisbon: [38.7369, -9.1427], copenhagen: [55.6786, 12.5737], malmo: [55.605, 13.0038], geneva: [46.2044, 6.1432], lyon: [45.764, 4.8357], buenosAires: [-34.6037, -58.3816], tokyo: [35.6762, 139.6503],
-  brisbane: [-27.4698, 153.0251], sydney: [-33.8688, 151.2093], melbourne: [-37.8136, 144.9631], perth: [-31.9523, 115.8613] };
+  brisbane: [-27.4698, 153.0251], sydney: [-33.8688, 151.2093], melbourne: [-37.8136, 144.9631], perth: [-31.9523, 115.8613],
+  goldCoast: [-28.0026, 153.4310] };
 
 function maps(src = MAPS) {
   const g = {}; vm.createContext(g);
@@ -113,8 +114,8 @@ describe('the continents (index.html CONTINENTS: Natural Earth\'s outlines under
     // (never closer than 6)
     expect(allView('lyon').ids).toEqual(['brussels', 'amsterdam', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'florence', 'copenhagen', 'barcelona', 'gent', 'geneva', 'strasbourg', 'camden', 'malmo', 'rennes', 'valencia']);
     const us = allView('miami');
-    for (const id of ['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva', 'brisbane', 'sydney', 'perth']) expect(us.ids).not.toContain(id);
-    expect(us.ids.length).toBe(us.all - 20);
+    for (const id of ['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva', 'brisbane', 'sydney', 'perth', 'gold-coast']) expect(us.ids).not.toContain(id);
+    expect(us.ids.length).toBe(us.all - 21);
     const jp = allView('tokyo');
     expect(jp.ids.length).toBe(jp.all);
     for (const v of [us, jp]) expect(v.opts).toEqual({ animate: false, maxZoom: 6 });
@@ -237,25 +238,29 @@ describe('never asked, never sent anywhere', () => {
 });
 
 // Brisbane (public 2026-12-15), the first map outside Europe and the Americas, on Oceania's outlines
-describe('Oceania (Brisbane and Sydney, public since 2026-12-15, and Perth, since 2026-12-16)', () => {
-  it('Australia is on Oceania\'s outlines (index.html CONTINENTS), and Brisbane, Sydney and Perth are its maps', () => {
+describe('Oceania (Brisbane and Sydney, public since 2026-12-15, and Perth and the Gold Coast, since 2026-12-16)', () => {
+  it('Australia is on Oceania\'s outlines (index.html CONTINENTS), and Brisbane, Sydney, Perth and the Gold Coast are its maps', () => {
     const { continentAt, CITY_MAPS, mapAt } = maps();
     expect(continentAt(...AT.brisbane)?.id).toBe('oceania');
     expect(continentAt(...AT.melbourne)?.id).toBe('oceania');
-    expect(CITY_MAPS.filter((m) => continentAt(...m.center)?.id === 'oceania').map((m) => m.id)).toEqual(['brisbane', 'sydney', 'perth']);
+    expect(CITY_MAPS.filter((m) => continentAt(...m.center)?.id === 'oceania').map((m) => m.id)).toEqual(['brisbane', 'sydney', 'perth', 'gold-coast']);
     expect(mapAt(...AT.brisbane)?.id).toBe('brisbane');
     expect(mapAt(...AT.sydney)?.id).toBe('sydney');
     expect(mapAt(...AT.perth)?.id).toBe('perth');
+    expect(mapAt(...AT.goldCoast)?.id).toBe('gold-coast');
   });
-  it('a first visit in Brisbane, Sydney or Perth opens it; one elsewhere in Australia stays and is shown Oceania\'s maps', () => {
+  it('a first visit in Brisbane, Sydney, Perth or the Gold Coast opens it; one elsewhere in Australia stays and is shown Oceania\'s maps', () => {
     expect(visit({ at: 'brisbane' }).did.replaced).toBe('/brisbane');
     expect(visit({ at: 'sydney' }).did.replaced).toBe('/sydney');
     expect(visit({ at: 'perth' }).did.replaced).toBe('/perth');
+    // (the Gold Coast, an hour south of Brisbane: each opens its own)
+    expect(visit({ at: 'goldCoast' }).did.replaced).toBe('/gold-coast');
     const melbourne = visit({ at: 'melbourne' });
     expect(melbourne.did.replaced).toBe(null);
     expect(melbourne.did.allCities).toBe(true);
-    expect(allView('melbourne').ids).toEqual(['brisbane', 'sydney', 'perth']);
+    expect(allView('melbourne').ids).toEqual(['brisbane', 'sydney', 'perth', 'gold-coast']);
     expect(allView('lyon').ids).not.toContain('sydney');
     expect(allView('lyon').ids).not.toContain('perth');
+    expect(allView('lyon').ids).not.toContain('gold-coast');
   });
 });

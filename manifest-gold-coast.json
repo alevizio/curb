@@ -1,7 +1,7 @@
 {
-  "name": "CURB Gold Coast (preview)",
+  "name": "CURB Gold Coast",
   "short_name": "CURB Gold Co",
-  "description": "Gold Coast parking rules, block by block. A preview on the City of Gold Coast's open data.",
+  "description": "Gold Coast parking rules, block by block, from the City of Gold Coast's open data.",
   "start_url": "/gold-coast",
   "scope": "/",
   "display": "standalone",

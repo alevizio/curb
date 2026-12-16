@@ -1135,6 +1135,18 @@
       "destination": "/gold-coast.html"
     },
     {
+      "source": "/gold-coast/about",
+      "destination": "/gold-coast/about.html"
+    },
+    {
+      "source": "/gold-coast/n",
+      "destination": "/gold-coast/n/index.html"
+    },
+    {
+      "source": "/gold-coast/n/:slug",
+      "destination": "/gold-coast/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

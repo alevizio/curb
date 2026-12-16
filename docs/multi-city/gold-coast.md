@@ -2,7 +2,8 @@
 
 Built 16 December 2026 (UTC) (`scripts/cities/gold-coast.mjs` → `data/gold-coast/`), following [city-build.md](city-build.md), Perth's way
 of placing a City's bays on their kerb ([perth.md](perth.md)) and Brisbane's Queensland ([brisbane.md](brisbane.md)): its holidays, s
-318(3) and Australian English. CURB's fourth city in Australia, its second in Queensland (Australia/Brisbane: UTC+10 all year). It covers
+318(3) and Australian English. CURB's fourth city in Australia, its second in Queensland (Australia/Brisbane: UTC+10 all year). **Public since 16 December 2026 (UTC)**
+(`scripts/cities/public.mjs`; owner: data + licence + gates + Street View = publish). It covers
 the City of Gold Coast's parking bays, and says so. Every number below is in `data/gold-coast/report.json`. No people's names.
 
 ## Short version
@@ -127,6 +128,17 @@ For the owner:
 For the City (not written to): which licence applies (CC BY 4.0 on the admin view, CC BY 3.0 on the hub); whether "P PARALLEL PARKING -
 CENTRAL TRAFFIC AREA - 9AM-5PM MON-FRI" (Hedges Avenue) is a 3 hour bay or no limit; the Mermaid Beach to Burleigh Heads Traffic Area still
 in the layer after its postponement; a clearway and no stopping layer.
+
+## Launch (16 December 2026, UTC)
+
+`gold-coast` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s
+order (configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node
+scripts/cities/og-city.mjs gold-coast` (the share card: a cerulean 3P / MON - FRI / 9 AM - 5 PM sign, "Free for 3 hours", "from City of
+Gold Coast open data") and `npm run build:llms`, with: its pin and card on Oceania's map on /cities (the card's tags Surfers Paradise,
+Southport, Broadbeach, Burleigh Heads and Coolangatta, and its note, the City's parking bays), /gold-coast/about and 22 street pages, the
+sitemaps, a first visit on the Gold Coast opening it and one in Brisbane still opening Brisbane (their boxes don't meet), Request a city
+knowing the Gold Coast by Australia or Queensland and never answering for Chicago's or Long Island's Gold Coast (api/_live-cities.js),
+app events from it counting, and the README's and /about's 67 cities.
 
 ## Build
 

@@ -1,6 +1,6 @@
 # CURB, curb.guide
 
-> Free, open source (MIT) street sweeping and parking maps for 66 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium and France. Every curb side is
+> Free, open source (MIT) street sweeping and parking maps for 67 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium and France. Every curb side is
 > colored by its next street sweep (or the city's other towable or ticketed rule, like alternate side or winter night
 > parking), with free alerts the evening before and 30 minutes before. No account, no ads. Each map is built from the
 > schedule its city publishes. The posted street sign always has the final word.
@@ -36,6 +36,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Geneva, Switzerland](https://curb.guide/geneva): parking rules, CHF 40 ticket, tow on some streets. Rules in plain words: https://curb.guide/geneva/about. Rules as JSON: https://curb.guide/data/geneva/city.json
 - [Gent, Belgium](https://curb.guide/gent): parking rules, €108 ticket, tow on some streets. Rules in plain words: https://curb.guide/gent/about. Rules as JSON: https://curb.guide/data/gent/city.json
 - [Glendale, California](https://curb.guide/glendale): street sweeping. Rules in plain words: https://curb.guide/glendale/about. Rules as JSON: https://curb.guide/data/glendale/city.json
+- [Gold Coast, Australia](https://curb.guide/gold-coast): parking rules, $115 ticket. Rules in plain words: https://curb.guide/gold-coast/about. Rules as JSON: https://curb.guide/data/gold-coast/city.json
 - [Grand Rapids, Michigan](https://curb.guide/grand-rapids): odd/even parking, $20 ticket, tow on some streets. Rules in plain words: https://curb.guide/grand-rapids/about. Rules as JSON: https://curb.guide/data/grand-rapids/city.json
 - [Hoboken, New Jersey](https://curb.guide/hoboken): alternate side parking, $50 ticket, tow on some streets. Rules in plain words: https://curb.guide/hoboken/about. Rules as JSON: https://curb.guide/data/hoboken/city.json
 - [Lisbon, Portugal](https://curb.guide/lisbon): parking rules, €60 ticket, tow on some streets. Rules in plain words: https://curb.guide/lisbon/about. Rules as JSON: https://curb.guide/data/lisbon/city.json

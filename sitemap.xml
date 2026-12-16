@@ -1051,6 +1051,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://curb.guide/gold-coast</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://curb.guide/gold-coast/about</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://curb.guide/boston</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>

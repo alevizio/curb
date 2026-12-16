@@ -259,7 +259,8 @@ describe('liveCity', () => {
     }
     for (const [city, region] of [['Brisbane', 'CA'], ['Brisbane', 'California'], ['Brisbane, CA', '']]) expect(id(city, region), `${city} | ${region}`).toBeNull();
     expect(id('Melbourne', 'Australia')).toBeNull();
-    expect(id('Gold Coast', 'Queensland')).toBeNull();
+    // (another city in Queensland is a request like any other; the Gold Coast is its own map since 2026-12-16, below)
+    expect(id('Sunshine Coast', 'Queensland')).toBeNull();
   });
   it('Sydney is found by Australia or New South Wales, and never for Sydney, Nova Scotia', () => {
     for (const [city, region] of [['Sydney', ''], ['Sydney', 'Australia'], ['Sydney, Australia', ''], ['Sydney NSW', ''], ['Sydney', 'New South Wales'],
@@ -278,6 +279,17 @@ describe('liveCity', () => {
       expect(id(city, region), `${city} | ${region}`).toBeNull();
     }
     expect(id('Fremantle', 'Western Australia')).toBeNull();
+  });
+  it('the Gold Coast is found by Australia or Queensland, and never for Chicago\'s or Long Island\'s Gold Coast', () => {
+    for (const [city, region] of [['Gold Coast', ''], ['Gold Coast', 'Australia'], ['Gold Coast, Australia', ''], ['Gold Coast QLD', ''], ['Gold Coast', 'Queensland'],
+      ['Gold Coast', 'QLD'], ['Gold Coast', 'AU'], ['City of Gold Coast', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('gold-coast') ? 'gold-coast' : null);
+    }
+    for (const [city, region] of [['Gold Coast', 'Illinois'], ['Gold Coast', 'IL'], ['Gold Coast, Chicago', ''], ['Gold Coast', 'New York'], ['Gold Coast, NY', ''], ['Gold Coast', 'Ghana']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Brisbane', 'Queensland')).toBe('brisbane');
+    expect(id('Tweed Heads', 'New South Wales')).toBeNull();
   });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');

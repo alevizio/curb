@@ -483,6 +483,40 @@ Sources:
 - Streets (from LA County CAMS, edited by the City) (license: not stated): https://gismap.glendaleca.gov/arcgis/rest/services/Common/Streets/FeatureServer/0
 - Neighborhood Zones (license: not stated): https://gismap.glendaleca.gov/arcgis/rest/services/Common/NeighborhoodZones/FeatureServer/1
 
+## Gold Coast, Australia
+
+Map: https://curb.guide/gold-coast. Rules page: https://curb.guide/gold-coast/about. JSON: https://curb.guide/data/gold-coast/city.json
+
+Parking rules. CURB's Gold Coast covers the City of Gold Coast's parking bays, bay by bay: meters in Surfers Paradise, Southport, Broadbeach, Burleigh Heads and Bundall, mostly 9am to 5pm or 7pm, with their time limits; free time limits, signed or set by a Traffic Area (3 hours 9am to 5pm on weekdays in the Central Traffic Area); and loading zones. It has no clearways or no stopping zones: the City publishes none.
+
+Time limits: a $115 fine past the limit, and moving within the same timed area counts. Loading zones: only for loading, up to the time on the sign; a $138 fine for any other car.
+
+Fine: Staying past the time limit, in a metered bay or not, or not paying: $115 (0.67 penalty units). Stopping in a loading zone without loading, or past its time: $138 (0.8 units). The City's Subordinate Local Law No. 2.1 (Regulated Parking), at $172.70 a penalty unit from 1 July 2026. Tow: no.
+
+the City of Gold Coast holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Australia Day (Mon, Jan 26, 2026); Good Friday (Fri, Apr 3, 2026); The day after Good Friday (Sat, Apr 4, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Anzac Day (Sat, Apr 25, 2026); Labour Day (Mon, May 4, 2026); Gold Coast Show (Fri, Aug 28, 2026); King's Birthday (Mon, Oct 5, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); Boxing Day (additional day) (Mon, Dec 28, 2026); New Year's Day (Fri, Jan 1, 2027); Australia Day (Tue, Jan 26, 2027); Good Friday (Fri, Mar 26, 2027); The day after Good Friday (Sat, Mar 27, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Anzac Day (Mon, Apr 26, 2027); Labour Day (Mon, May 3, 2027); Gold Coast Show (Fri, Aug 27, 2027); King's Birthday (Mon, Oct 4, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027); Christmas Day (additional day) (Mon, Dec 27, 2027); Boxing Day (additional day) (Tue, Dec 28, 2027).
+
+The City's own page: https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Metered-parking
+
+Sources:
+- Parking Bays (City of Gold Coast), last edited 2026-12-06 (license: CC BY 4.0, City of Gold Coast): https://www.arcgis.com/home/item.html?id=545a3e2bd27341faaa262caa62b34c09
+- Traffic Areas (City of Gold Coast) (license: CC BY 3.0, City of Gold Coast): https://data-goldcoast.opendata.arcgis.com/
+- Parking Areas (City of Gold Coast): the off-street car parks left out (license: CC BY 4.0, City of Gold Coast): https://data-goldcoast.opendata.arcgis.com/datasets/ec4cb6b6ea2a4b4d99905b029d38cade_0
+- OpenStreetMap streets and car parks (the blocks the bays are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Metered parking: where, when, and public holidays (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Metered-parking
+- Southport parking: fees and the Southport Traffic Area (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Southport-parking
+- Surfers Paradise parking: fees and the Central Traffic Area (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Surfers-Paradise-parking
+- Broadbeach parking: fees by street (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Broadbeach-parking
+- Bundall and Chevron Island parking: fees and the Traffic Area (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Bundall-Chevron-Island-parking
+- Traffic areas, and the postponed Mermaid Beach to Burleigh Heads Traffic Area (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas
+- Main Beach event day parking (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Main-Beach-event-day-parking
+- The 2027 Supercars calendar: the Gold Coast 500, 22 to 24 October 2027 (Supercars) (license: Supercars page): https://www.supercars.com/calendar
+- Safe & legal parking: public holidays and loading zones (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Safe-legal-parking
+- Subordinate Local Law No. 2.1 (Regulated Parking) 2006, consolidated: schedule 3, the fines in penalty units (license: Law): https://www.goldcoast.qld.gov.au/files/sharedassets/public/v/3/pdfs/local-laws/ll-2-sub-reg-pkg-consolidated_.pdf
+- Penalty units: $172.70 from 1 July 2026, rounded down (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Report-pay-apply/Appeal-an-infringement-notice/Penalty-units
+- Queensland's Road Rules (Transport Operations, Road Use Management, Regulation 2009), s 318: signs on public holidays (license: Law): https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2009-0194
+- Public holidays in Queensland, 2026 and 2027 (Queensland Government) (license: Queensland Government page): https://www.qld.gov.au/recreation/travel/holidays/public
+- Show holiday dates: the Gold Coast Show (Queensland Government) (license: Queensland Government page): https://www.qld.gov.au/recreation/travel/holidays/show
+
 ## Grand Rapids, Michigan
 
 Map: https://curb.guide/grand-rapids. Rules page: https://curb.guide/grand-rapids/about. JSON: https://curb.guide/data/grand-rapids/city.json

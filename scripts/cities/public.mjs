@@ -114,6 +114,12 @@ export const PUBLIC = [
   // marked), the fee schedule's rates by area, holidays by Road Traffic Code r 303; its title, about page and /cities card say it
   // covers the City of Perth's own streets, mostly the CBD
   'perth',
+  // owner, 2026-12-16 (UTC): data + licence + gates + Street View = publish (10 sides read: 9 agree; the tenth, Hedges Avenue's "P NO
+  // LIMIT" signs typed as 3 hour bays, the map the stricter, now left out): the Gold Coast, Australia's fourth and Queensland's second,
+  // in Australian English; the City of Gold Coast's Parking Bays (CC BY 4.0, credited) on OpenStreetMap streets (ODbL, segments.json
+  // marked), its meters at the City's published fees by area, its Traffic Areas' limits, loading zones; no clearways or no stopping
+  // (the City publishes none, and its about page says so); its title, about page and /cities card say it covers the City's parking bays
+  'gold-coast',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

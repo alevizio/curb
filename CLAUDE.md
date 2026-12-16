@@ -549,7 +549,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   city.json kindFines.loading and loadingAfterpass, "Loading zone, any time" for one at all times (its own kind, grey); the street
   pages "Loading zone Mon to Sat 8am to 6pm" (city-hoods.mjs); its pushes "loading zone 8am to 6pm", never towed (lib/notify-core.js
   BAN_COPY_GB, api/_spot.js keeps 1024): any Australian city's loading zones read the same. See docs/multi-city/perth.md.
-  The Gold Coast (built 2026-12-16 UTC; owner: data + licence + gates + Street View = publish) covers the City of Gold Coast's parking bays
+  The Gold Coast (public since 2026-12-16 UTC, owner: data + licence + gates + Street View = publish) covers the City of Gold Coast's parking bays
   and says so (city.json words.title, covers, cardNote): its Parking Bays (CC BY 4.0, one polygon per bay, the sign's text read by
   gold-coast.mjs windowsOf, the type's limit or fee where the text has none) on OpenStreetMap streets (ODbL, segments.json marked), off-street
   car parks dropped (the City's PARKING_OFFSTREET areas, OSM car parks, a car park's "street"): time limited sides (the time limit kind; the
