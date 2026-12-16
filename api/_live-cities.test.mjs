@@ -258,7 +258,8 @@ describe('liveCity', () => {
       expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('brisbane') ? 'brisbane' : null);
     }
     for (const [city, region] of [['Brisbane', 'CA'], ['Brisbane', 'California'], ['Brisbane, CA', '']]) expect(id(city, region), `${city} | ${region}`).toBeNull();
-    expect(id('Melbourne', 'Australia')).toBeNull();
+    // (another Australian city is a request like any other; Melbourne is its own map since 2026-12-16, below)
+    expect(id('Adelaide', 'Australia')).toBeNull();
     // (another city in Queensland is a request like any other; the Gold Coast is its own map since 2026-12-16, below)
     expect(id('Sunshine Coast', 'Queensland')).toBeNull();
   });
@@ -290,6 +291,17 @@ describe('liveCity', () => {
     }
     expect(id('Brisbane', 'Queensland')).toBe('brisbane');
     expect(id('Tweed Heads', 'New South Wales')).toBeNull();
+  });
+  it('Melbourne is found by Australia or Victoria, and never for Melbourne, Florida', () => {
+    for (const [city, region] of [['Melbourne', ''], ['Melbourne', 'Australia'], ['Melbourne, Australia', ''], ['Melbourne VIC', ''], ['Melbourne', 'Victoria'],
+      ['Melbourne', 'VIC'], ['Melbourne', 'AU'], ['City of Melbourne', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('melbourne') ? 'melbourne' : null);
+    }
+    for (const [city, region] of [['Melbourne', 'FL'], ['Melbourne', 'Florida'], ['Melbourne, FL', ''], ['Melbourne Beach', 'FL'], ['Melbourne', 'Arkansas'], ['Melbourne', 'Iowa']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Geelong', 'Victoria')).toBeNull();
+    expect(id('Victoria', 'BC')).toBeNull();
   });
   it('a state or province typed a letter or two off is still the live city\'s (issue #80, "Califirnia")', () => {
     expect(id('Los angeles', 'Califirnia')).toBe('los-angeles');

@@ -3,29 +3,32 @@
 Built 16 December 2026 (UTC) (`scripts/cities/melbourne.mjs` → `data/melbourne/`), following [city-build.md](city-build.md), Perth's way of
 placing a City's bays on their kerb ([perth.md](perth.md)), the Gold Coast's loading zones ([gold-coast.md](gold-coast.md)) and Sydney's
 southern daylight saving ([sydney.md](sydney.md)). CURB's fifth city in Australia, its first in Victoria (Australia/Melbourne: AEDT, UTC+11,
-from the first Sunday of October to the first Sunday of April; AEST, UTC+10, the rest of the year). **A preview, not public**: Street
-View read 18 sides and 4 disagreed (below), more than the owner's 1 in 6, so it waits on the owner's call. It covers the City of
-Melbourne's metered kerbs and loading zones where the City's bay sensors place them, and says so. Every number below is in
+from the first Sunday of October to the first Sunday of April; AEST, UTC+10, the rest of the year). **Public since 16 December 2026
+(UTC)** (`scripts/cities/public.mjs`; owner, "Launch without them": data + licence + gates + Street View = publish, with the zones coded
+MP3P left out until the City confirms the code, below). It covers the City of Melbourne's metered kerbs and loading zones where the City's
+bay sensors place them, and says so. Every number below is in
 `data/melbourne/report.json`. No people's names.
 
 ## Short version
 
-- **499 kerb sides on 452 blocks and pieces** (481 blocks cut where a zone begins or ends), from the City's sign plates:
-  - **Metered**, 355 sides (12.4 km): the shared paid card at the City's fee for the hour and area, "$7.30 an hour · 2 hours max", the
-    side's hours ("Mon to Fri, 7am to 7pm, 7pm to 10pm · Sat to Sun, 7am to 10pm"), "Central city"; 32 sides along the central city's
-    edge with no price ("the price on the meter").
-  - **Metered, then a loading zone**, 142 sides (3.4 km): a loading zone 7am to 4pm on weekdays and metered after it and at weekends
+- **465 kerb sides on 421 blocks and pieces** (487 blocks cut where a zone begins or ends), from the City's sign plates:
+  - **Metered**, 331 sides: the shared paid card at the City's fee for the hour and area, "$7.30 an hour · 2 hours max", the
+    side's hours ("Mon to Fri, 7am to 7pm, 7pm to 10pm · Sat to Sun, 7am to 10pm"), "Central city"; along the central city's edge no price
+    ("the price on the meter"): 24 sides, those below among them.
+  - **Metered, then a loading zone**, 132 sides: a loading zone 7am to 4pm on weekdays and metered after it and at weekends
     ("LOADING ZONE 30 MINUTE 7am-4pm MON-FRI" over "2P METER 4pm-10pm MON-FRI, 7am-10pm SAT & SUN"), the page's "paid, then no parking"
     view with its no parking hours a loading zone's: "Loading zone / Until 4pm", its $209 fine and line, alerts before it.
   - **Loading zones**, 2 sides.
-- **By area**: the CBD 291 sides, Carlton 131, East Melbourne 46, West Melbourne 26, Southbank 5. The municipality's other suburbs
+- **By area**: the CBD 283 sides, Carlton 113, East Melbourne 46, West Melbourne 18, Southbank 5. The municipality's other suburbs
   (Docklands, North Melbourne, Kensington, Parkville, South Yarra) have no side: their zones are plain time limits (left out, below), have
   no sensor, or their sensors have gone silent.
 - **No clearways, no stopping or no parking signs**: no open data has them (Victoria's clearway layer is gone with its host), and the
   plates never carry them. A zone whose weekday plates leave a hole, start after 7:30am or end before 6:30pm is left out, as a rule the
   data doesn't carry likely fills the hole (the City's own example is a "No stopping 4pm-7pm Mon-Fri" plate): 97 zones. The about
   page, the data notes and the FAQ say a blank kerb is not free.
-- **Left out, blank on the map**: zones typed with a plain time limit ("2P", "1P", "4P", QP: 139), which Street View found metered
+- **Left out, blank on the map**: zones typed MP3P (16 zones, 34 sides in the preview), until the City confirms the code: two of its
+  zones read in Street View, Leicester Street and Elizabeth Street north of Victoria Street, are signed "2P METER", where MP3P reads as a
+  3 hour meter (the owner's pick, "Launch without them"); zones typed with a plain time limit ("2P", "1P", "4P", QP: 138), which Street View found metered
   ("2P METER AREA 968", "1P METER") with free hours the plates leave out; codes the City doesn't define (PP, SP, DP2P, FP15: 37 zones);
   zones whose plates hold two kinds at once (bays of different rules in one zone: 14); plated zones with no sensor (164: no side);
   916 sensors silent for more than 120 days before the newest reading (Royal Parade's showed a kerb that is now a loading zone); a
@@ -37,8 +40,8 @@ Melbourne's metered kerbs and loading zones where the City's bay sensors place t
   "Mon-Sun" plate in the data is kept in force (flag 1), the stricter reading (none is built). Melbourne Cup Day (3 November 2026, 2
   November 2027) and the Friday before the 2026 AFL Grand Final (25 September) are in; 2027's Grand Final Friday is "Subject to AFL
   schedule" and stays out until it is set (signs kept in force that day).
-- **Street View: 18 sides read, 14 agree, 4 disagree** (3 in categories now left out, 1 in the built data: Leicester Street signed "2P
-  METER" where the plates say MP3P). Not public: more than 1 in 6.
+- **Street View: 18 sides read, 13 agree, 5 disagree**, all 5 in what is now left out (plain time limit codes that are metered, silent
+  sensors, and MP3P twice signed "2P METER"). The drawn sides read: **13 of 13 agree**.
 
 ## Sources
 
@@ -62,7 +65,7 @@ Contact for the data: the City's open data [contact form](https://data.melbourne
 
 - **A zone's week** (`weekOf`): each plate decoded (`codeOf`): MP<n>P a meter with an n hour limit, FP<n>P n hours free, LZ<n> a loading
   zone of n minutes; each day cut where its plates begin and end. Two kinds at once leave the zone out; two meters over the same hours
-  take the shorter limit (MP2P and MP3P bays in one zone read 2 hours). Then the holes: every weekday must have plates, from 7:30am or
+  take the shorter limit (MP2P and MP4P bays in one zone read 2 hours). A zone with an MP3P plate is left out (`UNCONFIRMED`). Then the holes: every weekday must have plates, from 7:30am or
   before to 6:30pm or after, with no gap, and no day may have a gap. A Saturday ending at 12:30pm or a free Sunday is a sign's usual week.
 - **A zone's use** (`useOf`): paid, paid then a loading zone, a loading zone (paid then time limited would be the shared view too; none is
   built). Its rules: each window on its day, flag 128 paid (its fee at rule[7]), 32 | 1024 a loading zone's (its 30 minutes).
@@ -92,7 +95,7 @@ then." (lib/notify-core-au.test.mjs), never towed.
 ## Street View
 
 Read on 16 December 2026 (UTC) in Claude in Chrome. The City's new signs carry the zone's number on an EasyPark plate, so each sign
-confirms which zone it is. 18 sides read.
+confirms which zone it is. 18 sides read: 13 agree, all of them drawn; the 5 that disagree are all left out now.
 
 | # | Side (zone) | The map | The street | Imagery | |
 |---|---|---|---|---|---|
@@ -108,12 +111,12 @@ confirms which zone it is. 18 sides read.
 | 10 | Russell Street, east side at Little Bourke Street (7634) | the same | "2P METER 7am-10pm MON-SUN ←", no stopping →, 7634 | Nov 2025 | Agrees |
 | 11 | Elizabeth Street, west side, A'Beckett to Franklin Street (7384) | the same | "2P METER 7am-10pm MON-SUN ↔", 7384 | Nov 2025 | Agrees |
 | 12 | Russell Street, east side, Carlton (7632) | the same | "2P METER 7am-10pm MON-SUN" beside "P MOTOR CYCLES ONLY", 7632 | Nov 2025 | Agrees |
-| 13 | Elizabeth Street, east side, north of Victoria Street (7393) | the same, outside the central city | "2P METER 7am-10pm MON-SUN ←" beside a disability bay, 7393 | Nov 2025 | Agrees |
+| 13 | Elizabeth Street, east side, north of Victoria Street (7393) | First build: **3 hours** metered, 7am to 10pm every day, outside the central city (plates MP3P) | "**2P** METER 7am-10pm MON-SUN ←" beside a disability bay, 7393 | Nov 2025 | Disagrees on the longest stay (the map the looser). Left out: MP3P |
 | 14 | Pelham Street, north side, Carlton (7089) | 2 hours metered, 7am to 7pm every day | "2P METER 7am-7pm MON-SUN ←", 7089 | Nov 2025 | Agrees |
 | 15 | Swanston Street, east side, Carlton (7119) | 2 hours metered, 7am to 10pm every day | "2P METER 7am-10pm MON-SUN ↔", 7119 | Nov 2025 | Agrees |
 | 16 | Cardigan Street, east side, Carlton (7028) | 2 hours metered, 7am to 7pm every day | "2P METER 7am-7pm MON-SUN ←", no stopping →, 7028 | Nov 2025 | Agrees |
 | 17 | Clarendon Street, west side, East Melbourne (7030) | the same | "2P METER 7am-7pm MON-SUN ↔", 7030 | Nov 2025 | Agrees |
-| 18 | Leicester Street, east side, Carlton (7056) | Loading zone Mon to Fri 7am to 4pm, then **3 hours** metered (plates MP3P) | "LOADING ZONE 30 MINUTE 7am-4pm MON-FRI" over "**2P** METER 4pm-10pm MON-FRI, 7am-10pm SAT & SUN", 7056 | Nov 2025 | Disagrees on the longest stay (the map the looser): in the built data |
+| 18 | Leicester Street, east side, Carlton (7056) | First build: loading zone Mon to Fri 7am to 4pm, then **3 hours** metered (plates MP3P) | "LOADING ZONE 30 MINUTE 7am-4pm MON-FRI" over "**2P** METER 4pm-10pm MON-FRI, 7am-10pm SAT & SUN", 7056 | Nov 2025 | Disagrees on the longest stay (the map the looser). Left out: MP3P |
 
 Not counted: Flinders Street's south side at Russell Street (imagery February 2023, before the City's new signs), A'Beckett Street (signs
 edge on), Queen Street, Bourke Street, Collins Street at Bank Place, Gisborne and Eades Streets, Spring Street, Little Lonsdale Street and
@@ -128,21 +131,32 @@ not saved); the page's sheets: `melbourne-metered-russell-street.png`, `melbourn
 - It can say: the City's metered kerbs where its sensors place them, their hour's fee and longest stay, the loading zones on metered kerbs
   and their hours, Victoria's public holidays with the City's day in lieu, Melbourne's clock across daylight saving.
 - It cannot say (yet): clearways, no stopping and no parking signs (no data), free time limits (their code doesn't say whether a meter
-  applies), permit, disability and special zones, zones with no live sensor, other councils (Yarra, Port Phillip, Stonnington), event
+  applies), MP3P zones (until the City confirms the code), permit, disability and special zones, zones with no live sensor, other councils (Yarra, Port Phillip, Stonnington), event
   days (no City data; the Grand Prix is in Port Phillip), temporary signs.
 
 ## Open questions
 
 For the owner:
-1. **Street View, 4 of 18**: 3 disagreements were in categories now left out (plain time limit codes that are metered, silent sensors);
-   the fourth is in the built data (Leicester Street, MP3P signed 2P; 34 sides carry MP3P). On the built categories 1 of 15 disagrees.
-   Launch as is, cap MP3P sides at 2 hours (the stricter reading), leave MP3P sides out, or hold?
+1. **MP3P** (answered 16 December 2026, "Launch without them"): left out until the City confirms the code; bring its 16 zones back if
+   it says MP3P is a 3 hour meter and the signs are due a change, or as 2 hours if the signs are right.
 2. **Plain time limits** (139 zones, most of Docklands, North Melbourne and Kensington): metered in two of two signs read, with free
    hours the plates leave out. Ask the City for a code that says so, or leave them out (as now)?
 3. **Zones with no sensor** (164 plated zones): the street segment links give their street, not their side.
 
-For the City (not written to): what PP, SP, DP2P and FP15 mean; whether a plain "2P" is metered; MP3P at Leicester Street; the kerbside
+For the City (not written to): what PP, SP, DP2P and FP15 mean; whether a plain "2P" is metered; MP3P at Leicester Street and Elizabeth
+Street (7056 and 7393, signed "2P METER"); the kerbside
 restriction table behind the plates, with its clearway, no stopping and public holiday fields; the silent sensors.
+
+## Launch (16 December 2026, UTC)
+
+`melbourne` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s
+order (configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node
+scripts/cities/og-city.mjs melbourne` (the share card: a 2P / METER / 7 AM - 10 PM sign, "$7.30 an hour to 7pm", "from City of
+Melbourne open data") and `npm run build:llms`, with: its pin and card on Oceania's map on /cities (the card's tags Melbourne CBD,
+Carlton, East Melbourne, West Melbourne and Southbank, and its note, the City's meters and loading zones where its bay sensors place
+them), /melbourne/about and 6 street pages, the sitemaps, a first visit in Melbourne opening it (check-first-visit's "elsewhere in
+Australia" is Adelaide now), Request a city knowing Melbourne by Australia or Victoria and never answering for Melbourne, Florida
+(api/_live-cities.js), app events from it counting, and the README's and /about's 68 cities.
 
 ## Build
 

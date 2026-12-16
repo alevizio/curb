@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Melbourne Parking Rules Map (preview) | CURB</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Melbourne parking rules, street by street: the meters and loading zones of the City of Melbourne's parking zones, from the City of Melbourne's open data. A CURB preview.">
+<title>Melbourne Parking Map: Meters and Loading Zones | CURB</title>
+<meta name="description" content="Melbourne parking rules, street by street: the meters and loading zones of the City of Melbourne's parking zones. Free, with alerts, from the City of Melbourne's open data.">
 <link rel="canonical" href="https://curb.guide/melbourne">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Melbourne","url":"https://curb.guide/melbourne","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"isAccessibleForFree":true,"description":"Melbourne parking rules, block by block: the meters and loading zones of the City of Melbourne's parking zones. Free, with alerts, from the City of Melbourne's open data.","image":"https://curb.guide/og-melbourne.png?v=1","areaServed":{"@type":"City","name":"Melbourne, Australia"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+</script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -1000,7 +1002,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<h1 class="srh">Melbourne parking rules map: the meters and loading zones of the City of Melbourne's parking zones by block (a CURB preview)</h1>
+<h1 class="srh">Melbourne parking rules map: the meters and loading zones of the City of Melbourne's parking zones on every block, with alerts</h1>
 <main id="map" aria-label="Melbourne parking map"></main>
 
 <div class="top">
@@ -1040,7 +1042,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>67 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>68 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1051,6 +1053,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-tx"><b>Support CURB</b><small>Keep it free &amp; ad-free</small></span>
         </a>
         <div class="im-sec" role="presentation">Melbourne</div>
+        <a class="im-item" href="/melbourne/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How parking works in Melbourne</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Parking rules by Melbourne neighborhood</small></span>
@@ -1140,17 +1146,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">67 cities</b>.</p>
-  <p>You're on Melbourne's map, <b>a preview</b>. CURB's Melbourne covers the City of Melbourne (the CBD, Southbank, Docklands, Carlton and the rest of the municipality) zone by zone where the City's bay sensors place them: today the CBD, Carlton, East and West Melbourne and Southbank. Its meters, mostly 2 hours, 7am to 10pm in the CBD, and its loading zones, many of them metered after 4pm. It has no clearways or no stopping zones (no open data has them), and no free time limits: the City's code for them doesn't say whether a meter applies. Tap where you parked for the rules.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">68 cities</b>.</p>
+  <p>You're on Melbourne's map. CURB's Melbourne covers the City of Melbourne (the CBD, Southbank, Docklands, Carlton and the rest of the municipality) zone by zone where the City's bay sensors place them: today the CBD, Carlton, East and West Melbourne and Southbank. Its meters, mostly 2 hours, 7am to 10pm in the CBD, and its loading zones, many of them metered after 4pm. It has no clearways or no stopping zones (no open data has them), and no free time limits: the City's code for them doesn't say whether a meter applies. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
-  <a class="wabout" href="/about">How it works →</a>
+  <a class="wabout" href="/melbourne/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Melbourne neighborhoods</summary><ul><li><a href="/melbourne?bbox=144.9589,-37.8066,144.9683,-37.7983" data-bbox="144.9589,-37.8066,144.9683,-37.7983">Carlton</a></li><li><a href="/melbourne?bbox=144.9717,-37.8149,144.9833,-37.8080" data-bbox="144.9717,-37.8149,144.9833,-37.8080">East Melbourne</a></li><li><a href="/melbourne?bbox=144.9545,-37.8199,144.9727,-37.8022" data-bbox="144.9545,-37.8199,144.9727,-37.8022">Melbourne CBD</a></li><li><a href="/melbourne?bbox=144.9578,-37.8265,144.9675,-37.8205" data-bbox="144.9578,-37.8265,144.9675,-37.8205">Southbank</a></li><li><a href="/melbourne?bbox=144.9503,-37.8130,144.9557,-37.8088" data-bbox="144.9503,-37.8130,144.9557,-37.8088">West Melbourne</a></li></ul></details>
+  <details class="whoods"><summary>Melbourne neighborhoods</summary><ul><li><a href="/melbourne?bbox=144.9603,-37.8066,144.9683,-37.7983" data-bbox="144.9603,-37.8066,144.9683,-37.7983">Carlton</a></li><li><a href="/melbourne?bbox=144.9717,-37.8149,144.9833,-37.8080" data-bbox="144.9717,-37.8149,144.9833,-37.8080">East Melbourne</a></li><li><a href="/melbourne?bbox=144.9545,-37.8199,144.9727,-37.8044" data-bbox="144.9545,-37.8199,144.9727,-37.8044">Melbourne CBD</a></li><li><a href="/melbourne?bbox=144.9578,-37.8265,144.9675,-37.8205" data-bbox="144.9578,-37.8265,144.9675,-37.8205">Southbank</a></li><li><a href="/melbourne?bbox=144.9502,-37.8130,144.9558,-37.8101" data-bbox="144.9502,-37.8130,144.9558,-37.8101">West Melbourne</a></li></ul></details><a class="whoodlink" href="/melbourne/n">Melbourne, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://data.melbourne.vic.gov.au/explore/dataset/sign-plates-located-in-each-parking-zone/" target="_blank" rel="noopener">Parking data: City of Melbourne (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL)</a>. The posted sign always wins.</p>
 </div>
 
@@ -1211,7 +1217,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="melbourne";</script>
-<script src="/lib/city-configs.js?v=d2583830"></script>
+<script src="/lib/city-configs.js?v=f45e0023"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-gb.js?v=bd3c9b7a"></script>
 <script>window.CURB_GB&&CURB_GB.startI18n([],{dialect:'en-AU'});</script>
@@ -3911,6 +3917,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"sacramento","name":"Sacramento","region":"California","path":"/sacramento","center":[38.5785,-121.4688],"bounds":[[38.438,-121.5608],[38.6856,-121.3629]]},
 {"id":"lodi","name":"Lodi","region":"New Jersey","path":"/lodi","center":[40.8779,-74.0834],"bounds":[[40.8584,-74.1026],[40.8974,-74.0641]]},
 {"id":"hoboken","name":"Hoboken","region":"New Jersey","path":"/hoboken","center":[40.744,-74.0305],"bounds":[[40.7304,-74.0485],[40.763,-74.0178]]},
+{"id":"melbourne","name":"Melbourne","region":"Australia","path":"/melbourne","center":[-37.8136,144.9631],"bounds":[[-37.8265,144.9502],[-37.7977,144.9834]]},
 /* cities:end */
 ];
 // The cities in progress: a dashed "soon" pin each on the zoomed out map, a tap opens /cities#next (owner, 2026-11-30: "can we
@@ -4073,7 +4080,7 @@ function placeFix(p,quiet){
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
     else if(!mapAt(c.latitude,c.longitude)){ showAllCities(c.latitude,c.longitude); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
-    else toast("You're outside Melbourne, and this preview only covers Melbourne. Search a street or tap a curb.");
+    else toast("You're outside Melbourne, and this map only covers Melbourne. Search a street or tap a curb.");
     return;
   }
   if(!(acc>ACC_MAX)){  // unknown (null/0/NaN) is trusted, as before
@@ -4324,7 +4331,7 @@ map.whenReady(()=>{drawOutlines();drawCityPins();});
 let dayChips=[];
 // Approx citywide blocks swept per weekday (distinct cnn, yhqp-riqs, 2026-06-13).
 // Refresh if the sweep dataset changes materially; kept rounded so drift doesn't matter.
-const DAY_BLOCKS=[451,452,452,452,452,452,451];  // Sun..Sat, JS getDay order
+const DAY_BLOCKS=[420,421,421,421,421,421,420];  // Sun..Sat, JS getDay order
 const FULLDAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dayHeadsUp(v){
   const n=DAY_BLOCKS[v]; if(n==null||!n)return;

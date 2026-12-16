@@ -1,7 +1,7 @@
 {
-  "name": "CURB Melbourne (preview)",
+  "name": "CURB Melbourne",
   "short_name": "CURB Melbour",
-  "description": "Melbourne parking rules, block by block. A preview on the City of Melbourne's open data.",
+  "description": "Melbourne parking rules, block by block, from the City of Melbourne's open data.",
   "start_url": "/melbourne",
   "scope": "/",
   "display": "standalone",

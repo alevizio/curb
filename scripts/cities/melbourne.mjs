@@ -70,9 +70,13 @@ export const PAGES = {
  * "2P" signed "1P METER" (Leveson Street, zone 7739) and "2P METER AREA 968" (Waterfront Way, zone 7232), with free hours the plates
  * leave out, so they are left out, as is QP (15 minutes, paid or not). PP, SP and DP2P are not defined, nor FP15: left out.
  */
+// a code the signs contradicted, left out until the City confirms it (owner pick 2026-12-16, "Launch without them"): Leicester Street's
+// zone 7056 and Elizabeth Street's 7393, typed MP3P, are signed "2P METER" in Street View
+export const UNCONFIRMED = new Set(['MP3P']);
 export function codeOf(display) {
   const s = ws(display).toUpperCase();
   let m;
+  if (UNCONFIRMED.has(s)) return { why: `a code the signs contradict, until the City confirms it (${s}: Leicester Street signed 2P METER)` };
   if ((m = /^MP(\d+)P$/.exec(s))) return { kind: 'paid', max: +m[1] * 60 };
   if ((m = /^FP(\d+)P$/.exec(s))) return { kind: 'limit', max: +m[1] * 60 };
   if ((m = /^LZ(\d+)$/.exec(s))) return { kind: 'loading', max: +m[1] };
@@ -99,7 +103,7 @@ export const DAY_START = 7.5, DAY_END = 18.5;   // a weekday's plates must reach
  * and end), or { why } when it is left out:
  *  - a plate with a code the City doesn't define (codeOf);
  *  - two plates of different kinds at once (bays of different rules in one zone: which is where, the data doesn't say); two of one
- *    kind with different limits take the shorter (the stricter, "MP2P" and "MP3P" over the same hours);
+ *    kind with different limits take the shorter (the stricter, "MP2P" and "MP4P" over the same hours);
  *  - a weekday the plates leave a hole in, or start after 7:30am or end before 6:30pm, or one they leave out while naming others: a
  *    rule the data doesn't carry (a clearway, no stopping, no parking: the City's example "No stopping 4pm-7pm Mon-Fri") fills it,
  *    so a free hour there could be a fine or a tow. A hole on a weekend day too. Saturday ending at 12:30pm, or Sunday free, is the
@@ -510,7 +514,7 @@ export function cityJson({ bounds, neighborhoods = [], fetched, meta = {} }) {
         ['What does 2P Meter mean?', 'Two hours\' parking in the hours on the sign, paid at the meter or in EasyPark. Paying doesn\'t extend the limit. Staying past it, or not paying, is a $104 fine.'],
       ],
     },
-    og: { h1: 'Know where to<br>park in<br>Melbourne', h1Size: 64, sub: 'The City of Melbourne\'s meters, time limits and loading zones, street by street, with alerts.',
+    og: { h1: 'Know where to<br>park in<br>Melbourne', h1Size: 64, sub: 'The City of Melbourne\'s meters and loading zones, street by street, with alerts.',
       from: 'from City of Melbourne open data', no: '2P', days: 'METER', time: '7 <small>AM</small> <span class="to">–</span> 10 <small>PM</small>',
       tow: '', plate: '$7.30 an hour <em>to 7pm</em>' },
   };

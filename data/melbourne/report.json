@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T04:32:37.156Z",
+ "generated": "2026-12-16T04:36:34.706Z",
  "in": {
   "plates": 1821,
   "zones": 622,
@@ -115,21 +115,22 @@
    "4P": 48,
    "FP15": 8,
    "DP2P": 3,
+   "MP3P": 51,
    "SP": 4,
    "5P": 2
   }
  },
  "zones": {
-  "read": 335,
+  "read": 320,
   "byUse": {
-   "paid": 192,
-   "paidload": 140,
+   "paid": 184,
+   "paidload": 133,
    "paidlim": 2,
    "loading": 1
   },
   "out": {
    "a hole in a day (a rule the data doesn't carry)": 75,
-   "a time limit whose code doesn't say whether it is paid (2P)": 83,
+   "a time limit whose code doesn't say whether it is paid (2P)": 82,
    "a code the City doesn't define (PP)": 29,
    "a time limit whose code doesn't say whether it is paid (3P)": 14,
    "a time limit whose code doesn't say whether it is paid (1P)": 11,
@@ -139,6 +140,7 @@
    "a weekday starting after 7:30am (a rule the data doesn't carry before it)": 22,
    "a code the City doesn't define (FP15)": 5,
    "a code the City doesn't define (DP2P)": 3,
+   "a code the signs contradict, until the City confirms it (MP3P: Leicester Street signed 2P METER)": 16,
    "a time limit whose code doesn't say whether it is paid (5P)": 1
   },
   "rule": "A zone is left out when a plate's code isn't defined, when two plates of different kinds hold at once (bays of different rules in one zone), when a weekday's plates leave a hole or start after 7:30am or end before 6:30pm, or name only some weekdays (a rule the data doesn't carry: a clearway, no stopping, no parking), when a weekend day's leave a hole, and when a loading zone is time limited at other hours (no view for it)"
@@ -158,29 +160,29 @@
  "sides": {
   "placed": 990,
   "skipped": {
-   "out under 12 m": 219,
-   "paidload under 12 m": 79,
-   "paid under 12 m": 104,
+   "out under 12 m": 218,
+   "paidload under 12 m": 76,
+   "paid under 12 m": 96,
    "loading under 12 m": 1
   }
  },
  "out": {
-  "entries": 452,
-  "blocks": 611,
-  "cutBlocks": 481,
-  "sides": 499,
-  "paid": 355,
+  "entries": 421,
+  "blocks": 612,
+  "cutBlocks": 487,
+  "sides": 465,
+  "paid": 331,
   "paidlim": 0,
-  "paidload": 142,
+  "paidload": 132,
   "limit": 0,
   "loading": 2,
   "paidByFeeArea": {
-   "outside": 198,
+   "outside": 172,
    "central": 267,
-   "edge": 32
+   "edge": 24
   },
-  "blankPieceSides": 443,
-  "paidKeys": 10,
+  "blankPieceSides": 471,
+  "paidKeys": 8,
   "localities": [
    "Carlton",
    "East Melbourne",
@@ -188,7 +190,7 @@
    "Southbank",
    "West Melbourne"
   ],
-  "segmentsMB": 0.25
+  "segmentsMB": 0.23
  },
  "fees": {
   "FEES": {

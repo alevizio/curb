@@ -700,6 +700,34 @@ Sources:
 - Delområden: the City of Malmö's open data (Stadsbyggnadskontoret) (license: CC0 1.0 (Malmö stad)): https://opendata.malmo.se/@malmo/delomraden
 - Miljöparkering, fines and towing: the City's parking pages (malmo.se) (license: City page): https://malmo.se/Bo-och-leva/Stadsmiljo-och-trafik/Parkering/Miljoparkering.html
 
+## Melbourne, Australia
+
+Map: https://curb.guide/melbourne. Rules page: https://curb.guide/melbourne/about. JSON: https://curb.guide/data/melbourne/city.json
+
+Parking rules. CURB's Melbourne covers the City of Melbourne (the CBD, Southbank, Docklands, Carlton and the rest of the municipality) zone by zone where the City's bay sensors place them: today the CBD, Carlton, East and West Melbourne and Southbank. Its meters, mostly 2 hours, 7am to 10pm in the CBD, and its loading zones, many of them metered after 4pm. It has no clearways or no stopping zones (no open data has them), and no free time limits: the City's code for them doesn't say whether a meter applies.
+
+Meters: a $104 fine past the time limit or without paying. Loading zones: only for goods vehicles loading, 30 minutes at most; a $209 fine for any other car.
+
+Fine: Staying past the time limit or not paying: $104 (half a penalty unit, the most a council may set). Stopping in a loading zone without a goods vehicle: $209 (one penalty unit, set by law). The City's fines run from $104 to $209 in 2026-27. A clearway (not on this map) tows: a $504.70 release fee and a $209 fine. Tow: no.
+
+the City of Melbourne holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Australia Day (Mon, Jan 26, 2026); Labour Day (Mon, Mar 9, 2026); Good Friday (Fri, Apr 3, 2026); Saturday before Easter Sunday (Sat, Apr 4, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Anzac Day (Sat, Apr 25, 2026); King's Birthday (Mon, Jun 8, 2026); Friday before the AFL Grand Final (Fri, Sep 25, 2026); Melbourne Cup (Tue, Nov 3, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); Boxing Day (additional day) (Mon, Dec 28, 2026); New Year's Day (Fri, Jan 1, 2027); Australia Day (Tue, Jan 26, 2027); Labour Day (Mon, Mar 8, 2027); Good Friday (Fri, Mar 26, 2027); Saturday before Easter Sunday (Sat, Mar 27, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Anzac Day (Sun, Apr 25, 2027); King's Birthday (Mon, Jun 14, 2027); Melbourne Cup (Tue, Nov 2, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027); Christmas Day (additional day) (Mon, Dec 27, 2027); Boxing Day (additional day) (Tue, Dec 28, 2027).
+
+The City's own page: https://www.melbourne.vic.gov.au/kerbside-parking-and-fees
+
+Sources:
+- Sign plates located in each Parking zone (City of Melbourne), modified 2026-06-25 (license: CC BY 4.0, City of Melbourne): https://data.melbourne.vic.gov.au/explore/dataset/sign-plates-located-in-each-parking-zone/
+- On-street Parking Bay Sensors (City of Melbourne): where each zone's bays are (license: CC BY 4.0, City of Melbourne): https://data.melbourne.vic.gov.au/explore/dataset/on-street-parking-bay-sensors/
+- Parking zones linked to street segments (City of Melbourne) (license: CC BY 4.0, City of Melbourne): https://data.melbourne.vic.gov.au/explore/dataset/parking-zones-linked-to-street-segments/
+- OpenStreetMap streets and localities (the blocks the zones are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Kerbside parking and fees: the central city's and the other fees, the 15 free minutes (City of Melbourne) (license: City of Melbourne page): https://www.melbourne.vic.gov.au/kerbside-parking-and-fees
+- Parking signs and rules: public holidays and the day in lieu (City of Melbourne) (license: City of Melbourne page): https://www.melbourne.vic.gov.au/parking-signs-and-rules
+- Parking fines: $104 to $209 in 2026-27 (City of Melbourne) (license: City of Melbourne page): https://www.melbourne.vic.gov.au/parking-fines
+- Towed and impounded vehicles: a clearway's $504.70 release fee and $209 fine at 1 July 2026 (City of Melbourne) (license: City of Melbourne page): https://www.melbourne.vic.gov.au/towed-and-impounded-vehicles
+- Parking fines refund: which fines councils set (0.2 to 0.5 penalty units) and which the law fixes (Merri-bek City Council) (license: Merri-bek City Council page): https://www.merri-bek.vic.gov.au/my-council/news-and-publications/news/parking-fines-refund-scheme2/
+- Road Safety Road Rules 2017 (Victoria), r 318: signs on public holidays (license: Law): https://www.legislation.vic.gov.au/in-force/statutory-rules/road-safety-road-rules-2017
+- Victorian public holidays 2026 (Business Victoria) (license: Victorian Government page): https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2026
+- Victorian public holidays 2027 (Business Victoria) (license: Victorian Government page): https://business.vic.gov.au/business-information/public-holidays/victorian-public-holidays-2027
+
 ## Milwaukee, Wisconsin
 
 Map: https://curb.guide/milwaukee. Rules page: https://curb.guide/milwaukee/about. JSON: https://curb.guide/data/milwaukee/city.json

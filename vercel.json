@@ -1151,6 +1151,18 @@
       "destination": "/melbourne.html"
     },
     {
+      "source": "/melbourne/about",
+      "destination": "/melbourne/about.html"
+    },
+    {
+      "source": "/melbourne/n",
+      "destination": "/melbourne/n/index.html"
+    },
+    {
+      "source": "/melbourne/n/:slug",
+      "destination": "/melbourne/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

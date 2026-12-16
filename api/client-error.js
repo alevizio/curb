@@ -71,7 +71,7 @@ export function staleDesktop(ua, now = Date.now()) {
 // CURB's maps are all in the US, Canada, Spain (Barcelona, 2026-12-15), the UK (Camden, 2026-12-15), Sweden (Stockholm,
 // 2026-12-15), the Netherlands (Amsterdam, Den Haag, 2026-12-15), Belgium (Gent, 2026-12-15), France (Strasbourg, Rennes,
 // Paris, 2026-12-15), Italy (Florence, 2026-12-15), Portugal (Lisbon, 2026-12-15), Denmark (Copenhagen, 2026-12-15), Switzerland
-// (Geneva, 2026-12-15) and Australia (Brisbane and Sydney, 2026-12-15; Perth and the Gold Coast, 2026-12-16), so an app event (a map load that failed, a block that never opened, a locate) sent from anywhere else is not a
+// (Geneva, 2026-12-15) and Australia (Brisbane and Sydney, 2026-12-15; Perth, the Gold Coast and Melbourne, 2026-12-16), so an app event (a map load that failed, a block that never opened, a locate) sent from anywhere else is not a
 // driver on one of them: 90% of the scraper's reports came from abroad. The country is the request's (Vercel's x-vercel-ip-country),
 // only read here, never stored. Script errors count from anywhere.
 const MAP_COUNTRIES = new Set(['US', 'CA', 'ES', 'GB', 'SE', 'NL', 'BE', 'FR', 'IT', 'PT', 'DK', 'CH', 'AU']);

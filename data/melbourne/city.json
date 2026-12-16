@@ -24,7 +24,7 @@
  "neighborhoods": [
   {
    "name": "Carlton",
-   "bbox": "144.9589,-37.8066,144.9683,-37.7983"
+   "bbox": "144.9603,-37.8066,144.9683,-37.7983"
   },
   {
    "name": "East Melbourne",
@@ -32,7 +32,7 @@
   },
   {
    "name": "Melbourne CBD",
-   "bbox": "144.9545,-37.8199,144.9727,-37.8022"
+   "bbox": "144.9545,-37.8199,144.9727,-37.8044"
   },
   {
    "name": "Southbank",
@@ -40,7 +40,7 @@
   },
   {
    "name": "West Melbourne",
-   "bbox": "144.9503,-37.8130,144.9557,-37.8088"
+   "bbox": "144.9502,-37.8130,144.9558,-37.8101"
   }
  ],
  "holidays": {
@@ -214,7 +214,7 @@
  "og": {
   "h1": "Know where to<br>park in<br>Melbourne",
   "h1Size": 64,
-  "sub": "The City of Melbourne's meters, time limits and loading zones, street by street, with alerts.",
+  "sub": "The City of Melbourne's meters and loading zones, street by street, with alerts.",
   "from": "from City of Melbourne open data",
   "no": "2P",
   "days": "METER",

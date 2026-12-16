@@ -120,6 +120,14 @@ export const PUBLIC = [
   // marked), its meters at the City's published fees by area, its Traffic Areas' limits, loading zones; no clearways or no stopping
   // (the City publishes none, and its about page says so); its title, about page and /cities card say it covers the City's parking bays
   'gold-coast',
+  // owner, 2026-12-16 (UTC), "Launch without them": data + licence + gates + Street View = publish (18 sides read: the 13 drawn all
+  // agree; the 5 that disagreed are in what is now left out: plain "2P" and "1P" codes signed METER, sensors silent for months, and MP3P,
+  // twice signed "2P METER", until the City confirms it): Melbourne, Australia's fifth and Victoria's first, in Australian English;
+  // the City of Melbourne's parking zones and sign plates (CC BY 4.0 on its own portal, credited) placed by its bay sensors on
+  // OpenStreetMap streets (ODbL, segments.json marked), its meters at the City's fees by area and hour, its loading zones (most on
+  // kerbs metered after 4pm); no clearways (no open data has them, and its about page says so); its title, about page and /cities card
+  // say it covers the City's metered kerbs and loading zones where its sensors place them
+  'melbourne',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>67 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>68 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1151,7 +1151,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">67 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">68 cities</b>.</p>
   <p>You're on Gent's map. Gent's streets are paid by zone: red and orange every day 9 AM to 11 PM, holidays too; yellow and green Monday to Saturday 9 AM to 7 PM; residents' bays are for residents' cards only. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
@@ -1222,7 +1222,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="gent";</script>
-<script src="/lib/city-configs.js?v=5da0ad80"></script>
+<script src="/lib/city-configs.js?v=f45e0023"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-nl.js?v=f67486e8"></script>
 <script>window.CURB_NL&&CURB_NL.startI18n([["Gent's streets are paid by zone: red and orange every day 9 AM to 11 PM, holidays too; yellow and green Monday to Saturday 9 AM to 7 PM; residents' bays are for residents' cards only.","In Gent betaal je per zone: rood en oranje elke dag van 9 tot 23 uur, ook op feestdagen; geel en groen van maandag tot en met zaterdag van 9 tot 19 uur; bewonersplaatsen zijn alleen voor wagens met een bewonerskaart."],[" Tap where you parked for the rules."," Tik waar je geparkeerd staat voor de regels."],["You're on Gent's map.","Je bent op de kaart van Gent."],[" Built on the City's open data."," Gemaakt met de open data van de gemeente."],["Residents' bays: without a residents' card, a €108 parking fee. Reserved bays: a €58 fine. Both are checked on Sundays and holidays too.","Bewonersplaatsen: zonder bewonerskaart een parkeerretributie van € 108. Voorbehouden plaatsen: een GAS-boete van € 58. Ook op zon- en feestdagen wordt gecontroleerd."],["The bays come from Gent's street parking data; each bay was put on the side of the street it lies on, and a side shows the rule of most of its bays, hour by hour. The zones' hours are the City's. Blue zone streets (a parking disc) aren't drawn yet. A street the map leaves blank is missing from the data, not free.","De plaatsen komen uit de straatparkeerdata van Gent; elke plaats staat op de kant van de straat waar ze ligt, en een kant toont de regel van de meeste plaatsen, uur na uur. De uren van de zones zijn die van de stad. Straten in de blauwe zone (met parkeerschijf) staan er nog niet op. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis."],["Alerts and calendar reminders run on Gent time. Paid and free sides have none.","Meldingen en agendaherinneringen volgen de Gentse tijd. Betalende en gratis kanten krijgen er geen."],["Pay with a parking app or at the parking meter, with your licence plate","Betaal met een parkeerapp of aan de parkeerautomaat, met je nummerplaat"],["Not paying: a €48 parking fee (retributie) from the City.","Niet betaald: een parkeerretributie van € 48."],["Parking data: Stad Gent, under the Modellicentie Gratis Hergebruik.","Parkeerdata: Stad Gent, onder de Modellicentie Gratis Hergebruik."],["Parking data: Stad Gent, under the Modellicentie Gratis Hergebruik","Parkeerdata: Stad Gent, onder de Modellicentie Gratis Hergebruik"],["Red zone","Rode zone"],["Orange zone","Oranje zone"],["Yellow zone","Gele zone"],["Green zone","Groene zone"]],{"be":true});</script>
@@ -3887,6 +3887,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"sacramento","name":"Sacramento","region":"California","path":"/sacramento","center":[38.5785,-121.4688],"bounds":[[38.438,-121.5608],[38.6856,-121.3629]]},
 {"id":"lodi","name":"Lodi","region":"New Jersey","path":"/lodi","center":[40.8779,-74.0834],"bounds":[[40.8584,-74.1026],[40.8974,-74.0641]]},
 {"id":"hoboken","name":"Hoboken","region":"New Jersey","path":"/hoboken","center":[40.744,-74.0305],"bounds":[[40.7304,-74.0485],[40.763,-74.0178]]},
+{"id":"melbourne","name":"Melbourne","region":"Australia","path":"/melbourne","center":[-37.8136,144.9631],"bounds":[[-37.8265,144.9502],[-37.7977,144.9834]]},
 /* cities:end */
 ];
 // The cities in progress: a dashed "soon" pin each on the zoomed out map, a tap opens /cities#next (owner, 2026-11-30: "can we

@@ -24,6 +24,10 @@ describe('the City\'s codes', () => {
     for (const c of ['2P', '1P', '4P', 'QP']) expect(codeOf(c).why).toMatch(/doesn't say whether it is paid/);
     for (const c of ['PP', 'SP', 'DP2P', 'FP15', '']) expect(codeOf(c).why).toMatch(/doesn't define/);
   });
+  it('leaves out MP3P until the City confirms it: Leicester Street\'s and Elizabeth Street\'s zones, typed MP3P, are signed "2P METER"', () => {
+    expect(codeOf('MP3P').why).toMatch(/signs contradict/);
+    expect(weekOf(METER.map((p) => ({ ...p, restriction_display: 'MP3P' }))).why).toMatch(/signs contradict/);
+  });
   it('days and times as the plates write them; a spelling it doesn\'t know fails the build', () => {
     expect(daysOf('Sat-Sun')).toEqual([6, 0]);
     expect(daysOf('Mon-Fri')).toEqual([1, 2, 3, 4, 5]);
@@ -54,7 +58,7 @@ describe('a zone\'s week', () => {
   });
   it('two kinds at once are bays of different rules (left out); two limits of one kind take the shorter', () => {
     expect(weekOf([plate('LZ30', 'Mon-Fri', '07:00', '16:00'), plate('MP2P', 'Mon-Fri', '07:00', '19:00'), ...METER.slice(1)]).why).toMatch(/different rules/);
-    const w = weekOf([...METER, ...METER.map((p) => ({ ...p, restriction_display: 'MP3P' }))]);
+    const w = weekOf([...METER, ...METER.map((p) => ({ ...p, restriction_display: 'MP4P' }))]);
     expect(w.days[2][0].max).toBe(120);
   });
   it('a Saturday to 12:30pm and a free Sunday are the signs\' usual week', () => {
