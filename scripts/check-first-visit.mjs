@@ -183,12 +183,20 @@ try {
   await v.p.waitForFunction(() => document.querySelectorAll('.cpin').length > 3 && document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
   const pins = await v.p.evaluate(() => ({ n: document.querySelectorAll('.cpin').length, outlines: !!document.querySelector('.leaflet-outlines-pane path') }));
   check(pins.n > 3 && pins.outlines, `zoomed out, pins for the other maps on Natural Earth's outlines (${pins.n} pins, outlines ${pins.outlines})`);
-  // zoomed out to the pins no Layers button and its panel closed, back at the street level the button again (owner, 2026-12-16)
+  // zoomed out to the pins no Layers button and no bottom bar, the Layers panel and the day menu closed; back at the street level
+  // both again (owner, 2026-12-16)
   const layers = (c, z) => v.p.evaluate(async (c, z) => { map.setView(c, z, { animate: false }); await new Promise((r) => setTimeout(r, 300));
-    return { shown: getComputedStyle(document.getElementById('layersBtn')).display !== 'none', panel: !document.getElementById('layersPanel').hidden }; }, c, z);
+    const $ = (s) => document.querySelector(s), shown = (s) => getComputedStyle($(s)).display !== 'none', bottom = (s) => Math.round($(s).getBoundingClientRect().bottom);
+    return { shown: shown('#layersBtn'), panel: !$('#layersPanel').hidden, bar: shown('#mapbar'), menu: !$('#dayMenu').hidden, barTop: Math.round($('#mapbar').getBoundingClientRect().top),
+      stack: bottom('.layers'), attr: bottom('.leaflet-bottom'), toast: Math.round(parseFloat(getComputedStyle($('#toast')).bottom)), ih: innerHeight }; }, c, z);
   await layers([37.77, -122.42], 12); await v.p.click('#layersBtn');
+  await v.p.evaluate(() => { document.getElementById('dayMenu').hidden = false; });
   const lin = await layers([37.77, -122.42], 12), lout = await layers([37.77, -122.42], 9), lback = await layers([37.77, -122.42], 10);
   check(lin.shown && lin.panel && !lout.shown && !lout.panel && lback.shown, `the Layers button at the street level, none zoomed out to the pins (its panel closed), back from zoom 10 (z12 ${JSON.stringify(lin)}, z9 ${JSON.stringify(lout)}, z10 ${JSON.stringify(lback)})`);
+  // with the bar gone, what sat on it (the right-hand stack, the attribution, the toast) comes down to the screen's edge, and back on it
+  check(lin.bar && lin.menu && !lout.bar && !lout.menu && lout.stack === lout.ih - 14 && lout.attr === lout.ih && lout.toast === 14
+    && lback.bar && lback.stack === lback.barTop - 14 && lback.attr === lback.barTop && lback.toast === lback.ih - lback.barTop + 14,
+    `the bottom bar at the street level, none zoomed out to the pins (the day menu closed, the stack, attribution and toast down to the edge), back from zoom 10 (z12 ${JSON.stringify(lin)}, z9 ${JSON.stringify(lout)}, z10 ${JSON.stringify(lback)})`);
   // the whole world as one map (owner, 2026-12-16): past the antimeridian, where CURB has no map, land on the one sea
   await v.p.evaluate(() => map.setView([30, 200], 3, { animate: false }));
   await new Promise((r) => setTimeout(r, 1000));

@@ -4312,11 +4312,13 @@ function drawOutlines(){
   }
   if(!map.hasLayer(outlines))outlines.addTo(map);
 }
-// Zoomed out to the pins a city's layers mean nothing: no Layers button there, and its panel closes (owner, 2026-12-16)
-function layersAtZoom(){
+// Zoomed out to the pins a city's layers mean nothing: no Layers button there, and its panel closes; nor the bottom bar, whose
+// legend, day lens and "Tap a curb" are about the curbs, and its day menu closes (owner, 2026-12-16)
+function chromeAtZoom(){
   const out=map.getZoom()<=PIN_ZOOM;
   document.getElementById('layersBtn').hidden=out;
-  if(out)closeLayersPanel();
+  document.getElementById('mapbar').hidden=out;
+  if(out){closeLayersPanel();closeDayMenu();}
 }
 function drawCityPins(){
   if(pinLayer){map.removeLayer(pinLayer);pinLayer=null;}
@@ -4349,14 +4351,14 @@ function drawCityPins(){
     });
   })).addTo(map);
 }
-map.on('zoomend',()=>{drawCityPins();layersAtZoom();});
+map.on('zoomend',()=>{drawCityPins();chromeAtZoom();});
 map.on('moveend',drawOutlines);
 // the curbs sit further apart zoomed out (sideOffset): redraw them and move the car the moment the zoom lands
 map.on('zoomend',()=>{
   if(!ovMode&&lastRows.length&&map.getZoom()>=MIN_ZOOM_DATA)drawSegments(lastRows);
   if(CAR.marker)CAR.marker.setLatLng(lineMid(offsetLine(CAR.line,sideOffset(CAR.line[0][0]),CAR.sign)).at);
 });
-map.whenReady(()=>{drawOutlines();drawCityPins();layersAtZoom();});
+map.whenReady(()=>{drawOutlines();drawCityPins();chromeAtZoom();});
 
 /* ---------- day filter + today's date ---------- */
 let dayChips=[];
@@ -4476,8 +4478,9 @@ function closeDayMenu(){const m=document.getElementById('dayMenu');if(!m||m.hidd
   menu.addEventListener('click',e=>{if(e.target.closest('.dchip,.datechip'))setTimeout(closeDayMenu,120);});
   document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))closeDayMenu();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){closeDayMenu();btn.focus();}});
-  // the border box: in the app the home indicator's inset lands after the first layout and grows only the bar's padding
-  new ResizeObserver(es=>{for(const e of es)document.documentElement.style.setProperty('--barH',e.target.offsetHeight+'px');}).observe(bar,{box:'border-box'});
+  // the border box: in the app the home indicator's inset lands after the first layout and grows only the bar's padding;
+  // hidden zoomed out (chromeAtZoom), the bar leaves only that inset, so what sat on it comes down to the screen's edge
+  new ResizeObserver(es=>{for(const e of es){const h=e.target.offsetHeight;document.documentElement.style.setProperty('--barH',h?h+'px':'env(safe-area-inset-bottom, 0px)');}}).observe(bar,{box:'border-box'});
 })();
 /* SF weather on the date chip — Open-Meteo (free, keyless); degrades silently if it fails.
    Icons drawn in the app's duotone icon language: pop-color fill + currentColor detail. */

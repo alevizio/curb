@@ -371,8 +371,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   "soon" pins; /cities keeps its North America picture and lists them under In progress). Europe's outlines
   (basemap/europe.json) load once a map or a "soon" pin is in Europe (index.html CONTINENTS, the windows of hub-map.mjs
   CONTINENTS), and a first visit or a locate outside every map is shown its own continent's maps (every map while it has
-  none, zoom 6 at most: showAllCities). Zoomed out to the pins the Layers button is hidden and its panel closed (layersAtZoom:
-  owner, 2026-12-16, "we shouldnt be able to see layers zoomed out").
+  none, zoom 6 at most: showAllCities). Zoomed out to the pins the Layers button is hidden and its panel closed (chromeAtZoom:
+  owner, 2026-12-16, "we shouldnt be able to see layers zoomed out"), and so is the bottom bar (Option B below).
   The whole world reads as one map (owner, 2026-12-16, after the windows showed as rectangles on the bare background):
   basemap/world.json (hub-map.mjs worldGeo, Natural Earth 1:110m, 49 KB gzipped, loaded with the continents) draws every
   country outside the windows (`land`) and inside a window whose continent's file isn't drawn (`windows`: no map there, or
@@ -847,10 +847,13 @@ Designed on the "CURB mobile layout" canvas (rows B and "B · every case"). Ever
   `#dayBtn` "Any day ▾" and `#barDate` (today, the weather, "Tap a curb for its rules"). The day row (`.dayrow`: the date chip + the day chips) is
   moved into `#dayMenu`, a popover over the button; `setDayFilter` names the lens on the button. Moved at load so the city/Boston generators
   still find the markup where it was (the winter plate edit needs the day row to end `.top`). Its height feeds `--barH` (layers, toast,
-  attribution sit above it). Desktop: the bar floats bottom-left; the sheet covers it while open.
+  attribution sit above it). Desktop: the bar floats bottom-left; the sheet covers it while open. Zoomed out to the pins (z9 and below,
+  PIN_ZOOM) the bar is hidden on every map page and its day menu closed (chromeAtZoom; owner, 2026-12-16: "this should be shown when zoom
+  in, no need for it right when zoom out"), back from z10; while hidden `--barH` is the safe area's inset alone, so the right-hand stack,
+  the toast and the attribution come down to the screen's edge.
 - **Right-hand stack** (phones): `.layers` holds `#carBtn` (only with a car on the map; flies to it) over a round icon-only `#layersBtn`; the
   panel opens upward. No +/- on phones (pinch). Desktop keeps the layers top-right and the zoom bottom-right. `#layersBtn` is hidden
-  zoomed out to the pins (z9 and below, PIN_ZOOM; layersAtZoom closes the panel too) and back from z10 (owner, 2026-12-16).
+  zoomed out to the pins (z9 and below, PIN_ZOOM; chromeAtZoom closes the panel too) and back from z10 (owner, 2026-12-16).
 - **Car pill** (`#carPill`, under the search): "YOUR CAR" (or "THE CAR" from a shared link) · "Move by <head>" · the countdown, plus a second
   row with the wheels move on a graded block. Reads the car side's rows (SF's `carRows` now selects the schedule; the city pages' rows carry
   it) into `CARINFO`; `updateCarPill` runs after `drawCar` and every minute. A tap opens the car's side.
