@@ -223,8 +223,8 @@ describe('/cities', () => {
     expect(page).toContain('<a href="#europe">Europe</a></nav>');
     expect(page).toContain("var box=document.getElementById('eumap'); if(!box)return;");   // its pins merge and label like North America's
   });
-  it('shows Oceania once a city there is public (Brisbane, then Sydney, 2026-12-15, then Perth, the Gold Coast and Melbourne, 2026-12-16): its section, picture, pins and country', () => {
-    expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'oceania')).toEqual(['brisbane', 'sydney', 'perth', 'gold-coast', 'melbourne']);
+  it('shows Oceania once a city there is public (Brisbane, then Sydney, 2026-12-15, then Perth, the Gold Coast, Melbourne and Darwin, 2026-12-16): its section, picture, pins and country', () => {
+    expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'oceania')).toEqual(['brisbane', 'sydney', 'perth', 'gold-coast', 'melbourne', 'darwin']);
     expect(hub).toContain('<section class="wrap sec" id="oceania">');
     expect(hub).toMatch(/<img src="\/basemap\/oceania\.svg\?v=[0-9a-f]{8}"/);
     expect(hub).toContain('<a href="#europe">Europe</a><a href="#oceania">Oceania</a></nav>');
@@ -251,6 +251,11 @@ describe('/cities', () => {
     const vic = hub.slice(hub.indexOf('<article class="ccard" id="melbourne">'), hub.indexOf('</article>', hub.indexOf('<article class="ccard" id="melbourne">')));
     expect(vic).toContain('<span>Melbourne CBD</span><span>Carlton</span><span>East Melbourne</span><span>West Melbourne</span><span>Southbank</span>');
     expect(vic).toContain("The City of Melbourne's meters and loading zones where its bay sensors place them");
+    // Darwin's pin, and its card: the City of Darwin's CBD bays
+    expect(hub).toMatch(/<a class="pin" href="\/darwin" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Darwin"/);
+    const nt = hub.slice(hub.indexOf('<article class="ccard" id="darwin">'), hub.indexOf('</article>', hub.indexOf('<article class="ccard" id="darwin">')));
+    expect(nt).toContain('<span>Darwin CBD</span>');
+    expect(nt).toContain("The City of Darwin's CBD bays: Zones A, B and C, 1/4P and loading zones");
   });
   it('puts an Australian city on Oceania\'s picture and its card under its country (Brisbane, the first outside Europe and the Americas, 2026-12-15)', () => {
     const au = { id: 'brisbane', name: 'Brisbane', region: 'Australia', c: { center: [-27.4698, 153.0251], sources: [{ name: 'Parking — Clearways', url: 'https://data.brisbane.qld.gov.au/', license: 'CC BY 4.0' }] },

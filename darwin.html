@@ -4,10 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Darwin Parking Rules Map (preview) | CURB</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Darwin parking rules, street by street: the paid zones, 1/4P bays and loading zones of the City of Darwin's CBD, from the City of Darwin's open data. A CURB preview.">
+<title>Darwin Parking Map: CBD Zones A, B and C | CURB</title>
+<meta name="description" content="Darwin parking rules, street by street: the paid zones, 1/4P bays and loading zones of the City of Darwin's CBD. Free, with alerts, from the City of Darwin's open data.">
 <link rel="canonical" href="https://curb.guide/darwin">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CURB Darwin","url":"https://curb.guide/darwin","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"AUD"},"isAccessibleForFree":true,"description":"Darwin parking rules, block by block: the paid zones, 1/4P bays and loading zones of the City of Darwin's CBD. Free, with alerts, from the City of Darwin's open data.","image":"https://curb.guide/og-darwin.png?v=1","areaServed":{"@type":"City","name":"Darwin, Australia"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
+</script>
 <!-- Social cards: og.png is a static 1200x630 asset regenerated via `npm run og` (og/template-home.html). URLs must stay absolute. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
@@ -1001,7 +1003,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <style>:root{--disc:#0B8FCF}.verdict.disc .head{color:var(--disc)}.curbtip.disc .tip-head{color:var(--disc)}</style>
 </head>
 <body>
-<h1 class="srh">Darwin parking rules map: the paid zones, 1/4P bays and loading zones of the City of Darwin's CBD by block (a CURB preview)</h1>
+<h1 class="srh">Darwin parking rules map: the paid zones, 1/4P bays and loading zones of the City of Darwin's CBD on every block, with alerts</h1>
 <main id="map" aria-label="Darwin parking map"></main>
 
 <div class="top">
@@ -1041,7 +1043,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>68 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>69 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1052,6 +1054,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
           <span class="im-tx"><b>Support CURB</b><small>Keep it free &amp; ad-free</small></span>
         </a>
         <div class="im-sec" role="presentation">Darwin</div>
+        <a class="im-item" href="/darwin/about" role="menuitem">
+          <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
+          <span class="im-tx"><b>Rules &amp; holidays</b><small>How parking works in Darwin</small></span>
+        </a>
         <button class="im-item" id="imHoods" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.2-7-11a7 7 0 0 1 14 0c0 5.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
           <span class="im-tx"><b>Neighborhoods</b><small>Parking rules by Darwin neighborhood</small></span>
@@ -1141,17 +1147,17 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">68 cities</b>.</p>
-  <p>You're on Darwin's map, <b>a preview</b>. CURB's Darwin covers the City of Darwin's CBD, bay by bay: Zone A ($3.30 an hour, 2 hours at most, Monday to Friday 8am to 5pm, and $2.00 on Saturdays 8am to 2pm), Zone B ($2.40 an hour, 3 hours at most) and Zone C ($2.00 an hour, $10.00 a day), both Monday to Friday 8am to 5pm; free 1/4P bays, 15 minutes at all times; and loading zones. Parking is free on Sundays and public holidays. Tap where you parked for the rules.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">69 cities</b>.</p>
+  <p>You're on Darwin's map. CURB's Darwin covers the City of Darwin's CBD, bay by bay: Zone A ($3.30 an hour, 2 hours at most, Monday to Friday 8am to 5pm, and $2.00 on Saturdays 8am to 2pm), Zone B ($2.40 an hour, 3 hours at most) and Zone C ($2.00 an hour, $10.00 a day), both Monday to Friday 8am to 5pm; free 1/4P bays, 15 minutes at all times; and loading zones. Parking is free on Sundays and public holidays. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
-  <a class="wabout" href="/about">How it works →</a>
+  <a class="wabout" href="/darwin/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Darwin neighborhoods</summary><ul><li><a href="/darwin?bbox=130.8357,-12.4662,130.8462,-12.4567" data-bbox="130.8357,-12.4662,130.8462,-12.4567">Darwin City</a></li></ul></details>
+  <details class="whoods"><summary>Darwin neighborhoods</summary><ul><li><a href="/darwin?bbox=130.8359,-12.4662,130.8463,-12.4567" data-bbox="130.8359,-12.4662,130.8463,-12.4567">Darwin City</a></li></ul></details><a class="whoodlink" href="/darwin/n">Darwin, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://www.arcgis.com/home/item.html?id=6f807097842e4ffa9fdd6639b7acaf31" target="_blank" rel="noopener">Parking data: City of Darwin (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL)</a>. The posted sign always wins.</p>
 </div>
 
@@ -1212,7 +1218,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="darwin";</script>
-<script src="/lib/city-configs.js?v=73f9dff0"></script>
+<script src="/lib/city-configs.js?v=29bcb0aa"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-gb.js?v=bd3c9b7a"></script>
 <script>window.CURB_GB&&CURB_GB.startI18n([],{dialect:'en-AU'});</script>
@@ -2450,7 +2456,7 @@ function openSheet(group, activeKey){
     </details>`:''}
     <details class="noted">
       <summary>The <b>posted sign</b> wins. Temporary signs &amp; holidays override. <b class="dn">Data notes ▸</b></summary>
-      <p>Every bay comes from the City of Darwin's CBD Parking Spaces (CC BY 4.0), the layer its own parking map draws, put on its side of the OpenStreetMap street; prices, hours and longest stays from the City's Fees and Charges 2026/27. The City publishes no yellow lines or no stopping zones, so the map has none: a kerb the map leaves blank is not in the data, not free. Left out: motorcycle, bus, taxi, disability and permit bays, the 30 and 15 minute bays on Harry Chan Avenue, and the Zone B bays of Cavenagh and Lindsay Streets paid only from 3:30pm. Alerts and calendar reminders run on Darwin time. Paid and 1/4P bays have none: start the parking timer, and it pings you before your time runs out.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
+      <p>Every bay comes from the City of Darwin's CBD Parking Spaces (CC BY 4.0), the layer its own parking map draws, put on its side of the OpenStreetMap street; prices, hours and longest stays from the City's Fees and Charges 2026/27. The City publishes no yellow lines or no stopping zones, so the map has none: a kerb the map leaves blank is not in the data, not free. Left out: motorcycle, bus, taxi, disability and permit bays, the 30 and 15 minute bays on Harry Chan Avenue, the Zone B bays of Cavenagh and Lindsay Streets paid only from 3:30pm, the paid bays along the schools of Lindsay and Smith Streets (their drop-off hours aren't in the data), and four stretches whose signs name another zone than the data. Alerts and calendar reminders run on Darwin time. Paid and 1/4P bays have none: start the parking timer, and it pings you before your time runs out.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
     </details>
     <div class="signfix"><a href="${_report}" target="_blank" rel="noopener" id="signfixLink">Doesn't match the posted sign? <b>Report a fix →</b></a></div>`;
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then
@@ -3897,6 +3903,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"lodi","name":"Lodi","region":"New Jersey","path":"/lodi","center":[40.8779,-74.0834],"bounds":[[40.8584,-74.1026],[40.8974,-74.0641]]},
 {"id":"hoboken","name":"Hoboken","region":"New Jersey","path":"/hoboken","center":[40.744,-74.0305],"bounds":[[40.7304,-74.0485],[40.763,-74.0178]]},
 {"id":"melbourne","name":"Melbourne","region":"Australia","path":"/melbourne","center":[-37.8136,144.9631],"bounds":[[-37.8265,144.9502],[-37.7977,144.9834]]},
+{"id":"darwin","name":"Darwin","region":"Australia","path":"/darwin","center":[-12.4625,130.8418],"bounds":[[-12.4672,130.8346],[-12.456,130.8464]]},
 /* cities:end */
 ];
 // The cities in progress: a dashed "soon" pin each on the zoomed out map, a tap opens /cities#next (owner, 2026-11-30: "can we
@@ -4059,7 +4066,7 @@ function placeFix(p,quiet){
     // outside every map CURB has: say so and ask for the city (owner, 2026-11-30, in Dallas: "we dont have that city yet
     // but submit it and we can build it"). Inside a map's wider box, the fix is near this city or one too coarse to pick.
     else if(!mapAt(c.latitude,c.longitude)){ showAllCities(c.latitude,c.longitude); toastLink("CURB isn't in your city yet.",'/cities#request',"Request it, and we'll look at building it"); }
-    else toast("You're outside Darwin, and this preview only covers Darwin. Search a street or tap a curb.");
+    else toast("You're outside Darwin, and this map only covers Darwin. Search a street or tap a curb.");
     return;
   }
   if(!(acc>ACC_MAX)){  // unknown (null/0/NaN) is trusted, as before
@@ -4310,7 +4317,7 @@ map.whenReady(()=>{drawOutlines();drawCityPins();});
 let dayChips=[];
 // Approx citywide blocks swept per weekday (distinct cnn, yhqp-riqs, 2026-06-13).
 // Refresh if the sweep dataset changes materially; kept rounded so drift doesn't matter.
-const DAY_BLOCKS=[33,284,284,284,284,284,138];  // Sun..Sat, JS getDay order
+const DAY_BLOCKS=[33,271,271,271,271,271,138];  // Sun..Sat, JS getDay order
 const FULLDAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dayHeadsUp(v){
   const n=DAY_BLOCKS[v]; if(n==null||!n)return;

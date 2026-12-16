@@ -79,7 +79,10 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   // other)
   'gold-coast': ['queensland', 'qld', 'south east queensland', 'seq', 'gold coast'],
   // its state, Victoria, by name and code, and Greater Melbourne (never "FL": Melbourne, Florida is a request like any other)
-  melbourne: ['victoria', 'vic', 'greater melbourne', 'melbourne'] };
+  melbourne: ['victoria', 'vic', 'greater melbourne', 'melbourne'],
+  // its territory, the Northern Territory, by name and code, and the Top End (never "MN" or "CA": Darwin, Minnesota or California is a
+  // request like any other)
+  darwin: ['northern territory', 'nt', 'top end', 'darwin'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 const NEEDS_REGION = new Set(['camden']);
@@ -110,6 +113,8 @@ const ALIASES = {
   'gold-coast': ['city of gold coast'],
   // its council's name
   melbourne: ['city of melbourne'],
+  // its council's name, and its CBD
+  darwin: ['city of darwin', 'darwin city', 'darwin cbd'],
 };
 
 export const LIVE = [

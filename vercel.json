@@ -1167,6 +1167,18 @@
       "destination": "/darwin.html"
     },
     {
+      "source": "/darwin/about",
+      "destination": "/darwin/about.html"
+    },
+    {
+      "source": "/darwin/n",
+      "destination": "/darwin/n/index.html"
+    },
+    {
+      "source": "/darwin/n/:slug",
+      "destination": "/darwin/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

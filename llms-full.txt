@@ -284,6 +284,32 @@ Sources:
 - CAMS Address Lines (LA County eGIS) (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/eGIS_Addressing_ROAD_LINES/FeatureServer/0
 - City and Unincorporated Boundaries (Legal) (LA County eGIS), for which map a first visit opens (license: LA County eGIS terms of use (https://egis-lacounty.hub.arcgis.com/pages/terms-of-use)): https://services.arcgis.com/RmCCgQtiZLDCtblq/arcgis/rest/services/City_and_Unincorporated_Boundaries_(Legal)/FeatureServer/0
 
+## Darwin, Australia
+
+Map: https://curb.guide/darwin. Rules page: https://curb.guide/darwin/about. JSON: https://curb.guide/data/darwin/city.json
+
+Parking rules. CURB's Darwin covers the City of Darwin's CBD, bay by bay: Zone A ($3.30 an hour, 2 hours at most, Monday to Friday 8am to 5pm, and $2.00 on Saturdays 8am to 2pm), Zone B ($2.40 an hour, 3 hours at most) and Zone C ($2.00 an hour, $10.00 a day), both Monday to Friday 8am to 5pm; free 1/4P bays, 15 minutes at all times; and loading zones. Parking is free on Sundays and public holidays.
+
+Paid zones and 1/4P: a $40 fine past the time limit or without paying. Loading zones: only for goods vehicles loading, 15 minutes at most; a $50 fine for any other car.
+
+Fine: Staying past the time limit or not paying: $40. Stopping where it's prohibited, a yellow line or a loading zone without a goods vehicle: $50. The NT Traffic Regulations (reg 49); a courtesy letter adds $42 after 14 days. Tow: no.
+
+the City of Darwin holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Australia Day (Mon, Jan 26, 2026); Good Friday (Fri, Apr 3, 2026); Easter Saturday (Sat, Apr 4, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); Anzac Day (Sat, Apr 25, 2026); May Day (Mon, May 4, 2026); King's Birthday (Mon, Jun 8, 2026); Picnic Day (Mon, Aug 3, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); Boxing Day (additional day) (Mon, Dec 28, 2026); New Year's Day (Fri, Jan 1, 2027); Australia Day (Tue, Jan 26, 2027); Good Friday (Fri, Mar 26, 2027); Easter Saturday (Sat, Mar 27, 2027); Easter Sunday (Sun, Mar 28, 2027); Easter Monday (Mon, Mar 29, 2027); Anzac Day (Mon, Apr 26, 2027); May Day (Mon, May 3, 2027); King's Birthday (Mon, Jun 14, 2027); Picnic Day (Mon, Aug 2, 2027); Christmas Day (Sat, Dec 25, 2027); Boxing Day (Sun, Dec 26, 2027); Christmas Day (additional day) (Mon, Dec 27, 2027); Boxing Day (additional day) (Tue, Dec 28, 2027).
+
+The City's own page: https://www.darwin.nt.gov.au/resident-services/parking/on-street-parking-fees
+
+Sources:
+- CBD Parking Spaces (City of Darwin), last edited 2025-10-27 (license: CC BY 4.0, City of Darwin): https://www.arcgis.com/home/item.html?id=6f807097842e4ffa9fdd6639b7acaf31
+- PayStay Zones (City of Darwin): the zones paid only from 3:30pm (license: CC BY 4.0, City of Darwin): https://www.arcgis.com/home/item.html?id=c0470bce519a4f718f79e304f937f430
+- OpenStreetMap streets and localities (the blocks the bays are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- On-Street Parking Fees: the zones' prices, hours and longest stays, 1/4P at all times (City of Darwin) (license: City of Darwin page): https://www.darwin.nt.gov.au/resident-services/parking/on-street-parking-fees
+- Fees and Charges 2026/27: metered on-street car parking, "excludes public holidays" (City of Darwin) (license: City of Darwin): https://www.darwin.nt.gov.au/sites/default/files/2026-09/Car%20Parking%202026-27%20Fees%20and%20Charges.pdf
+- City Parking Location Map: "Public holidays are FREE all day" (City of Darwin) (license: City of Darwin page): https://www.darwin.nt.gov.au/resident-services/parking/parking-zones/city-parking-location-map
+- Parking Zones: loading zones, 1/4P, yellow lines and their $50 (City of Darwin) (license: City of Darwin page): https://www.darwin.nt.gov.au/resident-services/parking/parking-zones
+- Traffic Regulations 1999 (NT), reg 49: parking infringement penalties (as in force at 28 May 2026) (license: Law): https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12230
+- Traffic Regulations 1999 (NT), Schedule 3, Australian Road Rules r 179 and r 318: loading zones, signs on public holidays (license: Law): https://legislation.nt.gov.au/api/sitecore/Act/PDF?id=12346
+- NT public and regional holidays, 2026 and 2027 (NT Government) (license: NT Government page): https://nt.gov.au/nt-public-holidays
+
 ## Den Haag, Netherlands
 
 Map: https://curb.guide/den-haag. Rules page: https://curb.guide/den-haag/about. JSON: https://curb.guide/data/den-haag/city.json

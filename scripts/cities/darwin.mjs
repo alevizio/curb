@@ -36,6 +36,8 @@ const ARC = 'https://services6.arcgis.com/tVfesLETUHNU9Vna/arcgis/rest/services/
 export const SOURCES = {
   bays: { file: 'bays.geojson', layer: ARC + 'CBD_Parking/FeatureServer/0', item: 'https://www.arcgis.com/home/item.html?id=6f807097842e4ffa9fdd6639b7acaf31' },
   paystay: { file: 'paystay.geojson', layer: ARC + 'PayStayZones_Darwin/FeatureServer/0', item: 'https://www.arcgis.com/home/item.html?id=c0470bce519a4f718f79e304f937f430' },
+  // the City's meters and sign-plate assets (August 2026; no licence read): used only to leave bays out, nothing from it published
+  plates: { file: 'plates.geojson', layer: ARC + 'Assetic_Fleet_Plant_an_Merge1/FeatureServer/171' },
   osm: { page: 'https://www.openstreetmap.org/copyright' },
 };
 // the City's pages and the law behind the rules, the fees and the fines (read 16 December 2026, UTC)
@@ -144,6 +146,25 @@ export const HOLIDAYS = {
   '2027-12-27': 'Christmas Day (additional day)', '2027-12-28': 'Boxing Day (additional day)',
 };
 
+// ---------- what Street View found the data doesn't carry (owner pick 2026-12-16, "Fix and recheck") ----------------------------
+
+/** School kerbs: a school's Kiss & Go no parking at drop-off and pick-up ("8:00-9:30am and 2:35-3:05pm" on Lindsay Street) and its
+ *  crossing (Smith Street) aren't in the data, so the paid bays of these streets within SCHOOL_M of a school's grounds (OpenStreetMap
+ *  amenity=school) are left out. */
+export const SCHOOL_STREETS = /^(LINDSAY|SMITH) STREET$/;
+export const SCHOOL_M = 25;
+/** Zone changes since the bays' October 2025 edit: a City sign-plate asset (August 2026) whose zone isn't that of most of the paid
+ *  bays within PLATE_M of it (Woods Street's plate says Zone C over bays typed Zone B, its sign "ZONE C, P") leaves out the stretch of
+ *  those bays: on the plate's kerb, their zone's bays joined across gaps of PLATE_GAP m. */
+export const PLATE_M = 12, PLATE_GAP = 10;
+/** The paid zone most of `zones` (the nearby bays' Zone fields) are, when it isn't the plate's ("Zone C" plate, ["Zone B", …]). */
+export function plateMismatch(plateZone, zones) {
+  const n = {};
+  for (const z of zones) n[z] = (n[z] || 0) + 1;
+  const top = Object.entries(n).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0];
+  return top && /^Zone [ABC]$/.test(top[0]) && /^Zone [ABC]$/.test(plateZone) && top[0] !== plateZone ? top[0] : null;
+}
+
 // ---------- build ------------------------------------------------------------------------------------------------------------
 
 const LAT0 = -12.462, LON0 = 130.842;
@@ -153,6 +174,7 @@ const ROADS = 'trunk|trunk_link|primary|primary_link|secondary|secondary_link|te
 const BOX = '-12.475,130.828,-12.450,130.852';   // the CBD's bays, with a margin
 const roadsQ = `[out:json][timeout:300];(way["highway"~"^(${ROADS})$"](${BOX});way["highway"="service"]["name"](${BOX}););out body geom;`;
 const placesQ = `[out:json][timeout:300];rel["boundary"="administrative"]["admin_level"="9"](${BOX});out geom;`;
+const schoolsQ = `[out:json][timeout:300];(way["amenity"="school"](${BOX});rel["amenity"="school"](${BOX}););out tags geom;`;
 // a stricter rule wins where two meet on a kerb: a bay a car can't use (the piece stays blank rather than read free), then a
 // loading zone, then the paid zones (A, the dearest and shortest, first), then 1/4P
 export const RANK = { out: 8, loading: 7, paidA: 4.3, paidB: 4.2, paidC: 4.1, limit: 2 };
@@ -245,11 +267,43 @@ async function main() {
   }
   log(`placed ${placed.length} bays; not placed ${JSON.stringify(tally(unplaced, (x) => x))}`);
 
+  // 3b. what Street View found the data doesn't carry: school kerbs, and stretches whose sign plate names another zone
+  const schools = JSON.parse(await cached('osm-schools.json', () => overpassQ(schoolsQ), refresh)).elements.filter((e) => e.tags && e.tags.amenity === 'school')
+    .map((e) => ({ name: e.tags.name || '', ring: (e.geometry || (e.members || []).filter((m) => m.role !== 'inner').flatMap((m) => m.geometry || [])).map((g) => [g.lon, g.lat]) }))
+    .filter((x) => x.ring.length > 2);
+  const nearSchool = (c) => schools.find((x) => inPolys(c, [[x.ring]]) || F.along(c, x.ring).d <= SCHOOL_M);
+  for (const bay of placed) {
+    const sc = SCHOOL_STREETS.test(ws(bay.p.Street).toUpperCase()) && /^ZONE [ABC]$/.test(ws(bay.p.Zone).toUpperCase()) && nearSchool(bay.c);
+    if (sc) bay.school = sc.name || 'a school';
+  }
+  const plates = JSON.parse(await cached(SOURCES.plates.file, () => fetchLayer(SOURCES.plates.layer), refresh)).features.filter((f) => f.geometry && /^Zone [ABC]$/.test(f.properties.Zone || ''));
+  const dist = (a, b) => { const p = xy(a), q = xy(b); return Math.hypot(p[0] - q[0], p[1] - q[1]); };
+  const plateStretches = [];
+  for (const f of plates) {
+    const c = f.geometry.coordinates, near = bays.map((b) => [dist(b.c, c), b]).filter(([d]) => d < PLATE_M).sort((a, b) => a[0] - b[0]).slice(0, 4).map(([, b]) => b);
+    const other = plateMismatch(f.properties.Zone, near.map((b) => ws(b.p.Zone)));
+    if (!other) continue;
+    // the stretch: the plate's nearby bays of the other zone, grown along their kerb across gaps of PLATE_GAP m
+    const ids = new Set(near.map((b) => b.p.OBJECTID)), seeds = placed.filter((b) => ids.has(b.p.OBJECTID) && ws(b.p.Zone) === other);
+    if (!seeds.length) continue;
+    const kerb = placed.filter((b) => b.blk === seeds[0].blk && b.side === seeds[0].side && ws(b.p.Zone) === other);
+    const run = new Set(seeds);
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const b of kerb) if (!run.has(b) && [...run].some((r) => b.t0 <= r.t1 + PLATE_GAP && r.t0 <= b.t1 + PLATE_GAP)) { run.add(b); grew = true; }
+    }
+    for (const b of run) b.plate = f.properties.Zone;
+    plateStretches.push({ street: ws(seeds[0].p.Street), bays: other, plate: f.properties.Zone, n: run.size });
+  }
+  log(`${placed.filter((b) => b.school).length} paid bays along a school; ${plateStretches.length} stretches whose sign plate names another zone (${plateStretches.reduce((t, x) => t + x.n, 0)} bays)`);
+
   // 4. each bay's use and rules
   const paid = {}, paidKeys = new Map(), outWhy = [], useCount = {};
   const keyFor = (e) => { const k = JSON.stringify(e); if (!paidKeys.has(k)) { paidKeys.set(k, 'p' + (paidKeys.size + 1)); paid['p' + paidKeys.size] = e; } return paidKeys.get(k); };
   for (const bay of placed) {
-    const b = bayOf(bay.p.Zone, bay.ps);
+    let b = bayOf(bay.p.Zone, bay.ps);
+    if (b.use === 'paid' && bay.school) b = { use: 'out', why: 'along a school (its Kiss & Go and crossing hours aren\'t in the data)' };
+    else if (b.use === 'paid' && bay.plate) b = { use: 'out', why: 'its sign plate names another zone (a zone changed since the bays\' edit)' };
     const use = b.use === 'paid' ? 'paid' + b.zone : b.use;
     if (b.use === 'out') outWhy.push(b.why);
     const rules = b.use === 'out' ? null : rulesOf(b, keyFor);
@@ -355,7 +409,7 @@ async function main() {
       limit: 'A 1/4P bay (ZONE FREE SHORT TERM PARKING): free for 15 minutes at all times, public holidays too (the City: "time restrictions apply at all times"), the time limit kind (flag 512 | 1)',
       loading: LOADING_HOURS ? `A loading zone: no parking for other cars ${JSON.stringify(LOADING_HOURS)} (flag 32 | 1024), 15 minutes for goods vehicles, stopped by public holidays (r 318(3))` : 'A loading zone: no parking for other cars at all times (flag 32 | 1024 | 1: the data gives no hours, the stricter reading), 15 minutes for goods vehicles (the City\'s Parking Zones page)',
       holidays: 'The NT\'s public holidays (nt.gov.au) stop the paid zones (the City\'s Fees and Charges: "excludes public holidays") and any sign naming its days (Australian Road Rules r 318(3), NT Traffic Regulations Schedule 3); 1/4P bays hold at all times. Christmas Eve\'s and New Year\'s Eve\'s part days (7pm to midnight) and the Darwin Show Day (a regional holiday the City\'s pages don\'t name) are left out: rules stay in force',
-      leftOut: { bays: tally(outWhy, (x) => x), paystay: 'Bays in PayStay zones paid from 3:30pm only (Cavenagh Street and Lindsay Street): another rule holds before, not in the data', sweeping: 'The City\'s street sweeping layers give a frequency only (monthly, bi-monthly), no days or bans: not a parking rule' },
+      leftOut: { bays: tally(outWhy, (x) => x), schools: { streets: 'Lindsay Street, Smith Street', withinM: SCHOOL_M, schools: [...new Set(placed.filter((b) => b.school).map((b) => b.school))].sort() }, plateStretches, paystay: 'Bays in PayStay zones paid from 3:30pm only (Cavenagh Street and Lindsay Street): another rule holds before, not in the data', sweeping: 'The City\'s street sweeping layers give a frequency only (monthly, bi-monthly), no days or bans: not a parking rule' },
     },
     placement: { method: 'Each bay on the nearest block within 30 m that most of it lies along, favouring a block of its own street (the City\'s Street; another street only within 12 m) and one its long side runs along, on the side most of its outline lies; a bay within 2 m of the centreline is centre parking, left out. A side\'s rule of one use is drawn where its bays run 12 m or more, joined across 10 m gaps, run to the block\'s end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (a bay a car can\'t use, which leaves the piece blank, a loading zone, Zone A, B, C, 1/4P)',
       placedBays: placed.length, unplaced: tally(unplaced, (x) => x), byUse: useCount },
@@ -419,7 +473,7 @@ export function cityJson({ bounds, neighborhoods = [], fetched, edited }) {
       rule: 'CURB\'s Darwin covers the City of Darwin\'s CBD, bay by bay: Zone A ($3.30 an hour, 2 hours at most, Monday to Friday 8am to 5pm, and $2.00 on Saturdays 8am to 2pm), Zone B ($2.40 an hour, 3 hours at most) and Zone C ($2.00 an hour, $10.00 a day), both Monday to Friday 8am to 5pm; free 1/4P bays, 15 minutes at all times; and loading zones. Parking is free on Sundays and public holidays.',
       afterpass: 'Paid zones and 1/4P: a $40 fine past the time limit or without paying. Loading zones: only for goods vehicles loading, 15 minutes at most; a $50 fine for any other car.',
       when: 'Zones A, B and C are paid Monday to Friday 8am to 5pm, and Zone A also on Saturdays 8am to 2pm; after 5pm, on Sundays and on public holidays parking in them is free. 1/4P bays hold at all times.',
-      dataNotes: 'Every bay comes from the City of Darwin\'s CBD Parking Spaces (CC BY 4.0), the layer its own parking map draws, put on its side of the OpenStreetMap street; prices, hours and longest stays from the City\'s Fees and Charges 2026/27. The City publishes no yellow lines or no stopping zones, so the map has none: a kerb the map leaves blank is not in the data, not free. Left out: motorcycle, bus, taxi, disability and permit bays, the 30 and 15 minute bays on Harry Chan Avenue, and the Zone B bays of Cavenagh and Lindsay Streets paid only from 3:30pm.',
+      dataNotes: 'Every bay comes from the City of Darwin\'s CBD Parking Spaces (CC BY 4.0), the layer its own parking map draws, put on its side of the OpenStreetMap street; prices, hours and longest stays from the City\'s Fees and Charges 2026/27. The City publishes no yellow lines or no stopping zones, so the map has none: a kerb the map leaves blank is not in the data, not free. Left out: motorcycle, bus, taxi, disability and permit bays, the 30 and 15 minute bays on Harry Chan Avenue, the Zone B bays of Cavenagh and Lindsay Streets paid only from 3:30pm, the paid bays along the schools of Lindsay and Smith Streets (their drop-off hours aren\'t in the data), and four stretches whose signs name another zone than the data.',
       alerts: 'Alerts and calendar reminders run on Darwin time. Paid and 1/4P bays have none: start the parking timer, and it pings you before your time runs out.',
       holidays: 'On the Northern Territory\'s public holidays, Picnic Day among them, parking in Zones A, B and C is free all day, as the City says, and a sign that names its days doesn\'t apply (Road Rule 318). 1/4P bays still hold. The Darwin Show Day is a regional holiday the City\'s pages don\'t name: CURB keeps its rules. CURB\'s colours already know.',
       faq: [

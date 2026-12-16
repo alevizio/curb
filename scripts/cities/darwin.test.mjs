@@ -3,7 +3,7 @@
 // no daylight saving), and the built data.
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
-import { bayOf, psHour, rulesOf, paidEntry, ZONES, HOLIDAYS, cityJson, LOADING_HOURS } from './darwin.mjs';
+import { bayOf, psHour, rulesOf, paidEntry, ZONES, HOLIDAYS, cityJson, LOADING_HOURS, plateMismatch, SCHOOL_STREETS } from './darwin.mjs';
 
 const json = (f) => JSON.parse(fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'));
 // a PayStay row as the layer has it: Zone A's, and Cavenagh Street's Zone B paid from "1530" to "17"
@@ -35,6 +35,28 @@ describe('a bay\'s zone', () => {
     const b = bayOf('Zone C', PS_C_AS_B);
     expect(b).toEqual({ use: 'paid', zone: 'C', noPrice: true });
     expect(rulesOf(b, keyOf)[0][7]).toEqual({ zone: 'Zone C · the price on the meter' });
+  });
+});
+
+describe('what Street View found the data doesn\'t carry (owner pick 2026-12-16, "Fix and recheck")', () => {
+  it('a sign plate naming another zone than most of its bays (Woods Street: a Zone C plate over bays typed Zone B)', () => {
+    expect(plateMismatch('Zone C', ['Zone B', 'Zone B', 'Zone B'])).toBe('Zone B');
+    expect(plateMismatch('Zone A', ['Zone A', 'Zone A', 'ZONE MOTORCYCLE'])).toBe(null);
+    // (bays a car can't use, or a plate that isn't a paid zone's, decide nothing)
+    expect(plateMismatch('Zone A', ['ZONE DISABLED', 'ZONE DISABLED', 'Zone A'])).toBe(null);
+    expect(plateMismatch('Off Street', ['Zone B'])).toBe(null);
+    expect(plateMismatch('Zone B', [])).toBe(null);
+  });
+  it('school kerbs: Lindsay and Smith Streets only', () => {
+    expect(['LINDSAY STREET', 'SMITH STREET'].every((s) => SCHOOL_STREETS.test(s))).toBe(true);
+    expect(SCHOOL_STREETS.test('MITCHELL STREET')).toBe(false);
+  });
+  it('the build left them out: two schools\' kerbs and four stretches, nothing of the plates\' layer published', () => {
+    const r = json('data/darwin/report.json'), seg = fs.readFileSync(new URL('../../data/darwin/segments.json', import.meta.url), 'utf8');
+    expect(r.rules.leftOut.schools.schools.length).toBeGreaterThan(0);
+    expect(r.rules.leftOut.plateStretches).toHaveLength(4);
+    expect(seg).not.toMatch(/Assetic|AVRTLTNG|COD_[ABC]\d/);
+    expect(JSON.stringify(json('data/darwin/city.json'))).not.toMatch(/Assetic|sign-plate/);
   });
 });
 

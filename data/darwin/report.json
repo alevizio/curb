@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T05:38:23.804Z",
+ "generated": "2026-12-16T11:23:58.653Z",
  "in": {
   "bays": 2037,
   "edited": "2025-10-27",
@@ -46,10 +46,46 @@
     "motorcycles": 159,
     "a time limit with no hours in the data": 6,
     "other uses": 19,
+    "along a school (its Kiss & Go and crossing hours aren't in the data)": 29,
     "buses": 32,
     "taxis": 23,
+    "its sign plate names another zone (a zone changed since the bays' edit)": 49,
     "a zone paid 15.5 to 17 only (another rule outside it)": 16
    },
+   "schools": {
+    "streets": "Lindsay Street, Smith Street",
+    "withinM": 25,
+    "schools": [
+     "St Mary's Catholic Primary School",
+     "St Mary's Primary School"
+    ]
+   },
+   "plateStretches": [
+    {
+     "street": "ESPLANADE",
+     "bays": "Zone C",
+     "plate": "Zone B",
+     "n": 39
+    },
+    {
+     "street": "WOODS STREET",
+     "bays": "Zone B",
+     "plate": "Zone C",
+     "n": 6
+    },
+    {
+     "street": "ESPLANADE",
+     "bays": "Zone B",
+     "plate": "Zone C",
+     "n": 2
+    },
+    {
+     "street": "ESPLANADE",
+     "bays": "Zone B",
+     "plate": "Zone C",
+     "n": 2
+    }
+   ],
    "paystay": "Bays in PayStay zones paid from 3:30pm only (Cavenagh Street and Lindsay Street): another rule holds before, not in the data",
    "sweeping": "The City's street sweeping layers give a frequency only (monthly, bi-monthly), no days or bans: not a parking rule"
   }
@@ -62,19 +98,19 @@
    "in the middle of the road": 17
   },
   "byUse": {
-   "paidA": 614,
-   "out": 284,
+   "paidA": 613,
+   "out": 362,
    "limit": 68,
    "loading": 45,
-   "paidC": 502,
-   "paidB": 494
+   "paidC": 463,
+   "paidB": 456
   }
  },
  "sides": {
   "placed": 186,
   "skipped": {
    "loading under 12 m": 14,
-   "out under 12 m": 47,
+   "out under 12 m": 46,
    "paidA under 12 m": 5,
    "limit under 12 m": 6,
    "paidB under 12 m": 4,
@@ -82,21 +118,21 @@
   }
  },
  "out": {
-  "entries": 284,
+  "entries": 271,
   "blocks": 110,
   "cutBlocks": 89,
-  "sides": 362,
+  "sides": 345,
   "paidA": 136,
-  "paidB": 101,
-  "paidC": 92,
+  "paidB": 91,
+  "paidC": 85,
   "limit": 15,
   "loading": 18,
-  "blankPieceSides": 51,
+  "blankPieceSides": 66,
   "paidKeys": 6,
   "localities": [
    "Darwin City"
   ],
-  "segmentsMB": 0.11
+  "segmentsMB": 0.1
  },
  "holidays": {
   "kept": 27

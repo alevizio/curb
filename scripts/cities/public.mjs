@@ -128,6 +128,13 @@ export const PUBLIC = [
   // kerbs metered after 4pm); no clearways (no open data has them, and its about page says so); its title, about page and /cities card
   // say it covers the City's metered kerbs and loading zones where its sensors place them
   'melbourne',
+  // owner, 2026-12-16 (UTC), "Fix and recheck": data + licence + gates + Street View = publish (12 drawn sides read, all agree; the 2
+  // that disagreed, a school's Kiss & Go kerb and a stretch signed Zone C over bays typed Zone B, are left out now with every paid bay
+  // along the CBD's schools and the four stretches whose sign plate names another zone): Darwin, Australia's sixth and the Northern
+  // Territory's first, in Australian English; the City of Darwin's CBD bays (CC BY 4.0, credited) on OpenStreetMap streets (ODbL,
+  // segments.json marked), Zones A, B and C at the City's Fees and Charges 2026/27, free 1/4P bays and loading zones; no yellow lines
+  // or clearways (no data, and its about page says so); its title, about page and /cities card say it covers the CBD
+  'darwin',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

@@ -11,7 +11,7 @@
  "bounds": [
   [
    -12.4672,
-   130.8345
+   130.8346
   ],
   [
    -12.456,
@@ -24,7 +24,7 @@
  "neighborhoods": [
   {
    "name": "Darwin City",
-   "bbox": "130.8357,-12.4662,130.8462,-12.4567"
+   "bbox": "130.8359,-12.4662,130.8463,-12.4567"
   }
  ],
  "holidays": {
@@ -160,7 +160,7 @@
   "rule": "CURB's Darwin covers the City of Darwin's CBD, bay by bay: Zone A ($3.30 an hour, 2 hours at most, Monday to Friday 8am to 5pm, and $2.00 on Saturdays 8am to 2pm), Zone B ($2.40 an hour, 3 hours at most) and Zone C ($2.00 an hour, $10.00 a day), both Monday to Friday 8am to 5pm; free 1/4P bays, 15 minutes at all times; and loading zones. Parking is free on Sundays and public holidays.",
   "afterpass": "Paid zones and 1/4P: a $40 fine past the time limit or without paying. Loading zones: only for goods vehicles loading, 15 minutes at most; a $50 fine for any other car.",
   "when": "Zones A, B and C are paid Monday to Friday 8am to 5pm, and Zone A also on Saturdays 8am to 2pm; after 5pm, on Sundays and on public holidays parking in them is free. 1/4P bays hold at all times.",
-  "dataNotes": "Every bay comes from the City of Darwin's CBD Parking Spaces (CC BY 4.0), the layer its own parking map draws, put on its side of the OpenStreetMap street; prices, hours and longest stays from the City's Fees and Charges 2026/27. The City publishes no yellow lines or no stopping zones, so the map has none: a kerb the map leaves blank is not in the data, not free. Left out: motorcycle, bus, taxi, disability and permit bays, the 30 and 15 minute bays on Harry Chan Avenue, and the Zone B bays of Cavenagh and Lindsay Streets paid only from 3:30pm.",
+  "dataNotes": "Every bay comes from the City of Darwin's CBD Parking Spaces (CC BY 4.0), the layer its own parking map draws, put on its side of the OpenStreetMap street; prices, hours and longest stays from the City's Fees and Charges 2026/27. The City publishes no yellow lines or no stopping zones, so the map has none: a kerb the map leaves blank is not in the data, not free. Left out: motorcycle, bus, taxi, disability and permit bays, the 30 and 15 minute bays on Harry Chan Avenue, the Zone B bays of Cavenagh and Lindsay Streets paid only from 3:30pm, the paid bays along the schools of Lindsay and Smith Streets (their drop-off hours aren't in the data), and four stretches whose signs name another zone than the data.",
   "alerts": "Alerts and calendar reminders run on Darwin time. Paid and 1/4P bays have none: start the parking timer, and it pings you before your time runs out.",
   "holidays": "On the Northern Territory's public holidays, Picnic Day among them, parking in Zones A, B and C is free all day, as the City says, and a sign that names its days doesn't apply (Road Rule 318). 1/4P bays still hold. The Darwin Show Day is a regional holiday the City's pages don't name: CURB keeps its rules. CURB's colours already know.",
   "faq": [

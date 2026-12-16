@@ -292,6 +292,17 @@ describe('liveCity', () => {
     expect(id('Brisbane', 'Queensland')).toBe('brisbane');
     expect(id('Tweed Heads', 'New South Wales')).toBeNull();
   });
+  it('Darwin is found by Australia or the Northern Territory, and never for Darwin, Minnesota or California', () => {
+    for (const [city, region] of [['Darwin', ''], ['Darwin', 'Australia'], ['Darwin, Australia', ''], ['Darwin NT', ''], ['Darwin', 'Northern Territory'],
+      ['Darwin', 'NT'], ['Darwin', 'AU'], ['City of Darwin', ''], ['Darwin CBD', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('darwin') ? 'darwin' : null);
+    }
+    for (const [city, region] of [['Darwin', 'MN'], ['Darwin', 'Minnesota'], ['Darwin, MN', ''], ['Darwin', 'CA'], ['Darwin', 'California']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Palmerston', 'NT')).toBeNull();
+    expect(id('Alice Springs', 'Northern Territory')).toBeNull();
+  });
   it('Melbourne is found by Australia or Victoria, and never for Melbourne, Florida', () => {
     for (const [city, region] of [['Melbourne', ''], ['Melbourne', 'Australia'], ['Melbourne, Australia', ''], ['Melbourne VIC', ''], ['Melbourne', 'Victoria'],
       ['Melbourne', 'VIC'], ['Melbourne', 'AU'], ['City of Melbourne', '']]) {

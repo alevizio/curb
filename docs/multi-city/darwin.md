@@ -2,17 +2,19 @@
 
 Built 16 December 2026 (UTC) (`scripts/cities/darwin.mjs` → `data/darwin/`), following [city-build.md](city-build.md), Perth's and the Gold
 Coast's way of placing a City's bays on their kerb ([perth.md](perth.md), [gold-coast.md](gold-coast.md)) and their loading zones. CURB's sixth
-city in Australia, its first in the Northern Territory (Australia/Darwin: ACST, UTC+9:30 all year, no daylight saving). **A preview, not
-public**: Street View read 7 sides and 2 disagreed, more than the owner's 1 in 6 (below, with the owner's options). It covers the City of
-Darwin's CBD bays and says so. Every number below is in `data/darwin/report.json`. No people's names.
+city in Australia, its first in the Northern Territory (Australia/Darwin: ACST, UTC+9:30 all year, no daylight saving). **Public since 16
+December 2026 (UTC)** (`scripts/cities/public.mjs`; owner, "Fix and recheck": data + licence + gates + Street View = publish). The first
+Street View pass read 7 sides and 2 disagreed; the owner had both causes left out (the paid bays along the CBD's schools, the stretches
+whose sign plate names another zone), and the second pass read the map's drawn sides again: 12 of 12 agree. It covers the City of Darwin's
+CBD bays and says so. Every number below is in `data/darwin/report.json`. No people's names.
 
 ## Short version
 
-- **362 kerb sides on 110 blocks** (284 blocks and pieces; 89 blocks cut where a zone begins or ends), from the City's CBD bays:
+- **345 kerb sides on 110 blocks** (271 blocks and pieces; 89 blocks cut where a zone begins or ends), from the City's CBD bays:
   - **Zone A**, 136 sides (4.0 km): $3.30 an hour Monday to Friday 8am to 5pm and $2.00 on Saturdays 8am to 2pm, 2 hours at most (the shared
     paid card: "$3.30 an hour · 2 hours max", "Zone A"; on a Saturday "$2.00 … Zone A · Saturday rate").
-  - **Zone B**, 101 sides (2.9 km): $2.40 an hour, 3 hours at most, Monday to Friday 8am to 5pm.
-  - **Zone C**, 92 sides (2.9 km): $2.00 an hour, $10.00 a day, Monday to Friday 8am to 5pm, no longest stay (its signs read "P" with no
+  - **Zone B**, 91 sides (2.7 km): $2.40 an hour, 3 hours at most, Monday to Friday 8am to 5pm.
+  - **Zone C**, 85 sides (2.7 km): $2.00 an hour, $10.00 a day, Monday to Friday 8am to 5pm, no longest stay (its signs read "P" with no
     hours limit); the Esplanade's Zone C bays in the one PayStay polygon priced as Zone B show their hours without a price.
   - **1/4P**, 15 sides: free for 15 minutes at all times, public holidays too (the time limit kind, "Free for 15 min").
   - **Loading zones**, 18 sides: at all times (the data gives no hours: the stricter reading), 15 minutes for goods vehicles, Perth's words.
@@ -22,6 +24,11 @@ Darwin's CBD bays and says so. Every number below is in `data/darwin/report.json
 - **Left out, blank on the map**: motorcycle (159), bus (32), taxi (23), disability (29), permit and "other" bays; the 30 and 15 minute
   bays of Harry Chan Avenue (6: no hours); 16 Zone B bays in the two PayStay zones paid from 3:30pm only (Cavenagh and Lindsay Streets:
   another rule holds before, not in the data); 6 bays in an off-street car park's zone; centre parking. A blank kerb is not free.
+- **Left out after Street View** (owner pick 2026-12-16, "Fix and recheck"): the paid bays of Lindsay and Smith Streets within 25 m of a
+  school's grounds (OpenStreetMap amenity=school: St Mary's; 35 bays: a Kiss & Go no parking and a school crossing the data doesn't
+  carry), and four stretches whose sign plate names another zone than their bays (49 bays: 39 Zone C bays on the Esplanade under a Zone B
+  plate, Woods Street's 6 Zone B bays signed Zone C, two pairs of Zone B bays on the Esplanade under Zone C plates). The plates are the
+  City's sign-plate assets (August 2026, no licence read): read only to leave bays out, nothing from them is published.
 - **No yellow lines, no stopping zones or clearways**: the City publishes none. Its sweeping layers give a frequency only (monthly,
   bi-monthly), no days or bans: left out (not a parking rule).
 
@@ -69,7 +76,9 @@ check takes a price with no longest stay (Zone C's "$2.00 an hour" runs straight
 
 Read on 16 December 2026 (UTC) in Claude in Chrome (imagery August and September 2026). Darwin's kerbs carry few signs: a zone sign with
 a green PayStay plate ("Zone Number 80001602") on a pole at a stretch's end, often with a "P Pay here" touch and go plate below; most are
-aimed with the City's sign-plate assets. 7 sides read: 5 agree (2 in part), **2 disagree**.
+aimed with the City's sign-plate assets. First pass (rows 1 to 7): 7 read, 5 agree (2 in part), **2 disagree**, both now left out with
+their causes (above). Second pass (rows 8 to 15) after the fix. **The sides the map draws: 12 read, 12 agree** (5 of them in part: a zone
+letter or hours too small, or Nov 2023 imagery); row 4's side is no longer drawn (in the Esplanade's left out stretch).
 
 | # | Side (block) | The map | The street | Imagery | |
 |---|---|---|---|---|---|
@@ -78,8 +87,16 @@ aimed with the City's sign-plate assets. 7 sides read: 5 agree (2 in part), **2 
 | 3 | McLachlan Street, southeast side, Mitchell Street to Smith Street (8003182423-835320688.2) | Zone B: $2.40, Mon to Fri 8am to 5pm, 3 hours | PayStay plate over "3P 8-5", a "P Pay here" plate below | Aug 2026 | Agrees |
 | 4 | Esplanade, southwest side, at Peel Street (6410672075-29591646.3) | Zone C: $2.00, Mon to Fri 8am to 5pm, no longest stay | PayStay plate over "P" with no hours number | Sep 2026 | Agrees in part (its zone letter and hours too small) |
 | 5 | Shepherd Street, southeast side, Cavenagh Street to Woods Street (3728541902-29591804.2) | Loading zone, any time, 15 min | "LOADING ZONE", its lower lines faded white; LOADING painted on the bays | Aug 2026 | Agrees in part (its hours, if any, unreadable) |
-| 6 | Lindsay Street, northwest side, Smith Street to Cavenagh Street (6410673313-29634789.3, .4) | Zone B, Mon to Fri 8am to 5pm, 3 hours | "KISS & GO ZONE / NO PARKING / 8:00-9:30am and 2:35-3:05pm" on the school's fence; a school crossing on Smith Street | Aug 2026 | **Disagrees**: no parking at school drop-off and pick-up, not in the data (the map the looser) |
-| 7 | Woods Street, southwest side, Lindsay Street to Shepherd Street (29591803-29591804.1) | Zone B: $2.40, 3 hours | A PayStay plate over "ZONE C, P, 8-5" ↔ (the City's plate asset there: Zone C) | Aug 2026 | **Disagrees**: signed Zone C, all day; the bays (October 2025) say Zone B (the map the stricter) |
+| 6 | Lindsay Street, northwest side, Smith Street to Cavenagh Street (6410673313-29634789.3, .4) | Zone B, Mon to Fri 8am to 5pm, 3 hours | "KISS & GO ZONE / NO PARKING / 8:00-9:30am and 2:35-3:05pm" on the school's fence; a school crossing on Smith Street | Aug 2026 | **Disagrees**: no parking at school drop-off and pick-up, not in the data (the map the looser). Fixed: left out |
+| 7 | Woods Street, southwest side, Lindsay Street to Shepherd Street (29591803-29591804.1) | Zone B: $2.40, 3 hours | A PayStay plate over "ZONE C, P, 8-5" ↔ (the City's plate asset there: Zone C) | Aug 2026 | **Disagrees**: signed Zone C, all day; the bays (October 2025) say Zone B (the map the stricter). Fixed: left out |
+| 8 | Manton Street, northwest side (29591329-29591289.2) | Zone B: $2.40, Mon to Fri 8am to 5pm, 3 hours | PayStay plate over "PAY DISPLAY ZONE B, 3P, TICKET, 8:00-5:00 MON-FRI" ↔ | Aug 2026 | Agrees |
+| 9 | Woods Street, northeast side, Manton Street (29591329-12666418171.2) | Zone C: $2.00, Mon to Fri 8am to 5pm, no longest stay | PayStay plate over "P" and its hours, no hours number | Nov 2023 | Agrees in part (its zone letter too small) |
+| 10 | Shadforth Lane, southwest side, Nuttall Place to Peel Street (446187591-29591757.2) | Zone A, as row 1 | PayStay plate over "PAY DISPLAY TICKETS ZONE A, 2P 8:00-5:00 MON-FRI, 2P 8:00-2:00 SAT" → | Aug 2026 | Agrees |
+| 11 | Woods Street, northeast side, Knuckey Street (545774408-29591504.2) | Zone B, as row 8 | "PAY DISPLAY ZONE B, 3P, TICKET, 8:00-5:00 MON-FRI" beside "LOADING ZONE … 15 MINUTES …" pointing away | Aug 2026 | Agrees |
+| 12 | Gardiner Street, northwest side (29591290-29591375.2) | Zone B, as row 8 | PayStay plate over "PAY DISPLAY ZONE B, 3P, TICKET, 8:00-5:00 MON-FRI" | Aug 2026 | Agrees |
+| 13 | Mitchell Street, northeast side, Knuckey Street (446187592-6410672080.1) | Zone A, as row 1 | "2P …, 2P …", its zone line too small | 2025 or 2026 | Agrees in part |
+| 14 | Esplanade, south side, Herbert Street to Smith Street (29591643-29635838.2) | Zone C, as row 9 | PayStay plate over "P", no hours number | 2024 | Agrees in part |
+| 15 | Harry Chan Avenue, northeast side (5215071483-3085427703.1) | Zone A, as row 1 | PayStay plate over "ZONE A, 2P …, 2P …" | Aug 2026 | Agrees |
 
 Not counted, the imagery couldn't tell: Cavenagh Street's angle bays (Knuckey Street to Litchfield Street: no sign in reach), Knuckey Street's
 southeast side (a sign edge on behind a tree), Searcy, Peel, Edmunds (a 2018 user pano), Bennett and Woods Streets (no sign in reach), the
@@ -95,17 +112,22 @@ beside bays; the 4 that don't are Woods Street's (row 7) and three on the Esplan
 
 ## Open questions
 
-For the owner (Street View: 2 of 7 disagree, over 1 in 6; nothing launched):
-1. **School kerbs** (row 6): leave out the Zone A, B and C bays along Darwin's CBD schools (Lindsay and Smith Streets, where the Kiss & Go
-   and the school crossing are), keep them as they are and let the sheet say the sign wins, or wait for the City's word?
-2. **Zone changes since the bays' October 2025 edit** (row 7): use the City's sign-plate assets (August 2026; their licence not read) to
-   leave out a stretch whose plate names another zone (4 plates), or keep the bays' zones?
-3. **Loading zones at all times**: kept in force at every hour (no hours in the data; two signs read, their hours unreadable). Keep, or
-   leave the 18 sides out until the City says?
-Then read 5 or more sides again (12 or more, at most 2 disagreeing) before launch.
+For the owner (answered 16 December 2026, "Fix and recheck"): school kerbs left out; the sign-plate assets used only to leave out the
+four stretches whose plate names another zone; loading zones kept at all times. Still open: Zone C's longest stay (the Fees and Charges'
+"4P" against the signs' "P": none kept), the Darwin Show Day (kept paid).
 
 For the City (not written to): whether the bays layer is current (Woods Street, the Esplanade); school zone and Kiss & Go hours; loading
-zone hours; whether the Darwin Show Day is free; Zone C's longest stay (the Fees and Charges' "4P" against the signs' "P").
+zone hours; whether the Darwin Show Day is free; the sign-plate assets' licence.
+
+## Launch (16 December 2026, UTC)
+
+`darwin` joined PUBLIC in `scripts/cities/public.mjs`, then the generators in [launch-when-approved.md](launch-when-approved.md)'s order
+(configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node scripts/cities/og-city.mjs
+darwin` (the share card: a 2P / MON - FRI / 8 AM - 5 PM sign, "$3.30 an hour to 5pm", "from City of Darwin open data") and `npm run
+build:llms`, with: its pin and card on Oceania's map on /cities (the card's tag Darwin CBD and its note, the City's CBD bays), /darwin/about
+and 1 street page, the sitemaps, a first visit in Darwin opening it, Request a city knowing Darwin by Australia or the Northern Territory and
+never answering for Darwin, Minnesota or California (api/_live-cities.js), app events from it counting, and the README's and /about's 69
+cities.
 
 ## Build
 

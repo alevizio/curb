@@ -1,7 +1,7 @@
 {
-  "name": "CURB Darwin (preview)",
+  "name": "CURB Darwin",
   "short_name": "CURB Darwin",
-  "description": "Darwin parking rules, block by block. A preview on the City of Darwin's open data.",
+  "description": "Darwin parking rules, block by block, from the City of Darwin's open data.",
   "start_url": "/darwin",
   "scope": "/",
   "display": "standalone",
