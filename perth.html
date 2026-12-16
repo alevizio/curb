@@ -1148,7 +1148,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
   <p class="wlead">Street sweeping maps for <b class="ncities">66 cities</b>.</p>
-  <p>You're on Perth's map. CURB's Perth covers the City of Perth's own streets, mostly the CBD, bay by bay: clearways in the peaks, usually 7:30 to 9am and 4:15 to 6pm on weekdays, where Main Roads WA tows; meters, mostly 8am to 6pm Monday to Saturday at $7.00 an hour in the CBD, with their time limits; free time limits; and resident permit zones. Tap where you parked for the rules.</p>
+  <p>You're on Perth's map. CURB's Perth covers the City of Perth's own streets, mostly the CBD, bay by bay: clearways in the peaks, usually 7:30 to 9am and 4:15 to 6pm on weekdays, where Main Roads WA tows; meters, mostly 8am to 6pm Monday to Saturday at $7.00 an hour in the CBD, with their time limits, many free with the limit at weekends or on Sunday afternoons; free time limits; loading zones; and resident permit zones. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
     <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
@@ -1157,7 +1157,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   <button class="btn-go" id="welcomeGo">Show me the map</button>
   <a class="wabout" href="/perth/about">How it works →</a>
   <nav class="wcities" aria-label="Other cities"><p>Other cities</p><ul id="wcityList"><li><a href="/cities">See them all →</a></li></ul></nav>
-  <details class="whoods"><summary>Perth neighborhoods</summary><ul><li><a href="/perth?bbox=115.8135,-31.9879,115.8259,-31.9713" data-bbox="115.8135,-31.9879,115.8259,-31.9713">Crawley</a></li><li><a href="/perth?bbox=115.8685,-31.9621,115.8805,-31.9494" data-bbox="115.8685,-31.9621,115.8805,-31.9494">East Perth</a></li><li><a href="/perth?bbox=115.8114,-31.9777,115.8141,-31.9708" data-bbox="115.8114,-31.9777,115.8141,-31.9708">Nedlands</a></li><li><a href="/perth?bbox=115.8522,-31.9483,115.8597,-31.9437" data-bbox="115.8522,-31.9483,115.8597,-31.9437">Northbridge</a></li><li><a href="/perth?bbox=115.8458,-31.9603,115.8695,-31.9474" data-bbox="115.8458,-31.9603,115.8695,-31.9474">Perth CBD</a></li><li><a href="/perth?bbox=115.8356,-31.9549,115.8481,-31.9432" data-bbox="115.8356,-31.9549,115.8481,-31.9432">West Perth</a></li></ul></details><a class="whoodlink" href="/perth/n">Perth, street by street →</a>
+  <details class="whoods"><summary>Perth neighborhoods</summary><ul><li><a href="/perth?bbox=115.8135,-31.9879,115.8259,-31.9713" data-bbox="115.8135,-31.9879,115.8259,-31.9713">Crawley</a></li><li><a href="/perth?bbox=115.8686,-31.9618,115.8818,-31.9491" data-bbox="115.8686,-31.9618,115.8818,-31.9491">East Perth</a></li><li><a href="/perth?bbox=115.8114,-31.9777,115.8141,-31.9708" data-bbox="115.8114,-31.9777,115.8141,-31.9708">Nedlands</a></li><li><a href="/perth?bbox=115.8525,-31.9484,115.8603,-31.9439" data-bbox="115.8525,-31.9484,115.8603,-31.9439">Northbridge</a></li><li><a href="/perth?bbox=115.8459,-31.9601,115.8693,-31.9474" data-bbox="115.8459,-31.9601,115.8693,-31.9474">Perth CBD</a></li><li><a href="/perth?bbox=115.8356,-31.9549,115.8481,-31.9431" data-bbox="115.8356,-31.9549,115.8481,-31.9431">West Perth</a></li></ul></details><a class="whoodlink" href="/perth/n">Perth, street by street →</a>
   <p class="wfoot">Free, no account. <a href="https://catalogue.data.wa.gov.au/dataset/perth-parking-bays-restrictions" target="_blank" rel="noopener">Parking data: City of Perth (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL)</a>. The posted sign always wins.</p>
 </div>
 
@@ -1218,7 +1218,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="perth";</script>
-<script src="/lib/city-configs.js?v=6181b598"></script>
+<script src="/lib/city-configs.js?v=bd0c3605"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-gb.js?v=bd3c9b7a"></script>
 <script>window.CURB_GB&&CURB_GB.startI18n([["No parking","Clearway"],["no parking","clearway"],["NO PARKING","CLEARWAY"]],{dialect:'en-AU'});</script>
@@ -1643,15 +1643,16 @@ const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;
 // Buenos Aires (city.json `kinds`, lib/city.js): a side the City says is free all day, or never allowed (no stopping either),
 // is one row carrying its kind, with no next time. Its own color and words (owner pick 2026-12-13, look A): green free, gray
 // never, ink no stopping. San Francisco's and the other cities' rows never carry a kind.
-const isPermitRow=r=>!!r&&(Number(r.flags)&256)!==0, banWord=r=>isPermitRow(r)?'Permit holders only':'No parking';
-const sideKind=rows=>{const k=(rows&&rows[0]&&rows[0].kind)||null;return k==='never'&&isPermitRow(rows[0])?'permit':k;};
+const isPermitRow=r=>!!r&&(Number(r.flags)&256)!==0, isLoadingRow=r=>!!r&&(Number(r.flags)&1024)!==0, banWord=r=>isPermitRow(r)?'Permit holders only':isLoadingRow(r)?'Loading zone':'No parking';
+const sideKind=rows=>{const k=(rows&&rows[0]&&rows[0].kind)||null;return k==='never'&&isPermitRow(rows[0])?'permit':k==='never'&&isLoadingRow(rows[0])?'loading':k;};
 const KIND={free:{rank:2,head:'All day',kicker:'Free parking',v:'Free all day',badge:'FREE',fact:'Free',cls:'ok'},
   never:{rank:1,head:'Any time',kicker:'No parking',v:'No parking, any time',badge:'NO PARKING',fact:'Never',cls:'never'},
   nostop:{rank:1,head:'Any time',kicker:'No parking or stopping',v:'No parking or stopping, any time',badge:'NO STOPPING',fact:'No stopping',cls:'nostop'},
   paid:{rank:2,head:'',kicker:'Paid parking',v:'Paid parking',badge:'PAID',fact:'Paid',cls:'paid'},
   disc:{rank:2,head:'',kicker:'Time limit',v:'Time limit',badge:'TIME LIMIT',fact:'Time limit',cls:'disc'},
-  permit:{rank:1,head:'Any time',kicker:'Permit holders only',v:'Permit holders only, any time',badge:'PERMIT HOLDERS',fact:'Permit only',cls:'never'}};   // a paid head is the side's own (openSheet)
-const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='disc'?'--disc':k==='never'||k==='permit'?'--gray':'--ink');
+  permit:{rank:1,head:'Any time',kicker:'Permit holders only',v:'Permit holders only, any time',badge:'PERMIT HOLDERS',fact:'Permit only',cls:'never'},
+  loading:{rank:1,head:'Any time',kicker:'Loading zone',v:'Loading zone, any time',badge:'LOADING ZONE',fact:'Loading zone',cls:'never'}};   // a paid head is the side's own (openSheet)
+const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='disc'?'--disc':k==='never'||k==='permit'||k==='loading'?'--gray':'--ink');
 // A paid side's next paid window (its rows' kindRules, lib/city.js): "Paid until 8 PM" while it runs, "Free until Mon 8AM" before;
 // `rule` is the rule it comes from (its rate, paidCard)
 const paidNext=row=>((row&&row.kindRules)||[]).map(r=>{const n=nextSweep(r);return n&&Object.assign(n,{rule:r});}).filter(Boolean).sort((a,b)=>a.start-b.start)[0]||null;
@@ -1704,42 +1705,56 @@ function limitStay(row,pn,now){
     if(!nx){end=+w.end;break;}
     if(+nx.start>+w.end){end=+nx.start;break;}
     w=nx;}
+  // (a side paid in other hours, mixKind: never past their start)
+  for(const r of (row&&row.mixPaid)||[]){const n=nextSweep(r,now);if(n&&+n.start>+now&&+n.start<end)end=+n.start;}
   return {mins:m,at:end,kicker:m?'Free for '+limitMins(m):KIND.disc.kicker,head:'Until '+stayAt(end,now)};
 }
 // the parking timer's first chip on a time limited side in its hours: the stay's end, where the limit runs out within them
 function limitChip(row,now){const pn=row&&paidNext(row);if(!pn||now<+pn.start||now>=+pn.end)return null;
   const st=limitStay(row,pn,new Date(now));return st.mins&&st.at===now+st.mins*6e4?{at:st.at,mins:st.mins,why:curbTimer.limitWords(st.mins)+' limit'}:null;}
 function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}
-// a side paid in set hours and no parking in others (scripts/cities/city-page.mjs MIX_JS)
+// a side paid in set hours and no parking in others, or free with a time limit in others (scripts/cities/city-page.mjs MIX_JS)
 function markMix(rows){
   const by={};
   for(const r of rows)if(!r.kind){const k=r.cnn+'|'+sideKeyOf(r);(by[k]=by[k]||[]).push(r);}
-  for(const k in by){const s=by[k],paid=s.filter(r=>r.flags&128);
-    if(paid.length&&s.some(r=>(r.flags&32)&&!(r.flags&384)))s.forEach(r=>{r.kindRules=paid;r.mix=s;});}
+  for(const k in by){const s=by[k],paid=s.filter(r=>r.flags&128),lim=s.filter(r=>(r.flags&512)&&!(r.flags&128));
+    if(paid.length&&(lim.length||s.some(r=>(r.flags&32)&&!(r.flags&384))))s.forEach(r=>{r.kindRules=paid;r.mix=s;if(lim.length){r.mixPaid=paid;r.mixLim=lim;}});}
   return rows;
 }
 if(window.PLACE){const ro=PLACE.rowsOf,ri=PLACE.rowsIn,ov=PLACE.overview;
   PLACE.rowsOf=b=>markMix(ro(b));PLACE.rowsIn=(...a)=>markMix(ri(...a));PLACE.overview=bs=>{const o=ov(bs);o.forEach(x=>markMix(x.rules));return o;};}
 function mixNow(rows,now=new Date()){
-  const r0=rows&&rows[0],pn=r0&&r0.mix&&paidNext(r0); if(!pn)return null;
-  const on=now>=pn.start&&now<pn.end,res=rows.filter(r=>!(r.flags&128));
+  const r0=rows&&rows[0],pn=r0&&r0.mix&&paidNext(r0.mixPaid?{kindRules:r0.mixPaid}:r0); if(!pn)return null;
+  const on=now>=pn.start&&now<pn.end,res=rows.filter(r=>!(r.flags&640));
   // the residents' window that ends first after t (the one on at t, else the next), and its row
   const next=t=>{let w=null,row=null;for(const r of res){const n=nextSweep(r,t);if(n&&(!w||+n.start<+w.start)){w=n;row=r;}}return w&&{w,row};};
   const c0=on?null:next(now),cur=c0&&+c0.w.start<=+now?c0:null;
   let until=cur&&cur.w;
   for(let i=0;until&&i<40;i++){const x=next(until.end);if(!x||+x.w.start>+until.end)break;until=x.w;}
   const a=next(on?pn.end:until?until.end:now);
-  return {on,pn,cur,until,arm:a&&a.w,armRow:a?a.row:res[0]};
+  // a side free with a time limit in some hours: its time limited window now or next (ln), whether it runs now (lon), and whichever
+  // of it and the paid one comes first (nx)
+  const ln=r0.mixLim?paidNext({kindRules:r0.mixLim}):null,lon=!!ln&&!on&&now>=ln.start&&now<ln.end,nx=ln&&+ln.start<+pn.start?ln:pn;
+  return {on,pn,cur,until,arm:a&&a.w,armRow:a?a.row:res[0],lim:!!r0.mixLim,ln,lon,nx};
 }
+// a free hour of a side time limited in some: not paid, time limited or no parking now, and no no parking hours before its next
+// paid or time limited ones
+const mixFree=m=>!!m&&m.lim&&!m.on&&!m.cur&&!m.lon&&!(m.arm&&+m.arm.start<+m.nx.start);
+// what such a side reads as at the hour, its rows reading that kind's rules: paid, the time limit, or in a free hour whichever comes
+// first; null in its no parking hours, or a free hour before them (a side with no time limited hours: always null)
+function mixKind(rows,m){if(!m||!m.lim)return null;
+  const k=m.on?'paid':m.lon?'disc':mixFree(m)?(m.nx===m.ln?'disc':'paid'):null;
+  rows.forEach(r=>{r.kindRules=k==='disc'?r.mixLim:r.mixPaid;});return k;}
 // outside its paid hours: "Permit holders only until Mon 9AM" in its residents' hours, to when they end (the verdict says it in
-// two lines); else "Park until Sat 7PM", when they begin (the other side's row, the hover card)
+// two lines); else "Park until Sat 7PM", when they begin (the other side's row, the hover card); a side time limited in some
+// hours, the time limit's name in them, "Free until Sun 12PM" in a free hour
 const mixEnd=m=>sweepWords({...m.until,fromH:m.until.toH,start:m.until.end},new Date()).head;
-const mixUntil=m=>m.cur?'No parking until '+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
+const mixUntil=m=>m.lon?KIND.disc.v:mixFree(m)?'Free until '+sweepWords(m.nx,new Date()).head:m.cur?'No parking until '+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
 const mixRes=rows=>{const m=mixNow(rows);return !!(m&&m.cur);};
 // its color in the citywide view, from any of its rows: paid in its hours, red in the residents', else by the residents' hours
-// ahead, as any side's (worked out once a minute a side)
+// ahead, as any side's (worked out once a minute a side); the time limit's in its time limited hours, green in a free hour
 function mixStatus(r){const P=r.kindRules,t=Math.floor(Date.now()/6e4);
-  if(P._t!==t){const m=mixNow(r.mix);P._t=t;P._st=!m?statusFor(null):m.on?{rank:KIND.paid.rank,color:kindColor('paid')}:m.cur?{rank:5,color:getCSS('--red')}:statusFor(m.arm);}
+  if(P._t!==t){const m=mixNow(r.mix);P._t=t;P._st=!m?statusFor(null):m.on?{rank:KIND.paid.rank,color:kindColor('paid')}:m.cur?{rank:5,color:getCSS('--red')}:m.lon?{rank:KIND.disc.rank,color:kindColor('disc')}:mixFree(m)?{rank:2,color:getCSS('--green')}:statusFor(m.arm);}
   return P._st;}
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
@@ -2093,7 +2108,7 @@ async function fillRange(cnn){
 // order used to win, so a Tue+Fri side could say "Park until Fri" (and arm Fri) when Tue came first.
 const sideKeyOf=r=>r.blockside||r.cnnrightleft||'C';
 function sideNext(rows){
-  const mx=mixNow(rows); if(mx)return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}:mx.cur?{best:{...mx.cur.w,end:mx.until.end},bestRow:mx.cur.row,rank:5,color:getCSS('--red')}:{best:mx.arm,bestRow:mx.armRow,...statusFor(mx.arm)};
+  const mx=mixNow(rows); if(mx){const mk=mixKind(rows,mx);return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}:mx.cur?{best:{...mx.cur.w,end:mx.until.end},bestRow:mx.cur.row,rank:5,color:getCSS('--red')}:mk?{best:mx.arm,bestRow:mx.armRow,...(mx.lon?{rank:KIND.disc.rank,color:kindColor('disc')}:{rank:2,color:getCSS('--green')}),kind:mk}:{best:mx.arm,bestRow:mx.armRow,...statusFor(mx.arm)};}
   const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};
   let best=null,bestRow=rows.find(r=>!isHolidayRow(r))||rows[0],rank=0,color=getCSS('--gray');
   rows.forEach(r=>{const ns=nextSweep(r);const st=statusFor(ns); if(st.rank>rank||(st.rank===rank&&ns&&best&&+ns.start<+best.start)){rank=st.rank;color=st.color;best=ns;bestRow=r}});
@@ -2133,7 +2148,7 @@ function drawSegments(rows){
       const {best,bestRow,rank,color,kind}=sideNext(s.rows);
       const ll=offsetLine(center, off, signs[s.key]);
       const side={key:s.key, blockside:s.blockside, rows:s.rows, row:bestRow, ns:best, color, kind, latlngs:ll, mid:ll[Math.floor(ll.length/2)]};
-      const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);
+      const tipCls=()=>mixFree(s.rows[0].mixLim&&mixNow(s.rows))?'ok':kind?KIND[kind].cls:verdictClass(side.ns);
       group.sides.push(side);
       segCacheAll.push({group, side});  // routes layer reads this — color toggles never starve it
       // status filter (legend): a visibility lens for the CURB LINES only —
@@ -2267,7 +2282,7 @@ function alertSpotFor(group, side, armNs, armRow){
   // earliest next sweep across them each tick (the "forever-watch"). `rule` = the row that produced
   // `ns`, kept for back-compat; cnn+sideKey identify this curb (also the saved-alert key).
   const ruleOf=r=>({weekday:r.weekday,fromhour:r.fromhour,tohour:r.tohour,
-    week1:r.week1,week2:r.week2,week3:r.week3,week4:r.week4,week5:r.week5,holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&317?{flags:r.flags&317}:{})});
+    week1:r.week1,week2:r.week2,week3:r.week3,week4:r.week4,week5:r.week5,holidays:r.holidays||'0',...(r.months?{months:r.months}:{}),...(r.dates?{dates:r.dates.filter(d=>d>=todayISO())}:{}),...(r.flags&1341?{flags:r.flags&1341}:{})});
   const r0=armRow;
   // the block's avg ticket time flavors the copy
   const _et=enfFor(group.cnn, r0&&normDay(r0.weekday));
@@ -2281,7 +2296,7 @@ function alertSpotFor(group, side, armNs, armRow){
     nextSweepISO: armNs.start.toISOString(), leadMinutes: 30, multi: 1, ...(CITY!=='sf'?{city:CITY}:{}),
     level: getAlertLevel(), voice: getAlertVoice(), ...(['fr','es'].includes(document.documentElement?.lang)?{lang:document.documentElement.lang}:{}),
     ...(_et?{tip:fmtMin(_et.avg)}:{}),
-    ...(r0?{rule:ruleOf(r0), rules:(side.rows||[r0]).filter(r=>!r.mix||!(r.flags&128)).map(ruleOf), cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),
+    ...(r0?{rule:ruleOf(r0), rules:(side.rows||[r0]).filter(r=>!r.mix||!(r.flags&640)).map(ruleOf), cnn:String(group.cnn||''), sideKey:String(side.key||'')}:{}),
     ...(!a.night&&+a.eve>Date.now()+6e5&&+a.eve<+armNs.start?{eveningISO:a.eve.toISOString()}:{}),
     ...(!a.night&&a.morn&&+a.morn>Date.now()+6e5?{morningISO:a.morn.toISOString()}:{})
   };
@@ -2317,7 +2332,7 @@ function openSheet(group, activeKey){
     if(pn&&now>=pn.start&&now<pn.end&&_kind==='disc'){const st=limitStay(active.rows[0],pn,now);kicker=st.kicker;head=st.head;}
     else if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
   // a side paid, then no parking (mixNow): outside its paid hours, its no parking hours read as any no parking side's
-  const _mix=!!(active.rows[0]&&active.rows[0].mix);
+  const _mix=!!(active.rows[0]&&active.rows[0].mix&&active.rows[0].mix.some(r=>(r.flags&32)&&!(r.flags&384)));
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
@@ -2335,7 +2350,7 @@ function openSheet(group, activeKey){
     const e=enfFor(group.cnn, normDay(r.weekday));
     const sw=swpFor(group.cnn, normDay(r.weekday));
     return `<div class="srow tap" data-side="${s.key}" role="button" tabindex="0" aria-label="Switch to the ${(s.blockside||'other').replace(/ side$/i,'')} side">
-      <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">${ban?(ban===true||!isPermitRow(r)?'NO PARKING':'PERMIT HOLDERS'):'STREET CLEANING'}</div></div>
+      <div class="badge ${act?'now':''}"><div class="d${hol?' hd':''}">${day}</div><div class="t">${badgeWin(r.fromhour,r.tohour)}</div><div class="sc">${ban?(ban===true||!isPermitRow(r)?(isLoadingRow(r)?'LOADING ZONE':'NO PARKING'):'PERMIT HOLDERS'):'STREET CLEANING'}</div></div>
       <div class="smeta">
         <div class="nm">${s.blockside||'Curbside'}${hol?' · holiday schedule':allW?' · every week':''}</div>
         <div class="nx ${rp.cls}${so?' sn':''}">${so?so.line:rp.short||rp.txt}</div>
@@ -2383,14 +2398,14 @@ function openSheet(group, activeKey){
   const _banSeason=_ban&&_ar.months&&window.PLACE?PLACE.seasonText(_ar.months):null;
   // a ban on all seven days: "every night" (Chicago 3 to 7 AM), "every day" when it starts in the day (Mar del Plata 7 AM to midnight)
   const _banRows=active.rows.filter(r=>isBanRow(r)&&!r.dates);
-  const _banWords=!_ban?'':banWord(_ar).toLowerCase()+(!_ar.dates&&new Set(_banRows.map(r=>normDay(r.weekday))).size===7?(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night'):'')+(_banSeason?', '+_banSeason:'');
+  const _banWords=!_ban?'':banWord(_ar).toLowerCase()+(!_ar.dates&&new Set(_banRows.map(r=>normDay(r.weekday))).size===7?(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night'):'')+(_banSeason?', '+_banSeason:'')+(isLoadingRow(_ar)?', '+(_ar.paid&&_ar.paid.max?_ar.paid.max+' min ':'')+'for vehicles loading':'');
   const aSched=ns?`<div class="asched ${_arp.cls}">${sweepWords(ns,now).win} · ${ns.holiday?'holiday schedule':_ban?_banWords:_ar.dates?datesAfter(_ar,ns):freqLabel(_aw)}${_season?' · '+_season.sched:_arp.rel?' · '+_arp.rel:''}</div>`:'';
   // The "park after the sweeper passes" rule — most useful when a sweep is active now or imminent (within 24h).
   const _soon=ns&&((now>=ns.start&&now<ns.end)||(ns.start-now)<864e5);
   // City holiday heads-up (lib/sweep-core.js holidayNote): regular sweeps stop on every holiday, and a side with a
   // posted holiday schedule is swept at those hours on the minor ones. A holiday before this side's next sweep says
   // "No street sweeping" only when nothing sweeps it that day, else "Holiday schedule" ("Regular sweeps off" once over).
-  const _hol=typeof holidayNote==='function'?holidayNote(active.rows||[],ns):null;
+  const _hol=typeof holidayNote==='function'&&!(active.rows[0]&&active.rows[0].mixLim&&!_mix)?holidayNote(active.rows||[],ns):null;
   const _WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],_MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const _holS=_hol&&_hol.schedule, _holSched=_holS&&!(ns&&+_holS.start===+ns.start)?_holS:null;  // not already the line above
   // a night sweep names its night like every other line: "Sun night 10/11 → Mon 12 to 2 AM"
@@ -2412,7 +2427,7 @@ function openSheet(group, activeKey){
 
   const _facts=[], _sweeping=!!ns&&now>=ns.start&&now<ns.end;
   if(ns){
-    _facts.push([_ban?(isPermitRow(active.row)?'Permit only':'No parking'):'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
+    _facts.push([_ban?(isPermitRow(active.row)?'Permit only':isLoadingRow(active.row)?'Loading zone':'No parking'):'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
     if(_sweeping){const m=Math.max(1,Math.round((ns.end-now)/6e4));_facts.push(['Ends in',m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':''),'red']);}
     else if(_season)_facts.push([_season.fact,_season.short,_arp.cls]);
     else if(_arp.rel)_facts.push([/^in /.test(_arp.rel)?'In':'When',_arp.rel.replace(/^in /,''),_arp.cls]);
@@ -2424,7 +2439,7 @@ function openSheet(group, activeKey){
   const _pcard=_kind==='paid'||_kind==='disc'||_mix?paidCard(active.rows[0],paidNext(active.rows[0])):'';
   if(ae)_facts.push(['Tickets','~'+fmtMin(ae.avg),'tk']);
   else if(_kind==='paid'||_kind==='disc'){if(!_pcard)_facts.push(...((_cfg&&_cfg.paidFacts)||paidHours(active.rows[0])).map(([l,v])=>[l,v,'']));}
-  else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&{"nostop":"$200","paid":"$60","disc":"$60"}[_kind])||_cfg.fine,'']);
+  else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&{"nostop":"$200","paid":"$60","disc":"$60","loading":"$100"}[_kind])||(isLoadingRow(active.row)&&"$100")||_cfg.fine,'']);
   const _other=others.filter(o=>o.ns&&!o.kind&&!mixRes(o.rows)).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
   const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)||(mixRes(o.rows)?'mix':null)).find(Boolean);
@@ -2449,7 +2464,7 @@ function openSheet(group, activeKey){
     ${_holNote}
     <div id="hillStripSlot">${hillStrip(group.cnn,_ar&&_ar.cnnrightleft)}</div>
     ${factsHtml}
-    <div class="afterpass">${_mix?`${_kind==='paid'?`Not paying, or staying past the time limit: a $60 fine. Where the sign says no fee on Sundays, its time limit still holds. On public holidays a sign that names its days doesn't apply. `:''}Clearway: no stopping in its hours. Main Roads WA tows a car left there, and the City fines it $200.`:_kind==='paid'?`Not paying, or staying past the time limit: a $60 fine. Where the sign says no fee on Sundays, its time limit still holds. On public holidays a sign that names its days doesn't apply.`:_kind==='disc'?`Staying longer than the sign allows: a $60 fine, and coming back to the same stretch within an hour counts. On public holidays a sign that names its days doesn't apply.`:_kind==='nostop'?`No standing at any time, public holidays too: a $200 fine.`:`Resident permit zones: no standing at any time for a car without the area's permit, a $120 fine. Clearways: no stopping in their hours; Main Roads WA tows (call 138 138) and the City fines $200.`}</div>
+    <div class="afterpass">${_mix?`${_kind==='paid'?`Not paying, or staying past the time limit: a $60 fine. Where the sign says no fee on Sundays, its time limit still holds. On public holidays a sign that names its days doesn't apply. `:''}Clearway: no stopping in its hours. Main Roads WA tows a car left there, and the City fines it $200.`:_kind==='paid'?`Not paying, or staying past the time limit: a $60 fine. Where the sign says no fee on Sundays, its time limit still holds. On public holidays a sign that names its days doesn't apply.`:_kind==='disc'?`Staying longer than the sign allows: a $60 fine, and coming back to the same stretch within an hour counts. On public holidays a sign that names its days doesn't apply.`:_kind==='nostop'?`No standing at any time, public holidays too: a $200 fine.`:isLoadingRow(active.row)?`Loading zone: in its hours only for a commercial vehicle loading or unloading goods, up to the time on its sign. Any other car stopped there: a $100 fine. On public holidays a sign that names its days doesn't apply.`:`Resident permit zones: no standing at any time for a car without the area's permit, a $120 fine. Clearways: no stopping in their hours; Main Roads WA tows (call 138 138) and the City fines $200.`}</div>
     ${canRemind?'<hr class="shdiv">':''}
     <div class="actions">
       ${canRemind?`<button class="btn ${alertOn?'on':''}" id="alertBtn">${alertOn?'✓ Alerts on':ICONS.bell+' Sweep alerts'}</button>`:''}
@@ -2494,7 +2509,7 @@ function openSheet(group, activeKey){
     </details>`:''}
     <details class="noted">
       <summary>The <b>posted sign</b> wins. Temporary signs &amp; holidays override. <b class="dn">Data notes ▸</b></summary>
-      <p>Every bay comes from the City of Perth's Parking Bays Restrictions (CC BY 4.0), as republished on 15 December 2026, put on its side of the OpenStreetMap street; prices from the City's fee schedule by area. Left out: loading, bus and taxi zones, motorcycle and ACROD bays, bays paid on weekdays and only time limited at weekends, Main Roads' clearways outside the City's bays, and streets outside the City of Perth. A street the map leaves blank is not in the data, not free. Alerts and calendar reminders run on Perth time. They come before a clearway's hours start. Metered and time limited kerbs have none: start the parking timer, and it pings you before your time runs out.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
+      <p>Every bay comes from the City of Perth's Parking Bays Restrictions (CC BY 4.0), as republished on 15 December 2026, put on its side of the OpenStreetMap street; prices from the City's fee schedule by area. Left out: bus and taxi zones, motorcycle and ACROD bays, loading zones that are taxi or pick up zones at other hours, Main Roads' clearways outside the City's bays, and streets outside the City of Perth. A street the map leaves blank is not in the data, not free. Alerts and calendar reminders run on Perth time. They come before a clearway's or a loading zone's hours start. Metered and time limited kerbs have none: start the parking timer, and it pings you before your time runs out.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
     </details>
     <div class="signfix"><a href="${_report}" target="_blank" rel="noopener" id="signfixLink">Doesn't match the posted sign? <b>Report a fix →</b></a></div>`;
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then
@@ -3929,11 +3944,11 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"grand-rapids","name":"Grand Rapids","region":"Michigan","path":"/grand-rapids","center":[42.974,-85.688],"bounds":[[42.8837,-85.7517],[43.029,-85.5687]]},
 {"id":"berkeley","name":"Berkeley","region":"California","path":"/berkeley","center":[37.8765,-122.29],"bounds":[[37.8463,-122.3198],[37.9049,-122.2346]]},
 {"id":"austin","name":"Austin","region":"Texas","path":"/austin","center":[30.2686,-97.7428],"bounds":[[30.1435,-97.8864],[30.4591,-97.6026]]},
+{"id":"perth","name":"Perth","region":"Australia","path":"/perth","center":[-31.9545,115.8585],"bounds":[[-31.9901,115.8114],[-31.9426,115.883]]},
 {"id":"everett","name":"Everett","region":"Massachusetts","path":"/everett","center":[42.4084,-71.0537],"bounds":[[42.3942,-71.071],[42.4236,-71.0291]]},
 {"id":"malmo","name":"Malmö","region":"Sweden","path":"/malmo","center":[55.5935,13.0035],"bounds":[[55.5581,12.9202],[55.6181,13.0846]]},
 {"id":"norfolk","name":"Norfolk","region":"Virginia","path":"/norfolk","center":[36.8802,-76.2884],"bounds":[[36.8209,-76.3294],[36.9692,-76.1771]]},
 {"id":"culver-city","name":"Culver City","region":"California","path":"/culver-city","center":[34.0079,-118.4061],"bounds":[[33.9752,-118.4474],[34.0337,-118.3715]],"area":[[34.0119,-118.3732],[34.0115,-118.3796],[34.0126,-118.3852],[34.0097,-118.3873],[34.0017,-118.391],[34.0004,-118.3827],[33.9963,-118.384],[33.9965,-118.3851],[33.9935,-118.3861],[33.9922,-118.3836],[33.989,-118.3879],[33.9891,-118.3825],[33.9909,-118.3825],[33.9923,-118.379],[33.9888,-118.379],[33.9784,-118.3848],[33.9785,-118.3855],[33.9769,-118.3866],[33.9821,-118.3977],[33.9832,-118.3985],[33.9839,-118.3949],[33.9881,-118.3988],[33.9865,-118.4013],[33.9895,-118.4061],[33.9905,-118.4052],[33.9921,-118.4079],[33.993,-118.4059],[33.9947,-118.4051],[33.9958,-118.4028],[33.9991,-118.401],[33.9999,-118.4016],[34.0014,-118.4008],[34.0016,-118.3998],[34.0035,-118.4028],[33.9992,-118.4059],[34.0012,-118.4091],[34.0005,-118.4096],[34.0037,-118.4144],[34.0005,-118.4162],[33.9976,-118.4197],[33.9964,-118.4312],[33.9903,-118.4303],[33.9899,-118.4298],[33.9893,-118.4309],[33.9915,-118.4325],[33.9953,-118.4371],[33.9906,-118.447],[33.9933,-118.4484],[33.9943,-118.4447],[33.9954,-118.4434],[33.9936,-118.4425],[33.9997,-118.4304],[34.0001,-118.4307],[34.0013,-118.4284],[33.9981,-118.4259],[33.9987,-118.4203],[34.0007,-118.4182],[34.0044,-118.4211],[34.0066,-118.4174],[34.0091,-118.4194],[34.0088,-118.4201],[34.0104,-118.4214],[34.0186,-118.407],[34.0169,-118.4056],[34.02,-118.4004],[34.0211,-118.4013],[34.0215,-118.4006],[34.0209,-118.4002],[34.0213,-118.3995],[34.0208,-118.3991],[34.0218,-118.3975],[34.0229,-118.3984],[34.0294,-118.3872],[34.0289,-118.3864],[34.0302,-118.3842],[34.0324,-118.3759],[34.0351,-118.3696],[34.0299,-118.3719],[34.0304,-118.3736],[34.0286,-118.3762],[34.0262,-118.3771],[34.0259,-118.3765],[34.0239,-118.3769],[34.0214,-118.3779],[34.0208,-118.3814],[34.018,-118.378],[34.0183,-118.3728],[34.0151,-118.3742],[34.0119,-118.3732]]},
-{"id":"perth","name":"Perth","region":"Australia","path":"/perth","center":[-31.9545,115.8585],"bounds":[[-31.9901,115.8114],[-31.9426,115.8818]]},
 {"id":"rennes","name":"Rennes","region":"France","path":"/rennes","center":[48.1113,-1.68],"bounds":[[48.092312,-1.707692],[48.131228,-1.655712]]},
 {"id":"valencia","name":"Valencia","region":"Spain","path":"/valencia","center":[39.4669,-0.3748],"bounds":[[39.450501,-0.401147],[39.490258,-0.334103]]},
 {"id":"sacramento","name":"Sacramento","region":"California","path":"/sacramento","center":[38.5785,-121.4688],"bounds":[[38.438,-121.5608],[38.6856,-121.3629]]},
@@ -4352,7 +4367,7 @@ map.whenReady(()=>{drawOutlines();drawCityPins();});
 let dayChips=[];
 // Approx citywide blocks swept per weekday (distinct cnn, yhqp-riqs, 2026-06-13).
 // Refresh if the sweep dataset changes materially; kept rounded so drift doesn't matter.
-const DAY_BLOCKS=[200,853,853,853,853,853,420];  // Sun..Sat, JS getDay order
+const DAY_BLOCKS=[420,1104,1104,1104,1104,1104,666];  // Sun..Sat, JS getDay order
 const FULLDAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dayHeadsUp(v){
   const n=DAY_BLOCKS[v]; if(n==null||!n)return;
@@ -4458,7 +4473,7 @@ function closeDayMenu(){const m=document.getElementById('dayMenu');if(!m||m.hidd
   const _kc=window.CURB_CITY&&window.CITY_CONFIGS&&CITY_CONFIGS[CURB_CITY];
   if(_kc&&_kc.kinds){if(leg)leg.insertAdjacentHTML('beforeend','<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span><span class="lst on" data-kind="disc"><i style="background:var(--disc)"></i>Time limit</span><span class="lst on" data-kind="never"><i style="background:var(--gray)"></i>Never</span><span class="lst on" data-kind="nostop"><i style="background:var(--ink)"></i>No stopping</span>');btn.hidden=true;
     // only what this city draws, once its blocks are in (Mendoza: no free side and nothing timed, so no Clear, Soon or Now)
-    if(leg&&window.PLACE)PLACE.load().then(bs=>{const has=new Set();for(const b of bs)for(const r of PLACE.rowsOf(b))has.add(r.kind||(r.mix?'mix':'timed'));
+    if(leg&&window.PLACE)PLACE.load().then(bs=>{const has=new Set();for(const b of bs)for(const r of PLACE.rowsOf(b))has.add(r.kind||(r.mix?(r.mixLim&&(r.flags&512)?(has.add('disc'),'free'):r.mixLim&&(r.flags&128)?'paid':'mix'):'timed'));
       const show={green:has.has('free')||has.has('timed'),amber:has.has('timed'),red:has.has('timed')||has.has('mix')};
       leg.querySelectorAll('[data-st]').forEach(e=>{if(e.dataset.st in show)e.hidden=!show[e.dataset.st];});
       leg.querySelectorAll('[data-kind]').forEach(e=>{e.hidden=!has.has(e.dataset.kind);});}).catch(()=>{});}

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T00:12:17.932Z",
+ "generated": "2026-12-16T01:37:58.999Z",
  "in": {
   "polygons": 8679,
   "edited": {
@@ -78,6 +78,8 @@
   "limit": "A motor vehicle bay with no fee and a limit (\"MOTOR VEHICLE 2 HOUR NO FEE MON-FRI 8AM-5PM\"): free up to its longest stay in its hours (flag 512, the time limit kind)",
   "clearway": "A clearway (\"CLEARWAY MON-FRI 7.30AM-9AM, 4.15PM-6PM\"): no stopping in its hours, tow away (flag 2 | 32): Main Roads WA tows from the CBD's clearways. A bay time limited between them is left out (no view yet)",
   "paidThenClearway": "A metered bay that is a clearway in the peaks (its two polygons, \"MOTOR VEHICLE 1 HOUR MON-FRI 9AM-4.15PM, SAT 8AM-6PM\" and the clearway's): paid around the clearway (flag 128), the clearway in its hours (flag 2 | 32): Brisbane's \"paid, then clearway\" view",
+  "paidThenLimit": "A metered bay free with its time limit at other hours (\"MOTOR VEHICLE 3 HOUR MON-FRI 8AM-6PM (FEE), SAT-SUN 9AM-9PM(NO FEE)\", \"MOTOR VEHICLE 1 HOUR FEE PAYABLE, MON-SAT 8AM-6PM, SUN 12PM-6PM NO FEE\"): paid in its paid windows (flag 128, the card), free up to its longest stay in the others (flag 512): the page's \"paid, then time limited\" view (owner pick 2026-12-16)",
+  "loading": "A loading zone (\"LOADING ZONE 30 MIN MON-SAT 8AM-6PM\"): for a commercial vehicle loading or unloading goods, up to its time, in its hours (local law 2.8): no parking for any other car then (flag 32 | 1024, worded \"Loading zone\", its limit in `paid`); a clearway's hours beside it where the bay has them; \"AT ALL TIMES\" every day, public holidays too (flag 1). A loading zone that is a taxi, pick up or charter zone at other hours is left out (owner pick 2026-12-16)",
   "permit": "\"NO STANDING AT ALL TIMES RESIDENT PERMITS EXCEPTED AREA 1\": for permit holders only at all hours (seven all-day rules, flag 1 | 32 | 256)",
   "nostop": "\"NO STANDING AT ALL TIMES\" (police, ambulances or other vehicles excepted): no stopping at any time (seven all-day rules, flag 1 | 32 | 64)",
   "holidays": "Road Traffic Code 2000 r 303: a sign that names its days doesn't apply on a public holiday unless it says so; one with no days (\"AT ALL TIMES\") applies every day (flag 1). No Perth sign in the data names public holidays",
@@ -87,41 +89,44 @@
     "authorised vehicles": 53,
     "bus zone": 142,
     "motorcycle bay": 432,
-    "pick up and set down": 436,
-    "loading zone": 224,
+    "pick up and set down": 447,
+    "St Georges Terrace's clearways": 8,
     "time limited around a clearway": 32,
-    "paid at some hours, time limited at others": 881,
-    "taxi zone": 57,
-    "charter vehicles": 31,
+    "paid, time limited and a clearway": 27,
+    "taxi zone": 72,
+    "charter vehicles": 38,
     "motor vehicle \"MOTOR VEHICLE 1 HOUR\"": 2,
+    "loading zone \"LOADING ZONE 30 MIN MON-SAT 8AM-4:15PM, SAT 8AM-12PM\"": 1,
     "work zone": 20,
     "incident response vehicle parking": 5,
+    "timed no standing": 16,
     "no parking": 19,
     "a motor vehicle bay for some cars only": 17,
-    "timed no standing": 14,
     "motor vehicle \"MOTOR VEHICLE 15 MIN AT ALL TIMES NO FEE\"": 1,
     "motor vehicle \"MOTOR VEHICLE 15 MIN AT ALL TIMES\"": 3
    },
    "unread": {
     "motor vehicle \"MOTOR VEHICLE 1 HOUR\"": 2,
+    "loading zone \"LOADING ZONE 30 MIN MON-SAT 8AM-4:15PM, SAT 8AM-12PM\"": 1,
     "motor vehicle \"MOTOR VEHICLE 15 MIN AT ALL TIMES NO FEE\"": 1,
     "motor vehicle \"MOTOR VEHICLE 15 MIN AT ALL TIMES\"": 3
    },
-   "loading": "Loading zones: a car can't stop in one in its hours (local law 2.8), but the page's word for a no parking window in Australia is the city's clearway word: left out until a loading zone has its own word (perth.md)",
-   "paidThenLimit": "Bays paid at some hours and time limited at others (\"MON - FRI 8AM-6PM (FEE), SAT-SUN 9AM-9PM (NO FEE)\"): the page has no view for them yet (perth.md)"
+   "paidLimitClearway": "Bays paid at some hours, time limited at others and a clearway in the peaks (Beaufort, Francis and Milligan Streets: \"MOTOR VEHICLE 2 HOUR MON-FRI 9AM-6PM, SAT 8AM-6PM, NO FEE SUN 12PM-6PM\" under \"CLEARWAY MON-FRI 6:30AM-9AM\"): three rules on one kerb, no view yet (perth.md)"
   }
  },
  "placement": {
-  "method": "Each bay (its polygons joined back by outline) on the nearest block within 30 m that most of it lies along, favouring a block its long side runs along, on the side most of its outline lies; a bay within 2 m of the centreline is centre parking, left out. A side's rule of one use is drawn where its bays run 12 m or more, joined across 10 m gaps, run to the block's end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (no standing, permit holders, a bay a car can't use, which leaves the piece blank, paid around a clearway, a clearway, paid, a time limit)",
+  "method": "Each bay (its polygons joined back by outline) on the nearest block within 30 m that most of it lies along, favouring a block its long side runs along, on the side most of its outline lies; a bay within 2 m of the centreline is centre parking, left out. A side's rule of one use is drawn where its bays run 12 m or more, joined across 10 m gaps, run to the block's end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (no standing, permit holders, a bay a car can't use, which leaves the piece blank, a loading zone, paid around a clearway, a clearway, paid, paid then time limited, a time limit)",
   "placedBays": 7474,
   "unplaced": {
    "in the middle of the road": 151,
    "no street within 30 m": 48
   },
   "byUse": {
-   "out": 2468,
+   "out": 1434,
    "paidcw": 276,
+   "loading": 180,
    "clearway": 1,
+   "paidlim": 854,
    "limit": 635,
    "paid": 3937,
    "nostop": 15,
@@ -131,8 +136,10 @@
  "sides": {
   "placed": 1017,
   "skipped": {
-   "out under 12 m": 230,
+   "out under 12 m": 259,
    "limit under 12 m": 20,
+   "loading under 12 m": 60,
+   "paidlim under 12 m": 35,
    "paid under 12 m": 67,
    "paidcw under 12 m": 11,
    "nostop under 12 m": 3,
@@ -141,18 +148,20 @@
   }
  },
  "out": {
-  "entries": 853,
-  "blocks": 621,
-  "cutBlocks": 514,
-  "sides": 1067,
-  "paid": 861,
+  "entries": 1104,
+  "blocks": 614,
+  "cutBlocks": 490,
+  "sides": 1390,
+  "paid": 875,
   "paidcw": 59,
+  "paidlim": 205,
   "clearway": 0,
-  "limit": 109,
-  "permit": 30,
+  "limit": 114,
+  "loading": 89,
+  "permit": 40,
   "nostop": 8,
-  "blankPieceSides": 680,
-  "paidKeys": 19,
+  "blankPieceSides": 394,
+  "paidKeys": 22,
   "localities": [
    "Crawley",
    "East Perth",
@@ -161,7 +170,7 @@
    "Perth CBD",
    "West Perth"
   ],
-  "segmentsMB": 0.33
+  "segmentsMB": 0.43
  },
  "holidays": {
   "kept": 27,

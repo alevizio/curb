@@ -116,9 +116,10 @@ export function windowsOf(text) {
 
 /**
  * One restriction polygon → { cat, ... }: 'mv' (a motor vehicle bay: { max: minutes or null, windows }, each window paid or not by
- * the row's FEE and the text's fee words), 'clearway' ({ windows }), 'permit' (no standing at all times, resident permits excepted:
- * { area }), 'nostop' (no standing at all times, only some vehicles excepted), or 'other' ({ why }: a bay a car may not use, a
- * no parking area, a sign this build doesn't read). A few rows have their type and code swapped ('TC 15M', 'CHARTER VEHICLE').
+ * the row's FEE and the text's fee words), 'clearway' ({ windows }), 'loading' (a loading zone: { max: minutes, windows }), 'permit'
+ * (no standing at all times, resident permits excepted: { area }), 'nostop' (no standing at all times, only some vehicles excepted),
+ * or 'other' ({ why }: a bay a car may not use, a no parking area, a sign this build doesn't read). A few rows have their type and
+ * code swapped ('TC 15M', 'CHARTER VEHICLE').
  */
 export function restrictionOf(p) {
   const type = ws(p.RESTRICT_TYPE).toUpperCase(), code = ws(p.RESTRICT_CODE).toUpperCase(), d = normDesc(p.RESTRICT_DESC), fee = ws(p.FEE).toUpperCase() === 'Y';
@@ -146,7 +147,13 @@ export function restrictionOf(p) {
     return { cat: 'other', why: 'timed no standing' };
   }
   if (/^NO PARKING/.test(type)) return { cat: 'other', why: 'no parking' };
-  const kind = /LOADING/.test(type) ? 'loading zone' : /BUS|CAT/.test(type) ? 'bus zone' : /TAXI/.test(type) ? 'taxi zone' : /PICK ?UP/.test(type) ? 'pick up and set down'
+  // a loading zone ("LOADING ZONE 30 MIN MON-SAT 8AM-6PM"): for a commercial vehicle loading or unloading goods, up to its time, in its
+  // hours (local law 2.8); no parking for any other car then
+  if (/LOADING/.test(type)) {
+    const m = /^LOADING ZONE (?:(\d+) MIN|(\d+) HOUR)\s*(.*)$/.exec(d), w = m && windowsOf(m[3]);
+    return w ? { cat: 'loading', max: m[1] ? +m[1] : +m[2] * 60, windows: w } : { cat: 'other', why: `loading zone "${d}"` };
+  }
+  const kind = /BUS|CAT/.test(type) ? 'bus zone' : /TAXI/.test(type) ? 'taxi zone' : /PICK ?UP/.test(type) ? 'pick up and set down'
     : /CHARTER|^TC/.test(type + ' ' + code) ? 'charter vehicles' : /ACROD/.test(type) ? 'ACROD (disability) bay' : /MOTORCYCLE/.test(type) ? 'motorcycle bay'
       : /AUTHORISED/.test(type) ? 'authorised vehicles' : /WORK/.test(type) ? 'work zone' : type.toLowerCase();
   return { cat: 'other', why: kind };
@@ -160,15 +167,20 @@ const less = (span, cut) => cut.reduce((left, c) => left.flatMap(([a, z]) => [[a
 const byDay = (a, b) => (a[0] + 6) % 7 - (b[0] + 6) % 7 || parseFloat(a[1]) - parseFloat(b[1]);
 // a window's holiday flag: a sign naming its days stops on a public holiday (Road Traffic Code r 303), one naming none doesn't
 const hol = (w) => (w.named ? 0 : FLAG.NOT_SUSPENDED);
+// a loading zone's rules (flag 32 | LOADING): no parking for other cars in its hours, worded as a loading zone (city-page.mjs, the
+// street pages, the pushes), its limit at rule[7]
+export const LOADING = 1024;
 /**
  * A bay's restrictions → its use and its rules (the build's kinds), or { use: 'out', why } when a car can't use it at some hours or
  * the page has no view for it:
  *   paid ('mv' windows with a fee: flag 128, its entry in `paid` by `keyOf(max)`); limit ('mv' windows with no fee and a limit:
- *   flag 512, the time limit kind); clearway (flag 2 | 32: Main Roads tows); paidcw (paid around a clearway: Brisbane's "paid, then
- *   clearway"); permit (no standing at all times, resident permits excepted: seven all-day rules, 1 | 32 | 256); nostop (no standing
- *   at all times: 1 | 32 | 64). A bay time limited around a clearway, or paid at some hours and time limited at others, is left out:
- *   the page has no view for either, and the clearway alone would read free between the peaks (St Georges Terrace's signs: "1P FEE
- *   PAYABLE 9-4:15 MON-FRI, 8-6 SAT, NO FEE PAYABLE 12-6 SUN" between its clearways, where the data says no fee).
+ *   flag 512, the time limit kind); paidlim (paid at some hours and free with its limit at others: the page's "paid, then time
+ *   limited" view, owner pick 2026-12-16); clearway (flag 2 | 32: Main Roads tows); paidcw (paid around a clearway: Brisbane's "paid,
+ *   then clearway"); loading (a loading zone in its hours, flag 32 | LOADING, owner pick 2026-12-16, with a clearway's hours where
+ *   it has them); permit (no standing at all times, resident permits excepted: seven all-day rules, 1 | 32 | 256); nostop (no
+ *   standing at all times: 1 | 32 | 64). A bay time limited around a clearway is left out: the clearway alone would read free between
+ *   the peaks (St Georges Terrace's signs: "1P FEE PAYABLE 9-4:15 MON-FRI, 8-6 SAT, NO FEE PAYABLE 12-6 SUN" between its clearways,
+ *   where the data says no fee); so is a loading zone beside a parking restriction (none in the data).
  */
 export function bayUse(rs, keyOf) {
   const other = rs.find((r) => r.cat === 'other');
@@ -178,18 +190,28 @@ export function bayUse(rs, keyOf) {
   if (cats.has('nostop')) return cats.size === 1 ? { use: 'nostop', rules: ALL.map((d) => [d, 0, 24, 31, 0, FLAG.NOT_SUSPENDED | FLAG.NO_PARKING | FLAG.NO_STOPPING]) } : { use: 'out', why: 'no standing beside another rule' };
   const cw = rs.filter((r) => r.cat === 'clearway').flatMap((r) => r.windows);
   const mv = rs.filter((r) => r.cat === 'mv').flatMap((r) => r.windows.map((w) => ({ ...w, max: r.max })));
+  const ld = rs.filter((r) => r.cat === 'loading').flatMap((r) => r.windows.map((w) => ({ ...w, max: r.max })));
   const paid = mv.filter((w) => w.fee), lim = mv.filter((w) => !w.fee && w.max);
   // (two parking restrictions, or two clearways, of one bay whose windows meet on a day: unread; a clearway over a parking window
   // cuts it)
-  for (const set of [mv, cw]) for (const d of ALL) {
+  for (const set of [mv, cw, ld]) for (const d of ALL) {
     const w = set.filter((x) => x.days.includes(d)).sort((a, b) => a.from - b.from);
     for (let k = 1; k < w.length; k++) if (w[k].from < w[k - 1].to) return { use: 'out', why: 'windows that overlap' };
   }
-  if (paid.length && lim.length) return { use: 'out', why: 'paid at some hours, time limited at others' };
   const cwRules = cw.flatMap((w) => w.days.map((d) => [d, hh(w.from), hh(w.to), 31, 0, FLAG.TOW | FLAG.NO_PARKING | hol(w)]));
+  // a window's rules on each of its days, cut around the clearway's hours
+  const cut = (w, flag, key) => w.days.flatMap((d) => less([w.from, w.to], cw.filter((c) => c.days.includes(d)))
+    .map(([a, z]) => [d, hh(a), hh(z), 31, 0, flag | hol(w), 0, key]));
+  if (ld.length) {
+    if (mv.length) return { use: 'out', why: 'a loading zone beside a parking restriction' };
+    return { use: 'loading', rules: [...ld.flatMap((w) => cut(w, FLAG.NO_PARKING | LOADING, keyOf('loading', w.max))), ...cwRules].sort(byDay) };
+  }
+  if (paid.length && lim.length) {
+    if (cw.length) return { use: 'out', why: 'paid, time limited and a clearway' };
+    return { use: 'paidlim', rules: [...paid.flatMap((w) => cut(w, FLAG.PAID, keyOf('paid', w.max))), ...lim.flatMap((w) => cut(w, 512, keyOf('limit', w.max)))].sort(byDay) };
+  }
   if (paid.length) {
-    const rules = paid.flatMap((w) => w.days.flatMap((d) => less([w.from, w.to], cw.filter((c) => c.days.includes(d)))
-      .map(([a, z]) => [d, hh(a), hh(z), 31, 0, FLAG.PAID | hol(w), 0, keyOf('paid', w.max)])));
+    const rules = paid.flatMap((w) => cut(w, FLAG.PAID, keyOf('paid', w.max)));
     if (!rules.length) return { use: 'out', why: 'paid only in its clearway\'s hours' };
     return cw.length ? { use: 'paidcw', rules: [...rules, ...cwRules].sort(byDay) } : { use: 'paid', rules: rules.sort(byDay) };
   }
@@ -260,8 +282,9 @@ export const HOLIDAYS = {
 export const MIN_SPAN = 12;   // a rule is drawn along 12 m of kerb or more (two bays); one bay of another rule among others is not
 export const MIN_ROAD = 2;    // a bay this close to the centreline is in the middle of the road (centre parking): no side
 // a stricter rule wins where two meet on a kerb: no stopping, then permit holders only, then a bay a car can't use (left out: the
-// kerb stays blank rather than read free), then paid around a clearway, a clearway, paid, a time limit
-export const RANK = { nostop: 8, permit: 7, out: 6, paidcw: 5, clearway: 4, paid: 3, limit: 2 };
+// kerb stays blank rather than read free), then a loading zone, paid around a clearway, a clearway, paid, paid then time limited, a
+// time limit
+export const RANK = { nostop: 10, permit: 9, out: 8, loading: 7, paidcw: 6, clearway: 5, paid: 4, paidlim: 3, limit: 2 };
 /** Where a side's rule of one use is drawn: its stretches joined across gaps of 10 m, kept where MIN_SPAN m or longer, snapped to the
  *  block's ends within SNAP m; all the block when they cover WHOLE of its kerb (less 20 m of corners). */
 export function useSpans(stretches, len, min = MIN_SPAN) {
@@ -373,7 +396,10 @@ async function main() {
     const rs = bay.rows.map(restrictionOf);
     for (const r of rs) if (r.cat === 'other' && /"/.test(r.why)) unread.push(r.why);
     const area = bay.hood === 'East Perth' && /^Brown Street$/i.test(bay.blk.name) ? BROWN : AREAS[bay.hood] || null;
-    const u = bayUse(rs, (kind, max) => keyFor(kind === 'paid' ? paidEntry(area, max) : { max }));
+    let u = bayUse(rs, (kind, max) => keyFor(kind === 'paid' ? paidEntry(area, max) : { max }));
+    // (St Georges Terrace's clearways stay out, its loading zones' among them: Street View found its data wrong between them, perth.md;
+    // owner, 2026-12-16: keep them out)
+    if (u.use === 'loading' && /^St Georges Terrace$/i.test(bay.blk.name) && u.rules.some((r) => r[5] & FLAG.TOW)) u = { use: 'out', why: 'St Georges Terrace\'s clearways' };
     bay.use = u.use; bay.rules = u.rules || null; bay.rk = u.use === 'out' ? 'out' : u.use + ' ' + JSON.stringify(u.rules);
     if (u.use === 'out') outWhy.push(u.why);
     useCount[u.use] = (useCount[u.use] || 0) + 1;
@@ -407,7 +433,7 @@ async function main() {
   // (a bay a car can't use wins over the others and leaves the piece's side blank)
   const cross = crossNames(blocks), byBlock = new Map();
   for (const [k, v] of sideOut) { const [id, lr] = k.split('|'); if (!byBlock.has(id)) byBlock.set(id, []); byBlock.get(id).push([lr, v]); }
-  const out = [], counts = { paid: 0, paidcw: 0, clearway: 0, limit: 0, permit: 0, nostop: 0 }, sideRows = [];
+  const out = [], counts = { paid: 0, paidcw: 0, paidlim: 0, clearway: 0, limit: 0, loading: 0, permit: 0, nostop: 0 }, sideRows = [];
   let cutBlocks = 0, nSides = 0, blankPieces = 0;
   for (const [id, sides] of byBlock) {
     const b = blockById.get(id), [a, z] = cross.get(b);
@@ -464,7 +490,7 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, sources: [SOURCES.bays.page, PAGES.fees, SOURCES.osm.page],
       license: 'A derived database of OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright) and of the City of Perth\'s Parking Bays Restrictions (data.wa.gov.au, CC BY 4.0, City of Perth), with the kerbside rates of the City of Perth Parking fee schedule; this file is offered under the ODbL 1.0.',
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".N" a piece of it); metered sides (flag 128, their rate, longest stay and area at rule[7] in `paid`), time limited sides (flag 512, the time limit kind, their longest stay in `paid`), clearway sides (their hours, flag 2 | 32), metered sides under a clearway in the peaks (paid around the clearway, then the clearway), sides for resident permit holders only at all times (seven all-day rules, flag 1 | 32 | 256), no standing sides (seven all-day rules, flag 1 | 32 | 64); a rule naming its days stops on public holidays (Road Traffic Code r 303), one naming none has flag 1; a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".N" a piece of it); metered sides (flag 128, their rate, longest stay and area at rule[7] in `paid`), time limited sides (flag 512, the time limit kind, their longest stay in `paid`), clearway sides (their hours, flag 2 | 32), metered sides under a clearway in the peaks (paid around the clearway, then the clearway), metered sides free with their time limit at other hours (paid windows flag 128, the time limited ones 512, their longest stay in `paid`), loading zones (no parking for other cars in their hours, flag 32 | 1024, their limit in `paid`, a clearway\'s hours beside where they have one), sides for resident permit holders only at all times (seven all-day rules, flag 1 | 32 | 256), no standing sides (seven all-day rules, flag 1 | 32 | 64); a rule naming its days stops on public holidays (Road Traffic Code r 303), one naming none has flag 1; a side not listed is not in the data' },
     paid: Object.fromEntries(Object.entries(paid).filter(([k]) => usedPaid.has(k)).sort(([p], [q]) => p.localeCompare(q, 'en', { numeric: true }))),
     b: out }));
   const city = cityJson({ bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map((v) => +v.toFixed(4))),
@@ -480,14 +506,15 @@ async function main() {
       limit: 'A motor vehicle bay with no fee and a limit ("MOTOR VEHICLE 2 HOUR NO FEE MON-FRI 8AM-5PM"): free up to its longest stay in its hours (flag 512, the time limit kind)',
       clearway: 'A clearway ("CLEARWAY MON-FRI 7.30AM-9AM, 4.15PM-6PM"): no stopping in its hours, tow away (flag 2 | 32): Main Roads WA tows from the CBD\'s clearways. A bay time limited between them is left out (no view yet)',
       paidThenClearway: 'A metered bay that is a clearway in the peaks (its two polygons, "MOTOR VEHICLE 1 HOUR MON-FRI 9AM-4.15PM, SAT 8AM-6PM" and the clearway\'s): paid around the clearway (flag 128), the clearway in its hours (flag 2 | 32): Brisbane\'s "paid, then clearway" view',
+      paidThenLimit: 'A metered bay free with its time limit at other hours ("MOTOR VEHICLE 3 HOUR MON-FRI 8AM-6PM (FEE), SAT-SUN 9AM-9PM(NO FEE)", "MOTOR VEHICLE 1 HOUR FEE PAYABLE, MON-SAT 8AM-6PM, SUN 12PM-6PM NO FEE"): paid in its paid windows (flag 128, the card), free up to its longest stay in the others (flag 512): the page\'s "paid, then time limited" view (owner pick 2026-12-16)',
+      loading: 'A loading zone ("LOADING ZONE 30 MIN MON-SAT 8AM-6PM"): for a commercial vehicle loading or unloading goods, up to its time, in its hours (local law 2.8): no parking for any other car then (flag 32 | 1024, worded "Loading zone", its limit in `paid`); a clearway\'s hours beside it where the bay has them; "AT ALL TIMES" every day, public holidays too (flag 1). A loading zone that is a taxi, pick up or charter zone at other hours is left out (owner pick 2026-12-16)',
       permit: '"NO STANDING AT ALL TIMES RESIDENT PERMITS EXCEPTED AREA 1": for permit holders only at all hours (seven all-day rules, flag 1 | 32 | 256)',
       nostop: '"NO STANDING AT ALL TIMES" (police, ambulances or other vehicles excepted): no stopping at any time (seven all-day rules, flag 1 | 32 | 64)',
       holidays: 'Road Traffic Code 2000 r 303: a sign that names its days doesn\'t apply on a public holiday unless it says so; one with no days ("AT ALL TIMES") applies every day (flag 1). No Perth sign in the data names public holidays',
       leftOut: { bays: tally(outWhy, (x) => x), unread: tally(unread, (x) => x),
-        loading: 'Loading zones: a car can\'t stop in one in its hours (local law 2.8), but the page\'s word for a no parking window in Australia is the city\'s clearway word: left out until a loading zone has its own word (perth.md)',
-        paidThenLimit: 'Bays paid at some hours and time limited at others ("MON - FRI 8AM-6PM (FEE), SAT-SUN 9AM-9PM (NO FEE)"): the page has no view for them yet (perth.md)' },
+        paidLimitClearway: 'Bays paid at some hours, time limited at others and a clearway in the peaks (Beaufort, Francis and Milligan Streets: "MOTOR VEHICLE 2 HOUR MON-FRI 9AM-6PM, SAT 8AM-6PM, NO FEE SUN 12PM-6PM" under "CLEARWAY MON-FRI 6:30AM-9AM"): three rules on one kerb, no view yet (perth.md)' },
     },
-    placement: { method: 'Each bay (its polygons joined back by outline) on the nearest block within 30 m that most of it lies along, favouring a block its long side runs along, on the side most of its outline lies; a bay within 2 m of the centreline is centre parking, left out. A side\'s rule of one use is drawn where its bays run 12 m or more, joined across 10 m gaps, run to the block\'s end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (no standing, permit holders, a bay a car can\'t use, which leaves the piece blank, paid around a clearway, a clearway, paid, a time limit)',
+    placement: { method: 'Each bay (its polygons joined back by outline) on the nearest block within 30 m that most of it lies along, favouring a block its long side runs along, on the side most of its outline lies; a bay within 2 m of the centreline is centre parking, left out. A side\'s rule of one use is drawn where its bays run 12 m or more, joined across 10 m gaps, run to the block\'s end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (no standing, permit holders, a bay a car can\'t use, which leaves the piece blank, a loading zone, paid around a clearway, a clearway, paid, paid then time limited, a time limit)',
       placedBays: placed.length, unplaced: tally(unplaced, (x) => x), byUse: useCount },
     sides: { placed: bySide.size, skipped: tally(skipped, (x) => x.why) },
     out: { entries: out.length, blocks: byBlock.size, cutBlocks, sides: nSides, ...counts, blankPieceSides: blankPieces,
@@ -512,9 +539,10 @@ export function cityJson({ bounds, neighborhoods = [], fetched, republished }) {
     // stopping in a clearway in its hours (the local law's "prohibited period", item 3 of the 2023 schedule): the sheet's fact on a
     // clearway side
     fine: '$200', tow: 'yes', fineSource: PAGES.localLaw2023,
-    // a kind's own: no standing $200 (a prohibited period), staying past a limit or not paying $60
-    kindFines: { nostop: '$200', paid: '$60', disc: '$60' },
-    fineNote: 'Stopping in a clearway in its hours: $200, and Main Roads WA tows the car (call 138 138; its compound is at 57 John Street, Northbridge). No standing: $200. Staying past the time limit or not paying: $60. A bay for permit holders without a permit: $120. The City of Perth Parking Local Law, 2023 amounts',
+    // a kind's own: no standing $200 (a prohibited period), staying past a limit or not paying $60; a loading zone's, $100 for a car
+    // that isn't a commercial vehicle loading (2.8(1)(a))
+    kindFines: { nostop: '$200', paid: '$60', disc: '$60', loading: '$100' },
+    fineNote: 'Stopping in a clearway in its hours: $200, and Main Roads WA tows the car (call 138 138; its compound is at 57 John Street, Northbridge). No standing: $200. Staying past the time limit or not paying: $60. A bay for permit holders without a permit: $120. A loading zone in its hours without a commercial vehicle loading: $100. The City of Perth Parking Local Law, 2023 amounts',
     agency: 'the City of Perth', scheduleUrl: PAGES.fees,
     portal: 'https://catalogue.data.wa.gov.au/organization/city-of-perth', currency: 'AUD',
     kinds: true,   // metered, time limited, permit holders only and no standing sides (lib/city.js)
@@ -541,6 +569,8 @@ export function cityJson({ bounds, neighborhoods = [], fetched, republished }) {
     mixedAfterpass: 'Clearway: no stopping in its hours. Main Roads WA tows a car left there, and the City fines it $200.',
     // the line under a no standing side's facts
     noStopAfterpass: 'No standing at any time, public holidays too: a $200 fine.',
+    // the line under a loading zone's facts (city-page.mjs: a side whose rule then is a loading zone's, flag 1024)
+    loadingAfterpass: 'Loading zone: in its hours only for a commercial vehicle loading or unloading goods, up to the time on its sign. Any other car stopped there: a $100 fine. On public holidays a sign that names its days doesn\'t apply.',
     // what the map covers, named wherever it is described (public.mjs seoWords, city-pages.mjs)
     covers: ['Perth CBD', 'Northbridge', 'East and West Perth'],
     cardNote: 'The City of Perth\'s own streets, mostly the CBD',
@@ -548,22 +578,22 @@ export function cityJson({ bounds, neighborhoods = [], fetched, republished }) {
       title: 'Perth Parking Map: CBD Clearways, Meters, Time Limits | CURB',
       what: 'parking rules', tagline: 'the clearways, meters and time limits of the City of Perth\'s streets, mostly the CBD',
       owner: 'City', source: 'the City of Perth\'s open data',
-      rule: 'CURB\'s Perth covers the City of Perth\'s own streets, mostly the CBD, bay by bay: clearways in the peaks, usually 7:30 to 9am and 4:15 to 6pm on weekdays, where Main Roads WA tows; meters, mostly 8am to 6pm Monday to Saturday at $7.00 an hour in the CBD, with their time limits; free time limits; and resident permit zones.',
+      rule: 'CURB\'s Perth covers the City of Perth\'s own streets, mostly the CBD, bay by bay: clearways in the peaks, usually 7:30 to 9am and 4:15 to 6pm on weekdays, where Main Roads WA tows; meters, mostly 8am to 6pm Monday to Saturday at $7.00 an hour in the CBD, with their time limits, many free with the limit at weekends or on Sunday afternoons; free time limits; loading zones; and resident permit zones.',
       // (the line under a resident permit side's facts, the one kind of side without its own: every clearway here is a metered
       // kerb's, which reads mixedAfterpass; and the street pages' sentence on their rules)
       afterpass: 'Resident permit zones: no standing at any time for a car without the area\'s permit, a $120 fine. Clearways: no stopping in their hours; Main Roads WA tows (call 138 138) and the City fines $200.',
-      when: 'Each kerb follows its own sign. Clearways run in the weekday peaks; meters and time limits mostly 8am to 6pm Monday to Saturday, some into the evening or on Sundays. On public holidays a sign that names its days doesn\'t apply (Road Traffic Code r 303).',
-      dataNotes: 'Every bay comes from the City of Perth\'s Parking Bays Restrictions (CC BY 4.0), as republished on 15 December 2026, put on its side of the OpenStreetMap street; prices from the City\'s fee schedule by area. Left out: loading, bus and taxi zones, motorcycle and ACROD bays, bays paid on weekdays and only time limited at weekends, Main Roads\' clearways outside the City\'s bays, and streets outside the City of Perth. A street the map leaves blank is not in the data, not free.',
-      alerts: 'Alerts and calendar reminders run on Perth time. They come before a clearway\'s hours start. Metered and time limited kerbs have none: start the parking timer, and it pings you before your time runs out.',
-      holidays: 'On Western Australia\'s public holidays a sign that names its days doesn\'t apply unless it says so (Road Traffic Code r 303): weekday clearways, meters and time limits are off. Signs with no days, like resident permit zones, still apply. CURB\'s colours and alerts already know.',
+      when: 'Each kerb follows its own sign. Clearways run in the weekday peaks; meters, time limits and loading zones mostly 8am to 6pm Monday to Saturday, some into the evening or on Sundays. On public holidays a sign that names its days doesn\'t apply (Road Traffic Code r 303).',
+      dataNotes: 'Every bay comes from the City of Perth\'s Parking Bays Restrictions (CC BY 4.0), as republished on 15 December 2026, put on its side of the OpenStreetMap street; prices from the City\'s fee schedule by area. Left out: bus and taxi zones, motorcycle and ACROD bays, loading zones that are taxi or pick up zones at other hours, Main Roads\' clearways outside the City\'s bays, and streets outside the City of Perth. A street the map leaves blank is not in the data, not free.',
+      alerts: 'Alerts and calendar reminders run on Perth time. They come before a clearway\'s or a loading zone\'s hours start. Metered and time limited kerbs have none: start the parking timer, and it pings you before your time runs out.',
+      holidays: 'On Western Australia\'s public holidays a sign that names its days doesn\'t apply unless it says so (Road Traffic Code r 303): weekday clearways, meters, time limits and loading zones are off. Signs with no days, like resident permit zones, still apply. CURB\'s colours and alerts already know.',
       faq: [
         ['What does CURB cover in Perth?', 'The City of Perth\'s own streets, bay by bay, from the City\'s data: the CBD, Northbridge, East Perth, West Perth and the streets around the University of Western Australia. Main Roads\' highways and the other councils (Vincent, Subiaco, South Perth) aren\'t in it: check the signs there.'],
         ['What is a clearway?', 'A stretch of road where you can\'t stop in the hours on its signs, usually 7:30 to 9am and 4:15 to 6pm on weekdays in the CBD. Main Roads WA tows a car left in one to its compound at 57 John Street, Northbridge (call 138 138), and the City fines it $200.'],
         ['What does 2P mean?', 'Two hours\' parking in the hours on the sign, paid or free as the sign says. Coming back to the same stretch of road within an hour counts as staying. Staying past the limit is a $60 fine.'],
       ],
     },
-    // Australian English (lib/i18n-gb.js 'en-AU'): Perth's no parking windows are its clearways (flag 2 | 32; its loading zones are
-    // left out, so none is worded "Clearway"): the page and the pushes say so
+    // Australian English (lib/i18n-gb.js 'en-AU'): Perth's no parking windows are its clearways (flag 2 | 32): the page and the pushes
+    // say so. Its loading zones (flag 32 | 1024) are worded "Loading zone" by the page and the pushes themselves, never "Clearway".
     words_au: {
       ban: 'Clearway',
       phrases: [['No parking', 'Clearway'], ['no parking', 'clearway'], ['NO PARKING', 'CLEARWAY']],

@@ -54,7 +54,9 @@ describe('one restriction polygon', () => {
     expect(restrictionOf(row('NO STANDING', 'N', 'NO STANDING AT ALL TIMES RESIDENT PERMITS EXCEPTED AREA 1'))).toEqual({ cat: 'permit', area: 1 });
     expect(restrictionOf(row('NO STANDING', 'N', 'NO STANDING AT ALL TIMES POLICE VEHICLES EXCEPTED'))).toEqual({ cat: 'nostop' });
     expect(restrictionOf(row('NO STANDING', 'N', 'NO STANDING OTHER TIMES (ALFRESCO)')).cat).toBe('other');
-    expect(restrictionOf(row('LOADING ZONE', 'N', 'LOADING ZONE 30 MIN MON-SAT 8AM-6PM')).why).toBe('loading zone');
+    expect(restrictionOf(row('LOADING ZONE', 'N', 'LOADING ZONE 30 MIN MON-SAT 8AM-6PM'))).toEqual({ cat: 'loading', max: 30,
+      windows: [{ days: MON_SAT, named: true, from: 8, to: 18, fee: null }] });
+    expect(restrictionOf(row('LOADING ZONE', 'Y', 'LOADING ZONE 15 MIN AT ALL TIMES'))).toMatchObject({ cat: 'loading', max: 15, windows: [{ days: ALL, named: false, from: 0, to: 24 }] });
     expect(restrictionOf(row('MOTORCYCLE NO FEE', 'N', 'MOTORCYCLE 3 HOUR MON-FRI 8AM-6PM NO FEE')).why).toBe('motorcycle bay');
     expect(restrictionOf(row('TC 15M', 'N', 'CHARTER VEHICLE 15 MIN FRI 6PM-SAT 8AM 12 SEATS OR MORE')).why).toBe('charter vehicles');
     expect(restrictionOf(row('MOTOR VEHICLE PARKING', 'Y', 'MOTOR VEHICLE 2 HOUR MON-SAT 8AM-6PM - ELECTRIC VEHICLES ONLY')).cat).toBe('other');
@@ -86,10 +88,31 @@ describe('a bay\'s use and rules', () => {
     expect(p.use).toBe('permit');
     expect(p.rules).toEqual(ALL.map((d) => [d, 0, 24, 31, 0, 289]));
   });
-  it('left out where the page has no view: paid then free with a limit (Sundays), a limit around a clearway, a bay a car can\'t use', () => {
-    expect(bayUse([mv('Y', 'MOTOR VEHICLE 1 HOUR FEE PAYABLE, MON-SAT 8AM-6PM, SUN 12PM-6PM NO FEE')], keyOf).why).toBe('paid at some hours, time limited at others');
-    expect(bayUse([mv('Y', 'MOTOR VEHICLE 2 HOUR MON-SAT 8AM-6PM, NO FEE SUN 12PM-6PM')], keyOf).use).toBe('out');
+  it('paid, then time limited: its paid windows flag 128, its free ones 512 with their limit (owner pick 2026-12-16)', () => {
+    const u = bayUse([mv('Y', 'MOTOR VEHICLE 1 HOUR FEE PAYABLE, MON-SAT 8AM-6PM, SUN 12PM-6PM NO FEE')], keyOf);
+    expect(u.use).toBe('paidlim');
+    expect(u.rules).toEqual([...MON_SAT.map((d) => [d, 8, 18, 31, 0, 128, 0, 'paid:60']), [0, 12, 18, 31, 0, 512, 0, 'limit:60']]);
+    const wk = bayUse([mv('Y', 'MOTOR VEHICLE 3 HOUR MON-FRI 8AM-6PM (FEE), SAT-SUN 9AM-9PM(NO FEE)')], keyOf);
+    expect(wk.rules.filter((r) => r[0] === 6 || r[0] === 0)).toEqual([[6, 9, 21, 31, 0, 512, 0, 'limit:180'], [0, 9, 21, 31, 0, 512, 0, 'limit:180']]);
+    // (two polygons: the weekdays' fee, Sunday's limit)
+    expect(bayUse([mv('Y', 'MOTOR VEHICLE 1 HOUR MON-SAT 8AM-6PM'), restrictionOf(row('MOTOR VEHICLE NO FEE', 'N', 'MOTOR VEHICLE 1 HOUR SUN 12PM-6PM NO FEE'))], keyOf).use).toBe('paidlim');
+    // (a Sunday the text doesn't mark "NO FEE" stays paid, the stricter reading)
     expect(bayUse([mv('Y', 'MOTOR VEHICLE 2 HOUR MON-SAT 8AM-6PM, SUN 12-6PM')], keyOf).use).toBe('paid');
+  });
+  it('a loading zone: no parking for other cars in its hours (flag 32 | 1024), its limit, a clearway beside it where it has one', () => {
+    const ld = (fee, desc) => restrictionOf(row('LOADING ZONE', fee, desc));
+    expect(bayUse([ld('N', 'LOADING ZONE 30 MIN MON-SAT 8AM-6PM, SUN 12PM-6PM')], keyOf)).toEqual({ use: 'loading',
+      rules: [...MON_SAT.map((d) => [d, 8, 18, 31, 0, 1056, 0, 'loading:30']), [0, 12, 18, 31, 0, 1056, 0, 'loading:30']] });
+    const both = bayUse([cw('CLEARWAY MON-FRI 7.30AM-9AM, 4.15PM-6PM'), ld('N', 'LOADING ZONE 30 MIN MON-FRI 9AM-4.15PM, SAT 7AM-6PM, SUN 12-6PM')], keyOf);
+    expect(both.use).toBe('loading');
+    expect(both.rules.filter((r) => r[0] === 1)).toEqual([[1, '7:30', 9, 31, 0, 34], [1, 9, '16:15', 31, 0, 1056, 0, 'loading:30'], [1, '16:15', 18, 31, 0, 34]]);
+    // (at all times: every day, public holidays too)
+    expect(bayUse([ld('Y', 'LOADING ZONE 30 MIN AT ALL TIMES')], keyOf).rules).toEqual([...MON_SAT, 0].map((d) => [d, 0, 24, 31, 0, 1057, 0, 'loading:30']));
+    // (one that is a taxi zone at other hours: a car can't use it then)
+    expect(bayUse([ld('N', 'LOADING ZONE 30 MIN MON-SAT 8AM-6PM'), restrictionOf(row('TAXI ZONE', 'N', 'TAXI ZONE OTHER TIMES'))], keyOf).why).toBe('taxi zone');
+  });
+  it('left out where the page has no view: paid, time limited and a clearway, a limit around a clearway, a bay a car can\'t use', () => {
+    expect(bayUse([cw('CLEARWAY MON-FRI 6.30AM-9AM'), mv('Y', 'MOTOR VEHICLE 2 HOUR MON-FRI 9AM-6PM, SAT 8AM-6PM, NO FEE SUN 12PM-6PM')], keyOf).why).toBe('paid, time limited and a clearway');
     // (St Georges Terrace: its signs say "1P FEE PAYABLE" between the clearways, where the City's data says no fee)
     expect(bayUse([cw('CLEARWAY MON-FRI 7.30AM-9AM, 4.15PM-6PM'), restrictionOf(row('MOTOR VEHICLE NO FEE', 'N', 'MOTOR VEHICLE 1 HOUR MON-FRI 9AM-4.15PM, SAT 8AM-6PM, SUN 12PM-6PM NO FEE'))], keyOf).why)
       .toBe('time limited around a clearway');
@@ -151,12 +174,20 @@ describe('the city\'s facts and the built data', () => {
     const { words_au: _w, ...rest } = c;
     expect(JSON.stringify(rest)).not.toMatch(/no parking/i);
   });
-  it('the built sides: paid ones priced, no loading zone (it would read "Clearway"), holidays as r 303 reads', () => {
+  it('the built sides: paid ones priced, loading zones as loading zones, holidays as r 303 reads', () => {
     const seg = json('data/perth/segments.json');
     const rules = seg.b.flatMap((b) => b.d.flatMap((d) => d[2]));
     expect(seg.b.length).toBeGreaterThan(500);
-    // (every no parking window is a clearway's, flag 2 | 32; the permit zones' all-day rules carry 256, no standing 64)
-    expect(rules.filter((r) => (r[5] & 32) && !(r[5] & (2 | 256 | 64)))).toEqual([]);
+    // (every no parking window is a clearway's, flag 2 | 32, or a loading zone's, 1024, with its limit; the permit zones' all-day
+    // rules carry 256, no standing 64)
+    expect(rules.filter((r) => (r[5] & 32) && !(r[5] & (2 | 256 | 64 | 1024)))).toEqual([]);
+    expect(rules.filter((r) => r[5] & 1024).every((r) => (r[5] & 32) && !(r[5] & 2) && seg.paid[r[7]].max > 0)).toBe(true);
+    // (St Georges Terrace's clearways stay out, its loading zones' among them: Street View found its data wrong, perth.md)
+    expect(seg.b.filter((b) => b.s === 'St Georges Terrace').flatMap((b) => b.d.flatMap((d) => d[2])).filter((r) => r[5] & 2)).toEqual([]);
+    // (paid, then time limited: a side's paid windows and its free ones never meet a clearway's)
+    const mixed = seg.b.flatMap((b) => b.d.map((d) => d[2])).filter((rs) => rs.some((r) => r[5] & 128) && rs.some((r) => r[5] & 512));
+    expect(mixed.length).toBeGreaterThan(100);
+    expect(mixed.every((rs) => rs.every((r) => r[5] & (128 | 512)))).toBe(true);
     expect(Object.values(seg.paid).filter((e) => e.zone).every((e) => /^\$\d+\.\d\d$/.test(e.rate))).toBe(true);
     // (a rule naming its days stops on public holidays; only the all-day ones run on them)
     expect(rules.filter((r) => r[5] & 1).every((r) => r[1] === 0 && r[2] === 24)).toBe(true);

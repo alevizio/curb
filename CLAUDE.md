@@ -440,7 +440,15 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   read as any no parking side's (the page's own verdict, "Clearway / Until 9am" in Brisbane's words, the window's facts, line, holiday
   card and fine), the card under them, "No parking until" in the other side's row and the hover card, alerts for them only, city.json
   mixedAfterpass (the clearway's line) after paidAfterpass in the paid hours; the street pages "Paid …; Clearway …, tow-away"
-  (city-hoods.mjs); check-city reads one inside a peak a paid window follows and an hour after it.
+  (city-hoods.mjs); check-city reads one inside a peak a paid window follows and an hour after it. "Paid, then time limited" (owner
+  pick 2026-12-16) is the same machinery with time limited rules outside the paid hours (flag 512 without 128: MIX_JS `lim`, only on a
+  page with such a side, so any city's, the Gold Coast's, gets it): markMix keeps the side's paid rules (mixPaid) and time limited ones
+  (mixLim), mixNow adds the time limited window (`ln`, `lon`) and whichever of it and the paid one comes first (`nx`), and mixKind makes
+  the side the kind it reads as at the hour, its rows reading that kind's rules (kindRules): paid in its paid hours (the paid card and
+  line), the time limit kind in its time limited ones ("Free for 1 hour / Until 2pm", the cerulean, discAfterpass, the parking timer's
+  chip; a stay never past the next paid hours), and in a free hour (mixFree) "Free until" whichever comes first, green; no alerts, no
+  time limited rule in a watch; the street pages "Paid …; Time limit …"; check-city reads one in its paid hours, its time limited ones
+  and a free hour after the paid ones (perth-page.test.mjs in a VM).
   Barcelona (public 2026-12-15): the Àrea Blava, the Àrea Verda and the residents-only curbs from the City's sections (Open Data
   BCN, CC BY 4.0) placed on OpenStreetMap streets (ODbL, segments.json marked), in Spain's Spanish. See docs/multi-city/barcelona.md.
   Valencia and Madrid (public 2026-12-15), in Spain's Spanish the same way: Valencia's ORA blue zone (paid), orange zone (paid, then
@@ -528,12 +536,19 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   cardNote): the City's Parking Bays Restrictions (CC BY 4.0, one polygon per restriction per bay, joined back into bays, the sign's text
   read by perth.mjs windowsOf) on OpenStreetMap streets (ODbL, segments.json marked): metered sides at the fee schedule's rate by OSM
   locality ($7.00 in the CBD), metered kerbs that are clearways in the peaks (Brisbane's "paid, then clearway" view; Main Roads WA tows,
-  the local law fines $200), time limited sides (the time limit kind), resident permit zones and no standing at any time. Holidays by the
-  Road Traffic Code 2000 r 303 (a sign naming its days is off on public holidays). Left out, with the owner's questions in perth.md: bays
-  paid at some hours and free with a time limit at others (881, and St Georges Terrace's clearways, time limited between), loading zones
-  (they would read "Clearway"). A Sunday window a FEE Y row doesn't mark "NO FEE" stays paid (the stricter reading). Its page is the first
-  with both the time limit kind and the mixed view (city-page.mjs's mixed card edit follows the time limit kind's). See
-  docs/multi-city/perth.md.
+  the local law fines $200), metered kerbs free with their time limit at other hours (owner pick 2026-12-16: the "paid, then time
+  limited" view above, 205 sides, the CBD's and Northbridge's Sunday afternoons, East Perth's weekends), time limited sides (the time
+  limit kind), loading zones (owner pick 2026-12-16, 89 sides: below; St Georges Terrace's under its clearways stay out with them), resident permit zones and no standing at any time. Holidays by the
+  Road Traffic Code 2000 r 303 (a sign naming its days is off on public holidays). Left out, with the owner's questions in perth.md: St
+  Georges Terrace's clearways (time limited between; data and signs disagree), 27 bays paid, time limited and a clearway (three rules),
+  loading zones that are taxi or pick up zones at other hours. A Sunday window a FEE Y row doesn't mark "NO FEE" stays paid (the stricter
+  reading; owner, 2026-12-16: keep). Its page is the first with both the time limit kind and the mixed view (city-page.mjs's mixed card
+  edit follows the time limit kind's). A loading zone's window is a no parking rule flagged 1024 (as Paris's delivery bays, flag 32, with
+  its limit at rule[7]), worded by the page itself wherever it says "no parking" for it (city-page.mjs's permit words: banWord,
+  isLoadingRow), so Perth's "Clearway" phrase never names it: "Loading zone / Until 6pm", "loading zone, 30 min for vehicles loading",
+  city.json kindFines.loading and loadingAfterpass, "Loading zone, any time" for one at all times (its own kind, grey); the street
+  pages "Loading zone Mon to Sat 8am to 6pm" (city-hoods.mjs); its pushes "loading zone 8am to 6pm", never towed (lib/notify-core.js
+  BAN_COPY_GB, api/_spot.js keeps 1024): any Australian city's loading zones read the same. See docs/multi-city/perth.md.
   Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, public since
   2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
   as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a

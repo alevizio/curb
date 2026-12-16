@@ -15,7 +15,7 @@
   ],
   [
    -31.9426,
-   115.8818
+   115.883
   ]
  ],
  "languages": [
@@ -28,7 +28,7 @@
   },
   {
    "name": "East Perth",
-   "bbox": "115.8685,-31.9621,115.8805,-31.9494"
+   "bbox": "115.8686,-31.9618,115.8818,-31.9491"
   },
   {
    "name": "Nedlands",
@@ -36,15 +36,15 @@
   },
   {
    "name": "Northbridge",
-   "bbox": "115.8522,-31.9483,115.8597,-31.9437"
+   "bbox": "115.8525,-31.9484,115.8603,-31.9439"
   },
   {
    "name": "Perth CBD",
-   "bbox": "115.8458,-31.9603,115.8695,-31.9474"
+   "bbox": "115.8459,-31.9601,115.8693,-31.9474"
   },
   {
    "name": "West Perth",
-   "bbox": "115.8356,-31.9549,115.8481,-31.9432"
+   "bbox": "115.8356,-31.9549,115.8481,-31.9431"
   }
  ],
  "holidays": {
@@ -84,9 +84,10 @@
  "kindFines": {
   "nostop": "$200",
   "paid": "$60",
-  "disc": "$60"
+  "disc": "$60",
+  "loading": "$100"
  },
- "fineNote": "Stopping in a clearway in its hours: $200, and Main Roads WA tows the car (call 138 138; its compound is at 57 John Street, Northbridge). No standing: $200. Staying past the time limit or not paying: $60. A bay for permit holders without a permit: $120. The City of Perth Parking Local Law, 2023 amounts",
+ "fineNote": "Stopping in a clearway in its hours: $200, and Main Roads WA tows the car (call 138 138; its compound is at 57 John Street, Northbridge). No standing: $200. Staying past the time limit or not paying: $60. A bay for permit holders without a permit: $120. A loading zone in its hours without a commercial vehicle loading: $100. The City of Perth Parking Local Law, 2023 amounts",
  "agency": "the City of Perth",
  "scheduleUrl": "https://www.cityofperthparking.com.au/parking-fees",
  "portal": "https://catalogue.data.wa.gov.au/organization/city-of-perth",
@@ -161,6 +162,7 @@
  "discAfterpass": "Staying longer than the sign allows: a $60 fine, and coming back to the same stretch within an hour counts. On public holidays a sign that names its days doesn't apply.",
  "mixedAfterpass": "Clearway: no stopping in its hours. Main Roads WA tows a car left there, and the City fines it $200.",
  "noStopAfterpass": "No standing at any time, public holidays too: a $200 fine.",
+ "loadingAfterpass": "Loading zone: in its hours only for a commercial vehicle loading or unloading goods, up to the time on its sign. Any other car stopped there: a $100 fine. On public holidays a sign that names its days doesn't apply.",
  "covers": [
   "Perth CBD",
   "Northbridge",
@@ -173,12 +175,12 @@
   "tagline": "the clearways, meters and time limits of the City of Perth's streets, mostly the CBD",
   "owner": "City",
   "source": "the City of Perth's open data",
-  "rule": "CURB's Perth covers the City of Perth's own streets, mostly the CBD, bay by bay: clearways in the peaks, usually 7:30 to 9am and 4:15 to 6pm on weekdays, where Main Roads WA tows; meters, mostly 8am to 6pm Monday to Saturday at $7.00 an hour in the CBD, with their time limits; free time limits; and resident permit zones.",
+  "rule": "CURB's Perth covers the City of Perth's own streets, mostly the CBD, bay by bay: clearways in the peaks, usually 7:30 to 9am and 4:15 to 6pm on weekdays, where Main Roads WA tows; meters, mostly 8am to 6pm Monday to Saturday at $7.00 an hour in the CBD, with their time limits, many free with the limit at weekends or on Sunday afternoons; free time limits; loading zones; and resident permit zones.",
   "afterpass": "Resident permit zones: no standing at any time for a car without the area's permit, a $120 fine. Clearways: no stopping in their hours; Main Roads WA tows (call 138 138) and the City fines $200.",
-  "when": "Each kerb follows its own sign. Clearways run in the weekday peaks; meters and time limits mostly 8am to 6pm Monday to Saturday, some into the evening or on Sundays. On public holidays a sign that names its days doesn't apply (Road Traffic Code r 303).",
-  "dataNotes": "Every bay comes from the City of Perth's Parking Bays Restrictions (CC BY 4.0), as republished on 15 December 2026, put on its side of the OpenStreetMap street; prices from the City's fee schedule by area. Left out: loading, bus and taxi zones, motorcycle and ACROD bays, bays paid on weekdays and only time limited at weekends, Main Roads' clearways outside the City's bays, and streets outside the City of Perth. A street the map leaves blank is not in the data, not free.",
-  "alerts": "Alerts and calendar reminders run on Perth time. They come before a clearway's hours start. Metered and time limited kerbs have none: start the parking timer, and it pings you before your time runs out.",
-  "holidays": "On Western Australia's public holidays a sign that names its days doesn't apply unless it says so (Road Traffic Code r 303): weekday clearways, meters and time limits are off. Signs with no days, like resident permit zones, still apply. CURB's colours and alerts already know.",
+  "when": "Each kerb follows its own sign. Clearways run in the weekday peaks; meters, time limits and loading zones mostly 8am to 6pm Monday to Saturday, some into the evening or on Sundays. On public holidays a sign that names its days doesn't apply (Road Traffic Code r 303).",
+  "dataNotes": "Every bay comes from the City of Perth's Parking Bays Restrictions (CC BY 4.0), as republished on 15 December 2026, put on its side of the OpenStreetMap street; prices from the City's fee schedule by area. Left out: bus and taxi zones, motorcycle and ACROD bays, loading zones that are taxi or pick up zones at other hours, Main Roads' clearways outside the City's bays, and streets outside the City of Perth. A street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Perth time. They come before a clearway's or a loading zone's hours start. Metered and time limited kerbs have none: start the parking timer, and it pings you before your time runs out.",
+  "holidays": "On Western Australia's public holidays a sign that names its days doesn't apply unless it says so (Road Traffic Code r 303): weekday clearways, meters, time limits and loading zones are off. Signs with no days, like resident permit zones, still apply. CURB's colours and alerts already know.",
   "faq": [
    [
     "What does CURB cover in Perth?",
