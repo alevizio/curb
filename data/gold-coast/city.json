@@ -1,0 +1,378 @@
+{
+ "id": "gold-coast",
+ "name": "Gold Coast",
+ "region": "Australia",
+ "tz": "Australia/Brisbane",
+ "center": [
+  -28.0005,
+  153.429
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   -28.1702,
+   153.3054
+  ],
+  [
+   -27.8536,
+   153.5497
+  ]
+ ],
+ "languages": [
+  "en-AU"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Ashmore",
+   "bbox": "153.3828,-27.9823,153.3869,-27.9780"
+  },
+  {
+   "name": "Benowa",
+   "bbox": "153.3920,-28.0064,153.3940,-28.0061"
+  },
+  {
+   "name": "Biggera Waters",
+   "bbox": "153.3838,-27.9366,153.4059,-27.9262"
+  },
+  {
+   "name": "Bilinga",
+   "bbox": "153.5082,-28.1662,153.5224,-28.1569"
+  },
+  {
+   "name": "Broadbeach",
+   "bbox": "153.4300,-28.0356,153.4350,-28.0199"
+  },
+  {
+   "name": "Broadbeach Waters",
+   "bbox": "153.4170,-28.0349,153.4276,-28.0258"
+  },
+  {
+   "name": "Bundall",
+   "bbox": "153.4042,-28.0110,153.4146,-27.9986"
+  },
+  {
+   "name": "Burleigh Heads",
+   "bbox": "153.4414,-28.1120,153.4560,-28.0773"
+  },
+  {
+   "name": "Burleigh Waters",
+   "bbox": "153.4236,-28.0983,153.4469,-28.0816"
+  },
+  {
+   "name": "Carrara",
+   "bbox": "153.3528,-28.0409,153.3553,-28.0359"
+  },
+  {
+   "name": "Coolangatta",
+   "bbox": "153.5278,-28.1690,153.5493,-28.1637"
+  },
+  {
+   "name": "Coomera",
+   "bbox": "153.3143,-27.8735,153.3146,-27.8716"
+  },
+  {
+   "name": "Currumbin",
+   "bbox": "153.4709,-28.1454,153.4894,-28.1290"
+  },
+  {
+   "name": "Currumbin Waters",
+   "bbox": "153.4619,-28.1454,153.4717,-28.1391"
+  },
+  {
+   "name": "Helensvale",
+   "bbox": "153.3339,-27.9224,153.3363,-27.9213"
+  },
+  {
+   "name": "Hope Island",
+   "bbox": "153.3755,-27.8739,153.3755,-27.8739"
+  },
+  {
+   "name": "Labrador",
+   "bbox": "153.3935,-27.9572,153.4102,-27.9354"
+  },
+  {
+   "name": "Main Beach",
+   "bbox": "153.4244,-27.9848,153.4296,-27.9751"
+  },
+  {
+   "name": "Mermaid Beach",
+   "bbox": "153.4323,-28.0603,153.4398,-28.0381"
+  },
+  {
+   "name": "Mermaid Waters",
+   "bbox": "153.4239,-28.0374,153.4244,-28.0373"
+  },
+  {
+   "name": "Miami",
+   "bbox": "153.4328,-28.0773,153.4466,-28.0605"
+  },
+  {
+   "name": "Mudgeeraba",
+   "bbox": "153.3572,-28.0976,153.3660,-28.0766"
+  },
+  {
+   "name": "Nerang",
+   "bbox": "153.3277,-28.0000,153.3395,-27.9896"
+  },
+  {
+   "name": "Oxenford",
+   "bbox": "153.3120,-27.8921,153.3140,-27.8863"
+  },
+  {
+   "name": "Pacific Pines",
+   "bbox": "153.3212,-27.9443,153.3212,-27.9443"
+  },
+  {
+   "name": "Palm Beach",
+   "bbox": "153.4697,-28.1257,153.4734,-28.1187"
+  },
+  {
+   "name": "Paradise Point",
+   "bbox": "153.3890,-27.8869,153.3958,-27.8844"
+  },
+  {
+   "name": "Robina",
+   "bbox": "153.3775,-28.0913,153.3958,-28.0740"
+  },
+  {
+   "name": "Southport",
+   "bbox": "153.3859,-27.9785,153.4198,-27.9601"
+  },
+  {
+   "name": "Surfers Paradise",
+   "bbox": "153.4167,-28.0168,153.4314,-27.9928"
+  },
+  {
+   "name": "Tugun",
+   "bbox": "153.4875,-28.1472,153.4984,-28.1405"
+  },
+  {
+   "name": "Upper Coomera",
+   "bbox": "153.3054,-27.8537,153.3054,-27.8537"
+  },
+  {
+   "name": "Varsity Lakes",
+   "bbox": "153.4103,-28.0805,153.4147,-28.0760"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-01-26": "Australia Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-04": "The day after Good Friday",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-25": "Anzac Day",
+  "2026-05-04": "Labour Day",
+  "2026-08-28": "Gold Coast Show",
+  "2026-10-05": "King's Birthday",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2026-12-28": "Boxing Day (additional day)",
+  "2027-01-01": "New Year's Day",
+  "2027-01-26": "Australia Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-27": "The day after Good Friday",
+  "2027-03-28": "Easter Sunday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-26": "Anzac Day",
+  "2027-05-03": "Labour Day",
+  "2027-08-27": "Gold Coast Show",
+  "2027-10-04": "King's Birthday",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "Boxing Day",
+  "2027-12-27": "Christmas Day (additional day)",
+  "2027-12-28": "Boxing Day (additional day)"
+ },
+ "holidaysSource": "https://www.qld.gov.au/recreation/travel/holidays/public",
+ "holidayRule": "all",
+ "fine": "$115",
+ "tow": "no",
+ "fineSource": "https://www.goldcoast.qld.gov.au/files/sharedassets/public/v/3/pdfs/local-laws/ll-2-sub-reg-pkg-consolidated_.pdf",
+ "kindFines": {
+  "paid": "$115",
+  "disc": "$115",
+  "loading": "$138"
+ },
+ "fineNote": "Staying past the time limit, in a metered bay or not, or not paying: $115 (0.67 penalty units). Stopping in a loading zone without loading, or past its time: $138 (0.8 units). The City's Subordinate Local Law No. 2.1 (Regulated Parking), at $172.70 a penalty unit from 1 July 2026",
+ "agency": "the City of Gold Coast",
+ "scheduleUrl": "https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Metered-parking",
+ "portal": "https://data-goldcoast.opendata.arcgis.com/",
+ "currency": "AUD",
+ "kinds": true,
+ "limit": {
+  "name": "Time limit",
+  "about": "free parking with a time limit"
+ },
+ "sources": [
+  {
+   "name": "Parking Bays (City of Gold Coast), last edited 2026-12-06",
+   "url": "https://www.arcgis.com/home/item.html?id=545a3e2bd27341faaa262caa62b34c09",
+   "license": "CC BY 4.0, City of Gold Coast",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Traffic Areas (City of Gold Coast)",
+   "url": "https://data-goldcoast.opendata.arcgis.com/",
+   "license": "CC BY 3.0, City of Gold Coast",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Parking Areas (City of Gold Coast): the off-street car parks left out",
+   "url": "https://data-goldcoast.opendata.arcgis.com/datasets/ec4cb6b6ea2a4b4d99905b029d38cade_0",
+   "license": "CC BY 4.0, City of Gold Coast",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "OpenStreetMap streets and car parks (the blocks the bays are placed on)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Metered parking: where, when, and public holidays (City of Gold Coast)",
+   "url": "https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Metered-parking",
+   "license": "City of Gold Coast page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Southport parking: fees and the Southport Traffic Area (City of Gold Coast)",
+   "url": "https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Southport-parking",
+   "license": "City of Gold Coast page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Surfers Paradise parking: fees and the Central Traffic Area (City of Gold Coast)",
+   "url": "https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Surfers-Paradise-parking",
+   "license": "City of Gold Coast page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Broadbeach parking: fees by street (City of Gold Coast)",
+   "url": "https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Broadbeach-parking",
+   "license": "City of Gold Coast page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Bundall and Chevron Island parking: fees and the Traffic Area (City of Gold Coast)",
+   "url": "https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Bundall-Chevron-Island-parking",
+   "license": "City of Gold Coast page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Traffic areas, and the postponed Mermaid Beach to Burleigh Heads Traffic Area (City of Gold Coast)",
+   "url": "https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas",
+   "license": "City of Gold Coast page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Main Beach event day parking (City of Gold Coast)",
+   "url": "https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Main-Beach-event-day-parking",
+   "license": "City of Gold Coast page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "The 2027 Supercars calendar: the Gold Coast 500, 22 to 24 October 2027 (Supercars)",
+   "url": "https://www.supercars.com/calendar",
+   "license": "Supercars page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Safe & legal parking: public holidays and loading zones (City of Gold Coast)",
+   "url": "https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Safe-legal-parking",
+   "license": "City of Gold Coast page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Subordinate Local Law No. 2.1 (Regulated Parking) 2006, consolidated: schedule 3, the fines in penalty units",
+   "url": "https://www.goldcoast.qld.gov.au/files/sharedassets/public/v/3/pdfs/local-laws/ll-2-sub-reg-pkg-consolidated_.pdf",
+   "license": "Law",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Penalty units: $172.70 from 1 July 2026, rounded down (City of Gold Coast)",
+   "url": "https://www.goldcoast.qld.gov.au/Services/Report-pay-apply/Appeal-an-infringement-notice/Penalty-units",
+   "license": "City of Gold Coast page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Queensland's Road Rules (Transport Operations, Road Use Management, Regulation 2009), s 318: signs on public holidays",
+   "url": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/sl-2009-0194",
+   "license": "Law",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Public holidays in Queensland, 2026 and 2027 (Queensland Government)",
+   "url": "https://www.qld.gov.au/recreation/travel/holidays/public",
+   "license": "Queensland Government page",
+   "fetched": "2026-12-16"
+  },
+  {
+   "name": "Show holiday dates: the Gold Coast Show (Queensland Government)",
+   "url": "https://www.qld.gov.au/recreation/travel/holidays/show",
+   "license": "Queensland Government page",
+   "fetched": "2026-12-16"
+  }
+ ],
+ "credit": "Parking data: City of Gold Coast (CC BY 4.0). Streets © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://www.arcgis.com/home/item.html?id=545a3e2bd27341faaa262caa62b34c09",
+ "paidNote": "Pay at the meter (by plate, card or cash at some) or in the EasyPark app · the sign shows its hours and time limit",
+ "paidAfterpass": "Not paying, or staying past the time limit: a $115 fine, and moving to another bay in the same metered area counts. Meters charge on public holidays too (the City says not on Anzac Day). The sign at the kerb wins.",
+ "discAfterpass": "Staying longer than the sign allows: a $115 fine, and moving to another bay in the same timed area counts. On public holidays a sign that names its days doesn't apply unless it says so; in Surfers Paradise, Broadbeach and Burleigh Heads CURB keeps the limit, as the City says. The sign at the kerb wins.",
+ "loadingAfterpass": "Loading zone: in its hours only for loading or unloading goods or passengers, up to the time on its sign (20 minutes where it gives none); a commercial one only for vehicles with the City's permit. Any other car stopped there: a $138 fine. The sign at the kerb wins.",
+ "covers": [
+  "Surfers Paradise",
+  "Southport",
+  "Broadbeach",
+  "Burleigh Heads",
+  "Coolangatta"
+ ],
+ "cardNote": "The City's parking bays: meters, time limits and loading zones",
+ "words": {
+  "title": "Gold Coast Parking Map: Meters and Time Limits | CURB",
+  "what": "parking rules",
+  "tagline": "the meters, time limits and loading zones of the City of Gold Coast's parking bays",
+  "owner": "City",
+  "source": "the City of Gold Coast's open data",
+  "rule": "CURB's Gold Coast covers the City of Gold Coast's parking bays, bay by bay: meters in Surfers Paradise, Southport, Broadbeach, Burleigh Heads and Bundall, mostly 9am to 5pm or 7pm, with their time limits; free time limits, signed or set by a Traffic Area (3 hours 9am to 5pm on weekdays in the Central Traffic Area); and loading zones. It has no clearways or no stopping zones: the City publishes none.",
+  "afterpass": "Time limits: a $115 fine past the limit, and moving within the same timed area counts. Loading zones: only for loading, up to the time on the sign; a $138 fine for any other car.",
+  "when": "Each bay follows its own sign. Meters mostly run 9am to 5pm Monday to Saturday in Southport and 9am to 7pm every day in Surfers Paradise, Broadbeach and Bundall; time limits mostly 9am to 5pm. On public holidays a sign that names its days doesn't apply unless it says so (Road Rules s 318), but meters charge on them, as the City says.",
+  "dataNotes": "Every bay comes from the City of Gold Coast's Parking Bays (CC BY 4.0), last edited on 6 December 2026, put on its side of the OpenStreetMap street; the Traffic Areas' limits from the City's Traffic Areas for the bays their signs leave unrestricted; meter fees from the City's pages by area. The City publishes no clearways, no stopping signs or yellow lines, so the map has none: a kerb the map leaves blank is not in the data, not free. Left out: off-street car parks, unrestricted bays outside a Traffic Area, disability, bus, taxi and motorcycle bays, permit and trailer bays, school and event day signs.",
+  "alerts": "Alerts and calendar reminders run on Gold Coast time. They come before a loading zone's hours start. Metered and time limited bays have none: start the parking timer, and it pings you before your time runs out.",
+  "holidays": "On Queensland's public holidays, the Gold Coast Show among them, a sign that names its days doesn't apply unless it says so (Road Rules s 318). Meters still charge on them in Southport, Surfers Paradise, Broadbeach, Burleigh Heads and Bundall, and time limits hold in Surfers Paradise, Broadbeach and Burleigh Heads, as the City says. Signs with no days, and those naming public holidays, still apply. CURB's colours and alerts already know.",
+  "faq": [
+   [
+    "What does CURB cover on the Gold Coast?",
+    "The City of Gold Coast's parking bays, from its own data: meters, time limits and loading zones, from Coolangatta to Southport and inland to Nerang and Robina. Off-street car parks aren't in it, nor is a street the City has no bays on: check the signs there."
+   ],
+   [
+    "Does CURB show clearways and no stopping zones on the Gold Coast?",
+    "No. The City publishes no data on its clearways, no stopping signs or yellow lines (the Gold Coast Highway's clearways are the state's), so the map leaves those kerbs blank. A blank kerb isn't free: read the signs."
+   ],
+   [
+    "What is a Traffic Area?",
+    "An area where every street has a time limit, signed or not: 3 hours, 9am to 5pm on weekdays, in the Central Traffic Area (Surfers Paradise, Broadbeach, Mermaid Beach), 2 hours in Southport and Varsity Lakes, 4 hours every day in the Southern Traffic Area. Moving to another spot inside it doesn't restart the clock. On the Gold Coast 500's days Main Beach is 2 hours too."
+   ],
+   [
+    "What does 2P mean?",
+    "Two hours' parking in the hours on the sign, paid where it says METER. Staying past the limit is a $115 fine."
+   ]
+  ]
+ },
+ "og": {
+  "h1": "Know where to<br>park on the<br>Gold Coast",
+  "h1Size": 64,
+  "sub": "The City of Gold Coast's meters, time limits and loading zones, street by street, with alerts.",
+  "from": "from City of Gold Coast open data",
+  "no": "3P",
+  "days": "MON – FRI",
+  "time": "9 <small>AM</small> <span class=\"to\">–</span> 5 <small>PM</small>",
+  "tow": "",
+  "plate": "Free for <em>3 hours</em>",
+  "sign": "#0B8FCF"
+ }
+}

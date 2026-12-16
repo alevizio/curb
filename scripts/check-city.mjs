@@ -685,11 +685,15 @@ try {
       const rated = !!paid && paid.d.some(([, , rules]) => rules.some((r) => r[7] && r[7].rate));
       return { cw: cw && mid(cw), cwMix: !pure, from, paid: paid && mid(paid), rated, ns: ns && mid(ns) };
     });
-    check(!!(pick.cw && pick.paid && pick.ns), `en-AU: a clearway from ${pick.from || 7}am on Wednesdays, a metered side and a no stopping side exist`);
-    if (pick.cw && pick.paid && pick.ns) {
+    // (a city with no clearway or no stopping side, the Gold Coast's: city.json has no clearway word, words_au.ban, nor a no stopping
+    // fine, kindFines.nostop; its Australian words read on its metered side, a Wednesday at 10am)
+    const needCw = !!(city.words_au && city.words_au.ban), needNs = !!(city.kindFines && city.kindFines.nostop);
+    const picked = (pick.cw || !needCw) && pick.paid && (pick.ns || !needNs);
+    check(!!picked, `en-AU: ${needCw ? `a clearway from ${pick.from || 7}am on Wednesdays, ` : ''}a metered side${needNs ? ' and a no stopping side' : ''} exist`);
+    if (picked) {
       // Wednesday an hour into the clearway in the city (8am into a 7am clearway; the next Wednesday, so no holiday)
       const wed = await p.evaluate((h) => { const t = new Date(); for (let i = 0; i < 14; i++) { const d = new Date(+t + i * 864e5), q = sfParts(d);
-        if (new Date(Date.UTC(q.y, q.mo - 1, q.da)).getUTCDay() === 3 && i > 0) return +sfWallToInstant(q.y, q.mo, q.da, Math.floor(h + 1), Math.round(((h + 1) % 1) * 60)); } return null; }, pick.from);
+        if (new Date(Date.UTC(q.y, q.mo - 1, q.da)).getUTCDay() === 3 && i > 0) return +sfWallToInstant(q.y, q.mo, q.da, Math.floor(h + 1), Math.round(((h + 1) % 1) * 60)); } return null; }, pick.cw ? pick.from : 9);
       const g = await b.newPage();
       await g.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
       await g.setBypassServiceWorker(true);
@@ -715,21 +719,26 @@ try {
           after: document.querySelector('#sheetBody .afterpass')?.textContent.replace(/\s+/g, ' ').trim() || '',
           facts: [...document.querySelectorAll('#sheetBody .facts > div')].map((d) => [...d.children].map((x) => x.textContent).join(' ')) }));
       };
-      const cw = await sheet(pick.cw, 'cw');
-      check(cw.lang === 'en-AU' && !cw.item, `en-AU: the page says en-AU, with no language switch (${cw.lang})`);
-      // (its line, then where its hours come from where the city says so: city.json srcAfterpass, Sydney's 2018 data)
-      check(/^Clearway$/.test(cw.kicker) && /^Until \d{1,2}(:\d\d)?(am|pm)$/.test(cw.head) && cw.facts.some((f) => f === `Fine ${city.fine}`) && cw.after.startsWith(pick.cwMix ? city.mixedAfterpass : city.words.afterpass)
-        && (!city.srcAfterpass || Object.values(city.srcAfterpass).some((t) => cw.after.includes(t))),
-        `en-AU: a clearway side in its window reads "Clearway / Until …", its fine and tow line (${cw.kicker} ${cw.head} · ${cw.facts.join(' · ')})`);
-      check(!/\d ?(AM|PM)\b|\b\d{1,2}\/\d{1,2}\b|\d\.\d\d(am|pm)/.test(cw.text + ' ' + cw.bar) && /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(cw.bar)
-        && !/\bcurb|\bcolor|\bneighborhood|\bticket\b|\bPCN\b|bank holiday|[Nn]o parking/.test(cw.text), `en-AU: Australian words, dates day first, the clock as "7am" (${cw.bar})`);
+      const cw = pick.cw && await sheet(pick.cw, 'cw');
+      if (cw) {
+        // (its line, then where its hours come from where the city says so: city.json srcAfterpass, Sydney's 2018 data)
+        check(/^Clearway$/.test(cw.kicker) && /^Until \d{1,2}(:\d\d)?(am|pm)$/.test(cw.head) && cw.facts.some((f) => f === `Fine ${city.fine}`) && cw.after.startsWith(pick.cwMix ? city.mixedAfterpass : city.words.afterpass)
+          && (!city.srcAfterpass || Object.values(city.srcAfterpass).some((t) => cw.after.includes(t))),
+          `en-AU: a clearway side in its window reads "Clearway / Until …", its fine and tow line (${cw.kicker} ${cw.head} · ${cw.facts.join(' · ')})`);
+      }
       const paid = await sheet(pick.paid, 'paid');
-      // (its price where its data has one: Sydney's carries its longest stay only)
-      check(/^(Metered parking|Free until)$/.test(paid.kicker) && (pick.rated ? /^\$\d+\.\d\d an hour( · \d+ (hours?|min) max|$| ·)/ : /^\d+(½)? (hours?|min) max/).test(paid.pcard) && paid.after.startsWith(city.paidAfterpass),
+      const first = cw || paid;
+      check(first.lang === 'en-AU' && !first.item, `en-AU: the page says en-AU, with no language switch (${first.lang})`);
+      check(!/\d ?(AM|PM)\b|\b\d{1,2}\/\d{1,2}\b|\d\.\d\d(am|pm)/.test(first.text + ' ' + first.bar) && /\b\d{1,2} (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/.test(first.bar)
+        && !/\bcurb|\bcolor|\bneighborhood|\bticket\b|\bPCN\b|bank holiday|[Nn]o parking/.test(first.text), `en-AU: Australian words, dates day first, the clock as "7am" (${first.bar})`);
+      // (its price where its data has one, or a span, the Gold Coast's "$4.20 to $6.40": Sydney's carries its longest stay only)
+      check(/^(Metered parking|Free until)$/.test(paid.kicker) && (pick.rated ? /^\$\d+\.\d\d( to \$\d+\.\d\d)? an hour( · \d+ (hours?|min) max|$| ·)/ : /^\d+(½)? (hours?|min) max/).test(paid.pcard) && paid.after.startsWith(city.paidAfterpass),
         `en-AU: a metered side reads "Metered parking" and its price or its longest stay (${paid.kicker} · ${paid.pcard})`);
-      const ns = await sheet(pick.ns, 'ns');
-      check(/No stopping/i.test(ns.kicker) && ns.facts.some((f) => f === `Fine ${city.kindFines.nostop}`) && ns.after.startsWith(city.noStopAfterpass),
-        `en-AU: a no stopping side reads "No stopping", its own fine and line (${ns.kicker} ${ns.head} · ${ns.facts.join(' · ')})`);
+      if (pick.ns) {
+        const ns = await sheet(pick.ns, 'ns');
+        check(/No stopping/i.test(ns.kicker) && ns.facts.some((f) => f === `Fine ${city.kindFines.nostop}`) && ns.after.startsWith(city.noStopAfterpass),
+          `en-AU: a no stopping side reads "No stopping", its own fine and line (${ns.kicker} ${ns.head} · ${ns.facts.join(' · ')})`);
+      }
       check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `en-AU: the weather in Celsius (${weather.length} reads)`);
       await g.close();
     }

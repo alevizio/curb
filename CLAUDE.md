@@ -549,6 +549,17 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   city.json kindFines.loading and loadingAfterpass, "Loading zone, any time" for one at all times (its own kind, grey); the street
   pages "Loading zone Mon to Sat 8am to 6pm" (city-hoods.mjs); its pushes "loading zone 8am to 6pm", never towed (lib/notify-core.js
   BAN_COPY_GB, api/_spot.js keeps 1024): any Australian city's loading zones read the same. See docs/multi-city/perth.md.
+  The Gold Coast (built 2026-12-16 UTC; owner: data + licence + gates + Street View = publish) covers the City of Gold Coast's parking bays
+  and says so (city.json words.title, covers, cardNote): its Parking Bays (CC BY 4.0, one polygon per bay, the sign's text read by
+  gold-coast.mjs windowsOf, the type's limit or fee where the text has none) on OpenStreetMap streets (ODbL, segments.json marked), off-street
+  car parks dropped (the City's PARKING_OFFSTREET areas, OSM car parks, a car park's "street"): time limited sides (the time limit kind; the
+  Traffic Areas' limits for unrestricted bays with no sign of their own; Main Beach's on the Gold Coast 500's 2027 dates, rules on the list
+  `gc500`), metered ones at the City's fees by area (Burleigh Heads' without a price), metered then time limited, loading zones (Perth's
+  words). No clearways or no stopping: the City publishes none, and its about page says so; no `words_au`, `tow: 'no'`, fine $115. Holidays:
+  Queensland's without the Ekka, with the Gold Coast Show; s 318(3), but meters in its five metered areas and time limits in Surfers Paradise,
+  Broadbeach and Burleigh Heads held on them (the City's pages, the stricter reading), a "SAT, SUN & PUBLIC HOLS" window on the weekday
+  holidays as a list (`hol12345`). check-city's en-AU block needs a clearway or a no stopping side only where city.json has words_au.ban or
+  kindFines.nostop. See docs/multi-city/gold-coast.md.
   Swedish the same way through lib/i18n-sv.js (city.json `languages: ['sv','en']` + `words_sv`; Stockholm, public since
   2026-12-15): the words of Stockholm's signs and the City (servicetid, servicedag, felparkeringsavgift, flyttas), the 24 hour clock
   as the signs write it ("0–6", "8–16", "kl. 21"), dates day first ("ons 16 dec"), badges as the plates abbreviate ("ONSD"), and a

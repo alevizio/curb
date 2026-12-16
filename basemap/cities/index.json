@@ -109,6 +109,11 @@
     "maxzoom": 13,
     "bytes": 7313799
   },
+  "gold-coast": {
+    "build": "20261215",
+    "maxzoom": 13,
+    "bytes": 3660933
+  },
   "grand-rapids": {
     "build": "20261130",
     "maxzoom": 13,

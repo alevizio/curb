@@ -1,0 +1,288 @@
+{
+ "generated": "2026-12-16T02:59:51.479Z",
+ "in": {
+  "bays": 24299,
+  "edited": "2026-12-06",
+  "types": {
+   "2 HOUR TIMED": 3167,
+   "UNRESTRICTED": 5842,
+   "ALL DAY PAID": 3408,
+   "3 HOUR TIMED": 3339,
+   "DISABLED": 782,
+   "MOTORCYCLE": 416,
+   "LOADING ZONE": 852,
+   "3 HOUR PAID": 393,
+   "4 HOUR PAID": 751,
+   "1/2 HOUR TIMED": 316,
+   "4 HOUR TIMED": 971,
+   "2 HOUR PAID": 310,
+   "RESTRICTED": 1667,
+   "1 HOUR TIMED": 450,
+   "1/4 HOUR TIMED": 348,
+   "BUS ZONE": 433,
+   "5 HOUR TIMED": 74,
+   "OTHER": 405,
+   "8 HOUR TIMED": 287,
+   "TAXI ZONE": 42,
+   "1 HOUR PAID": 1,
+   "STOPPING": 8,
+   "ELECTRIC VEHICLE": 9,
+   "5 MINUTES TIMED": 18,
+   "ALL DAY TIMED": 9,
+   "": 1
+  },
+  "descriptions": 983,
+  "noDescription": 3091,
+  "trafficAreas": [
+   [
+    "BUNDALL AND CHEVRON ISLAND TRAFFIC AREA",
+    "3P 9-5 MF"
+   ],
+   [
+    "CENTRAL TRAFFIC AREA",
+    "3P 9-5 MF"
+   ],
+   [
+    "MAIN BEACH TRAFFIC AREA (event times only)",
+    "2P"
+   ],
+   [
+    "VARSITY LAKES TRAFFIC AREA",
+    "2P 9-5 MF"
+   ],
+   [
+    "SOUTHPORT TRAFFIC AREA",
+    "2P 9-5 MF"
+   ],
+   [
+    "ROBINA STADIUM TRAFFIC AREA (event times only)",
+    "2 Minutes"
+   ],
+   [
+    "GC HEALTH AND KNOWLEDGE PRECINCT TRAFFIC AREA",
+    "2P 9-5 MF"
+   ],
+   [
+    "SOUTHERN TRAFFIC AREA",
+    "4P 9-5"
+   ],
+   [
+    "CARRARA STADIUM TRAFFIC AREA",
+    "2 Minutes"
+   ],
+   [
+    "MUDGEERABA SHOWGROUND TRAFFIC AREA",
+    "2 Minutes"
+   ],
+   [
+    "MERMAID BEACH TO BURLEIGH HEADS TRAFFIC AREA",
+    "3P 9-5 MF"
+   ]
+  ],
+  "osmTiles": 14,
+  "osmWays": 29533,
+  "osmCarParks": 2910,
+  "blocks": 46268
+ },
+ "dropped": {
+  "a car park (its street)": 3913,
+  "a car park (the City's off-street parking areas)": 6672,
+  "no outline": 2,
+  "a car park (OpenStreetMap)": 2622
+ },
+ "rules": {
+  "limit": "A timed bay (\"2P 9AM-5PM MON-FRI\", \"3P 9AM-5PM SAT, SUN & PUBLIC HOLS\"; the type's limit where the text gives only hours, \"9am - 5pm Mon - Sat\" on a 2 HOUR TIMED bay): free up to its longest stay in its hours (flag 512, the time limit kind)",
+  "paid": "A paid bay (\"4P METER 9AM - 5PM MON - SAT\", a PAID type's hours): paid in its hours (flag 128), its longest stay and its area's fee in the card (the City's pages: Southport $4.20 then $6.40, Surfers Paradise $6.20 then $9.40, Bundall $3.20, Broadbeach by street; Burleigh Heads without a price)",
+  "paidThenLimit": "A bay paid at some hours and free with its time limit at others (\"4P METER 9AM-5PM MON-SAT AND 1P TIMED 9AM-5PM SUN\", \"1/2P 9AM-5PM MON-FRI & P METER 9AM-5PM SAT & SUN\"): the page's \"paid, then time limited\" view",
+  "loading": "A loading zone (\"LOADING ZONE ALL VEHICLES 20 MIN MAX\", \"Comm vehicles - 20 Minutes Max 9am - 5pm Mon - Sun\"): no parking for other cars in its hours (flag 32 | 1024, worded \"Loading zone\"), its time (20 minutes where none is given, 30 for a commercial one: the City's Safe & legal parking page) in `paid`; no hours = at all times (flag 1). Passenger zones, school or event day zones and those that are a taxi or bus zone at other hours are left out",
+  "trafficAreas": "An unrestricted bay (no sign, \"NO LIMIT\", \"Unrestricted\") inside a Traffic Area takes the area's limit, as the City's pages give it: Central and Bundall/Chevron Island 3 hours, Southport, Varsity Lakes and the Health and Knowledge Precinct 2 hours, 9am to 5pm Monday to Friday, not on public holidays; Southern 4 hours 9am to 5pm every day, public holidays too. Mermaid Beach to Burleigh Heads (postponed 22 October 2026), the stadium and showground areas and Main Beach (event days only) are left out",
+  "holidays": "Queensland Road Rules s 318(3): a sign that names its days doesn't apply on a public holiday unless it says so; one with no days applies every day (flag 1). Held on them too (flag 1), the stricter reading where the City's pages differ from the sign's text: meters in Southport, Surfers Paradise, Broadbeach, Burleigh Heads and Bundall (paid on public holidays, but Anzac Day, kept paid), time limits in Surfers Paradise, Broadbeach and Burleigh Heads",
+  "leftOut": {
+   "bays": {
+    "motorcycle": 246,
+    "for some vehicles only": 43,
+    "bus zone": 400,
+    "restricted": 221,
+    "disabled": 176,
+    "market days": 31,
+    "a loading zone for passengers, or another use at other hours": 159,
+    "no stopping at some hours": 24,
+    "school days": 69,
+    "loading zone \"LOADING ZONE ALL 20 MINUTE\"": 3,
+    "taxi zone": 38,
+    "no sign text": 35,
+    "a \"P\" sign typed with a Traffic Area's limit (no limit on the street)": 21,
+    "unread \"NO SIGN\"": 9,
+    "loading zone \"LOADING ZONE ALL VEHICLES 20 MIN MAX 6AM-6PM & TAZI ZONE 6PM-6AM\"": 2,
+    "unread \"1/4 HOUR PARKING - YELLOW PAINT MARKING\"": 3,
+    "loading zone \"LOADING ZONE COMMERCIAL VEHICLES 20 MIN 9-4 MON-FRI & 9-12PM SAT\"": 2,
+    "event days": 9,
+    "loading zone \"LOADING ZONE COMMERCIAL VEH 20 MINS MAX & 1/4P 8-9AM AND 2:30-3:30PM MON-FRI\"": 3,
+    "unread \"HARVEST COURT\"": 1,
+    "unread \"1/4P SECURING ZONE\"": 1,
+    "unread \"A74344034\"": 2,
+    "unread \"UNRESTRICTED\"": 4,
+    "unread \"9AM-7PM & LOADING ZONE 7PM-6AM\"": 1,
+    "loading zone \"COMM VEH 20 MINS MAX 9AM-PM MON-FRI & 9AM-12PM SAT\"": 2,
+    "unread \"9AM-5PM MON-SAT , LOADING ZONE 6AM-6PM\"": 2,
+    "unread \"CASUAL SHORT STAY\"": 10,
+    "unread \"1/2 HOUR TIMED\"": 1,
+    "unread \"LOADING ZONE PASSENDER SET DOWN 2 MINS MAX 6:30-9AM & 3:30-6:30PM MON-FRI. 1/4P ALL OTHER TIMES\"": 2,
+    "loading zone \"COMMERCIAL VEH 20 MINS MAX 7AM.-5PM\"": 1,
+    "unread \"1/2P 8AM-5PM, LOADING ZONE ALL OTHER TIMES\"": 2,
+    "all day timed": 9,
+    "electric vehicle": 2,
+    "unread \"NI LIMIT\"": 2,
+    "loading zone \"LOADING ZONE COMMERCIAL VEH 30 MINUTE 6AM-6PM. 1/2P ALL OTHER TIMES.\"": 5,
+    "unread \"LOADING ZONE 5-9AM. 1/4P 9AM-5PM. LOADING ZONE 5-10PM\"": 4,
+    "windows that overlap": 2,
+    "unread \"LOADING ZONE PASSENGERS 2 MINUTE\"": 1,
+    "loading zone \"LOADING ZONE COMMERCIAL VEH 20 MINUTE 10AM-4PM MON-FRI & 1/2P ALL OTHER TIMES\"": 1,
+    "loading zone \"LOADING ZONE ALL VEHICLES 20 MIN MAX 9AM-5PM MON-FRI & 12PM SAT\"": 2,
+    "unread \"1/4P ALL D\"": 1,
+    "unread \"1/4 HOUR TIMED\"": 1,
+    "loading zone \"LOADING ZONE COMMERCIAL VEH 30 MINS MAX 6AM-6PM & 1/2P ALL OTHER TIMES\"": 1,
+    "loading zone \"MAIL ZONE 1-5PM MON-FRI. LOADING ZONE COMMERCIAL VEH 20 MINUTES ALL OTHER TIMES\"": 1,
+    "unread \"P ON VERGE\"": 1,
+    "unread \"NO LIMITED\"": 1,
+    "unread \"P MO LIMIT\"": 1,
+    "loading zone \"LOADING ZONE COMMERCIAL VEH 20 MINUTE 6AM-6PM. 1/4P ALL OTHER TIMES\"": 2,
+    "unread \"LOADING ZONE 1P 9AM-5PM\"": 1,
+    "unread \"8 HOUR TIMED\"": 1
+   },
+   "unread": {
+    "unread \"NO SIGN\"": 9,
+    "unread \"1/4 HOUR PARKING - YELLOW PAINT MARKING\"": 3,
+    "unread \"HARVEST COURT\"": 1,
+    "unread \"1/4P SECURING ZONE\"": 1,
+    "unread \"A74344034\"": 2,
+    "unread \"UNRESTRICTED\"": 4,
+    "unread \"9AM-7PM & LOADING ZONE 7PM-6AM\"": 1,
+    "unread \"9AM-5PM MON-SAT , LOADING ZONE 6AM-6PM\"": 2,
+    "unread \"CASUAL SHORT STAY\"": 10,
+    "unread \"1/2 HOUR TIMED\"": 1,
+    "unread \"LOADING ZONE PASSENDER SET DOWN 2 MINS MAX 6:30-9AM & 3:30-6:30PM MON-FRI. 1/4P ALL OTHER TIMES\"": 2,
+    "unread \"1/2P 8AM-5PM, LOADING ZONE ALL OTHER TIMES\"": 2,
+    "unread \"NI LIMIT\"": 2,
+    "unread \"LOADING ZONE 5-9AM. 1/4P 9AM-5PM. LOADING ZONE 5-10PM\"": 4,
+    "unread \"LOADING ZONE PASSENGERS 2 MINUTE\"": 1,
+    "unread \"1/4P ALL D\"": 1,
+    "unread \"1/4 HOUR TIMED\"": 1,
+    "unread \"P ON VERGE\"": 1,
+    "unread \"NO LIMITED\"": 1,
+    "unread \"P MO LIMIT\"": 1,
+    "unread \"LOADING ZONE 1P 9AM-5PM\"": 1,
+    "unread \"8 HOUR TIMED\"": 1
+   },
+   "unrestricted": "Unrestricted bays outside a Traffic Area: free, not drawn (a blank kerb is not in the data, not free)"
+  },
+  "typeDiffers": {
+   "1/4 HOUR TIMED | 1/4P 9AM-5PM, 1P 5PM-10PM (EVERY DAY)": 1,
+   "4 HOUR PAID | 4P METER 9AM-5PM MON-SAT AND 1P TIMED 9AM-5PM SUN": 28,
+   "1/4 HOUR TIMED | 1/4P 9AM-5PM AND 2P 5PM-10PM (EVERY DAY)": 12,
+   "1/2 HOUR TIMED | 1/2P 9AM-5PM AND 2P 5PM-10PM (EVERY DAY)": 8,
+   "2 HOUR TIMED | 3P 9AM-5PM SAT, SUN & PUBLIC HOLS": 2,
+   "2 HOUR TIMED | 3P 9AM-7PM (DAILY)": 2
+  }
+ },
+ "placement": {
+  "method": "Each bay on the nearest block within 30 m that most of it lies along, favouring a block of its own street (the City's STREET_NAME; another street only within 12 m) and one its long side runs along, on the side most of its outline lies; a bay within 2 m of the centreline is centre parking, left out. A side's rule of one use is drawn where its bays run 12 m or more, joined across 10 m gaps, run to the block's end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (a bay a car can't use, which leaves the piece blank, a loading zone, paid, paid then time limited, a time limit)",
+  "placedBays": 10503,
+  "unplaced": {
+   "no street within 30 m": 451,
+   "in the middle of the road": 136
+  },
+  "byUse": {
+   "limit": 4756,
+   "free": 1981,
+   "out": 1562,
+   "loading": 578,
+   "paid": 1598,
+   "paidlim": 28
+  },
+  "areaDefault": 32,
+  "areaTimed": 0,
+  "eventBays": 157
+ },
+ "sides": {
+  "placed": 1391,
+  "skipped": {
+   "limit under 12 m": 211,
+   "out under 12 m": 228,
+   "loading under 12 m": 161,
+   "paid under 12 m": 32
+  }
+ },
+ "out": {
+  "entries": 1039,
+  "blocks": 858,
+  "cutBlocks": 767,
+  "sides": 1239,
+  "paid": 342,
+  "paidlim": 13,
+  "limit": 694,
+  "loading": 190,
+  "blankPieceSides": 684,
+  "paidKeys": 22,
+  "dateLists": [
+   "gc500",
+   "hol12345"
+  ],
+  "suburbs": [
+   "Ashmore",
+   "Benowa",
+   "Biggera Waters",
+   "Bilinga",
+   "Broadbeach",
+   "Broadbeach Waters",
+   "Bundall",
+   "Burleigh Heads",
+   "Burleigh Waters",
+   "Carrara",
+   "Coolangatta",
+   "Coomera",
+   "Currumbin",
+   "Currumbin Waters",
+   "Helensvale",
+   "Hope Island",
+   "Labrador",
+   "Main Beach",
+   "Mermaid Beach",
+   "Mermaid Waters",
+   "Miami",
+   "Mudgeeraba",
+   "Nerang",
+   "Oxenford",
+   "Pacific Pines",
+   "Palm Beach",
+   "Paradise Point",
+   "Robina",
+   "Southport",
+   "Surfers Paradise",
+   "Tugun",
+   "Upper Coomera",
+   "Varsity Lakes"
+  ],
+  "segmentsMB": 0.41
+ },
+ "holidays": {
+  "kept": 27,
+  "rule": "Queensland's public holidays (qld.gov.au) without the Ekka (Brisbane's), with the Gold Coast Show (a show public holiday for the City of Gold Coast); Christmas Eve's 6 PM to midnight part day left out"
+ },
+ "events": {
+  "mainBeach": {
+   "area": "MAIN BEACH TRAFFIC AREA (event times only)",
+   "list": "gc500",
+   "name": "Gold Coast 500",
+   "dates": [
+    "2027-10-22",
+    "2027-10-23",
+    "2027-10-24"
+   ],
+   "from": 0,
+   "to": 24,
+   "max": 120,
+   "source": "https://www.supercars.com/calendar"
+  }
+ }
+}
