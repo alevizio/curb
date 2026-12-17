@@ -1,0 +1,1930 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       153.009588,
+       -27.467119
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.008997,
+        -27.467316
+       ],
+       [
+        153.00909,
+        -27.46729
+       ],
+       [
+        153.01,
+        -27.46698
+       ],
+       [
+        153.010112,
+        -27.466946
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.009014,
+        -27.462546
+       ],
+       [
+        153.00896,
+        -27.46283
+       ],
+       [
+        153.00883,
+        -27.46332
+       ],
+       [
+        153.00881,
+        -27.46338
+       ],
+       [
+        153.00877,
+        -27.46357
+       ],
+       [
+        153.00868,
+        -27.464
+       ],
+       [
+        153.00868,
+        -27.46401
+       ],
+       [
+        153.00869,
+        -27.46402
+       ],
+       [
+        153.00869,
+        -27.46403
+       ],
+       [
+        153.00869,
+        -27.46404
+       ],
+       [
+        153.00869,
+        -27.46405
+       ],
+       [
+        153.00869,
+        -27.46406
+       ],
+       [
+        153.00868,
+        -27.46406
+       ],
+       [
+        153.00868,
+        -27.46407
+       ],
+       [
+        153.00868,
+        -27.46408
+       ],
+       [
+        153.00867,
+        -27.46408
+       ],
+       [
+        153.00867,
+        -27.46409
+       ],
+       [
+        153.00867,
+        -27.4641
+       ],
+       [
+        153.00866,
+        -27.4641
+       ],
+       [
+        153.00866,
+        -27.46416
+       ],
+       [
+        153.00864,
+        -27.46428
+       ],
+       [
+        153.00864,
+        -27.46429
+       ],
+       [
+        153.0086,
+        -27.46434
+       ],
+       [
+        153.0086,
+        -27.46442
+       ],
+       [
+        153.00858,
+        -27.46449
+       ],
+       [
+        153.00855,
+        -27.46469
+       ],
+       [
+        153.00852,
+        -27.46486
+       ],
+       [
+        153.0085,
+        -27.46496
+       ],
+       [
+        153.00848,
+        -27.46507
+       ],
+       [
+        153.00845,
+        -27.46521
+       ],
+       [
+        153.00843,
+        -27.46532
+       ],
+       [
+        153.00841,
+        -27.46542
+       ],
+       [
+        153.00841,
+        -27.46543
+       ],
+       [
+        153.0084,
+        -27.46548
+       ],
+       [
+        153.0084,
+        -27.46554
+       ],
+       [
+        153.00839,
+        -27.46559
+       ],
+       [
+        153.0084,
+        -27.4658
+       ],
+       [
+        153.00842,
+        -27.46597
+       ],
+       [
+        153.00844,
+        -27.4661
+       ],
+       [
+        153.00846,
+        -27.4662
+       ],
+       [
+        153.00857,
+        -27.46651
+       ],
+       [
+        153.00866,
+        -27.46671
+       ],
+       [
+        153.008749,
+        -27.46692
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.010554,
+        -27.465803
+       ],
+       [
+        153.01062,
+        -27.46554
+       ],
+       [
+        153.01067,
+        -27.46532
+       ],
+       [
+        153.01075,
+        -27.46492
+       ],
+       [
+        153.01081,
+        -27.46455
+       ],
+       [
+        153.010997,
+        -27.463593
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.009237,
+        -27.462466
+       ],
+       [
+        153.0093,
+        -27.46249
+       ],
+       [
+        153.00977,
+        -27.4627
+       ],
+       [
+        153.0099,
+        -27.46276
+       ],
+       [
+        153.01003,
+        -27.46282
+       ],
+       [
+        153.01059,
+        -27.46308
+       ],
+       [
+        153.01089,
+        -27.46323
+       ],
+       [
+        153.01092,
+        -27.46325
+       ],
+       [
+        153.01096,
+        -27.46326
+       ],
+       [
+        153.01106,
+        -27.46331
+       ],
+       [
+        153.01124,
+        -27.4634
+       ],
+       [
+        153.01133,
+        -27.46344
+       ],
+       [
+        153.01142,
+        -27.46349
+       ],
+       [
+        153.011662,
+        -27.463618
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 107967,
+    "status": "Published",
+    "published": "2026-12-15T09:00:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/107967",
+    "event_type": "Special event",
+    "event_subtype": "N/A",
+    "event_due_to": null,
+    "impact": {
+     "direction": "All directions",
+     "towards": null,
+     "impact_type": "Lanes affected",
+     "impact_subtype": "Lane or lanes reduced",
+     "delay": "Delays expected (during active hours)"
+    },
+    "duration": {
+     "start": "2026-12-18T17:00:00+10:00",
+     "end": "2026-12-18T23:00:00+10:00",
+     "active_days": [
+      "Friday"
+     ],
+     "recurrences": [
+      {
+       "event_id": 107967,
+       "description": "Friday, 5 PM to 11 PM",
+       "impact": {
+        "direction": "All directions",
+        "towards": null,
+        "impact_type": "Lanes affected",
+        "impact_subtype": "Lane or lanes reduced",
+        "delay": "Delays expected (during active hours)"
+       }
+      }
+     ]
+    },
+    "event_priority": "Medium",
+    "description": "At Suncorp Stadium 15 minute parking restrictions apply on match day",
+    "advice": "Allow extra travel time",
+    "information": "The match will be held at Suncorp Stadium on Friday 18 December from 7:30pm. Motorists attending the event should also be aware of the 15 minute parking restriction that applies to the Suncorp Traffic Area on match days.",
+    "road_summary": {
+     "road_name": "Castlemaine Street / Caxton Street / Hale Street / Milton Road",
+     "locality": "Milton / Paddington / Petrie Terrace",
+     "postcode": "- / 4000 / 4064",
+     "local_government_area": "Brisbane City",
+     "district": "Metropolitan"
+    },
+    "last_updated": "2026-12-16T15:42:10.123456+10:00",
+    "next_inspection": null,
+    "web_link": null,
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.039503,
+        -27.487086
+       ],
+       [
+        153.03875,
+        -27.48697
+       ],
+       [
+        153.0383,
+        -27.48689
+       ],
+       [
+        153.03743,
+        -27.48675
+       ],
+       [
+        153.03723,
+        -27.48674
+       ],
+       [
+        153.03676,
+        -27.48665
+       ],
+       [
+        153.03646,
+        -27.48661
+       ],
+       [
+        153.0364,
+        -27.4866
+       ],
+       [
+        153.0363,
+        -27.48658
+       ],
+       [
+        153.036096,
+        -27.486553
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.035965,
+        -27.486486
+       ],
+       [
+        153.03596,
+        -27.48634
+       ],
+       [
+        153.03596,
+        -27.48629
+       ],
+       [
+        153.03593,
+        -27.48562
+       ],
+       [
+        153.03592,
+        -27.48544
+       ],
+       [
+        153.03591,
+        -27.48528
+       ],
+       [
+        153.035892,
+        -27.484726
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.036166,
+        -27.484589
+       ],
+       [
+        153.03652,
+        -27.48462
+       ],
+       [
+        153.03776,
+        -27.4848
+       ],
+       [
+        153.0386,
+        -27.48494
+       ],
+       [
+        153.03985,
+        -27.48514
+       ],
+       [
+        153.040003,
+        -27.485159
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.039826,
+        -27.487077
+       ],
+       [
+        153.03984,
+        -27.48702
+       ],
+       [
+        153.040151,
+        -27.48529
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 107819,
+    "status": "Published",
+    "published": "2018-01-12T20:00:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/107819",
+    "event_type": "Special event",
+    "event_subtype": "N/A",
+    "event_due_to": null,
+    "impact": {
+     "direction": "All directions",
+     "towards": null,
+     "impact_type": "Lanes affected",
+     "impact_subtype": "Lane or lanes reduced",
+     "delay": "Delays expected (during active hours)"
+    },
+    "duration": {
+     "start": "2026-12-19T13:00:00+10:00",
+     "end": "2026-12-19T21:05:00+10:00",
+     "active_days": [
+      "Saturday"
+     ],
+     "recurrences": [
+      {
+       "event_id": 107819,
+       "description": "Saturday, 1 PM to 9:05 PM",
+       "impact": {
+        "direction": "All directions",
+        "towards": null,
+        "impact_type": "Lanes affected",
+        "impact_subtype": "Lane or lanes reduced",
+        "delay": "Delays expected (during active hours)"
+       }
+      }
+     ]
+    },
+    "event_priority": "Medium",
+    "description": "At the Gabba Stadium 15 minute parking restrictions apply ",
+    "advice": "Allow extra travel time",
+    "information": "The cricket will be held at the Gabba on Saturday 19 December from 1.20pm.",
+    "road_summary": {
+     "road_name": "Main Street / Stanley Street / Vulture Street / Wellington Road",
+     "locality": "East Brisbane / Kangaroo Point / Woolloongabba",
+     "postcode": "4102 / 4169",
+     "local_government_area": "Brisbane City",
+     "district": "Metropolitan"
+    },
+    "last_updated": "2026-12-16T10:05:00+10:00",
+    "next_inspection": null,
+    "web_link": null,
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.068096,
+        -27.561263
+       ],
+       [
+        153.06787,
+        -27.56121
+       ],
+       [
+        153.06769,
+        -27.56116
+       ],
+       [
+        153.06746,
+        -27.56111
+       ],
+       [
+        153.06694,
+        -27.56102
+       ],
+       [
+        153.0665,
+        -27.56097
+       ],
+       [
+        153.066114,
+        -27.560911
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.066114,
+        -27.560911
+       ],
+       [
+        153.065917,
+        -27.560881
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.065767,
+        -27.562325
+       ],
+       [
+        153.06578,
+        -27.56219
+       ],
+       [
+        153.06579,
+        -27.56215
+       ],
+       [
+        153.06581,
+        -27.56199
+       ],
+       [
+        153.06582,
+        -27.56185
+       ],
+       [
+        153.06587,
+        -27.56144
+       ],
+       [
+        153.06591,
+        -27.56102
+       ],
+       [
+        153.065917,
+        -27.560881
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.066507,
+        -27.559145
+       ],
+       [
+        153.06647,
+        -27.55932
+       ],
+       [
+        153.06642,
+        -27.55956
+       ],
+       [
+        153.06638,
+        -27.55968
+       ],
+       [
+        153.06637,
+        -27.55972
+       ],
+       [
+        153.0663,
+        -27.55995
+       ],
+       [
+        153.06626,
+        -27.5601
+       ],
+       [
+        153.06623,
+        -27.56024
+       ],
+       [
+        153.06623,
+        -27.56026
+       ],
+       [
+        153.06615,
+        -27.56067
+       ],
+       [
+        153.06612,
+        -27.56086
+       ],
+       [
+        153.066114,
+        -27.560911
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.066114,
+        -27.560911
+       ],
+       [
+        153.0661,
+        -27.56104
+       ],
+       [
+        153.06607,
+        -27.56123
+       ],
+       [
+        153.06602,
+        -27.56159
+       ],
+       [
+        153.06596,
+        -27.562
+       ],
+       [
+        153.06594,
+        -27.56216
+       ],
+       [
+        153.065931,
+        -27.562215
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.061036,
+        -27.560122
+       ],
+       [
+        153.061883,
+        -27.560262
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.065917,
+        -27.560881
+       ],
+       [
+        153.06571,
+        -27.56085
+       ],
+       [
+        153.0653,
+        -27.56078
+       ],
+       [
+        153.06479,
+        -27.5607
+       ],
+       [
+        153.06432,
+        -27.56062
+       ],
+       [
+        153.06394,
+        -27.56057
+       ],
+       [
+        153.06349,
+        -27.56051
+       ],
+       [
+        153.063065,
+        -27.560462
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.065917,
+        -27.560881
+       ],
+       [
+        153.06592,
+        -27.56083
+       ],
+       [
+        153.06595,
+        -27.56064
+       ],
+       [
+        153.06599,
+        -27.56045
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.06599,
+        -27.56045
+       ],
+       [
+        153.06606,
+        -27.56011
+       ],
+       [
+        153.06615,
+        -27.55983
+       ],
+       [
+        153.06626,
+        -27.55948
+       ],
+       [
+        153.06633,
+        -27.55926
+       ],
+       [
+        153.06637,
+        -27.55912
+       ],
+       [
+        153.066385,
+        -27.559076
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.065492,
+        -27.56058
+       ],
+       [
+        153.06555,
+        -27.56056
+       ],
+       [
+        153.06562,
+        -27.56054
+       ],
+       [
+        153.06572,
+        -27.56052
+       ],
+       [
+        153.06581,
+        -27.5605
+       ],
+       [
+        153.06591,
+        -27.56047
+       ],
+       [
+        153.06599,
+        -27.56045
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.06599,
+        -27.56045
+       ],
+       [
+        153.065995,
+        -27.560428
+       ]
+      ]
+     },
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.061883,
+        -27.560262
+       ],
+       [
+        153.06199,
+        -27.56024
+       ],
+       [
+        153.06204,
+        -27.56023
+       ],
+       [
+        153.06209,
+        -27.56023
+       ],
+       [
+        153.06226,
+        -27.56024
+       ],
+       [
+        153.06291,
+        -27.56028
+       ],
+       [
+        153.063,
+        -27.56029
+       ],
+       [
+        153.06317,
+        -27.5603
+       ],
+       [
+        153.06426,
+        -27.56042
+       ],
+       [
+        153.06448,
+        -27.56044
+       ],
+       [
+        153.06508,
+        -27.56052
+       ],
+       [
+        153.065492,
+        -27.56058
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 108214,
+    "status": "Published",
+    "published": "2018-01-16T20:30:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/108214",
+    "event_type": "Special event",
+    "event_subtype": "N/A",
+    "event_due_to": null,
+    "impact": {
+     "direction": "All directions",
+     "towards": null,
+     "impact_type": "Closures",
+     "impact_subtype": "Partial lane closures",
+     "delay": "Delays expected (during active hours)"
+    },
+    "duration": {
+     "start": "2026-12-23T17:00:00+10:00",
+     "end": "2026-12-24T00:00:00+10:00",
+     "active_days": [
+      "Wednesday"
+     ],
+     "recurrences": [
+      {
+       "event_id": 108214,
+       "description": "Wednesday, 5 PM to 12 AM",
+       "impact": {
+        "direction": "All directions",
+        "towards": null,
+        "impact_type": "Closures",
+        "impact_subtype": "Partial lane closures",
+        "delay": "Delays expected (during active hours)"
+       }
+      }
+     ]
+    },
+    "event_priority": "Medium",
+    "description": "Event at QSAC on 23 December 2026. There will be lane closures from 8pm to midnight.",
+    "advice": "Use alternative route",
+    "information": "Due to the 2018 AFC Champions League event at Queensland Sport and Athletics Centre (QSAC) on Tuesday 23rd January 2018, the following road closures will be in place: Closure of Kessels Road off-ramp in the eastbound direction from 8pm to midnight.\nClosure of through lane and right turn lane westbound on Kessels Road and Mains Road intersection from 8pm to midnight.  Closure of right turn lane on Mains Road in both directions at Kessels & Mains Road intersection from 8pm to midnight. The Kerbside lane will be restricted to event buses, parking only on Mains Road in the northbound direction from Musgrave Road to Kessels & Mains Road intersection. Parking restrictions take place from 8pm to midnight.",
+    "road_summary": {
+     "road_name": "Kessels Rd Underpass / Kessels Road / Kessels Road Underpass / Mains Road",
+     "locality": "MacGregor / Nathan",
+     "postcode": "4109 / 4111",
+     "local_government_area": "Brisbane City",
+     "district": "Metropolitan"
+    },
+    "last_updated": "2026-12-14T08:00:00+10:00",
+    "next_inspection": null,
+    "web_link": null,
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.411865,
+        -27.960435
+       ],
+       [
+        153.4111,
+        -27.96087
+       ],
+       [
+        153.41095,
+        -27.96095
+       ],
+       [
+        153.41088,
+        -27.96099
+       ],
+       [
+        153.41063,
+        -27.96112
+       ],
+       [
+        153.41028,
+        -27.96132
+       ],
+       [
+        153.410124,
+        -27.96141
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 64473,
+    "status": "Published",
+    "published": "2017-05-23T00:01:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/64473",
+    "event_type": "Roadworks",
+    "event_subtype": "Planned roadworks",
+    "event_due_to": null,
+    "impact": {
+     "direction": "All directions",
+     "towards": null,
+     "impact_type": "Lanes affected",
+     "impact_subtype": "Lane or lanes reduced",
+     "delay": "Delays expected (during active hours)"
+    },
+    "duration": {
+     "start": "2026-11-30T07:00:00+10:00",
+     "end": "2027-02-26T17:00:00+10:00",
+     "active_days": null,
+     "recurrences": []
+    },
+    "event_priority": "Low",
+    "description": "Lane, footpath, parking and shoulder closure between Gold Coast Highway and Scarborough Street",
+    "advice": "Changed traffic conditions",
+    "information": "Closures for construction of a building",
+    "road_summary": {
+     "road_name": "North Street",
+     "locality": "Southport",
+     "postcode": "4215",
+     "local_government_area": "Gold Coast City",
+     "district": "South Coast"
+    },
+    "last_updated": "2026-12-01T12:00:00+10:00",
+    "next_inspection": null,
+    "web_link": "https://www.goldcoast.qld.gov.au/",
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.057012,
+        -27.640159
+       ],
+       [
+        153.05709,
+        -27.64018
+       ],
+       [
+        153.05771,
+        -27.64026
+       ],
+       [
+        153.05897,
+        -27.64047
+       ],
+       [
+        153.06006,
+        -27.64063
+       ],
+       [
+        153.06157,
+        -27.64083
+       ],
+       [
+        153.06245,
+        -27.64098
+       ],
+       [
+        153.06901,
+        -27.64194
+       ],
+       [
+        153.06931,
+        -27.64198
+       ],
+       [
+        153.06954,
+        -27.64202
+       ],
+       [
+        153.06967,
+        -27.64205
+       ],
+       [
+        153.069698,
+        -27.642058
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 81115,
+    "status": "Published",
+    "published": "2017-08-07T13:13:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/81115",
+    "event_type": "Roadworks",
+    "event_subtype": "Planned roadworks",
+    "event_due_to": null,
+    "impact": {
+     "direction": "All directions",
+     "towards": null,
+     "impact_type": "Closures",
+     "impact_subtype": "Road closed to all traffic",
+     "delay": null
+    },
+    "duration": {
+     "start": "2026-12-16T19:00:00+10:00",
+     "end": "2026-12-17T05:00:00+10:00",
+     "active_days": null,
+     "recurrences": []
+    },
+    "event_priority": "Medium",
+    "description": "Road closure as part of Logan Enhancement Project construction activities",
+    "advice": "Use alternative route",
+    "information": null,
+    "road_summary": {
+     "road_name": "Illaweena Street",
+     "locality": "Drewvale / Stretton",
+     "postcode": "4116",
+     "local_government_area": "Brisbane City",
+     "district": "Metropolitan"
+    },
+    "last_updated": "2026-12-16T18:00:00+10:00",
+    "next_inspection": null,
+    "web_link": "http://loganenhancementproject.com.au/wp-content/uploads/2017/04/LEP_Zone-3_TA_Closure_Illaweena-Street-FINAL.pdf",
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.148655,
+        -27.509623
+       ],
+       [
+        153.14794,
+        -27.50949
+       ],
+       [
+        153.14767,
+        -27.50944
+       ],
+       [
+        153.14752,
+        -27.50941
+       ],
+       [
+        153.14569,
+        -27.50908
+       ],
+       [
+        153.14548,
+        -27.50904
+       ],
+       [
+        153.14385,
+        -27.50875
+       ],
+       [
+        153.14322,
+        -27.50863
+       ],
+       [
+        153.14298,
+        -27.50858
+       ],
+       [
+        153.14276,
+        -27.50854
+       ],
+       [
+        153.14255,
+        -27.50849
+       ],
+       [
+        153.14235,
+        -27.50844
+       ],
+       [
+        153.1421,
+        -27.50837
+       ],
+       [
+        153.14183,
+        -27.50828
+       ],
+       [
+        153.14159,
+        -27.50819
+       ],
+       [
+        153.14138,
+        -27.50811
+       ],
+       [
+        153.13805,
+        -27.50686
+       ],
+       [
+        153.13745,
+        -27.50664
+       ],
+       [
+        153.13571,
+        -27.50598
+       ],
+       [
+        153.13505,
+        -27.50573
+       ],
+       [
+        153.13481,
+        -27.50565
+       ],
+       [
+        153.13458,
+        -27.50558
+       ],
+       [
+        153.13431,
+        -27.5055
+       ],
+       [
+        153.13405,
+        -27.50544
+       ],
+       [
+        153.13388,
+        -27.5054
+       ],
+       [
+        153.13367,
+        -27.50535
+       ],
+       [
+        153.13351,
+        -27.50533
+       ],
+       [
+        153.1332,
+        -27.50528
+       ],
+       [
+        153.13256,
+        -27.50518
+       ],
+       [
+        153.13153,
+        -27.50502
+       ],
+       [
+        153.13041,
+        -27.50485
+       ],
+       [
+        153.13023,
+        -27.50482
+       ],
+       [
+        153.12974,
+        -27.50474
+       ],
+       [
+        153.12936,
+        -27.50466
+       ],
+       [
+        153.12923,
+        -27.50463
+       ],
+       [
+        153.12905,
+        -27.50459
+       ],
+       [
+        153.12889,
+        -27.50455
+       ],
+       [
+        153.12839,
+        -27.50442
+       ],
+       [
+        153.128381,
+        -27.504417
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 108141,
+    "status": "Published",
+    "published": "2018-01-16T00:00:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/108141",
+    "event_type": "Roadworks",
+    "event_subtype": "Planned roadworks",
+    "event_due_to": null,
+    "impact": {
+     "direction": "Westbound",
+     "towards": "Gateway Motorway",
+     "impact_type": "Lanes affected",
+     "impact_subtype": "Lane or lanes reduced",
+     "delay": "No delays expected"
+    },
+    "duration": {
+     "start": "2026-12-01T07:00:00+10:00",
+     "end": "2027-01-30T17:00:00+10:00",
+     "active_days": null,
+     "recurrences": []
+    },
+    "event_priority": "Medium",
+    "description": "Widening of existing entrance to Belmont Shooting Centre",
+    "advice": "Changed traffic conditions",
+    "information": null,
+    "road_summary": {
+     "road_name": "Old Cleveland Road",
+     "locality": "Carindale / Chandler",
+     "postcode": "4152 / 4155",
+     "local_government_area": "Brisbane City",
+     "district": "Metropolitan"
+    },
+    "last_updated": "2026-12-10T09:00:00+10:00",
+    "next_inspection": null,
+    "web_link": null,
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        146.816931,
+        -19.259729
+       ],
+       [
+        146.81733,
+        -19.25928
+       ],
+       [
+        146.81739,
+        -19.25921
+       ],
+       [
+        146.81741,
+        -19.25916
+       ],
+       [
+        146.81744,
+        -19.25912
+       ],
+       [
+        146.81747,
+        -19.25909
+       ],
+       [
+        146.81749,
+        -19.25907
+       ],
+       [
+        146.8175,
+        -19.25905
+       ],
+       [
+        146.81753,
+        -19.25903
+       ],
+       [
+        146.81754,
+        -19.25902
+       ],
+       [
+        146.81756,
+        -19.259
+       ],
+       [
+        146.81761,
+        -19.25898
+       ],
+       [
+        146.81804,
+        -19.25845
+       ],
+       [
+        146.81821,
+        -19.25822
+       ],
+       [
+        146.81822,
+        -19.25819
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 2338,
+    "status": "Published",
+    "published": "2016-08-25T16:40:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/2338",
+    "event_type": "Special event",
+    "event_subtype": "N/A",
+    "event_due_to": null,
+    "impact": {
+     "direction": "Both directions",
+     "towards": null,
+     "impact_type": "Closures",
+     "impact_subtype": "Road closed to all traffic",
+     "delay": null
+    },
+    "duration": {
+     "start": "2026-11-01T06:00:00+10:00",
+     "end": "2027-06-27T15:00:00+10:00",
+     "active_days": [
+      "Sunday"
+     ],
+     "recurrences": [
+      {
+       "event_id": 2338,
+       "description": "Sunday, 6 AM to 3 PM",
+       "impact": {
+        "direction": "Both directions",
+        "towards": null,
+        "impact_type": "Closures",
+        "impact_subtype": "Road closed to all traffic",
+        "delay": "No delays expected"
+       }
+      }
+     ]
+    },
+    "event_priority": "Medium",
+    "description": "between Denham Street and Stanley Street for Cotters Markets on Sundays only",
+    "advice": "Diversions are in place",
+    "information": null,
+    "road_summary": {
+     "road_name": "Flinders Street",
+     "locality": "Townsville City",
+     "postcode": "-",
+     "local_government_area": "Townsville City",
+     "district": "Northern"
+    },
+    "last_updated": "2026-12-01T06:22:51+10:00",
+    "next_inspection": null,
+    "web_link": null,
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       153.382344,
+       -28.084364
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 108395,
+    "status": "Published",
+    "published": null,
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/108395",
+    "event_type": "Congestion",
+    "event_subtype": "Recurring",
+    "event_due_to": null,
+    "impact": {
+     "direction": "Southbound",
+     "towards": "Palm Beach",
+     "impact_type": "Lanes affected",
+     "impact_subtype": "All lanes affected",
+     "delay": null
+    },
+    "duration": {
+     "start": "2026-12-17T07:00:00+10:00",
+     "end": null,
+     "active_days": null,
+     "recurrences": []
+    },
+    "event_priority": "High",
+    "description": "From Exit 79 Mudgeeraba to Exit 84 Reedy Creek",
+    "advice": "Allow extra travel time",
+    "information": null,
+    "road_summary": {
+     "road_name": "Pacific Motorway",
+     "locality": "Robina",
+     "postcode": "4226",
+     "local_government_area": "Gold Coast City",
+     "district": "South Coast"
+    },
+    "last_updated": "2026-12-17T08:30:00+10:00",
+    "next_inspection": null,
+    "web_link": null,
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.0262,
+        -27.4719
+       ],
+       [
+        153.027,
+        -27.4712
+       ],
+       [
+        153.0279,
+        -27.4705
+       ]
+      ]
+     },
+     {
+      "type": "Polygon",
+      "coordinates": [
+       [
+        [
+         153.02,
+         -27.476
+        ],
+        [
+         153.034,
+         -27.476
+        ],
+        [
+         153.034,
+         -27.466
+        ],
+        [
+         153.02,
+         -27.466
+        ],
+        [
+         153.02,
+         -27.476
+        ]
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 900001,
+    "status": "Published",
+    "published": "2016-08-25T16:40:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/900001",
+    "event_type": "Special event",
+    "event_subtype": "N/A",
+    "event_due_to": null,
+    "impact": {
+     "direction": "Both directions",
+     "towards": null,
+     "impact_type": "Closures",
+     "impact_subtype": "Road closed to all traffic",
+     "delay": null
+    },
+    "duration": {
+     "start": "2026-11-01T06:00:00+10:00",
+     "end": "2027-06-27T15:00:00+10:00",
+     "active_days": [
+      "Sunday"
+     ],
+     "recurrences": [
+      {
+       "event_id": 900001,
+       "description": "Sunday, 6 AM to 3 PM",
+       "impact": {
+        "direction": "Both directions",
+        "towards": null,
+        "impact_type": "Closures",
+        "impact_subtype": "Road closed to all traffic",
+        "delay": "No delays expected"
+       }
+      }
+     ]
+    },
+    "event_priority": "Medium",
+    "description": "between Albert Street and George Street for the markets on Sundays only",
+    "advice": "Diversions are in place",
+    "information": null,
+    "road_summary": {
+     "road_name": "Charlotte Street",
+     "locality": "Brisbane City",
+     "postcode": "4000",
+     "local_government_area": "Brisbane City",
+     "district": "Metropolitan"
+    },
+    "last_updated": "2026-11-20T11:00:00+10:00",
+    "next_inspection": null,
+    "web_link": "javascript:alert(1)",
+    "area_alert": true,
+    "alert_message": "Expect delays around the market"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.0262,
+        -27.4719
+       ],
+       [
+        153.027,
+        -27.4712
+       ],
+       [
+        153.0279,
+        -27.4705
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 900002,
+    "status": "Reopened",
+    "published": "2017-08-07T13:13:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/900002",
+    "event_type": "Roadworks",
+    "event_subtype": "Planned roadworks",
+    "event_due_to": null,
+    "impact": {
+     "direction": "All directions",
+     "towards": null,
+     "impact_type": "Closures",
+     "impact_subtype": "Road closed to all traffic",
+     "delay": null
+    },
+    "duration": {
+     "start": "2026-12-16T19:00:00+10:00",
+     "end": "2026-12-20T05:00:00+10:00",
+     "active_days": null,
+     "recurrences": []
+    },
+    "event_priority": "Medium",
+    "description": "Road closure as part of Logan Enhancement Project construction activities",
+    "advice": "Use alternative route",
+    "information": null,
+    "road_summary": {
+     "road_name": "Charlotte Street",
+     "locality": "Brisbane City",
+     "postcode": "4000",
+     "local_government_area": "Brisbane City",
+     "district": "Metropolitan"
+    },
+    "last_updated": "2026-12-17T06:00:00+10:00",
+    "next_inspection": null,
+    "web_link": "http://loganenhancementproject.com.au/wp-content/uploads/2017/04/LEP_Zone-3_TA_Closure_Illaweena-Street-FINAL.pdf",
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "Point",
+      "coordinates": [
+       153.4296,
+       -27.9989
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 900003,
+    "status": "Published",
+    "published": null,
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/900003",
+    "event_type": "Hazard",
+    "event_subtype": "Road damage",
+    "event_due_to": null,
+    "impact": {
+     "direction": "Both directions",
+     "towards": null,
+     "impact_type": "Lanes affected",
+     "impact_subtype": "Lane or lanes reduced",
+     "delay": "Delays expected"
+    },
+    "duration": {
+     "start": "2026-12-17T06:00:00+10:00",
+     "end": null,
+     "active_days": null,
+     "recurrences": []
+    },
+    "event_priority": "High",
+    "description": "Sinkhole in the kerbside lane",
+    "advice": "No parking in the kerbside lane",
+    "information": null,
+    "road_summary": {
+     "road_name": "Surfers Paradise Boulevard",
+     "locality": "Surfers Paradise",
+     "postcode": "4217",
+     "local_government_area": "Gold Coast City",
+     "district": "South Coast"
+    },
+    "last_updated": "2026-12-17T06:30:00+10:00",
+    "next_inspection": null,
+    "web_link": null,
+    "area_alert": false,
+    "alert_message": null
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "GeometryCollection",
+    "geometries": [
+     {
+      "type": "LineString",
+      "coordinates": [
+       [
+        153.42871,
+        -27.997973
+       ],
+       [
+        153.428676,
+        -27.998087
+       ],
+       [
+        153.428644,
+        -27.998258
+       ],
+       [
+        153.42862,
+        -27.99845
+       ]
+      ]
+     }
+    ]
+   },
+   "properties": {
+    "id": 900004,
+    "status": "Published",
+    "published": "2018-01-16T20:30:00+10:00",
+    "source": {
+     "source_name": "EPS",
+     "source_id": null,
+     "account": null,
+     "provided_by": "Department of Transport and Main Roads",
+     "provided_by_url": "https://qldtraffic.qld.gov.au"
+    },
+    "url": "https://api.qldtraffic.qld.gov.au/v2/events/900004",
+    "event_type": "Special event",
+    "event_subtype": "N/A",
+    "event_due_to": null,
+    "impact": {
+     "direction": "Both directions",
+     "towards": null,
+     "impact_type": "Closures",
+     "impact_subtype": "Road closed to all traffic",
+     "delay": "Delays expected"
+    },
+    "duration": {
+     "start": "2026-12-19T16:00:00+10:00",
+     "end": "2026-12-19T23:30:00+10:00",
+     "active_days": [
+      "Saturday"
+     ],
+     "recurrences": [
+      {
+       "event_id": 900004,
+       "description": "Saturday, 4 PM to 11:30 PM",
+       "impact": {
+        "direction": "Both directions",
+        "towards": null,
+        "impact_type": "Closures",
+        "impact_subtype": "Road closed to all traffic",
+        "delay": "Delays expected"
+       }
+      }
+     ]
+    },
+    "event_priority": "Medium",
+    "description": "Surfers Paradise Boulevard closed between Cavill Avenue and Elkhorn Avenue for a street festival",
+    "advice": "Use alternative route",
+    "information": "Parking restrictions apply in the closed section from 4pm. Vehicles left in the closed section may be towed.",
+    "road_summary": {
+     "road_name": "Surfers Paradise Boulevard",
+     "locality": "Surfers Paradise",
+     "postcode": "4217",
+     "local_government_area": "Gold Coast City",
+     "district": "South Coast"
+    },
+    "last_updated": "2026-12-16T14:10:00+10:00",
+    "next_inspection": null,
+    "web_link": null,
+    "area_alert": false,
+    "alert_message": null
+   }
+  }
+ ],
+ "published": "2026-12-17T08:59:31.1234567+10:00",
+ "rights": {
+  "owner": "As per the respective provided_by details contained in the feed: Department of Transport and Main Roads, Transport for NSW, or the respective Local Government Authority.",
+  "disclaimer": "The State of Queensland makes no statements, representations or warranties about the accuracy, currency, reliability or completeness of the information contained in this feed.",
+  "copyright": "Copyright in material within this feed is owned by the State of Queensland or other entities which provide material for the website by arrangement. Please consult the respective provided_by_url for each data owner or the QLDTraffic website for further information https://qldtraffic.qld.gov.au/More/Data.html."
+ }
+}
