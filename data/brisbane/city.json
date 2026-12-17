@@ -162,6 +162,11 @@
  "portal": "https://data.brisbane.qld.gov.au/",
  "currency": "AUD",
  "kinds": true,
+ "suspensions": {
+  "page": "https://qldtraffic.qld.gov.au/",
+  "license": "CC BY 4.0",
+  "script": "qld-events"
+ },
  "sources": [
   {
    "name": "Parking: Clearways (Brisbane City Council)",
@@ -197,6 +202,12 @@
    "license": "ODbL 1.0, © OpenStreetMap contributors",
    "derived": true,
    "fetched": "2026-12-15"
+  },
+  {
+   "name": "QLDTraffic road events: special events, closures and parking notices (Department of Transport and Main Roads), read live by the page",
+   "url": "https://qldtraffic.qld.gov.au/",
+   "license": "QLDTraffic data © State of Queensland (Department of Transport and Main Roads), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/"
   },
   {
    "name": "Street parking rules and signs: clearways, no stopping, yellow lines (Brisbane City Council)",

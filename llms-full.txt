@@ -125,6 +125,7 @@ Sources:
 - Meter locations (Brisbane City Council) (license: CC BY 4.0, © Brisbane City Council): https://data.brisbane.qld.gov.au/explore/dataset/brisbane-parking-meters/
 - Parking: Sign locations, the clearway signs each clearway's hours are checked against (Brisbane City Council) (license: CC BY 4.0, © Brisbane City Council): https://data.brisbane.qld.gov.au/explore/dataset/parking-sign-locations/
 - OpenStreetMap streets (the blocks the lines are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- QLDTraffic road events: special events, closures and parking notices (Department of Transport and Main Roads), read live by the page (license: QLDTraffic data © State of Queensland (Department of Transport and Main Roads), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)): https://qldtraffic.qld.gov.au/
 - Street parking rules and signs: clearways, no stopping, yellow lines (Brisbane City Council) (license: Council page): https://www.brisbane.qld.gov.au/transport-and-parking/parking/street-parking-rules-and-signs
 - Parking meters and fees: zones, rates, free 15 minutes (Brisbane City Council) (license: Council page): https://www.brisbane.qld.gov.au/transport-and-parking/parking/parking-meters-and-fees
 - Parking tickets and fines: penalty units from 1 July 2026 (Brisbane City Council) (license: Council page): https://www.brisbane.qld.gov.au/transport-and-parking/parking/parking-tickets-and-fines
@@ -553,6 +554,7 @@ Sources:
 - Traffic Areas (City of Gold Coast) (license: CC BY 3.0, City of Gold Coast): https://data-goldcoast.opendata.arcgis.com/
 - Parking Areas (City of Gold Coast): the off-street car parks left out (license: CC BY 4.0, City of Gold Coast): https://data-goldcoast.opendata.arcgis.com/datasets/ec4cb6b6ea2a4b4d99905b029d38cade_0
 - OpenStreetMap streets and car parks (the blocks the bays are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- QLDTraffic road events: special events, closures and parking notices (Department of Transport and Main Roads), read live by the page (license: QLDTraffic data © State of Queensland (Department of Transport and Main Roads), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)): https://qldtraffic.qld.gov.au/
 - Metered parking: where, when, and public holidays (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Metered-parking
 - Southport parking: fees and the Southport Traffic Area (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Southport-parking
 - Surfers Paradise parking: fees and the Central Traffic Area (City of Gold Coast) (license: City of Gold Coast page): https://www.goldcoast.qld.gov.au/Services/Roads-transport-parking/Parking/Traffic-areas/Surfers-Paradise-parking

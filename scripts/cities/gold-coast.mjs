@@ -27,7 +27,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ws, r6, tally, projector, lenOf, compass, cacheIn, fetchRetry, OVERPASS, inPolys, polysOf } from './france.mjs';
 import { blocksOf } from './barcelona.mjs';
 import { cutsOf, sliceLine, crossNames } from './lisbon.mjs';
-import { FLAG, holidaysOf, nameKey } from './brisbane.mjs';
+import { FLAG, holidaysOf, nameKey, QLD_EVENTS, QLD_EVENTS_SOURCE } from './brisbane.mjs';
 import { frame, blockGrid, ringOf } from './dutch-curbs.mjs';
 import { useSpans, RANK, MIN_SPAN, MIN_ROAD, LOADING } from './perth.mjs';
 
@@ -638,11 +638,14 @@ export function cityJson({ bounds, neighborhoods = [], fetched, republished }) {
     kinds: true,   // metered, time limited and loading zone sides (lib/city.js)
     // the time limit kind (lib/city.js 'disc', flag 512), without a disc: "Free for 2 hours / Until 2pm"
     limit: { name: 'Time limit', about: 'free parking with a time limit' },
+    // QLDTraffic's event notices on a street's card, read live by the page (lib/qld-events.js, Brisbane's)
+    suspensions: QLD_EVENTS,
     sources: [
       { name: `Parking Bays (City of Gold Coast), last edited ${republished || '2026-12-06'}`, url: SOURCES.bays.item, license: 'CC BY 4.0, City of Gold Coast', derived: true, fetched: fetched.bays },
       { name: 'Traffic Areas (City of Gold Coast)', url: SOURCES.traffic.page, license: 'CC BY 3.0, City of Gold Coast', derived: true, fetched: fetched.bays },
       { name: 'Parking Areas (City of Gold Coast): the off-street car parks left out', url: SOURCES.bays.page, license: 'CC BY 4.0, City of Gold Coast', derived: true, fetched: fetched.bays },
       { name: 'OpenStreetMap streets and car parks (the blocks the bays are placed on)', url: SOURCES.osm.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.osm },
+      QLD_EVENTS_SOURCE,
       { name: 'Metered parking: where, when, and public holidays (City of Gold Coast)', url: PAGES.metered, license: 'City of Gold Coast page', fetched: read },
       { name: 'Southport parking: fees and the Southport Traffic Area (City of Gold Coast)', url: PAGES.southport, license: 'City of Gold Coast page', fetched: read },
       { name: 'Surfers Paradise parking: fees and the Central Traffic Area (City of Gold Coast)', url: PAGES.surfers, license: 'City of Gold Coast page', fetched: read },

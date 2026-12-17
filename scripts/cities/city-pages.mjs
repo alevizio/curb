@@ -394,6 +394,8 @@ export const faqLd = (qas) => ({ '@type': 'FAQPage', mainEntity: qas.map(([q, a]
 
 // the City's open data for the footer: city.json's portal, else the first source a person can read
 const readable = (u) => typeof u === 'string' && /^https:/.test(u) && !/\/rest\/services\/|FeatureServer|MapServer|\/resource\/|\/api\/|\.(json|csv|zip|pdf)(\?|$)/i.test(u);
+// a source's licence, linked where city.json gives its page (licenseUrl: QLDTraffic's credit, which links CC BY 4.0)
+const licenseOf = (s) => (s.licenseUrl ? `<a href="${esc(s.licenseUrl)}" rel="noopener">${esc(s.license)}</a>` : esc(s.license || 'not stated'));
 export const portalOf = (c) => c.portal || (c.sources || []).flatMap((x) => [x.page, x.url]).find(readable) || c.scheduleUrl || '';
 
 export function aboutPage(f) {
@@ -410,7 +412,7 @@ export function aboutPage(f) {
     const href = linkOf(s);
     const when = [s.fetched ? `fetched ${day(s.fetched)}` : '', s.edited ? `last edited ${day(s.edited)}` : ''].filter(Boolean).join(', ');
     return `<div class="src"><div class="sh">${esc(s.name)}</div><p>${href ? `<a href="${esc(href)}" rel="noopener">Open the source&nbsp;↗</a>` : ''}`
-      + `<span class="lic">License: ${esc(s.license || 'not stated')}${when ? ` · ${esc(when)}` : ''}</span></p></div>`;
+      + `<span class="lic">License: ${licenseOf(s)}${when ? ` · ${esc(when)}` : ''}</span></p></div>`;
   }).join('\n      ');
   const remind = words.alerts
     ? `Yes. Tap your curb on the map, then turn on alerts. ${esc(words.alerts)} On iPhone, add the map to your Home Screen first.`
@@ -728,7 +730,7 @@ export function hubPage(facts) {
   const card = (x) => {
     const srcs = x.id === 'sf' ? SF.sources : x.c.sources || [];
     const list = srcs.map((s) => { const href = linkOf(s);
-      return `<li>${href ? `<a href="${esc(href)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} · License: ${esc(s.license || 'not stated')}</li>`; }).join('');
+      return `<li>${href ? `<a href="${esc(href)}" rel="noopener">${esc(s.name)}</a>` : esc(s.name)} · License: ${licenseOf(s)}</li>`; }).join('');
     return `<article class="ccard" id="${x.id}">
           <div class="chead"><h4><a href="${x.path}">${esc(x.name)}</a></h4><a class="go" href="${x.path}" aria-label="Open the ${esc(x.name)} map">Open the map →</a></div>
           <div class="tags">${x.covers.map((t) => `<span>${esc(t)}</span>`).join('')}</div>

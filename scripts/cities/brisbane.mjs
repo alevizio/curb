@@ -50,6 +50,13 @@ export const PAGES = {
   holidays: 'https://www.qld.gov.au/recreation/travel/holidays/public',
   license: 'https://creativecommons.org/licenses/by/4.0/',
 };
+// TMR's QLDTraffic road events (special events, closures, notices that mention parking), read live by the page through CURB's
+// function (lib/qld-events.js, api/qld-events.js, the SF tow line's place), never by a build: Brisbane's and the Gold Coast's
+// city.json `suspensions`, and the source with the credit TMR asked for (17 Dec 2026), the licence linked
+export const QLD_EVENTS = { page: 'https://qldtraffic.qld.gov.au/', license: 'CC BY 4.0', script: 'qld-events' };
+export const QLD_EVENTS_SOURCE = { name: 'QLDTraffic road events: special events, closures and parking notices (Department of Transport and Main Roads), read live by the page',
+  url: QLD_EVENTS.page, license: 'QLDTraffic data © State of Queensland (Department of Transport and Main Roads), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)',
+  licenseUrl: 'https://creativecommons.org/licenses/by/4.0/' };
 // the four tiles Overpass is asked for (south, west, north, east), over the Council's lines
 const TILES = ['-27.665,152.80,-27.47,153.00', '-27.665,153.00,-27.47,153.20', '-27.47,152.80,-27.28,153.00', '-27.47,153.00,-27.28,153.20'];
 const ROADS = 'trunk|trunk_link|primary|primary_link|secondary|secondary_link|tertiary|tertiary_link|unclassified|residential|living_street|pedestrian';
@@ -598,12 +605,14 @@ export function cityJson({ bounds, neighborhoods = [], fetched }) {
     agency: 'Brisbane City Council', scheduleUrl: PAGES.signs,
     portal: PORTAL, currency: 'AUD',
     kinds: true,   // no stopping and metered sides (lib/city.js, index.html KIND)
+    suspensions: QLD_EVENTS,
     sources: [
       { name: 'Parking: Clearways (Brisbane City Council)', url: SOURCES.clearways.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.clearways },
       { name: 'Parking: Line locations, the no stopping yellow lines (Brisbane City Council)', url: SOURCES.lines.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.lines },
       { name: 'Meter locations (Brisbane City Council)', url: SOURCES.meters.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.meters },
       { name: 'Parking: Sign locations, the clearway signs each clearway\'s hours are checked against (Brisbane City Council)', url: SOURCES.signs.page, license: 'CC BY 4.0, © Brisbane City Council', derived: true, fetched: fetched.signs },
       { name: 'OpenStreetMap streets (the blocks the lines are placed on)', url: SOURCES.osm.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.osm },
+      QLD_EVENTS_SOURCE,
       { name: 'Street parking rules and signs: clearways, no stopping, yellow lines (Brisbane City Council)', url: PAGES.signs, license: 'Council page', fetched: read },
       { name: 'Parking meters and fees: zones, rates, free 15 minutes (Brisbane City Council)', url: PAGES.meters, license: 'Council page', fetched: read },
       { name: 'Parking tickets and fines: penalty units from 1 July 2026 (Brisbane City Council)', url: PAGES.fines, license: 'Council page', fetched: read },

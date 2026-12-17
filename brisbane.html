@@ -1226,6 +1226,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-gb.js?v=bd3c9b7a"></script>
 <script>window.CURB_GB&&CURB_GB.startI18n([["No parking","Clearway"],["no parking","clearway"],["NO PARKING","CLEARWAY"]],{dialect:'en-AU'});</script>
+<script src="/lib/qld-events.js?v=f0c5d99e"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -1549,7 +1550,7 @@ function towHtml(cnn,side){
   const more=pick.more.length?`<div class="tmore">+${pick.more.length} more on this block<ul>${pick.more.slice(0,3).map(m=>`<li>${line(towLine(m.p,now))}</li>`).join('')}</ul></div>`:'';
   return `<div class="tow ${soft?'soft':'hrs'}"><button type="button" class="towline" id="towBtn" aria-expanded="false" aria-controls="towDet">${soft?'':TOW_WARN}`
     +`<span class="towx">${line(towLine(p,now))}</span><span class="srh">. Details and source</span><span class="towi" aria-hidden="true">${TOW_INFO}</span></button>`
-    +`<div class="towdet" id="towDet" hidden><dl>${towDetail(p).map(([k,v])=>`<dt>${k}</dt><dd>${x(v)}</dd>`).join('')}</dl>${more}`
+    +`<div class="towdet" id="towDet" data-no-i18n hidden><dl>${towDetail(p).map(([k,v])=>`<dt>${k}</dt><dd>${x(v)}</dd>`).join('')}</dl>${more}`
     +`<p class="tsrc">${x(src.text)} <a href="${src.href}" target="_blank" rel="noopener">Open the data ↗</a></p>`
     +`<p class="tsign">The posted sign wins. Check it before you leave the&nbsp;car.</p></div></div>`;
 }
@@ -2560,6 +2561,7 @@ function openSheet(group, activeKey){
     el.onclick=go;
     el.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}};
   });
+  loadTow(group.cnn);
   fillRange(group.cnn);
   const sheetEl=document.getElementById('sheet');
   sheetEl.scrollTop=0;  // the sheet is the scroller and outlives each card: without this the next one opened where the last was left, verdict out of view

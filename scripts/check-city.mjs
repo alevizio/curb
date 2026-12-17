@@ -27,8 +27,9 @@ try {
   await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   p.on('pageerror', (e) => errors.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
-  // (a per night city's page asks /api/winter first, which a local server doesn't have, then reads data/<id>/winter.json)
-  p.on('response', (r) => { const u = r.url(); if (r.status() >= 400 && !/_vercel|favicon|api\/client-error|\/config\.js$|basemaps\.cartocdn|\/api\/winter\?/.test(u)) bad.push(r.status() + ' ' + u); });
+  // (a per night city's page asks /api/winter first, which a local server doesn't have, then reads data/<id>/winter.json; a
+  // Queensland city's asks /api/qld-events, the street's event notices, and shows none without it)
+  p.on('response', (r) => { const u = r.url(); if (r.status() >= 400 && !/_vercel|favicon|api\/client-error|\/config\.js$|basemaps\.cartocdn|\/api\/(winter|qld-events)\?/.test(u)) bad.push(r.status() + ' ' + u); });
   const basemap = [];
   p.on('response', (r) => { if (/\/basemap\/cities\/[^/]+\.pmtiles/.test(r.url())) basemap.push(r.status()); });
   p.on('request', (r) => { if (/data\.sfgov\.org|data\.sf\.gov|\/data\/(enforcement|sweeps|routes|zones|overview)\.json|open-meteo\.com\/v1\/forecast\?latitude=37\.77/.test(r.url())) bad.push('SF request ' + r.url()); });
@@ -749,6 +750,66 @@ try {
       check(weather.length > 0 && weather.every((u) => !/fahrenheit/.test(u)), `en-AU: the weather in Celsius (${weather.length} reads)`);
       await g.close();
     }
+  }
+
+  // QLDTraffic's event notices on a street's card (city.json suspensions.script 'qld-events': Brisbane, the Gold Coast;
+  // lib/qld-events.js reads /api/qld-events, which a local server doesn't have: a fixture answers it): an event along one street,
+  // on now, shows the amber line in Australian English, its details in the event's own words (never Brisbane's "Clearway" for
+  // its "No parking"), the credit TMR asks for and the sign line; a street a kilometre and more away shows none; one read for both
+  if (city.suspensions && city.suspensions.script === 'qld-events') {
+    const g = await b.newPage();
+    await g.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    await g.setBypassServiceWorker(true);
+    g.on('pageerror', (e) => errors.push('qld-events: ' + e.message));
+    await g.evaluateOnNewDocument(() => { try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    let along = null;
+    const asked = [];
+    await g.setRequestInterception(true);
+    g.on('request', (r) => {
+      if (!/\/api\/qld-events\?/.test(r.url())) return r.continue();
+      asked.push(r.url());
+      const iso = (t) => new Date(t).toISOString(), now = Date.now();
+      r.respond({ status: 200, contentType: 'application/json', body: JSON.stringify({ city: ID, at: iso(now), events: along ? [{
+        id: 900001, kind: 'event', type: 'Special event', impact: 'Lane or lanes reduced', title: 'At the stadium 15 minute parking restrictions apply on match day',
+        advice: 'Allow extra travel time', info: 'No parking on the event route.', alert: '', road: along.s, place: '', start: iso(now - 36e5), end: iso(now + 5 * 36e5),
+        days: [], times: [], updated: iso(now - 2 * 36e5), link: '', g: [along.line], restrictions: true }] : [] }) });
+    });
+    await g.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await g.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+    // a street with a rule, the event's road 8 m north of its line; another 1.5 km or more from it
+    const q = await g.evaluate(async () => {
+      const blocks = await PLACE.load(), bl = blocks.find((x) => x.g.length >= 2 && PLACE.rowsOf(x).some((r) => nextSweep(r))) || blocks[0], m = PLACE.midpoint(bl.g);
+      const k = Math.cos(m[1] * Math.PI / 180), far = blocks.find((x) => { const n = PLACE.midpoint(x.g); return Math.hypot((n[0] - m[0]) * k, n[1] - m[1]) * 111320 > 1500; });
+      return { c: String(bl.c), s: bl.s, m, line: bl.g.map(([lo, la]) => [lo, la + 8 / 111250]), far: far && { c: String(far.c), m: PLACE.midpoint(far.g) } };
+    });
+    along = q;
+    const open = async (x, wait) => {
+      await g.evaluate((y) => map.setView([y.m[1], y.m[0]], 17, { animate: false }), x);
+      await g.waitForFunction((c) => !ovMode && segCache.some((y) => String(y.group.cnn) === c), { timeout: 30000, polling: 250 }, x.c).catch(() => {});
+      await g.evaluate((c) => { const o = segCache.find((y) => String(y.group.cnn) === c); if (o) openSheet(o.group, o.side.key); }, x.c);
+      if (wait) await g.waitForFunction(() => document.querySelector('#towSlot .tow'), { timeout: 20000, polling: 250 }).catch(() => {});
+      await new Promise((r) => setTimeout(r, wait ? 300 : 1500));
+    };
+    await open(q, true);
+    await g.evaluate(() => document.getElementById('towBtn')?.click());
+    await new Promise((r) => setTimeout(r, 600));
+    const v = await g.evaluate(() => ({ line: document.querySelector('#towSlot .towx')?.textContent.replace(/\s+/g, ' ').trim() || '',
+      amber: !!document.querySelector('#towSlot .tow.hrs .twarn'), open: !document.getElementById('towDet')?.hidden,
+      det: document.getElementById('towDet')?.textContent.replace(/\s+/g, ' ').trim() || '' }));
+    check(/^Special event · now until ([A-Z][a-z]{2} \d{1,2} [A-Z][a-z]{2}, )?(\d{1,2}(:\d\d)?(am|pm)|noon|midnight) · parking restrictions$/.test(v.line) && v.amber,
+      `qld-events: an event along the street shows the amber line in Australian English (${v.line})`);
+    check(v.open && v.det.includes('No parking on the event route.') && !/Clearway on the event route/i.test(v.det) && v.det.includes('Allow extra travel time')
+      && v.det.includes('QLDTraffic data © State of Queensland (Department of Transport and Main Roads), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)')
+      && /The posted sign wins\. Check it before you leave the\s?car\./.test(v.det),
+      `qld-events: its details, the event's words as written, the credit and the sign line (${v.det.slice(0, 90)})`);
+    check(!!q.far, 'qld-events: a street far from the event exists');
+    if (q.far) {
+      await open(q.far, false);
+      const none = await g.evaluate(() => !document.querySelector('#towSlot .tow'));
+      check(none, 'qld-events: a street 1.5 km and more from the event shows no line');
+    }
+    check(asked.length === 1 && asked.every((u) => u.endsWith(`/api/qld-events?city=${ID}`)), `qld-events: one read of the map's events (${asked.length}: ${asked[0] || 'none'})`);
+    await g.close();
   }
 
   // a city that offers Swedish (Stockholm): the ⓘ menu switches language; in Swedish a night side and a day side read Swedish, a

@@ -170,8 +170,9 @@ function cityPage(id) {
   const aussie = (c.languages || []).includes('en-AU'), british = aussie || (c.languages || []).includes('en-GB');
   const gbOpts = aussie ? { dialect: 'en-AU', phrases: (c.words_au && c.words_au.phrases) || [] } : {};
   // A city whose Council publishes its parking bay suspensions (city.json `suspensions`, Camden), or its City its temporary parking
-  // bans (Gent, with the script that reads them: `suspensions.script`): its card shows them where San Francisco's shows its
-  // temporary no-parking signs (lib/camden-suspensions.js, lib/gent-bans.js: read live per street like lib/tow.js).
+  // bans (Gent, with the script that reads them: `suspensions.script`), or a Queensland city QLDTraffic's event notices (Brisbane,
+  // the Gold Coast: 'qld-events'): its card shows them where San Francisco's shows its temporary no-parking signs
+  // (lib/camden-suspensions.js, lib/gent-bans.js, lib/qld-events.js: read live per street like lib/tow.js).
   const susp = c.suspensions ? c.suspensions.script || 'camden-suspensions' : '';
   // A city with permit holders' hours (rule flag 256, Camden): its no parking words are the sign's, "Permit holders only"
   const permits = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 256)));
@@ -1090,6 +1091,9 @@ function paidBadge(row){`],
       + "    pill.innerHTML=`<span class=\"cp-main\">${carTop(0,carStyle())}<span class=\"cp-k\">${CAR.link?'The car':'Your car'}</span><span class=\"cp-t\">${_wp.t}</span><span class=\"cp-c ${_wp.cls}\">${_wp.c}</span></span>`;pill.hidden=false;return;}\n"
       + '  if(!on||!ns){pill.hidden=true;return;}'],
   );
+  // QLDTraffic's event notices (lib/qld-events.js, Brisbane and the Gold Coast): their details are the event's own words, left as
+  // written (never "No parking" turned into Brisbane's "Clearway" by lib/i18n-gb.js's phrases); the line is Australian already
+  if (susp === 'qld-events') edits.push(['the event\'s own words, as written', '<div class="towdet" id="towDet" hidden>', '<div class="towdet" id="towDet" data-no-i18n hidden>']);
 
   let out = src;
   for (const [what, find, rep, count = 1] of edits) {
