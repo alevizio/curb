@@ -107,14 +107,23 @@ too far to read), Queensland Avenue in Broadbeach (a disability sign edge on, no
 Evidence: `curb-next-cities/shots/gold-coast-sv-01-esplanade-paid.jpg` to `gold-coast-sv-10-hedges-no-limit.jpg`; the page's sheets:
 `gold-coast-time-limited-elizabeth-avenue.png`, `gold-coast-paid-the-esplanade.png`, `gold-coast-weekend-limit-marine-parade.png`.
 
+## Event notices from QLDTraffic (17 December 2026)
+
+Brisbane's, the same function and line ([brisbane.md](brisbane.md#event-notices-from-qldtraffic-17-december-2026)):
+`/api/qld-events?city=gold-coast` with `QLDTRAFFIC_API_KEY`, one amber line on a street's card while a special event, a closure or a
+notice that mentions parking within 40 m of it is on or starts within 3 days in Queensland time, its details in the event's own words with
+TMR's credit, and the credit on the about page's sources with the licence linked. The fixture's street festival on Surfers Paradise
+Boulevard reads "Special event · Sat 19 Dec, 4pm to 11:30pm · parking restrictions" (`qld-event-gold-coast-line.png`,
+`qld-event-gold-coast-details.png`); Southport's 2018 roadworks notice on North Street falls on no street of the map.
+
 ## What the map can and cannot say
 
 - It can say: the City's metered bays with their area's fee and longest stay, its time limits (the weekend ones and the Traffic Areas'
   among them), its loading zones, Main Beach's limit on the Gold Coast 500's days, Queensland's public holidays and the Gold Coast Show as
   s 318(3) and the City's pages read.
 - It cannot say (yet): clearways, no stopping signs and yellow lines (no data), unrestricted kerbs (free, not drawn), off-street car
-  parks, school, market and event day signs, passenger and taxi zones, permit zones, timed no stopping, stadium event days, Anzac Day's
-  free meters, temporary signs.
+  parks, school, market and event day signs, passenger and taxi zones, permit zones, timed no stopping, stadium event days (only
+  QLDTraffic's notices, on a street's card: above), Anzac Day's free meters, temporary signs.
 
 ## Open questions
 

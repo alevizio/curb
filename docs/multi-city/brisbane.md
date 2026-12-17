@@ -145,14 +145,44 @@ Not counted, where the imagery couldn't tell: Caxton Street's north-east side (a
 Road's north side (a T2 transit lane sign with a small plate under it), Wickham Terrace (a bus in the way), Austin and Wyandra Streets (no
 sign readable), Crown Street (imagery from 2007), Kingsford Smith Drive (a junction, no kerb in view).
 
+## Event notices from QLDTraffic (17 December 2026)
+
+The owner's go, 17 December 2026 ("Can you do it?"). TMR issued CURB a private QLDTraffic key that day (2,000 requests a second, 100,000
+a day; the data CC BY 4.0, commercial use too), asked for its credit ("QLDTraffic data © State of Queensland (Department of Transport and
+Main Roads), licensed under Creative Commons Attribution 4.0 International (CC BY 4.0)", with links to QLDTraffic and the licence where
+practical) and said parking restrictions are in a notice only where the event's details record them. The Gold Coast shares all of it.
+
+- **The function**: `api/qld-events.js?city=brisbane` (`api/_qld-events.js`) reads `https://api.qldtraffic.qld.gov.au/v2/events` with
+  `QLDTRAFFIC_API_KEY` (Vercel env, added by the owner; server only), one read for both Queensland maps, kept 10 minutes in the instance
+  and at the edge. A failed read serves the last good one for up to 6 hours, else an empty list; no key, an empty list and no call. Kept:
+  special events, closures (the impact, or a recurrence's, is "Closures") and notices whose text mentions parking, with a point inside the
+  map's bounds, not ended, starting within 4 days, not a closure marked Reopened. Each trimmed to its road's lines and points (v2's area
+  alert polygon left out), type, impact, description, advice, information, roads, start, end, days, times, last update, an http(s) link,
+  and whether its whole text says "parking restrictions".
+- **The line**: on a street the event's road passes within 40 m of, beside it (not only past its ends, so a cross street at the end of a
+  closure isn't on it), while the event is on or starts within 3 days in Queensland time; amber, SF's temporary no parking line.
+  "Special event · Fri 18 Dec, 5pm to 11pm · parking restrictions", "Road closed to all traffic · now until 3pm"; an event over weeks that
+  names its days ("Sunday, 6am to 3pm, until Sun 27 Jun 2027") only when one of them falls in the 3 days. "Parking restrictions" only
+  where the event's text says so. The details: the event's own words as written (the en-AU layer leaves them alone, so "No parking" never
+  becomes "Clearway"), when, its times, last update, its reference, TMR's credit with QLDTraffic linked, and "The posted sign wins. Check
+  it before you leave the car." No event, no key or a failed read: no line, never one that says a street is clear.
+- **Credit**: the about page's sources, the licence linked (the source's `licenseUrl`).
+- **Checked** with a fixture, never the real API: `lib/fixtures/qld-events-v2.json`, QLDTraffic's public `events.geojson` (2018) with
+  Suncorp's and the Gabba's notices, re-dated to December 2026 in v2's shape, plus four made for what it lacks (a Sunday market with an
+  area alert, a Reopened closure, a notice with no end, a Gold Coast street festival). Suncorp's notice falls on 25 of Brisbane's streets
+  (Castlemaine Street, Caxton Street, Hale Street, Milton Road), the Gabba's on 15. Screenshots: `qld-event-brisbane-line.png` and
+  `qld-event-brisbane-details.png` in `~/Documents/curb-next-cities/shots/`.
+- **Not yet**: the kerb's colour and alerts (the line is the card's only), and the stadium traffic areas' own event day limits, which the
+  notices name but the map doesn't draw.
+
 ## What the map can and cannot say
 
 - It can say: where a clearway stands and its hours, as its signs read; where a yellow line or a clearway at all times means no stopping;
   a meter's hours, rates, longest stay, zone, free minutes and daily cap; a metered kerb that is a clearway in the peaks, paid between
   them; what Queensland's public holidays change.
 - It cannot say (yet): time limits (2P, 1/4P), permit and resident permit excepted parking, loading, bus, taxi and mail zones, timed no
-  stopping and no parking signs, the traffic and permit areas' default limits, event days, school zones, temporary signs. The signs hold
-  most of it, a second pass.
+  stopping and no parking signs, the traffic and permit areas' default limits, event days (only QLDTraffic's notices, on a street's card:
+  above), school zones, temporary signs. The signs hold most of it, a second pass.
 
 ## Open questions
 

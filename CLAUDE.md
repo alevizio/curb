@@ -569,6 +569,23 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   Broadbeach and Burleigh Heads held on them (the City's pages, the stricter reading), a "SAT, SUN & PUBLIC HOLS" window on the weekday
   holidays as a list (`hol12345`). check-city's en-AU block needs a clearway or a no stopping side only where city.json has words_au.ban or
   kindFines.nostop. See docs/multi-city/gold-coast.md.
+  Queensland's road event notices (owner, 2026-12-17; TMR's key, 17 Dec: 2,000 a second, 100,000 a day, CC BY 4.0, commercial use too)
+  show on Brisbane's and the Gold Coast's street cards where SF's temporary no parking line goes (city.json `suspensions.script:
+  'qld-events'`, lib/qld-events.js with lib/tow.js's names). api/qld-events.js?city= (api/_qld-events.js) reads QLDTraffic's v2 events
+  with env QLDTRAFFIC_API_KEY (server only, never in the page or the answer), keeps the special events, closures and notices that
+  mention parking inside the city's bounds (city.json `bounds`, copied in QLD_CITIES; v2's area alert polygon left out), trimmed,
+  cached 10 minutes at the edge and in the instance, the last good read for 6 hours when the feed fails, an empty list (`fallback`)
+  without a key or a read: never an error page, never a line. The page reads it once per 10 minutes for the map and shows one amber
+  line on a street the event's road passes within 40 m of, beside it (never only past its ends: a cross street isn't on it), while the
+  event is on or starts within 3 days, in Queensland time (UTC+10, no daylight saving); an event over weeks that names its days
+  only when one falls in them. Words from the event's own text: "Special event · Fri 18 Dec, 5pm to 11pm · parking restrictions", a
+  closure by its impact ("Road closed to all traffic · now until 3pm"), "parking restrictions" only where the event's whole text says
+  so (TMR: not in every notice; the function's `restrictions`). Its details are the event's words as written (city-page.mjs marks them
+  data-no-i18n, so Brisbane's "Clearway" phrase never rewrites a "No parking" in them), its times, last update, TMR's credit line
+  ("QLDTraffic data © State of Queensland (Department of Transport and Main Roads), licensed under Creative Commons Attribution 4.0
+  International (CC BY 4.0)", QLDTraffic linked) and the sign line. The about pages credit it, the licence linked (a source's
+  `licenseUrl`: city-pages.mjs). Checks: api/_qld-events.test.mjs, lib/qld-events.test.mjs (lib/fixtures/qld-events-v2.json, the
+  public events.geojson re-dated in v2's shape), check-city's qld-events block (a fixture answers /api/qld-events).
   Melbourne (public since 2026-12-16 UTC, owner pick "Launch without them": data + licence + gates + Street View = publish, the zones coded
   MP3P left out until the City confirms the code, twice signed "2P METER"; Street View's 13 drawn sides all agree) covers the City of Melbourne's metered kerbs and loading zones where its bay sensors place
   them, and says so (city.json words.rule, covers, cardNote): the City's sign plates (CC BY 4.0 on its own portal: a zone's days, hours and
