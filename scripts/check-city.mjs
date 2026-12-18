@@ -964,6 +964,48 @@ try {
     await f.close();
   }
 
+  // a city that offers Czech (Prague): a paid side's card in koruny ("60 Kč za hodinu", the longest stay, the zone), a block cleaning
+  // side in Czech (TSK's dates; while none is posted, "Řiďte se značením"), a saved alert carrying the language its pushes are worded
+  // in where a cleaning date is coming, dates day first, the 24 hour clock, and the menu in Czech
+  if (langs.includes('cs')) {
+    const f = await b.newPage();
+    await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+    f.on('pageerror', (e) => errors.push('cs: ' + e.message));
+    await f.evaluateOnNewDocument(() => { try { localStorage.setItem('curbLang', 'cs'); localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); } catch (_) {} });
+    await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+    await f.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
+    const spots = [];
+    for (const want of ['paid', 'clean']) {
+      const at = await f.evaluate(async (want) => { for (const bl of await PLACE.load()) for (const [lr, , rules] of bl.d) {
+        const paid = rules.length && rules.every((r) => r[5] & 128) && rules.some((r) => r[7]), clean = rules.length && rules.every((r) => r[0] === -1);
+        if (want === 'paid' ? paid : clean) return { c: String(bl.c), lr, m: PLACE.midpoint(bl.g) }; } return null; }, want);
+      if (!at) continue;
+      await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
+      await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
+      const v = await f.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.rows.some((r) => r.cnnrightleft === x.lr)); if (!o) return null;
+        openSheet(o.group, o.side.key); const sp = o.side.ns ? alertSpotFor(o.group, o.side, o.side.ns, o.side.row) : null;
+        return { lang: sp ? sp.lang : null, armed: !!sp }; }, at);
+      await new Promise((r) => setTimeout(r, 500));
+      spots.push({ want, ...v, ...(await f.evaluate(() => ({ text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
+        card: document.querySelector('#sheetBody .pcard')?.innerText.replace(/\s+/g, ' ').trim() || '',
+        verdict: document.querySelector('#sheetBody .verdict')?.innerText.replace(/\s+/g, ' ').trim() || '' }))) });
+    }
+    const cs = await f.evaluate(() => ({ lang: document.documentElement.lang, item: document.querySelector('#imLang .im-tx b')?.textContent,
+      search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' '),
+      bar: document.getElementById('barDate')?.textContent || '' }));
+    const all = spots.map((x) => x.text).join(' ¦ ') + ' ' + cs.menu, paid = spots.find((x) => x.want === 'paid'), clean = spots.find((x) => x.want === 'clean');
+    check(cs.lang === 'cs' && cs.item === 'English' && /ulic/i.test(cs.search) && spots.length === 2
+      && !/\b(Park until|Paid parking|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar|any time|Schedule|now|until|tomorrow|tonight|today|posted sign|Posted sign|final word|no account|Odd side|Even side|NO MORE DATES)\b/.test(all),
+      `in Czech the page reads Czech (${spots.map((x) => x.text.slice(0, 50)).join(' ¦ ')})`);
+    check(!/\d(:\d{2})? ?(AM|PM)\b|\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(all + ' ' + cs.bar) && /\b(po|út|st|čt|pá|so|ne) \d{1,2}\.\s?(\d{1,2}\.|[a-zěščřžýáíéůú]+)/i.test(cs.bar),
+      `in Czech: dates day first and the 24 hour clock (${cs.bar})`);
+    if (paid) check(/\d+\s?Kč za hodinu/.test(paid.card) && /zóna/i.test(paid.card) && /^(PLACENÉ STÁNÍ|ZDARMA DO)/i.test(paid.verdict),
+      `in Czech: the paid card in koruny, with its zone (${paid.verdict} ¦ ${paid.card.slice(0, 90)})`);
+    if (clean) check(/Řiďte se značením|Bez čištění|Parkujte do|Probíhá čištění|Zákaz zastavení/i.test(clean.verdict) && (!clean.armed || clean.lang === 'cs'),
+      `in Czech: a block cleaning side, its alert saved in Czech where a date is coming (${clean.verdict}; lang ${clean.lang})`);
+    await f.close();
+  }
+
   if (langs.some((l) => /^nl\b/.test(l))) {
     const be = langs.includes('nl-BE');
     const f = await b.newPage();

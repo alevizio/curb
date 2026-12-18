@@ -60,7 +60,7 @@ const english = (lang, text) => [...new Set(text.match(lang === 'en-GB' ? NOT_BR
 
 // Every map page in another language, in each of its languages; and the two dialects no city's page shows yet (Buenos Aires's
 // Spanish, Brazil's Portuguese), on a page of their layer
-const PAGE_LANG = { fr: 'fr', 'fr-FR': 'fr', 'fr-BE': 'fr', 'fr-CH': 'fr', nl: 'nl', 'nl-BE': 'nl', es: 'es', 'es-ES': 'es', sv: 'sv', it: 'it', da: 'da', 'pt-PT': 'pt', 'pt-BR': 'pt', 'en-GB': 'en-GB',
+const PAGE_LANG = { fr: 'fr', 'fr-FR': 'fr', 'fr-BE': 'fr', 'fr-CH': 'fr', nl: 'nl', 'nl-BE': 'nl', es: 'es', 'es-ES': 'es', sv: 'sv', it: 'it', da: 'da', cs: 'cs', 'pt-PT': 'pt', 'pt-BR': 'pt', 'en-GB': 'en-GB',
   // German: Austria's (Vienna); Switzerland's and Germany's have no city on the map yet
   de: 'de', 'de-CH': 'de', 'de-AT': 'de' };
 const PAGES = readdirSync(new URL('./data/', import.meta.url)).filter((id) => existsSync(new URL(`./${id}.html`, import.meta.url)) && existsSync(new URL(`./data/${id}/city.json`, import.meta.url)))

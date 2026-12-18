@@ -669,6 +669,15 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   day" (city-page.mjs; paid-around-the-clock.test.mjs), not "Until 12AM" ("Tot 24:00"). Its 3 hour zones (2,132 sides) are time limit
   sides (the kind above: "Gratis i 3 timer / Til kl. 14", "P-skive · maks. 3 timer"). A city in Denmark takes an address with the
   number last ("Istedgade 20"). See docs/multi-city/copenhagen.md.
+  Czech the same way through lib/i18n-cs.js (city.json `languages: ['cs','en']` + `words_cs`; Prague, a preview since 2026-12-18):
+  the words of Prague's signs, TSK and the City (blokové čištění, zákaz zastavení, zákaz stání, odtah, pokuta, zóny placeného stání,
+  modrá / fialová / oranžová zóna, svátky), formal "vy" and never a gendered past tense ("Auto je přeparkované"), the 24 hour clock as
+  TSK writes it ("8:00–15:00"), dates day first ("út 7. 4."), Czech plurals ("za 2 hodiny", "za 5 dní"), koruny after the amount
+  ("1 500 Kč"; city.json writes "CZK 1,500"), and "Prague" as Praha (words_cs.name; its genitive words_cs.nameGen, "mapa Prahy"). Same
+  switch and rule as French. Its readable pages load the layer (city-pages.mjs `czechOf`). Pages save `lang: 'cs'`; lib/notify-core.js
+  words that watch from COPY_CS and BAN_COPY_CS, "Auto je přeparkované" on the web button. A city in the Czech Republic takes an
+  address with the number last ("Vinohradská 12"). Prague: TSK's block cleaning (LUK, on listed dates, 8 to 15, both sides) and the
+  paid zones (Golemio's TSK sections and tariffs) on OpenStreetMap streets (ODbL, segments.json marked). See docs/multi-city/prague.md.
   Dutch the same way through lib/i18n-nl.js (city.json `languages: ['nl','en']`, Gent's `['nl-BE','en']`, + `words_nl`; Amsterdam,
   Den Haag and Gent, public since 2026-12-15): the 24 hour clock ("9:00–19:00", an end at midnight "24:00"), dates day first ("di 15
   dec"), euros with a no-break space and a decimal comma ("€ 6,98 per uur"), "betaald parkeren", "parkeerverbod", "alleen
