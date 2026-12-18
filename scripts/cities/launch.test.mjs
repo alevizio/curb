@@ -10,7 +10,7 @@ import { gzipSync } from 'node:zlib';
 import { PUBLIC, BOSTON, IN_PROGRESS, seoWords, ruleTerm, signFirst, fahrenheit } from './public.mjs';
 import { cityFacts, aboutPage, hubPage } from './city-pages.mjs';
 import { hoodLinks } from './city-hoods.mjs';
-import { project, W, H, CONTINENTS, continentOf, outside } from './hub-map.mjs';
+import { project, W, H, CONTINENTS, PICTURES, continentOf, pictureOf, outside } from './hub-map.mjs';
 import { LIVE } from '../../api/_live-cities.js';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -64,18 +64,18 @@ describe('a public city', () => {
 });
 
 describe('the weather in the bottom bar', () => {
-  it('is the city\'s own, in Celsius in Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal, Denmark, Switzerland, Austria and Australia and Fahrenheit in the US (owner, 2026-11-11)', () => {
+  it('is the city\'s own, in Celsius in Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal, Denmark, Switzerland, Austria, Australia and Brazil and Fahrenheit in the US (owner, 2026-11-11)', () => {
     for (const id of PUBLIC) {
       const page = read(`${id}.html`), c = json(`data/${id}/city.json`);
       const asked = page.match(/api\.open-meteo\.com\/v1\/forecast\?([^']+)'/)[1];
-      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom', 'Sweden', 'Netherlands', 'Belgium', 'France', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Austria', 'Australia', 'Czech Republic'].includes(c.region);   // Canada by province, Europe's countries and Australia
+      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom', 'Sweden', 'Netherlands', 'Belgium', 'France', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Austria', 'Australia', 'Czech Republic', 'Brazil'].includes(c.region);   // Canada by province, Europe's countries, Australia and Brazil
       expect(asked, id).toBe(`latitude=${c.center[0]}&longitude=${c.center[1]}&current=temperature_2m,weather_code${celsius ? '' : '&temperature_unit=fahrenheit'}`);
     }
     expect(home).toContain('latitude=37.7749&longitude=-122.4194&current=temperature_2m,weather_code&temperature_unit=fahrenheit');
   });
-  it('is in Fahrenheit in the US alone: Celsius in Canada, Argentina, Europe and Australia (scripts/cities/public.mjs fahrenheit)', () => {
+  it('is in Fahrenheit in the US alone: Celsius in Canada, Argentina, Brazil, Europe and Australia (scripts/cities/public.mjs fahrenheit)', () => {
     for (const region of ['California', 'New York', 'District of Columbia', 'Texas', 'Minnesota']) expect(fahrenheit({ region }), region).toBe(true);
-    for (const region of ['Quebec', 'Ontario', 'Alberta', 'Argentina', 'Spain', 'France', 'United Kingdom', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Austria', 'Australia', 'Czech Republic']) expect(fahrenheit({ region }), region).toBe(false);
+    for (const region of ['Quebec', 'Ontario', 'Alberta', 'Argentina', 'Spain', 'France', 'United Kingdom', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Austria', 'Australia', 'Czech Republic', 'Brazil']) expect(fahrenheit({ region }), region).toBe(false);
   });
 });
 
@@ -181,7 +181,7 @@ describe('/cities', () => {
       .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva', 'vienna', 'prague']);
     expect(hub).toContain('<section class="wrap sec" id="europe">');
     expect(hub).toMatch(/<img src="\/basemap\/europe\.svg\?v=[0-9a-f]{8}"/);
-    expect(hub).toContain('<a href="#europe">Europe</a><a href="#oceania">Oceania</a></nav>');
+    expect(hub).toContain('<a href="#europe">Europe</a><a href="#oceania">Oceania</a><a href="#south-america">South America</a></nav>');
     expect(hub).toMatch(/<a class="pin" href="\/barcelona" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Barcelona"/);
     expect(hub.slice(hub.indexOf('id="europe"'))).toMatch(/<div class="region" id="in-spain">\s*<h3>Spain<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="barcelona">/);
     expect(hub).toMatch(/<a class="pin" href="\/camden" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Camden"/);
@@ -228,7 +228,7 @@ describe('/cities', () => {
     expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'oceania')).toEqual(['brisbane', 'sydney', 'perth', 'gold-coast', 'melbourne', 'darwin', 'casey']);
     expect(hub).toContain('<section class="wrap sec" id="oceania">');
     expect(hub).toMatch(/<img src="\/basemap\/oceania\.svg\?v=[0-9a-f]{8}"/);
-    expect(hub).toContain('<a href="#europe">Europe</a><a href="#oceania">Oceania</a></nav>');
+    expect(hub).toContain('<a href="#europe">Europe</a><a href="#oceania">Oceania</a><a href="#south-america">South America</a></nav>');
     expect(hub).toMatch(/<a class="pin" href="\/brisbane" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="Brisbane"/);
     expect(hub.slice(hub.indexOf('id="oceania"'))).toMatch(/<div class="region" id="in-australia">\s*<h3>Australia<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="brisbane">/);
     expect(hub.slice(hub.indexOf('id="namap"'), hub.indexOf('id="europe"'))).not.toContain('href="/brisbane"');
@@ -287,6 +287,29 @@ describe('/cities', () => {
     // index.html's window for its outlines is hub-map.mjs's
     const [w, s, e, n] = CONTINENTS.oceania.win;
     expect(home).toContain(`{id:'oceania',src:'/basemap/oceania.json?v=1',win:[[${s},${w}],[${n},${e}]]`);
+  });
+  it('shows South America once a city there is public (São Paulo): its section, picture, pin and country; the zoomed out view keeps the Americas\' outlines', () => {
+    expect(PUBLIC.filter((id) => pictureOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'south-america')).toEqual(['sao-paulo']);
+    expect(hub).toContain('<section class="wrap sec" id="south-america">');
+    expect(hub).toMatch(/<img src="\/basemap\/south-america\.svg\?v=[0-9a-f]{8}" width="1000" height="\d+" alt="A map of Brazil/);
+    expect(hub).toMatch(/<a class="pin" href="\/sao-paulo" style="left:\d+\.\d\d%;top:\d+\.\d\d%" data-name="São Paulo" aria-label="São Paulo, Brazil: open the map">/);
+    expect(hub.slice(hub.indexOf('id="south-america"'))).toMatch(/<div class="region" id="in-brazil">\s*<h3>Brazil<\/h3>\s*<div class="cgrid">\s*<article class="ccard" id="sao-paulo">/);
+    expect(hub.slice(hub.indexOf('id="namap"'), hub.indexOf('id="europe"'))).not.toContain('href="/sao-paulo"');
+    expect(hub).toContain("var box=document.getElementById('samap'); if(!box)return;");
+    // São Paulo and the Argentine cities in progress inside the picture's frame, clear of its edges; none of them leaves the Americas'
+    // window for the maps' zoomed out outlines (index.html CONTINENTS and world.json are as before)
+    const { H: SH, project: sp } = PICTURES['south-america'].map;
+    for (const [name, lng, lat] of [['São Paulo', -46.656, -23.5615], ['Rio de Janeiro', -43.1729, -22.9068], ['Buenos Aires', -58.3816, -34.6037],
+      ['Mendoza', -68.8458, -32.8895], ['Mar del Plata', -57.5426, -38.0055], ['Córdoba', -64.1888, -31.4201]]) {
+      const [x, y] = sp(lng, lat);
+      expect(pictureOf(lng, lat), name).toBe('south-america');
+      expect(continentOf(lng, lat), name).toBe('north-america');
+      expect(x / W, name).toBeGreaterThan(0.02); expect(x / W, name).toBeLessThan(0.9);
+      expect(y / SH, name).toBeGreaterThan(0.02); expect(y / SH, name).toBeLessThan(0.98);
+    }
+    expect(pictureOf(2.1686, 41.3874)).toBe('europe');
+    expect(pictureOf(-122.4194, 37.7749)).toBe('north-america');
+    expect(existsSync(`${ROOT}basemap/south-america.svg`)).toBe(true);
   });
   it('fits Stockholm and the Nordic cities queued after it, Florence and Lisbon, on Europe\'s picture, clear of its edges (at 57° N Stockholm fell off the top)', () => {
     const { H: EH, project: ep } = CONTINENTS.europe.map;

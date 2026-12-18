@@ -1260,6 +1260,31 @@ Sources:
 - Street Centerlines (license: ODC-By 1.0): https://gis.santamonica.gov/server/rest/services/Street_Centerlines/FeatureServer/0
 - Neighborhood Organizations (license: ODC-By 1.0): https://gis.santamonica.gov/server/rest/services/Neighborhood_Organizations/FeatureServer/0
 
+## São Paulo, Brazil
+
+Map: https://curb.guide/sao-paulo. Rules page: https://curb.guide/sao-paulo/about. JSON: https://curb.guide/data/sao-paulo/city.json
+
+Parking rules. São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. Sundays and holidays are free, except where the signs say otherwise.
+
+Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.
+
+Fine: Parking without a CAD, or past its time: a serious infraction (CTB art. 181, XVII), a fine of R$195.23 and 5 points on the license, and the car can be towed. Tow: sometimes.
+
+CET (Companhia de Engenharia de Tráfego), Prefeitura de São Paulo holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); São Paulo's Anniversary (Sun, Jan 25, 2026); Good Friday (Fri, Apr 3, 2026); Tiradentes (Tue, Apr 21, 2026); Labour Day (Fri, May 1, 2026); Corpus Christi (Thu, Jun 4, 2026); Constitutionalist Revolution (Thu, Jul 9, 2026); Independence Day (Mon, Sep 7, 2026); Our Lady of Aparecida (Mon, Oct 12, 2026); All Souls' Day (Mon, Nov 2, 2026); Republic Day (Sun, Nov 15, 2026); Black Consciousness Day (Fri, Nov 20, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); São Paulo's Anniversary (Mon, Jan 25, 2027); Good Friday (Fri, Mar 26, 2027); Tiradentes (Wed, Apr 21, 2027); Labour Day (Sat, May 1, 2027); Corpus Christi (Thu, May 27, 2027); Constitutionalist Revolution (Fri, Jul 9, 2027); Independence Day (Tue, Sep 7, 2027); Our Lady of Aparecida (Tue, Oct 12, 2027); All Souls' Day (Tue, Nov 2, 2027); Republic Day (Mon, Nov 15, 2027); Black Consciousness Day (Sat, Nov 20, 2027); Christmas Day (Sat, Dec 25, 2027).
+
+The City's own page: https://www.cetsp.com.br/consultas/zona-azul/tudo-sobre-zona-azul-digital.aspx
+
+Sources:
+- Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET) (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET); data/sao-paulo/segments.json is offered under the ODbL and CC BY-SA 4.0): https://geosampa.prefeitura.sp.gov.br/
+- Distritos (GeoSampa, Prefeitura de São Paulo): each block's neighborhood (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo): https://geosampa.prefeitura.sp.gov.br/
+- OpenStreetMap streets (the blocks the lines are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET) (license: CET page): https://www.cetsp.com.br/consultas/zona-azul/tudo-sobre-zona-azul-digital.aspx
+- Vagas especiais: the parks' and Praça Charles Miller's CADs (CET) (license: CET page): https://www.cetsp.com.br/consultas/zona-azul/vagas-especiais.aspx
+- Nova Zona Azul SP: the price of a CAD (the concession CET links) (license: Concession page): https://novazonaazulsp.estapar.com.br/
+- The holiday notices of 12 October and 2 November 2026: where the Zona Azul runs on a holiday (Prefeitura de São Paulo) (license: City page): https://prefeitura.sp.gov.br/w/rod%C3%ADzio-de-ve%C3%ADculos-n%C3%A3o-vigora-no-feriado-de-finados
+- Calendário de feriados 2026 (Decreto 64.862/2025, Prefeitura de São Paulo) (license: City page): https://prefeitura.sp.gov.br/web/gestao/w/calendario_2026
+- Código de Trânsito Brasileiro (Lei 9.503/1997), articles 181, 258 and 259: the fine, its points and the tow (license: Law): https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
+
 ## Sherbrooke, Quebec
 
 Map: https://curb.guide/sherbrooke. Rules page: https://curb.guide/sherbrooke/about. JSON: https://curb.guide/data/sherbrooke/city.json

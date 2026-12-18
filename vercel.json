@@ -1231,6 +1231,18 @@
       "destination": "/sao-paulo.html"
     },
     {
+      "source": "/sao-paulo/about",
+      "destination": "/sao-paulo/about.html"
+    },
+    {
+      "source": "/sao-paulo/n",
+      "destination": "/sao-paulo/n/index.html"
+    },
+    {
+      "source": "/sao-paulo/n/:slug",
+      "destination": "/sao-paulo/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

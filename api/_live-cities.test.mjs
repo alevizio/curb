@@ -242,6 +242,14 @@ describe('liveCity', () => {
     }
     expect(id('Brno', 'Czech Republic')).toBeNull();
   });
+  it('São Paulo is found with or without its accents, by Brazil or its state, and as Sampa; no other Brazilian city', () => {
+    for (const [city, region] of [['São Paulo', ''], ['Sao Paulo', ''], ['São Paulo', 'SP'], ['Sao Paulo', 'Brasil'], ['São Paulo, Brazil', ''], ['São Paulo, SP', ''],
+      ['Sampa', ''], ['São Paulo', 'São Paulo'], ['Sao Paulo', 'Brazil'], ['São Paulo', 'BR']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('sao-paulo') ? 'sao-paulo' : null);
+    }
+    expect(id('Rio de Janeiro', 'Brazil')).toBeNull();
+    expect(id('Campinas', 'SP')).toBeNull();
+  });
   it('Copenhagen is found as København, by Denmark, and never for Copenhagen, New York', () => {
     for (const [city, region] of [['Copenhagen', ''], ['København', ''], ['Kobenhavn', ''], ['Copenhagen', 'Denmark'], ['Copenhagen, Denmark', ''],
       ['København', 'Danmark'], ['Copenhagen', 'DK'], ['Kopenhagen', 'Dänemark'], ['Copenhague', 'Dinamarca'], ['Copenhagen', 'Hovedstaden']]) {

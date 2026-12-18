@@ -27,7 +27,7 @@ const CODES = {
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
   Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium', France: 'france',
   Italy: 'italy', Portugal: 'portugal', Denmark: 'denmark', Switzerland: 'switzerland', Australia: 'australia', Austria: 'austria',
-  'Czech Republic': 'czech republic',
+  'Czech Republic': 'czech republic', Brazil: 'brazil',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
@@ -46,7 +46,9 @@ const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp'])
   Australia: new Set(['australia', 'au', 'aus', 'australie', 'australien']),
   Austria: new Set(['austria', 'osterreich', 'oesterreich', 'at', 'aut', 'autriche', 'oostenrijk']),
   'Czech Republic': new Set(['czech republic', 'czechia', 'cesko', 'ceska republika', 'cz', 'cze', 'tschechien', 'tchequie', 'republique tcheque',
-    'chequia', 'republica checa', 'repubblica ceca', 'tsjechie']) };
+    'chequia', 'republica checa', 'repubblica ceca', 'tsjechie']),
+  // in Portuguese, English, Spanish, German and French
+  Brazil: new Set(['brazil', 'brasil', 'br', 'bra', 'brasilien', 'bresil']) };
 // the province too; London for Camden, and Stockholm's county, "Stockholms län"
 const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'],
   stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
@@ -94,7 +96,9 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   casey: ['victoria', 'vic', 'greater melbourne', 'melbourne', 'south east melbourne', 'south eastern melbourne'],
   // its region is the city itself, Hlavní město Praha, in Czech (folded) and English (never "OK" or "NE": Prague, Oklahoma or Nebraska
   // is a request like any other)
-  prague: ['hlavni mesto praha', 'praha', 'prague', 'capital city of prague'] };
+  prague: ['hlavni mesto praha', 'praha', 'prague', 'capital city of prague'],
+  // its state, São Paulo, by name and code, and Greater São Paulo (folded without accents: "sao paulo")
+  'sao-paulo': ['sao paulo', 'sp', 'estado de sao paulo', 'sao paulo state', 'grande sao paulo', 'greater sao paulo', 'regiao metropolitana de sao paulo'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 // (Casey: a bare "Casey" is as likely Casey, Illinois)
@@ -134,6 +138,8 @@ const ALIASES = {
   casey: ['city of casey'],
   // in Czech, German, and Italian, Spanish, Portuguese and Polish
   prague: ['praha', 'prag', 'praga'],
+  // as Brazilians call it, and the city as against the state
+  'sao-paulo': ['sampa', 'sao paulo capital', 'sao paulo city', 'city of sao paulo', 'cidade de sao paulo'],
 };
 
 export const LIVE = [

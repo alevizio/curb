@@ -598,7 +598,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
     paidNote: 'Pay with a CAD (Cartão Azul Digital) in a Zona Azul app; nothing goes on the dashboard',
     paidAfterpass: 'Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.',
     words: {
-      what: 'parking rules', tagline: 'the Zona Azul\'s paid curbs, street by street',
+      what: 'parking rules', tagline: 'the Zona Azul\'s paid curbs on every street',
       source: 'GeoSampa\'s open data',
       rule: 'São Paulo\'s Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. Sundays and holidays are free, except where the signs say otherwise.',
       afterpass: 'Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.',
@@ -618,7 +618,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       fineNote: 'Estacionar sem CAD, ou depois do seu tempo: infração grave (CTB, art. 181, XVII), multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado',
       paidNote: 'Pague com um CAD (Cartão Azul Digital) num aplicativo da Zona Azul; não precisa deixar nada no painel',
       paidAfterpass: 'Sem CAD, ou depois do seu tempo: multa de R$ 195,23 e 5 pontos, e o carro pode ser guinchado.',
-      tagline: 'as vagas da Zona Azul, rua a rua',
+      tagline: 'as vagas da Zona Azul de cada rua',
       zones: { 'Zona Azul': 'Zona Azul', 'Zona Azul by the park: R$6.95 a CAD, 2 hours each': 'Zona Azul de parque: R$ 6,95 o CAD, 2 horas cada',
         'Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each': 'Zona Azul da Praça Charles Miller: R$ 6,95 o CAD, 3 horas cada' },
       // the readable pages' own words for this city's sources (scripts/cities/city-pages.mjs portugueseOf)
@@ -638,7 +638,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       },
     },
     // the share card (scripts/cities/og-city.mjs) in Brazil's Portuguese: a Zona Azul sign and the verdict
-    og: { h1: 'Saiba onde<br>estacionar<br>em São Paulo', h1Size: 60, sub: 'A Zona Azul de cada rua, com o horário e o preço do CAD.',
+    og: { h1: 'Saiba onde<br>estacionar<br>em São Paulo', h1Size: 60, sub: 'A Zona Azul de cada rua, com o horário e o preço.',
       from: 'com dados do GeoSampa', no: 'ZONA<br>AZUL', days: 'SEG A SEX', time: '7 <span class="to">às</span> 19 <small>H</small>', tow: '',
       plate: 'Pago <em>até às 19h</em>' },
   };

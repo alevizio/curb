@@ -9,6 +9,7 @@
 // 2026-12-15, Sydney, and Perth since 2026-12-16): its outlines and Brisbane's pin, a first visit in Brisbane opening /brisbane, one in
 // Sydney /sydney, one in Perth /perth, one on the Gold Coast /gold-coast (and Brisbane's still /brisbane), one in Melbourne
 // /melbourne (still, with Casey's map beside it), one in Darwin /darwin, one in Casey /casey, and one in Adelaide shown Oceania's maps.
+// And South America (São Paulo, at its launch): a first visit in São Paulo opens /sao-paulo.
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
@@ -35,7 +36,8 @@ const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30
   brisbane: { latitude: -27.4698, longitude: 153.0251, accuracy: 30 }, sydney: { latitude: -33.8688, longitude: 151.2093, accuracy: 30 },
   melbourne: { latitude: -37.8136, longitude: 144.9631, accuracy: 30 }, perth: { latitude: -31.9523, longitude: 115.8613, accuracy: 30 },
   goldCoast: { latitude: -28.0026, longitude: 153.4310, accuracy: 30 }, adelaide: { latitude: -34.9285, longitude: 138.6007, accuracy: 30 },
-  darwin: { latitude: -12.4628, longitude: 130.8418, accuracy: 30 }, casey: { latitude: -38.0362, longitude: 145.3478, accuracy: 30 } };
+  darwin: { latitude: -12.4628, longitude: 130.8418, accuracy: 30 }, casey: { latitude: -38.0362, longitude: 145.3478, accuracy: 30 },
+  saoPaulo: { latitude: -23.5615, longitude: -46.656, accuracy: 30 } };
 
 const fails = [];
 const check = (ok, what) => { console.log((ok ? 'ok   ' : 'FAIL ') + what); if (!ok) fails.push(what); };
@@ -290,6 +292,11 @@ try {
   const [slat, slng] = v.out.center || [];
   check(v.out.path === '/' && /isn't in your area yet/.test(v.out.toast) && v.out.zoom <= 6 && slat < -10 && slng > 110,
     `a first visit in Adelaide stays and is shown Oceania's maps (zoom ${v.out.zoom}, center ${v.out.center}, "${v.out.toast}")`);
+  await v.ctx.close();
+
+  // South America (São Paulo, at its launch): the Americas' outlines reach it, and a first visit there opens /sao-paulo
+  v = await visit({ at: 'saoPaulo' });
+  check(v.out.path === '/sao-paulo', `a first visit in São Paulo opens /sao-paulo (landed on ${v.out.path})`);
   await v.ctx.close();
 } finally { await b.close(); }
 if (fails.length) { console.error(`\n${fails.length} check(s) failed`); process.exit(1); }

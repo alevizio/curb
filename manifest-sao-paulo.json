@@ -1,7 +1,7 @@
 {
-  "name": "CURB São Paulo (preview)",
+  "name": "CURB São Paulo",
   "short_name": "CURB São Pau",
-  "description": "São Paulo parking rules, block by block. A preview on GeoSampa's open data.",
+  "description": "São Paulo parking rules, block by block, from GeoSampa's open data.",
   "start_url": "/sao-paulo",
   "scope": "/",
   "display": "standalone",

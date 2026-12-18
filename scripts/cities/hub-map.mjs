@@ -82,10 +82,27 @@ export const CONTINENTS = {
     alt: 'A map of Australia and New Zealand with a pin on every city CURB maps there.',
   },
 };
+/* /cities pictures for a continent whose zoomed out outlines another file already draws: South America's (São Paulo, CURB's first
+   city there), inside the Americas' window (north-america.json), so no outlines file and no window of its own (index.html's
+   CONTINENTS and world.json stay as they are). Framed on Brazil and Argentina from the equator to Mar del Plata, with the South
+   America Albers parallels (-5 and -42); Brazil in `main`, with its state lines. `box`: where a city goes on this picture rather
+   than on North America's. Run: node scripts/cities/hub-map.mjs south-america (its SVG alone). */
+export const PICTURES = {
+  'south-america': {
+    map: albersMap({ p1: -5, p2: -42, lat0: -23, lng0: -54, box: { west: -75, east: -34, south: -40, north: 2 } }),
+    main: ['BRA'], box: [-82, -57, -30, 13],
+    alt: 'A map of Brazil and its neighbors with a pin on every city CURB maps there.',
+  },
+};
 /** The continent a point is on, for its /cities picture: the one whose window holds it, else North America. */
 export function continentOf(lng, lat) {
   return Object.keys(CONTINENTS).find((k) => { const [w, s, e, n] = CONTINENTS[k].win; return lng >= w && lng <= e && lat >= s && lat <= n; })
     || 'north-america';
+}
+/** The /cities picture a point goes on: a picture's own (South America's), else its continent's. */
+export function pictureOf(lng, lat) {
+  return Object.keys(PICTURES).find((k) => { const [w, s, e, n] = PICTURES[k].box; return lng >= w && lng <= e && lat >= s && lat <= n; })
+    || continentOf(lng, lat);
 }
 // North America's picture, as city-pages.mjs and its tests have always read it
 export const { H, project } = CONTINENTS['north-america'].map;
@@ -157,7 +174,7 @@ const STYLE = { water: '#E3D8C2', land: '#FBF7EF', other: '#F3EDE0', coast: 'rgb
 
 /** A continent's /cities map as an SVG document (North America's by default). */
 export function mapSvg(land, states, continent = 'north-america') {
-  const { map: { H, project }, main } = CONTINENTS[continent], MAIN = new Set(main);
+  const { map: { H, project }, main } = CONTINENTS[continent] || PICTURES[continent], MAIN = new Set(main);
   const win = [-4, -4, W + 4, H + 4], fmt = (v) => Math.round(v * 10) / 10;
   // relative steps between the ROUNDED points, so rounding never adds up along a long coastline
   const path = (rs, closed) => rs.map((r) => 'M' + r.map(([x, y], i) => {
@@ -265,8 +282,13 @@ export function worldGeo(land) {
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const refresh = process.argv.includes('--refresh');
   const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-  const todo = Object.keys(CONTINENTS).filter((x) => !only.length || only.includes(x));
-  const land = todo.length && await load(FILES.land, refresh), states = todo.length && await load(FILES.states, refresh);
+  const todo = Object.keys(CONTINENTS).filter((x) => !only.length || only.includes(x)), pics = Object.keys(PICTURES).filter((x) => !only.length || only.includes(x));
+  const land = (todo.length || pics.length) && await load(FILES.land, refresh), states = (todo.length || pics.length) && await load(FILES.states, refresh);
+  for (const k of pics) {
+    const svg = mapSvg(land, states, k);
+    fs.writeFileSync(`${ROOT}basemap/${k}.svg`, svg);
+    console.error(`[hub-map] wrote basemap/${k}.svg (${W}x${PICTURES[k].map.H}, ${Math.round(svg.length / 1024)} KB), a picture alone`);
+  }
   for (const k of todo) {
     const svg = mapSvg(land, states, k), geo = mapGeo(land, states, k);
     fs.writeFileSync(`${ROOT}basemap/${k}.svg`, svg);

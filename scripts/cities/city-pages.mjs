@@ -23,7 +23,7 @@ import '../../lib/sweep-core.js';
 import '../../lib/city.js';
 import '../../lib/i18n-gb.js';
 import { PUBLIC, IN_PROGRESS, BOSTON, ruleTerm, sweepsIn, seoWords, jsonLd, signFirst, wholeBlocks } from './public.mjs';
-import { W as MAP_W, CONTINENTS, continentOf } from './hub-map.mjs';
+import { W as MAP_W, CONTINENTS, PICTURES, pictureOf } from './hub-map.mjs';
 // city-hoods.mjs imports this file's page frame too; neither reads the other's exports until a page is built
 import { hoodLinks } from './city-hoods.mjs';
 
@@ -677,7 +677,7 @@ const HUB_CSS = `
   .fmsg.bad{background:rgba(193,18,31,.07);color:var(--red-text);border:2px solid var(--red)}
 `;
 
-// The pins of one map on the page (#namap, North America's; #eumap, Europe's; #ocmap, Oceania's)
+// The pins of one map on the page (#namap, North America's; #eumap, Europe's; #ocmap, Oceania's; #samap, South America's)
 const PIN_SCRIPT = (id) => `(function(){
   var box=document.getElementById('${id}'); if(!box)return;
   var pins=[].slice.call(box.querySelectorAll('a.pin')), GAP=30, pop=null;
@@ -776,17 +776,19 @@ export function hubPage(facts) {
   const count = all.length;
   // the pins: San Francisco first (CURB's first city), then the biggest maps, so a merged pin is named after the biggest
   const order = [all[0], ...built.sort((a, b) => b.blocks - a.blocks || a.name.localeCompare(b.name))];
-  // each city on its continent's picture (hub-map.mjs CONTINENTS), North America's unless it is in Europe or Oceania
+  // each city on its continent's picture (hub-map.mjs CONTINENTS, and PICTURES: South America's), North America's unless it is in
+  // Europe, Oceania or South America
   const centerOf = (x) => (x.id === 'sf' ? SF.center : x.c.center);
-  const on = (k) => (x) => continentOf(centerOf(x)[1], centerOf(x)[0]) === k;
+  const on = (k) => (x) => pictureOf(centerOf(x)[1], centerOf(x)[0]) === k;
+  const mapOf = (k) => (CONTINENTS[k] || PICTURES[k]);
   const pinsOn = (k) => {
-    const { H: h, project } = CONTINENTS[k].map;
+    const { H: h, project } = mapOf(k).map;
     return order.filter(on(k)).map((x) => {
       const [lat, lng] = centerOf(x), [px, py] = project(lng, lat);
       return `<a class="pin${x.id === 'sf' ? ' home' : ''}" href="${x.path}" style="left:${(px / MAP_W * 100).toFixed(2)}%;top:${(py / h * 100).toFixed(2)}%" data-name="${esc(x.name)}" aria-label="${esc(x.name)}${x.region ? ', ' + esc(x.region) : ''}: open the map"><i></i><span>${esc(x.name)}</span></a>`;
     }).join('\n      ');
   };
-  const eu = all.filter(on('europe')), oc = all.filter(on('oceania'));
+  const eu = all.filter(on('europe')), oc = all.filter(on('oceania')), sa = all.filter(on('south-america'));
   const card = (x) => {
     const srcs = x.id === 'sf' ? SF.sources : x.c.sources || [];
     const list = srcs.map((s) => { const href = linkOf(s);
@@ -817,14 +819,14 @@ export function hubPage(facts) {
     <div class="k">${label}</div>
     <h2>By country.</h2>
     <div class="namap" id="${id}" style="margin-top:22px;max-width:680px">
-      <img src="/basemap/${k}.svg?v=${ver(`basemap/${k}.svg`)}" width="${MAP_W}" height="${CONTINENTS[k].map.H}" alt="${esc(CONTINENTS[k].alt)}">
+      <img src="/basemap/${k}.svg?v=${ver(`basemap/${k}.svg`)}" width="${MAP_W}" height="${mapOf(k).map.H}" alt="${esc(mapOf(k).alt)}">
       ${pinsOn(k)}
     </div>
     <p class="mapnote">Map outlines: Natural Earth (public domain).</p>
     ${listOf(regionsOf(list))}
   </section>
 ` : '');
-  const continents = continent('europe', 'eumap', 'Europe', eu) + continent('oceania', 'ocmap', 'Oceania', oc);
+  const continents = continent('europe', 'eumap', 'Europe', eu) + continent('oceania', 'ocmap', 'Oceania', oc) + continent('south-america', 'samap', 'South America', sa);
   const next = IN_PROGRESS.filter((x) => !PUBLIC.includes(x.id));
   const title = `Street Sweeping Maps for ${count} Cities | CURB`;
   const description = `Street sweeping and parking rules for ${count} cities, block by block: San Francisco, Los Angeles, New York, Chicago, Montréal and more. Free, from the schedules each city publishes.`;
@@ -853,7 +855,7 @@ export function hubPage(facts) {
     <h2>By state and province.</h2>
     <p class="lede">Each map shows every curb with a rule, colored by what's next, with alerts before it starts. Its sources are
       under each city, and its page says how the rule works there.</p>
-    <nav class="jump" aria-label="States and provinces">${regions.map(([r]) => `<a href="#${slug(r)}">${esc(r)}</a>`).join('')}${eu.length ? '<a href="#europe">Europe</a>' : ''}${oc.length ? '<a href="#oceania">Oceania</a>' : ''}</nav>
+    <nav class="jump" aria-label="States and provinces">${regions.map(([r]) => `<a href="#${slug(r)}">${esc(r)}</a>`).join('')}${eu.length ? '<a href="#europe">Europe</a>' : ''}${oc.length ? '<a href="#oceania">Oceania</a>' : ''}${sa.length ? '<a href="#south-america">South America</a>' : ''}</nav>
     ${listOf(regions)}
   </section>
 ${continents}${next.length ? `
@@ -908,7 +910,7 @@ ${continents}${next.length ? `
       <noscript><p class="fnote">The form needs JavaScript. Or open an issue on <a href="https://github.com/alevizio/curb/issues" rel="noopener">GitHub</a>.</p></noscript>
     </form>
   </section>`;
-  return page({ path: '/cities', title, description, image: 'https://curb.guide/og.png?v=3', body, ld, script: hubScript(['namap', ...(eu.length ? ['eumap'] : []), ...(oc.length ? ['ocmap'] : [])]), style: HUB_CSS });
+  return page({ path: '/cities', title, description, image: 'https://curb.guide/og.png?v=3', body, ld, script: hubScript(['namap', ...(eu.length ? ['eumap'] : []), ...(oc.length ? ['ocmap'] : []), ...(sa.length ? ['samap'] : [])]), style: HUB_CSS });
 }
 
 // ---- write ----------------------------------------------------------------------------------------------------------------

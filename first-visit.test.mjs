@@ -25,7 +25,7 @@ const AT = { sf: [37.7596, -122.4148], chicago: [41.8818, -87.6278], hoboken: [4
   paris: [48.8606, 2.3376], brussels: [50.8467, 4.3525], florence: [43.7731, 11.256], lisbon: [38.7369, -9.1427], copenhagen: [55.6786, 12.5737], malmo: [55.605, 13.0038], geneva: [46.2044, 6.1432], vienna: [48.2082, 16.3738], prague: [50.0755, 14.4378], lyon: [45.764, 4.8357], buenosAires: [-34.6037, -58.3816], tokyo: [35.6762, 139.6503],
   brisbane: [-27.4698, 153.0251], sydney: [-33.8688, 151.2093], melbourne: [-37.8136, 144.9631], perth: [-31.9523, 115.8613],
   goldCoast: [-28.0026, 153.4310], adelaide: [-34.9285, 138.6007], darwin: [-12.4628, 130.8418],
-  casey: [-38.0362, 145.3478] };
+  casey: [-38.0362, 145.3478], saoPaulo: [-23.5615, -46.656], rio: [-22.9068, -43.1729] };
 
 function maps(src = MAPS) {
   const g = {}; vm.createContext(g);
@@ -275,5 +275,23 @@ describe('Oceania (Brisbane and Sydney, public since 2026-12-15, and Perth, the 
     expect(allView('lyon').ids).not.toContain('melbourne');
     expect(allView('lyon').ids).not.toContain('darwin');
     expect(allView('lyon').ids).not.toContain('casey');
+  });
+});
+
+describe('South America (São Paulo, at its launch)', () => {
+  it('São Paulo is on the Americas\' outlines (index.html CONTINENTS: the Americas\' window reaches it) and is its own map', () => {
+    const { continentAt, CITY_MAPS, mapAt } = maps();
+    expect(continentAt(...AT.saoPaulo)?.id).toBe('north-america');
+    expect(CITY_MAPS.some((m) => m.id === 'sao-paulo')).toBe(true);
+    expect(mapAt(...AT.saoPaulo)?.id).toBe('sao-paulo');
+    expect(mapAt(...AT.rio)).toBe(null);
+  });
+  it('a first visit in São Paulo opens it; one in Rio de Janeiro stays and is shown the Americas\' maps, São Paulo\'s among them', () => {
+    expect(visit({ at: 'saoPaulo' }).did.replaced).toBe('/sao-paulo');
+    const rio = visit({ at: 'rio' });
+    expect(rio.did.replaced).toBe(null);
+    expect(rio.did.allCities).toBe(true);
+    expect(allView('rio').ids).toContain('sao-paulo');
+    expect(allView('lyon').ids).not.toContain('sao-paulo');
   });
 });

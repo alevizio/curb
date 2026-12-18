@@ -194,6 +194,20 @@ and the neighborhood words take the gender of the city's word ("todas as fregues
    Mercado da Cantareira, Praça Charles Miller and the Museu do Ipiranga.)
 2. Could GeoSampa's layer carry each face's CAD time and the truck bays' hours, as CET's own map download does?
 
+## Launch (prepared on 18 December 2026, branch `build/sao-paulo-launch`, not pushed)
+
+`sao-paulo` joins PUBLIC in `scripts/cities/public.mjs` (its comment's date and Street View result are the owner's to fill), then the
+generators in [launch-when-approved.md](launch-when-approved.md)'s order (configs.mjs, city-page.mjs, boston-page.mjs,
+city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node scripts/cities/og-city.mjs sao-paulo` (the share card in Brazil's
+Portuguese: "Saiba onde estacionar em São Paulo", a ZONA AZUL / SEG A SEX / 7 às 19 H sign, "Pago até às 19h", "com dados do
+GeoSampa") and `npm run build:llms`, with: /cities's first South America picture (`basemap/south-america.svg`, hub-map.mjs `PICTURES`:
+a picture alone, Brazil and Argentina from the equator to Mar del Plata; the maps zoomed out keep the Americas' outlines,
+north-america.json, whose window already reaches São Paulo) with São Paulo's pin and its card under Brazil; a first visit in São
+Paulo opening it (first-visit.test.mjs, check-first-visit.mjs); Request a city knowing it with or without its accents, as Sampa, by
+Brazil or its state (api/_live-cities.js); app events from Brazil (api/client-error.js); Celsius in Brazil (launch.test.mjs); the
+README's and /about's 71 cities, Brazil among the countries. Two words fixed in its build: the share card's line ("…com o horário e o
+preço.", no lone word) and the tagline ("the Zona Azul's paid curbs on every street").
+
 ## Build
 
 `node scripts/cities/sao-paulo.mjs` (GeoSampa's two layers, 3.2 MB and 4.9 MB, and Overpass's roads around the lines, 389 cells of
