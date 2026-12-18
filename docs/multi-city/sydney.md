@@ -19,6 +19,10 @@ Bronte, Bondi Junction), the Chatswood CBD and the New Year's Eve clearways outs
   north side 6am to 7pm on weekdays and 9am to 6pm on weekends and public holidays, where the file has the peaks only. Waverley's own
   signs show Old South Head Road extended the same way. Owner pick 2026-12-15 ("A"): Sydney without the file, and without the 2016 CBD
   loading zones, until Transport for NSW refreshes it. The page, its title, its about page and its /cities card say so.
+  Transport for NSW answered 2026-12-18: the clearway, transit lane and bus lane data became three datasets in 2026 and are being
+  aligned to the road network and checked against a field audit of every sign and marking; updated layers on the Open Data Hub by mid
+  2027, and the old file should not be used in any system. Its corridors team could not speak to the event clearway layers (their
+  licence is still unknown, so CURB keeps typing events from the pages) or to Waverley's kerbs (Waverley Council's to answer).
 - **Street View**: 10 Waverley and Chatswood sides read, 9 agree; the tenth (Pacific Highway, a clearway the survey inferred) led to the
   fix below.
 - **Every side says where its rules come from and how old they are** ("From Waverley Council's kerb data, about 2021: the sign on the
