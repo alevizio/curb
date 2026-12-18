@@ -5,7 +5,7 @@
 // lib/city-configs.js)
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import '../../lib/sweep-core.js';
 import '../../lib/city-configs.js';
 
@@ -48,6 +48,29 @@ function seasonSign(mask) {
 // The plate's lines stay on one line: past what fits (Boston's own lines), the type shrinks instead of wrapping.
 const fit = (text, fits, px, spaced) => (text.length <= fits ? ''
   : ` style="white-space:nowrap;font-size:${(px * fits / text.length).toFixed(1)}px${spaced ? ';letter-spacing:.06em' : ''}"`);
+// The plate's and the sign's screw sit at the top, in the middle (the template's ::before: top 6px and 7px, 10px and 11px across).
+// Where an accented capital of the first line under one would sit under it (Lisbon's "PAGO ATÉ ÀS 19H"), that line moves down
+// until the accent clears it; every other card is drawn as before. Measured in the card once its fonts are in, transforms aside.
+export const SCREWS = `<script>
+document.fonts.ready.then(function(){
+  var turned=[].slice.call(document.querySelectorAll('.stack,.plate,.sign'));
+  turned.forEach(function(e){e.style.transform='none';});
+  [['.plate .t',6,10],['.sign .s-no',7,11]].forEach(function(s){
+    var line=document.querySelector(s[0]); if(!line)return;
+    var box=line.parentNode.getBoundingClientRect(), mid=box.left+box.width/2, below=box.top+s[1]+s[2]+1, need=0, first=null, n;
+    var ctx=document.createElement('canvas').getContext('2d'), walk=document.createTreeWalker(line,NodeFilter.SHOW_TEXT);
+    ctx.font=getComputedStyle(line).font;
+    while((n=walk.nextNode()))for(var i=0;i<n.data.length;i++){
+      var r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+1);
+      var c=r.getBoundingClientRect(), ch=n.data[i].toUpperCase(); if(first===null)first=c.top;
+      if(c.top>first+1||c.right<=mid-s[2]/2||c.left>=mid+s[2]/2||!/[\\u0300-\\u030f]/.test(ch.normalize('NFD')))continue;
+      var m=ctx.measureText(ch); need=Math.max(need,below-(c.bottom-m.fontBoundingBoxDescent-m.actualBoundingBoxAscent));
+    }
+    if(need>0)line.style.paddingTop=Math.ceil(need)+'px';
+  });
+  turned.forEach(function(e){e.style.transform='';});
+});
+</script>`;
 
 function card(id) {
   const c = JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8'));
@@ -131,6 +154,7 @@ function card(id) {
     .replace(/<div class="t"[^>]*>[\s\S]*?<\/div>/, `<div class="t"${fit(og.plate.replace(/<[^>]+>/g, ''), 19, 19)}>${og.plate}</div>`);
   // a sign in its city's own color (og.sign: Geneva's Blue Zone in its map's cerulean; owner pick 2026-12-15, "Launch with blue")
   if (og && og.sign) out = out.replace('--sign-red:#C1121F;', `--sign-red:${og.sign};`);
+  out = out.replace('</body>', `${SCREWS}\n</body>`);
   if (/Boston/.test(out.replace(/template-boston/g, ''))) throw new Error(`og-city ${id}: the card still says Boston`);
   const tmp = `${ROOT}og/.card-${id}.html`;
   fs.writeFileSync(tmp, out);
@@ -141,5 +165,7 @@ function card(id) {
   return `${days} ${from}-${to}${season ? ' ' + season : ''}`;
 }
 
-const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(globalThis.CITY_CONFIGS);
-for (const id of ids) console.error(`[og-city] og-${id}.png: ${card(id)}`);
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  const ids = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(globalThis.CITY_CONFIGS);
+  for (const id of ids) console.error(`[og-city] og-${id}.png: ${card(id)}`);
+}
