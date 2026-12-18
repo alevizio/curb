@@ -1195,6 +1195,10 @@
       "destination": "/casey/n/:slug.html"
     },
     {
+      "source": "/vienna",
+      "destination": "/vienna.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

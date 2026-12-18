@@ -1,0 +1,242 @@
+{
+ "generated": "2026-12-18T23:22:19.833Z",
+ "in": {
+  "graph": 29660,
+  "surfaces": 64081,
+  "zones": 81,
+  "stretches": 800,
+  "loading": 3198,
+  "residents": 1360,
+  "pickerl": 232
+ },
+ "blocks": {
+  "carRoadEdges": 26051,
+  "blocks": 22853
+ },
+ "parkingSurfaces": {
+  "placed": 62540,
+  "carPark": 345,
+  "noBlock": 467,
+  "middle": 448,
+  "tiny": 281,
+  "maxDepth": 10,
+  "note": "FMZK class 33 (Ruhender Verkehr) polygons: placed on the block side they lie along (within 25 m); a polygon over MAX_DEPTH m² a metre of kerb is a car park, one on both sides of the centreline a middle parking strip, both left out"
+ },
+ "sides": {
+  "inZones": 43143,
+  "parkingKerbsInZones": 20341,
+  "share": 0.471,
+  "inZonesKm": 5203,
+  "parkingKerbsKm": 2410,
+  "shareKm": 0.463,
+  "leftOut": {
+   "little parking along the side": 2465,
+   "outside every short-stay zone": 648
+  },
+  "rule": "a side is a parking kerb where its parking surfaces cover 40% of it (the block less 10 m at each end, at least half)",
+  "byDistrict": {
+   "Innere Stadt": {
+    "inZonesKm": 98,
+    "drawnKm": 52,
+    "share": 0.53
+   },
+   "Leopoldstadt": {
+    "inZonesKm": 208,
+    "drawnKm": 104,
+    "share": 0.5
+   },
+   "Landstraße": {
+    "inZonesKm": 183,
+    "drawnKm": 121,
+    "share": 0.66
+   },
+   "Wieden": {
+    "inZonesKm": 50,
+    "drawnKm": 39,
+    "share": 0.79
+   },
+   "Margareten": {
+    "inZonesKm": 74,
+    "drawnKm": 61,
+    "share": 0.82
+   },
+   "Mariahilf": {
+    "inZonesKm": 52,
+    "drawnKm": 36,
+    "share": 0.69
+   },
+   "Neubau": {
+    "inZonesKm": 44,
+    "drawnKm": 29,
+    "share": 0.65
+   },
+   "Josefstadt": {
+    "inZonesKm": 35,
+    "drawnKm": 24,
+    "share": 0.68
+   },
+   "Alsergrund": {
+    "inZonesKm": 89,
+    "drawnKm": 58,
+    "share": 0.65
+   },
+   "Favoriten": {
+    "inZonesKm": 385,
+    "drawnKm": 228,
+    "share": 0.59
+   },
+   "Simmering": {
+    "inZonesKm": 263,
+    "drawnKm": 111,
+    "share": 0.42
+   },
+   "Meidling": {
+    "inZonesKm": 198,
+    "drawnKm": 128,
+    "share": 0.64
+   },
+   "Hietzing": {
+    "inZonesKm": 281,
+    "drawnKm": 110,
+    "share": 0.39
+   },
+   "Penzing": {
+    "inZonesKm": 339,
+    "drawnKm": 116,
+    "share": 0.34
+   },
+   "Rudolfsheim-Fünfhaus": {
+    "inZonesKm": 122,
+    "drawnKm": 90,
+    "share": 0.74
+   },
+   "Ottakring": {
+    "inZonesKm": 186,
+    "drawnKm": 119,
+    "share": 0.64
+   },
+   "Hernals": {
+    "inZonesKm": 152,
+    "drawnKm": 81,
+    "share": 0.53
+   },
+   "Währing": {
+    "inZonesKm": 145,
+    "drawnKm": 94,
+    "share": 0.65
+   },
+   "Döbling": {
+    "inZonesKm": 260,
+    "drawnKm": 128,
+    "share": 0.49
+   },
+   "Brigittenau": {
+    "inZonesKm": 102,
+    "drawnKm": 80,
+    "share": 0.78
+   },
+   "Floridsdorf": {
+    "inZonesKm": 574,
+    "drawnKm": 231,
+    "share": 0.4
+   },
+   "Donaustadt": {
+    "inZonesKm": 960,
+    "drawnKm": 227,
+    "share": 0.24
+   },
+   "Liesing": {
+    "inZonesKm": 405,
+    "drawnKm": 144,
+    "share": 0.36
+   }
+  }
+ },
+ "overlays": {
+  "shopping": {
+   "placed": 790,
+   "out": 10,
+   "axis": 1
+  },
+  "loading": {
+   "placed": 3153,
+   "out": 45,
+   "axis": 3,
+   "unread": 0,
+   "seasonal": 0
+  },
+  "residents": {
+   "placed": 1345,
+   "out": 15,
+   "axis": 1
+  }
+ },
+ "loadingWindowsOnHolidays": {
+  "workdaysOnly": 4142,
+  "holdsOnItsDays": 135,
+  "everyHoliday": 238,
+  "rule": "a window \"werktags\" (LZ_<n>WORKDAY -1) stops on public holidays and leaves out Sundays; one without it holds on a holiday that falls on its days (flag 1); \"u. Feiertag\" (LZ_<n>HOLIDAY -1) holds on every public holiday, whatever its weekday"
+ },
+ "shoppingHours": {
+  "Mo.-Fr. (w.) v. 8-18h, Sa. (w.) v. 8-12h": 660,
+  "Mo.-Fr. (w.) v. 9-18h": 17,
+  "Mo.-Fr. (w.) v. 9-19h, Sa. (w.) v. 9-12h": 22,
+  "Sa. (w.) v. 8-18h": 2,
+  "Mo.-Fr. (w.) v. 9-18h, Sa. (w.) v. 9-12h": 34,
+  "Mo.-Fr. (w.) v. 8:30-18h, Sa. (w.) v. 8:30-12h": 2,
+  "Mo.-Fr. (werkt.) v.9-22h": 2,
+  "Mo.-Fr. (w.) v. 9-15h, Sa. (w.) v. 9-12h": 1,
+  "Mo.-Fr. (w.) v. 10-15h, Sa. (w.) v. 8-12h": 1,
+  "Mo.-Fr. (werkt.) v. 8-18h": 1,
+  "Mo.-Fr. (werkt.) v. 8-18h, Sa. (werkt.) v. 8-12h": 1,
+  "Mo.-Fr. (werkt.) v.8-18h; Sa. (werkt.) v. 8-12h": 11,
+  "Mo.-Sa. (w.) v. 8-18h": 2,
+  "Mo.-Fr. (w.) v. 8:30-15h, Sa. (w.) v. 8:30-12h": 1,
+  "Mo.-Fr. (w.) v. 10.30-15h, Sa. (w.) v. 8-12h": 1,
+  "Mo.-Fr. (w.) v. 9-18h, Sa. (w.) v. 8-12h": 2,
+  "Mo.-Fr. (w.) v. 8-20h, Sa. (w.) v. 8-12h": 13,
+  "Mo.-Fr. (w.) v. 8-18h": 6,
+  "Mo.-Fr. (w.) v. 7-19h": 1,
+  "Sa. (w.) v. 8-13h": 3,
+  "Mo.-Fr. (w.) v. 8-17h": 1,
+  "Mo.-Fr. (w.) v. 13-18h, Sa. (w.) v. 10-12h": 1,
+  "Sa. (w.) v. 8-12h": 14,
+  "Mo.-Fr. (w.) v. 6-18h, Sa. (w.) v. 6-12h": 1
+ },
+ "zones": {
+  "Mo.-Fr. (werkt.) v. 9-22 Uhr · 2 h": 78,
+  "Mo.-Fr. (werkt.) v. 8-11 Uhr · 2 h": 2,
+  "Mo.-Fr. (werkt.) v. 8-18 Uhr; Sa. (werkt.) v. 8-12 Uhr · 1,5 h": 1
+ },
+ "out": {
+  "blocksAndPieces": 21329,
+  "blocksCut": 3605,
+  "sides": 35572,
+  "byKind": {
+   "paid": 29321,
+   "shopping": 1417,
+   "loading": 159,
+   "loadingAnyTime": 94,
+   "residents": 1583,
+   "mixedLoading": 2998
+  },
+  "km": {
+   "paid": 2311.7,
+   "shopping": 40.5,
+   "loading": 47,
+   "residents": 55.8
+  },
+  "paidEntries": 71,
+  "bytes": 9604754
+ },
+ "holidays": {
+  "count": 26,
+  "lists": {
+   "hol0": 3,
+   "hol123456": 23,
+   "hol012345": 22,
+   "hol06": 7,
+   "hol12345": 19
+  }
+ }
+}

@@ -335,6 +335,11 @@
     "maxzoom": 13,
     "bytes": 2255672
   },
+  "vienna": {
+    "build": "20261218",
+    "maxzoom": 13,
+    "bytes": 10795867
+  },
   "washington-dc": {
     "build": "20261018",
     "maxzoom": 13,
