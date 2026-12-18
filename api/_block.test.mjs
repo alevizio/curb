@@ -313,3 +313,54 @@ describe('block page — every baked block (data/schedules.json)', () => {
     expect(res.body).toContain('Market St between Larkin St and Polk St');
   });
 });
+
+// A shared link names its side (the app's Share: /b/3369000?side=West). Buena Vista Ave West, 18-Dec-2026: the west side is
+// swept Tue 8 to 10 and ticketed ~8:21am, the east side Thu 9 to 11 and ~9:09am; the preview showed the east side's card and
+// both sides' windows with Tuesday's time, under a share text that (rightly) said Tue 8 to 10.
+describe('block page — a shared side', () => {
+  const two = (street) => [street, 'Frederick St', 'Central Ave', -1, [['West', 2, 8, 10, 31, 0], ['East', 4, 9, 11, 31, 0]], '', '', '', '2026-09-27', [701, 795]];
+  const BV = { ...DATA,
+    S: { ...DATA.S, b: { ...DATA.S.b, '3369000': two('Buena Vista Ave West'), '777': two('Oak St') } },
+    ENF: { ...DATA.ENF, '3369000': { 2: [188, 501, 494, 532], 4: [201, 549, 545, 558] }, '777': { 2: [188, 501, 494, 532], 4: [201, 549, 545, 558] } } };
+  const ogDesc = (html) => un(html.match(/property="og:description" content="(.*?)"/)[1]);
+  const ogImg = (html) => un(html.match(/property="og:image" content="(.*?)"/)[1]);
+  const twImg = (html) => un(html.match(/name="twitter:image" content="(.*?)"/)[1]);
+
+  it('never gives one ticket time to days that differ', () => {
+    expect(desc(renderBlock('777', BV).body)).toBe('Street cleaning on 701 to 795 Oak St between Frederick St and Central Ave, SF: ' +
+      'Tue 8 to 10am; Thu 9 to 11am. Tickets usually land ~8:21am Tue, ~9:09am Thu.');
+    // too long for both times: the ticket time goes, never one day's time for both
+    expect(desc(renderBlock('3369000', BV).body)).toBe('Street cleaning on 701 to 795 Buena Vista Ave West between Frederick St and Central Ave, SF: ' +
+      'Tue 8 to 10am; Thu 9 to 11am.');
+  });
+
+  it('previews the shared side alone; the page, its title, description and canonical stay the block\'s', () => {
+    const plain = renderBlock('3369000', BV).body, { body } = renderBlock('3369000', BV, 'West');
+    expect(ogDesc(body)).toBe('Street cleaning on the west side of 701 to 795 Buena Vista Ave West between Frederick St and Central Ave, SF: ' +
+      'Tue 8 to 10am. Tickets usually land ~8:21am.');
+    expect(ogImg(body)).toBe('https://curb.guide/api/og?cnn=3369000&side=West');
+    expect(twImg(body)).toBe(ogImg(body));
+    expect(ogDesc(renderBlock('3369000', BV, 'east').body)).toContain('the east side of 701 to 795 Buena Vista Ave West');
+    expect(ogDesc(renderBlock('3369000', BV, 'east').body)).toContain('SF: Thu 9 to 11am. Tickets usually land ~9:09am.');
+    expect(body.replace(/<meta property="og:(description|image)"[^>]*>|<meta name="twitter:image"[^>]*>/g, ''))
+      .toBe(plain.replace(/<meta property="og:(description|image)"[^>]*>|<meta name="twitter:image"[^>]*>/g, ''));
+    expect(ogDesc(plain)).toBe(desc(plain));
+    expect(ogImg(plain)).toBe('https://curb.guide/api/og?cnn=3369000');
+  });
+
+  it('ignores a side the block lacks, a one-sided block and a split pair', () => {
+    expect(renderBlock('3369000', BV, 'North').body).toBe(renderBlock('3369000', BV).body);
+    expect(renderBlock('999', DATA, 'East').body).toBe(renderBlock('999', DATA).body);       // one side only: already that side
+    expect(renderBlock('188101', DATA, 'East').body).toBe(renderBlock('188101', DATA).body); // its own cnn per side
+  });
+
+  it('the handler hands ?side= to the preview and to the live map link, letters only', async () => {
+    const h = makeHandler(() => BV);
+    const res = await call(h, '3369000', { side: 'West' });
+    expect(ogImg(res.body)).toBe('https://curb.guide/api/og?cnn=3369000&side=West');
+    expect(res.body).toContain('href="/?b=3369000&amp;side=West"');
+    const bad = await call(h, '3369000', { side: 'West"><script>' });
+    expect(ogImg(bad.body)).toBe('https://curb.guide/api/og?cnn=3369000');
+    expect(bad.body).toContain('href="/?b=3369000"');
+  });
+});

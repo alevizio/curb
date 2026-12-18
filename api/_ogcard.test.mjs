@@ -24,3 +24,21 @@ describe('og share card', () => {
     }
   });
 });
+
+describe('og card row', () => {
+  // DataSF's rows for Buena Vista Ave West (3369000), in the order it lists them
+  const ROWS = [
+    { blockside: 'East', weekday: 'Thu', fromhour: '9', tohour: '11' },
+    { blockside: 'West', weekday: 'Tues', fromhour: '8', tohour: '10' },
+  ];
+  it('shows the side a shared link names, else the first weekly row', async () => {
+    const { pickRow } = await import('./og.js');
+    expect(pickRow(ROWS, 'West').weekday).toBe('Tues');
+    expect(pickRow(ROWS, 'west').weekday).toBe('Tues');
+    expect(pickRow(ROWS, 'East').weekday).toBe('Thu');
+    expect(pickRow(ROWS, '').weekday).toBe('Thu');
+    expect(pickRow(ROWS, 'North').weekday).toBe('Thu');               // a side the block lacks: the block's card
+    const hol = [{ blockside: 'West', weekday: 'Holiday', fromhour: '4', tohour: '6' }, ...ROWS];
+    expect(pickRow(hol, 'West').weekday).toBe('Tues');                 // the holiday schedule only runs on holidays
+  });
+});

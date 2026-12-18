@@ -170,7 +170,11 @@ function ticketLine(enf, rows) {
   if (e.length === 1) when = `~${fmtMin(e[0].avg)} (earliest ${fmtMin(e[0].lo)})`;
   else if (e.length <= 3 && hi - lo > 15) when = andList(e.map((x) => `~${fmtMin(x.avg)} on ${DAYS[x.d]}s`)); // days differ
   else when = lo === hi ? `~${fmtMin(lo)}` : `between ${fmtMin(lo)} and ${fmtMin(hi)}`;
-  return { when, n, short: `~${fmtMin(lo)}` };
+  // the description's few words name one time only when the days agree: Buena Vista Ave West (3369000) is ticketed
+  // ~8:21am on Tuesdays (west side) and ~9:09am on Thursdays (east side), and "~8:21am" alone was wrong for Thursday
+  const short = hi - lo <= 15 ? `~${fmtMin(lo)}`
+    : e.length <= 3 ? e.map((x) => `~${fmtMin(x.avg)} ${DAYLBL[x.d]}`).join(', ') : `between ${fmtMin(lo)} and ${fmtMin(hi)}`;
+  return { when, n, short };
 }
 
 // "Tickets on this block": every curb ticket written on it in the last 12 months (data/tickets.json, scripts/build-block-tickets.mjs),
@@ -259,7 +263,7 @@ ${HEAD_FONTS}
 <a class="cta" href="/">Open the live map →</a></main></body></html>`;
 
 /** Pure render: { status, headers, body } for one cnn against the loaded data. */
-export function renderBlock(cnn, { S, ENF, R, T }) {
+export function renderBlock(cnn, { S, ENF, R, T }, side = '') {
   const e = /^\d{1,9}$/.test(cnn) ? S.b[cnn] : null;
   if (!e) {
     return { status: 404, headers: { 'Cache-Control': 'public, s-maxage=86400' },
@@ -299,11 +303,21 @@ export function renderBlock(cnn, { S, ENF, R, T }) {
 
   // description names the street + every sweep window; shed the fine, then the neighborhood, then
   // the ticket time until it fits a SERP (~160)
-  const tick = tl ? ` Tickets usually land ${tl.short}.` : '', fine = ` $${FINE} fine.`;
-  const sched = schedShort(rows);
-  const lead = (h) => `Street cleaning on ${nums(range)}${place(e)}${tag ? ` (${tag})` : ''}${h && hood ? `, ${hood[0]}` : ''}, SF: ${sched}.`;
-  const desc = [lead(1) + tick + fine, lead(1) + tick, lead(0) + tick + fine, lead(0) + tick, lead(0)].find((d) => d.length <= 160) ||
-    lead(0).slice(0, 150).replace(/[;,]?\s*\S*$/, '') + ' + more.';
+  const fine = ` $${FINE} fine.`;
+  const describe = (rs, who) => {
+    const t = ticketLine(ENF[cnn], weekly(rs)), tick = t ? ` Tickets usually land ${t.short}.` : '';
+    const lead = (h) => `Street cleaning on ${who}${nums(range)}${place(e)}${tag ? ` (${tag})` : ''}${h && hood ? `, ${hood[0]}` : ''}, SF: ${schedShort(rs)}.`;
+    return [lead(1) + tick + fine, lead(1) + tick, lead(0) + tick + fine, lead(0) + tick, lead(0)].find((d) => d.length <= 160) ||
+      lead(0).slice(0, 150).replace(/[;,]?\s*\S*$/, '') + ' + more.';
+  };
+  const desc = describe(rows, '');
+  // A shared link names its curb side (?side=West, the app's Share): its preview, og:description and the card, says that
+  // side's sweep alone, so it agrees with the share text (the card used to show whichever side DataSF lists first, and the
+  // description both sides' windows). The page itself, its title, description and canonical stay the block's.
+  const sides = [...new Set(weekly(rows).map((r) => r[0]).filter(Boolean))];
+  const shared = !tag && sides.length > 1 ? sides.find((s) => s.toLowerCase() === String(side).toLowerCase()) || '' : '';
+  const ogDesc = shared ? describe(rows.filter((r) => r[0] === shared), `the ${shared.toLowerCase()} side of `) : desc;
+  const card = `https://curb.guide/api/og?cnn=${cnn}${shared ? `&amp;side=${encodeURIComponent(shared)}` : ''}`;
 
   const crumbs = [['CURB', 'https://curb.guide/'], hoodUrl ? [hood[0], `https://curb.guide${hoodUrl}`] : ['Neighborhoods', 'https://curb.guide/n/'], [street, null]];
   const ld = jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -318,13 +332,13 @@ export function renderBlock(cnn, { S, ENF, R, T }) {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CURB">
 <meta property="og:title" content="${esc(title.replace(/ \| CURB$/, ''))}">
-<meta property="og:description" content="${esc(desc)}">
+<meta property="og:description" content="${esc(ogDesc)}">
 <meta property="og:url" content="${pageUrl}">
-<meta property="og:image" content="https://curb.guide/api/og?cnn=${cnn}">
+<meta property="og:image" content="${card}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E0322E">
-<meta name="twitter:image" content="https://curb.guide/api/og?cnn=${cnn}">
+<meta name="twitter:image" content="${card}">
 <script type="application/ld+json">${ld}</script>
 <link rel="icon" href="/icons/icon-192.png">
 ${HEAD_FONTS}
@@ -355,18 +369,18 @@ export function makeHandler(load) {
   let data = null;
   return async function handler(req, res) {
     const cnn = String((req.query && req.query.cnn) || '').replace(/[^0-9]/g, '');
+    // A shared link names the curb side (?side=North, from the app's share button): the preview describes that side and
+    // the live map link passes it on, so the map opens the side that was shared. Letters only, never echoed anywhere else.
+    const raw = String((req.query && req.query.side) || ''), side = /^[A-Za-z]{1,12}$/.test(raw) ? raw : '';
     let out;
     try {
-      out = renderBlock(cnn, data || (data = load()));
+      out = renderBlock(cnn, data || (data = load()), side);
     } catch (err) {
       console.error('block page failed:', cnn, err);
       out = { status: 503, headers: { 'Cache-Control': 'no-store', 'Retry-After': '300' },
         body: plainPage('Back in a moment', 'This block page is temporarily unavailable. Please try again in a few minutes. The live map still works.') };
     }
-    // A shared link names the curb side (?side=North, from the app's share button): the live map link
-    // passes it on, so the map opens the side that was shared. Letters only, never echoed anywhere else.
-    const side = String((req.query && req.query.side) || '');
-    if (out.status === 200 && /^[A-Za-z]{1,12}$/.test(side)) {
+    if (out.status === 200 && side) {
       out = { ...out, body: out.body.replace(`href="/?b=${cnn}"`, `href="/?b=${cnn}&amp;side=${side}"`) };
     }
     res.statusCode = out.status;
