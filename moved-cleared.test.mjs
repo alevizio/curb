@@ -3,11 +3,13 @@
 // the page the tap came from, and the page banner's (index.html movedWords) as the page's language layer reads it, written as the
 // banner writes it, its last word held on its line by a no-break space ("where you park&nbsp;next."): until 2026-12-18 the French,
 // Spanish, Swedish and Italian layers looked their words up only without one, so those pages showed it in English. British and
-// Australian English keep the words. No city speaks Brazil's Portuguese or Czech yet.
+// Australian English keep the words. No city speaks Brazil's Portuguese or Czech yet; Switzerland's German is Basel's, a stand-in here
+// (lib/fixtures/city-swiss-german.mjs) while Basel stays on its branch.
 import { describe, it, expect, afterAll } from 'vitest';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import './lib/fixtures/city-buenos-aires.mjs';   // Buenos Aires's config (Argentina's Spanish), while its data stays out of the repo
+import './lib/fixtures/city-swiss-german.mjs';   // a Swiss German city (Basel's id, Geneva's facts) while Basel stays on its branch
 import { movedAnswer } from './api/_moved.js';
 import './lib/i18n-fr.js';
 import './lib/i18n-es.js';
@@ -17,8 +19,9 @@ import './lib/i18n-da.js';
 import './lib/i18n-nl.js';
 import './lib/i18n-pt.js';
 import './lib/i18n-gb.js';
+import './lib/i18n-de.js';
 
-const { CURB_FR, CURB_ES, CURB_SV, CURB_IT, CURB_DA, CURB_NL, CURB_PT, CURB_GB } = globalThis;
+const { CURB_FR, CURB_ES, CURB_SV, CURB_IT, CURB_DA, CURB_NL, CURB_PT, CURB_GB, CURB_DE } = globalThis;
 afterAll(() => { CURB_FR.setDialect(); CURB_ES.setDialect(); });
 
 // the banner's answer (index.html movedWords), written as paintMoved writes it
@@ -44,6 +47,8 @@ const LANGS = [
   ['Dutch (Amsterdam)', 'amsterdam', 'nl', ['Parkeerplek gewist', 'CURB waarschuwt je waar je de volgende keer parkeert.'], (t) => CURB_NL.nl(t)],
   ['Belgium\'s Dutch (Gent)', 'gent', 'nl', ['Parkeerplek gewist', 'CURB waarschuwt je waar je de volgende keer parkeert.'], (t) => CURB_NL.nl(t, { be: true })],
   ['Portugal\'s Portuguese (Lisbon)', 'lisbon', 'pt', ['Lugar apagado', 'O CURB avisa-o onde estacionar da próxima vez.'], (t) => CURB_PT.pt(t)],
+  ['Switzerland\'s German (Basel)', 'basel', 'de', ['Parkplatz gelöscht', 'CURB benachrichtigt dich dort, wo du als Nächstes parkierst.'], (t) => CURB_DE.de(t)],
+  ['Austria\'s German (Vienna)', 'vienna', 'de', ['Parkplatz gelöscht', 'CURB benachrichtigt dich dort, wo du als Nächstes parkst.'], (t) => CURB_DE.de(t, { dialect: 'de-AT' })],
 ];
 // the page banner's words, by language (the push's, in a sentence; Swedish says "är borttagen" there)
 const PAGE = {
