@@ -1,0 +1,256 @@
+{
+ "generated": "2026-12-18T20:20:00.488Z",
+ "preview": true,
+ "in": {
+  "lines": 4595,
+  "loaded": {
+   "2026-12-12Z": 4595
+  },
+  "source": {
+   "CET": 4595
+  },
+  "sides": {
+   "PAR": 2331,
+   "IMPAR": 2264
+  },
+  "spaces": {
+   "qt_vaga_auto": 56357,
+   "qt_vaga_caminhao": 2806,
+   "qt_vaga_fretamento": 149,
+   "qt_vaga_idoso": 3181,
+   "qt_vaga_deficiente": 1348
+  },
+  "weekdays": {
+   "7-19": 2870,
+   "9-19": 880,
+   "8-18": 320,
+   "none": 106,
+   "7-17": 39,
+   "7-18": 58,
+   "9-17": 82,
+   "7-16": 50,
+   "9-18": 53,
+   "10-19": 49,
+   "18-2": 7,
+   "9-16": 41,
+   "8-17": 2,
+   "7-21": 2,
+   "7-24": 15,
+   "7-22": 2,
+   "10-16": 6,
+   "10-17": 5,
+   "14-24": 1,
+   "7-2": 4,
+   "7-11": 1,
+   "14-19": 1,
+   "7-14": 1
+  },
+  "saturdays": {
+   "7-13": 3054,
+   "9-13": 698,
+   "8-14": 282,
+   "none": 166,
+   "9-14": 262,
+   "8-18": 73,
+   "9-15": 24,
+   "18-2": 7,
+   "9-18": 15,
+   "14-24": 1,
+   "7-18": 3,
+   "7-19": 1,
+   "7-2": 4,
+   "7-24": 1,
+   "10-13": 4
+  },
+  "sundays": {
+   "none": 4494,
+   "8-18": 73,
+   "18-2": 7,
+   "9-18": 15,
+   "14-24": 1,
+   "7-18": 3,
+   "7-2": 2
+  },
+  "holidays": {
+   "none": 4494,
+   "8-18": 73,
+   "18-2": 7,
+   "9-18": 15,
+   "14-24": 1,
+   "7-18": 3,
+   "7-2": 2
+  },
+  "osmWays": 28447,
+  "blocks": 36635,
+  "parks": [
+   "Parque Piqueri",
+   "Parque da Aclimação",
+   "Parque Ibirapuera",
+   "Parque da Água Branca",
+   "Parque da Independência",
+   "Praça Comunidade Água Branca",
+   "Parque da Independência"
+  ]
+ },
+ "rules": {
+  "paid": "A line with spaces any car may use: paid with a CAD in its hours, weekdays, Saturdays and Sundays as the layer gives them (a holiday stops them), and its holiday hours, where it has them, on the holidays. One CAD is an hour and a car may stay two (CET); around the Ibirapuera and Aclimação parks two hours, four at most, and at Praça Charles Miller three, six at most (CET's \"Vagas especiais\").",
+  "holidays": "On a holiday the Zona Azul runs only where its signs give holiday hours: the City's notices for 12 October and 2 November 2026 name the Mercado da Cantareira, the Ibirapuera, Bicicletas, Água Branca, Aclimação and Piqueri parks, Praça Charles Miller and the Museu do Ipiranga, the places of the layer's lines with holiday hours.",
+  "byArea": {
+   "za": 4281,
+   "parque": 56,
+   "pacaembu": 15
+  },
+  "leftOut": {
+   "elderly or disabled permit holders' spaces only": 138,
+   "truck spaces only (Zona Azul Caminhão, for loading)": 84,
+   "charter bus spaces only (Zona Azul Fretamento)": 9,
+   "no hours in the layer": 12
+  }
+ },
+ "placement": {
+  "method": "Each line cut into 5 m pieces; each piece on the nearest OSM block of its street (the layer's abbreviated name matched word by word) within 30 m running within 37° of it, else any street within 10 m; its side the one its parity (PAR / IMPAR) has on that block. A street's odd numbers are all on one side: where a block has both lines (10 m of each) whose offsets differ by 3 m or more, the one further left is the left curb; else its pieces 2 m or more off the line say it (80% agreeing); a block neither settles keeps each piece on the side it lies. A side takes the use with the most curb, kept with 5 m of it and a quarter of the block's curb (less 20 m of corners) or 30 m.",
+  "pieces": 87498,
+  "placed": 87152,
+  "onOwnStreet": 84738,
+  "movedByParity": 3537,
+  "parityCheck": {
+   "metresOffTheLine": 349391,
+   "againstTheirBlock": 2580,
+   "share": 0.007,
+   "note": "pieces 2 m or more off the line on a block whose odd side is settled: the metres lying on the other side than their parity's (moved to it)"
+  },
+  "linesNotPlaced": 11,
+  "notPlacedExamples": [
+   "R DESEMB AGUIAR VALIM (R JOAO CACHOEIRA ATE N 145) (IMPAR, paid)",
+   "R DESEMB AGUIAR VALIM (R JOAO CACHOEIRA ATE N 145) (IMPAR, paid)",
+   "PC MIN FAGUNDES DE ALMEIDA (R G PEDROSA ATE R PROF R PELLEGRINI) (IMPAR, paid)",
+   "PC CHARLES MILLER (LADO R DESEMB PAULO PASSALAQUA) (PAR, paid)",
+   "PC CHARLES MILLER (LADO R DESEMB PAULO PASSALAQUA) (PAR, paid)",
+   "PC CHARLES MILLER (LADO R DESEMB PAULO PASSALAQUA) (PAR, paid)",
+   "PC CHARLES MILLER (LADO R DESEMB PAULO PASSALAQUA) (PAR, paid)",
+   "PC CHARLES MILLER (LADO R ITAPOLIS) (PAR, paid)",
+   "PC CHARLES MILLER (LADO R ITAPOLIS) (PAR, paid)",
+   "PC DA LIBERDADE (DO N 238 DEFR ATE N 276 DEFR) (PAR, truck)",
+   "R BR DE JUNDIAI (N 116 ATE R N SRA DA LAPA) (PAR, paid)"
+  ]
+ },
+ "sides": {
+  "placed": 5722,
+  "kept": 5247,
+  "skipped": {
+   "mostly reserved": 85,
+   "less than one space of curb": 108,
+   "mostly nohours": 13,
+   "mostly truck": 88,
+   "a few spaces on a long block": 173,
+   "mostly charter": 8
+  },
+  "skippedExamples": [
+   "Rua Visconde de Itaboraí (3901480360-175676267|L): mostly reserved",
+   "Rua Coronel de Oscar Porto (389063019-2583653705|L): less than one space of curb",
+   "Rua Alcindo Guanabara (467820594-7292740523|L): mostly reserved",
+   "Rua Lino Coutinho (9045407751-409500998|R): mostly reserved",
+   "Rua Brentano (298806259-298806263|L): mostly nohours",
+   "Rua Pascoal Moreira (1417240909-458460093|R): mostly reserved",
+   "Rua São Caetano (457055104-457055108|L): mostly reserved",
+   "Rua Comendador Abdo Schahin (248110880-248111159|R): mostly truck",
+   "Rua Comendador Abdo Schahin (248110880-248111159|L): mostly truck",
+   "Praça Mestre de Aviz (4583150341-1393379724|R): less than one space of curb",
+   "Praça Doutor Sampaio Vidal (1079949890-2410454975|R): less than one space of curb",
+   "Praça Doutor Sampaio Vidal (663895218-663895226|R): less than one space of curb",
+   "Rua Albuquerque Maranhão (1448778115-4293920652|R): a few spaces on a long block",
+   "Rua Padre Estevão Pernet (130009943-129958526|L): a few spaces on a long block",
+   "Praça Major Guilherme Rudge (2389076336-1972415710|R): less than one space of curb"
+  ],
+  "mixedParity": 4,
+  "mixedParityExamples": [
+   "Rua Maranhão (2098758067-4213996118 R): odd 5 m, even 5 m",
+   "Praça Carlos Gomes (176011400-598617885 L): odd 65 m, even 29 m",
+   "Praça Doutor Sampaio Vidal (1079949890-1079949644 L): odd 14 m, even 5 m",
+   "Praça Comendador Tadashi Nishii (663895285-2410477723 L): odd 40 m, even 66 m"
+  ],
+  "alongLines": {
+   "rule": "a side whose own lines cover under 60% of its curb is drawn only along them (lines under 10 m apart as one stretch), the block cut into pieces where its sides begin and end",
+   "sides": 530,
+   "blocksCut": 482,
+   "examples": [
+    "Rua Doutor Eduardo de Souza Aranha (4345247822-2554827896 L): 33-49 of 49 m",
+    "Rua Doutor Eduardo de Souza Aranha (2554827896-302806082 R): 0-20 of 59 m",
+    "Rua Almirante Calheiros (433999741-433999771 L): 13-36 of 76 m",
+    "Rua Coelho Lisboa (138077697-135610991 R): 57-89 of 116 m",
+    "Rua Castro Alves (85723130-5062838245 L): 45-105 of 168 m",
+    "Rua Tijuco Preto (181846276-135569403 L): 7-30 of 78 m",
+    "Praça Júlio Mesquita (2395197773-457046433 L): 32-61 of 97 m",
+    "Praça Júlio Mesquita (2395197773-457046433 R): 61-88 of 97 m",
+    "Rua João Augusto de Moraes (1733509321-1733509336 R): 0-21 of 67 m",
+    "Avenida Rio Branco (4213910141-64095077 R): 38-72 of 82 m",
+    "Praça Padre Bento (2814556782-2814556783 L): 0-21 of 66 m",
+    "Praça Santo Eduardo (1943741189-1943741920 R): 8-42 of 98 m",
+    "Rua José Maria Lisboa (4947689802-151272834 R): 0-34 of 90 m",
+    "Rua Tijuco Preto (175676267-138077702 R): 46-54 of 54 m",
+    "Rua da Consolação (142796703-4258010745 R): 25-33 of 33 m"
+   ]
+  }
+ },
+ "out": {
+  "blocks": 3578,
+  "entries": 4014,
+  "sides": 5247,
+  "bothSides": 1679,
+  "byArea": {
+   "za": 5163,
+   "parque": 79,
+   "pacaembu": 5
+  },
+  "withOddSide": 3518,
+  "unnamedStreet": 6,
+  "districts": 46,
+  "byHours": {
+   "7-19|7-13||": 3253,
+   "8-18|8-14||": 331,
+   "7-19|||": 74,
+   "9-19|9-14||": 245,
+   "9-19|9-13||": 684,
+   "|8-18|8-18|8-18": 47,
+   "7-17|7-13||": 54,
+   "8-18|8-18|8-18|8-18": 51,
+   "7-18|7-13||": 67,
+   "9-17|9-14||": 25,
+   "9-17|9-13||": 58,
+   "7-16|7-13||": 61,
+   "10-19|7-13||": 33,
+   "10-19|9-13||": 22,
+   "9-16|9-13||": 30,
+   "9-17|7-13||": 16,
+   "18-2|18-2|18-2|18-2": 6,
+   "9-19|7-13||": 69,
+   "9-16|||": 20,
+   "9-18|9-15||": 17,
+   "10-17|7-13||": 8,
+   "9-18|9-13||": 33,
+   "9-18|||": 7,
+   "9-17|9-15||": 3,
+   "7-11|7-13||": 1,
+   "8-17|8-14||": 3,
+   "7-21|7-13||": 2,
+   "7-24|9-18|9-18|9-18": 5,
+   "7-22|7-13||": 2,
+   "10-16|7-13||": 6,
+   "7-18|7-18|7-18|7-18": 2,
+   "7-19|7-19||": 1,
+   "7-2|7-2||": 2,
+   "7-24|7-24||": 1,
+   "10-19|10-13||": 3,
+   "7-14|7-13||": 1,
+   "14-19|7-13||": 1,
+   "9-16|7-13||": 1,
+   "9-18|9-18|9-18|9-18": 2
+  },
+  "segmentsMB": 1.86
+ },
+ "holidays": {
+  "kept": 26,
+  "source": "https://prefeitura.sp.gov.br/web/gestao/w/calendario_2026",
+  "rule": "Brazil's national holidays, São Paulo State's (9 July) and the City's (25 January, Good Friday, Corpus Christi), as the City's 2026 calendar lists them; 2027 by the same laws. Carnival is a \"ponto facultativo\", no holiday."
+ }
+}

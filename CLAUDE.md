@@ -705,8 +705,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   sides) time limit sides (the kind above; the City of Brussels's 9 to 19, its regulation's, where the table says 9 to 21: brussels.mjs
   `OWN_HOURS`), its 30 and 60 minute and shop & go spaces left out (no hours in the data). See docs/multi-city/brussels.md.
   Portuguese the same way through lib/i18n-pt.js (city.json `languages: ['pt-PT','en']` + `words_pt`; Lisbon, public since
-  2026-12-15), in dialects: Portugal's (`'pt-PT'`, the base tables) and Brazil's (`'pt-BR'`, its words in the layer's `BR`, a start
-  for São Paulo), city-page.mjs starting the layer with `{dialect, hood}` and configs.mjs writing the config's `dialect`. The third
+  2026-12-15), in dialects: Portugal's (`'pt-PT'`, the base tables) and Brazil's (`'pt-BR'`: São Paulo; EXACT_BR, ATTR_BR and the BR
+  word swaps over the base tables, below), city-page.mjs starting the layer with `{dialect, hood}` and configs.mjs writing the config's `dialect`. The third
   person EMEL and the phones write in ("Toque", "Mude o carro", "o seu carro"; never "tu" nor a spelled out "você"),
   "estacionamento", "lugar", "troço" for a block, "Só residentes" for a permit side (EMEL's "exclusivo a residentes com dístico da
   zona"), "coima", "rebocado", the 24 hour clock as the signs write it ("9h–19h", "até à 1h"), dates day first ("ter. 15 dez."),
@@ -736,6 +736,20 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   hours, €3.40, werktags: holidays off), and the City's own lines cutting a block where they apply (shopping streets' hours, loading
   zones' windows with the zone's paid hours around them, residents' spots at every hour); the card names the Parkpickerl that parks free
   there. See docs/multi-city/vienna.md.
+  Brazil's Portuguese (`'pt-BR'`, 2026-12-18) is CET's: its imperatives with "você" where a pronoun is needed ("Avisamos você", never
+  "Avisamo-lo") and a possessive without its article ("seu carro"), "vaga", "quadra" (CET's "face de quadra"), "placa" (a "sinal" is a
+  traffic light in Brazil), "multa", "guinchado", "Tire o carro", tela, compartilhar, baixar, "o app", "Ajustes", "a Prefeitura", reais as
+  "R$ 6,95" (lib/i18n-pt.js REAIS; city.json writes "R$195.23"), the iPhone's "Adicionar à Tela de Início"; whole strings in EXACT_BR and
+  ATTR_BR, the words in BR (applied after the base rules, their articles changing with them: o troço → a quadra, o lugar → a vaga, o
+  sinal → a placa, a app → o app). Pushes from COPY_PT['pt-BR'] (and BAN_COPY_PT_BR, Brazil's timer and "I moved my car" words:
+  "⏱ Seu tempo está acabando", "Vaga removida"), "Já tirei o carro" on the web button. Portugal's words never change: none of it runs on a
+  'pt-PT' page or watch. sweep-window-words.test.mjs fails a Brazilian page on Portugal's words too. São Paulo (a preview since
+  2026-12-18, not public; its launch commit on build/sao-paulo-launch waits on the owner): the City's Zona Azul layer on GeoSampa (CC BY-SA
+  4.0, source CET, credited "GeoSampa / Prefeitura de São Paulo") on OpenStreetMap streets (ODbL, segments.json marked for both), each
+  side placed by its parity (a block's odd side from its odd and even lines' offsets: scripts/cities/sao-paulo.mjs oddSide), the CAD at
+  R$ 6,95 an hour, 2 hours at most (4 by the Ibirapuera and Aclimação parks, 6 at Praça Charles Miller: the paid card's `parque` and
+  `pacaembu`), holidays stopping every window but the lines' own holiday hours (rules on the list `hol`, flag 128 | 1: the City's holiday
+  notices list exactly those places), the fine R$ 195,23 (CTB art. 181, XVII). See docs/multi-city/sao-paulo.md.
   A side inside its window reads in the page's language wherever it shows (2026-12-15, after French pages said "RESTRICTED / SWEEPING
   NOW"): the verdict, the facts and schedule line, the other side's row, the hover card, the car pill and its label, the alerts toast
   and the watch's pushes. sweep-window-words.test.mjs runs every language page (and Buenos Aires's and Brazil's dialects) in a VM, draws

@@ -295,6 +295,11 @@
     "maxzoom": 13,
     "bytes": 4911097
   },
+  "sao-paulo": {
+    "build": "20261217",
+    "maxzoom": 13,
+    "bytes": 9263907
+  },
   "sherbrooke": {
     "build": "20261208",
     "maxzoom": 13,
