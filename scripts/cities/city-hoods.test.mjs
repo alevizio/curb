@@ -6,7 +6,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { PUBLIC } from './public.mjs';
-import { buildCity, sideText, kindWords, MAX_BYTES, GENERATOR } from './city-hoods.mjs';
+import { buildCity, sideText, kindWords, MAX_BYTES, GENERATOR, slugOf } from './city-hoods.mjs';
 import { cityDataDate } from '../lastmod.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -176,5 +176,14 @@ describe('a rule in plain words', () => {
   it('says a loading zone\'s hours as its sign does, never as no parking (Perth\'s, flag 1024)', () => {
     expect(sideText([1, 2, 3, 4, 5, 6].map((d) => [d, 8, 18, 31, 0, 1056, 0, 'p4']), ctx)).toBe('Loading zone Mon to Sat 8 AM to 6 PM');
     expect(kindWords('never', [0, 1, 2, 3, 4, 5, 6].map((d) => [d, 0, 24, 31, 0, 1057, 0, 'p4']), ctx)).toBe('Loading zone, any time');
+  });
+});
+
+describe('a page\'s address', () => {
+  it('spells out the letters the accents\' rule would drop or cut: Danish æ and ø, German ß', () => {
+    expect(slugOf('Østerbro')).toBe('oesterbro');
+    expect(slugOf('Landstraße')).toBe('landstrasse');
+    expect(slugOf('Rudolfsheim-Fünfhaus')).toBe('rudolfsheim-funfhaus');   // an umlaut folds to its vowel, as Malmö's ö does
+    expect(slugOf('Södra Innerstaden')).toBe('sodra-innerstaden');
   });
 });
