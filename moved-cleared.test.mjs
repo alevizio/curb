@@ -1,0 +1,79 @@
+// "I moved my car" from the car's own watch (the iPhone app's Save Parking Spot, which the tap clears: `cleared`), in every language
+// CURB speaks: the answer the push puts in its place (api/_moved.js movedAnswer, lib/notify-core.js movedCopy), in the language of
+// the page the tap came from, and the page banner's (index.html movedWords) as the page's language layer reads it, written as the
+// banner writes it, its last word held on its line by a no-break space ("where you park&nbsp;next."): until 2026-12-18 the French,
+// Spanish, Swedish and Italian layers looked their words up only without one, so those pages showed it in English. British and
+// Australian English keep the words. No city speaks Brazil's Portuguese or Czech yet.
+import { describe, it, expect, afterAll } from 'vitest';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import './lib/fixtures/city-buenos-aires.mjs';   // Buenos Aires's config (Argentina's Spanish), while its data stays out of the repo
+import { movedAnswer } from './api/_moved.js';
+import './lib/i18n-fr.js';
+import './lib/i18n-es.js';
+import './lib/i18n-sv.js';
+import './lib/i18n-it.js';
+import './lib/i18n-da.js';
+import './lib/i18n-nl.js';
+import './lib/i18n-pt.js';
+import './lib/i18n-gb.js';
+
+const { CURB_FR, CURB_ES, CURB_SV, CURB_IT, CURB_DA, CURB_NL, CURB_PT, CURB_GB } = globalThis;
+afterAll(() => { CURB_FR.setDialect(); CURB_ES.setDialect(); });
+
+// the banner's answer (index.html movedWords), written as paintMoved writes it
+const HTML = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+const from = HTML.indexOf('function movedWords(');
+const g = {}; vm.createContext(g); vm.runInContext(HTML.slice(from, HTML.indexOf('\n}', from) + 2), g);
+const BANNER = g.movedWords('cleared', { corridor: 'Main St', blockside: 'North' }, 0, null).replace(/ (\S+)$/, '\u00a0$1');
+const plain = (s) => s.replace(/[\u00a0\u202f]/g, ' ').replace(/\u2060/g, '');
+
+// [language, the watch's city, the page's language (what the tap sends), the push's words, how the page's layer reads the banner]
+const LANGS = [
+  ['English', 'sf', undefined, ['Parking spot cleared', 'CURB will alert you where you park next.'], (t) => t],
+  ['British English (Camden)', 'camden', undefined, ['Parking spot cleared', 'CURB will alert you where you park next.'], (t) => CURB_GB.gb(t)],
+  ['Australian English (Brisbane)', 'brisbane', undefined, ['Parking spot cleared', 'CURB will alert you where you park next.'], (t) => CURB_GB.au(t)],
+  ['Québec\'s French (Montréal)', 'montreal', 'fr', ['Stationnement effacé', 'CURB vous alertera là où vous vous stationnerez la prochaine fois.'], null],
+  ['France\'s French (Paris)', 'paris', 'fr', ['Place effacée', 'CURB vous alertera là où vous vous garerez la prochaine fois.'], (t) => (CURB_FR.setDialect('fr-FR'), CURB_FR.fr(t))],
+  ['Switzerland\'s French (Geneva)', 'geneva', 'fr', ['Place effacée', 'CURB vous alertera là où vous vous garerez la prochaine fois.'], (t) => (CURB_FR.setDialect('fr-CH'), CURB_FR.fr(t))],
+  ['Argentina\'s Spanish (Buenos Aires)', 'buenos-aires', 'es', ['Lugar borrado', 'CURB te va a avisar donde estaciones la próxima vez.'], (t) => (CURB_ES.setDialect(), CURB_ES.es(t))],
+  ['Spain\'s Spanish (Barcelona)', 'barcelona', 'es', ['Sitio borrado', 'CURB te avisará donde aparques la próxima vez.'], (t) => (CURB_ES.setDialect('es-ES'), CURB_ES.es(t))],
+  ['Swedish (Stockholm)', 'stockholm', 'sv', ['Parkeringsplatsen borttagen', 'CURB aviserar dig där du parkerar nästa gång.'], (t) => CURB_SV.sv(t)],
+  ['Italian (Florence)', 'florence', 'it', ['Posto cancellato', 'CURB ti avviserà dove parcheggi la prossima volta.'], (t) => CURB_IT.it(t)],
+  ['Danish (Copenhagen)', 'copenhagen', 'da', ['Parkeringen er fjernet', 'CURB minder dig om det, hvor du parkerer næste gang.'], (t) => CURB_DA.da(t)],
+  ['Dutch (Amsterdam)', 'amsterdam', 'nl', ['Parkeerplek gewist', 'CURB waarschuwt je waar je de volgende keer parkeert.'], (t) => CURB_NL.nl(t)],
+  ['Belgium\'s Dutch (Gent)', 'gent', 'nl', ['Parkeerplek gewist', 'CURB waarschuwt je waar je de volgende keer parkeert.'], (t) => CURB_NL.nl(t, { be: true })],
+  ['Portugal\'s Portuguese (Lisbon)', 'lisbon', 'pt', ['Lugar apagado', 'O CURB avisa-o onde estacionar da próxima vez.'], (t) => CURB_PT.pt(t)],
+];
+// the page banner's words, by language (the push's, in a sentence; Swedish says "är borttagen" there)
+const PAGE = {
+  'France\'s French (Paris)': 'Place effacée. CURB vous alertera là où vous vous garerez la prochaine fois.',
+  'Switzerland\'s French (Geneva)': 'Place effacée. CURB vous alertera là où vous vous garerez la prochaine fois.',
+  'Argentina\'s Spanish (Buenos Aires)': 'Lugar borrado. CURB te va a avisar donde estaciones la próxima vez.',
+  'Spain\'s Spanish (Barcelona)': 'Sitio borrado. CURB te avisará donde aparques la próxima vez.',
+  'Swedish (Stockholm)': 'Parkeringsplatsen är borttagen. CURB aviserar dig där du parkerar nästa gång.',
+  'Italian (Florence)': 'Posto cancellato. CURB ti avviserà dove parcheggi la prossima volta.',
+  'Danish (Copenhagen)': 'Parkeringen er fjernet. CURB minder dig om det, hvor du parkerer næste gang.',
+  'Dutch (Amsterdam)': 'Parkeerplek gewist. CURB waarschuwt je waar je de volgende keer parkeert.',
+  'Belgium\'s Dutch (Gent)': 'Parkeerplek gewist. CURB waarschuwt je waar je de volgende keer parkeert.',
+  'Portugal\'s Portuguese (Lisbon)': 'Lugar apagado. O CURB avisa-o onde estacionar da próxima vez.',
+};
+
+describe('"I moved my car" clears the car\'s own watch: its answer in every language CURB speaks', () => {
+  it('the banner writes it with its last word held on its line', () => {
+    expect(BANNER).toBe('Parking spot cleared. CURB will alert you where you park\u00a0next.');
+  });
+  for (const [lang, city, pageLang, [title, body], read] of LANGS) {
+    it(`${lang}: the push's words, from a tap on a page in that language`, () => {
+      const r = movedAnswer({ state: 'cleared', spot: { city, cnn: '1', sideKey: 'L', corridor: 'Main St', blockside: 'North' } }, Date.now(), pageLang);
+      expect(r).toEqual({ code: 200, body: { ok: true, state: 'cleared', title, body } });
+    });
+    if (read) it(`${lang}: the page's banner, as its language layer reads it`, () => {
+      expect(plain(read(BANNER))).toBe(PAGE[lang] || `${title}. ${body}`);
+    });
+  }
+  it('the push follows the watch\'s language when the tap names none (the push\'s own button)', () => {
+    const r = movedAnswer({ state: 'cleared', spot: { city: 'lisbon', cnn: '1', sideKey: 'L', lang: 'pt' } }, Date.now());
+    expect(r.body).toMatchObject({ title: 'Lugar apagado', body: 'O CURB avisa-o onde estacionar da próxima vez.' });
+  });
+});
