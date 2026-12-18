@@ -235,6 +235,11 @@
     "maxzoom": 13,
     "bytes": 6223733
   },
+  "prague": {
+    "build": "20261214",
+    "maxzoom": 13,
+    "bytes": 10429058
+  },
   "rennes": {
     "build": "20261214",
     "maxzoom": 13,

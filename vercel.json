@@ -1211,6 +1211,10 @@
       "destination": "/vienna/n/:slug.html"
     },
     {
+      "source": "/prague",
+      "destination": "/prague.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

@@ -1,0 +1,297 @@
+{
+ "id": "prague",
+ "name": "Prague",
+ "region": "Czech Republic",
+ "tz": "Europe/Prague",
+ "currency": "CZK",
+ "center": [
+  50.0755,
+  14.4378
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   49.9623,
+   14.2833
+  ],
+  [
+   50.146,
+   14.6907
+  ]
+ ],
+ "languages": [
+  "cs",
+  "en"
+ ],
+ "neighborhoods": [
+  {
+   "name": "Praha 1",
+   "bbox": "14.3912,50.0779,14.4364,50.0929"
+  },
+  {
+   "name": "Praha 2",
+   "bbox": "14.4152,50.0641,14.4461,50.0802"
+  },
+  {
+   "name": "Praha 3",
+   "bbox": "14.4418,50.0757,14.4962,50.0944"
+  },
+  {
+   "name": "Praha 4",
+   "bbox": "14.4117,50.0201,14.4892,50.0648"
+  },
+  {
+   "name": "Praha 5",
+   "bbox": "14.3466,50.0297,14.4093,50.0783"
+  },
+  {
+   "name": "Praha 6",
+   "bbox": "14.3055,50.0775,14.4079,50.1157"
+  },
+  {
+   "name": "Praha 7",
+   "bbox": "14.4173,50.0969,14.4558,50.1111"
+  },
+  {
+   "name": "Praha 8",
+   "bbox": "14.4068,50.0910,14.4829,50.1424"
+  },
+  {
+   "name": "Praha 9",
+   "bbox": "14.4806,50.0936,14.5325,50.1288"
+  },
+  {
+   "name": "Praha 10",
+   "bbox": "14.4482,50.0533,14.5147,50.0854"
+  },
+  {
+   "name": "Praha 11",
+   "bbox": "14.4792,50.0227,14.5404,50.0391"
+  },
+  {
+   "name": "Praha 12",
+   "bbox": "14.4172,49.9987,14.4543,50.0209"
+  },
+  {
+   "name": "Praha 13",
+   "bbox": "14.3096,50.0356,14.3499,50.0539"
+  },
+  {
+   "name": "Praha 14",
+   "bbox": "14.5310,50.0927,14.5828,50.1088"
+  },
+  {
+   "name": "Praha 15",
+   "bbox": "14.5138,50.0396,14.5684,50.0585"
+  },
+  {
+   "name": "Praha 16",
+   "bbox": "14.3538,49.9803,14.3675,49.9879"
+  },
+  {
+   "name": "Praha 17",
+   "bbox": "14.2982,50.0619,14.3188,50.0749"
+  },
+  {
+   "name": "Praha 18",
+   "bbox": "14.4968,50.1265,14.5198,50.1396"
+  },
+  {
+   "name": "Praha 21",
+   "bbox": "14.6761,50.0692,14.6886,50.0725"
+  },
+  {
+   "name": "Praha 22",
+   "bbox": "14.5983,50.0303,14.6003,50.0327"
+  },
+  {
+   "name": "Praha-Kunratice",
+   "bbox": "14.4630,50.0191,14.4900,50.0242"
+  },
+  {
+   "name": "Praha-Libuš",
+   "bbox": "14.4428,50.0007,14.4662,50.0132"
+  },
+  {
+   "name": "Praha-Petrovice",
+   "bbox": "14.5526,50.0318,14.5648,50.0399"
+  },
+  {
+   "name": "Praha-Suchdol",
+   "bbox": "14.3795,50.1305,14.3866,50.1395"
+  },
+  {
+   "name": "Praha-Troja",
+   "bbox": "14.4112,50.1150,14.4334,50.1180"
+  },
+  {
+   "name": "Praha-Újezd",
+   "bbox": "14.5198,50.0209,14.5256,50.0225"
+  },
+  {
+   "name": "Praha-Zbraslav",
+   "bbox": "14.3833,49.9651,14.3986,50.0022"
+  },
+  {
+   "name": "Praha-Zličín",
+   "bbox": "14.2858,50.0583,14.2973,50.0654"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-06": "Easter Monday",
+  "2026-05-01": "Labour Day",
+  "2026-05-08": "Victory Day",
+  "2026-07-05": "Saints Cyril and Methodius Day",
+  "2026-07-06": "Jan Hus Day",
+  "2026-09-28": "Czech Statehood Day",
+  "2026-10-28": "Independent Czechoslovak State Day",
+  "2026-11-17": "Struggle for Freedom and Democracy Day",
+  "2026-12-24": "Christmas Eve",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "St Stephen's Day",
+  "2027-01-01": "New Year's Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-29": "Easter Monday",
+  "2027-05-01": "Labour Day",
+  "2027-05-08": "Victory Day",
+  "2027-07-05": "Saints Cyril and Methodius Day",
+  "2027-07-06": "Jan Hus Day",
+  "2027-09-28": "Czech Statehood Day",
+  "2027-10-28": "Independent Czechoslovak State Day",
+  "2027-11-17": "Struggle for Freedom and Democracy Day",
+  "2027-12-24": "Christmas Eve",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "St Stephen's Day"
+ },
+ "holidaysSource": "https://www.zakonyprolidi.cz/cs/2000-245",
+ "holidayRule": "all",
+ "fine": "CZK 1,500",
+ "tow": "sometimes",
+ "fineSource": "https://www.e-sbirka.cz/eli/cz/sb/2000/361",
+ "fineNote": "Up to CZK 1,500 on the spot; CZK 2,000 to 5,000 when the City's office decides (Act 361/2000 Coll., § 125c). A car left where the street is closed for cleaning can be moved at its owner's cost (Act 13/1997 Coll., § 19b)",
+ "agency": "Technická správa komunikací hl. m. Prahy (TSK)",
+ "scheduleUrl": "https://tskarcgis.westeurope.cloudapp.azure.com/luk/",
+ "kinds": true,
+ "sources": [
+  {
+   "name": "Letní údržba komunikací (LUK): the block cleaning program's blocks, street segments and dates (Technická správa komunikací hl. m. Prahy, a.s.)",
+   "url": "https://tskarcgis.westeurope.cloudapp.azure.com/server/rest/services/LUK/LUK/MapServer",
+   "page": "https://tskarcgis.westeurope.cloudapp.azure.com/luk/",
+   "license": "Public data about a public service: free to use with credit (TSK, by email, 18 December 2026)",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Uliční síť: TSK's street network, read only to find each cleaning segment (Technická správa komunikací hl. m. Prahy, a.s.)",
+   "url": "https://tskarcgis.westeurope.cloudapp.azure.com/server/rest/services/OBECNE/ULICE_STABIL/MapServer/2",
+   "license": "Read to place the segments, not published",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Parkování API: the paid zones' sections and tariffs (TSK, served by Golemio, Operátor ICT)",
+   "url": "https://api.golemio.cz/docs/public-openapi/",
+   "page": "https://lkod.cz/catalog/praha/datasets/https%3A%2F%2Fapi.lkod.cz%2Flod%2F03bdf7d6-a255-4e22-83f9-4b17b6822602%2Fcatalog%2F5c93758e-3f50-4293-afd9-cf11c12ba01d",
+   "license": "Terms of use in Prague's open data catalogue: no copyrighted work, not a protected database, no personal data",
+   "licenseUrl": "https://lkod.cz/catalog/praha/datasets/https%3A%2F%2Fapi.lkod.cz%2Flod%2F03bdf7d6-a255-4e22-83f9-4b17b6822602%2Fcatalog%2F5c93758e-3f50-4293-afd9-cf11c12ba01d",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Streets: OpenStreetMap contributors (Overpass API)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0",
+   "derived": true,
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Parking in the zones: who parks in each colour (parking.praha.eu)",
+   "url": "https://parking.praha.eu/cs/moznosti-parkovani-v-praze/parkovani-v-zonach/",
+   "license": "City page",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Block cleaning signs: TSK's press release of 24 March 2020",
+   "url": "https://praha9.cz/sites/default/files/200324_tsk_tz_jarni_blokove_cisteni_prahy_udelame_rucne.pdf",
+   "license": "TSK page",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Fines: Act 361/2000 Coll. on road traffic, § 125c",
+   "url": "https://www.e-sbirka.cz/eli/cz/sb/2000/361",
+   "license": "Law",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Moving a car out of a cleaning: Act 13/1997 Coll. on roads, § 19b",
+   "url": "https://www.zakonyprolidi.cz/cs/1997-13#p19b",
+   "license": "Law",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Public holidays: Act 245/2000 Coll.",
+   "url": "https://www.zakonyprolidi.cz/cs/2000-245",
+   "license": "Law",
+   "fetched": "2026-12-18"
+  }
+ ],
+ "credit": "Block cleaning: Technická správa komunikací hl. m. Prahy, a.s. Paid zones: TSK via Golemio (Operátor ICT). Streets: © OpenStreetMap contributors (ODbL).",
+ "creditUrl": "https://tskarcgis.westeurope.cloudapp.azure.com/luk/",
+ "og": {
+  "h1": "Víte, kde<br>smíte parkovat<br>v Praze",
+  "h1Size": 62,
+  "sub": "Blokové čištění a zóny placeného stání v každé ulici, s upozorněním.",
+  "from": "z dat TSK a hl. m. Prahy",
+  "no": "ZÁKAZ<br>ZASTAVENÍ",
+  "days": "ČIŠTĚNÍ KOMUNIKACE",
+  "time": "8 <span class=\"to\">–</span> 15",
+  "tow": "",
+  "plate": "Blokové čištění <em>8:00–15:00</em>"
+ },
+ "paidNote": "Pay at the meter or online with the City's virtual parking meter (parking.praha.eu), for no longer than the sign allows",
+ "paidAfterpass": "Not paying: a fine of up to CZK 1,500 on the spot.",
+ "words": {
+  "what": "parking rules",
+  "tagline": "the block cleaning days and paid zones of every street",
+  "source": "TSK's and the City's open data",
+  "rule": "Twice a year, in spring and in autumn, TSK cleans each block's streets on its own day, 8:00 to 15:00, with no stopping on both sides; the paid zones (blue, violet, orange) charge visitors in their hours.",
+  "when": "On the day TSK sets for each block, 8:00 to 15:00, on the portable signs put up about a week before (\"Zákaz zastavení\", \"Čištění komunikace\" and the date). The 2026 cleaning ran from April to October; TSK posts the 2027 dates in February or March.",
+  "afterpass": "Portable signs go up about a week before. A car left there gets a fine of up to CZK 1,500 and can be moved at its owner's cost.",
+  "dataNotes": "Block cleaning days are TSK's summer maintenance program (LUK), one day a block in spring and one in autumn, on both sides of each street: a segment has no side. Paid zones are TSK's sections, served by Golemio, placed on OpenStreetMap streets. A street with both shows its paid zone.",
+  "alerts": "Alerts and calendar reminders run on Prague time: a cleaning day gets one alert the evening before and one 30 minutes before 8:00.",
+  "holidays": "Block cleaning runs on the dates TSK sets, holidays or not. Most paid zones are free on public holidays; the violet and orange zones charge on them too where their tariffs say so."
+ },
+ "words_cs": {
+  "name": "Praha",
+  "nameGen": "Prahy",
+  "rule": "Dvakrát do roka, na jaře a na podzim, TSK čistí ulice každého bloku v jeho den, od 8:00 do 15:00, se zákazem zastavení po obou stranách; zóny placeného stání (modrá, fialová, oranžová) jsou pro návštěvníky ve stanovených hodinách placené.",
+  "when": "V den, který TSK určí pro každý blok, od 8:00 do 15:00, na přenosných značkách postavených zhruba týden předem („Zákaz zastavení“, „Čištění komunikace“ a datum). Čištění v roce 2026 probíhalo od dubna do října; termíny na rok 2027 TSK zveřejní v únoru nebo v březnu.",
+  "afterpass": "Přenosné značky stojí zhruba týden předem. Auto, které tam zůstane, dostane pokutu až 1 500 Kč a může být na náklady provozovatele odstraněno.",
+  "dataNotes": "Dny blokového čištění jsou z programu letní údržby komunikací TSK (LUK), jeden den pro blok na jaře a jeden na podzim, po obou stranách každé ulice: úsek nemá stranu. Zóny placeného stání jsou úseky TSK z Golemia, umístěné na ulice OpenStreetMap. Ulice, která má obojí, ukazuje placenou zónu.",
+  "alerts": "Upozornění a připomenutí v kalendáři se řídí pražským časem: na den čištění přijde jedno upozornění večer předem a jedno 30 minut před 8:00.",
+  "holidays": "Blokové čištění probíhá v termínech, které stanoví TSK, ať je svátek, nebo ne. Většina zón placeného stání je o státních svátcích zdarma; fialová a oranžová zóna jsou placené i ve svátek tam, kde to jejich tarif stanoví.",
+  "source": "otevřená data TSK a hlavního města Prahy",
+  "credit": "Blokové čištění: Technická správa komunikací hl. m. Prahy, a.s. Zóny placeného stání: TSK přes Golemio (Operátor ICT). Ulice: © přispěvatelé OpenStreetMap (ODbL).",
+  "fineNote": "Až 1 500 Kč na místě; 2 000 až 5 000 Kč ve správním řízení (zákon č. 361/2000 Sb., § 125c). Auto, které zůstane v ulici uzavřené kvůli čištění, může být odstraněno na náklady provozovatele (zákon č. 13/1997 Sb., § 19b)",
+  "paidNote": "Plaťte u parkovacího automatu nebo online ve virtuálním parkovacím automatu města (parking.praha.eu), nejdéle na dobu uvedenou na značce",
+  "paidAfterpass": "Nezaplacené stání: pokuta až 1 500 Kč na místě.",
+  "zones": {
+   "Blue zone: long-term parking permit holders park with no time limit; visitors pay online for a short stay": "Modrá zóna: držitelé dlouhodobého parkovacího oprávnění parkují bez časového omezení; návštěvníci platí online za krátkodobé stání",
+   "Violet zone: anyone can pay to park for the time the sign allows, online or at the meter": "Fialová zóna: zaparkovat může každý na dobu uvedenou na dopravní značce, po zaplacení online nebo u automatu",
+   "Orange zone: anyone can pay to park for the time the sign allows, online or at the meter; long-term permits don't apply": "Oranžová zóna: zaparkovat může každý na dobu uvedenou na dopravní značce, po zaplacení online nebo u automatu; dlouhodobé parkovací oprávnění zde neplatí"
+  },
+  "pages": {
+   "Letní údržba komunikací (LUK): the block cleaning program's blocks, street segments and dates (Technická správa komunikací hl. m. Prahy, a.s.)": "Letní údržba komunikací (LUK): bloky, uliční úseky a termíny blokového čištění (Technická správa komunikací hl. m. Prahy, a.s.)",
+   "Uliční síť: TSK's street network, read only to find each cleaning segment (Technická správa komunikací hl. m. Prahy, a.s.)": "Uliční síť: uliční síť TSK, použitá jen k nalezení úseků čištění (Technická správa komunikací hl. m. Prahy, a.s.)",
+   "Parkování API: the paid zones' sections and tariffs (TSK, served by Golemio, Operátor ICT)": "Parkování API: úseky a tarify zón placeného stání (TSK, z Golemia, Operátor ICT)",
+   "Streets: OpenStreetMap contributors (Overpass API)": "Ulice: přispěvatelé OpenStreetMap (Overpass API)",
+   "Parking in the zones: who parks in each colour (parking.praha.eu)": "Parkování v zónách: kdo kde parkuje (parking.praha.eu)",
+   "Block cleaning signs: TSK's press release of 24 March 2020": "Značení blokového čištění: tisková zpráva TSK z 24. března 2020",
+   "Fines: Act 361/2000 Coll. on road traffic, § 125c": "Pokuty: zákon č. 361/2000 Sb., o provozu na pozemních komunikacích, § 125c",
+   "Moving a car out of a cleaning: Act 13/1997 Coll. on roads, § 19b": "Odstranění vozidla kvůli čištění: zákon č. 13/1997 Sb., o pozemních komunikacích, § 19b",
+   "Public holidays: Act 245/2000 Coll.": "Svátky: zákon č. 245/2000 Sb.",
+   "Public data about a public service: free to use with credit (TSK, by email, 18 December 2026)": "Veřejná data o veřejné službě: volně k užití s uvedením zdroje (TSK, e-mailem 18. prosince 2026)",
+   "Read to place the segments, not published": "Použito k umístění úseků, nezveřejněno",
+   "Terms of use in Prague's open data catalogue: no copyrighted work, not a protected database, no personal data": "Podmínky užití v katalogu otevřených dat Prahy: neobsahuje autorská díla, není chráněnou databází, neobsahuje osobní údaje"
+  }
+ }
+}

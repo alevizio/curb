@@ -1,0 +1,204 @@
+{
+ "generated": "2026-12-18T19:08:40.143Z",
+ "preview": true,
+ "in": {
+  "lukBlocks": 431,
+  "lukBlockIds": 424,
+  "segments": 13377,
+  "dateRows": 846,
+  "blocksWithDates": 424,
+  "dateRange": [
+   "2026-04-01",
+   "2026-10-29"
+  ],
+  "lukEdited": "2026-10-16",
+  "networkSegments": 50306,
+  "zpsSections": 4981,
+  "zpsByColour": {
+   "orange": 61,
+   "violet": 1454,
+   "blue": 3466
+  },
+  "tariffs": 159,
+  "osmWays": 41061,
+  "namedWays": 39721,
+  "osmBlocks": 38401,
+  "districts": 57
+ },
+ "cleaning": {
+  "rule": "TSK, 18 December 2026: no stopping 8:00 to 15:00 on each block's dates, both sides (a segment has no side). Every rule carries flags 1 (TSK's own dates: a holiday never stops one) and 2 (a car in the way can be removed, Act 13/1997 Coll. § 19b).",
+  "placement": "Each segment's line from TSK's street network (its street and both crossings; else the network segments of its street joining them), a point every 4 m on the OpenStreetMap block of its street nearest within 15 m; a block takes a LUK block's dates where its segments run along 50% of it, on both sides.",
+  "segments": {
+   "placed": {
+    "exact": 11209,
+    "path": 205,
+    "name": 11362,
+    "spelling": 52
+   },
+   "skipped": {
+    "unnamed": 984,
+    "noLine": 272,
+    "noStreet": 20,
+    "notPlaced": 687,
+    "noDates": 0
+   },
+   "unnamedNote": "NN streets are TSK's unnamed streets (housing estates' access roads): OpenStreetMap has no name to match them to",
+   "examples": {
+    "unnamed": [
+     "NN2074 (SVATOVÍTSKÁ - GENERÁLA PÍKY)",
+     "NN2074 (KAFKOVA - GENERÁLA PÍKY)",
+     "NN111 (PROBOŠTSKÁ - U PŘECHODU)",
+     "NN3456 (JANSKÉHO - NN3456)",
+     "NN3456 (JANSKÉHO - NN3456)",
+     "NN2600 (ZELENÁ - KOLEJNÍ)",
+     "NN2600 (ZELENÁ - ZELENÁ)",
+     "NN2601 (ZELENÁ - ZELENÁ)",
+     "NN2602 (ZELENÁ - ZELENÁ)",
+     "NN2079 (NA VLČOVCE - MYDLÁŘKA)",
+     "NN1367 (THÁKUROVA - THÁKUROVA)",
+     "NN2876 (JARNÍ - NA OSTROHU)"
+    ],
+    "noLine": [
+     "Kafkova (GENERÁLA PÍKY - KAFKOVA)",
+     "Soborská (NA PAHOUBCE - NAD ŠÁRKOU)",
+     "Soborská (SOBORSKÁ - NA PAHOUBCE)",
+     "Soborská (SOBORSKÁ - ZLATNICE)",
+     "Na Lánech (NA NÁVRŠÍ - NA ROLÍCH)",
+     "Tobrucká (TOBRUCKÁ - ARABSKÁ)",
+     "Tobrucká (ARABSKÁ - TOBRUCKÁ)",
+     "Anenské Nám. (STŘÍBRNÁ - ZLATÁ)",
+     "Anenské Nám. (NA ZÁBRADLÍ - STŘÍBRNÁ)",
+     "Zlatá (HUSOVA - JILSKÁ)",
+     "Vejvodova (MICHALSKÁ - JILSKÁ)",
+     "Vězeňská (DUŠNÍ - DUŠNÍ)"
+    ],
+    "noStreet": [
+     "Bezručovy Sady (SLOVENSKÁ - BEZRUČOVY SADY)",
+     "Na Farkáně Iii (OD VYSOKÉ - NA FARKÁNĚ III)",
+     "Na Farkáně Iii (NÁM. NA FARKÁNĚ - OD VYSOKÉ)",
+     "Na Farkáně Iii (NN2577 - NÁM. NA FARKÁNĚ)",
+     "Na Farkáně Iii (NN2577 - NÁM. NA FARKÁNĚ)",
+     "Na Farkáně Iii (NÁM. NA FARKÁNĚ - NÁM. NA FARKÁNĚ)",
+     "Na Farkáně Iii (náměstí Na Farkáně - Peroutkova)",
+     "Pplk. Sochora (FRANTIŠKA KŘÍŽKA - VEVERKOVA)",
+     "Pplk. Sochora (VEVERKOVA - DUKELSKÝCH HRDINŮ)",
+     "Pplk. Sochora (DUKELSKÝCH HRDINŮ - JANOVSKÉHO)",
+     "Pplk. Sochora (FARSKÉHO - NN1338)",
+     "Pplk. Sochora (JANOVSKÉHO - FARSKÉHO)"
+    ],
+    "notPlaced": [
+     "Zavadilova (VELVARSKÁ - PROBOŠTSKÁ)",
+     "Kanadská (KANADSKÁ - VELVARSKÁ)",
+     "Glinkova (KANADSKÁ - KANADSKÁ)",
+     "Náměstí na Santince (2 770 - 12 462)",
+     "Náměstí na Santince (2 770 - 2 772)",
+     "Koulova (Jugoslávských partyzánů - 12 956)",
+     "Studentská (TECHNICKÁ - TECHNICKÁ)",
+     "Mylnerovka (ZENGROVA - RYCHTÁŘSKÁ)",
+     "Janského (NN3460 - BAŠTECKÉHO)",
+     "Janského (PŘECECHTĚLOVA - PŘECECHTĚLOVA)",
+     "Janského (BOROVANSKÉHO - BOROVANSKÉHO)",
+     "Nám. na Santince (NÁM. NA SANTINCE - BECHYŇOVA)"
+    ],
+    "noDates": []
+   }
+  },
+  "listsUnderHalfABlock": 236,
+  "blocks": 9310,
+  "upcoming": 0,
+  "lastDate": "2026-10-29",
+  "onPaidSides": {
+   "sides": 9143,
+   "blocks": 4943,
+   "note": "A paid side carries its zone's rules only: the page has no view for a paid side with a cleaning day (prague.md, open questions)"
+  }
+ },
+ "zones": {
+  "placement": "Each section's outline, a point every 2 m, on the OpenStreetMap block of its street (the section's name) nearest within 22 m, on the side the points lie; a side is a zone's where one zone and tariff cover 40% of its curb (its length less 20 m).",
+  "skipped": {
+   "bus": 17,
+   "tariff": 2,
+   "noStreet": 27,
+   "notPlaced": 109
+  },
+  "examples": {
+   "bus": [
+    "BUS-0001; U Bruských kasáren",
+    "BUS-0002; nábřeží Edvarda Beneše",
+    "BUS-0003; nábřeží Edvarda Beneše (NN1431)",
+    "BUS-0005; Dvořákovo nábřeží",
+    "BUS-0006; Dlabačov",
+    "BUS-0007; Mariánské hradby",
+    "BUS-0008; Nábřežní",
+    "BUS-0009; Štěpánská",
+    "BUS-0010; Wilsonova (NN482)",
+    "BUS-0011; Boženy Němcové",
+    "BUS-9910; Wilsonova (NN482)",
+    "BUS-9911; Dlabačov"
+   ],
+   "tariff": [
+    "P13-0001; Petržílkova (NN4543): a free period inside the paid hours",
+    "P13-0002; Petržílkova (NN3471): a free period inside the paid hours"
+   ],
+   "noStreet": [
+    "P1-0308",
+    "P18-0008",
+    "P18-0010",
+    "P18-0115",
+    "P2-0284",
+    "P3-0117",
+    "P4-0713",
+    "P4-0811",
+    "P4-0814",
+    "P4-0970",
+    "P4-1210",
+    "P4-1219"
+   ],
+   "notPlaced": [
+    "P10-0172; Moskevská",
+    "P10-0173; Borodinská",
+    "P10-0174; Borodinská",
+    "P10-0283; U Vodárny",
+    "P10-0316",
+    "P10-0325",
+    "P10-0364; Kubánské náměstí",
+    "P10-0434",
+    "P10-0528; Ke Strašnické",
+    "P10-0580; Uhříněveská",
+    "P10-0698",
+    "P10-0745"
+   ]
+  },
+  "sidesUnderCover": 946,
+  "sidesWithSecondZone": 448,
+  "paidSides": 11509,
+  "byColour": {
+   "violet": 3112,
+   "blue": 8292,
+   "orange": 105
+  },
+  "paidEntries": 32,
+  "tariffsNotShown": [
+   "05f695f8-5e63-41e0-a1da-97597c6f8f4d: a free period inside the paid hours",
+   "138f3298-a977-43a0-afad-752c9a555278: a free period inside the paid hours"
+  ]
+ },
+ "out": {
+  "blocks": 10762,
+  "sides": 20986,
+  "byKind": {
+   "paid": 11509,
+   "cleaning": 9477
+  },
+  "bothSides": 10224,
+  "rules": 115644,
+  "dateLists": 408,
+  "neighborhoods": 28,
+  "segmentsMB": 6.41
+ },
+ "holidays": {
+  "kept": 26,
+  "source": "https://www.zakonyprolidi.cz/cs/2000-245",
+  "rule": "Czech public holidays (Act 245/2000 Coll.). They never stop block cleaning (TSK sets its dates); a zone's paid hours stop on them unless its tariff charges on public holidays too (flag 1)."
+ }
+}
