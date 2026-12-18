@@ -160,6 +160,18 @@ alerts, as in Copenhagen.
 For TSK (none sent): the side question is settled (none); is there a public licence for the street network layer (ULICE_STABIL), and
 do the unnamed (NN) segments' streets have names in the field?
 
+## Launch (prepared 18 December 2026, not pushed)
+
+The branch `build/prague-launch` holds the launch, ready for the owner's call: `prague` in `PUBLIC` (scripts/cities/public.mjs), then the
+generators in [launch-when-approved.md](launch-when-approved.md)'s order (configs.mjs, city-page.mjs, boston-page.mjs, city-pages.mjs,
+city-hoods.mjs, `npm run build:hoodpages`), hub-map.mjs (the Czech Republic drawn on /cities' Europe picture, Prague inside its frame),
+`node scripts/cities/og-city.mjs prague` (the share card in Czech: "Víte, kde smíte parkovat v Praze", the portable sign "ZÁKAZ ZASTAVENÍ /
+ČIŠTĚNÍ KOMUNIKACE / 8–15") and `npm run build:llms`, with: Request a city's names (Praha, Prag, Praga, by the Czech Republic, Czechia or
+Česko, never for Prague, Oklahoma or Nebraska: api/_live-cities.js), app events from the Czech Republic (api/client-error.js), the first
+visit checks' eighteenth map in Europe, and the README's and /about's 71 cities. Its readable pages (/prague/about and 30 street pages
+by district) load the Czech layer. Before pushing it: decide 1 above (with the 2027 dates in, rebuild the data first) and read the 12
+Street View sides.
+
 ## Build
 
 `node scripts/cities/prague.mjs` (add `--refresh` to fetch again; LUK, the street network, Golemio and 25 OpenStreetMap tiles cached in

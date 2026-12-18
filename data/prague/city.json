@@ -185,7 +185,7 @@
   {
    "name": "Uliční síť: TSK's street network, read only to find each cleaning segment (Technická správa komunikací hl. m. Prahy, a.s.)",
    "url": "https://tskarcgis.westeurope.cloudapp.azure.com/server/rest/services/OBECNE/ULICE_STABIL/MapServer/2",
-   "license": "Read to place the segments, not published",
+   "license": "Used only to place the segments on OpenStreetMap's streets",
    "fetched": "2026-12-18"
   },
   {
@@ -239,7 +239,7 @@
  "og": {
   "h1": "Víte, kde<br>smíte parkovat<br>v Praze",
   "h1Size": 62,
-  "sub": "Blokové čištění a zóny placeného stání v každé ulici, s upozorněním.",
+  "sub": "Blokové čištění a zóny placeného stání v každé ulici,\u00a0s\u00a0upozorněním.",
   "from": "z dat TSK a hl. m. Prahy",
   "no": "ZÁKAZ<br>ZASTAVENÍ",
   "days": "ČIŠTĚNÍ KOMUNIKACE",
@@ -290,7 +290,7 @@
    "Moving a car out of a cleaning: Act 13/1997 Coll. on roads, § 19b": "Odstranění vozidla kvůli čištění: zákon č. 13/1997 Sb., o pozemních komunikacích, § 19b",
    "Public holidays: Act 245/2000 Coll.": "Svátky: zákon č. 245/2000 Sb.",
    "Public data about a public service: free to use with credit (TSK, by email, 18 December 2026)": "Veřejná data o veřejné službě: volně k užití s uvedením zdroje (TSK, e-mailem 18. prosince 2026)",
-   "Read to place the segments, not published": "Použito k umístění úseků, nezveřejněno",
+   "Used only to place the segments on OpenStreetMap's streets": "Použito jen k umístění úseků na ulice OpenStreetMap",
    "Terms of use in Prague's open data catalogue: no copyrighted work, not a protected database, no personal data": "Podmínky užití v katalogu otevřených dat Prahy: neobsahuje autorská díla, není chráněnou databází, neobsahuje osobní údaje"
   }
  }

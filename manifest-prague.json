@@ -1,7 +1,7 @@
 {
-  "name": "CURB Prague (preview)",
+  "name": "CURB Prague",
   "short_name": "CURB Prague",
-  "description": "Prague parking rules, block by block. A preview on TSK's and the City's open data.",
+  "description": "Prague parking rules, block by block, from TSK's and the City's open data.",
   "start_url": "/prague",
   "scope": "/",
   "display": "standalone",

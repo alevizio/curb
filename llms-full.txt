@@ -1011,6 +1011,31 @@ Sources:
 - Pittsburgh Street Centerline (Public Works; sweep_left and sweep_right) (license: Creative Commons CCZero (WPRDC)): https://data.wprdc.org/dataset/pittsburgh-street-centerlines
 - Neighborhoods (City of Pittsburgh), names only (license: City of Pittsburgh GIS data, provided as is (no license named)): https://services1.arcgis.com/YZCmUqbcsUpOKfj7/arcgis/rest/services/PGHWebNeighborhoods/FeatureServer/0
 
+## Prague, Czech Republic
+
+Map: https://curb.guide/prague. Rules page: https://curb.guide/prague/about. JSON: https://curb.guide/data/prague/city.json
+
+Parking rules. Twice a year, in spring and in autumn, TSK cleans each block's streets on its own day, 8:00 to 15:00, with no stopping on both sides; the paid zones (blue, violet, orange) charge visitors in their hours.
+
+Portable signs go up about a week before. A car left there gets a fine of up to CZK 1,500 and can be moved at its owner's cost.
+
+Fine: Up to CZK 1,500 on the spot; CZK 2,000 to 5,000 when the City's office decides (Act 361/2000 Coll., § 125c). A car left where the street is closed for cleaning can be moved at its owner's cost (Act 13/1997 Coll., § 19b). Tow: sometimes.
+
+Technická správa komunikací hl. m. Prahy (TSK) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Good Friday (Fri, Apr 3, 2026); Easter Monday (Mon, Apr 6, 2026); Labour Day (Fri, May 1, 2026); Victory Day (Fri, May 8, 2026); Saints Cyril and Methodius Day (Sun, Jul 5, 2026); Jan Hus Day (Mon, Jul 6, 2026); Czech Statehood Day (Mon, Sep 28, 2026); Independent Czechoslovak State Day (Wed, Oct 28, 2026); Struggle for Freedom and Democracy Day (Tue, Nov 17, 2026); Christmas Eve (Thu, Dec 24, 2026); Christmas Day (Fri, Dec 25, 2026); St Stephen's Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Good Friday (Fri, Mar 26, 2027); Easter Monday (Mon, Mar 29, 2027); Labour Day (Sat, May 1, 2027); Victory Day (Sat, May 8, 2027); Saints Cyril and Methodius Day (Mon, Jul 5, 2027); Jan Hus Day (Tue, Jul 6, 2027); Czech Statehood Day (Tue, Sep 28, 2027); Independent Czechoslovak State Day (Thu, Oct 28, 2027); Struggle for Freedom and Democracy Day (Wed, Nov 17, 2027); Christmas Eve (Fri, Dec 24, 2027); Christmas Day (Sat, Dec 25, 2027); St Stephen's Day (Sun, Dec 26, 2027).
+
+The City's own page: https://tskarcgis.westeurope.cloudapp.azure.com/luk/
+
+Sources:
+- Letní údržba komunikací (LUK): the block cleaning program's blocks, street segments and dates (Technická správa komunikací hl. m. Prahy, a.s.) (license: Public data about a public service: free to use with credit (TSK, by email, 18 December 2026)): https://tskarcgis.westeurope.cloudapp.azure.com/luk/
+- Uliční síť: TSK's street network, read only to find each cleaning segment (Technická správa komunikací hl. m. Prahy, a.s.) (license: Used only to place the segments on OpenStreetMap's streets): https://tskarcgis.westeurope.cloudapp.azure.com/server/rest/services/OBECNE/ULICE_STABIL/MapServer/2
+- Parkování API: the paid zones' sections and tariffs (TSK, served by Golemio, Operátor ICT) (license: Terms of use in Prague's open data catalogue: no copyrighted work, not a protected database, no personal data): https://lkod.cz/catalog/praha/datasets/https%3A%2F%2Fapi.lkod.cz%2Flod%2F03bdf7d6-a255-4e22-83f9-4b17b6822602%2Fcatalog%2F5c93758e-3f50-4293-afd9-cf11c12ba01d
+- Streets: OpenStreetMap contributors (Overpass API) (license: ODbL 1.0): https://www.openstreetmap.org/copyright
+- Parking in the zones: who parks in each colour (parking.praha.eu) (license: City page): https://parking.praha.eu/cs/moznosti-parkovani-v-praze/parkovani-v-zonach/
+- Block cleaning signs: TSK's press release of 24 March 2020 (license: TSK page): https://praha9.cz/sites/default/files/200324_tsk_tz_jarni_blokove_cisteni_prahy_udelame_rucne.pdf
+- Fines: Act 361/2000 Coll. on road traffic, § 125c (license: Law): https://www.e-sbirka.cz/eli/cz/sb/2000/361
+- Moving a car out of a cleaning: Act 13/1997 Coll. on roads, § 19b (license: Law): https://www.zakonyprolidi.cz/cs/1997-13#p19b
+- Public holidays: Act 245/2000 Coll. (license: Law): https://www.zakonyprolidi.cz/cs/2000-245
+
 ## Rennes, France
 
 Map: https://curb.guide/rennes. Rules page: https://curb.guide/rennes/about. JSON: https://curb.guide/data/rennes/city.json

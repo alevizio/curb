@@ -1215,6 +1215,18 @@
       "destination": "/prague.html"
     },
     {
+      "source": "/prague/about",
+      "destination": "/prague/about.html"
+    },
+    {
+      "source": "/prague/n",
+      "destination": "/prague/n/index.html"
+    },
+    {
+      "source": "/prague/n/:slug",
+      "destination": "/prague/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

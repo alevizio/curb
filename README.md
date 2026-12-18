@@ -1,6 +1,6 @@
 # CURB
 
-**Street sweeping and parking maps for 71 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal, Denmark, Switzerland, Austria and Australia.** Live at **[curb.guide](https://curb.guide)**.
+**Street sweeping and parking maps for 72 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium, France, Italy, Portugal, Denmark, Switzerland, Austria, Australia and the Czech Republic.** Live at **[curb.guide](https://curb.guide)**.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-2F5BD0)](LICENSE)
 [![Live](https://img.shields.io/badge/live-curb.guide-1F9E5A)](https://curb.guide)

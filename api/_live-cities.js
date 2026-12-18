@@ -27,6 +27,7 @@ const CODES = {
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
   Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium', France: 'france',
   Italy: 'italy', Portugal: 'portugal', Denmark: 'denmark', Switzerland: 'switzerland', Australia: 'australia', Austria: 'austria',
+  'Czech Republic': 'czech republic',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
@@ -43,7 +44,9 @@ const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp'])
   Denmark: new Set(['denmark', 'danmark', 'dk', 'dnk', 'danemark', 'dinamarca', 'danimarca']),
   Switzerland: new Set(['switzerland', 'suisse', 'schweiz', 'svizzera', 'svizra', 'ch', 'che', 'suiza', 'suica', 'zwitserland']),
   Australia: new Set(['australia', 'au', 'aus', 'australie', 'australien']),
-  Austria: new Set(['austria', 'osterreich', 'oesterreich', 'at', 'aut', 'autriche', 'oostenrijk']) };
+  Austria: new Set(['austria', 'osterreich', 'oesterreich', 'at', 'aut', 'autriche', 'oostenrijk']),
+  'Czech Republic': new Set(['czech republic', 'czechia', 'cesko', 'ceska republika', 'cz', 'cze', 'tschechien', 'tchequie', 'republique tcheque',
+    'chequia', 'republica checa', 'repubblica ceca', 'tsjechie']) };
 // the province too; London for Camden, and Stockholm's county, "Stockholms län"
 const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'],
   stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
@@ -88,7 +91,10 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   darwin: ['northern territory', 'nt', 'top end', 'darwin'],
   // its state, Victoria, by name and code, and Greater Melbourne and its south-east (never "IL" or "ACT": Casey, Illinois, and the
   // Canberra suburb are requests like any other)
-  casey: ['victoria', 'vic', 'greater melbourne', 'melbourne', 'south east melbourne', 'south eastern melbourne'] };
+  casey: ['victoria', 'vic', 'greater melbourne', 'melbourne', 'south east melbourne', 'south eastern melbourne'],
+  // its region is the city itself, Hlavní město Praha, in Czech (folded) and English (never "OK" or "NE": Prague, Oklahoma or Nebraska
+  // is a request like any other)
+  prague: ['hlavni mesto praha', 'praha', 'prague', 'capital city of prague'] };
 // a name another place people ask for shares (Camden, New Jersey): answered only when the request names the city's own region
 // or country, never by the name alone
 // (Casey: a bare "Casey" is as likely Casey, Illinois)
@@ -126,6 +132,8 @@ const ALIASES = {
   darwin: ['city of darwin', 'darwin city', 'darwin cbd'],
   // its council's name
   casey: ['city of casey'],
+  // in Czech, German, and Italian, Spanish, Portuguese and Polish
+  prague: ['praha', 'prag', 'praga'],
 };
 
 export const LIVE = [

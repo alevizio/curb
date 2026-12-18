@@ -232,6 +232,16 @@ describe('liveCity', () => {
     }
     expect(id('Graz', 'Austria')).toBeNull();
   });
+  it('Prague is found as Praha, by the Czech Republic or Czechia, and never for Prague, Oklahoma or Nebraska', () => {
+    for (const [city, region] of [['Prague', ''], ['Praha', ''], ['Prague', 'Czech Republic'], ['Praha', 'Česko'], ['Prague, Czechia', ''],
+      ['Prag', 'Tschechien'], ['Praga', 'Chequia'], ['Prague', 'CZ'], ['Praha', 'Hlavní město Praha']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('prague') ? 'prague' : null);
+    }
+    for (const [city, region] of [['Prague', 'OK'], ['Prague', 'Oklahoma'], ['Prague, NE', '']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Brno', 'Czech Republic')).toBeNull();
+  });
   it('Copenhagen is found as København, by Denmark, and never for Copenhagen, New York', () => {
     for (const [city, region] of [['Copenhagen', ''], ['København', ''], ['Kobenhavn', ''], ['Copenhagen', 'Denmark'], ['Copenhagen, Denmark', ''],
       ['København', 'Danmark'], ['Copenhagen', 'DK'], ['Kopenhagen', 'Dänemark'], ['Copenhague', 'Dinamarca'], ['Copenhagen', 'Hovedstaden']]) {

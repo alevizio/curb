@@ -146,6 +146,12 @@ export const PUBLIC = [
   // City's own data (CC BY 4.0, "Datenquelle: Stadt Wien – data.wien.gv.at"): the short-stay zone on the kerbs its map shows parking
   // along, the shopping streets' own hours, loading zones and residents' spots, on the City's street graph
   'vienna',
+  // owner, 2026-12-18: build Prague now, public the day TSK posts the 2027 block cleaning dates, or sooner with the paid zones and a
+  // confirmed licence (this entry is the prepared launch): Prague, the Czech Republic's first and CURB's first city in Czech; TSK's
+  // block cleaning (LUK: public data about a public service, credited, TSK's email of 18 December 2026) and the paid zones (TSK's
+  // sections and tariffs from Golemio; Prague's open data catalogue: no copyrighted work, not a protected database) on OpenStreetMap
+  // streets (ODbL, segments.json marked); its page, readable pages and alerts in Czech
+  'prague',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

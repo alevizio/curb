@@ -68,14 +68,14 @@ describe('the weather in the bottom bar', () => {
     for (const id of PUBLIC) {
       const page = read(`${id}.html`), c = json(`data/${id}/city.json`);
       const asked = page.match(/api\.open-meteo\.com\/v1\/forecast\?([^']+)'/)[1];
-      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom', 'Sweden', 'Netherlands', 'Belgium', 'France', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Austria', 'Australia'].includes(c.region);   // Canada by province, Europe's countries and Australia
+      const celsius = ['Alberta', 'British Columbia', 'Manitoba', 'Ontario', 'Quebec', 'Saskatchewan', 'Nova Scotia', 'Spain', 'United Kingdom', 'Sweden', 'Netherlands', 'Belgium', 'France', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Austria', 'Australia', 'Czech Republic'].includes(c.region);   // Canada by province, Europe's countries and Australia
       expect(asked, id).toBe(`latitude=${c.center[0]}&longitude=${c.center[1]}&current=temperature_2m,weather_code${celsius ? '' : '&temperature_unit=fahrenheit'}`);
     }
     expect(home).toContain('latitude=37.7749&longitude=-122.4194&current=temperature_2m,weather_code&temperature_unit=fahrenheit');
   });
   it('is in Fahrenheit in the US alone: Celsius in Canada, Argentina, Europe and Australia (scripts/cities/public.mjs fahrenheit)', () => {
     for (const region of ['California', 'New York', 'District of Columbia', 'Texas', 'Minnesota']) expect(fahrenheit({ region }), region).toBe(true);
-    for (const region of ['Quebec', 'Ontario', 'Alberta', 'Argentina', 'Spain', 'France', 'United Kingdom', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Austria', 'Australia']) expect(fahrenheit({ region }), region).toBe(false);
+    for (const region of ['Quebec', 'Ontario', 'Alberta', 'Argentina', 'Spain', 'France', 'United Kingdom', 'Italy', 'Portugal', 'Denmark', 'Switzerland', 'Austria', 'Australia', 'Czech Republic']) expect(fahrenheit({ region }), region).toBe(false);
   });
 });
 
@@ -176,9 +176,9 @@ describe('/cities', () => {
     const [mx, my] = project(-73.5901, 45.5249);   // Montréal, top right, inside the frame
     expect(mx / W).toBeGreaterThan(0.7); expect(mx).toBeLessThan(W); expect(my).toBeGreaterThan(0);
   });
-  it('shows Europe once a city there is public (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö and Geneva, 2026-12-15; Vienna): its section, picture, pins and countries (owner, 2026-12-14)', () => {
+  it('shows Europe once a city there is public (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö and Geneva, 2026-12-15; Vienna, and Prague): its section, picture, pins and countries (owner, 2026-12-14)', () => {
     expect(PUBLIC.filter((id) => continentOf(json(`data/${id}/city.json`).center[1], json(`data/${id}/city.json`).center[0]) === 'europe'))
-      .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva', 'vienna']);
+      .toEqual(['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva', 'vienna', 'prague']);
     expect(hub).toContain('<section class="wrap sec" id="europe">');
     expect(hub).toMatch(/<img src="\/basemap\/europe\.svg\?v=[0-9a-f]{8}"/);
     expect(hub).toContain('<a href="#europe">Europe</a><a href="#oceania">Oceania</a></nav>');

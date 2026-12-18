@@ -60,6 +60,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Perth, Australia](https://curb.guide/perth): parking rules, $200 ticket, tow. Rules in plain words: https://curb.guide/perth/about. Rules as JSON: https://curb.guide/data/perth/city.json
 - [Philadelphia, Pennsylvania](https://curb.guide/philadelphia): street cleaning, $31 ticket. Rules in plain words: https://curb.guide/philadelphia/about. Rules as JSON: https://curb.guide/data/philadelphia/city.json
 - [Pittsburgh, Pennsylvania](https://curb.guide/pittsburgh): street cleaning, $30 ticket. Rules in plain words: https://curb.guide/pittsburgh/about. Rules as JSON: https://curb.guide/data/pittsburgh/city.json
+- [Prague, Czech Republic](https://curb.guide/prague): parking rules, CZK 1,500 ticket, tow on some streets. Rules in plain words: https://curb.guide/prague/about. Rules as JSON: https://curb.guide/data/prague/city.json
 - [Rennes, France](https://curb.guide/rennes): parking rules, tow on some streets. Rules in plain words: https://curb.guide/rennes/about. Rules as JSON: https://curb.guide/data/rennes/city.json
 - [Revere, Massachusetts](https://curb.guide/revere): street sweeping, $50 ticket, tow. Rules in plain words: https://curb.guide/revere/about. Rules as JSON: https://curb.guide/data/revere/city.json
 - [Riverside, California](https://curb.guide/riverside): street sweeping, $46 ticket. Rules in plain words: https://curb.guide/riverside/about. Rules as JSON: https://curb.guide/data/riverside/city.json

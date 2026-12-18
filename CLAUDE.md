@@ -669,7 +669,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   day" (city-page.mjs; paid-around-the-clock.test.mjs), not "Until 12AM" ("Tot 24:00"). Its 3 hour zones (2,132 sides) are time limit
   sides (the kind above: "Gratis i 3 timer / Til kl. 14", "P-skive · maks. 3 timer"). A city in Denmark takes an address with the
   number last ("Istedgade 20"). See docs/multi-city/copenhagen.md.
-  Czech the same way through lib/i18n-cs.js (city.json `languages: ['cs','en']` + `words_cs`; Prague, a preview since 2026-12-18):
+  Czech the same way through lib/i18n-cs.js (city.json `languages: ['cs','en']` + `words_cs`; Prague, public from its launch commit, prepared 2026-12-18):
   the words of Prague's signs, TSK and the City (blokové čištění, zákaz zastavení, zákaz stání, odtah, pokuta, zóny placeného stání,
   modrá / fialová / oranžová zóna, svátky), formal "vy" and never a gendered past tense ("Auto je přeparkované"), the 24 hour clock as
   TSK writes it ("8:00–15:00"), dates day first ("út 7. 4."), Czech plurals ("za 2 hodiny", "za 5 dní"), koruny after the amount

@@ -68,7 +68,7 @@ export const CONTINENTS = {
   },
   europe: {
     map: albersMap({ p1: 39.3, p2: 56.7, lat0: 48, lng0: 4.5, box: { west: -11, east: 20, south: 35, north: 61 } }),
-    main: ['ESP', 'GBR', 'FRA', 'SWE', 'DNK', 'ITA', 'PRT', 'CHE'],
+    main: ['ESP', 'GBR', 'FRA', 'SWE', 'DNK', 'ITA', 'PRT', 'CHE', 'CZE'],
     // Iceland to the Urals' foothills, the Canary Islands to the North Cape
     win: [-25, 27, 45, 72], skip: ['GRL'],
     alt: 'A map of western Europe with a pin on every city CURB maps there.',
