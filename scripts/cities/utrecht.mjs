@@ -1,0 +1,104 @@
+#!/usr/bin/env node
+// Utrecht for CURB: a LOCAL PREVIEW, not public (research in docs/multi-city/utrecht.md), in Dutch (lib/i18n-nl.js).
+//
+// The City publishes no parking bays with their rules: its open data (data.utrecht.nl, its GeoServer, CC0) has only special bays
+// (disabled, loading, car sharing, charging: no hours), parking meters and the BGT. So this build is a zone fill
+// (scripts/cities/dutch-zones.mjs):
+//   1. RDW's Open Data Parkeren (area manager 344, public domain, CC0): the paid areas (usage BETAALDP), their outlines, hours and prices,
+//      its day and evening cards left out (products, not hours).
+//   2. Rijkswaterstaat's Wegkenmerkendatabase parkeervlakken (CC0): where a street has parking along it, by side, from the BGT.
+//   3. The national road file (NWB Wegen, CC0) for the streets, and CBS's neighbourhoods (CC0) for the welcome card and street pages.
+// Each side with parking takes the hours and price of the area it lies in, and the card names its zone (A1, A2 or BC, the tariff groups
+// of the Verordening parkeerbelastingen). Holidays are ordinary days: "Er is geen uitzondering meer voor betaald parkeren op feestdagen."
+//
+// Run: node scripts/cities/utrecht.mjs [--refresh] [--as-of 2027-01-01]   (inputs cached in private/cache/utrecht/)
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { runCity, CC0, RDW_PAGE, WKD_PAGE, CBS_PAGE } from './dutch-zones.mjs';
+import { holidaysNL } from './dutch-curbs.mjs';
+
+const ROOT = fileURLToPath(new URL('../../', import.meta.url));
+export const PAGES = {
+  // Verordening parkeerbelastingen gemeente Utrecht 2027 (in force 1 January 2027): the zones and their prices, art. 11 the parking ticket
+  ordinance2027: 'https://zoek.officielebekendmakingen.nl/gmb-2026-537252.html',
+  // the change of the Aanwijzingsbesluit parkeerapparatuurplaatsen from 1 January 2027: zones A1 and A2 paid on Sunday 9 to 23
+  hours2027: 'https://zoek.officielebekendmakingen.nl/gmb-2026-558915.html',
+  city: 'https://www.utrecht.nl/wonen-en-leven/parkeren/bezoeker/betaald-parkeren',   // "Er is geen uitzondering meer voor betaald parkeren op feestdagen."
+  nwb: 'https://www.pdok.nl/introductie/-/article/nationaal-wegen-bestand-nwb-',
+};
+// The tariff groups (RDW fare codes) are the Verordening's zones: A1 the city centre, A2 around it, BC further out
+export const ZONES = { TAR01: 'Zone A1', TAR02: 'Zone A2', TAR03: 'Zone BC' };
+/** The paid card's zone for a side: the one its paid areas' fares name, when they name one. */
+export const zoneOf = (ps) => { const z = new Set(ps.flatMap((p) => p.fares.map((f) => ZONES[f] || ''))); return z.size === 1 ? [...z][0] : ''; };
+// The Dutch public holidays (scripts/cities/dutch-curbs.mjs), listed so the pages can say a holiday changes nothing here: every paid
+// rule runs on them (flag 1)
+export const HOLIDAYS = { ...holidaysNL(2026), ...holidaysNL(2027) };
+
+export function cityJson({ bounds, neighborhoods, fetched }) {
+  return {
+    id: 'utrecht', name: 'Utrecht', region: 'Netherlands', tz: 'Europe/Amsterdam',
+    center: [52.0907, 5.1186], zoom: 15, bounds,   // the city centre by the Neude: zone A1, 7 AM to 1 AM
+    languages: ['nl', 'en'],
+    ...(neighborhoods.length ? { neighborhoods } : {}),
+    holidays: HOLIDAYS, holidaysSource: PAGES.city, holidayRule: 'all',
+    // not paying: the parking ticket (naheffingsaanslag), the Verordening 2027 art. 11
+    fine: '€78.41', tow: 'no', fineSource: PAGES.ordinance2027,
+    fineNote: 'Not paying, or parking longer than you paid for: a parking ticket (naheffingsaanslag) of €78.41 plus the parking tax for the time you parked. Loading, permit holders\' and disabled bays aren\'t on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed',
+    agency: 'Gemeente Utrecht, Parkeren', scheduleUrl: PAGES.ordinance2027,
+    kinds: true,
+    currency: 'EUR',   // the JSON-LD's price currency (scripts/cities/city-page.mjs)
+    covers: ['Paid parking zones'],
+    cardNote: 'The City\'s paid parking zones A1, A2 and BC: hours and prices on streets with parking along them',
+    sources: [
+      { name: 'Open Data Parkeren: the paid areas, their hours and prices (RDW)', url: RDW_PAGE, license: 'Public domain (CC0 1.0)', licenseUrl: CC0, fetched: fetched.rdw },
+      { name: 'Wegkenmerkendatabase: parkeervlakken, where streets have parking (Rijkswaterstaat)', url: WKD_PAGE, license: 'CC0 1.0', licenseUrl: CC0, fetched: fetched.wkd },
+      { name: 'Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)', url: PAGES.nwb, license: 'CC0 1.0', licenseUrl: CC0, fetched: fetched.nwb },
+      { name: 'Wijken en Buurten 2025: neighbourhoods (CBS, via PDOK)', url: CBS_PAGE, license: 'CC0 1.0', licenseUrl: CC0, fetched: fetched.cbs },
+      { name: 'Verordening parkeerbelastingen gemeente Utrecht 2027 (the zones, their prices, the parking ticket)', url: PAGES.ordinance2027, license: 'Official publication', fetched: '2026-12-18' },
+      { name: 'Aanwijzingsbesluit parkeerapparatuurplaatsen, change of 1 January 2027 (Sunday hours in zones A1 and A2)', url: PAGES.hours2027, license: 'Official publication', fetched: '2026-12-18' },
+    ],
+    credit: 'Parking data: RDW and Rijkswaterstaat (CC0). Streets: NWB, Rijkswaterstaat (CC0).',
+    creditUrl: RDW_PAGE,
+    paidNote: 'Pay with a parking app or at the parking meter, with your licence plate',
+    paidAfterpass: 'Not paying: a parking ticket (naheffingsaanslag) of €78.41 plus the parking tax for the time parked.',
+    words: {
+      title: 'Utrecht Parking Map: Paid Zones, Hours and Prices | CURB',
+      what: 'parking rules', tagline: 'the paid parking hours and prices of its streets',
+      owner: 'City',
+      source: 'the national parking register (RDW) and Rijkswaterstaat\'s road data',
+      rule: 'Utrecht\'s paid parking zones charge in their hours: the city centre (zone A1) Monday to Saturday 7 AM to 1 AM and Sunday 9 AM to 11 PM, around it (zone A2) every day 9 AM to 11 PM, and further out (zone BC) each area at its own hours, some only on weekday mornings. In 2027 an hour costs €8.30 in A1, €7.19 in A2 and €5.53 in BC.',
+      afterpass: 'Loading, permit holders\' and disabled bays aren\'t on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed.',
+      dataNotes: 'CURB\'s Utrecht covers the City\'s paid parking zones. Each area\'s hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat\'s road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders\', disabled and car sharing bays aren\'t in these data, so they aren\'t drawn. A street the map leaves blank is not in the data, not free.',
+      alerts: 'Alerts and calendar reminders run on Utrecht time. Paid sides have none: tap your side for its hours and price.',
+      holidays: 'Utrecht has no holiday exception: on public holidays you pay as on any other day of the week. CURB\'s colors already know.',
+    },
+    // the share card (scripts/cities/og-city.mjs) in Dutch: zone A2's hours from 2027, every day 9 to 23
+    og: { h1: 'Weet waar je<br>kunt parkeren<br>in Utrecht', h1Size: 62, sub: 'Betaald parkeren per straatkant: de tijden en het tarief van elke zone.',
+      from: 'met data van RDW en Rijkswaterstaat', no: 'BETAALD<br>PARKEREN', days: 'MA T/M ZO', time: '9 <span class="to">–</span> 23 <small>UUR</small>', tow: '',
+      plate: 'Betaald <em>tot 23:00</em>' },
+    words_nl: {
+      rule: 'De betaalzones van Utrecht rekenen in hun tijden: de binnenstad (zone A1) maandag tot en met zaterdag van 7.00 tot 1.00 uur en zondag van 9.00 tot 23.00 uur, de wijken eromheen (zone A2) elke dag van 9.00 tot 23.00 uur, en verder weg (zone BC) elk gebied op eigen tijden, soms alleen op doordeweekse ochtenden. In 2027 kost een uur € 8,30 in A1, € 7,19 in A2 en € 5,53 in BC.',
+      afterpass: 'Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept.',
+      credit: 'Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0).',
+      dataNotes: 'CURB toont in Utrecht de betaalzones van de gemeente. De tijden en tarieven van elk gebied komen uit het Nationaal Parkeerregister (RDW), waarmee de parkeerapps rekenen; waar een straat parkeerplaatsen heeft, komt uit de wegdata van Rijkswaterstaat (de parkeervlakken van de landelijke topografie). Elke kant met parkeerplaatsen toont de tijden en het tarief van het gebied waarin hij ligt. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in deze data en staan dus niet op de kaart. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.',
+      alerts: 'Meldingen en agenda-herinneringen volgen de Utrechtse tijd. Betaalde kanten krijgen er geen: tik op je kant voor de tijden en het tarief.',
+      paidNote: 'Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken',
+      paidAfterpass: 'Niet betaald: een naheffingsaanslag (parkeerbon) van € 78,41 plus de parkeerbelasting voor de tijd dat je er stond.',
+      holidays: 'Utrecht kent geen uitzondering voor feestdagen: op feestdagen betaal je zoals op elke andere dag van de week. De kleuren van CURB houden er al rekening mee.',
+      fineNote: 'Niet betalen, of langer parkeren dan je betaald hebt: een naheffingsaanslag (parkeerbon) van € 78,41 plus de parkeerbelasting voor de tijd dat je er stond. Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept',
+      agency: 'Gemeente Utrecht, Parkeren',
+      hood: 'buurt',   // its neighbourhoods are CBS's buurten
+      // the sources' names, in the order of `sources`
+      sources: ['Open Data Parkeren: de betaalgebieden, hun tijden en tarieven (RDW)', 'Wegkenmerkendatabase: parkeervlakken, waar straten parkeerplaatsen hebben (Rijkswaterstaat)',
+        'Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)', 'Wijken en Buurten 2025: de buurten (CBS, via PDOK)',
+        'Verordening parkeerbelastingen gemeente Utrecht 2027 (de zones, hun tarieven, de naheffingsaanslag)', 'Aanwijzingsbesluit parkeerapparatuurplaatsen, wijziging per 1 januari 2027 (zondagtijden in zone A1 en A2)'],
+    },
+  };
+}
+
+export const CONFIG = {
+  id: 'utrecht', gme: 'Utrecht', am: '344', lat: 52.09, lon: 5.12, runOnHolidays: true, zoneOf, cityJson,
+  report: ({ rdw }) => ({ holidays: { kept: HOLIDAYS, source: PAGES.city, rule: 'No holiday exception: "Er is geen uitzondering meer voor betaald parkeren op feestdagen. Op feestdagen geldt het parkeertarief van de zone waar u parkeert." Every paid rule runs on holidays (flag 1); the Dutch public holidays are listed so the pages can say so.',
+    rdwSpecialDays2026and2027: rdw.days.filter((d) => /^202[67]/.test(d.datespecialday)).length } }),
+};
+
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) runCity(CONFIG, ROOT).catch((e) => { console.error(e); process.exit(1); });

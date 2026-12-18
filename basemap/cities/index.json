@@ -345,6 +345,11 @@
     "maxzoom": 13,
     "bytes": 2938414
   },
+  "utrecht": {
+    "build": "20261217",
+    "maxzoom": 13,
+    "bytes": 8962127
+  },
   "valencia": {
     "build": "20261214",
     "maxzoom": 13,

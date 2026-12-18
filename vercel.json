@@ -1335,6 +1335,10 @@
       "destination": "/sao-paulo/n/:slug.html"
     },
     {
+      "source": "/utrecht",
+      "destination": "/utrecht.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

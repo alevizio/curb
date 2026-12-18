@@ -1,0 +1,443 @@
+{
+ "id": "utrecht",
+ "name": "Utrecht",
+ "region": "Netherlands",
+ "tz": "Europe/Amsterdam",
+ "center": [
+  52.0907,
+  5.1186
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   52.0584,
+   5.0553
+  ],
+  [
+   52.1161,
+   5.1574
+  ]
+ ],
+ "languages": [
+  "nl",
+  "en"
+ ],
+ "neighborhoods": [
+  {
+   "name": "2e Daalsebuurt en omgeving",
+   "bbox": "5.0937,52.0942,5.1055,52.1037"
+  },
+  {
+   "name": "Abstede, Tolsteegsingel e.o.",
+   "bbox": "5.1252,52.0808,5.1406,52.0855"
+  },
+  {
+   "name": "Bedrijvengebied Kanaleneiland",
+   "bbox": "5.0954,52.0499,5.1131,52.0671"
+  },
+  {
+   "name": "Bedrijvengebied Papendorp",
+   "bbox": "5.0730,52.0610,5.0972,52.0825"
+  },
+  {
+   "name": "Bleekstraat en omgeving",
+   "bbox": "5.1195,52.0787,5.1240,52.0813"
+  },
+  {
+   "name": "Bokkenbuurt",
+   "bbox": "5.1285,52.0689,5.1362,52.0757"
+  },
+  {
+   "name": "Breedstraat en Plompetorengracht en omgeving",
+   "bbox": "5.1159,52.0934,5.1269,52.0979"
+  },
+  {
+   "name": "Buiten Wittevrouwen",
+   "bbox": "5.1262,52.0854,5.1390,52.0956"
+  },
+  {
+   "name": "Dichterswijk",
+   "bbox": "5.1050,52.0770,5.1192,52.0850"
+  },
+  {
+   "name": "Domplein, Neude, Janskerkhof",
+   "bbox": "5.1168,52.0884,5.1264,52.0952"
+  },
+  {
+   "name": "Egelantierstraat, Mariëndaalstraat e.o.",
+   "bbox": "5.0894,52.1007,5.0993,52.1066"
+  },
+  {
+   "name": "Elinkwijk en omgeving",
+   "bbox": "5.0781,52.1065,5.0920,52.1130"
+  },
+  {
+   "name": "Galgenwaard en omgeving",
+   "bbox": "5.1412,52.0768,5.1558,52.0850"
+  },
+  {
+   "name": "Geuzenwijk",
+   "bbox": "5.0920,52.1066,5.1019,52.1148"
+  },
+  {
+   "name": "Grauwaart",
+   "bbox": "5.0563,52.0920,5.0657,52.0997"
+  },
+  {
+   "name": "Halve Maan-Noord",
+   "bbox": "5.0772,52.0873,5.0843,52.0981"
+  },
+  {
+   "name": "Halve Maan-Zuid",
+   "bbox": "5.0789,52.0816,5.0876,52.0886"
+  },
+  {
+   "name": "Hooch Boulandt",
+   "bbox": "5.1136,52.0802,5.1213,52.0873"
+  },
+  {
+   "name": "Hoog-Catharijne NS en Jaarbeurs",
+   "bbox": "5.0983,52.0796,5.1199,52.0952"
+  },
+  {
+   "name": "Huizingalaan, K. Doormanlaan en omgeving",
+   "bbox": "5.1332,52.0957,5.1439,52.1029"
+  },
+  {
+   "name": "Julianapark en omgeving",
+   "bbox": "5.0839,52.1033,5.0943,52.1101"
+  },
+  {
+   "name": "Kanaleneiland-Noord",
+   "bbox": "5.0813,52.0710,5.0971,52.0810"
+  },
+  {
+   "name": "Kanaleneiland-Zuid",
+   "bbox": "5.0880,52.0630,5.1079,52.0742"
+  },
+  {
+   "name": "L. Napoleonplantsoen en omgeving",
+   "bbox": "5.1323,52.0727,5.1412,52.0786"
+  },
+  {
+   "name": "Laan van Nieuw-Guinea, Spinozaweg e.o.",
+   "bbox": "5.0800,52.0877,5.0936,52.0955"
+  },
+  {
+   "name": "Lange Elisabethstraat, Mariaplaats en omgeving",
+   "bbox": "5.1144,52.0877,5.1215,52.0934"
+  },
+  {
+   "name": "Lange Nieuwstraat en omgeving",
+   "bbox": "5.1215,52.0814,5.1282,52.0889"
+  },
+  {
+   "name": "Lauwerecht",
+   "bbox": "5.1098,52.0965,5.1175,52.1071"
+  },
+  {
+   "name": "Leeuwesteyn",
+   "bbox": "5.0703,52.0822,5.0803,52.0980"
+  },
+  {
+   "name": "Leidsche Rijn-Centrum",
+   "bbox": "5.0608,52.0929,5.0772,52.1024"
+  },
+  {
+   "name": "Leidseweg en omgeving",
+   "bbox": "5.0945,52.0852,5.1054,52.0908"
+  },
+  {
+   "name": "Lombok-Oost",
+   "bbox": "5.0995,52.0894,5.1074,52.0936"
+  },
+  {
+   "name": "Lombok-West",
+   "bbox": "5.0927,52.0872,5.1012,52.0940"
+  },
+  {
+   "name": "Lunetten-Noord",
+   "bbox": "5.1264,52.0635,5.1439,52.0727"
+  },
+  {
+   "name": "Lunetten-Zuid",
+   "bbox": "5.1212,52.0525,5.1528,52.0658"
+  },
+  {
+   "name": "Nieuw Engeland, Th. a. Kempisplantsoen en omgeving",
+   "bbox": "5.0772,52.0927,5.1063,52.0981"
+  },
+  {
+   "name": "Nieuw Hoograven-Noord",
+   "bbox": "5.1198,52.0651,5.1298,52.0705"
+  },
+  {
+   "name": "Nieuwegracht-Oost",
+   "bbox": "5.1239,52.0844,5.1298,52.0914"
+  },
+  {
+   "name": "Nijenoord, Hoogstraat en omgeving",
+   "bbox": "5.1019,52.1007,5.1144,52.1087"
+  },
+  {
+   "name": "Nobelstraat en omgeving",
+   "bbox": "5.1231,52.0912,5.1282,52.0952"
+  },
+  {
+   "name": "Ondiep",
+   "bbox": "5.0943,52.1023,5.1073,52.1111"
+  },
+  {
+   "name": "Oog in Al",
+   "bbox": "5.0827,52.0826,5.0945,52.0924"
+  },
+  {
+   "name": "Oud Hoograven-Noord",
+   "bbox": "5.1156,52.0662,5.1259,52.0731"
+  },
+  {
+   "name": "Oudwijk",
+   "bbox": "5.1304,52.0841,5.1408,52.0944"
+  },
+  {
+   "name": "Pijlsweerd-Noord",
+   "bbox": "5.1041,52.0975,5.1117,52.1047"
+  },
+  {
+   "name": "Pijlsweerd-Zuid",
+   "bbox": "5.1040,52.0936,5.1152,52.1008"
+  },
+  {
+   "name": "Prins Bernhardplein en omgeving",
+   "bbox": "5.0741,52.1098,5.0871,52.1178"
+  },
+  {
+   "name": "Rijnsweerd",
+   "bbox": "5.1439,52.0803,5.1623,52.0984"
+  },
+  {
+   "name": "Rivierenwijk",
+   "bbox": "5.1095,52.0626,5.1224,52.0798"
+  },
+  {
+   "name": "Rubenslaan en omgeving",
+   "bbox": "5.1309,52.0771,5.1430,52.0833"
+  },
+  {
+   "name": "Schaakbuurt en omgeving",
+   "bbox": "5.0825,52.1101,5.0965,52.1188"
+  },
+  {
+   "name": "Schepenbuurt, Cartesiusweg e.o.",
+   "bbox": "5.0764,52.0952,5.1037,52.1103"
+  },
+  {
+   "name": "Schildersbuurt",
+   "bbox": "5.1388,52.0795,5.1488,52.0885"
+  },
+  {
+   "name": "Springweg en omgeving Geertebuurt",
+   "bbox": "5.1166,52.0808,5.1242,52.0886"
+  },
+  {
+   "name": "Staatsliedenbuurt",
+   "bbox": "5.1147,52.1007,5.1195,52.1062"
+  },
+  {
+   "name": "Sterrenwijk",
+   "bbox": "5.1262,52.0785,5.1323,52.0828"
+  },
+  {
+   "name": "Tolsteeg en Rotsoord",
+   "bbox": "5.1192,52.0699,5.1299,52.0787"
+  },
+  {
+   "name": "Transwijk-Noord",
+   "bbox": "5.0908,52.0742,5.1095,52.0852"
+  },
+  {
+   "name": "Transwijk-Zuid",
+   "bbox": "5.0971,52.0666,5.1120,52.0770"
+  },
+  {
+   "name": "Tuindorp en Van Lieflandlaan-West",
+   "bbox": "5.1144,52.1033,5.1368,52.1125"
+  },
+  {
+   "name": "Tuindorp-Oost",
+   "bbox": "5.1318,52.1025,5.1420,52.1136"
+  },
+  {
+   "name": "Tuinwijk-Oost",
+   "bbox": "5.1183,52.0975,5.1306,52.1046"
+  },
+  {
+   "name": "Tuinwijk-West",
+   "bbox": "5.1170,52.1005,5.1256,52.1059"
+  },
+  {
+   "name": "Vogelenbuurt",
+   "bbox": "5.1146,52.0964,5.1247,52.1010"
+  },
+  {
+   "name": "Voordorp en Voorveldsepolder",
+   "bbox": "5.1404,52.0962,5.1619,52.1152"
+  },
+  {
+   "name": "Watervogelbuurt",
+   "bbox": "5.1224,52.0738,5.1340,52.0814"
+  },
+  {
+   "name": "Welgelegen, Den Hommel",
+   "bbox": "5.0803,52.0789,5.0983,52.0872"
+  },
+  {
+   "name": "Wijk C",
+   "bbox": "5.1095,52.0926,5.1168,52.0971"
+  },
+  {
+   "name": "Wilhelminapark en omgeving",
+   "bbox": "5.1372,52.0842,5.1480,52.0962"
+  },
+  {
+   "name": "Wittevrouwen",
+   "bbox": "5.1261,52.0950,5.1381,52.1005"
+  },
+  {
+   "name": "Zamenhofdreef en omgeving",
+   "bbox": "5.1019,52.1064,5.1181,52.1191"
+  },
+  {
+   "name": "Zeeheldenbuurt, Hengeveldstraat en omgeving",
+   "bbox": "5.1290,52.0956,5.1420,52.1035"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-04-03": "Good Friday",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-27": "King's Day",
+  "2026-05-05": "Liberation Day",
+  "2026-05-14": "Ascension Day",
+  "2026-05-24": "Whit Sunday",
+  "2026-05-25": "Whit Monday",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2027-01-01": "New Year's Day",
+  "2027-03-26": "Good Friday",
+  "2027-03-28": "Easter Sunday",
+  "2027-03-29": "Easter Monday",
+  "2027-04-27": "King's Day",
+  "2027-05-05": "Liberation Day",
+  "2027-05-06": "Ascension Day",
+  "2027-05-16": "Whit Sunday",
+  "2027-05-17": "Whit Monday",
+  "2027-12-25": "Christmas Day",
+  "2027-12-26": "Boxing Day"
+ },
+ "holidaysSource": "https://www.utrecht.nl/wonen-en-leven/parkeren/bezoeker/betaald-parkeren",
+ "holidayRule": "all",
+ "fine": "€78.41",
+ "tow": "no",
+ "fineSource": "https://zoek.officielebekendmakingen.nl/gmb-2026-537252.html",
+ "fineNote": "Not paying, or parking longer than you paid for: a parking ticket (naheffingsaanslag) of €78.41 plus the parking tax for the time you parked. Loading, permit holders' and disabled bays aren't on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed",
+ "agency": "Gemeente Utrecht, Parkeren",
+ "scheduleUrl": "https://zoek.officielebekendmakingen.nl/gmb-2026-537252.html",
+ "kinds": true,
+ "currency": "EUR",
+ "covers": [
+  "Paid parking zones"
+ ],
+ "cardNote": "The City's paid parking zones A1, A2 and BC: hours and prices on streets with parking along them",
+ "sources": [
+  {
+   "name": "Open Data Parkeren: the paid areas, their hours and prices (RDW)",
+   "url": "https://opendata.rdw.nl/browse?category=Parkeren",
+   "license": "Public domain (CC0 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Wegkenmerkendatabase: parkeervlakken, where streets have parking (Rijkswaterstaat)",
+   "url": "https://data.overheid.nl/dataset/73736-wegkenmerkendatabase-voor-parkeervlakken",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)",
+   "url": "https://www.pdok.nl/introductie/-/article/nationaal-wegen-bestand-nwb-",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Wijken en Buurten 2025: neighbourhoods (CBS, via PDOK)",
+   "url": "https://www.pdok.nl/introductie/-/article/cbs-wijken-en-buurten",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Verordening parkeerbelastingen gemeente Utrecht 2027 (the zones, their prices, the parking ticket)",
+   "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-537252.html",
+   "license": "Official publication",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Aanwijzingsbesluit parkeerapparatuurplaatsen, change of 1 January 2027 (Sunday hours in zones A1 and A2)",
+   "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-558915.html",
+   "license": "Official publication",
+   "fetched": "2026-12-18"
+  }
+ ],
+ "credit": "Parking data: RDW and Rijkswaterstaat (CC0). Streets: NWB, Rijkswaterstaat (CC0).",
+ "creditUrl": "https://opendata.rdw.nl/browse?category=Parkeren",
+ "paidNote": "Pay with a parking app or at the parking meter, with your licence plate",
+ "paidAfterpass": "Not paying: a parking ticket (naheffingsaanslag) of €78.41 plus the parking tax for the time parked.",
+ "words": {
+  "title": "Utrecht Parking Map: Paid Zones, Hours and Prices | CURB",
+  "what": "parking rules",
+  "tagline": "the paid parking hours and prices of its streets",
+  "owner": "City",
+  "source": "the national parking register (RDW) and Rijkswaterstaat's road data",
+  "rule": "Utrecht's paid parking zones charge in their hours: the city centre (zone A1) Monday to Saturday 7 AM to 1 AM and Sunday 9 AM to 11 PM, around it (zone A2) every day 9 AM to 11 PM, and further out (zone BC) each area at its own hours, some only on weekday mornings. In 2027 an hour costs €8.30 in A1, €7.19 in A2 and €5.53 in BC.",
+  "afterpass": "Loading, permit holders' and disabled bays aren't on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed.",
+  "dataNotes": "CURB's Utrecht covers the City's paid parking zones. Each area's hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat's road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders', disabled and car sharing bays aren't in these data, so they aren't drawn. A street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Utrecht time. Paid sides have none: tap your side for its hours and price.",
+  "holidays": "Utrecht has no holiday exception: on public holidays you pay as on any other day of the week. CURB's colors already know."
+ },
+ "og": {
+  "h1": "Weet waar je<br>kunt parkeren<br>in Utrecht",
+  "h1Size": 62,
+  "sub": "Betaald parkeren per straatkant: de tijden en het tarief van elke zone.",
+  "from": "met data van RDW en Rijkswaterstaat",
+  "no": "BETAALD<br>PARKEREN",
+  "days": "MA T/M ZO",
+  "time": "9 <span class=\"to\">–</span> 23 <small>UUR</small>",
+  "tow": "",
+  "plate": "Betaald <em>tot 23:00</em>"
+ },
+ "words_nl": {
+  "rule": "De betaalzones van Utrecht rekenen in hun tijden: de binnenstad (zone A1) maandag tot en met zaterdag van 7.00 tot 1.00 uur en zondag van 9.00 tot 23.00 uur, de wijken eromheen (zone A2) elke dag van 9.00 tot 23.00 uur, en verder weg (zone BC) elk gebied op eigen tijden, soms alleen op doordeweekse ochtenden. In 2027 kost een uur € 8,30 in A1, € 7,19 in A2 en € 5,53 in BC.",
+  "afterpass": "Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept.",
+  "credit": "Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0).",
+  "dataNotes": "CURB toont in Utrecht de betaalzones van de gemeente. De tijden en tarieven van elk gebied komen uit het Nationaal Parkeerregister (RDW), waarmee de parkeerapps rekenen; waar een straat parkeerplaatsen heeft, komt uit de wegdata van Rijkswaterstaat (de parkeervlakken van de landelijke topografie). Elke kant met parkeerplaatsen toont de tijden en het tarief van het gebied waarin hij ligt. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in deze data en staan dus niet op de kaart. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.",
+  "alerts": "Meldingen en agenda-herinneringen volgen de Utrechtse tijd. Betaalde kanten krijgen er geen: tik op je kant voor de tijden en het tarief.",
+  "paidNote": "Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken",
+  "paidAfterpass": "Niet betaald: een naheffingsaanslag (parkeerbon) van € 78,41 plus de parkeerbelasting voor de tijd dat je er stond.",
+  "holidays": "Utrecht kent geen uitzondering voor feestdagen: op feestdagen betaal je zoals op elke andere dag van de week. De kleuren van CURB houden er al rekening mee.",
+  "fineNote": "Niet betalen, of langer parkeren dan je betaald hebt: een naheffingsaanslag (parkeerbon) van € 78,41 plus de parkeerbelasting voor de tijd dat je er stond. Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept",
+  "agency": "Gemeente Utrecht, Parkeren",
+  "hood": "buurt",
+  "sources": [
+   "Open Data Parkeren: de betaalgebieden, hun tijden en tarieven (RDW)",
+   "Wegkenmerkendatabase: parkeervlakken, waar straten parkeerplaatsen hebben (Rijkswaterstaat)",
+   "Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)",
+   "Wijken en Buurten 2025: de buurten (CBS, via PDOK)",
+   "Verordening parkeerbelastingen gemeente Utrecht 2027 (de zones, hun tarieven, de naheffingsaanslag)",
+   "Aanwijzingsbesluit parkeerapparatuurplaatsen, wijziging per 1 januari 2027 (zondagtijden in zone A1 en A2)"
+  ]
+ }
+}
