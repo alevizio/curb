@@ -57,6 +57,10 @@ const OWN = { nl: ['in', 'Open', 'details', 'week'], da: ['side', 'for'], it: ['
 // clock and dates as UK signs write them
 const NOT_BRITISH = /\b(Sweeping|sweeping|Sweeps|sweeps|Sweep|sweep|truck)\b|\d ?(AM|PM)\b|\b\d{1,2}\/\d{1,2}\b/g;
 const english = (lang, text) => [...new Set(text.match(lang === 'en-GB' ? NOT_BRITISH : ENGLISH) || [])].filter((w) => !(OWN[lang] || []).includes(w));
+// Brazil's Portuguese ('pt-BR': São Paulo) is Portuguese too: its window must be in Brazil's words, never Portugal's (a "troço", a "coima",
+// "rebocado", "Mude o carro", "Avisamo-lo", "esta noite" in a push: lib/i18n-pt.js BR, lib/notify-core.js COPY_PT['pt-BR'])
+const PORTUGAL = /(?<!\p{L})(troços?|coimas?|lugar(es)?|rebocad[ao]s?|ecrã|Mude o carro|mude o carro|Mude-o|mude-o|Avisamo-lo|avisa-o|avisam-no|dístico|Câmara|varredora)(?!\p{L})/gu;
+const portugal = (text) => [...new Set(text.match(PORTUGAL) || [])];
 
 // Every map page in another language, in each of its languages; and the two dialects no city's page shows yet (Buenos Aires's
 // Spanish, Brazil's Portuguese), on a page of their layer
@@ -64,9 +68,10 @@ const PAGE_LANG = { fr: 'fr', 'fr-FR': 'fr', 'fr-BE': 'fr', 'fr-CH': 'fr', nl: '
   // German: Austria's (Vienna); Switzerland's and Germany's have no city on the map yet
   de: 'de', 'de-CH': 'de', 'de-AT': 'de' };
 const PAGES = readdirSync(new URL('./data/', import.meta.url)).filter((id) => existsSync(new URL(`./${id}.html`, import.meta.url)) && existsSync(new URL(`./data/${id}/city.json`, import.meta.url)))
-  .flatMap((id) => [...new Set((JSON.parse(read(`./data/${id}/city.json`)).languages || []).map((l) => PAGE_LANG[l]).filter(Boolean))].map((lang) => ({ id, lang, name: `${id} (${lang})` })))
+  .flatMap((id) => { const langs = JSON.parse(read(`./data/${id}/city.json`)).languages || [];
+    return [...new Set(langs.map((l) => PAGE_LANG[l]).filter(Boolean))].map((lang) => ({ id, lang, name: `${id} (${lang})`, ...(lang === 'pt' && langs.includes('pt-BR') ? { br: true } : {}) })); })
   .concat([{ id: 'barcelona', lang: 'es', name: 'Buenos Aires\'s Spanish, on barcelona', patch: [",'es-ES');", ",'es');"] },
-    { id: 'lisbon', lang: 'pt', name: 'Brazil\'s Portuguese, on lisbon', patch: ['"dialect":"pt-PT"', '"dialect":"pt-BR"'] }]);
+    { id: 'lisbon', lang: 'pt', name: 'Brazil\'s Portuguese, on lisbon', patch: ['"dialect":"pt-PT"', '"dialect":"pt-BR"'], br: true }]);
 
 /* The sides each page draws inside a window: a day sweep and a night sweep (every page but a British one, whose city has parking
    rules and no sweeping), and where the city's data has them, no parking hours and permit holders' hours, on a block of its own
@@ -107,12 +112,16 @@ describe('a side inside its window, on every page in another language: no Englis
         expect(w && w.inWindow, `${name}: a window to show`).toBe(true);
         if (ban && w.pill) expect(w.pill, `${name}: the car pill says the rule`).not.toMatch(/Sweeping now/);
         expect(w.lang.startsWith(pg.lang), `${name}: the page in ${pg.lang}`).toBe(true);
-        for (const [place, text] of Object.entries(w.places)) { const en = english(pg.lang, text); if (en.length) found.push(`${name} · ${place}: [${en}] ${text}`); }
+        for (const [place, text] of Object.entries(w.places)) { const en = english(pg.lang, text); if (en.length) found.push(`${name} · ${place}: [${en}] ${text}`);
+          // (the Lisbon page patched into Brazil's dialect keeps Lisbon's own sentences, the line under the card, in Portugal's words)
+          const pt = pg.br && !(pg.patch && place === 'afterpass') ? portugal(text) : []; if (pt.length) found.push(`${name} · ${place}: Portugal's [${pt}] ${text}`); }
         // the watch it saves carries the page's language, and its pushes say it
         if (pg.lang !== 'en-GB') expect(w.spot && w.spot.lang, `${name}: the watch's language`).toBe(pg.lang);
         for (const key of !w.spot ? [] : w.night ? ['tonight'] : ['eve', 'morn', 'lead']) {
           const p = renderOne(w.spot, key), en = english(pg.lang, `${p.title} ${p.body}`);
           if (en.length) found.push(`${name} · the ${key} push: [${en}] ${p.title} | ${p.body}`);
+          // (the Lisbon page patched into Brazil's dialect saves a Lisbon watch, worded in Portugal's: only São Paulo's pushes are Brazil's)
+          const pt = pg.br && !pg.patch ? portugal(`${p.title} ${p.body}`) : []; if (pt.length) found.push(`${name} · the ${key} push: Portugal's [${pt}] ${p.title} | ${p.body}`);
         }
       }
       expect(found).toEqual([]);

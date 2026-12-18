@@ -7,7 +7,8 @@
 // A city whose paid sides carry a rate (segments.json `paid`: Barcelona) shows the paid card's rate, hours and zone; a city that
 // offers Spanish reads Spanish, Spain's (tú, "aparcar", "acera") where city.json lists 'es-ES'; a city in Spain finds an address
 // written its way ("Carrer de Mallorca, 401"); a city in France ('fr-FR') reads France's French ("voiture", "9 h–19 h"); a city in
-// Portugal ('pt-PT') reads Portugal's Portuguese ("estacionamento", "9h–19h", "0,85 €/hora"); a city in Danish (Copenhagen) reads
+// Portugal ('pt-PT') reads Portugal's Portuguese ("estacionamento", "9h–19h", "0,85 €/hora"), a city in Brazil ('pt-BR': São Paulo)
+// Brazil's ("R$ 6,95 por hora", "multa", "Zona Azul"); a city in Danish (Copenhagen) reads
 // Danish ("6–45 kr. i timen", "Parkér til", "ons. kl. 7").
 // Usage: node scripts/check-city.mjs <id> [site]   (default site http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
@@ -1218,7 +1219,11 @@ try {
     check(!/\d(:\d{2})? ?(AM|PM)\b|\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(all + ' ' + pt.bar) && /\b\d{1,2}h\b/.test(all)
       && /\b(dom|seg|ter|qua|qui|sex|sáb)\. \d{1,2} (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\./.test(pt.bar),
       `in Portuguese: dates day first and the 24 hour clock (${pt.bar})`);
-    if (sheets.paid) check(/^(De )?\d+,\d{2}( a \d+,\d{2})?\s€\/hora|bilhete diário/.test(sheets.paid.card) && /Estacionamento pago|Gratuito até/i.test(sheets.paid.verdict) && /Tarifa (verde|amarela|vermelha|castanha)/.test(sheets.paid.card),
+    // (Brazil's, São Paulo's: reais as Brazil writes them, "R$ 6,95 por hora", the Zona Azul, and none of Portugal's words)
+    if (sheets.paid && ptDialect === 'pt-BR') check(/^(R\$\s\d+,\d{2} por hora · )?máximo \d+ horas/.test(sheets.paid.card) && /Zona Azul/.test(sheets.paid.card) && /Estacionamento pago|Gratuito até/i.test(sheets.paid.verdict)
+      && /multa de R\$\s\d+,\d{2}/.test(sheets.paid.text) && !/\b(coima|troço|lugar|rebocad|ecrã|Mude o carro)/i.test(all),
+      `in Brazil's Portuguese: the paid card's price, hours and zone, and the fine, as Brazil writes them (${sheets.paid.card})`);
+    else if (sheets.paid) check(/^(De )?\d+,\d{2}( a \d+,\d{2})?\s€\/hora|bilhete diário/.test(sheets.paid.card) && /Estacionamento pago|Gratuito até/i.test(sheets.paid.verdict) && /Tarifa (verde|amarela|vermelha|castanha)/.test(sheets.paid.card),
       `in Portuguese: the paid card's price, hours and tariff as Portugal writes them (${sheets.paid.card})`);
     if (sheets.residents) check(/^só residentes sempre$/i.test(sheets.residents.verdict) && /coima de \d+\s€ a \d+\s€/i.test(sheets.residents.text),
       `in Portuguese: a residents' side reads as theirs at every hour, with its fine (${sheets.residents.verdict})`);

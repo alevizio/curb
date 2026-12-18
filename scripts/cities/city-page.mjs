@@ -335,12 +335,14 @@ function cityPage(id) {
   const portuguese = !french && !spanish && !swedish && !dutch && !!ptDialect && c.words_pt;
   const P = c.words_pt || {};
   const ptOpts = portuguese ? JSON.stringify({ dialect: ptDialect, ...(P.hood ? { hood: P.hood } : {}) }) : '';
-  const ptWords = portuguese ? [[words.rule, P.rule], [' Tap where you parked for the rules.', ' Toque onde estacionou para ver as regras.'],
+  const ptWords = portuguese ? [[words.rule, P.rule], [' Tap where you parked for the rules.', ptDialect === 'pt-BR' ? ' Toque onde você estacionou para ver as regras.' : ' Toque onde estacionou para ver as regras.'],
     [`You're on ${c.name}'s map.`, `Está no mapa de ${P.name || c.name}.`], [`You're on ${c.name}'s map,`, `Está no mapa de ${P.name || c.name},`],
     ...(pub ? [[' Built on the City\'s open data.', ' Feito com os dados abertos da Câmara.']] : []),
     [words.afterpass, P.afterpass], [words.dataNotes, P.dataNotes], [words.alerts, P.alerts], [words.tagline, P.tagline],
     [c.paidNote, P.paidNote], [c.paidAfterpass, P.paidAfterpass], [c.mixedAfterpass, P.mixedAfterpass], [c.fineNote, P.fineNote], [c.credit, P.credit], [credit0, (P.credit || '').replace(/\.$/, '')],
     [words.source && `Built on ${words.source}.`, P.source && `Feito com ${P.source}.`], [words.source && cap1(words.source), P.source && cap1(P.source)], [words.source, P.source],
+    // the paid card's zones (segments.json `paid`: São Paulo's "Zona Azul by the park: …"), as the City's signs name them
+    ...Object.entries(P.zones || {}),
     // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): Lisboa
     [c.name, P.name]].filter(([en, x]) => en && x) : [];
   // A city that offers German (city.json languages 'de-CH' + words_de: Basel), the same way through lib/i18n-de.js, in Switzerland's
