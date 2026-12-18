@@ -52,7 +52,7 @@ async function windowOf(P, c, key, start) {
 // The window's English: the words the page writes in those places (index.html relPhrase, previewHtml, openSheet, updateCarPill,
 // armedToast; scripts/cities/city-page.mjs), less the ones that are also words of a page's language
 const ENGLISH = /\b(Restricted|Sweeping|sweeping|Sweeps|sweeps|sweep|now|until|Until|Ends|Other|side|Fine|Tickets?|Ticketed|every|week|then|Click|details|alerts?|Alerts?|Your|The|car|its|Open|Heads-up|night|before|truck|ping|set|Move|move|shortly|tonight|tomorrow|No|parking|Permit|holders|only|hr|AM|PM|to|and|for|in)\b/g;
-const OWN = { nl: ['in', 'Open', 'details', 'week'], da: ['side', 'for'], it: ['in', 'Fine'] };
+const OWN = { nl: ['in', 'Open', 'details', 'week'], da: ['side', 'for'], it: ['in', 'Fine'], de: ['in'] };
 // British English (lib/i18n-gb.js) is English: its window must be in its own words, a parking rule's, never a sweep's, with the
 // clock and dates as UK signs write them
 const NOT_BRITISH = /\b(Sweeping|sweeping|Sweeps|sweeps|Sweep|sweep|truck)\b|\d ?(AM|PM)\b|\b\d{1,2}\/\d{1,2}\b/g;
@@ -60,7 +60,9 @@ const english = (lang, text) => [...new Set(text.match(lang === 'en-GB' ? NOT_BR
 
 // Every map page in another language, in each of its languages; and the two dialects no city's page shows yet (Buenos Aires's
 // Spanish, Brazil's Portuguese), on a page of their layer
-const PAGE_LANG = { fr: 'fr', 'fr-FR': 'fr', 'fr-BE': 'fr', 'fr-CH': 'fr', nl: 'nl', 'nl-BE': 'nl', es: 'es', 'es-ES': 'es', sv: 'sv', it: 'it', da: 'da', 'pt-PT': 'pt', 'pt-BR': 'pt', 'en-GB': 'en-GB' };
+const PAGE_LANG = { fr: 'fr', 'fr-FR': 'fr', 'fr-BE': 'fr', 'fr-CH': 'fr', nl: 'nl', 'nl-BE': 'nl', es: 'es', 'es-ES': 'es', sv: 'sv', it: 'it', da: 'da', 'pt-PT': 'pt', 'pt-BR': 'pt', 'en-GB': 'en-GB',
+  // German: Austria's (Vienna); Switzerland's and Germany's have no city on the map yet
+  de: 'de', 'de-CH': 'de', 'de-AT': 'de' };
 const PAGES = readdirSync(new URL('./data/', import.meta.url)).filter((id) => existsSync(new URL(`./${id}.html`, import.meta.url)) && existsSync(new URL(`./data/${id}/city.json`, import.meta.url)))
   .flatMap((id) => [...new Set((JSON.parse(read(`./data/${id}/city.json`)).languages || []).map((l) => PAGE_LANG[l]).filter(Boolean))].map((lang) => ({ id, lang, name: `${id} (${lang})` })))
   .concat([{ id: 'barcelona', lang: 'es', name: 'Buenos Aires\'s Spanish, on barcelona', patch: [",'es-ES');", ",'es');"] },

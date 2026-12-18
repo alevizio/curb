@@ -145,7 +145,9 @@ export function sideText(rules, ctx) {
   for (const g of monthly.values()) out.push(`${g.flags & 32 ? 'No parking ' : ''}${hours(g.from, g.to)} on the ${andList([...g.days].sort((a, b) => a - b).map(nth))} of every month${marks(g.flags)}`);
   for (const g of dated.values()) {
     const dates = [...g.dates].sort();
-    if (dates.length <= LISTED) { out.push(`${g.flags & 32 ? 'No parking ' : ''}${hours(g.from, g.to)} on ${datesText(dates)}${marks(g.flags)}`); continue; }
+    // a loading zone's hours on public holidays (flag 1024 on the city's holidays' dates: Vienna's "So. u. Feiertag" signs), so named
+    if (g.flags & 1024 && ctx.holidays && dates.every((d) => ctx.holidays.has(d))) { out.push(`Loading zone ${hours(g.from, g.to)} on public holidays`); continue; }
+    if (dates.length <= LISTED) { out.push(`${g.flags & 32 ? (g.flags & 1024 ? 'Loading zone ' : 'No parking ') : ''}${hours(g.from, g.to)} on ${datesText(dates)}${marks(g.flags)}`); continue; }
     // a weekly rule (city.json winter.weekly: Duluth): the City's weeks it closes the side, by their name on its calendar
     const weekName = ctx.weekly && g.flags & 4 && ['odd', 'even'].find((k) => dates.every((d) => ctx.weekly[k].has(d)));
     if (weekName) { out.push(`No parking in ${weekName.toUpperCase()} weeks (Sunday ${clockText(ctx.weekly.to)} to the next Sunday ${clockText(ctx.weekly.from)})${marks(g.flags)}`); continue; }
@@ -392,6 +394,7 @@ export function buildCity(id) {
   const ctx = { cache: new Map(), evening: !!(c.winter && c.winter.night === 'evening'), declared: c.winter && c.winter.declared ? [c.winter.start, c.winter.end] : null,
     markTow: flags.some((f) => f & 2) && flags.some((f) => !(f & 2)), markHol: flags.some((f) => f & 1) && flags.some((f) => !(f & 1)),
     place: c.kinds ? makeCity(c) : null,   // a city of kinds of curb: each side's kind, as its map reads it
+    holidays: new Set(Object.keys(c.holidays || {})),   // its holidays' dates (a loading zone's hours on them: Vienna's)
     limitName: c.limit && c.limit.name,    // its time limited kind's name (Copenhagen's "Time limit"), else the Blue Zone's
     // a weekly rule (Duluth): the calendar's switches by the week's name, and its changeover hours
     weekly: c.winter && c.winter.weekly ? { odd: new Set(c.winter.weekly.odd), even: new Set(c.winter.weekly.even), from: c.winter.weekly.from, to: c.winter.weekly.to, end: c.winter.to } : null,

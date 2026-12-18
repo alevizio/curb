@@ -44,6 +44,10 @@ for (const id of ids) {
   // a Flemish city (city.json languages 'nl-BE': Gent): a Dutch watch's pushes in Belgium's words (lib/notify-core.js); a city in
   // French and Dutch (Brussels) keeps France's for its French watches
   if ((c.languages || []).includes('nl-BE') && !configs[id].dialect) configs[id].dialect = 'nl-BE';
+  // a German-speaking city in Switzerland or Austria (city.json languages 'de-CH': Basel; 'de-AT': Vienna): a German watch's pushes in
+  // its country's words (lib/notify-core.js)
+  const de = (c.languages || []).find((l) => /^de-(CH|AT)$/.test(l));
+  if (de) configs[id].dialect = de;
   // Portuguese of Portugal or of Brazil (city.json languages 'pt-PT': Lisbon; 'pt-BR'): a Portuguese watch's pushes in its words
   const pt = (c.languages || []).find((l) => /^pt-(PT|BR)$/.test(l));
   if (pt) configs[id].dialect = pt;

@@ -327,19 +327,25 @@ function cityPage(id) {
     // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): Lisboa
     [c.name, P.name]].filter(([en, x]) => en && x) : [];
   // A city that offers German (city.json languages 'de-CH' + words_de: Basel), the same way through lib/i18n-de.js, in Switzerland's
-  // words for a Swiss city (the layer's 'de-CH' dialect; 'de', Germany's, for a city in Germany); its share texts and calendar events
-  // are German too (CURB_DE.text, the edits below)
+  // words for a Swiss city (the layer's 'de-CH' dialect; 'de-AT', Austria's, for an Austrian city, Vienna; 'de', Germany's, for a city in
+  // Germany); its share texts and calendar events are German too (CURB_DE.text, the edits below)
   const german = !french && !spanish && !dutch && (c.languages || []).some((l) => /^de\b/.test(l)) && c.words_de;
+  const deDialect = (c.languages || []).find((l) => /^de-(CH|AT)$/.test(l)) || 'de';
   const D = c.words_de || {};
-  const deWords = german ? [...(D.phrases || []), [words.rule, D.rule], [`You're on ${c.name}'s map.`, `Du bist auf der Karte von ${c.name}.`],
-    [`You're on ${c.name}'s map,`, `Du bist auf der Karte von ${c.name},`],
+  const deWords = german ? [...(D.phrases || []), [words.rule, D.rule], [`You're on ${c.name}'s map.`, `Du bist auf der Karte von ${D.name || c.name}.`],
+    [`You're on ${c.name}'s map,`, `Du bist auf der Karte von ${D.name || c.name},`],
     ...(pub ? [[' Built on the City\'s open data.', D.built || ' Mit den offenen Daten der Stadt.']] : []),
     [words.afterpass, D.afterpass], [words.dataNotes, D.dataNotes], [words.alerts, D.alerts], [words.tagline, D.tagline],
     [c.paidNote, D.paidNote], [c.paidAfterpass, D.paidAfterpass], [c.discAfterpass, D.discAfterpass], [c.fineNote, D.fineNote],
+    // (a loading zone's line, and a side paid, then a loading zone's: Vienna's)
+    [c.loadingAfterpass, D.loadingAfterpass], [c.mixedAfterpass, D.mixedAfterpass],
     [c.credit, D.credit], [c.credit && c.credit.replace(/\.$/, ''), D.credit && D.credit.replace(/\.$/, '')],
     [words.what && words.tagline && `${c.name} ${words.what}, block by block: ${words.tagline}.`, D.share],
-    // the paid card's zones (segments.json `paid`: Basel's tariff areas and its Blue Zone), as the Canton names them
-    ...Object.entries(D.zones || {})].filter(([en, t]) => en && t) : [];
+    [words.source && `Built on ${words.source}.`, D.source && `Mit ${D.source}.`], [words.source, D.source],
+    // the paid card's zones (segments.json `paid`: Basel's tariff areas and its Blue Zone, Vienna's Parkpickerl lines), as the City names them
+    ...Object.entries(D.zones || {}),
+    // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): Wien
+    [c.name, D.name]].filter(([en, t]) => en && t) : [];
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;
@@ -521,7 +527,7 @@ document.querySelector('.whoods')?.addEventListener('click',e=>{
       + (italian ? `\n<script src="/lib/i18n-it.js?v=${IT_V}"></script>\n<script>window.CURB_IT&&CURB_IT.startI18n(${JSON.stringify(itWords).replace(/</g, '\\u003c')});</script>` : '')
       + (portuguese ? `\n<script src="/lib/i18n-pt.js?v=${PT_V}"></script>\n<script>window.CURB_PT&&CURB_PT.startI18n(${JSON.stringify(ptWords).replace(/</g, '\\u003c')},${ptOpts});</script>` : '')
       + (danish ? `\n<script src="/lib/i18n-da.js?v=${DA_V}"></script>\n<script>window.CURB_DA&&CURB_DA.startI18n(${JSON.stringify(daWords).replace(/</g, '\\u003c')});</script>` : '')
-      + (german ? `\n<script src="/lib/i18n-de.js?v=${DE_V}"></script>\n<script>window.CURB_DE&&CURB_DE.startI18n(${JSON.stringify(deWords).replace(/</g, '\\u003c')},${(c.languages || []).includes('de-CH') ? "'de-CH'" : "'de'"});</script>` : '')
+      + (german ? `\n<script src="/lib/i18n-de.js?v=${DE_V}"></script>\n<script>window.CURB_DE&&CURB_DE.startI18n(${JSON.stringify(deWords).replace(/</g, '\\u003c')},'${deDialect}');</script>` : '')
       + (snow ? `\n<script>(function(){var q=new URLSearchParams(location.search).get('neige'),on;try{if(q==='1')localStorage.setItem('curbNeige','1');if(q==='0')localStorage.removeItem('curbNeige');on=localStorage.getItem('curbNeige')==='1';}catch(_){on=q==='1';}`
         + `if(!on)return;window.SNOW_DATA_V=${js(snowData)};['/lib/snow-core.js?v=${SNOW_V}','/lib/snow-ui.js?v=${SNOW_V}'].forEach(function(s){var e=document.createElement('script');e.src=s;e.async=false;document.head.appendChild(e);});})();</script>` : '')],
     ['the language item', '        <button class="im-item" id="imAlerts" role="menuitem">', (threeLangs ? langItems

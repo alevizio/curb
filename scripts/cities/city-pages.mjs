@@ -217,17 +217,18 @@ export function danishOf(id) {
 }
 const danishScript = (words) => `<script src="/lib/i18n-da.js?v=${ver('lib/i18n-da.js')}"></script>
 <script>window.CURB_DA&&CURB_DA.startI18n(${jsonLd(words)},{read:true});</script>`;
-// A German city's readable pages (city.json languages 'de-CH' or 'de' and words_de: Basel) read in German, as its map does: lib/i18n-de.js
+// A German city's readable pages (city.json languages 'de-CH', 'de-AT' or 'de' and words_de: Basel, Vienna) read in German, as its map does: lib/i18n-de.js
 // translates them as they render, by the same rule (German unless the reader picked English, or the browser's first language is
 // English), with a link by the breadcrumb to switch; the city's own sentences go in as phrases, in Switzerland's words for a Swiss city
 export function germanOf(id) {
   let c = null; try { c = JSON.parse(fs.readFileSync(`${ROOT}data/${id}/city.json`, 'utf8')); } catch { return null; }
   if (!c || !(c.languages || []).some((l) => /^de\b/.test(l)) || !c.words_de) return null;
   const w = c.words || {}, d = c.words_de, cut = (x) => String(x || '').replace(/\.$/, '');
-  return { dialect: c.languages.includes('de-CH') ? 'de-CH' : 'de',
+  return { dialect: c.languages.find((l) => /^de-(CH|AT)$/.test(l)) || 'de',
     words: [[w.rule, d.rule], [w.afterpass, d.afterpass], [w.dataNotes, d.dataNotes], [w.alerts, d.alerts], [w.holidays, d.holidays],
       [c.fineNote && cut(c.fineNote) + '.', d.fineNote && cut(d.fineNote) + '.'], [c.fineNote, d.fineNote], [cut(c.credit), cut(d.credit)],
-      ...Object.entries(d.pages || {})].filter(([en, x]) => en && x) };
+      // (its sources' wording, and its name last: Vienna's "the City of Vienna's open data", "Wien")
+      [w.source, d.source], ...Object.entries(d.pages || {}), [c.name, d.name]].filter(([en, x]) => en && x) };
 }
 const germanScript = (g) => `<script src="/lib/i18n-de.js?v=${ver('lib/i18n-de.js')}"></script>
 <script>window.CURB_DE&&CURB_DE.startI18n(${jsonLd(g.words)},${JSON.stringify(g.dialect)},{read:true});</script>`;

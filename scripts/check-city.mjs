@@ -363,10 +363,11 @@ try {
     check(!!free && free.color === free.green && free.ov === free.green && /^Free until \w+ \d/i.test(free.verdict) && !free.alerts && /^Free until /.test(free.tip),
       `paid, then time limited: after its paid hours "Free until" the next ones, green, no alerts (${free && free.verdict})`);
   } else if (at.limSeen) check(false, 'paid, then time limited: a side with a paid, a time limited and a free hour to read');
+  // (a loading zone signed for every day, Vienna's, reads "loading zone every day, for vehicles loading")
   if (at.ld) {
     const ld = await lookAt(at.ld, at.ld.in);
     check(!!ld && /^Loading zone Until \d/i.test(ld.verdict) && ld.color === ld.red && ld.facts.some((f) => /^Loading zone \w/.test(f))
-      && (!(city.kindFines && city.kindFines.loading) || ld.facts.includes(`Fine ${city.kindFines.loading}`)) && /loading zone, (\d+ min )?for vehicles loading/.test(ld.sched)
+      && (!(city.kindFines && city.kindFines.loading) || ld.facts.includes(`Fine ${city.kindFines.loading}`)) && /loading zone( every (day|night))?, (\d+ min )?for vehicles loading/.test(ld.sched)
       && (!city.loadingAfterpass || same(ld.after, city.loadingAfterpass)) && ld.alerts && /^Loading zone until /.test(ld.tip) && !/clearway|no parking/i.test(`${ld.verdict} ${ld.facts[0]} ${ld.sched} ${ld.after} ${ld.tip}`),
       `a loading zone in its hours: "Loading zone", its fine, limit and line, alerts, never "${(city.words_au && city.words_au.ban) || 'No parking'}" (${ld && [ld.verdict, ld.facts.join(' · '), ld.sched].join(' | ')})`);
   }
@@ -1049,9 +1050,11 @@ try {
   // a city that offers German (city.json languages 'de-CH': Basel; lib/i18n-de.js): the ⓘ menu switches language; in German a paid and a
   // Blue Zone side read German, in Switzerland's words ("Gebührenpflichtig", "Blaue Zone", "Parkscheibe", "Busse", ss for ß), with the
   // European checks of docs/multi-city/europe.md: dates day first ("Mi 16. Dez."), the 24 hour clock ("8–19 Uhr"), francs as the Canton
-  // writes them ("CHF 3.00 pro Stunde" on the paid card), Celsius; and the parking timer's save carries lang 'de', so its push is German
+  // writes them ("CHF 3.00 pro Stunde" on the paid card), Celsius; and the parking timer's save carries lang 'de', so its push is German.
+  // In Austria's words (city.json languages 'de-AT': Vienna): "Kurzparkzone" for a paid side, its card in euros as the City writes them
+  // ("3,40 Euro pro Stunde"), its Parkpickerl line, the fine named "Organstrafverfügung", "Jänner", ß, a loading zone's "Ladezone"
   if (langs.some((l) => /^de\b/.test(l))) {
-    const swiss = langs.includes('de-CH');
+    const swiss = langs.includes('de-CH'), austrian = langs.includes('de-AT');
     const f = await b.newPage();
     await f.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     f.on('pageerror', (e) => errors.push('de: ' + e.message));
@@ -1061,12 +1064,14 @@ try {
     await f.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
     await f.waitForFunction(() => window.PLACE && typeof segCache !== 'undefined', { timeout: 30000, polling: 250 }).catch(() => {});
     const sheets = [];
-    for (const kind of ['paid', 'disc']) {
-      const at = await f.evaluate(async (k) => { for (const bl of await PLACE.load()) if (PLACE.rowsOf(bl).some((r) => r.kind === k)) return { c: String(bl.c), m: PLACE.midpoint(bl.g) }; return null; }, kind);
+    // (a loading zone, Vienna's: a side whose rules are a loading zone's windows alone, flag 1024, no kind of its own)
+    for (const kind of ['paid', 'disc', ...(austrian ? ['loading'] : [])]) {
+      const at = await f.evaluate(async (k) => { const is = k === 'loading' ? (r) => !r.kind && (r.flags & 1024) && !(r.flags & 128) && r.fromhour !== '0' : (r) => r.kind === k;
+        for (const bl of await PLACE.load()) { const rs = PLACE.rowsOf(bl); const side = rs.find(is); if (side && rs.filter((r) => r.cnnrightleft === side.cnnrightleft).every((r) => k !== 'loading' || is(r))) return { c: String(bl.c), m: PLACE.midpoint(bl.g), lr: side.cnnrightleft }; } return null; }, kind);
       if (!at) { console.log(`skip the German ${kind} side: the city has none`); continue; }
       await f.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
       await f.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
-      await f.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && y.side.kind === x.k); if (o) openSheet(o.group, o.side.key); }, { ...at, k: kind });
+      await f.evaluate((x) => { const o = segCache.find((y) => String(y.group.cnn) === x.c && (x.k === 'loading' ? y.side.key && y.side.rows && y.side.rows[0] && y.side.rows[0].cnnrightleft === x.lr : y.side.kind === x.k)); if (o) openSheet(o.group, o.side.key); }, { ...at, k: kind });
       await new Promise((r) => setTimeout(r, 600));
       sheets.push({ kind, ...(await f.evaluate(() => ({ text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(),
         verdict: document.querySelector('#sheetBody .verdict')?.innerText.replace(/\s+/g, ' ').trim() || '',
@@ -1080,16 +1085,22 @@ try {
       search: document.getElementById('q').getAttribute('placeholder'), menu: document.getElementById('infoMenu').innerText.replace(/\s+/g, ' '),
       legend: document.querySelector('.legend2')?.innerText.replace(/\s+/g, ' ') || '', bar: document.getElementById('barDate')?.textContent || '' }));
     const all = sheets.map((x) => x.text).join(' ¦ ') + ' ' + de.menu;
-    check(de.lang === (swiss ? 'de-CH' : 'de') && de.item === 'English' && de.search === (swiss ? 'Strasse suchen…' : 'Straße suchen…')
+    check(de.lang === (swiss ? 'de-CH' : austrian ? 'de-AT' : 'de') && de.item === 'English' && de.search === (swiss ? 'Strasse suchen…' : 'Straße suchen…')
       && !/\b(Park until|Paid parking|Parking disc|Blue Zone|No parking|Other side|Free until|an hour|hours max|Sweep alerts|Calendar|Permit holders|any time|Schedule|now|until|tomorrow|tonight|today|posted sign|final word|no account)\b/.test(all),
       `in German the page reads German (${sheets.map((x) => x.text.slice(0, 60)).join(' ¦ ')})`);
     check(!/\d(:\d{2})? ?(AM|PM)\b|\b(Sun|Mon|Tue|Wed|Thu|Fri|Sat)\b/.test(all + ' ' + de.bar) && /\b\d{1,2}\u2060?–\u2060?\d{1,2}\s?Uhr\b/.test(all)
-      && /\b(Mo|Di|Mi|Do|Fr|Sa|So) \d{1,2}\. (Jan\.|Feb\.|März|Apr\.|Mai|Juni|Juli|Aug\.|Sept\.|Okt\.|Nov\.|Dez\.)/.test(de.bar),
+      && /\b(Mo|Di|Mi|Do|Fr|Sa|So) \d{1,2}\. (Jän\.|Jan\.|Feb\.|März|Apr\.|Mai|Juni|Juli|Aug\.|Sept\.|Okt\.|Nov\.|Dez\.)/.test(de.bar) && !(austrian && /\bJan(uar|\.)/.test(de.bar)),
       `in German: dates day first and the 24 hour clock (${de.bar})`);
     if (swiss) check(!/ß/.test(all + ' ' + de.legend), 'in German: Switzerland writes ss, never ß');
     const paid = sheets.find((x) => x.kind === 'paid'), disc = sheets.find((x) => x.kind === 'disc');
-    if (paid) check(/^CHF \d+\.\d{2}( bis CHF \d+\.\d{2})? pro Stunde/.test(paid.card) && /^(Gebührenpflichtig Bis \d|Gratis bis)/i.test(paid.verdict),
+    if (paid && !austrian) check(/^CHF \d+\.\d{2}( bis CHF \d+\.\d{2})? pro Stunde/.test(paid.card) && /^(Gebührenpflichtig Bis \d|Gratis bis)/i.test(paid.verdict),
       `in German: a paid side and its card's price in francs (${paid.verdict} · ${paid.card})`);
+    if (paid && austrian) check(/^\d+,\d{2} Euro pro Stunde · max\. \d+(,5)? Std\./.test(paid.card) && /^(Kurzparkzone Bis \d|Gratis bis)/i.test(paid.verdict)
+      && /Parkpickerl|Geschäftsstraße|Kurzparkzone/.test(paid.card) && /Organstrafverfügung/.test(paid.text) && /Kurzparkzone/.test(de.legend),
+      `in Austria's German: a paid side is the Kurzparkzone, its card in euros with its Parkpickerl line, the fine an Organstrafverfügung (${paid.verdict} · ${paid.card})`);
+    const load = sheets.find((x) => x.kind === 'loading');
+    if (austrian && load) check(/Ladezone/.test(load.verdict + ' ' + load.text) && !/Loading zone/i.test(load.text),
+      `in Austria's German: a loading zone says "Ladezone" (${load.verdict} · ${load.text.slice(0, 120)})`);
     if (disc) check(/^(Parkscheibe Bis \d|Gratis bis)/i.test(disc.verdict) && /max\. 1 Std\./.test(disc.card) && /Blaue Zone/.test(disc.card + ' ' + de.legend),
       `in German: a Blue Zone side, its disc and its hour (${disc.verdict} · ${disc.card})`);
     check(saved === 'de', `in German: the parking timer saves the page's language, so its push is German (${JSON.stringify(saved)})`);

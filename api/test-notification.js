@@ -54,7 +54,7 @@ const DAY_PT = { Sun: 'dom.', Mon: 'seg.', Tue: 'ter.', Wed: 'qua.', Thu: 'qui.'
 // a Danish page's test (lib/i18n-da.js: Copenhagen)
 const LABEL_DA = { eve: 'Aftenen før', morn: 'Samme morgen', lead: '30 min. før', tonight: 'Aftenen før' };
 const DAY_DA = { Sun: 'søn.', Mon: 'man.', Tue: 'tirs.', Wed: 'ons.', Thu: 'tors.', Fri: 'fre.', Sat: 'lør.' };
-// a German page's test (lib/i18n-de.js: Basel), the hour in its city's dialect ("18.30 Uhr" in Switzerland)
+// a German page's test (lib/i18n-de.js: Basel, Vienna), the hour in its city's dialect ("18.30 Uhr" in Switzerland and Austria)
 const LABEL_DE = { eve: 'Am Vorabend', morn: 'Am Morgen', lead: '30 Min. vorher', tonight: 'Am Vorabend' };
 const DAY_DE = { Sun: 'So', Mon: 'Mo', Tue: 'Di', Wed: 'Mi', Thu: 'Do', Fri: 'Fr', Sat: 'Sa' };
 
@@ -107,7 +107,7 @@ export default async function handler(req, res) {
         : it ? `Prova · ${LABEL_IT[r.key]} (${DAY_IT[dayName(fireAt[r.key], city.tz)]} ore ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'it')})`
         : pt ? `Teste · ${LABEL_PT[r.key]} (${DAY_PT[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'pt')})`
         : da ? `Test · ${LABEL_DA[r.key]} (${DAY_DA[dayName(fireAt[r.key], city.tz)]} kl. ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'da')})`
-        : de ? `Test · ${LABEL_DE[r.key]} (${DAY_DE[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, city.dialect === 'de-CH' ? 'de-CH' : 'de')})`
+        : de ? `Test · ${LABEL_DE[r.key]} (${DAY_DE[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, city.dialect === 'de-CH' || city.dialect === 'de-AT' ? city.dialect : 'de')})`
         : `Test · ${LABEL[r.key]} (${dayName(fireAt[r.key], city.tz)} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, city.gb ? 'en-GB' : undefined)})`;
       // the push's title, then its body (a German title can end in "Min.": one period)
       return { key: r.key, tag: testTag(r.key), title, body: `${r.title}${/\.$/.test(r.title) ? '' : '.'} ${r.body}`, urgent: r.urgent };
