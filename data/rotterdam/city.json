@@ -1,0 +1,403 @@
+{
+ "id": "rotterdam",
+ "name": "Rotterdam",
+ "region": "Netherlands",
+ "tz": "Europe/Amsterdam",
+ "center": [
+  51.9195,
+  4.4772
+ ],
+ "zoom": 15,
+ "bounds": [
+  [
+   51.8645,
+   4.407
+  ],
+  [
+   51.9929,
+   4.6003
+  ]
+ ],
+ "languages": [
+  "nl",
+  "en"
+ ],
+ "neighborhoods": [
+  {
+   "name": "'s-Gravenland",
+   "bbox": "4.5337,51.9155,4.5662,51.9320"
+  },
+  {
+   "name": "Afrikaanderwijk",
+   "bbox": "4.4950,51.8977,4.5113,51.9064"
+  },
+  {
+   "name": "Agniesebuurt",
+   "bbox": "4.4693,51.9259,4.4830,51.9332"
+  },
+  {
+   "name": "Bergpolder",
+   "bbox": "4.4597,51.9312,4.4710,51.9404"
+  },
+  {
+   "name": "Blijdorp",
+   "bbox": "4.4412,51.9223,4.4698,51.9396"
+  },
+  {
+   "name": "Blijdorpsepolder",
+   "bbox": "4.4323,51.9220,4.4497,51.9339"
+  },
+  {
+   "name": "Bloemhof",
+   "bbox": "4.4938,51.8896,4.5093,51.8985"
+  },
+  {
+   "name": "Bospolder",
+   "bbox": "4.4303,51.9039,4.4483,51.9131"
+  },
+  {
+   "name": "Carnisse",
+   "bbox": "4.4717,51.8842,4.4874,51.8922"
+  },
+  {
+   "name": "Charlois Zuidrand",
+   "bbox": "4.4402,51.8617,4.4944,51.8717"
+  },
+  {
+   "name": "Cool",
+   "bbox": "4.4703,51.9116,4.4807,51.9240"
+  },
+  {
+   "name": "Cs Kwartier",
+   "bbox": "4.4548,51.9223,4.4771,51.9263"
+  },
+  {
+   "name": "De Esch",
+   "bbox": "4.5125,51.9000,4.5425,51.9166"
+  },
+  {
+   "name": "Delfshaven",
+   "bbox": "4.4465,51.9033,4.4640,51.9097"
+  },
+  {
+   "name": "Dijkzigt",
+   "bbox": "4.4576,51.9081,4.4769,51.9164"
+  },
+  {
+   "name": "Feijenoord",
+   "bbox": "4.5002,51.9017,4.5172,51.9168"
+  },
+  {
+   "name": "Groot IJsselmonde",
+   "bbox": "4.5219,51.8702,4.5691,51.8974"
+  },
+  {
+   "name": "Hillegersberg Noord",
+   "bbox": "4.4755,51.9456,4.5086,51.9695"
+  },
+  {
+   "name": "Hillegersberg Zuid",
+   "bbox": "4.4598,51.9395,4.4906,51.9503"
+  },
+  {
+   "name": "Hillesluis",
+   "bbox": "4.5018,51.8899,4.5216,51.9029"
+  },
+  {
+   "name": "Katendrecht",
+   "bbox": "4.4678,51.8958,4.4965,51.9049"
+  },
+  {
+   "name": "Kop van Zuid",
+   "bbox": "4.4797,51.9029,4.4985,51.9106"
+  },
+  {
+   "name": "Kop van Zuid - Entrepot",
+   "bbox": "4.4939,51.9009,4.5119,51.9132"
+  },
+  {
+   "name": "Kralingen Oost",
+   "bbox": "4.5094,51.9140,4.5375,51.9305"
+  },
+  {
+   "name": "Kralingen West",
+   "bbox": "4.4970,51.9211,4.5127,51.9337"
+  },
+  {
+   "name": "Kralingse Bos",
+   "bbox": "4.4999,51.9262,4.5381,51.9489"
+  },
+  {
+   "name": "Liskwartier",
+   "bbox": "4.4675,51.9322,4.4805,51.9423"
+  },
+  {
+   "name": "Lombardijen",
+   "bbox": "4.5060,51.8688,4.5400,51.8868"
+  },
+  {
+   "name": "Middelland",
+   "bbox": "4.4543,51.9096,4.4637,51.9233"
+  },
+  {
+   "name": "Nesselande",
+   "bbox": "4.5702,51.9654,4.6018,51.9943"
+  },
+  {
+   "name": "Nieuw Crooswijk",
+   "bbox": "4.4857,51.9338,4.5263,51.9485"
+  },
+  {
+   "name": "Nieuw Mathenesse",
+   "bbox": "4.4091,51.9008,4.4408,51.9140"
+  },
+  {
+   "name": "Nieuwe Werk",
+   "bbox": "4.4630,51.9003,4.4855,51.9116"
+  },
+  {
+   "name": "Nieuwe Westen",
+   "bbox": "4.4375,51.9085,4.4582,51.9231"
+  },
+  {
+   "name": "Noordereiland",
+   "bbox": "4.4861,51.9089,4.5075,51.9181"
+  },
+  {
+   "name": "Oosterflank",
+   "bbox": "4.5502,51.9348,4.5728,51.9547"
+  },
+  {
+   "name": "Oud Charlois",
+   "bbox": "4.4578,51.8833,4.4770,51.9003"
+  },
+  {
+   "name": "Oud Crooswijk",
+   "bbox": "4.4859,51.9286,4.5032,51.9371"
+  },
+  {
+   "name": "Oud IJsselmonde",
+   "bbox": "4.5130,51.8918,4.5763,51.9056"
+  },
+  {
+   "name": "Oud Mathenesse",
+   "bbox": "4.4135,51.9130,4.4365,51.9219"
+  },
+  {
+   "name": "Oude Noorden",
+   "bbox": "4.4726,51.9251,4.4900,51.9429"
+  },
+  {
+   "name": "Oude Westen",
+   "bbox": "4.4628,51.9119,4.4729,51.9225"
+  },
+  {
+   "name": "Pendrecht",
+   "bbox": "4.4561,51.8685,4.4785,51.8791"
+  },
+  {
+   "name": "Provenierswijk",
+   "bbox": "4.4618,51.9247,4.4762,51.9308"
+  },
+  {
+   "name": "Rubroek",
+   "bbox": "4.4845,51.9238,4.4977,51.9304"
+  },
+  {
+   "name": "Schiebroek",
+   "bbox": "4.4568,51.9461,4.4910,51.9805"
+  },
+  {
+   "name": "Schiemond",
+   "bbox": "4.4355,51.8992,4.4678,51.9066"
+  },
+  {
+   "name": "Spangen",
+   "bbox": "4.4299,51.9118,4.4444,51.9221"
+  },
+  {
+   "name": "Stadsdriehoek",
+   "bbox": "4.4764,51.9094,4.5003,51.9263"
+  },
+  {
+   "name": "Struisenburg",
+   "bbox": "4.4977,51.9147,4.5182,51.9234"
+  },
+  {
+   "name": "Tarwewijk",
+   "bbox": "4.4670,51.8896,4.4956,51.8992"
+  },
+  {
+   "name": "Terbregge",
+   "bbox": "4.4858,51.9431,4.5289,51.9639"
+  },
+  {
+   "name": "Tussendijken",
+   "bbox": "4.4350,51.9095,4.4498,51.9165"
+  },
+  {
+   "name": "Vreewijk",
+   "bbox": "4.4919,51.8775,4.5258,51.8922"
+  },
+  {
+   "name": "Waalhaven",
+   "bbox": "4.4097,51.8781,4.4634,51.9024"
+  },
+  {
+   "name": "Wielewaal",
+   "bbox": "4.4530,51.8716,4.4714,51.8848"
+  },
+  {
+   "name": "Witte Dorp",
+   "bbox": "4.4242,51.9139,4.4290,51.9162"
+  },
+  {
+   "name": "Zuiderpark",
+   "bbox": "4.4667,51.8690,4.5152,51.8864"
+  },
+  {
+   "name": "Zuidplein",
+   "bbox": "4.4856,51.8843,4.4941,51.8905"
+  },
+  {
+   "name": "Zuidwijk",
+   "bbox": "4.4757,51.8690,4.5018,51.8794"
+  }
+ ],
+ "holidays": {
+  "2026-01-01": "New Year's Day",
+  "2026-02-17": "Chinese New Year",
+  "2026-03-04": "Holi Phagwa",
+  "2026-03-20": "Eid al-Fitr",
+  "2026-04-05": "Easter Sunday",
+  "2026-04-06": "Easter Monday",
+  "2026-04-27": "King's Day",
+  "2026-05-05": "Liberation Day",
+  "2026-05-14": "Ascension Day",
+  "2026-05-18": "Rotterdam Reconstruction Day",
+  "2026-05-24": "Whit Sunday",
+  "2026-05-25": "Whit Monday",
+  "2026-05-27": "Eid al-Adha",
+  "2026-07-26": "Summer Carnival",
+  "2026-09-05": "World Port Days",
+  "2026-09-12": "Rosh Hashanah",
+  "2026-12-25": "Christmas Day",
+  "2026-12-26": "Boxing Day",
+  "2027-01-01": "New Year's Day",
+  "2027-12-25": "Christmas Day"
+ },
+ "holidaysSource": "https://www.rotterdam.nl/betaald-parkeren",
+ "holidayRule": "all",
+ "fine": "€84.30",
+ "tow": "no",
+ "fineSource": "https://zoek.officielebekendmakingen.nl/gmb-2026-548635.html",
+ "fineNote": "Not paying, or parking longer than you paid for: a parking ticket (naheffingsaanslag) of €84.30 plus an hour's parking tax at that street's rate. Loading, permit holders' and disabled bays aren't on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed",
+ "agency": "Gemeente Rotterdam, Parkeren",
+ "scheduleUrl": "https://zoek.officielebekendmakingen.nl/gmb-2026-567243.html",
+ "kinds": true,
+ "currency": "EUR",
+ "covers": [
+  "Paid parking areas"
+ ],
+ "cardNote": "The City's paid parking areas: hours and prices on streets with parking along them",
+ "sources": [
+  {
+   "name": "Open Data Parkeren: the paid areas, their hours and prices (RDW)",
+   "url": "https://opendata.rdw.nl/browse?category=Parkeren",
+   "license": "Public domain (CC0 1.0)",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Wegkenmerkendatabase: parkeervlakken, where streets have parking (Rijkswaterstaat)",
+   "url": "https://data.overheid.nl/dataset/73736-wegkenmerkendatabase-voor-parkeervlakken",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)",
+   "url": "https://www.pdok.nl/introductie/-/article/nationaal-wegen-bestand-nwb-",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Wijken en Buurten 2025: neighbourhoods (CBS, via PDOK)",
+   "url": "https://www.pdok.nl/introductie/-/article/cbs-wijken-en-buurten",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Nadere regels parkeerregulering en parkeerbelastingen 2027 (prices, holidays, every street's hours)",
+   "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-567243.html",
+   "license": "Official publication",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Tarievenoverzicht straatparkeren Rotterdam 2026 (the 2026 holidays)",
+   "url": "https://lokaleregelgeving.overheid.nl/CVDR749974",
+   "license": "Official publication",
+   "fetched": "2026-12-18"
+  },
+  {
+   "name": "Verordening parkeerregulering en parkeerbelastingen 2027 (the parking ticket)",
+   "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-548635.html",
+   "license": "Official publication",
+   "fetched": "2026-12-18"
+  }
+ ],
+ "credit": "Parking data: RDW and Rijkswaterstaat (CC0). Streets: NWB, Rijkswaterstaat (CC0).",
+ "creditUrl": "https://opendata.rdw.nl/browse?category=Parkeren",
+ "paidNote": "Pay with a parking app or at the parking meter, with your licence plate",
+ "paidAfterpass": "Not paying: a parking ticket (naheffingsaanslag) of €84.30 plus an hour's parking tax.",
+ "words": {
+  "title": "Rotterdam Parking Map: Paid Parking Hours and Prices | CURB",
+  "what": "parking rules",
+  "tagline": "the paid parking hours and prices of its streets",
+  "owner": "City",
+  "source": "the national parking register (RDW) and Rijkswaterstaat's road data",
+  "rule": "Rotterdam's paid parking areas charge in their hours, usually Monday to Saturday 9 AM to 11 PM and Sunday noon to 11 PM, in the centre until 1 AM on Friday and Saturday nights. In 2027 an hour costs €7.32 in the centre, €5.08 in the ring around it and €3.04 elsewhere.",
+  "afterpass": "Loading, permit holders' and disabled bays aren't on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed.",
+  "dataNotes": "CURB's Rotterdam covers the City's paid parking areas. Each area's hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat's road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders', disabled and car sharing bays aren't in these data, so they aren't drawn. A street the map leaves blank is not in the data, not free.",
+  "alerts": "Alerts and calendar reminders run on Rotterdam time. Paid sides have none: tap your side for its hours and price.",
+  "holidays": "Christmas Day 2026 is free. Boxing Day 2026 and, in 2027, New Year's Day and Christmas Day charge as a Sunday; every other holiday has the usual hours. CURB's colors already know."
+ },
+ "og": {
+  "h1": "Weet waar je<br>kunt parkeren<br>in Rotterdam",
+  "h1Size": 62,
+  "sub": "Betaald parkeren per straatkant: de tijden en het tarief van elk gebied.",
+  "from": "met data van RDW en Rijkswaterstaat",
+  "no": "BETAALD<br>PARKEREN",
+  "days": "MA T/M ZA",
+  "time": "9 <span class=\"to\">–</span> 23 <small>UUR</small>",
+  "tow": "",
+  "plate": "Betaald <em>tot 23:00</em>"
+ },
+ "words_nl": {
+  "rule": "De betaalgebieden van Rotterdam rekenen in hun tijden, meestal maandag tot en met zaterdag van 9.00 tot 23.00 uur en zondag van 12.00 tot 23.00 uur, in het centrum op vrijdag- en zaterdagnacht tot 1.00 uur. In 2027 kost een uur € 7,32 in het centrum, € 5,08 in de ring eromheen en € 3,04 elders.",
+  "afterpass": "Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept.",
+  "credit": "Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0).",
+  "dataNotes": "CURB toont in Rotterdam de betaalgebieden van de gemeente. De tijden en tarieven van elk gebied komen uit het Nationaal Parkeerregister (RDW), waarmee de parkeerapps rekenen; waar een straat parkeerplaatsen heeft, komt uit de wegdata van Rijkswaterstaat (de parkeervlakken van de landelijke topografie). Elke kant met parkeerplaatsen toont de tijden en het tarief van het gebied waarin hij ligt. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in deze data en staan dus niet op de kaart. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.",
+  "alerts": "Meldingen en agenda-herinneringen volgen de Rotterdamse tijd. Betaalde kanten krijgen er geen: tik op je kant voor de tijden en het tarief.",
+  "paidNote": "Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken",
+  "paidAfterpass": "Niet betaald: een naheffingsaanslag (parkeerbon) van € 84,30 plus een uur parkeerbelasting.",
+  "holidays": "Eerste kerstdag 2026 is gratis. Op tweede kerstdag 2026 en in 2027 op nieuwjaarsdag en eerste kerstdag geldt het zondagtarief; op alle andere feestdagen gelden de gewone tijden. De kleuren van CURB houden er al rekening mee.",
+  "fineNote": "Niet betalen, of langer parkeren dan je betaald hebt: een naheffingsaanslag (parkeerbon) van € 84,30 plus een uur parkeerbelasting tegen het tarief van die straat. Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept",
+  "agency": "Gemeente Rotterdam, Parkeren",
+  "hood": "buurt",
+  "zones": {
+   "Stop & Shop: €0.20 the first half hour": "Stop & Shop: € 0,20 het eerste half uur"
+  },
+  "sources": [
+   "Open Data Parkeren: de betaalgebieden, hun tijden en tarieven (RDW)",
+   "Wegkenmerkendatabase: parkeervlakken, waar straten parkeerplaatsen hebben (Rijkswaterstaat)",
+   "Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)",
+   "Wijken en Buurten 2025: de buurten (CBS, via PDOK)",
+   "Nadere regels parkeerregulering en parkeerbelastingen 2027 (tarieven, feestdagen, de tijden van elke straat)",
+   "Tarievenoverzicht straatparkeren Rotterdam 2026 (de feestdagen van 2026)",
+   "Verordening parkeerregulering en parkeerbelastingen 2027 (de naheffingsaanslag)"
+  ]
+ }
+}

@@ -260,6 +260,11 @@
     "maxzoom": 13,
     "bytes": 3295930
   },
+  "rotterdam": {
+    "build": "20261217",
+    "maxzoom": 13,
+    "bytes": 12243247
+  },
   "sacramento": {
     "build": "20261018",
     "maxzoom": 13,

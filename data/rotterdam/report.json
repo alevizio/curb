@@ -1,0 +1,1286 @@
+{
+ "generated": "2026-12-18T21:15:53.370Z",
+ "asOf": "2027-01-01",
+ "preview": true,
+ "in": {
+  "nwbSegments": 29973,
+  "carSegments": 28558,
+  "blocks": 22523,
+  "wkdStretches": 102530,
+  "neighbourhoods": 91,
+  "rdw": {
+   "areas": 697,
+   "shapes": 252,
+   "regulations": 132,
+   "hours": 5425,
+   "fares": 223,
+   "days": 419
+  },
+  "paidAreas": 128
+ },
+ "meaning": "A stretch of parking kerb (WKD) for a car without a permit: paid in the hours of the RDW paid area it lies in (5 m off the centreline on its side), free outside them; outside every paid area the register says nothing, so a side mostly there is left out. Signed bays (loading, permit holders, disabled drivers, car sharing, charging) are not in these data.",
+ "paidAreas": [
+  {
+   "id": "271",
+   "regs": "599_REG48",
+   "fares": "TAR03, TAR07",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "282",
+   "regs": "599_REG48",
+   "fares": "TAR03, TAR07",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "31",
+   "regs": "599_REG27",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "480",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "481",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "482",
+   "regs": "599_REG48",
+   "fares": "TAR03, TAR07",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "490",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "10",
+   "regs": "599_REG27",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "11",
+   "regs": "599_REG27",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "12",
+   "regs": "599_REG03",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "120",
+   "regs": "599_REG02",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "121",
+   "regs": "599_REG02",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "20",
+   "regs": "599_REG27",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "200",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "201",
+   "regs": "599_AHOY2",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "202",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "204",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "21",
+   "regs": "599_REG27",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "210",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "220",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "230",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "232",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "240",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "250",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "251",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "260",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "270",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "280",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "281",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "290",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "291",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "292",
+   "regs": "599_REG48",
+   "fares": "TAR03, TAR07",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "30",
+   "regs": "599_REG27",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "300",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "301",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "310",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "311",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "312",
+   "regs": "599_REG48",
+   "fares": "TAR03, TAR07",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "320",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "321",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "322",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "323",
+   "regs": "599_REG02",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "330",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "331",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "340",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "341",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "350",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "370",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "380",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "381",
+   "regs": "599_REG49",
+   "fares": "TAR02, TAR08",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "40",
+   "regs": "599_REG27",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "400",
+   "regs": "599_REG12",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "41",
+   "regs": "599_REG27",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "410",
+   "regs": "599_REG05",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "42",
+   "regs": "599_REG02",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "50",
+   "regs": "599_REG02",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "500",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "501",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "502",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "503",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "504",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "51",
+   "regs": "599_REG02",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "510",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "511",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "513",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "514",
+   "regs": "599_REG48",
+   "fares": "TAR03, TAR07",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "520",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "521",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "530",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "531",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "532",
+   "regs": "599_REG49",
+   "fares": "TAR02, TAR08",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "540",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "560",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "570",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "571",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "580",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "581",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "60",
+   "regs": "599_REG02",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "600",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "610",
+   "regs": "599_REG30",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "620",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "621",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "630",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "632",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "633",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "634",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "635",
+   "regs": "599_REG49",
+   "fares": "TAR02, TAR08",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "640",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "650",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "651",
+   "regs": "599_REG30",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "652",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "653",
+   "regs": "599_REG49",
+   "fares": "TAR02, TAR08",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "660",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "670",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "680",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "690",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "700",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "710",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "712",
+   "regs": "599_REG02",
+   "fares": "TAR01",
+   "rates": [
+    "€7.32"
+   ]
+  },
+  {
+   "id": "720",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "721",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "722",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "723",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "724",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "730",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "731",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "740",
+   "regs": "599_REG40",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "750",
+   "regs": "599_REG13",
+   "fares": "TAR02",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "751",
+   "regs": "599_REG47",
+   "fares": "TAR06",
+   "rates": [
+    "€5.08"
+   ]
+  },
+  {
+   "id": "752",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "753",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "760",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "800",
+   "regs": "599_REG08",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "801",
+   "regs": "599_REG23",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "811",
+   "regs": "599_REG21",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "812",
+   "regs": "599_REG08",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "900",
+   "regs": "599_REG14",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "910",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "911",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "912",
+   "regs": "599_REG48",
+   "fares": "TAR03, TAR07",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "920",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "921",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "930",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "931",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "950",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "951",
+   "regs": "599_REG46",
+   "fares": "TAR05",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "960",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  },
+  {
+   "id": "980",
+   "regs": "599_REG18",
+   "fares": "TAR03",
+   "rates": [
+    "€3.04"
+   ]
+  }
+ ],
+ "placement": {
+  "method": "Each WKD stretch (the parking surface along one side of an NWB segment, from its \"van\" to its \"tot\" metre) on the block (current NWB, joined end to end) whose line passes within 4 m of its middle in the same direction; its side turned where the block runs the other way. Left out: stretches deeper than 15 m² of surface a metre of kerb (a car park reaching the street).",
+  "placed": 42037,
+  "notPlaced": {
+   "a car park reaching the street": 11610,
+   "no block of the City's streets along it": 48883
+  },
+  "sidesWithParking": 16788
+ },
+ "sides": {
+  "drawn": 8718,
+  "skipped": 8070,
+  "skippedWhy": {
+   "parking along under 40% of its kerb": 2842,
+   "outside every paid area": 5225,
+   "half of it or more outside every paid area": 3
+  },
+  "skippedExamples": {
+   "parking along under 40% of its kerb": [
+    "Hoevelakensingel (n196267004 R, 15.5% of its kerb)",
+    "Rijksweg A20 (n176275098 R, 4.9% of its kerb)",
+    "Rijksweg A20 (n176275098 L, 5.1% of its kerb)",
+    "Indrapoerastraat (n180271137 L, 0% of its kerb)",
+    "Dorpsweg (n601084513 R, 6.8% of its kerb)",
+    "Dorpsweg (n601084513 L, 13% of its kerb)"
+   ],
+   "outside every paid area": [
+    "Waalhaven Z.z. (n601085898 R, 76.9% of its kerb)",
+    "Zevenkampse Ring (n601076489 L, 74.2% of its kerb)",
+    "Zevenkampse Ring (n196283002 L, 75.4% of its kerb)",
+    "Zevenkampse Ring (n196284022 R, 94.4% of its kerb)",
+    "Zevenkampse Ring (n196284022 L, 79.1% of its kerb)",
+    "Zevenkampse Ring (n196284025 R, 70.9% of its kerb)"
+   ],
+   "half of it or more outside every paid area": [
+    "Roel Langerakweg (n179274086 L, 56.6% of its kerb)",
+    "Berglustlaan (n600361300 R, 71.6% of its kerb)",
+    "Weissenbruchlaan (n187282060 R, 68.6% of its kerb)"
+   ]
+  },
+  "coverRule": "A side is drawn when its parking stretches cover 40% or more of its kerb (the block less 10 m at each end)"
+ },
+ "out": {
+  "blocks": 5823,
+  "sides": 8718,
+  "bothSides": 2895,
+  "rules": 69270,
+  "byKind": {
+   "paid": 8718
+  },
+  "km": {
+   "paid": 501.1,
+   "free": 0
+  },
+  "neighbourhoods": 60,
+  "noNeighbourhood": 2,
+  "segmentsMB": 3.65
+ },
+ "paidFacts": {
+  "sides": 8718,
+  "rates": {
+   "€3.04": 5726,
+   "€7.32": 532,
+   "€5.08": 2456,
+   "€3.04 / €5.08": 4
+  },
+  "entries": {
+   "p1": {
+    "rate": "€3.04"
+   },
+   "p2": {
+    "rate": "€7.32"
+   },
+   "p3": {
+    "rate": "€5.08"
+   },
+   "p4": {
+    "rate": "€5.08",
+    "zone": "Stop & Shop: €0.20 the first half hour"
+   },
+   "p5": {
+    "rate": "€3.04",
+    "zone": "Stop & Shop: €0.20 the first half hour"
+   },
+   "p6": {
+    "rate": [
+     "€3.04",
+     "€5.08"
+    ]
+   }
+  },
+  "examples": [
+   {
+    "c": "n600361331",
+    "side": "R",
+    "areas": [
+     "310"
+    ],
+    "rates": [
+     3.04
+    ],
+    "fares": [
+     "TAR03"
+    ],
+    "multi": false
+   },
+   {
+    "c": "n179271003",
+    "side": "L",
+    "areas": [
+     "510"
+    ],
+    "rates": [
+     3.04
+    ],
+    "fares": [
+     "TAR03"
+    ],
+    "multi": false
+   },
+   {
+    "c": "n179271003",
+    "side": "R",
+    "areas": [
+     "510"
+    ],
+    "rates": [
+     3.04
+    ],
+    "fares": [
+     "TAR03"
+    ],
+    "multi": false
+   },
+   {
+    "c": "n183266003",
+    "side": "L",
+    "areas": [
+     "250"
+    ],
+    "rates": [
+     3.04
+    ],
+    "fares": [
+     "TAR03"
+    ],
+    "multi": false
+   },
+   {
+    "c": "n183266003",
+    "side": "R",
+    "areas": [
+     "250"
+    ],
+    "rates": [
+     3.04
+    ],
+    "fares": [
+     "TAR03"
+    ],
+    "multi": false
+   },
+   {
+    "c": "n600725125",
+    "side": "L",
+    "areas": [
+     "510"
+    ],
+    "rates": [
+     3.04
+    ],
+    "fares": [
+     "TAR03"
+    ],
+    "multi": false
+   }
+  ]
+ },
+ "holidays": {
+  "kept": {
+   "2026-01-01": "New Year's Day",
+   "2026-02-17": "Chinese New Year",
+   "2026-03-04": "Holi Phagwa",
+   "2026-03-20": "Eid al-Fitr",
+   "2026-04-05": "Easter Sunday",
+   "2026-04-06": "Easter Monday",
+   "2026-04-27": "King's Day",
+   "2026-05-05": "Liberation Day",
+   "2026-05-14": "Ascension Day",
+   "2026-05-18": "Rotterdam Reconstruction Day",
+   "2026-05-24": "Whit Sunday",
+   "2026-05-25": "Whit Monday",
+   "2026-05-27": "Eid al-Adha",
+   "2026-07-26": "Summer Carnival",
+   "2026-09-05": "World Port Days",
+   "2026-09-12": "Rosh Hashanah",
+   "2026-12-25": "Christmas Day",
+   "2026-12-26": "Boxing Day",
+   "2027-01-01": "New Year's Day",
+   "2027-12-25": "Christmas Day"
+  },
+  "free": [
+   "2026-01-01",
+   "2026-04-05",
+   "2026-05-24",
+   "2026-12-25"
+  ],
+  "asSunday": [
+   "2026-02-17",
+   "2026-03-04",
+   "2026-03-20",
+   "2026-04-06",
+   "2026-04-27",
+   "2026-05-05",
+   "2026-05-14",
+   "2026-05-18",
+   "2026-05-25",
+   "2026-05-27",
+   "2026-07-26",
+   "2026-09-05",
+   "2026-09-12",
+   "2026-12-26",
+   "2027-01-01",
+   "2027-12-25"
+  ],
+  "source": [
+   "https://lokaleregelgeving.overheid.nl/CVDR749974",
+   "https://zoek.officielebekendmakingen.nl/gmb-2026-567243.html"
+  ],
+  "rule": "The City's decrees: on a free day (2026: 1 January, Easter Sunday, Whit Sunday, Christmas Day) no paid hours; on a day charged as a Sunday each paid side's Sunday hours, as rules on the listed dates (segments.json dates.sundays).",
+  "againstRdw": {
+   "agree": 19,
+   "differ": [
+    "2026-07-25: the City nothing, RDW sunday",
+    "2026-07-26: the City sunday, RDW nothing"
+   ]
+  }
+ }
+}
