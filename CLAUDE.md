@@ -708,6 +708,17 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   whose lines cover under 60% of its curb is drawn only along them (scripts/cities/lisbon.mjs `sideSpans`): its block is cut into
   pieces, ids `<block>.1`, `.2`, each carrying the sides drawn along it (one side draws on the centerline, the page's way). See
   docs/multi-city/lisbon.md.
+  German the same way through lib/i18n-de.js (city.json `languages` + `words_de`), in three dialects over one set of tables:
+  Switzerland's (`'de-CH'`, the base: "parkieren", "Busse", ss for ß; Basel, on its own branch), Germany's (`'de'`) and Austria's
+  (`'de-AT'`, Vienna: Germany's spelling, then the AT tables: "Kurzparkzone" for a paid side, "Parkpickerl", "Ladezone", "Halte- und
+  Parkverbot", "Organstrafverfügung", "Jänner", "18.30 Uhr", "3,40 Euro"). Austria's words live only in the AT tables, so the Swiss and
+  German words never change (lib/i18n-de.test.mjs pins them). Pages save `lang: 'de'`; lib/notify-core.js words a German watch by its
+  city's `dialect` (configs.mjs, de-CH or de-AT; else Germany's). Vienna (a preview since 2026-12-18): a zone fill on the City's own
+  data, all CC BY 4.0 ("Datenquelle: Stadt Wien – data.wien.gv.at"): the City's street graph, its multi-purpose map's parking surfaces
+  (a side is drawn where they cover 40% of it, so main roads stay blank), the short-stay zone's hours (Monday to Friday 9 to 22, 2
+  hours, €3.40, werktags: holidays off), and the City's own lines cutting a block where they apply (shopping streets' hours, loading
+  zones' windows with the zone's paid hours around them, residents' spots at every hour); the card names the Parkpickerl that parks free
+  there. See docs/multi-city/vienna.md.
   A side inside its window reads in the page's language wherever it shows (2026-12-15, after French pages said "RESTRICTED / SWEEPING
   NOW"): the verdict, the facts and schedule line, the other side's row, the hover card, the car pill and its label, the alerts toast
   and the watch's pushes. sweep-window-words.test.mjs runs every language page (and Buenos Aires's and Brazil's dialects) in a VM, draws
