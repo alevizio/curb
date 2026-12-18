@@ -78,19 +78,38 @@ export function cityFacts(id) {
 // A city of kinds of curb (city.json `kinds`: Austin): its sides by kind as its map reads them (lib/city.js), paid in its hours,
 // time limited (free up to a longest stay in its hours: Geneva's Blue Zone, Copenhagen's 3 hour zones), no parking at set hours,
 // never open, or free, and whether its paid and its no parking rules stop on holidays ('stop', 'run' or 'mixed'; null without
-// such rules).
+// such rules). Paid curbs whose holidays are priced as Sundays are 'sunday' (Amsterdam, "Op feestdagen gelden dezelfde
+// parkeertarieven en tijden als op zondagen": every paid rule that runs on holidays is on a list of them at its side's Sunday hours
+// and rate; `sundays` those dates, `freeDays` the other holidays' names, free: King's Day), and mixed ones where most paid sides
+// charge on holidays 'mostRun' (Sydney's every-day signs).
 function kindsOf(c, seg) {
   const place = globalThis.makeCity(c), n = { paid: 0, disc: 0, hours: 0, never: 0, free: 0 }, hol = { paid: new Set(), ban: new Set() };
+  const H = c.holidays || {}, win = (r) => [r[1], r[2], r[7] ?? ''].join('|'), sundays = new Set();
+  let paidSides = 0, freeSides = 0, sundayPriced = true;
   for (const b of wholeBlocks(seg.b)) {
     const kind = new Map(place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));
     for (const [side, , rules] of b.d) {
       const k = kind.get(side);
       n[k === 'nostop' ? 'never' : k || 'hours']++;
       for (const r of rules) if (r[5] & 128) hol.paid.add(!!(r[5] & 1)); else if (r[5] & 32) hol.ban.add(!!(r[5] & 1));
+      // its paid hours on holidays: none (free then), or the side's Sunday hours on a list of holidays
+      const paid = rules.filter((r) => r[5] & 128), onHol = paid.filter((r) => r[5] & 1);
+      if (!paid.length) continue;
+      paidSides++;
+      if (!onHol.length) { freeSides++; continue; }
+      const sun = new Set(paid.filter((r) => r[0] === 0 && !(r[5] & 1)).map(win));
+      for (const r of onHol) {
+        const days = r[0] === -1 ? (Array.isArray(r[6]) ? r[6] : (seg.dates || {})[r[6]]) || [] : [];
+        if (!days.length || !days.every((d) => H[d]) || !sun.has(win(r))) sundayPriced = false;
+        days.forEach((d) => sundays.add(d));
+      }
+      if ([...sun].some((w) => !onHol.some((r) => win(r) === w))) sundayPriced = false;
     }
   }
   const mode = (s) => (!s.size ? null : s.size > 1 ? 'mixed' : s.has(true) ? 'run' : 'stop');
-  return { ...n, paidHol: mode(hol.paid), banHol: mode(hol.ban) };
+  const paidMode = mode(hol.paid), paidHol = paidMode !== 'mixed' ? paidMode : sundayPriced ? 'sunday' : freeSides * 2 < paidSides ? 'mostRun' : 'mixed';
+  return { ...n, paidHol, banHol: mode(hol.ban), ...(paidHol === 'sunday' ? { sundays: [...sundays].sort(),
+    freeDays: [...new Set(Object.keys(H).sort().filter((d) => !sundays.has(d)).map((d) => H[d]))] } : {}) };
 }
 
 // Boston's entry on the hub. Built by hand (boston-page.mjs, boston-pages.mjs), it has no city.json: its place and name come
@@ -325,21 +344,28 @@ const TODAY_SCRIPT = (tz, hol, t) => `<script>
 </script>`;
 // A city of kinds of curb: what a holiday stops, from its rules' flags (city.json words.holidays says it in the City's terms
 // instead), and "Do you pay to park today?" for any day, with the words the page's script says for today.
+// (holidays priced as Sundays: the ones free instead by name, Amsterdam's "King's Day")
+const andList = (xs) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const kindsHolidays = (K, owner) => [
-  { stop: `Paid curbs are free on the ${owner}'s holidays.`, run: 'Paid curbs charge on holidays too.', mixed: `Most paid curbs are free on the ${owner}'s holidays.` }[K.paidHol],
+  { stop: `Paid curbs are free on the ${owner}'s holidays.`, run: 'Paid curbs charge on holidays too.', mixed: `Most paid curbs are free on the ${owner}'s holidays.`,
+    mostRun: 'Most paid curbs charge on holidays too.',
+    sunday: `On the ${owner}'s holidays paid curbs charge as on a Sunday${K.freeDays && K.freeDays.length ? `, and on ${andList(K.freeDays)} they are free` : ''}.` }[K.paidHol],
   { stop: 'No parking hours stop on them.', run: 'No parking hours still apply on them.', mixed: 'Some no parking hours still apply on them.' }[K.banHol]].filter(Boolean).join(' ');
 const kindsHolidayLine = (K, owner) => `${kindsHolidays(K, owner)} CURB's colors and alerts already know.`.trim();
 function kindsToday(K, owner) {
-  const holiday = [{ stop: 'paid curbs are free.', run: 'paid curbs charge as usual.', mixed: 'most paid curbs are free.' }[K.paidHol],
-    { stop: 'No parking hours are off too.', run: 'No parking hours still apply.', mixed: 'Some no parking hours still apply.' }[K.banHol]].filter(Boolean).join(' ');
+  const ban = { stop: 'No parking hours are off too.', run: 'No parking hours still apply.', mixed: 'Some no parking hours still apply.' }[K.banHol];
+  const today = (paid) => [paid, ban].filter(Boolean).join(' ');
+  const holiday = today({ stop: 'paid curbs are free.', run: 'paid curbs charge as usual.', mixed: 'most paid curbs are free.', mostRun: 'most paid curbs charge as usual.',
+    sunday: 'paid curbs charge as on a Sunday.' }[K.paidHol]);
+  // (a holiday priced as a Sunday, or free when it is none of them: Amsterdam's King's Day)
   return { answer: `At a paid curb, in the hours it posts: tap your curb on the map for them. ${kindsHolidays(K, owner)}`,
-    data: { holiday, day: 'paid curbs charge in their posted hours. Tap your curb on the map for its hours.' } };
+    data: { holiday, day: 'paid curbs charge in their posted hours. Tap your curb on the map for its hours.', ...(K.sundays ? { sundays: K.sundays, free: today('paid curbs are free.') } : {}) } };
 }
 const KINDS_TODAY_SCRIPT = (tz, hol, t) => `<script>
 (function(){
   var e=document.getElementById('today'); if(!e)return;
   var H=${jsonLd(hol)}, T=${jsonLd(t)}, tz=${JSON.stringify(tz)}, now=new Date(), iso=now.toLocaleDateString('en-CA',{timeZone:tz});
-  e.textContent=H[iso]?'Today is '+H[iso]+': '+T.holiday:'Today, '+now.toLocaleDateString('en-US',{timeZone:tz,weekday:'long',month:'long',day:'numeric'})+', is not a holiday: '+T.day;
+  e.textContent=H[iso]?'Today is '+H[iso]+': '+${t.sundays ? '(T.sundays.indexOf(iso)<0?T.free:T.holiday)' : 'T.holiday'}:'Today, '+now.toLocaleDateString('en-US',{timeZone:tz,weekday:'long',month:'long',day:'numeric'})+', is not a holiday: '+T.day;
   e.hidden=false;
 })();
 </script>`;
