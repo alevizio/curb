@@ -2049,6 +2049,9 @@ async function loadRanges(poly){
 function fmtRange(cnn){const g=rangeCache[cnn];return g?(g.lo===g.hi?g.lo:g.lo+' to '+g.hi)+' ':'';}
 // DataSF limits read "20th St  -  Liberty St": show the cross streets as a range, no dash
 function fmtLimits(s){return String(s||'').replace(/\s+-\s+/g,' to ');}
+// the cross streets after the street on the card and the hover card, " · 20th St to Liberty St"; nothing where a block has none
+// (a city's segments.json `l` empty: Brisbane's Caxton Street read "Caxton Street ·")
+function blkHtml(s){return s?` <span class="blk">· ${fmtLimits(s)}</span>`:'';}
 // sign-badge window, compact enough for the 66px badge: "8 TO 10AM", "10AM TO 12PM"
 function badgeWin(f,t){const a=fmtHour(f),b=fmtHour(t);if(!a||!b)return a||b;return (a.slice(-2)===b.slice(-2)?a.slice(0,-2):a)+' TO '+b;}
 // A side's posted holiday schedule (DataSF weekday 'Holiday', lib/sweep-core.js): its own rule, swept on minor
@@ -2184,7 +2187,7 @@ function verdictClass(ns){
 }
 function previewHtml(group, side){
   if(side.kind)return `<div class="tip-head">${KIND[side.kind].v}</div>
-    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
+    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'}${blkHtml(group.limits)}</div>
     <div class="tip-side">${side.blockside||'Curbside'}</div>`;
   const ns=side.ns, now=new Date(), so=seasonFor(side.rows,ns);
   const r=side.row||side.rows[0];  // the rule that produced ns — rows[0] can be a different weekday
@@ -2195,7 +2198,7 @@ function previewHtml(group, side){
   const rpp=nearestRpp(side.mid);
   const e=enfFor(group.cnn, normDay(r.weekday));
   return `<div class="tip-head${so?' sn':''}">${head}</div>
-    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></div>
+    <div class="tip-where">${fmtRange(group.cnn)}${group.corridor||'This block'}${blkHtml(group.limits)}</div>
     <div class="tip-side">${side.blockside||'Curbside'} · ${ban?'no parking':'sweeps'} ${day} ${fmtHour(r.fromhour)} to ${fmtHour(r.tohour)}</div>
     <div class="tip-next ${rp.cls}">${so?so.next:rp.txt}</div>
     ${e?`<div class="tip-enf">${ICONS.target} Ticketed ~${fmtMin(e.avg)} · earliest ${fmtMin(e.lo)}</div>`:''}
@@ -2408,7 +2411,7 @@ function openSheet(group, activeKey){
     <div class="peek" id="peekBox">
     <div class="verdict ${vClass}"><span class="kicker">${kicker}</span>
       <div class="headrow"><span class="head">${head}</span></div>${_season?`<span class="vnext">${_season.next}</span>`:''}</div>
-    <div class="where"><span class="wtxt"><span id="rangeSlot">${fmtRange(group.cnn)}</span>${group.corridor||'This block'} <span class="blk">· ${fmtLimits(group.limits)}</span></span><span class="hmeter" id="headMeter" style="display:none" title="Metered curb: pay at the meter; it shows the hours &amp; rates">${METER_ICON}Metered</span></div>
+    <div class="where"><span class="wtxt"><span id="rangeSlot">${fmtRange(group.cnn)}</span>${group.corridor||'This block'}${blkHtml(group.limits)}</span><span class="hmeter" id="headMeter" style="display:none" title="Metered curb: pay at the meter; it shows the hours &amp; rates">${METER_ICON}Metered</span></div>
     <div id="towSlot" data-cnn="${group.cnn}" data-side="${active.blockside||''}">${towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}</div>
     <div class="chips"><span class="chip rpp" id="rppSlot" style="display:none"></span></div>
     ${_holNote}
@@ -2519,7 +2522,7 @@ function openSheet(group, activeKey){
     const url=location.origin+'/sydney?b='+group.cnn+(active.blockside?'&side='+encodeURIComponent(active.blockside):'');
     const r0=active.row||active.rows[0];
     const e=enfFor(group.cnn, normDay(r0.weekday));
-    const text=`${group.corridor||'This block'} (${fmtLimits(group.limits)}): sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
+    const text=`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
       +(e?`, tickets usually ~${fmtMin(e.avg)}`:'');
     shareOut(text,url,'Link copied. Text it to whoever asked.','block_shared');
   };
@@ -2528,7 +2531,7 @@ function openSheet(group, activeKey){
   document.getElementById('parkShareBtn').onclick=()=>{
     _choice.hidden=true;
     const url=location.origin+(CITY_PAGE[CITY]||'/')+'?b='+encodeURIComponent(group.cnn)+'&side='+encodeURIComponent(active.key)+'&car='+myCarStyle();
-    const text=`I parked on ${group.corridor||'this block'} (${fmtLimits(group.limits)})${active.blockside?', '+(SIDE_ABBR[active.blockside]||active.blockside)+' side':''}.`
+    const text=`I parked on ${group.corridor||'this block'}${group.limits?` (${fmtLimits(group.limits)})`:''}${active.blockside?', '+(SIDE_ABBR[active.blockside]||active.blockside)+' side':''}.`
       +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');
     shareOut(text,url,'Link copied. Send it to whoever needs the car.','parked_shared');
   };
@@ -2681,7 +2684,7 @@ function downloadICS(street,block,ns){
   const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//CURB//Sydney Sweeping//EN','CALSCALE:GREGORIAN',
     'BEGIN:VEVENT','UID:curb-'+Date.now()+'@sweep','DTSTAMP:'+dt(new Date()),
     'DTSTART:'+dt(ns.start),'DTEND:'+dt(ns.end),
-    'SUMMARY:🧹 Move car: street sweeping ('+street+')','LOCATION:'+street+' · '+block,
+    'SUMMARY:🧹 Move car: street sweeping ('+street+')','LOCATION:'+street+(block?' · '+block:''),
     'DESCRIPTION:Street sweeping starts now. Move your car. Block: '+block,
     'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Move your car in 30 min','END:VALARM',
     'END:VEVENT','END:VCALENDAR'].join('\r\n');
@@ -2702,7 +2705,7 @@ function openGoogleCal(street,block,ns){
   const u='https://calendar.google.com/calendar/render?action=TEMPLATE'
     +'&text='+encodeURIComponent('🧹 Move car: street sweeping ('+street+')')
     +'&dates='+dt(ns.start)+'/'+dt(ns.end)+'&ctz=Australia/Sydney'
-    +'&location='+encodeURIComponent(street+' · '+block)
+    +'&location='+encodeURIComponent(street+(block?' · '+block:''))
     +'&details='+encodeURIComponent('Street sweeping starts. Move your car.\nBlock: '+block);
   window.open(u,'_blank','noopener');
 }
