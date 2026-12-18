@@ -1220,7 +1220,7 @@ try {
       && /\b(dom|seg|ter|qua|qui|sex|sáb)\. \d{1,2} (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\./.test(pt.bar),
       `in Portuguese: dates day first and the 24 hour clock (${pt.bar})`);
     // (Brazil's, São Paulo's: reais as Brazil writes them, "R$ 6,95 por hora", the Zona Azul, and none of Portugal's words)
-    if (sheets.paid && ptDialect === 'pt-BR') check(/^(R\$\s\d+,\d{2} por hora · )?máximo \d+ horas/.test(sheets.paid.card) && /Zona Azul/.test(sheets.paid.card) && /Estacionamento pago|Gratuito até/i.test(sheets.paid.verdict)
+    if (sheets.paid && ptDialect === 'pt-BR') check(/^(R\$\s\d+,\d{2} por hora · máximo|Máximo) \d+ horas/.test(sheets.paid.card) && /Zona Azul/.test(sheets.paid.card) && /Estacionamento pago|Grátis até/i.test(sheets.paid.verdict)
       && /multa de R\$\s\d+,\d{2}/.test(sheets.paid.text) && !/\b(coima|troço|lugar|rebocad|ecrã|Mude o carro)/i.test(all),
       `in Brazil's Portuguese: the paid card's price, hours and zone, and the fine, as Brazil writes them (${sheets.paid.card})`);
     else if (sheets.paid) check(/^(De )?\d+,\d{2}( a \d+,\d{2})?\s€\/hora|bilhete diário/.test(sheets.paid.card) && /Estacionamento pago|Gratuito até/i.test(sheets.paid.verdict) && /Tarifa (verde|amarela|vermelha|castanha)/.test(sheets.paid.card),

@@ -131,9 +131,11 @@ possessive without its article ("seu carro", "sua vaga"). The words are CET's an
 Digital), "vaga" for a space, **"quadra"** for a block (CET's own Zona Azul map calls a block face "face de quadra"; "quarteirão" is the
 whole block in São Paulo's speech, and Portugal's "troço" isn't Brazil's), "placa" for a sign (in Brazil a "sinal" is a traffic
 light), **multa**, **guinchado**, **feriado**, "Tire o carro" for moving it off the street, "estacionamento rotativo" in the city's
-sentences, tela, celular, compartilhar, baixar, "o app", "Ajustes" (the iPhone's Settings), "a Prefeitura". The 24 hour clock as the
-signs write it ("7h–19h", "até às 19h"), dates day first ("sex. 18 dez."), reais as Brazil writes them, the sign first ("R$ 6,95 por
-hora", "R$ 195,23"). A side on a weekday afternoon:
+sentences, tela, celular, compartilhar, baixar, "o app", "Ajustes" (the iPhone's Settings), "a Prefeitura", "Grátis até", "o CAD
+vencido", CET's "1 CAD vale 2 horas". The 24 hour clock as the signs write it ("7h–19h", "até às 19h", "até a 1h", a day's end "até às
+24h"), dates day first ("sex. 18 dez.", "1º de janeiro"), counts with a thousands point ("3.578 quadras"), reais as Brazil writes them,
+the sign first ("R$ 6,95 por hora", "R$ 195,23"), the districts with their articles ("no Tatuapé", "na Sé", "em Moema": lib/i18n-pt.js
+`SP_ART`). A side on a weekday afternoon:
 
     ESTACIONAMENTO PAGO
     ATÉ ÀS 19H
@@ -141,12 +143,12 @@ hora", "R$ 195,23"). A side on a weekday afternoon:
     R$ 6,95 por hora · máximo 2 horas
     Seg. a sex., 7h–19h · sábado, 7h–13h
     Zona Azul
-    Pague com um CAD (Cartão Azul Digital) num aplicativo da Zona Azul; não precisa deixar nada no painel
-    Sem CAD, ou depois do seu tempo: multa de R$ 195,23 e 5 pontos, e o carro pode ser guinchado.
+    Pague com um CAD (Cartão Azul Digital) em um aplicativo da Zona Azul; não precisa deixar comprovante no painel
+    Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado.
 
 The pushes (lib/notify-core.js `COPY_PT['pt-BR']`, by the city's `dialect`): a paid side has no alert, as Lisbon's; the parking timer
 says "⏱ Seu tempo está acabando" / "Suas 2 horas na Rua Augusta acabam às 15h40."; "I moved my car" is "Já tirei o carro" on the web
-push's button (api/send-notifications.js) and answers "Entendido" / "Tudo certo" / "Vaga removida". A sweep or no parking rule, which
+push's button (api/send-notifications.js) and answers "Entendido" / "Tudo certo" / "Vaga liberada". A sweep or no parking rule, which
 São Paulo hasn't, has Brazil's words too ("🧹 Amanhã tem limpeza", "a varrição passa às 7h", "Tire o carro antes. O carro pode ser
 guinchado."). Portugal's words never change: none of Brazil's runs on a `'pt-PT'` page or watch.
 
@@ -154,18 +156,28 @@ Two fixes to the shared layer came with it, and change Lisbon's pages too: a hol
 January 1, 2026", with its no-break spaces) read "Quinta-feira, January 1, 2026" and now reads "quinta-feira, 1 de janeiro de 2026";
 and the neighborhood words take the gender of the city's word ("todas as freguesias", "todos os bairros").
 
-### Phrases to read again (Brazilian Portuguese not checked by a native speaker)
+### Phrases read again (18 December, a second pass before launch; still no native speaker's read)
 
-- "até às 19h", "até à 1h": kept from Portugal's layer; Brazil writes both "até às 19h" and "até as 19h".
-- "Tire o carro" / "Já tirei o carro" (Portugal's "Mude o carro" / "Já mudei o carro"); "Mude o carro de lugar" would be the longer
-  alternative.
-- "Gratuito até" and "Gratuito o dia todo" (Brazil also says "Grátis até"); "Temporizador" for the parking timer.
-- "daqui a 3 h", "daqui a 30 min" (Brazil also says "em 3 h").
-- "Vaga removida" (Parking spot cleared), "Tudo certo" (You're set), "Desfeito" (Undone), "Conectado de novo. Atualizando." (Back online).
-- "Zona Azul de parque: R$ 6,95 o CAD, 2 horas cada" and "Zona Azul da Praça Charles Miller: R$ 6,95 o CAD, 3 horas cada" (the paid card's zone lines).
-- "É preciso pagar para estacionar em São Paulo hoje?" (the about page's question).
-- "🚨 20 MIN · NÃO É TREINAMENTO" (the drill voice's urgent push), "a varrição passa às 7h" (a sweep push São Paulo doesn't send today).
-- "O modo Foco ou o Não Perturbe segura os alertas." (iOS's Brazilian names for Focus and Do Not Disturb).
+Each page and push was read in Brazil's words at 390 px (the page in a browser, the readable pages and pushes as the tests build
+them). What changed, and what stayed:
+
+- Kept: "até às 19h" (Brazil writes it so, and CET writes "das 7h às 18h"); "Tire o carro" / "Já tirei o carro" (CET: "o veículo deve
+  ser retirado da vaga"); "Temporizador"; "daqui a 3 h"; "Tudo certo", "Desfeito"; "É preciso pagar para estacionar em São Paulo hoje?";
+  "a varrição passa às 7h".
+- "até à 1h" is "até a 1h" (Portugal's crase); a day's end is "até às 24h", as the card's "7h–24h": "ATÉ À MEIA-NOITE" broke in two
+  in the verdict at 390 px (Praça Charles Miller's weekdays).
+- "Gratuito até" is "Grátis até", a driver's word, also in "Grátis o dia todo" and the badges.
+- "Vaga removida" is "Vaga liberada" (the iPhone app's saved spot, freed once the car left), and its line "O CURB avisa você na
+  próxima vez que estacionar" (it read "onde estacionar", where to park); "Conectado de novo" is "Conexão restabelecida".
+- The zone lines are CET's phrase: "Zona Azul do parque: 1 CAD (R$ 6,95) vale 2 horas", "... da Praça Charles Miller: 1 CAD (R$ 6,95)
+  vale 3 horas"; the card's first line there read "4 hours max" in English and is "Máximo 4 horas".
+- "NÃO É TREINAMENTO" (a calque of "not a drill") is "NÃO É SIMULAÇÃO"; "O modo Foco ou o Não Perturbe pode silenciar os alertas".
+- "Sem CAD, ou depois do seu tempo" is "Sem CAD ou com o CAD vencido"; the parks are "do Ibirapuera" and "da Aclimação"; the
+  holiday places end "na Rua da Cantareira, junto ao Mercado Municipal".
+- English left on the readable pages: the about page's "NEXT" mark on the next holiday ("próximo", a stylesheet word the layer now
+  replaces, Lisbon's too) and the "Other streets" page's title, heading and lede.
+- Fixed width at 390 px: the bottom bar ("Toque na rua e veja as regras", one line with any date) and the ⓘ menu's two lines under
+  the city ("Como funciona em São Paulo", "As regras de cada rua, por bairro"), which were cut with an ellipsis.
 
 ## What the map can and cannot say
 
@@ -199,8 +211,10 @@ and the neighborhood words take the gender of the city's word ("todas as fregues
 `sao-paulo` joins PUBLIC in `scripts/cities/public.mjs` (its comment's date and Street View result are the owner's to fill), then the
 generators in [launch-when-approved.md](launch-when-approved.md)'s order (configs.mjs, city-page.mjs, boston-page.mjs,
 city-pages.mjs, city-hoods.mjs, `npm run build:hoodpages`), `node scripts/cities/og-city.mjs sao-paulo` (the share card in Brazil's
-Portuguese: "Saiba onde estacionar em São Paulo", a ZONA AZUL / SEG A SEX / 7 às 19 H sign, "Pago até às 19h", "com dados do
-GeoSampa") and `npm run build:llms`, with: /cities's first South America picture (`basemap/south-america.svg`, hub-map.mjs `PICTURES`:
+Portuguese: "São Paulo: saiba onde estacionar", a ZONA AZUL / SEG A SEX / 7 às 19 H sign in Geneva's cerulean, `og.sign` #0B8FCF
+(owner pick 2026-12-18, "Zona Azul blue"), "Pago hoje até às 19h", "com dados do GeoSampa"; the city's name first, as "em São Paulo"
+on the last line put its tilde under the line above, which read "ESTAÇIONAR", and "hoje" so the plate's screw sits between two words,
+not over the accent of "ATÉ") and `npm run build:llms`, with: /cities's first South America picture (`basemap/south-america.svg`, hub-map.mjs `PICTURES`:
 a picture alone, Brazil and Argentina from the equator to Mar del Plata; the maps zoomed out keep the Americas' outlines,
 north-america.json, whose window already reaches São Paulo) with São Paulo's pin and its card under Brazil; a first visit in São
 Paulo opening it (first-visit.test.mjs, check-first-visit.mjs); Request a city knowing it with or without its accents, as Sampa, by

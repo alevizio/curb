@@ -608,19 +608,20 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
     },
     words_pt: {
       name: 'São Paulo',
-      rule: 'A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) no aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques Ibirapuera e Aclimação, um CAD vale duas horas, quatro no máximo. Aos domingos e feriados é grátis, a não ser onde as placas dizem outra coisa.',
-      afterpass: 'Sem CAD, ou depois do seu tempo: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado.',
-      dataNotes: 'As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia com o lado pela numeração, as vagas e o horário. Cada uma foi colocada no seu lado da rua do OpenStreetMap ao longo da qual corre, e cada lado mostra o horário da maior parte da sua guia. Ficam de fora as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.',
-      alerts: 'Os alertas e os lembretes do calendário seguem a hora de São Paulo. Uma vaga paga não tem alerta: ative o temporizador, e ele avisa você antes de o seu tempo acabar.',
-      holidays: 'Nos feriados, a Zona Azul só funciona onde as placas dão horário de feriado: no entorno dos parques Ibirapuera, das Bicicletas, da Água Branca, da Aclimação e do Piqueri, do Museu do Ipiranga, na Praça Charles Miller e no Mercado da Cantareira. No resto da cidade é grátis.',
+      // (in a driver's words and CET's: "1 CAD vale 2 horas", "o CAD vencido", "no entorno do Parque do Ibirapuera")
+      rule: 'A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Aos domingos e feriados é grátis, a não ser onde as placas dizem outra coisa.',
+      afterpass: 'Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado.',
+      dataNotes: 'As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada no lado da rua do OpenStreetMap que ela acompanha, e cada lado mostra o horário da maior parte da sua guia. Ficam de fora as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.',
+      alerts: 'Os alertas e os lembretes do calendário seguem o horário de São Paulo. Uma vaga paga não tem alerta: ative o temporizador, e ele avisa você antes de o tempo acabar.',
+      holidays: 'Nos feriados, a Zona Azul só funciona onde as placas indicam horário de feriado: no entorno dos parques do Ibirapuera, das Bicicletas, da Água Branca, da Aclimação e do Piqueri; no entorno do Museu do Ipiranga; na Praça Charles Miller; e na Rua da Cantareira, junto ao Mercado Municipal. No resto da cidade é grátis.',
       source: 'os dados abertos do GeoSampa',
       credit: 'Zona Azul: GeoSampa / Prefeitura de São Paulo, fonte CET (CC BY-SA 4.0). Ruas: © colaboradores do OpenStreetMap (ODbL).',
-      fineNote: 'Estacionar sem CAD, ou depois do seu tempo: infração grave (CTB, art. 181, XVII), multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado',
-      paidNote: 'Pague com um CAD (Cartão Azul Digital) num aplicativo da Zona Azul; não precisa deixar nada no painel',
-      paidAfterpass: 'Sem CAD, ou depois do seu tempo: multa de R$ 195,23 e 5 pontos, e o carro pode ser guinchado.',
+      fineNote: 'Estacionar sem CAD ou com o CAD vencido: infração grave (CTB, art. 181, XVII), multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado',
+      paidNote: 'Pague com um CAD (Cartão Azul Digital) em um aplicativo da Zona Azul; não precisa deixar comprovante no painel',
+      paidAfterpass: 'Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos, e o carro pode ser guinchado.',
       tagline: 'as vagas da Zona Azul de cada rua',
-      zones: { 'Zona Azul': 'Zona Azul', 'Zona Azul by the park: R$6.95 a CAD, 2 hours each': 'Zona Azul de parque: R$ 6,95 o CAD, 2 horas cada',
-        'Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each': 'Zona Azul da Praça Charles Miller: R$ 6,95 o CAD, 3 horas cada' },
+      zones: { 'Zona Azul': 'Zona Azul', 'Zona Azul by the park: R$6.95 a CAD, 2 hours each': 'Zona Azul do parque: 1 CAD (R$ 6,95) vale 2 horas',
+        'Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each': 'Zona Azul da Praça Charles Miller: 1 CAD (R$ 6,95) vale 3 horas' },
       // the readable pages' own words for this city's sources (scripts/cities/city-pages.mjs portugueseOf)
       pages: {
         'Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET)': 'Zona Azul (GeoSampa, Prefeitura de São Paulo; fonte: CET)',
@@ -637,10 +638,11 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
         'ODbL 1.0, © OpenStreetMap contributors': 'ODbL 1.0, © colaboradores do OpenStreetMap', 'CET page': 'página da CET', 'Concession page': 'página da concessionária',
       },
     },
-    // the share card (scripts/cities/og-city.mjs) in Brazil's Portuguese: a Zona Azul sign and the verdict
-    og: { h1: 'Saiba onde<br>estacionar<br>em São Paulo', h1Size: 60, sub: 'A Zona Azul de cada rua, com o horário e o preço.',
+    // the share card (scripts/cities/og-city.mjs) in Brazil's Portuguese: a Zona Azul sign and the verdict, the sign in Geneva's
+    // cerulean (og.sign: owner pick 2026-12-18, "Zona Azul blue", not CURB's red)
+    og: { h1: 'São Paulo:<br>saiba onde<br>estacionar', h1Size: 60, sub: 'A Zona Azul de cada rua, com o horário e o preço.',
       from: 'com dados do GeoSampa', no: 'ZONA<br>AZUL', days: 'SEG A SEX', time: '7 <span class="to">às</span> 19 <small>H</small>', tow: '',
-      plate: 'Pago <em>até às 19h</em>' },
+      plate: 'Pago hoje <em>até às 19h</em>', sign: '#0B8FCF' },
   };
 }
 
