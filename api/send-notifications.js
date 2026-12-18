@@ -133,9 +133,12 @@ const MOVED_ACTIONS_IT = [{ action: 'moved', title: "Ho spostato l'auto" }];
 const MOVED_ACTIONS_PT = [{ action: 'moved', title: 'Já mudei o carro' }];
 const MOVED_ACTIONS_DA = [{ action: 'moved', title: 'Jeg har flyttet bilen' }];
 const MOVED_ACTIONS_DE = [{ action: 'moved', title: 'Auto weggefahren' }];   // a German watch's (lib/i18n-de.js: Basel)
+// a Czech watch's (spot.lang 'cs': Prague): the car, never the person, since Czech's past tense says the person's gender
+const MOVED_ACTIONS_CS = [{ action: 'moved', title: 'Auto je přeparkované' }];
 const movedActions = (spot) => (spot.lang === 'fr' ? (cityOf(spot).dialect === 'fr-FR' ? MOVED_ACTIONS_FR_FR : MOVED_ACTIONS_FR)
   : spot.lang === 'es' ? MOVED_ACTIONS_ES : spot.lang === 'sv' ? MOVED_ACTIONS_SV : spot.lang === 'it' ? MOVED_ACTIONS_IT
-  : spot.lang === 'pt' ? MOVED_ACTIONS_PT : spot.lang === 'da' ? MOVED_ACTIONS_DA : spot.lang === 'de' ? MOVED_ACTIONS_DE : MOVED_ACTIONS);
+  : spot.lang === 'pt' ? MOVED_ACTIONS_PT : spot.lang === 'da' ? MOVED_ACTIONS_DA : spot.lang === 'de' ? MOVED_ACTIONS_DE
+  : spot.lang === 'cs' ? MOVED_ACTIONS_CS : MOVED_ACTIONS);
 const sweepPush = (due) => SWEEP_KEYS.includes(due.key);
 const movedData = (spot, car) => ({
   sweep: spot.nextSweepISO,

@@ -57,6 +57,9 @@ const DAY_DA = { Sun: 'søn.', Mon: 'man.', Tue: 'tirs.', Wed: 'ons.', Thu: 'tor
 // a German page's test (lib/i18n-de.js: Basel, Vienna), the hour in its city's dialect ("18.30 Uhr" in Switzerland and Austria)
 const LABEL_DE = { eve: 'Am Vorabend', morn: 'Am Morgen', lead: '30 Min. vorher', tonight: 'Am Vorabend' };
 const DAY_DE = { Sun: 'So', Mon: 'Mo', Tue: 'Di', Wed: 'Mi', Thu: 'Do', Fri: 'Fr', Sat: 'Sa' };
+// a Czech page's test (lib/i18n-cs.js: Prague)
+const LABEL_CS = { eve: 'Večer předem', morn: 'Ráno v den čištění', lead: '30 min předem', tonight: 'Večer předem' };
+const DAY_CS = { Sun: 'ne', Mon: 'po', Tue: 'út', Wed: 'st', Thu: 'čt', Fri: 'pá', Sat: 'so' };
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') { res.status(405).json({ error: 'POST only' }); return; }
@@ -89,7 +92,7 @@ export default async function handler(req, res) {
       // the page's language, so a French or Spanish page's test reads in its language
       ...langField(real.lang),
     };
-    const fr = spot.lang === 'fr', es = spot.lang === 'es', sv = spot.lang === 'sv', nl = spot.lang === 'nl', it = spot.lang === 'it', pt = spot.lang === 'pt', da = spot.lang === 'da', de = spot.lang === 'de';
+    const fr = spot.lang === 'fr', es = spot.lang === 'es', sv = spot.lang === 'sv', nl = spot.lang === 'nl', it = spot.lang === 'it', pt = spot.lang === 'pt', da = spot.lang === 'da', de = spot.lang === 'de', cs = spot.lang === 'cs';
     const a = city.core.alertAnchors(sweep);
     const fireAt = { eve: +a.eve, morn: sweep - 2 * 3600e3, lead: sweep - 30 * 60000, tonight: +a.tonight };
     // "all" replays the caller's ACTUAL cadence (Light=1, Normal=2, Intense=3; a night sweep = tonight).
@@ -99,7 +102,7 @@ export default async function handler(req, res) {
       // a declared rule's push (Toronto's snow routes) comes when the City declares it, at no set time; a weekly rule's
       // (Duluth) on the Sunday the side closes, at its hour (r.at)
       const title = r.key === 'winter' && r.at ? `Test · Before your side closes (${dayName(Date.parse(r.at), city.tz)} ${localHour(r.at, city.tz)})`
-        : r.key === 'winter' ? (fr ? 'Test · Quand la Ville l’annonce' : es ? 'Prueba · Cuando la Ciudad lo anuncie' : sv ? 'Test · När staden meddelar det' : nl ? 'Test · Wanneer de gemeente het afkondigt' : it ? 'Prova · Quando lo annuncia il Comune' : pt ? 'Teste · Quando a Câmara o anunciar' : da ? 'Test · Når kommunen melder det' : de ? 'Test · Wenn die Behörde es anordnet' : 'Test · When the City declares it')
+        : r.key === 'winter' ? (fr ? 'Test · Quand la Ville l’annonce' : es ? 'Prueba · Cuando la Ciudad lo anuncie' : sv ? 'Test · När staden meddelar det' : nl ? 'Test · Wanneer de gemeente het afkondigt' : it ? 'Prova · Quando lo annuncia il Comune' : pt ? 'Teste · Quando a Câmara o anunciar' : da ? 'Test · Når kommunen melder det' : de ? 'Test · Wenn die Behörde es anordnet' : cs ? 'Test · Až to město vyhlásí' : 'Test · When the City declares it')
         : fr ? `Test · ${LABEL_FR[r.key]} (${DAY_FR[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'fr')})`
         : es ? `Prueba · ${LABEL_ES[r.key]} (${DAY_ES[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'es')})`
         : sv ? `Test · ${LABEL_SV[r.key]} (${DAY_SV[dayName(fireAt[r.key], city.tz)]} kl. ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'sv')})`
@@ -108,6 +111,7 @@ export default async function handler(req, res) {
         : pt ? `Teste · ${LABEL_PT[r.key]} (${DAY_PT[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'pt')})`
         : da ? `Test · ${LABEL_DA[r.key]} (${DAY_DA[dayName(fireAt[r.key], city.tz)]} kl. ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'da')})`
         : de ? `Test · ${LABEL_DE[r.key]} (${DAY_DE[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, city.dialect === 'de-CH' || city.dialect === 'de-AT' ? city.dialect : 'de')})`
+        : cs ? `Test · ${LABEL_CS[r.key]} (${DAY_CS[dayName(fireAt[r.key], city.tz)]} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, 'cs')})`
         : `Test · ${LABEL[r.key]} (${dayName(fireAt[r.key], city.tz)} ${localHour(new Date(fireAt[r.key]).toISOString(), city.tz, city.gb ? 'en-GB' : undefined)})`;
       // the push's title, then its body (a German title can end in "Min.": one period)
       return { key: r.key, tag: testTag(r.key), title, body: `${r.title}${/\.$/.test(r.title) ? '' : '.'} ${r.body}`, urgent: r.urgent };
