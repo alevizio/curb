@@ -18,7 +18,9 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import '../../lib/sweep-core.js';
 import '../../lib/city-configs.js';
+import '../../lib/city.js';
 import '../../lib/i18n-gb.js';
 import { isPublic, seoWords, jsonLd, fahrenheit } from './public.mjs';
 
@@ -113,6 +115,25 @@ const mixRes=rows=>{const m=mixNow(rows);return !!(m&&m.cur);};
 function mixStatus(r){const P=r.kindRules,t=Math.floor(Date.now()/6e4);
   if(P._t!==t){const m=mixNow(r.mix);P._t=t;P._st=!m?statusFor(null):m.on?{rank:KIND.paid.rank,color:kindColor('paid')}:m.cur?{rank:5,color:getCSS('--red')}:${lim ? "m.lon?{rank:KIND.disc.rank,color:kindColor('disc')}:mixFree(m)?{rank:2,color:getCSS('--green')}:" : ''}statusFor(m.arm);}
   return P._st;}`;
+
+// The welcome card's key on a page with no sweeping: the rows the bottom bar's legend shows there (index.html initMapBar, with the
+// mixed and Blue Zone edits below), in its order, words and colors: the colors the city's curbs take, then the kinds it draws. The
+// rows are lib/city.js's, a side markMix (MIX_JS) marks as paid beside other hours read as the page reads it. → [[color, words, true]]
+function legendKey(c, data, { MIX, mixLim, disc, limitName }) {
+  const place = globalThis.makeCity(c), has = new Set();
+  for (const b of data.b) {
+    const rows = place.rowsOf(b), sides = new Map(), mix = new Map();   // (a mixed side's row → whether its side has time limited hours)
+    for (const r of rows) if (!r.kind) { const k = r.cnn + '|' + (r.blockside || r.cnnrightleft || 'C'); sides.set(k, [...(sides.get(k) || []), r]); }
+    for (const s of sides.values()) {
+      const lim = mixLim && s.some((r) => MIX_LIM.test(r.flags));
+      if (s.some((r) => r.flags & 128) && (lim || (MIX && s.some((r) => MIX.test(r.flags))))) for (const r of s) mix.set(r, lim);
+    }
+    for (const r of rows) has.add(r.kind || (!mix.has(r) ? 'timed' : mix.get(r) && (r.flags & 512) ? (has.add('disc'), 'free') : mix.get(r) && (r.flags & 128) ? 'paid' : 'mix'));
+  }
+  return [['--green', 'Clear', has.has('free') || has.has('timed')], ['--amber', 'Soon', has.has('timed')], ['--red', 'Now', has.has('timed') || has.has('mix')],
+    ['--meter', 'Paid', has.has('paid')], ...(disc ? [['--disc', limitName, has.has('disc')]] : []), ['--gray', 'Never', has.has('never')],
+    ['--ink', 'No stopping', has.has('nostop')]].filter(([, , on]) => on);
+}
 
 // The French of a winter rule's own words, as phrases: [english, french] from city.json winter and words_fr.winter
 function winterFr(c) {
@@ -376,6 +397,9 @@ function cityPage(id) {
   const zones = !!(c.winter && c.winter.nightly && c.winter.nightly.zones);   // closures by zone (Trois-Rivières)
   // no sweeping at all, only no parking and declared rules (Toronto; not Chicago, whose winter ban sits beside its sweeps)
   const onlyBans = bans && data.b.every((b) => b.d.every(([, , rules]) => rules.every((r) => r[5] & 36)));
+  // no sweeping at all in a city of kinds of curb: its rules are paid, time limited or no parking hours (Lisbon, Barcelona, Paris,
+  // Amsterdam; not Sydney, whose Chatswood has sweeping bans)
+  const sweepless = !!c.kinds && !data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => !(r[5] & (4 | 32 | 128 | 512)))));
   // The credit line a City asks for (Toronto: its Open Government Licence), in the menu and the welcome card
   const credit = c.credit || '';
 
@@ -858,7 +882,12 @@ if(CAN_HOVER){
   // city.fine is a clearway's, $339)
   if (c.kindFines) edits.push(['a kind\'s own fine', "else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);",
     `else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&${JSON.stringify(c.kindFines).replace(/</g, '\\u003c')}[_kind])${c.kindFines.sweep ? `||(!_kind&&!active.rows.some(r=>r.flags&32)&&${js(c.kindFines.sweep)})` : ''}${loading && c.kindFines.loading ? `||(isLoadingRow(active.row)&&${js(c.kindFines.loading)})` : ''}||_cfg.fine,'']);`]);
-  if (onlyBans) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
+  if (onlyBans && !sweepless) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
+  // a city with no sweeping (paid, time limited and no parking hours: Lisbon, Barcelona, Paris, Amsterdam): the welcome card's key
+  // is the bottom bar's legend on that page, its words and colors (legendKey), never "sweeps soon" ("limpeza em breve" in Lisbon)
+  if (sweepless) edits.push(['welcome key: the legend\'s rows', '    <span class="k"><i style="background:var(--green)"></i>clear</span>\n'
+    + '    <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>\n    <span class="k"><i style="background:var(--red)"></i>move it now</span>',
+    legendKey(c, data, { MIX, mixLim, disc, limitName }).map(([color, words]) => `    <span class="k"><i style="background:var(${color})"></i>${esc(words)}</span>`).join('\n')]);
   // British English (lib/i18n-gb.js): the page says so before it renders, for screen readers and search engines
   if (british) edits.push(['British English', '<html lang="en">', `<html lang="${aussie ? 'en-AU' : 'en-GB'}">`]);
   // permit holders' hours (rule flag 256: Camden; Amsterdam's vergunninghouders, Gent's residents): a no parking rule for a car
