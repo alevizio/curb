@@ -543,6 +543,13 @@ export function cityJson({ lats, lngs, holidays, fetched, zonesDe }) {
     fineNote: 'No valid Parkschein, or staying past the longest stay: an Organstrafverfügung (a ticket on the car) of €50, to pay within 14 days. Unpaid, an Anonymverfügung or a Strafverfügung follows by post, for more. A car in a loading zone in its hours can be towed',
     agency: 'Stadt Wien', scheduleUrl: PAGES.zone, portal: 'https://www.data.gv.at/katalog/organization/stadt-wien',
     kinds: true,
+    // what the map covers, on /cities and its about page (it draws a kerb only where the City maps parking along it)
+    covers: ['Kurzparkzone', 'Shopping streets', 'Loading zones', 'Residents\' spots'],
+    cardNote: 'Every district, on the kerbs the City\'s map shows parking along',
+    // its share card, in Austria's German, with the zone's sign
+    og: { h1: 'Wissen, wo du<br>in Wien<br>parken kannst', h1Size: 62, sub: 'Kurzparkzone, Geschäftsstraßen, Ladezonen und Anwohnerparken, Straßenseite für Straßenseite.',
+      from: 'mit Daten der Stadt Wien', no: 'KURZPARK<br>ZONE', days: 'MO–FR (WERKTAGS)', time: '9 <span class="to">–</span> 22 <small>UHR</small>', tow: '',
+      plate: 'Kurzparkzone <em>bis 22 Uhr</em>' },
     sources: sources.map(({ de, ...s }) => s),
     credit: `${CREDIT} (CC BY 4.0)`, creditUrl: PAGES.terms,
     paidNote: 'Pay with a Parkschein or HANDYPARKEN: 15 minutes free, then €1.70 a half hour',
@@ -557,6 +564,7 @@ export function cityJson({ lats, lngs, holidays, fetched, zonesDe }) {
       dataNotes: 'Every rule comes from the City of Vienna\'s open data (data.wien.gv.at). A side is drawn where the City\'s map of the streets shows parking along at least 40% of it, with the short-stay zone\'s hours, or its own: a shopping street\'s stretch, a loading zone, residents\' spots. A street the map leaves blank is not in the data, not free.',
       alerts: 'Alerts and calendar reminders run on Vienna time. They come before a loading zone\'s hours start. Paid sides have no alerts: the parking timer pings you before your Parkschein runs out.',
       holidays: 'The short-stay zone and the shopping streets\' hours apply on workdays only, so they stop on Austria\'s 13 public holidays. Most loading zones do too; the ones signed for every day hold on them.',
+      faq: [['What does CURB cover in Vienna?', 'The short-stay zone on every kerb the City\'s map of the streets shows parking along (about half of the zone\'s kerb, more in the inner districts), the shopping streets\' own hours, loading zones and residents\' spots, all from the City\'s open data. Disabled bays, taxi and car sharing spots aren\'t in it, nor are kerbs the map shows no parking along: read the signs there. A blank street isn\'t free.']],
     },
     words_de: {
       name: 'Wien',
@@ -577,6 +585,7 @@ export function cityJson({ lats, lngs, holidays, fetched, zonesDe }) {
       source: 'den offenen Daten der Stadt Wien',
       // the menu's link to the data, its first letter up (scripts/cities/city-page.mjs)
       phrases: [['The City of Vienna\'s open data', 'Offene Daten der Stadt Wien']],
+      faq: [['Was zeigt CURB in Wien?', 'Die Kurzparkzone an jeder Straßenseite, an der die Stadtkarte Parkplätze zeigt (etwa die Hälfte der Zone, in den inneren Bezirken mehr), die eigenen Zeiten der Geschäftsstraßen, Ladezonen und Anwohnerparken, alles aus den offenen Daten der Stadt. Behindertenparkplätze, Taxi- und Carsharing-Plätze fehlen, ebenso Straßenseiten ohne Parkplätze auf der Karte: Dort gelten die Schilder. Eine leere Straße ist nicht gratis.']],
       zones: zonesDe,
       pages,
     },

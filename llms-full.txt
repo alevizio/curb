@@ -1452,6 +1452,34 @@ Sources:
 - Ordenanza Fiscal Reguladora de la Tasa por Estacionamiento de Vehículos en la Vía Pública (license: City regulation): https://sede.valencia.es/sede/descarga/doc/DOCUMENT_1_ORD0043_C
 - Fiestas laborales 2026 and 2027 (BOE), and the City's local days (license: Official gazette): https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254
 
+## Vienna, Austria
+
+Map: https://curb.guide/vienna. Rules page: https://curb.guide/vienna/about. JSON: https://curb.guide/data/vienna/city.json
+
+Parking rules. All of Vienna is a short-stay zone (Kurzparkzone): on workdays, Monday to Friday 9 AM to 10 PM, you pay with a Parkschein or HANDYPARKEN and stay 2 hours at most; residents with a Parkpickerl for the district park free. Shopping streets have their own hours, loading zones and residents' spots their own signs.
+
+Residents' spots (Anwohnerparken): no stopping or parking for any car without a Parkpickerl for the district on the sign. The posted sign wins.
+
+Fine: No valid Parkschein, or staying past the longest stay: an Organstrafverfügung (a ticket on the car) of €50, to pay within 14 days. Unpaid, an Anonymverfügung or a Strafverfügung follows by post, for more. A car in a loading zone in its hours can be towed. Tow: sometimes.
+
+Stadt Wien holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Epiphany (Tue, Jan 6, 2026); Easter Monday (Mon, Apr 6, 2026); Labour Day (Fri, May 1, 2026); Ascension Day (Thu, May 14, 2026); Whit Monday (Mon, May 25, 2026); Corpus Christi (Thu, Jun 4, 2026); Assumption Day (Sat, Aug 15, 2026); Austrian National Day (Mon, Oct 26, 2026); All Saints' Day (Sun, Nov 1, 2026); Immaculate Conception (Tue, Dec 8, 2026); Christmas Day (Fri, Dec 25, 2026); St. Stephen's Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Epiphany (Wed, Jan 6, 2027); Easter Monday (Mon, Mar 29, 2027); Labour Day (Sat, May 1, 2027); Ascension Day (Thu, May 6, 2027); Whit Monday (Mon, May 17, 2027); Corpus Christi (Thu, May 27, 2027); Assumption Day (Sun, Aug 15, 2027); Austrian National Day (Tue, Oct 26, 2027); All Saints' Day (Mon, Nov 1, 2027); Immaculate Conception (Wed, Dec 8, 2027); Christmas Day (Sat, Dec 25, 2027); St. Stephen's Day (Sun, Dec 26, 2027).
+
+The City's own page: https://www.wien.gv.at/verkehr/kurzparkzonen
+
+Sources:
+- Intermodales Verkehrsreferenzsystem (GIP.at) Straßengraph Wien (data.gv.at): the streets and their districts (license: CC BY 4.0, Datenquelle: Stadt Wien – data.wien.gv.at): https://www.data.gv.at/katalog/dataset/1039ed7e-97fb-435f-b6cc-f6a105ba5e09
+- Flächen-Mehrzweckkarte Vektordaten Wien (Ruhender Verkehr) (data.gv.at): where the streets have parking along them (license: CC BY 4.0, Datenquelle: Stadt Wien – data.wien.gv.at): https://www.data.gv.at/katalog/dataset/7cf0da04-1f77-4321-929e-78172c74aa0b
+- Kurzparkzonen Wien (data.gv.at): the short-stay zone and its hours (license: CC BY 4.0, Datenquelle: Stadt Wien – data.wien.gv.at): https://www.data.gv.at/katalog/dataset/6858b208-62bc-424e-9d7b-c89b74d3d3e3
+- Kurzparkstreifen Wien (data.gv.at): the shopping streets' own hours (license: CC BY 4.0, Datenquelle: Stadt Wien – data.wien.gv.at): https://www.data.gv.at/katalog/dataset/aa8876c7-9711-4969-b428-34400f2d0dbe
+- Ladezonen Standorte (Linienbestand) Wien (data.gv.at): the loading zones and their hours (license: CC BY 4.0, Datenquelle: Stadt Wien – data.wien.gv.at): https://www.data.gv.at/katalog/dataset/2ed7403c-5acc-499f-a317-a911da03d9da
+- AnrainerInnenparkplätze Standorte Wien (data.gv.at): the residents' spots (license: CC BY 4.0, Datenquelle: Stadt Wien – data.wien.gv.at): https://www.data.gv.at/katalog/dataset/6d92970a-d698-418b-8576-f3b03dc1a59a
+- Parkpickerl Geltungsbereiche Wien (data.gv.at): where each Parkpickerl is valid (license: CC BY 4.0, Datenquelle: Stadt Wien – data.wien.gv.at): https://www.data.gv.at/katalog/dataset/71a6ca86-228a-4b57-b1bc-c3b887dd009e
+- Flächendeckende Kurzparkzone (wien.gv.at): the hours, the longest stay, the Parkpickerl (license: CC BY 4.0, Stadt Wien): https://www.wien.gv.at/verkehr/kurzparkzonen
+- Parken in Geschäftsstraßen (wien.gv.at) (license: CC BY 4.0, Stadt Wien): https://www.wien.gv.at/verkehr/kurzparkzonen-geschaeftsstrassen
+- Parkgebühren in Wien (wien.gv.at): the Parkschein's price since 1 January 2026 (license: CC BY 4.0, Stadt Wien): https://www.wien.gv.at/verkehr/parkgebuehren
+- Umgang mit Organstrafverfügungen (wien.gv.at): the ticket (license: CC BY 4.0, Stadt Wien): https://www.wien.gv.at/verkehr/organstrafverfuegung
+- Arbeitsruhegesetz § 7 Abs. 2 (RIS): the public holidays (license: Official publication): https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008541&Paragraf=7
+
 ## Washington, DC, District of Columbia
 
 Map: https://curb.guide/washington-dc. Rules page: https://curb.guide/washington-dc/about. JSON: https://curb.guide/data/washington-dc/city.json

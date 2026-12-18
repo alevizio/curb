@@ -222,6 +222,16 @@ describe('liveCity', () => {
     }
     expect(id('Porto', 'Portugal')).toBeNull();
   });
+  it('Vienna is found as Wien, by Austria, and never for an American Vienna', () => {
+    for (const [city, region] of [['Vienna', ''], ['Wien', ''], ['Vienna', 'Austria'], ['Vienna, Austria', ''], ['Wien', 'Österreich'], ['Wien', 'Wien'],
+      ['Vienna', 'AT'], ['Vienne', 'Autriche'], ['Viena', 'Austria']]) {
+      expect(id(city, region), `${city} | ${region}`).toBe(PUBLIC.includes('vienna') ? 'vienna' : null);
+    }
+    for (const [city, region] of [['Vienna', 'VA'], ['Vienna', 'Virginia'], ['Vienna, VA', ''], ['Vienna', 'Ohio'], ['Vienna', 'WV']]) {
+      expect(id(city, region), `${city} | ${region}`).toBeNull();
+    }
+    expect(id('Graz', 'Austria')).toBeNull();
+  });
   it('Copenhagen is found as København, by Denmark, and never for Copenhagen, New York', () => {
     for (const [city, region] of [['Copenhagen', ''], ['København', ''], ['Kobenhavn', ''], ['Copenhagen', 'Denmark'], ['Copenhagen, Denmark', ''],
       ['København', 'Danmark'], ['Copenhagen', 'DK'], ['Kopenhagen', 'Dänemark'], ['Copenhague', 'Dinamarca'], ['Copenhagen', 'Hovedstaden']]) {

@@ -141,6 +141,11 @@ export const PUBLIC = [
   // government school terms' days, time limits, loading zones, worded "No stopping"; its No Parking signs, car parks, accessible bays and
   // permit zones left out (its about page says so); its title, about page and /cities card say it covers the whole City
   'casey',
+  // prepared 2026-12-18 on build/vienna-launch for the owner's go (data + licence + gates + Street View, 7 of 13 agree, in
+  // docs/multi-city/vienna.md): Vienna, Austria's first, in Austria's German (page and alerts; English a tap away), a zone fill on the
+  // City's own data (CC BY 4.0, "Datenquelle: Stadt Wien – data.wien.gv.at"): the short-stay zone on the kerbs its map shows parking
+  // along, the shopping streets' own hours, loading zones and residents' spots, on the City's street graph
+  'vienna',
 ];
 
 // On curb.guide/cities under "In progress" until the city is public (a public city leaves this list by itself), and as a

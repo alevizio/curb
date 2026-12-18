@@ -1,7 +1,7 @@
 {
-  "name": "CURB Vienna (preview)",
+  "name": "CURB Vienna",
   "short_name": "CURB Vienna",
-  "description": "Vienna parking rules, block by block. A preview on the City of Vienna's open data.",
+  "description": "Vienna parking rules, block by block, from the City of Vienna's open data.",
   "start_url": "/vienna",
   "scope": "/",
   "display": "standalone",

@@ -227,7 +227,9 @@ export function germanOf(id) {
   return { dialect: c.languages.find((l) => /^de-(CH|AT)$/.test(l)) || 'de',
     words: [[w.rule, d.rule], [w.afterpass, d.afterpass], [w.dataNotes, d.dataNotes], [w.alerts, d.alerts], [w.holidays, d.holidays],
       [c.fineNote && cut(c.fineNote) + '.', d.fineNote && cut(d.fineNote) + '.'], [c.fineNote, d.fineNote], [cut(c.credit), cut(d.credit)],
-      // (its sources' wording, and its name last: Vienna's "the City of Vienna's open data", "Wien")
+      // (its own questions and answers, words.faq and words_de.faq; its sources' wording, and its name last: Vienna's "the City of
+      // Vienna's open data", "Wien")
+      ...(w.faq || []).flatMap(([q, x], i) => [[q, ((d.faq || [])[i] || [])[0]], [x, ((d.faq || [])[i] || [])[1]]]),
       [w.source, d.source], ...Object.entries(d.pages || {}), [c.name, d.name]].filter(([en, x]) => en && x) };
 }
 const germanScript = (g) => `<script src="/lib/i18n-de.js?v=${ver('lib/i18n-de.js')}"></script>

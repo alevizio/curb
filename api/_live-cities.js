@@ -26,7 +26,7 @@ const CODES = {
   Alberta: 'AB', California: 'CA', Colorado: 'CO', 'District of Columbia': 'DC', Illinois: 'IL', Manitoba: 'MB', Massachusetts: 'MA', Michigan: 'MI', Minnesota: 'MN',
   'New Jersey': 'NJ', 'New York': 'NY', Ontario: 'ON', Pennsylvania: 'PA', Quebec: 'QC', Texas: 'TX', Virginia: 'VA', Wisconsin: 'WI',
   Spain: 'spain', 'United Kingdom': 'united kingdom', Sweden: 'sweden', Netherlands: 'netherlands', Belgium: 'belgium', France: 'france',
-  Italy: 'italy', Portugal: 'portugal', Denmark: 'denmark', Switzerland: 'switzerland', Australia: 'australia',
+  Italy: 'italy', Portugal: 'portugal', Denmark: 'denmark', Switzerland: 'switzerland', Australia: 'australia', Austria: 'austria',
 };
 const CANADA = new Set(['AB', 'MB', 'ON', 'QC']);
 const COUNTRY_US = new Set(['us', 'usa', 'u s', 'u s a', 'united states', 'united states of america', 'america']);
@@ -42,7 +42,8 @@ const COUNTRY_EU = { Spain: new Set(['spain', 'espana', 'espanya', 'es', 'esp'])
   Portugal: new Set(['portugal', 'pt', 'prt']),
   Denmark: new Set(['denmark', 'danmark', 'dk', 'dnk', 'danemark', 'dinamarca', 'danimarca']),
   Switzerland: new Set(['switzerland', 'suisse', 'schweiz', 'svizzera', 'svizra', 'ch', 'che', 'suiza', 'suica', 'zwitserland']),
-  Australia: new Set(['australia', 'au', 'aus', 'australie', 'australien']) };
+  Australia: new Set(['australia', 'au', 'aus', 'australie', 'australien']),
+  Austria: new Set(['austria', 'osterreich', 'oesterreich', 'at', 'aut', 'autriche', 'oostenrijk']) };
 // the province too; London for Camden, and Stockholm's county, "Stockholms län"
 const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona'], camden: ['london', 'greater london'],
   stockholm: ['stockholm', 'stockholms lan', 'stockholm county'],
@@ -75,6 +76,8 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   sydney: ['new south wales', 'nsw', 'greater sydney', 'sydney'],
   // its state, Western Australia, by name and code, and Greater Perth (never Perth, Scotland or Perth, Ontario: requests like any other)
   perth: ['western australia', 'wa', 'greater perth', 'perth'],
+  // its state, Wien, a city and a state at once, in German and English
+  vienna: ['wien', 'vienna'],
   // its state, Queensland, by name and code, and South East Queensland (never Gold Coast, Chicago or Long Island's: requests like any
   // other)
   'gold-coast': ['queensland', 'qld', 'south east queensland', 'seq', 'gold coast'],
@@ -111,6 +114,8 @@ const ALIASES = {
   malmo: ['malmø', 'malmoe'],
   // in French (Genève, typed with or without its accent), German, Italian, Spanish and Portuguese
   geneva: ['geneve', 'genf', 'ginevra', 'ginebra', 'genebra'],
+  // in German, French, Spanish and Portuguese ("Vienna" is its English and Italian name)
+  vienna: ['wien', 'vienne', 'viena'],
   // as Australians shorten it
   brisbane: ['brissie'],
   // its council's name

@@ -713,7 +713,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   (`'de-AT'`, Vienna: Germany's spelling, then the AT tables: "Kurzparkzone" for a paid side, "Parkpickerl", "Ladezone", "Halte- und
   Parkverbot", "Organstrafverfügung", "Jänner", "18.30 Uhr", "3,40 Euro"). Austria's words live only in the AT tables, so the Swiss and
   German words never change (lib/i18n-de.test.mjs pins them). Pages save `lang: 'de'`; lib/notify-core.js words a German watch by its
-  city's `dialect` (configs.mjs, de-CH or de-AT; else Germany's). Vienna (a preview since 2026-12-18): a zone fill on the City's own
+  city's `dialect` (configs.mjs, de-CH or de-AT; else Germany's). Vienna (built 2026-12-18; public with the launch commit prepared
+  that day, on the owner's go): a zone fill on the City's own
   data, all CC BY 4.0 ("Datenquelle: Stadt Wien – data.wien.gv.at"): the City's street graph, its multi-purpose map's parking surfaces
   (a side is drawn where they cover 40% of it, so main roads stay blank), the short-stay zone's hours (Monday to Friday 9 to 22, 2
   hours, €3.40, werktags: holidays off), and the City's own lines cutting a block where they apply (shopping streets' hours, loading

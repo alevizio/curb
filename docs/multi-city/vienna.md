@@ -4,8 +4,9 @@ Built 18 December 2026 (`scripts/cities/vienna.mjs` → `data/vienna/`), followi
 (`lib/i18n-de.js`'s `'de-AT'` dialect). A **zone fill** like [rotterdam.md](rotterdam.md)'s on branch build/rotterdam-utrecht: the City
 publishes no bays with their rules, but it publishes where its streets have parking along them, so each such kerb takes the rule of the
 short-stay zone it lies in, and the City's own lines for shopping streets, loading zones and residents' spots cut it where they apply.
-**A local preview, not public**: the launch is the owner's call (branch build/vienna-launch). Every number below is in
-`data/vienna/report.json`. No people's names.
+**Public with the launch commit** prepared on branch build/vienna-launch for the owner's go: its readable pages
+(/vienna/about, /vienna/n), its share card in Austria's German (og-vienna.png, the zone's sign), /cities and the sitemaps. Every
+number below is in `data/vienna/report.json`. No people's names.
 
 ## Short version
 

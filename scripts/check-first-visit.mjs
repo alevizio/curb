@@ -30,6 +30,7 @@ const PLACES = { chicago: { latitude: 41.8818, longitude: -87.6278, accuracy: 30
   copenhagen: { latitude: 55.6786, longitude: 12.5737, accuracy: 30 },
   malmo: { latitude: 55.605, longitude: 13.0038, accuracy: 30 },
   geneva: { latitude: 46.2044, longitude: 6.1432, accuracy: 30 },
+  vienna: { latitude: 48.2082, longitude: 16.3738, accuracy: 30 },
   lyon: { latitude: 45.764, longitude: 4.8357, accuracy: 30 },
   brisbane: { latitude: -27.4698, longitude: 153.0251, accuracy: 30 }, sydney: { latitude: -33.8688, longitude: 151.2093, accuracy: 30 },
   melbourne: { latitude: -37.8136, longitude: 144.9631, accuracy: 30 }, perth: { latitude: -31.9523, longitude: 115.8613, accuracy: 30 },
@@ -212,10 +213,10 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe and Oceania with no map there (their twenty-four maps taken out of CITY_MAPS): zoomed out over Europe, the world's
+  // Europe and Oceania with no map there (their twenty-five maps taken out of CITY_MAPS): zoomed out over Europe, the world's
   // land and the Americas' outlines alone (Europe's and Oceania's never fetched; the world file draws their windows)
-  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo|geneva|brisbane|sydney|perth|gold-coast|melbourne|darwin|casey)"[^\n]*\n/gm, '');
-  check(home.split('\n').length - noEU.split('\n').length === 24, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Brisbane, Sydney, Perth, the Gold Coast, Melbourne, Darwin and Casey in CITY_MAPS');
+  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo|geneva|vienna|brisbane|sydney|perth|gold-coast|melbourne|darwin|casey)"[^\n]*\n/gm, '');
+  check(home.split('\n').length - noEU.split('\n').length === 25, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Vienna, Brisbane, Sydney, Perth, the Gold Coast, Melbourne, Darwin and Casey in CITY_MAPS');
   v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
@@ -242,7 +243,7 @@ try {
   v = await visit({ at: 'stockholm' });
   check(v.out.path === '/stockholm', `a first visit in Stockholm opens /stockholm (landed on ${v.out.path})`);
   await v.ctx.close();
-  for (const id of ['amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva']) {
+  for (const id of ['amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva', 'vienna']) {
     v = await visit({ at: id });
     check(v.out.path === '/' + id, `a first visit in ${id} opens /${id} (landed on ${v.out.path})`);
     await v.ctx.close();

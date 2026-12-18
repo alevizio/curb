@@ -1199,6 +1199,18 @@
       "destination": "/vienna.html"
     },
     {
+      "source": "/vienna/about",
+      "destination": "/vienna/about.html"
+    },
+    {
+      "source": "/vienna/n",
+      "destination": "/vienna/n/index.html"
+    },
+    {
+      "source": "/vienna/n/:slug",
+      "destination": "/vienna/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },
