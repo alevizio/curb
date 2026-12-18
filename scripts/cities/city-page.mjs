@@ -299,10 +299,10 @@ function cityPage(id) {
   const csWords = czech ? [[words.rule, csw.rule], [' Tap where you parked for the rules.', ' Klepněte na místo, kde stojí vaše auto, a uvidíte pravidla.'],
     [`You're on ${c.name}'s map.`, `Jste na mapě ${csOf}.`], [`You're on ${c.name}'s map,`, `Jste na mapě ${csOf},`],
     [`${c.name} neighborhoods`, `Městské části ${csOf}`],
-    ...(pub ? [[' Built on the City\'s open data.', ' Postaveno na otevřených datech města.']] : []),
-    [words.afterpass, csw.afterpass], [words.dataNotes, csw.dataNotes], [words.alerts, csw.alerts], [credit0, (csw.credit || '').replace(/\.$/, '')],
+    ...(pub ? [[' Built on the City\'s open data.', ' Zdroj dat: otevřená data města.']] : []),
+    [words.afterpass, csw.afterpass], [words.dataNotes, csw.dataNotes], [words.alerts, csw.alerts], [words.tagline, csw.tagline], [credit0, (csw.credit || '').replace(/\.$/, '')],
     [c.credit, csw.credit], [c.paidNote, csw.paidNote], [c.paidAfterpass, csw.paidAfterpass],
-    [words.source && `Built on ${words.source}.`, csw.source && `Postaveno na datech: ${csw.source}.`], [words.source && cap1(words.source), csw.source && cap1(csw.source)], [words.source, csw.source],
+    [words.source && `Built on ${words.source}.`, csw.source && `Zdroj dat: ${csw.source}.`], [words.source && cap1(words.source), csw.source && cap1(csw.source)], [words.source, csw.source],
     [c.fineNote, csw.fineNote], ...Object.entries(csw.zones || {}),
     // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): Praha
     [c.name, csw.name]]

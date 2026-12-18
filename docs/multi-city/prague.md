@@ -118,8 +118,8 @@ unless the browser's first language is English. The readable pages (at launch) l
 A watch saved from the Czech page carries `lang: 'cs'` (api/_spot.js), and its pushes come from COPY_CS in every voice, with the whole
 window: "🧹 Zítra blokové čištění" / "Kafkova (severní strana): čištění 8:00–15:00. Přeparkujte už dnes večer a zítra máte klid."; the
 button "Auto je přeparkované"; its answer "Rozumím" / "… k tomuto čištění už další upozornění nepřijdou. Příští čištění: út 5. 10. v
-8:00."; the timer "Vaše 2 hodiny v ulici Vinohradská končí v 15:40."; the test push "Test · Večer předem (út 20:00)". Paid sides have no
-alerts, as in Copenhagen.
+8:00."; the timer "Vaše 2 hodiny parkování v ulici Vinohradská končí v 15:40."; the test push "Test · Večer předem (út 20:00)". Paid
+sides have no alerts, as in Copenhagen.
 
 ## What the map can and cannot say
 
