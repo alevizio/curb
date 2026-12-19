@@ -180,6 +180,28 @@ To look at again:
   A blank stretch with cars parked along it is kerb the City's map has no surface for: blank is safe (a blank street isn't free), a
   wrong colour isn't.
 
+**Looked at again in Street View (18 December), the first four above:** 3 agree, 0 partly, 1 disagrees, 0 inconclusive. Blank is
+right where the kerb has no parking, a driveway, motorbikes or a hotel front, and wrong where cars park legally along a marked bay.
+- Schulerstraße's south side, 34 to 57 m from Strobelgasse: **agrees** (Jun 2022, the newest). The east end of the hotel's front (No.
+  10), the zebra crossing at its corner, then No. 12's wide pavement with a bollard and a « Halten und Parken verboten » sign with an
+  « Ende » plate; no parking lane. The vans stand from No. 14 on, past 57 m, along the City's surface
+  ([No. 12](https://www.google.com/maps/@48.2082134,16.3755872,3a,75y,265h,84t/data=!3m4!1e1!3m2!1sBINCfDRNFYr2KlW_DeVLGA!2e0),
+  [No. 14](https://www.google.com/maps/@48.2082134,16.3755872,3a,75y,112h,86t/data=!3m4!1e1!3m2!1sBINCfDRNFYr2KlW_DeVLGA!2e0)).
+- Zieglergasse's east side, its first 33 m from Mariahilfer Straße: **agrees** (Apr 2026). The kiosk on the corner, then bike stands
+  in the roadway (green P signs with a bicycle) with scooters parked in them. Cars begin at 33 m, where the drawn piece does; in April
+  a portable « Halten und Parken verboten » sign with « Anfang » and a paper notice stood there
+  ([look](https://www.google.com/maps/@48.1973527,16.3458384,3a,75y,60h,86t/data=!3m4!1e1!3m2!1sKZ6Mz1ciFrHFa4tOxyt7EA!2e0)).
+- Am Heumarkt's southeast side, 0 to 36 m from Am Stadtpark: **agrees** (Apr 2026). The junction's crossings, then a hedge island with
+  traffic lanes on both sides of it and traffic islands with bollards. Cars park from about 36 m on, along both kerbs of the side
+  carriageway, where the City's surface begins
+  ([the island](https://www.google.com/maps/@48.2042027,16.3832559,3a,75y,240h,86t/data=!3m4!1e1!3m2!1sKm5sfbyj4UZqp5Dp1dTY9g!2e0),
+  [where parking begins](https://www.google.com/maps/@48.2041402,16.3831573,3a,75y,225h,86t/data=!3m4!1e1!3m2!1sUmzhR1cx4uiDZR98W6H-gw!2e0)).
+- Albrechtskreithgasse's north side, 0 to 37 m from Rückertgasse: **disagrees** (Apr 2026). Rückertgasse meets it from the south only,
+  so this kerb runs on across its mouth: cars parked in the marked lane along its first 20 m or so, then bike stands with a scooter
+  and a tree's kerb build-out, then a parked van; no sign. The City's map has no surface for it, so it stays blank, the safe way to
+  be wrong ([the cars](https://www.google.com/maps/@48.2194856,16.319518,3a,75y,75h,84t/data=!3m4!1e1!3m2!1sggTS3eAsRvvK4WZyYw2WtQ!2e0),
+  [the build-out](https://www.google.com/maps/@48.2195137,16.3193904,3a,75y,19h,85t/data=!3m4!1e1!3m2!1snyj-7rwC6z3JYFX0fDn13A!2e0)).
+
 ## What the page and the push say in Austria's German
 
 `lib/i18n-de.js` with `'de-AT'` (city.json `languages: ['de-AT', 'en']` and `words_de`, the name "Wien"): Germany's spelling, then
