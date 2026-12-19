@@ -21,7 +21,7 @@ build/rotterdam-utrecht-launch (`scripts/cities/public.mjs`), waits on it. Every
 - **Holidays change nothing**: "Er is geen uitzondering meer voor betaald parkeren op feestdagen. Op feestdagen geldt het
   parkeertarief van de zone waar u parkeert." Every paid rule runs on holidays (flag 1), and city.json lists none, as Den Haag's: the
   pages say the City names no holidays for parking.
-- **Street View: not read** (the Chrome extension wasn't connected to this session). The 12 sides to read are listed below.
+- **Street View**: the 12 sides read on 18 December 2026: 8 agree, 1 partly, 0 disagree, 3 inconclusive (below).
 
 ## How parking works
 
@@ -69,27 +69,31 @@ Oudegracht and Breedstraat (A1), Kanaalstraat (A2, Lombok), the Schildersbuurt (
 mornings). The A2 boundary in the Verordening runs along "Biltstraat (even zijde niet inbegrepen)": the register puts Biltstraat's even
 side between Kapelstraat and Obrechtstraat in rayon 8, which is A2 too (U4 below).
 
-## Street View checks: to read
+## Street View checks
 
-Not done. On 18 December the Chrome extension wasn't connected to this session, so no side was read and nothing was put in its
-place. The 12 sides below, across the zones and their hours, are each a link opening Street View at the block's middle turned toward
-its side. Paid parking is signed where a zone begins and at its meters; a side agrees when nothing on it contradicts the map. Imagery
-older than 2027 can't show the Sunday hours.
+**8 agree, 1 partly, 0 disagree, 3 inconclusive.**
 
-| # | Side (block) | The map | Imagery | |
-|---|---|---|---|---|
-| U1 | Oudegracht, east side (Hamburgerbrug - Lange Smeestraat; block n273310044) | €8.30 an hour, Zone A1; Mon-Sat 7-1; Sun 9-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.087332,5.121600&heading=77&pitch=-5&fov=80) | to read |
-| U2 | Breedstraat, south side (Smalle Begijnestraat - Wijde Begijnestraat; block n273312079) | €8.30 an hour, Zone A1; Mon-Sat 7-1; Sun 9-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.095333,5.120831&heading=168&pitch=-5&fov=80) | to read |
-| U3 | Kanaalstraat, north side (Soendastraat - Pieter Bothstraat; Lombok-West; block n269311047) | €7.19 an hour, Zone A2; every day 9-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.090822,5.095187&heading=351&pitch=-5&fov=80) | to read |
-| U4 | Biltstraat, north (even) side (Kapelstraat - Obrechtstraat; Wittevrouwen; block n274312065) | €7.19 an hour, Zone A2; every day 9-23. The Verordening leaves "Biltstraat (even zijde)" out of A2's boundary | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.095183,5.128945&heading=354&pitch=-5&fov=80) | to read |
-| U5 | Biltstraat, south (odd) side (Kapelstraat - Obrechtstraat; block n274312065) | €7.19 an hour, Zone A2; every day 9-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.095183,5.128945&heading=174&pitch=-5&fov=80) | to read |
-| U6 | Vlietstraat, northeast side (Kersstraat - Wolter Heukelslaan; Oudwijk; block n600127889) | €5.53 an hour, Zone BC; Mon-Sat 9-21 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.091890,5.137361&heading=47&pitch=-5&fov=80) | to read |
-| U7 | André Voltenlaan, southeast side (Jan Wolkerssingel - Pieter d' Hontlaan; Grauwaart; block n265313080) | €5.53 an hour, Zone BC; Mon-Fri 6-11 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.096035,5.061230&heading=116&pitch=-5&fov=80) | to read |
-| U8 | Galjoenstraat, north side (Loggerstraat - Aakplein; Schepenbuurt; block n267313005) | €5.53 an hour, Zone BC; Mon-Sat 6-11 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.098317,5.079845&heading=7&pitch=-5&fov=80) | to read |
-| U9 | Romestraat, northeast side (San Marinostraat - Vallettastraat; Leidsche Rijn-Centrum; block n266312080) | €5.53 an hour, Zone BC; every day 9-21 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.095314,5.068197&heading=65&pitch=-5&fov=80) | to read |
-| U10 | Bertha von Suttnerlaan, northeast side (Olof Palmelaan - Florence Nightingalelaan; Transwijk-Noord; block n269309007) | €5.53 an hour, Zone BC; Mon-Fri 9-14 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.081334,5.094769&heading=61&pitch=-5&fov=80) | to read |
-| U11 | Amsterdamsestraatweg, northeast side (Van Beuningenplein - Egelantierstraat; block n270314141) | €5.53 an hour, Zone BC, 9 hours max (Thursday's evening hours without a longest stay); Mon-Wed, Fri, Sat 9-18; Thu 9-21 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.102623,5.096674&heading=43&pitch=-5&fov=80) | to read |
-| U12 | Kranenburgerweg, northwest side (Koningsweg - Fransestraat; block n275308021) | €5.53 an hour, Zone BC; Mon-Fri 9-18 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.077270,5.134020&heading=294&pitch=-5&fov=80) | to read |
+Read in Google Street View on 18 December 2026 in Claude in Chrome, at each link and along its block. Paid parking is signed where a
+zone begins and at its meters; a side agrees when nothing on it contradicts the map. Imagery older than 2027 can't show the Sunday
+hours: both signs read (U1, U2) still give Sunday 12 to 18. Imagery from 2021 or before (U6, U7, U12) is too old to tell. The partly
+(U2) is Breedstraat's market: its sign bans parking from Friday 7 PM to Saturday 4 PM, with towing, hours the map shows as paid.
+Biltstraat's two sides (U4, U5) look alike, so the street can't settle whether its even side is in A2. Link U1 opens a 2018 user
+photo inside a museum; its row links Google's imagery too.
+
+| # | Side (block) | The map | The street | Imagery | |
+|---|---|---|---|---|---|
+| U1 | Oudegracht, east side (Hamburgerbrug - Lange Smeestraat; block n273310044) | €8.30 an hour, Zone A1; Mon-Sat 7-1; Sun 9-23 | The block is the west bank's street (Nos. 203 to 277), its east side the canal kerb: cars along it; a sign, "P", "ma t/m za 07.00-01.00 uur en zondag 12.00-18.00 uur" | [Jul 2026](https://www.google.com/maps/@52.087368,5.1215705,3a,75y,77h,86t/data=!3m4!1e1!3m2!1sWqWawK5zlid5KVmo5eojDA!2e0); [the link](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.087332,5.121600&heading=77&pitch=-5&fov=80) opens a 2018 user photo | Agree (the sign's Sunday hours are the ones before 2027) |
+| U2 | Breedstraat, south side (Smalle Begijnestraat - Wijde Begijnestraat; block n273312079) | €8.30 an hour, Zone A1; Mon-Sat 7-1; Sun 9-23 | "P" (meter), "ma. t/m do. 7.00-01.00 uur", "vrij. 7.00-19.00 uur", "za. 16.00-01.00 uur", "en zondag 12.00-18.00 uur", over "P", "uitgezonderd vrij. 19.00 uur t/m za. 16.00 uur", "wegsleepregeling" | [May 2023](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.095333,5.120831&heading=168&pitch=-5&fov=80) | **Partly**: no parking, and towing, from Friday 7 PM to Saturday 4 PM, which the map shows as paid |
+| U3 | Kanaalstraat, north side (Soendastraat - Pieter Bothstraat; Lombok-West; block n269311047) | €7.19 an hour, Zone A2; every day 9-23 | On part of it a loading bay: "P", "ma t/m za 7.00 - 12.00 uur", "overige tijden betaald parkeren" | [Sep 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.090822,5.095187&heading=351&pitch=-5&fov=80) | Agree (the loading bay is part of the side, mornings only, and paid parking at other times) |
+| U4 | Biltstraat, north (even) side (Kapelstraat - Obrechtstraat; Wittevrouwen; block n274312065) | €7.19 an hour, Zone A2; every day 9-23. The Verordening leaves "Biltstraat (even zijde)" out of A2's boundary | Cars in the parking lane; no sign | [Jul 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.095183,5.128945&heading=354&pitch=-5&fov=80) | Agree (the street can't show which zone the even side is in) |
+| U5 | Biltstraat, south (odd) side (Kapelstraat - Obrechtstraat; block n274312065) | €7.19 an hour, Zone A2; every day 9-23 | Cars in the parking lane; no sign | [Jul 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.095183,5.128945&heading=174&pitch=-5&fov=80) | Agree |
+| U6 | Vlietstraat, northeast side (Kersstraat - Wolter Heukelslaan; Oudwijk; block n600127889) | €5.53 an hour, Zone BC; Mon-Sat 9-21 | Cars on both sides | [Jul 2014](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.091890,5.137361&heading=47&pitch=-5&fov=80), the only imagery | Inconclusive: 2014 imagery |
+| U7 | André Voltenlaan, southeast side (Jan Wolkerssingel - Pieter d' Hontlaan; Grauwaart; block n265313080) | €5.53 an hour, Zone BC; Mon-Fri 6-11 | Cars along it | [May 2019](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.096035,5.061230&heading=116&pitch=-5&fov=80), the only imagery | Inconclusive: imagery older than this paid area |
+| U8 | Galjoenstraat, north side (Loggerstraat - Aakplein; Schepenbuurt; block n267313005) | €5.53 an hour, Zone BC; Mon-Sat 6-11 | Cars at the kerb; no sign | [Sep 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.098317,5.079845&heading=7&pitch=-5&fov=80) | Agree |
+| U9 | Romestraat, northeast side (San Marinostraat - Vallettastraat; Leidsche Rijn-Centrum; block n266312080) | €5.53 an hour, Zone BC; every day 9-21 | A marked parking strip with a car | [Jul 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.095314,5.068197&heading=65&pitch=-5&fov=80) | Agree |
+| U10 | Bertha von Suttnerlaan, northeast side (Olof Palmelaan - Florence Nightingalelaan; Transwijk-Noord; block n269309007) | €5.53 an hour, Zone BC; Mon-Fri 9-14 | A zone sign: "Zone", "P", "ma. t/m vrij. 9.00-14.00 uur", "herhaling" | [Sep 2022](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.081334,5.094769&heading=61&pitch=-5&fov=80) | Agree |
+| U11 | Amsterdamsestraatweg, northeast side (Van Beuningenplein - Egelantierstraat; block n270314141) | €5.53 an hour, Zone BC, 9 hours max (Thursday's evening hours without a longest stay); Mon-Wed, Fri, Sat 9-18; Thu 9-21 | Parking bays with cars along the shops | [Sep 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.102623,5.096674&heading=43&pitch=-5&fov=80) | Agree |
+| U12 | Kranenburgerweg, northwest side (Koningsweg - Fransestraat; block n275308021) | €5.53 an hour, Zone BC; Mon-Fri 9-18 | At the corner charging bays, "P", "opladen elektrische auto's"; bays with cars along the rest | [Jan 2021](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.077270,5.134020&heading=294&pitch=-5&fov=80) | Inconclusive: 2021 imagery |
 
 ## What the page and the push say in Dutch
 
