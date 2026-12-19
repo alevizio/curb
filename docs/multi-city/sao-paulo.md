@@ -4,7 +4,10 @@ Built 18 December 2026 by [city-build.md](city-build.md), in Brazil's Portuguese
 Lisbon started ([lisbon.md](lisbon.md)). **A preview**: not in `scripts/cities/public.mjs`; its launch commit waits on the owner (branch
 `build/sao-paulo-launch`). Build: `node scripts/cities/sao-paulo.mjs [--refresh]` (inputs cached in `private/cache/sao-paulo/`), tests:
 `npx vitest run scripts/cities/sao-paulo.test.mjs lib/i18n-pt.test.mjs lib/notify-core-pt.test.mjs sweep-window-words.test.mjs`. Output:
-`data/sao-paulo/segments.json` (1.9 MB), `city.json`, `report.json`; the build's numbers below are in `report.json`. No people's names.
+`data/sao-paulo/segments.json` (2.0 MB), `city.json`, `report.json`; the build's numbers below are in `report.json`. No people's names.
+Rebuilt on 19 December 2026 (UTC) after Street View's first pass ([What Street View found](#what-street-view-found-and-the-fixes)): each block's odd
+side from the City's lots, the lines the City's own data contradicts left out, a side drawn along its lines, and the Theatro
+Municipal's night Zona Azul paid 18 to 2 and no parking at every other hour. Its [recheck](#street-view-recheck) waits.
 
 ## Short version
 
@@ -12,21 +15,28 @@ Lisbon started ([lisbon.md](lisbon.md)). **A preview**: not in `scripts/cities/p
   Azul Digital) bought in an app, **R$ 6,95** since 20 January 2026; **one CAD is one hour, two at most**; around the Ibirapuera and
   Aclimação parks one CAD is two hours, four at most, and at Praça Charles Miller (the Pacaembu stadium) three, six at most. The
   hours are each face's own, most often Monday to Friday 7 to 19 and Saturday 7 to 13. Without a CAD, or past its time: a serious
-  infraction (CTB art. 181, XVII), **R$ 195,23** and 5 points, and the car can be towed.
+  infraction (CTB art. 181, XVII), **R$ 195,23** and 5 points, and the car can be towed. By the Theatro Municipal it runs at night,
+  18 to 2 every day, holidays too, a CAD 2 hours, 4 at most, with no parking at every other hour (CTB art. 181, XVIII, **R$ 130,16**
+  and 4 points, the car towed).
 - **The data is the City's** (GeoSampa's `geoportal:zona_azul`, source CET, loaded 12 December 2026, **CC BY-SA 4.0**): 4,595 lines
   along the curb, each a face of a block with its side by house number parity (PAR / IMPAR), its spaces by kind and its hours on
   weekdays, Saturdays, Sundays and holidays. Placed on OpenStreetMap streets (ODbL): `segments.json` is a derived database of both,
   offered under the ODbL and, for the City's content, CC BY-SA 4.0 (its `_meta.license` says so, crediting GeoSampa / Prefeitura de
   São Paulo with CET as the source).
-- **3,578 blocks (4,014 with the pieces of cut blocks), 5,247 sides**: 5,163 under the general rule, 79 by the Ibirapuera and
-  Aclimação parks, 5 at Praça Charles Miller; 1,679 blocks with both sides; 126 sides with Sunday and holiday hours. 46 of the City's
-  96 districts (the welcome card's 42). 530 sides are drawn only along their lines (482 blocks cut), Lisbon's rule.
+- **3,540 blocks (4,316 with the pieces of cut blocks), 5,149 sides**: 5,066 under the general rule, 72 by the Ibirapuera and
+  Aclimação parks, 5 at Praça Charles Miller, 6 of the night Zona Azul by the Theatro Municipal; 1,655 blocks with both sides; 106
+  sides with Sunday and holiday hours. 46 of the City's 96 districts (the welcome card's 41). 1,455 sides are drawn only along their
+  lines (1,217 blocks cut).
+- **The sides**: each block's odd side from the City's lots and their door numbers (GeoSampa's `lote_cidadao`) where they settle it,
+  2,992 of the 3,896 blocks with lines; else from its lines or the next blocks of its street.
 - **Left out**: 243 lines whose spaces are only for trucks (84, Zona Azul Caminhão, most with no hours in the layer), charter buses
-  (9), elderly or disabled permit holders (138), or have no hours at all (12); and 475 placed sides (a few spaces on a long block, less
-  than a space, or mostly a kind left out).
+  (9), elderly or disabled permit holders (138), or have no hours at all (12); 91 lines (6.7 km) the City's own data puts on the curb
+  of the other numbers, and 32 (1.1 km) nothing places on a side; and 439 placed sides (a few spaces on a long block, less than a
+  space, or mostly a kind left out).
 - **Holidays**: the City's own notices settle it (below): on a holiday the Zona Azul runs only where its signs give holiday hours,
   which are this layer's lines with holiday hours; everywhere else it is free.
-- **Street View**: the 12 sides read on 18 December 2026: 8 agree, 1 partly, 1 disagree, 2 inconclusive (below).
+- **Street View**: the 12 sides read on 18 December 2026: 8 agree, 1 partly, 1 disagree, 2 inconclusive (below). The disagreement
+  (Rua Baltazar da Veiga) and the partly (Praça Ramos de Azevedo) are fixed at their causes, citywide; 8 sides wait for a recheck.
 - **In Brazil's Portuguese**: the page, the readable pages and the pushes; English on a browser whose first language is English.
 
 ## How parking works
@@ -72,11 +82,23 @@ existed, the stricter reading (Perth's: a window not marked free stays paid) wou
 | Need | Layer | Notes |
 |---|---|---|
 | The curbs | `geoportal:zona_azul` (WFS, EPSG:31983) | 4,595 lines, all loaded 2026-12-12, source CET: `nm_local` (street, then the stretch: "R DR EDUARDO DE S ARANHA (R B PAULISTA A AV PRES J KUBITSCHEK)"), `tx_lado` (PAR 2,331, IMPAR 2,264), spaces (`qt_vaga_auto` 56,357, `qt_vaga_caminhao` 2,806, `qt_vaga_fretamento` 149, `qt_vaga_idoso` 3,181, `qt_vaga_deficiente` 1,348), hours for weekdays (07:00 to 19:00 on 2,870 lines), Saturdays, Sundays and holidays (101 lines). Lines are drawn along their curb: a block's odd and even lines lie about 10 m apart |
+| Which side is odd | `geoportal:lote_cidadao` (WFS 2.0, POSTed: the lots within 40 m of a line, one query per 0.005° cell, 356) | 61,086 lots with their street (`nm_logradouro_completo`, the cadastre's spelling: "R BALTHAZAR DA VEIGA") and door number (`cd_numero_porta`): each block's odd side. Read only for that, never published; the cache is `lotes.json`, 17 MB |
 | Districts | `geoportal:distrito_municipal` | 96 polygons, each block's neighborhood (`h`), accents put back (`DISTRICTS`) |
 | Licence | the City's page (SEI process 6066.2020/0003044-4) | GeoSampa's data are not public domain: CC BY-SA 4.0 |
 
 CET's own map download (`shapesZonaAzul.zip`, linked from its Zona Azul map page, no licence stated) carries more: each face's CAD time
-(`r1TempoCar`) and the truck bays' second rule. It was read only to check this build (below), never published.
+(`r1TempoCar`) and the truck bays' second rule. It was read only to check this build (below), never published. It has none of the
+Theatro Municipal's night faces.
+
+**The night Zona Azul's fields.** Praça Ramos de Azevedo's night window is in the layer's own hours: `hr_inicio_*` "18:00" and
+`hr_termino_*` "02:00" for weekdays, Saturdays, Sundays and holidays alike. Its 4 hour stay and its "Proibido demais horários" are in
+no field of the layer (it has none for a stay or for the hours around a window) nor in CET's download: the stay is CET's, as Diário
+do Transporte reported the night Zona Azul's start on 19 January 2023 (« Por se tratar de uma Zona Azul especial, um crédito CAD dará
+direito a 2h de estacionamento e dois créditos a 4h »), and the plate's (« Rotativo pago, máximo 4h », Street View, January 2024); the
+no parking hours are the plate's alone. Seven lines have that window, 18 to 2 every day: Praça Ramos de Azevedo's three, Rua Coronel
+Xavier de Toledo's three (from No. 157 to the Viaduto do Chá) and the Viaduto do Chá's, 6 sides on the map. Four more run past
+midnight: Rua Vinte e Quatro de Maio's two, 7 to 2 Monday to Saturday (paid by day as well: the general rule, its CAD an hour), and two
+with no space for any car (left out). No line in the layer says "no parking at other hours".
 
 ## How it was built
 
@@ -84,24 +106,47 @@ CET's own map download (`shapesZonaAzul.zip`, linked from its Zona Azul map page
   of it (the layer's abbreviated name matched word by word: "R DR EDUARDO DE S ARANHA" is "Rua Doutor Eduardo de Souza Aranha", an
   abbreviation being a word's first letter and some of its letters in order), else any street within 10 m: 87,152 of 87,498 pieces
   (84,738 on their own street); 11 lines not placed, most of Praça Charles Miller's (its spaces are on the plaza, off its roads).
-- **Sides by parity.** A street's odd numbers are on one side: each block's odd side is the one its odd line lies on (where the
-  block has both, odd and even, the one further left is the left curb, even when OSM's centerline is off the middle of the street;
-  with one, its pieces 2 m or more off the line, 80% agreeing), and each piece goes on its parity's side. 3,537 pieces moved by it;
-  of the 349 km clearly off the line, 0.7% lay across from their parity's side. Sides are labelled "Lado par" / "Lado ímpar" as CET
-  names them, `o` the odd side.
+- **Sides by parity.** A street's odd numbers are on one side, and each piece goes on its parity's side of its block. A block's odd
+  side (`o`), in this order: its own street's lots (`lote_cidadao`, the cadastre's spelling matched to OSM's: BALTHAZAR / BALTAZAR,
+  MORAES / MORAIS, "R TREZE DE MAIO" / "Rua 13 de Maio"), an odd door left of the line or an even one right of it saying odd is left,
+  where 3 or more say it and 80% agree (2,992 blocks); else its odd and even lines, where it has both 3 m or more apart, the one further
+  left the left curb (192); else the next blocks of its street settled so, a street's numbers running on along it, all agreeing and the
+  street turning 45° or less where they meet (426); else its pieces 2 m or more off the line, 80% agreeing (226). On the blocks the lots
+  settle, those readings agree with them 99.5%, 99.7% and 97.6% of the time. A block none settles (60) keeps each piece on the side it
+  lies, 1 m or more off the line (85% right where the lots can tell), and leaves out the pieces nearer it (61%). A median's line
+  (`CANTEIRO CENTRAL`) goes on the side it lies: its parity names the carriageway, not a curb its lots front. Sides are labelled "Lado
+  par" / "Lado ímpar" as CET names them.
+- **Lines left out, never guessed.** GeoSampa's lines lie up to about 5 m off their curb (on the blocks with both lines, the middle
+  between them lies 3 m or more off the street's middle on a third, 4 m or more on a quarter, up to 9 m), so a line's place alone
+  can't name its curb; the lots and its parity do. Where the lots (or the street's next blocks) settle a block, a line the City's own
+  data contradicts is left out (`misplaced`): 51 lines 6 m or more from another line of their parity, toward the other parity's curb
+  (two lines of one parity on the street's two curbs: Rua Constantino de Sousa's, Rua Doutor César Castiglioni Junior's), 10 odd and
+  even lines the wrong way round from the lots, and 30 lines, on blocks without both, 5 m or more past the street's middle (between
+  its lots' fronts) toward the other parity's curb (Rua Silva Bueno's even lines on the odd curb).
 - **A side's rule** is the hours of most of its curb, kept with 5 m of it and a quarter of the block (less 20 m of corners) or 30 m
-  (Lisbon's thresholds); drawn only along its lines where they cover under 60% of the curb (Lisbon's `sideSpans`).
+  (Lisbon's thresholds). **It is drawn along its lines** (`zaSpans`), lines under 10 m apart as one stretch, each stretch run to the
+  block's end where it stops within 20 m of it (the cross street's half, the 5 m the CTB keeps clear at a corner, art. 181, I, and a
+  space), all the block when that leaves none of it out: GeoSampa's lines end where the Zona Azul does. Lisbon's `sideSpans`, which
+  drew a side whole once its lines covered 60% of the block less its corners, drew 1,198 sides further than their lines.
 - **Rules**: paid, flag 128 (a holiday stops them): weekdays, Saturday and Sunday as the line gives them, the holiday hours on the
-  holidays' dates (`hol`, flag 128 | 1); "23:59" is midnight, "18:00" to "02:00" crosses it. The paid card's entry (`paid`): `za`
-  "R$6.95 an hour · 2 hours max · Zona Azul"; `parque` (a line with Sunday hours whose nearest named park, within 600 m, is Ibirapuera
-  or Aclimação) "4 hours max · Zona Azul by the park: R$6.95 a CAD, 2 hours each"; `pacaembu` "6 hours max · Zona Azul at Praça
-  Charles Miller: R$6.95 a CAD, 3 hours each".
+  holidays' dates (`hol`, flag 128 | 1); "23:59" is midnight. A window past midnight is cut there, as the page reads a weekly rule from
+  its own day (lib/sweep-core.js `nextSweep` never finds, at 1 AM, a window begun the evening before): the evening to midnight on its
+  day, a holiday stopping it, and its morning from midnight on the next day, flag 128 | 1 (the morning after a holiday reads paid to
+  the window's end, the stricter reading); the page runs the evening on into the morning (city-page.mjs, "paid past midnight": "Até às
+  2h", "18h–2h"). Hours the same every day and on the holidays, the night Zona Azul's 18 to 2, are the evening and the morning every
+  day, flag 128 | 1. The night Zona Azul's other hours are no parking, every day and on the holidays (flag 32 | 1: `nightBan`), the
+  page's "paid, then no parking" view (city-page.mjs MIX_BAN), the fine city.json `kindFines.ban` and the line `mixedAfterpass`. The
+  paid card's entry (`paid`), the longest stay a line's plates give: `za` "R$6.95 an hour · 2 hours max · Zona Azul"; `parque` (a line
+  with Sunday hours whose nearest named park, within 600 m, is Ibirapuera or Aclimação) "4 hours max · Zona Azul by the park: R$6.95 a
+  CAD, 2 hours each"; `pacaembu` "6 hours max · Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each"; `teatro` (a line whose
+  every window begins in the evening and ends past midnight: `isNight`) "4 hours max · Night Zona Azul by the Theatro Municipal: R$6.95
+  a CAD, 2 hours each".
 - **The check against CET's map download**: its 120 minute CADs are the Ibirapuera (41 faces), Museu do Ipiranga (13), Aclimação (9),
   Moema (2), Perdizes (2) and Tatuapé (3) parks' faces, its 180 minute ones Praça Charles Miller's (and five charter bus rules).
 
 ## Street View checks
 
-**8 agree, 1 partly, 1 disagree, 2 inconclusive.**
+**8 agree, 1 partly, 1 disagree, 2 inconclusive** (the map before the fixes below; the rows keep what it said then).
 
 Read in Google Street View on 18 December 2026 in Claude in Chrome, at each link and along its block to its signs. A side agrees
 when a Zona Azul plate stands on it and nothing on it contradicts the map. Today's plates are an "E" over "Rotativo pago, máximo 2h"
@@ -125,6 +170,58 @@ imagery; their rows link Google's too.
 | 10 | Praça Charles Miller, even side (the Pacaembu; Consolação; block 1952797697-1952797697) | Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each, max 6 h; Mon-Fri 7-24; Sat, Sun and holidays 9-18 | Angled bays and disabled bays; "E", "A 30°", "Obrigatório cartão azul", "3h - 1 cartão", "6h - 2 cartões", "2ª a 6ª 07-24h", "Sábado, Domingo e Feriado 09-18h" | [Mar 2021](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.546977,-46.665670&heading=270&pitch=-5&fov=80) | Agree |
 | 11 | Rua da Cantareira, even side (by the Mercado Municipal; Sé; block 4239743876-248111223) | Zona Azul, R$6.95/h, max 2 h; every day and holidays 7-18 | Cars along the market; by its entrance 2 a taxi rank ("E", "A 90°", "Táxi"); no Zona Azul plate found | [Jul 2024](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.541213,-46.629829&heading=111&pitch=-5&fov=80) | Inconclusive: no plate |
 | 12 | Rua Leôncio de Carvalho, even side (Rua Coronel Oscar Porto - Alameda Santos; Vila Mariana; block 303863328-303863452.3, drawn only along its lines) | Zona Azul, R$6.95/h, max 2 h; Mon-Fri 7-19; Sat 7-13 | "E", "Rotativo pago, máximo 2h", the hours blurred, "Proibido motocicleta"; motorcycle bays by No. 201 (Feb 2024) | [Feb 2022](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.571503,-46.646745&heading=310&pitch=-5&fov=80) | Agree: Zona Azul, 2 hours (the plate's hours too blurred to read) |
+
+### What Street View found, and the fixes
+
+**Rua Baltazar da Veiga (3): the side was right; the map drew it past the City's line.** The block's lots number it as the map does:
+Nos. 589 and 609 on the south curb, 592 and 634 on the north, so the north is the even side, and GeoSampa's even line ("DO N 592 ATE R
+JACQUES FELIX") lies on it, its odd line on the south. Neither the layer's `tx_lado` nor CURB's parity was wrong there. The even line
+runs 16 to 84 m along the 122 m block, from Rua Jacques Felix to about No. 592, and Lisbon's rule drew a side whole once its lines
+covered 60% of the block less 20 m of corners: the map showed the Zona Azul on the 38 m past it, where the plate at No. 634 begins
+"Proibido estacionar" westward. The fix is the drawing rule (`zaSpans`, above): a side is drawn along its lines, to a block's end only
+within 20 m of it. The block now draws its even side's Zona Azul from Rua Jacques Felix for 84 m, its odd side for 96 m (past No. 609's
+plate), and nothing on the last 26 m to Avenida Santo Amaro. Citywide, 1,198 sides (of 5,188) are now drawn only along their lines.
+
+**The sides, checked against the City's numbers.** To find out whether the layer's parity or CURB's reading of it misplaces sides,
+each block was read against GeoSampa's lots (first 362 blocks, 8 a district, then all 3,896 placed blocks, 61,086 lots). Of the 2,968
+blocks whose lots settle their odd side, the old build put it where the lots do on 2,662 (89.7%), the other way on 66 (2.2%), and on
+240 (8.1%) it settled nothing and put each piece on the side it lay. Its errors had two causes. CURB's: a lone line within a couple of
+metres of OpenStreetMap's centerline (Rua da Mooca, Rua Pedro de Toledo, Avenida João Simão de Castro), or a line crossing it, drawn on
+whichever side it lay (61% right within 1 m), with both curbs sometimes labelled the same parity. The data's: a line on the curb of the
+other numbers (two even lines on the two curbs of Rua Constantino de Sousa and of Rua Doutor César Castiglioni Junior; Rua Silva
+Bueno's even lines on its odd curb), about 2% of the lines. The pairs' order agrees with the lots on 1,468 blocks of 1,475. Fixes: a
+block's odd side from its lots first, then its pairs, its street's next blocks, its lines off the line; and the lines the lots
+contradict left out (above).
+
+**The counts** (each block's odd or even side, 5,188 before): 3,802 unchanged, 1,198 kept on their curb and now drawn only along their
+lines, 139 moved to the other curb (94, and 45 that sat on both curbs now on one), 49 left out, none added. 5,149 sides on the map
+(5,247 before: a label on both curbs counted twice). Lines left out: 91 the City's data contradicts (6.7 km) and 32 nothing places
+(1.1 km) of 418 km.
+
+**Praça Ramos de Azevedo (7): the night Zona Azul.** Its window is the layer's (above); its 4 hour stay and its no parking at every
+other hour are not, so the map made it a 2 hour Zona Azul, 18 to 2, and free by day. It is now the "paid, then no parking" view, in a
+paid card of its own (`teatro`) on the 7 lines with the window, 6 sides: 18 to 2 every day and on the holidays, "Máximo 4 horas ·
+Seg. a dom., 18h–2h · Zona Azul noturna do Theatro Municipal: 1 CAD (R$ 6,95) vale 2 horas", the verdict "Estacionamento pago até às
+2h", past midnight too; 2 to 18, "Proibido estacionar até às 18h", red, "Multa R$ 130,16" and "Proibido estacionar fora do horário
+pago: multa de R$ 130,16 e 4 pontos, e o carro pode ser guinchado." (CTB art. 181, XVIII: parking where a sign forbids it, média, R$
+130,16, 4 points, the car towed); its alerts for the no parking hours, "Tire o carro hoje à noite" at 9 PM. The other lines past
+midnight, Rua Vinte e Quatro de Maio's 7 to 2, are cut at midnight too, so their 0 to 2 reads paid.
+
+### Street View recheck
+
+Read on the map as it is now (the links face the side; sides are as GeoSampa's lots number them). A row agrees when the plate stands
+where the map draws the Zona Azul, at its hours, and nothing contradicts it.
+
+| # | Side (block) | The map | The street | Imagery | |
+|---|---|---|---|---|---|
+| R1 | Rua Baltazar da Veiga, even side (Rua Jacques Felix - Avenida Santo Amaro; Itaim Bibi; block 303987813-303987724.1, drawn only along its line) | Zona Azul, R$6.95/h, max 2 h; Mon-Fri 9-18; Sat 9-13, from Rua Jacques Felix to about No. 592 (84 m of 122); nothing past it | Read on the north curb: the Zona Azul plate on the east half; the "Proibido estacionar" from No. 634 west, where the map draws nothing | [the drawn stretch](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.593992,-46.672076&heading=8&pitch=-5&fov=80); [No. 634](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.593917,-46.672663&heading=8&pitch=-5&fov=80) | |
+| R2 | Praça Ramos de Azevedo, even side (by the Theatro Municipal; República; block 2453466163-12113811917) | Night Zona Azul by the Theatro Municipal: R$6.95 a CAD, 2 hours each, max 4 h; every day and holidays 18-2; no parking 2-18 (R$130.16) | Read: "Rotativo pago, máximo 4h", "18-02h", "Proibido demais horários" | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.545704,-46.639009&heading=39&pitch=-5&fov=80) | |
+| R3 | Rua Coronel Xavier de Toledo, odd side (by Rua Sete de Abril; República; block 60641664-1477493418, drawn in three stretches along its lines) | The night Zona Azul, as R2 | A night Zona Azul plate on the odd (Nos. 23-147) curb, and whether it forbids every other hour as at the Praça | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.547124,-46.639541&heading=118&pitch=-5&fov=80) | |
+| R4 | Avenida República do Líbano, odd side (Moema; block 8951165181-1393378832.1) | Moved: drawn on both curbs before (its line on OpenStreetMap's centerline), now on the east one only, Nos. 315-725; Zona Azul by the park, max 4 h, Sat, Sun and holidays 8-18 | The park's plate on the odd (east) curb; none on the even (west) one, Nos. 270-732 | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.585163,-46.663735&heading=97&pitch=-5&fov=80) | |
+| R5 | Rua da Mooca, even side (Rua Marina Crespi - Rua João Antônio de Oliveira; Mooca; block 9834337532-458787982) | Moved: drawn on both curbs before, now on the south one only, Nos. 2000-2148; Zona Azul, R$6.95/h, max 2 h; Mon-Fri 9-19; Sat 9-13 | The plate on the even (south) curb; none on the odd (north) one, Nos. 1983-2147 | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.555018,-46.605166&heading=186&pitch=-5&fov=80) | |
+| R6 | Rua Silva Bueno, even side (Rua Labatut - Rua Lima e Silva; Ipiranga; block 409500879-409500906) | Moved: both curbs before, now the west one only, Nos. 1742-1832; Zona Azul, R$6.95/h, max 2 h; Mon-Fri 7-16; Sat 7-13. Its second even line, on the odd (east) curb, left out | Which curb the plates are on: the even (west), or the odd (east, Nos. 1747-1831) too, where the City's data puts an even line | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.594283,-46.601032&heading=265&pitch=-5&fov=80) | |
+| R7 | Avenida Angélica, even side (Avenida Paulista - Rua Novo Horizonte; Consolação; block 60609990-924763171.1) | Redrawn: the whole 276 m block before, now only along its line ("DO N 2546 ATE N 2466"), about 160 m from Avenida Paulista; Zona Azul, R$6.95/h, max 2 h; Mon-Fri 7-19; Sat 7-13 | The plates along the drawn stretch, and none past it toward Rua Novo Horizonte | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.553902,-46.662472&heading=313&pitch=-5&fov=80) | |
+| R8 | Rua Tavares Bastos, even side (Avenida Pompeia - Rua Barão do Bananal; Perdizes; block 145214384-461151548) | Unchanged: Zona Azul both sides, R$6.95/h, max 2 h; Mon-Fri 7-19; Sat 7-13 | The plate on the even (northeast) curb, Nos. 536-616 | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.533477,-46.688049&heading=33&pitch=-5&fov=80) | |
 
 ## What the page and the push say, in Brazil's Portuguese
 
@@ -153,9 +250,14 @@ the sign first ("R$ 6,95 por hora", "R$ 195,23"), the districts with their artic
 
 The pushes (lib/notify-core.js `COPY_PT['pt-BR']`, by the city's `dialect`): a paid side has no alert, as Lisbon's; the parking timer
 says "⏱ Seu tempo está acabando" / "Suas 2 horas na Rua Augusta acabam às 15h40."; "I moved my car" is "Já tirei o carro" on the web
-push's button (api/send-notifications.js) and answers "Entendido" / "Tudo certo" / "Vaga liberada". A sweep or no parking rule, which
-São Paulo hasn't, has Brazil's words too ("🧹 Amanhã tem limpeza", "a varrição passa às 7h", "Tire o carro antes. O carro pode ser
-guinchado."). Portugal's words never change: none of Brazil's runs on a `'pt-PT'` page or watch.
+push's button (api/send-notifications.js) and answers "Entendido" / "Tudo certo" / "Vaga liberada". The night Zona Azul's no parking
+hours have an alert: one push the evening before, at 9 PM, in its paid hours ("Tire o carro hoje à noite" / "Praça Ramos de Azevedo
+(lado par): proibido estacionar das 2h às 18h."; lib/notify-core.test.mjs lists São Paulo in BANS). A sweep, which São Paulo hasn't,
+has Brazil's words too ("🧹 Amanhã tem limpeza", "a varrição passa às 7h", "Tire o carro antes. O carro pode ser guinchado.").
+Portugal's words never change: none of Brazil's runs on a `'pt-PT'` page or watch. Three Brazilian words came with the night Zona
+Azul (lib/i18n-pt.js BR and its rules; Lisbon's pages keep their words, their layer's hash changed): "hoje à noite" for Portugal's
+"esta noite", "As proibições continuam valendo" for "continuam a aplicar-se" (the about page's holidays), and a street page's side paid,
+then no parking, "Pago todos os dias 18h–2h, também nos feriados; proibido estacionar todos os dias 2h–18h".
 
 Two fixes to the shared layer came with it, and change Lisbon's pages too: a holiday's date in an about page's table ("Thursday,
 January 1, 2026", with its no-break spaces) read "Quinta-feira, January 1, 2026" and now reads "quinta-feira, 1 de janeiro de 2026";
@@ -186,30 +288,42 @@ them). What changed, and what stayed:
 
 ## What the map can and cannot say
 
-- It can say: this side is Zona Azul until 19h (or 13h on Saturdays, or at night by the Theatro Municipal), at R$ 6,95 a CAD for two
-  hours at most (four by the Ibirapuera and Aclimação parks, six at Praça Charles Miller); free on Sundays and holidays, except on the
-  sides whose signs give Sunday and holiday hours; along a block whose spaces cover part of it, where they are.
+- It can say: this side is Zona Azul until 19h (or 13h on Saturdays), at R$ 6,95 a CAD for two hours at most (four by the Ibirapuera
+  and Aclimação parks and at night by the Theatro Municipal, six at Praça Charles Miller); by the Theatro Municipal, paid 18h to 2h and
+  no parking from 2h to 18h; free on Sundays and holidays, except on the sides whose signs give Sunday and holiday hours; along a block
+  whose spaces cover part of it, only where they are; on the curb its house numbers are on.
 - It cannot say: the truck, charter, elderly and disabled bays (left out; the truck bays' hours aren't in the layer), a face's CAD time
-  where it isn't the general hour (only the named parks and Praça Charles Miller's come from CET's page), "proibido estacionar" signs,
-  loading zones outside the Zona Azul, the rodízio (a driving rule by plate), and temporary signs. A street the map leaves blank is not
-  in the data, not free. An address search finds the street, not the number: the layer gives no house numbers.
+  where it isn't the general hour (the named parks', Praça Charles Miller's and the Theatro Municipal's come from CET), "proibido
+  estacionar" signs beyond the night Zona Azul's, loading zones outside the Zona Azul, the rodízio (a driving rule by plate), and
+  temporary signs; the 123 lines left out above (on the curb of the other numbers, or with nothing to place them). A street the map
+  leaves blank is not in the data, not free. An address search finds the street, not the number: the map keeps no house numbers.
 
 ## Decisions for the owner
 
 1. **Launch** (branch `build/sao-paulo-launch`, not pushed): data + licence + gates are done; Street View isn't. Recommendation: read
-   the 12 sides above in Chrome first (your standing rule), then launch.
+   the [recheck](#street-view-recheck)'s 8 sides in Chrome first (your standing rule), then launch.
 2. **The other park areas** (Água Branca, Piqueri, Bicicletas, Museu do Ipiranga): CET's map download gives their faces 2-hour CADs too,
    but CET's page names only Ibirapuera and Aclimação. The map gives them the general rule (an hour a CAD, 2 hours at most), the
    stricter reading. Recommendation: keep it until a sign read in Street View says 2 hours.
 3. **Truck bays (Zona Azul Caminhão)**: 84 lines with only truck spaces, most without hours in the layer, are left out. Perth's loading
    zone kind could draw the few with hours. Recommendation: leave them out; they are no car's rule.
 4. **Carnival**: a "ponto facultativo", not a holiday: the map keeps the Zona Azul paid (the stricter reading).
+5. **The lines left out** (91 the City's own data contradicts, 6.7 km; 32 nothing places, 1.1 km): a guess would put some on the wrong
+   curb. Recommendation: keep them out; the recheck's Rua Silva Bueno (R6) says whether such a line's Zona Azul is on the curb it lies
+   on (CET's parity wrong) or on its parity's (its line misdrawn), and the questions below ask CET.
+6. **The night Zona Azul's 4 hours** rest on CET's 2023 announcement as Diário do Transporte reported it and a blurred plate; its no
+   parking at every other hour on the plate alone, applied to its 7 lines. Recommendation: keep both (the stricter reading for the
+   no parking hours), and read R2 and R3.
 
 ## Questions for CET (none sent; the holiday one was asked on 14 December)
 
 1. Is the Zona Azul free on holidays where the sign gives no holiday hours? (The City's notices say it runs only in the parks, the
    Mercado da Cantareira, Praça Charles Miller and the Museu do Ipiranga.)
 2. Could GeoSampa's layer carry each face's CAD time and the truck bays' hours, as CET's own map download does?
+3. On some faces the layer's side (PAR / IMPAR) and its line disagree: two lines of one parity on a street's two curbs (Rua Constantino
+   de Sousa, Rua Doutor César Castiglioni Junior), or an even line on the odd curb (Rua Silva Bueno). Which is right, the side or the
+   line? (report.json `placement.leftOut.examples` lists them.)
+4. Could the layer say where a face's Zona Azul forbids parking at other hours, as the night Zona Azul's plates do?
 
 ## Launch (prepared on 18 December 2026, branch `build/sao-paulo-launch`, not pushed)
 
@@ -229,8 +343,9 @@ preço.", no lone word) and the tagline ("the Zona Azul's paid curbs on every st
 
 ## Build
 
-`node scripts/cities/sao-paulo.mjs` (GeoSampa's two layers, 3.2 MB and 4.9 MB, and Overpass's roads around the lines, 389 cells of
-0.005°, plus the named parks, cached in `private/cache/sao-paulo/`), then `node scripts/cities/configs.mjs`, the basemap
+`node scripts/cities/sao-paulo.mjs` (GeoSampa's two layers, 3.2 MB and 4.9 MB, its lots near the lines, 356 POSTed queries, about 8
+minutes, kept as `lotes.json`, 17 MB, and Overpass's roads around the lines, 389 cells of 0.005°, plus the named parks, cached in
+`private/cache/sao-paulo/`), then `node scripts/cities/configs.mjs`, the basemap
 (`basemap/cities/sao-paulo.pmtiles`, 9.3 MB, cut with `pmtiles extract` from planet 20261217 over basemap-city.mjs's region, z12 tiles
 around the blocks, to z13; its line in `basemap/cities/index.json`), `node scripts/cities/city-page.mjs sao-paulo`, and `node
 scripts/check-city.mjs sao-paulo <site>`.
