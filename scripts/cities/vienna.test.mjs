@@ -3,7 +3,8 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { parseHours, stayOf, rulesOf, loadingWindows, austrianHolidays, districtOf, isCarRoad, segmentsOf, streetOfAddress, zoneWords, sideRules,
-  cutsOf, paidEntry, FLAG, RATE, PRICE_CHECKED, MAX_DEPTH, areaOf, cityJson } from './vienna.mjs';
+  cutsOf, onSpans, paidEntry, FLAG, RATE, PRICE_CHECKED, MAX_DEPTH, areaOf, cityJson } from './vienna.mjs';
+import { sideSpans } from './lisbon.mjs';
 import { frame, SLOTS } from './dutch-curbs.mjs';
 
 describe('the City\'s hours', () => {
@@ -116,6 +117,15 @@ describe('a side\'s rules', () => {
     expect(cutsOf(100, [20, 35, 36, 98, 50])).toEqual([0, 20, 35, 50, 100]);
     expect(cutsOf(100, [])).toEqual([0, 100]);
   });
+  it('draws a parking kerb its surfaces cover under 60% of only along them, on the pieces they cover half of (Lisbon\'s rule)', () => {
+    // Zieglergasse's west side, 173 m: surfaces along 59.6% of it, none in its first 33 m from Mariahilfer Straße
+    const spans = sideSpans([[33.1, 64.4], [86.4, 100.3], [107.7, 115.6], [124.2, 162.3]], 173.1);
+    expect(spans).toEqual([[33.1, 64.4], [86.4, 162.3]]);
+    expect([...onSpans(spans, [[0, 33], [33, 48], [48, 63], [63, 81], [81, 104], [104, 173.1]])]).toEqual([1, 2, 4, 5]);
+    expect(sideSpans([[0, 80], [85, 95]], 100)).toEqual([[0, 100]]);   // 60% or more: the whole side
+    // a span too short for any piece goes on the piece it overlaps most
+    expect([...onSpans([[10, 15]], [[0, 20], [20, 40]])]).toEqual([0]);
+  });
 });
 
 describe('the built data', () => {
@@ -139,6 +149,18 @@ describe('the built data', () => {
     }
     expect(report.out.sides).toBeGreaterThan(30000);
     expect(report.sides.share).toBeGreaterThan(0.4);
+  });
+  it('leaves blank what Street View found wasn\'t parking on a side mostly parked (18 December 2026)', () => {
+    const m = (a, b) => Math.hypot((a[0] - b[0]) * 74196, (a[1] - b[1]) * 111250);
+    const pieces = (id) => data.b.filter((b) => b.c === id || b.c.startsWith(id + '.'));
+    // Schulerstraße's south side (Strobelgasse - Grünangergasse): its one surface along the east half; the hotel's front at No. 10 blank
+    const schuler = pieces('10042083').filter((b) => b.d.some(([, label]) => label === 'South side'));
+    expect(schuler.length, 'Schulerstraße 10042083 (rebuilt? read its side again)').toBeGreaterThan(0);
+    for (const b of schuler) expect(m(b.g[0], [16.374785, 48.208421]), b.c).toBeGreaterThan(50);
+    // Zieglergasse (Mariahilfer Straße - Apollogasse): its first 33 m, motorbike and bike parking with no surface, blank on both sides
+    expect(pieces('10046615').length, 'Zieglergasse 10046615').toBeGreaterThan(0);
+    for (const b of pieces('10046615')) expect(m(b.g[0], [16.345975, 48.197091]), b.c).toBeGreaterThan(30);
+    expect(report.sides.alongSurfacesOnly.sides).toBeGreaterThan(1000);
   });
   it('every paid card is the Parkschein\'s rate, 2 hours (1½ in a shopping street), with its Parkpickerl\'s line', () => {
     for (const e of Object.values(data.paid)) {

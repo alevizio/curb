@@ -716,7 +716,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   city's `dialect` (configs.mjs, de-CH or de-AT; else Germany's). Vienna (built 2026-12-18; public with the launch commit prepared
   that day, on the owner's go): a zone fill on the City's own
   data, all CC BY 4.0 ("Datenquelle: Stadt Wien – data.wien.gv.at"): the City's street graph, its multi-purpose map's parking surfaces
-  (a side is drawn where they cover 40% of it, so main roads stay blank), the short-stay zone's hours (Monday to Friday 9 to 22, 2
+  (a side is drawn where they cover 40% of it, so main roads stay blank, and only along them where they cover under 60%, Lisbon's
+  sideSpans: Street View found motorbike parking and a hotel's front on sides drawn whole), the short-stay zone's hours (Monday to Friday 9 to 22, 2
   hours, €3.40, werktags: holidays off), and the City's own lines cutting a block where they apply (shopping streets' hours, loading
   zones' windows with the zone's paid hours around them, residents' spots at every hour); the card names the Parkpickerl that parks free
   there. See docs/multi-city/vienna.md.

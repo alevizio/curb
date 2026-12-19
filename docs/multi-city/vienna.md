@@ -12,18 +12,23 @@ number below is in `data/vienna/report.json`. No people's names.
 
 - **All of Vienna is a short-stay zone (Kurzparkzone)**, Monday to Friday (werktags) 9 AM to 10 PM, a Parkschein or HANDYPARKEN for 2
   hours at most, €3.40 an hour since 1 January 2026 (15 minutes free). A Parkpickerl for the district parks free and unlimited.
-- **Parking kerbs only** (the owner's pick for Rotterdam): a side is drawn where the City's multi-purpose map (Flächen-Mehrzweckkarte,
+- **Parking kerbs only** (the owner's pick for Rotterdam): a side counts where the City's multi-purpose map (Flächen-Mehrzweckkarte,
   class "Ruhender Verkehr", 64,081 parking surfaces) shows parking along 40% of it, so a main road with no parking along it never reads
-  as paid. That's **2,410 of the 5,203 km of kerb inside the zones (46%)**: 65 to 82% in the dense districts, 24 to 40% in Donaustadt,
-  Penzing, Liesing and Floridsdorf, where cars park on the carriageway's edge with no surface of their own (`report.json` sides.byDistrict).
-- **13,173 blocks, cut into 21,329 blocks and pieces, 35,572 sides**: 29,321 paid in the zone, 1,417 in a shopping street's own hours,
-  2,998 a loading zone with paid hours around it, 159 a loading zone alone, 94 a loading zone at all times, 1,583 residents' spots.
+  as paid, and **one whose surfaces cover under 60% of it is drawn only along them** (Lisbon's `sideSpans`, since 18 December: Street
+  View found motorbike parking and a hotel's front on sides drawn whole). That's 20,341 sides, 2,410 of the 5,203 km of kerb inside the
+  zones (46%), **drawn along 2,209 km (42%)**: 2,660 of them are drawn only along their surfaces, 191 of their 392 km. By district, 56
+  to 78% of the zone's kerb in the dense districts (4th to 9th, 15th, 20th), 21 to 37% in Donaustadt, Penzing, Liesing and Floridsdorf,
+  where cars park on the carriageway's edge with no surface of their own (`report.json` sides.byDistrict, sides.alongSurfacesOnly).
+- **13,173 blocks, cut into 25,361 blocks and pieces, 39,663 sides** (a side counts once on each piece it is drawn along): 33,285 paid in
+  the zone, 1,425 in a shopping street's own hours, 3,037 a loading zone with paid hours around it, 159 a loading zone alone, 95 a loading
+  zone at all times, 1,662 residents' spots. Before the 60% rule: 21,329 blocks and pieces, 35,572 sides, 2,312 km paid.
 - **Licence**: CC BY 4.0 on every dataset's record on data.gv.at (below), credited as the City asks, "Datenquelle: Stadt Wien –
   data.wien.gv.at" ([OGD terms](https://digitales.wien.gv.at/ogd-nutzungsbedingungen/)). No OpenStreetMap: the streets are the City's
   street graph, so segments.json is CC BY 4.0 too.
 - **Holidays**: "werktags" leaves out Austria's 13 public holidays, so the zone and the shopping streets stop on them; each loading
   zone's window follows its own flags (below).
-- **Street View: 12 sides read** (13 verdicts, Zieglergasse's in two): 7 agree, 1 partly, 1 disagrees, 4 inconclusive (below).
+- **Street View: 12 sides read** (13 verdicts, Zieglergasse's in two): 7 agree, 1 partly, 1 disagrees, 4 inconclusive (below). The miss
+  and the partly were a side drawn whole along a stretch without parking; with the 60% rule both now read right by the data.
 - **In Austria's German**: the page, the readable pages and the pushes ("Kurzparkzone", "Parkschein", "Parkpickerl", "Ladezone",
   "Halte- und Parkverbot", "Organstrafverfügung", "Jänner", ß, "18.30 Uhr", "3,40 Euro").
 
@@ -93,6 +98,11 @@ their kerb), bus zones (23, coach parking), parking ticket data (none found).
   ends): 62,540 placed; 345 deeper than 10 m² a metre of kerb are car parks, 448 lie on both sides of the centreline (a middle parking
   strip), 281 too short, 467 by no block. A side is a parking kerb where its surfaces cover 40% of it (the block less 10 m at each end,
   at least half: Camden's measure). 2,465 sides with less are left out, and 648 parking kerbs outside every zone.
+- **Where it is drawn** (18 December, after Street View): a parking kerb whose surfaces cover 60% of it or more is drawn whole; one
+  under 60% only along them (lisbon.mjs `sideSpans`: surfaces within 10 m of each other as one stretch, a stretch ending within 5 m of a
+  corner run to it), its block cut where its stretches begin and end (`onSpans`: a piece takes the zone's rule where the stretches cover
+  half of it). 2,660 of the 20,341 parking kerbs, drawn along 191 of their 392 km. The City's lines below are drawn where they are either
+  way.
 - **The zone's rule**: a parking kerb takes the zone its middle lies in (6 m off the centreline), paid in its hours (flag 128, the card's
   entry at rule[7]: "€3.40", its longest stay, and the Parkpickerl line for the districts whose areas hold that point: "Parkpickerl for
   districts 16 or 17: free, no time limit"; 71 entries).
@@ -101,8 +111,8 @@ their kerb), bus zones (23, coach parking), parking ticket data (none found).
   on a loading zone its windows (flag 32 | 1024, Perth's loading words) and the zone's paid hours around them, quarter hour by quarter
   hour; on residents' spots permit holders only at every hour (flags 1 | 32 | 256, Gent's permit kind). These lines are drawn where they
   are, parking surface or not: they are signs. 790 of 800 stretches placed, 3,153 of 3,198 loading zones, 1,345 of 1,360 residents' lines.
-- **Size**: segments.json is 9.6 MB, over the 6 MB guide (New York's is 10.6): a paid side's five rules repeat on 29,321 sides. It
-  compresses about tenfold on the wire.
+- **Size**: segments.json is 10.8 MB, over the 6 MB guide (New York's is 10.6, Chicago's 19.7): a paid side's five rules repeat on
+  33,285 sides, and the 60% rule's pieces added 1.2 MB. It compresses about tenfold on the wire (1.12 MB gzipped, 1.06 before).
 
 ## Street View checks (18 December 2026)
 
@@ -141,6 +151,33 @@ The links, to read again: [1](https://www.google.com/maps/@?api=1&map_action=pan
 
 7 agree, 1 partly, 1 disagrees, 4 inconclusive. The two misses are the side rule's: a side is drawn whole where parking covers 40% of
 it, so a corner of motorbike parking (2) or a hotel front (4) on a side mostly parked reads paid too.
+
+**After the 60% rule (18 December, read from the data, not a new look):** both now read right.
+- (2) Zieglergasse's west side, 173 m: its parking surfaces lie 33 to 64 m and 86 to 162 m from Mariahilfer Straße (four of them, joined
+  across gaps under 10 m), 59.6% of the side, so it is drawn only along them. The corner where Street View saw motorbike and bike parking
+  is in its first 33 m, which hold no parking surface: blank now, on both sides (the east side's first surface begins at 33 m too). The
+  residents' line (33 to 48 m, verdict 1) is unchanged, piece 10046615.1 now. 59.6% is close to the line: this side keeps its blank
+  corner by 0.4 points.
+- (4) Schulerstraße's south side, 93 m: one surface, 57 to 87 m from Strobelgasse (41%), drawn there only (piece 10042083.1 is now 57
+  to 68 m); the west half, the hotel's front at No. 10, is blank. The loading zone at No. 14 (68 to 83 m) is unchanged.
+- The other eleven verdicts read as before (their sides are drawn whole, or along the viewpoint's stretch); Achengasse (6) is cut into
+  five pieces now and still paid where Street View looked.
+
+To look at again:
+- Schulerstraße's south side 34 to 57 m from Strobelgasse, now blank: Street View saw vans along "the east half" of the old piece, which
+  began at 34 m, but the City's surface begins at 57 m
+  ([look](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=48.208271,16.375347&heading=202&pitch=-5&fov=80)).
+- Zieglergasse's east side, its first 33 m from Mariahilfer Straße, now blank (verdict 2 looked at the west side)
+  ([look](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=48.197231,16.345902&heading=71&pitch=-5&fov=80)).
+- Kerb the rule left blank on sides drawn whole before, a corner each in the inner districts: Albrechtskreithgasse
+  north, 0 to 37 m from Rückertgasse ([look](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=48.219497,16.319433&heading=19&pitch=-5&fov=80));
+  Alserbachstraße north, 0 to 35 m from Liechtensteinstraße ([look](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=48.224894,16.357248&heading=4&pitch=-5&fov=80));
+  Am Heumarkt southeast, 0 to 36 m from Am Stadtpark ([look](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=48.204344,16.383104&heading=110&pitch=-5&fov=80));
+  Argentinierstraße northeast, 0 to 21 m from Karlsgasse ([look](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=48.198186,16.371318&heading=69&pitch=-5&fov=80));
+  and the longest, outer: Laaer-Berg-Straße east, 0 to 171 m from Czeikestraße ([look](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=48.161231,16.393144&heading=60&pitch=-5&fov=80)),
+  Donaustadtstraße east, 425 to 646 m from Deinleingasse ([look](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=48.226374,16.444767&heading=83&pitch=-5&fov=80)).
+  A blank stretch with cars parked along it is kerb the City's map has no surface for: blank is safe (a blank street isn't free), a
+  wrong colour isn't.
 
 ## What the page and the push say in Austria's German
 
@@ -193,10 +230,10 @@ street pages' source note.
 ## Open questions
 
 For the owner:
-1. **Launch** (branch build/vienna-launch, not pushed): data + licence + gates are done, Street View 7 of 13 agree with 2 misses on a
-   side's extent. Recommendation: launch, or first draw a side only along its surfaces where they cover under 60% (Lisbon's `sideSpans`),
-   which would have fixed both misses.
-2. **Parking kerbs only** covers 46% of the zone's kerb, 24% in Donaustadt. Every side in a zone would be "paid" on main roads too.
+1. **Launch** (branch build/vienna-launch, not pushed): data + licence + gates are done, Street View 7 of 13 agree; the 2 misses on a
+   side's extent now read right by the data (a side drawn only along its surfaces where they cover under 60%, since 18 December).
+   Recommendation: a new look at the stretches listed under Street View, then launch.
+2. **Parking kerbs only** draws 42% of the zone's kerb, 21% in Donaustadt. Every side in a zone would be "paid" on main roads too.
    Recommendation: keep parking kerbs only, as Rotterdam.
 3. **The Parkpickerl**: shown as the card's line, not as a rule. Recommendation: keep.
 4. Disabled bays left out (points, no length). Recommendation: leave out.

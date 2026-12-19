@@ -8,7 +8,9 @@
 //   2. FMZKVERKEHR1OGD class 33, "Ruhender Verkehr": the parking surfaces of the City's multi-purpose map (Flächen-Mehrzweckkarte),
 //      64,081 polygons. Each is put on the block side it lies along; a side is a parking kerb where its surfaces cover 40% of it
 //      (Camden's measure, Rotterdam's "parking kerbs only": owner pick, build/rotterdam-utrecht), so a main road with no parking along
-//      it never reads as paid. A surface deeper than MAX_DEPTH m per metre of kerb is a car park, not kerb parking.
+//      it never reads as paid. A surface deeper than MAX_DEPTH m per metre of kerb is a car park, not kerb parking. A parking kerb
+//      whose surfaces cover under 60% of it is drawn only along them (Lisbon's sideSpans), so a corner of motorbike parking or a
+//      hotel's front on a side mostly parked stays blank (Street View, 18 December 2026: Zieglergasse, Schulerstraße).
 //   3. KURZPARKZONEOGD: the short-stay zones (all of Vienna since March 2022, a few outskirts left out), "Mo.-Fr. (werkt.) v. 9-22
 //      Uhr", 2 hours. A parking kerb inside one is paid in its hours (flag 128, the Parkschein's €3.40 an hour, its longest stay).
 //   4. KURZPARKSTREIFENOGD: the 800 stretches of the shopping streets (Geschäftsstraßen), with their own hours and 1.5 hours: they
@@ -20,8 +22,8 @@
 //   7. PARKENGELTUNGOGD: where each district's Parkpickerl is valid, for the paid card's note (a Parkpickerl for the district parks
 //      free and unlimited; CURB can't tell which car has one, so the map shows the fee and says so).
 //
-// A block whose sides change along it (a loading zone, a shopping street's stretch, residents' spots) is cut where they begin and
-// end, as Lisbon's are: "<block>.1", ".2", each piece carrying the sides drawn along it.
+// A block whose sides change along it (a loading zone, a shopping street's stretch, residents' spots, a parking kerb drawn only along
+// its surfaces) is cut where they begin and end, as Lisbon's are: "<block>.1", ".2", each piece carrying the sides drawn along it.
 // The rules (wien.gv.at, read 18 December 2026): the zone applies "von Montag bis Freitag (werktags) von 9 bis 22 Uhr", a Parkschein
 // or HANDYPARKEN for 2 hours at most (15 minutes free, then €1.70 the half hour since 1 January 2026); "werktags" leaves out
 // Austria's 13 public holidays (Arbeitsruhegesetz § 7 Abs. 2). Not paying: an Organstrafverfügung of €50.
@@ -31,7 +33,7 @@ import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { frame, blocksOf, blockGrid, covered, MIN_COVER, cover, SLOTS, windowSlots, weekRules, sideLabel, easter, shiftDay, r6, tally,
   inPolygon, bboxOf, fetchText, normName } from './dutch-curbs.mjs';
-import { sliceLine } from './lisbon.mjs';
+import { sliceLine, sideSpans, WHOLE } from './lisbon.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = ROOT + 'data/vienna/';
@@ -287,6 +289,13 @@ export function cutsOf(len, ends) {
   for (const x of [...new Set(ends)].sort((p, q) => p - q)) if (x - cuts[cuts.length - 1] >= SNAP && len - x >= SNAP) cuts.push(x);
   return [...cuts, len];
 }
+/** The pieces ([from, to] m along the block) a parking kerb's zone rule goes on: those its spans (lisbon.mjs sideSpans) cover half
+ *  of, else, for spans too short for any piece, the one they overlap most (Lisbon's rule). → a Set of the pieces' indexes. */
+export function onSpans(spans, pieces) {
+  const over = ([p, q]) => spans.reduce((t, [a, b]) => t + Math.max(0, Math.min(q, b) - Math.max(p, a)), 0);
+  const half = pieces.map((x, i) => (2 * over(x) >= x[1] - x[0] ? i : -1)).filter((i) => i >= 0);
+  return new Set(half.length ? half : [pieces.reduce((best, x, i) => (over(x) > over(pieces[best]) ? i : best), 0)]);
+}
 
 // ---------- the build ------------------------------------------------------------------------------------------------------------
 
@@ -410,8 +419,8 @@ async function main() {
   const out = [], why = {}, counts = { paid: 0, shopping: 0, loading: 0, loadingAnyTime: 0, residents: 0, mixedLoading: 0 }, km = { paid: 0, shopping: 0, loading: 0, residents: 0 };
   const skip = (w) => { why[w] = (why[w] || 0) + 1; };
   let cutBlocks = 0, sidesTotal = 0;
-  const zoneSides = { total: 0, drawn: 0, totalKm: 0, drawnKm: 0 }, byDistrict = {};
-  const dk = (b) => (byDistrict[DISTRICTS[b.district] || '?'] ||= { inZonesKm: 0, drawnKm: 0 });
+  const zoneSides = { total: 0, drawn: 0, totalKm: 0, drawnKm: 0, alongKm: 0, partial: 0, partialKm: 0, partialAlongKm: 0 }, byDistrict = {};
+  const dk = (b) => (byDistrict[DISTRICTS[b.district] || '?'] ||= { inZonesKm: 0, parkingKerbsKm: 0, drawnKm: 0 });
   for (const b of blocks) {
     const base = {};
     for (const lr of ['L', 'R']) {
@@ -421,12 +430,18 @@ async function main() {
       if (!st.length) continue;
       if (cover(covered(st, b.len), b.len) < MIN_COVER) { skip('little parking along the side'); continue; }
       if (!z) { skip('outside every short-stay zone'); continue; }
-      zoneSides.drawn++; zoneSides.drawnKm += b.len / 1000; dk(b).drawnKm += b.len / 1000;
-      base[lr] = { z, pt };
+      // (drawn whole where its surfaces cover WHOLE of it, else only along them)
+      const spans = sideSpans(st, b.len), along = spans.reduce((t, [p, q]) => t + q - p, 0);
+      zoneSides.drawn++; zoneSides.drawnKm += b.len / 1000; zoneSides.alongKm += along / 1000;
+      dk(b).parkingKerbsKm += b.len / 1000; dk(b).drawnKm += along / 1000;
+      if (along < b.len) { zoneSides.partial++; zoneSides.partialKm += b.len / 1000; zoneSides.partialAlongKm += along / 1000; }
+      base[lr] = { z, pt, spans };
     }
     const ov = { L: overlays.get(b.id + '|L') || [], R: overlays.get(b.id + '|R') || [] };
     if (!base.L && !base.R && !ov.L.length && !ov.R.length) continue;
-    const cuts = cutsOf(b.len, [...ov.L, ...ov.R].flatMap((o) => [o.t0, o.t1]));
+    const cuts = cutsOf(b.len, [...[...ov.L, ...ov.R].flatMap((o) => [o.t0, o.t1]), ...['L', 'R'].flatMap((lr) => (base[lr] ? base[lr].spans.flat() : []))]);
+    const ranges = cuts.slice(1).map((q, i) => [cuts[i], q]);
+    const onBase = Object.fromEntries(['L', 'R'].filter((lr) => base[lr]).map((lr) => [lr, onSpans(base[lr].spans, ranges)]));
     const pieces = [];
     for (let i = 1; i < cuts.length; i++) {
       const p = cuts[i - 1], q = cuts[i], mid = (p + q) / 2, sides = [];
@@ -436,11 +451,11 @@ async function main() {
         let rules = null, kind = null;
         if (res) { rules = sideRules({ residents: true }); kind = 'residents'; }
         else {
-          const pt = beside(b, mid, lr), z = zoneAt(pt);
+          const pt = beside(b, mid, lr), z = zoneAt(pt), kerb = onBase[lr] && onBase[lr].has(i - 1);
           let pay = null;
           // (a shopping street is out of the Parkpickerl's areas: its own district's Parkpickerl, with the parking disc, is the City's word)
           if (shop) pay = { windows: shop.windows, max: shop.max, key: keyOf(shop.max, zoneWords(shop.district ? [shop.district] : pickerlAt(pt), true)) };
-          else if (base[lr] || (load.length && z)) { const zz = base[lr] ? base[lr].z : z; pay = { windows: zz.windows, max: zz.max, key: keyOf(zz.max, zoneWords(pickerlAt(pt), false)) }; }
+          else if (kerb || (load.length && z)) { const zz = kerb ? base[lr].z : z; pay = { windows: zz.windows, max: zz.max, key: keyOf(zz.max, zoneWords(pickerlAt(pt), false)) }; }
           if (load.length) { rules = sideRules({ paid: pay, loading: load.flatMap((o) => o.windows) }, dates); kind = 'loading'; }
           else if (pay) { rules = sideRules({ paid: pay }); kind = shop ? 'shopping' : 'paid'; }
         }
@@ -478,6 +493,7 @@ async function main() {
   delete dates.all;
   const usedDates = Object.fromEntries(Object.entries(dates).filter(([k]) => out.some((x) => x.d.some(([, , rs]) => rs.some((r) => r[6] === k)))));
   log(`${out.length} blocks and pieces (${cutBlocks} blocks cut), ${sidesTotal} sides: ${JSON.stringify(counts)}; left out: ${JSON.stringify(why)}`);
+  log(`parking kerbs: ${zoneSides.drawn} (${Math.round(zoneSides.drawnKm)} km), drawn along ${Math.round(zoneSides.alongKm)} km; ${zoneSides.partial} under ${WHOLE * 100}% drawn only along their surfaces (${Math.round(zoneSides.partialAlongKm)} of their ${Math.round(zoneSides.partialKm)} km)`);
 
   // 6. the files
   const lats = out.flatMap((x) => x.g.map((p) => p[1])), lngs = out.flatMap((x) => x.g.map((p) => p[0]));
@@ -496,9 +512,11 @@ async function main() {
     blocks: { carRoadEdges: segs.length, blocks: blocks.length },
     parkingSurfaces: { ...surf, maxDepth: MAX_DEPTH, note: 'FMZK class 33 (Ruhender Verkehr) polygons: placed on the block side they lie along (within 25 m); a polygon over MAX_DEPTH m² a metre of kerb is a car park, one on both sides of the centreline a middle parking strip, both left out' },
     sides: { inZones: zoneSides.total, parkingKerbsInZones: zoneSides.drawn, share: Math.round((zoneSides.drawn / Math.max(1, zoneSides.total)) * 1000) / 1000,
-      inZonesKm: Math.round(zoneSides.totalKm), parkingKerbsKm: Math.round(zoneSides.drawnKm), shareKm: Math.round((zoneSides.drawnKm / Math.max(1, zoneSides.totalKm)) * 1000) / 1000, leftOut: why,
-      rule: `a side is a parking kerb where its parking surfaces cover ${MIN_COVER * 100}% of it (the block less 10 m at each end, at least half)`,
-      byDistrict: Object.fromEntries(Object.entries(byDistrict).sort((a, b) => DISTRICTS.indexOf(a[0]) - DISTRICTS.indexOf(b[0])).map(([k, v]) => [k, { inZonesKm: Math.round(v.inZonesKm), drawnKm: Math.round(v.drawnKm), share: Math.round((v.drawnKm / Math.max(1e-9, v.inZonesKm)) * 100) / 100 }])) },
+      inZonesKm: Math.round(zoneSides.totalKm), parkingKerbsKm: Math.round(zoneSides.drawnKm), shareKm: Math.round((zoneSides.drawnKm / Math.max(1, zoneSides.totalKm)) * 1000) / 1000,
+      drawnKm: Math.round(zoneSides.alongKm), drawnShareKm: Math.round((zoneSides.alongKm / Math.max(1, zoneSides.totalKm)) * 1000) / 1000,
+      alongSurfacesOnly: { sides: zoneSides.partial, km: Math.round(zoneSides.partialKm), drawnKm: Math.round(zoneSides.partialAlongKm) }, leftOut: why,
+      rule: `a side is a parking kerb where its parking surfaces cover ${MIN_COVER * 100}% of it (the block less 10 m at each end, at least half); one they cover under ${WHOLE * 100}% of is drawn only along them (lisbon.mjs sideSpans: surfaces within 10 m of each other as one stretch, ends within 5 m of a corner to it)`,
+      byDistrict: Object.fromEntries(Object.entries(byDistrict).sort((a, b) => DISTRICTS.indexOf(a[0]) - DISTRICTS.indexOf(b[0])).map(([k, v]) => [k, { inZonesKm: Math.round(v.inZonesKm), parkingKerbsKm: Math.round(v.parkingKerbsKm), drawnKm: Math.round(v.drawnKm), share: Math.round((v.drawnKm / Math.max(1e-9, v.inZonesKm)) * 100) / 100 }])) },
     overlays: over,
     loadingWindowsOnHolidays: { ...holidayReading, rule: 'a window "werktags" (LZ_<n>WORKDAY -1) stops on public holidays and leaves out Sundays; one without it holds on a holiday that falls on its days (flag 1); "u. Feiertag" (LZ_<n>HOLIDAY -1) holds on every public holiday, whatever its weekday' },
     shoppingHours: Object.fromEntries(shopHours),
@@ -561,16 +579,16 @@ export function cityJson({ lats, lngs, holidays, fetched, zonesDe }) {
       owner: 'City', source: 'the City of Vienna\'s open data',
       rule: 'All of Vienna is a short-stay zone (Kurzparkzone): on workdays, Monday to Friday 9 AM to 10 PM, you pay with a Parkschein or HANDYPARKEN and stay 2 hours at most; residents with a Parkpickerl for the district park free. Shopping streets have their own hours, loading zones and residents\' spots their own signs.',
       afterpass: 'Residents\' spots (Anwohnerparken): no stopping or parking for any car without a Parkpickerl for the district on the sign. The posted sign wins.',
-      dataNotes: 'Every rule comes from the City of Vienna\'s open data (data.wien.gv.at). A side is drawn where the City\'s map of the streets shows parking along at least 40% of it, with the short-stay zone\'s hours, or its own: a shopping street\'s stretch, a loading zone, residents\' spots. A street the map leaves blank is not in the data, not free.',
+      dataNotes: 'Every rule comes from the City of Vienna\'s open data (data.wien.gv.at). A side is drawn where the City\'s map of the streets shows parking along at least 40% of it (where that\'s under 60%, only along the parking), with the short-stay zone\'s hours, or its own: a shopping street\'s stretch, a loading zone, residents\' spots. A street the map leaves blank is not in the data, not free.',
       alerts: 'Alerts and calendar reminders run on Vienna time. They come before a loading zone\'s hours start. Paid sides have no alerts: the parking timer pings you before your Parkschein runs out.',
       holidays: 'The short-stay zone and the shopping streets\' hours apply on workdays only, so they stop on Austria\'s 13 public holidays. Most loading zones do too; the ones signed for every day hold on them.',
-      faq: [['What does CURB cover in Vienna?', 'The short-stay zone on every kerb the City\'s map of the streets shows parking along (about half of the zone\'s kerb, more in the inner districts), the shopping streets\' own hours, loading zones and residents\' spots, all from the City\'s open data. Disabled bays, taxi and car sharing spots aren\'t in it, nor are kerbs the map shows no parking along: read the signs there. A blank street isn\'t free.']],
+      faq: [['What does CURB cover in Vienna?', 'The short-stay zone on every kerb the City\'s map of the streets shows parking along (about two fifths of the zone\'s kerb, more in the inner districts), the shopping streets\' own hours, loading zones and residents\' spots, all from the City\'s open data. Disabled bays, taxi and car sharing spots aren\'t in it, nor are kerbs the map shows no parking along: read the signs there. A blank street isn\'t free.']],
     },
     words_de: {
       name: 'Wien',
       rule: 'Ganz Wien ist Kurzparkzone: werktags von Montag bis Freitag, 9–22 Uhr, zahlst du mit Parkschein oder HANDYPARKEN und parkst höchstens 2 Stunden; mit Parkpickerl für den Bezirk parkst du gratis. Geschäftsstraßen haben eigene Zeiten, Ladezonen und Anwohnerparkplätze eigene Schilder.',
       afterpass: 'Anwohnerparken: Halte- und Parkverbot für jedes Auto ohne Parkpickerl für den Bezirk auf dem Schild. Das Schild vor Ort gilt.',
-      dataNotes: 'Jede Regel stammt aus den offenen Daten der Stadt Wien (data.wien.gv.at). Eine Straßenseite wird gezeichnet, wo die Stadtkarte entlang von mindestens 40 % Parkplätze zeigt, mit den Zeiten der Kurzparkzone oder den eigenen: Geschäftsstraße, Ladezone, Anwohnerparken. Eine Straße, die die Karte leer lässt, fehlt in den Daten und ist nicht gratis.',
+      dataNotes: 'Jede Regel stammt aus den offenen Daten der Stadt Wien (data.wien.gv.at). Eine Straßenseite wird gezeichnet, wo die Stadtkarte entlang von mindestens 40 % Parkplätze zeigt (unter 60 % nur entlang der Parkplätze), mit den Zeiten der Kurzparkzone oder den eigenen: Geschäftsstraße, Ladezone, Anwohnerparken. Eine Straße, die die Karte leer lässt, fehlt in den Daten und ist nicht gratis.',
       alerts: 'Benachrichtigungen und Kalendererinnerungen folgen der Wiener Zeit. Sie kommen, bevor die Zeiten einer Ladezone beginnen. Gebührenpflichtige Seiten haben keine Benachrichtigungen: Der Park-Timer erinnert dich, bevor dein Parkschein abläuft.',
       holidays: 'Die Kurzparkzone und die Zeiten der Geschäftsstraßen gelten nur werktags, an den 13 gesetzlichen Feiertagen also nicht. Die meisten Ladezonen auch nicht; die für jeden Tag beschilderten gelten auch an Feiertagen.',
       tagline: 'die Kurzparkzone, Geschäftsstraßen, Ladezonen und Anwohnerparkplätze',
@@ -585,7 +603,7 @@ export function cityJson({ lats, lngs, holidays, fetched, zonesDe }) {
       source: 'den offenen Daten der Stadt Wien',
       // the menu's link to the data, its first letter up (scripts/cities/city-page.mjs)
       phrases: [['The City of Vienna\'s open data', 'Offene Daten der Stadt Wien']],
-      faq: [['Was zeigt CURB in Wien?', 'Die Kurzparkzone an jeder Straßenseite, an der die Stadtkarte Parkplätze zeigt (etwa die Hälfte der Zone, in den inneren Bezirken mehr), die eigenen Zeiten der Geschäftsstraßen, Ladezonen und Anwohnerparken, alles aus den offenen Daten der Stadt. Behindertenparkplätze, Taxi- und Carsharing-Plätze fehlen, ebenso Straßenseiten ohne Parkplätze auf der Karte: Dort gelten die Schilder. Eine leere Straße ist nicht gratis.']],
+      faq: [['Was zeigt CURB in Wien?', 'Die Kurzparkzone an jeder Straßenseite, an der die Stadtkarte Parkplätze zeigt (etwa zwei Fünftel der Zone, in den inneren Bezirken mehr), die eigenen Zeiten der Geschäftsstraßen, Ladezonen und Anwohnerparken, alles aus den offenen Daten der Stadt. Behindertenparkplätze, Taxi- und Carsharing-Plätze fehlen, ebenso Straßenseiten ohne Parkplätze auf der Karte: Dort gelten die Schilder. Eine leere Straße ist nicht gratis.']],
       zones: zonesDe,
       pages,
     },

@@ -10,7 +10,7 @@
  "zoom": 15,
  "bounds": [
   [
-   48.122162,
+   48.123042,
    16.201852
   ],
   [
@@ -169,13 +169,13 @@
   "source": "the City of Vienna's open data",
   "rule": "All of Vienna is a short-stay zone (Kurzparkzone): on workdays, Monday to Friday 9 AM to 10 PM, you pay with a Parkschein or HANDYPARKEN and stay 2 hours at most; residents with a Parkpickerl for the district park free. Shopping streets have their own hours, loading zones and residents' spots their own signs.",
   "afterpass": "Residents' spots (Anwohnerparken): no stopping or parking for any car without a Parkpickerl for the district on the sign. The posted sign wins.",
-  "dataNotes": "Every rule comes from the City of Vienna's open data (data.wien.gv.at). A side is drawn where the City's map of the streets shows parking along at least 40% of it, with the short-stay zone's hours, or its own: a shopping street's stretch, a loading zone, residents' spots. A street the map leaves blank is not in the data, not free.",
+  "dataNotes": "Every rule comes from the City of Vienna's open data (data.wien.gv.at). A side is drawn where the City's map of the streets shows parking along at least 40% of it (where that's under 60%, only along the parking), with the short-stay zone's hours, or its own: a shopping street's stretch, a loading zone, residents' spots. A street the map leaves blank is not in the data, not free.",
   "alerts": "Alerts and calendar reminders run on Vienna time. They come before a loading zone's hours start. Paid sides have no alerts: the parking timer pings you before your Parkschein runs out.",
   "holidays": "The short-stay zone and the shopping streets' hours apply on workdays only, so they stop on Austria's 13 public holidays. Most loading zones do too; the ones signed for every day hold on them.",
   "faq": [
    [
     "What does CURB cover in Vienna?",
-    "The short-stay zone on every kerb the City's map of the streets shows parking along (about half of the zone's kerb, more in the inner districts), the shopping streets' own hours, loading zones and residents' spots, all from the City's open data. Disabled bays, taxi and car sharing spots aren't in it, nor are kerbs the map shows no parking along: read the signs there. A blank street isn't free."
+    "The short-stay zone on every kerb the City's map of the streets shows parking along (about two fifths of the zone's kerb, more in the inner districts), the shopping streets' own hours, loading zones and residents' spots, all from the City's open data. Disabled bays, taxi and car sharing spots aren't in it, nor are kerbs the map shows no parking along: read the signs there. A blank street isn't free."
    ]
   ]
  },
@@ -183,7 +183,7 @@
   "name": "Wien",
   "rule": "Ganz Wien ist Kurzparkzone: werktags von Montag bis Freitag, 9–22 Uhr, zahlst du mit Parkschein oder HANDYPARKEN und parkst höchstens 2 Stunden; mit Parkpickerl für den Bezirk parkst du gratis. Geschäftsstraßen haben eigene Zeiten, Ladezonen und Anwohnerparkplätze eigene Schilder.",
   "afterpass": "Anwohnerparken: Halte- und Parkverbot für jedes Auto ohne Parkpickerl für den Bezirk auf dem Schild. Das Schild vor Ort gilt.",
-  "dataNotes": "Jede Regel stammt aus den offenen Daten der Stadt Wien (data.wien.gv.at). Eine Straßenseite wird gezeichnet, wo die Stadtkarte entlang von mindestens 40 % Parkplätze zeigt, mit den Zeiten der Kurzparkzone oder den eigenen: Geschäftsstraße, Ladezone, Anwohnerparken. Eine Straße, die die Karte leer lässt, fehlt in den Daten und ist nicht gratis.",
+  "dataNotes": "Jede Regel stammt aus den offenen Daten der Stadt Wien (data.wien.gv.at). Eine Straßenseite wird gezeichnet, wo die Stadtkarte entlang von mindestens 40 % Parkplätze zeigt (unter 60 % nur entlang der Parkplätze), mit den Zeiten der Kurzparkzone oder den eigenen: Geschäftsstraße, Ladezone, Anwohnerparken. Eine Straße, die die Karte leer lässt, fehlt in den Daten und ist nicht gratis.",
   "alerts": "Benachrichtigungen und Kalendererinnerungen folgen der Wiener Zeit. Sie kommen, bevor die Zeiten einer Ladezone beginnen. Gebührenpflichtige Seiten haben keine Benachrichtigungen: Der Park-Timer erinnert dich, bevor dein Parkschein abläuft.",
   "holidays": "Die Kurzparkzone und die Zeiten der Geschäftsstraßen gelten nur werktags, an den 13 gesetzlichen Feiertagen also nicht. Die meisten Ladezonen auch nicht; die für jeden Tag beschilderten gelten auch an Feiertagen.",
   "tagline": "die Kurzparkzone, Geschäftsstraßen, Ladezonen und Anwohnerparkplätze",
@@ -205,11 +205,12 @@
   "faq": [
    [
     "Was zeigt CURB in Wien?",
-    "Die Kurzparkzone an jeder Straßenseite, an der die Stadtkarte Parkplätze zeigt (etwa die Hälfte der Zone, in den inneren Bezirken mehr), die eigenen Zeiten der Geschäftsstraßen, Ladezonen und Anwohnerparken, alles aus den offenen Daten der Stadt. Behindertenparkplätze, Taxi- und Carsharing-Plätze fehlen, ebenso Straßenseiten ohne Parkplätze auf der Karte: Dort gelten die Schilder. Eine leere Straße ist nicht gratis."
+    "Die Kurzparkzone an jeder Straßenseite, an der die Stadtkarte Parkplätze zeigt (etwa zwei Fünftel der Zone, in den inneren Bezirken mehr), die eigenen Zeiten der Geschäftsstraßen, Ladezonen und Anwohnerparken, alles aus den offenen Daten der Stadt. Behindertenparkplätze, Taxi- und Carsharing-Plätze fehlen, ebenso Straßenseiten ohne Parkplätze auf der Karte: Dort gelten die Schilder. Eine leere Straße ist nicht gratis."
    ]
   ],
   "zones": {
    "Parkpickerl for district 18: free, no time limit": "Parkpickerl für den 18. Bezirk: gratis und unbegrenzt",
+   "Parkpickerl for districts 18 or 19: free, no time limit": "Parkpickerl für den 18. oder 19. Bezirk: gratis und unbegrenzt",
    "Parkpickerl for districts 15 or 16: free, no time limit": "Parkpickerl für den 15. oder 16. Bezirk: gratis und unbegrenzt",
    "Parkpickerl for districts 17 or 18: free, no time limit": "Parkpickerl für den 17. oder 18. Bezirk: gratis und unbegrenzt",
    "Parkpickerl for district 10: free, no time limit": "Parkpickerl für den 10. Bezirk: gratis und unbegrenzt",
@@ -244,7 +245,6 @@
    "Shopping street: with a Parkpickerl for district 10, 1½ hours with a parking disc": "Geschäftsstraße: mit Parkpickerl für den 10. Bezirk max. 1,5 Std. mit Parkuhr",
    "Kurzparkzone": "Kurzparkzone",
    "Parkpickerl for district 17: free, no time limit": "Parkpickerl für den 17. Bezirk: gratis und unbegrenzt",
-   "Parkpickerl for districts 18 or 19: free, no time limit": "Parkpickerl für den 18. oder 19. Bezirk: gratis und unbegrenzt",
    "Parkpickerl for district 6: free, no time limit": "Parkpickerl für den 6. Bezirk: gratis und unbegrenzt",
    "Parkpickerl for districts 21 or 22: free, no time limit": "Parkpickerl für den 21. oder 22. Bezirk: gratis und unbegrenzt",
    "Shopping street: with a Parkpickerl for district 14, 1½ hours with a parking disc": "Geschäftsstraße: mit Parkpickerl für den 14. Bezirk max. 1,5 Std. mit Parkuhr",

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T23:39:11.796Z",
+ "generated": "2026-12-19T00:33:35.739Z",
  "in": {
   "graph": 29660,
   "surfaces": 64081,
@@ -29,126 +29,156 @@
   "inZonesKm": 5203,
   "parkingKerbsKm": 2410,
   "shareKm": 0.463,
+  "drawnKm": 2209,
+  "drawnShareKm": 0.425,
+  "alongSurfacesOnly": {
+   "sides": 2660,
+   "km": 392,
+   "drawnKm": 191
+  },
   "leftOut": {
    "little parking along the side": 2465,
    "outside every short-stay zone": 648
   },
-  "rule": "a side is a parking kerb where its parking surfaces cover 40% of it (the block less 10 m at each end, at least half)",
+  "rule": "a side is a parking kerb where its parking surfaces cover 40% of it (the block less 10 m at each end, at least half); one they cover under 60% of is drawn only along them (lisbon.mjs sideSpans: surfaces within 10 m of each other as one stretch, ends within 5 m of a corner to it)",
   "byDistrict": {
    "Innere Stadt": {
     "inZonesKm": 98,
-    "drawnKm": 52,
-    "share": 0.53
+    "parkingKerbsKm": 52,
+    "drawnKm": 48,
+    "share": 0.49
    },
    "Leopoldstadt": {
     "inZonesKm": 208,
-    "drawnKm": 104,
-    "share": 0.5
+    "parkingKerbsKm": 104,
+    "drawnKm": 96,
+    "share": 0.46
    },
    "Landstraße": {
     "inZonesKm": 183,
-    "drawnKm": 121,
-    "share": 0.66
+    "parkingKerbsKm": 121,
+    "drawnKm": 114,
+    "share": 0.62
    },
    "Wieden": {
     "inZonesKm": 50,
-    "drawnKm": 39,
-    "share": 0.79
+    "parkingKerbsKm": 39,
+    "drawnKm": 36,
+    "share": 0.73
    },
    "Margareten": {
     "inZonesKm": 74,
-    "drawnKm": 61,
-    "share": 0.82
+    "parkingKerbsKm": 61,
+    "drawnKm": 58,
+    "share": 0.78
    },
    "Mariahilf": {
     "inZonesKm": 52,
-    "drawnKm": 36,
-    "share": 0.69
+    "parkingKerbsKm": 36,
+    "drawnKm": 33,
+    "share": 0.63
    },
    "Neubau": {
     "inZonesKm": 44,
-    "drawnKm": 29,
-    "share": 0.65
+    "parkingKerbsKm": 29,
+    "drawnKm": 25,
+    "share": 0.56
    },
    "Josefstadt": {
     "inZonesKm": 35,
-    "drawnKm": 24,
-    "share": 0.68
+    "parkingKerbsKm": 24,
+    "drawnKm": 22,
+    "share": 0.62
    },
    "Alsergrund": {
     "inZonesKm": 89,
-    "drawnKm": 58,
-    "share": 0.65
+    "parkingKerbsKm": 58,
+    "drawnKm": 54,
+    "share": 0.61
    },
    "Favoriten": {
     "inZonesKm": 385,
-    "drawnKm": 228,
-    "share": 0.59
+    "parkingKerbsKm": 228,
+    "drawnKm": 211,
+    "share": 0.55
    },
    "Simmering": {
     "inZonesKm": 263,
-    "drawnKm": 111,
-    "share": 0.42
+    "parkingKerbsKm": 111,
+    "drawnKm": 100,
+    "share": 0.38
    },
    "Meidling": {
     "inZonesKm": 198,
-    "drawnKm": 128,
-    "share": 0.64
+    "parkingKerbsKm": 128,
+    "drawnKm": 117,
+    "share": 0.59
    },
    "Hietzing": {
     "inZonesKm": 281,
-    "drawnKm": 110,
-    "share": 0.39
+    "parkingKerbsKm": 110,
+    "drawnKm": 99,
+    "share": 0.35
    },
    "Penzing": {
     "inZonesKm": 339,
-    "drawnKm": 116,
-    "share": 0.34
+    "parkingKerbsKm": 116,
+    "drawnKm": 106,
+    "share": 0.31
    },
    "Rudolfsheim-Fünfhaus": {
     "inZonesKm": 122,
-    "drawnKm": 90,
-    "share": 0.74
+    "parkingKerbsKm": 90,
+    "drawnKm": 86,
+    "share": 0.71
    },
    "Ottakring": {
     "inZonesKm": 186,
-    "drawnKm": 119,
-    "share": 0.64
+    "parkingKerbsKm": 119,
+    "drawnKm": 112,
+    "share": 0.6
    },
    "Hernals": {
     "inZonesKm": 152,
-    "drawnKm": 81,
-    "share": 0.53
+    "parkingKerbsKm": 81,
+    "drawnKm": 75,
+    "share": 0.49
    },
    "Währing": {
     "inZonesKm": 145,
-    "drawnKm": 94,
-    "share": 0.65
+    "parkingKerbsKm": 94,
+    "drawnKm": 88,
+    "share": 0.61
    },
    "Döbling": {
     "inZonesKm": 260,
-    "drawnKm": 128,
-    "share": 0.49
+    "parkingKerbsKm": 128,
+    "drawnKm": 117,
+    "share": 0.45
    },
    "Brigittenau": {
     "inZonesKm": 102,
-    "drawnKm": 80,
-    "share": 0.78
+    "parkingKerbsKm": 80,
+    "drawnKm": 75,
+    "share": 0.74
    },
    "Floridsdorf": {
     "inZonesKm": 574,
-    "drawnKm": 231,
-    "share": 0.4
+    "parkingKerbsKm": 231,
+    "drawnKm": 210,
+    "share": 0.37
    },
    "Donaustadt": {
     "inZonesKm": 960,
-    "drawnKm": 227,
-    "share": 0.24
+    "parkingKerbsKm": 227,
+    "drawnKm": 201,
+    "share": 0.21
    },
    "Liesing": {
     "inZonesKm": 405,
-    "drawnKm": 144,
-    "share": 0.36
+    "parkingKerbsKm": 144,
+    "drawnKm": 128,
+    "share": 0.32
    }
   }
  },
@@ -209,25 +239,25 @@
   "Mo.-Fr. (werkt.) v. 8-18 Uhr; Sa. (werkt.) v. 8-12 Uhr · 1,5 h": 1
  },
  "out": {
-  "blocksAndPieces": 21329,
-  "blocksCut": 3605,
-  "sides": 35572,
+  "blocksAndPieces": 25361,
+  "blocksCut": 5358,
+  "sides": 39663,
   "byKind": {
-   "paid": 29321,
-   "shopping": 1417,
+   "paid": 33285,
+   "shopping": 1425,
    "loading": 159,
-   "loadingAnyTime": 94,
-   "residents": 1583,
-   "mixedLoading": 2998
+   "loadingAnyTime": 95,
+   "residents": 1662,
+   "mixedLoading": 3037
   },
   "km": {
-   "paid": 2311.7,
+   "paid": 2113.4,
    "shopping": 40.5,
-   "loading": 47,
-   "residents": 55.8
+   "loading": 47.1,
+   "residents": 55.9
   },
   "paidEntries": 71,
-  "bytes": 9604754
+  "bytes": 10760571
  },
  "holidays": {
   "count": 26,
