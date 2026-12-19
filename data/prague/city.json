@@ -277,7 +277,7 @@
   "paidAfterpass": "Za nezaplacené stání hrozí pokuta až 1 500 Kč na místě.",
   "zones": {
    "Blue zone: long-term parking permit holders park with no time limit; visitors pay online for a short stay": "Modrá zóna: držitelé dlouhodobého parkovacího oprávnění parkují bez časového omezení; návštěvníci platí online za krátkodobé stání",
-   "Violet zone: anyone can pay to park for the time the sign allows, online or at the meter": "Fialová zóna: zaparkovat může každý na dobu uvedenou na dopravní značce, po zaplacení online nebo u automatu",
+   "Violet zone: long-term parking permit holders park with no time limit; anyone else pays at the meter or online, for no longer than the sign allows": "Fialová zóna: držitelé dlouhodobého parkovacího oprávnění parkují bez časového omezení; ostatní platí u automatu nebo online, nejdéle na dobu uvedenou na dopravní značce",
    "Orange zone: anyone can pay to park for the time the sign allows, online or at the meter; long-term permits don't apply": "Oranžová zóna: zaparkovat může každý na dobu uvedenou na dopravní značce, po zaplacení online nebo u automatu; dlouhodobé parkovací oprávnění zde neplatí"
   },
   "pages": {

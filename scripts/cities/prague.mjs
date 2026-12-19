@@ -218,14 +218,17 @@ export function tariffWindows(tariff, at) {
   }
   return { windows, max: Math.round((b.maximum_duration || 0) / 60) };
 }
+// A zone's line on the paid card, as parking.praha.eu says who parks in it. The violet zone's signs say "Po-Pá 08-20 h nebo s platným
+// parkovacím oprávněním": in its hours a car pays at the meter or online, or holds a permit for the area; out of them anyone parks
+// free. CURB's paid kind is that (paid rules in the hours, nothing outside them), and the line names the permit holders.
 export const ZONE = {
   blue: { line: 'Blue zone: long-term parking permit holders park with no time limit; visitors pay online for a short stay' },
-  violet: { line: 'Violet zone: anyone can pay to park for the time the sign allows, online or at the meter' },
+  violet: { line: 'Violet zone: long-term parking permit holders park with no time limit; anyone else pays at the meter or online, for no longer than the sign allows' },
   orange: { line: 'Orange zone: anyone can pay to park for the time the sign allows, online or at the meter; long-term permits don\'t apply' },
 };
 export const ZONE_CS = {
   [ZONE.blue.line]: 'Modrá zóna: držitelé dlouhodobého parkovacího oprávnění parkují bez časového omezení; návštěvníci platí online za krátkodobé stání',
-  [ZONE.violet.line]: 'Fialová zóna: zaparkovat může každý na dobu uvedenou na dopravní značce, po zaplacení online nebo u automatu',
+  [ZONE.violet.line]: 'Fialová zóna: držitelé dlouhodobého parkovacího oprávnění parkují bez časového omezení; ostatní platí u automatu nebo online, nejdéle na dobu uvedenou na dopravní značce',
   [ZONE.orange.line]: 'Oranžová zóna: zaparkovat může každý na dobu uvedenou na dopravní značce, po zaplacení online nebo u automatu; dlouhodobé parkovací oprávnění zde neplatí',
 };
 const money = (n) => 'CZK ' + (Number.isInteger(n) ? String(n) : n.toFixed(2)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');

@@ -90,6 +90,9 @@ describe('paid zones', () => {
   it('words each zone as parking.praha.eu does, in English and Czech', () => {
     expect(ZONE.orange.line).toMatch(/long-term permits don't apply/);
     for (const z of Object.values(ZONE)) expect(ZONE_CS[z.line]).toMatch(/zóna/);
+    // the violet zone's sign, "Po-Pá 08-20 h nebo s platným parkovacím oprávněním": permit holders park, anyone else pays in its hours
+    expect(ZONE.violet.line).toMatch(/^Violet zone: long-term parking permit holders park with no time limit; anyone else pays/);
+    expect(ZONE_CS[ZONE.violet.line]).toMatch(/^Fialová zóna: držitelé dlouhodobého parkovacího oprávnění parkují bez časového omezení; ostatní platí/);
   });
   it('reads a section\'s street from its name, without the unnamed street in brackets', () => {
     expect(sectionStreet({ name: 'P10-0105; Vršovická' })).toBe('Vršovická');
