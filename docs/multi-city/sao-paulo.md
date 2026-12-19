@@ -4,7 +4,7 @@ Built 18 December 2026 by [city-build.md](city-build.md), in Brazil's Portuguese
 Lisbon started ([lisbon.md](lisbon.md)). **A preview**: not in `scripts/cities/public.mjs`; its launch commit waits on the owner (branch
 `build/sao-paulo-launch`). Build: `node scripts/cities/sao-paulo.mjs [--refresh]` (inputs cached in `private/cache/sao-paulo/`), tests:
 `npx vitest run scripts/cities/sao-paulo.test.mjs lib/i18n-pt.test.mjs lib/notify-core-pt.test.mjs sweep-window-words.test.mjs follow-sign.test.mjs`.
-Output: `data/sao-paulo/segments.json` (2.3 MB), `city.json`, `report.json`; the build's numbers below are in `report.json`. No people's
+Output: `data/sao-paulo/segments.json` (3.0 MB), `city.json`, `report.json`; the build's numbers below are in `report.json`. No people's
 names.
 Rebuilt on 19 December 2026 (UTC) after Street View's first pass ([What Street View found](#what-street-view-found-and-the-fixes)): each block's odd
 side from the City's lots, the lines the City's own data contradicts left out, a side drawn along its lines, and the Theatro
@@ -13,7 +13,11 @@ Municipal's night Zona Azul paid 18 to 2 and no parking at every other hour. Its
 outside a side's paid hours the map says to follow the plate (the owner's call, "Follow the plate"), a right-hand bus lane's hours are
 no parking on its curb, a side is drawn less the crosswalks, taxi ranks and loading bays along it, each line goes on the street its
 own name gives, and a line the City's parity contradicts goes on the curb it clearly lies on. Its
-[second recheck](#street-view-recheck-2) waits.
+[second recheck](#street-view-recheck-2) found 5 agreeing, 8 partly and none disagreeing, and the build was redone once more on 19
+December ([What the second recheck found](#what-the-second-recheck-found-and-the-fixes), the owner's "One more pass"): GeoSampa's
+bays placed by their address, not their point, motorcycle bays cut out too, OpenStreetMap's bike share stations, a square's lines on
+the square's side of the street that fronts it, and a line ending at the door its own place names. Its
+[third recheck](#street-view-recheck-3) waits.
 
 ## Short version
 
@@ -35,23 +39,28 @@ own name gives, and a line the City's parity contradicts goes on the curb it cle
   (`geoportal:vaga_especial`) on the same portal, under the same licence. Placed on OpenStreetMap streets (ODbL): `segments.json` is a derived database of both,
   offered under the ODbL and, for the City's content, CC BY-SA 4.0 (its `_meta.license` says so, crediting GeoSampa / Prefeitura de
   São Paulo with CET as the source).
-- **3,496 blocks (5,128 with the pieces of cut blocks), 5,099 sides**: 5,021 under the general rule, 68 by the Ibirapuera and
-  Aclimação parks, 5 at Praça Charles Miller, 5 of the night Zona Azul by the Theatro Municipal; 1,887 blocks or pieces with both
-  sides; 102 sides with Sunday and holiday hours; 204 with a bus lane's hours. 46 of the City's 96 districts (the welcome card's 41).
-  2,063 sides are drawn only along their lines (1,670 blocks cut), 913 of them less a crosswalk, a taxi rank or a loading bay.
-- **The sides**: each line on the street its own name gives; each block's odd side from the City's lots and their door numbers
-  (GeoSampa's `lote_cidadao`) where they settle it, 2,978 of the 3,839 blocks with lines; else from its lines or the next blocks of its
-  street. A line the City's parity contradicts goes on the curb it lies on, 4 m or more from the street's middle (70 lines, 5.2 km).
+- **3,504 blocks (7,079 with the pieces of cut blocks), 5,115 sides**: 5,034 under the general rule, 71 by the Ibirapuera and
+  Aclimação parks, 5 at Praça Charles Miller, 5 of the night Zona Azul by the Theatro Municipal; 2,580 blocks or pieces with both
+  sides; 103 sides with Sunday and holiday hours; 204 with a bus lane's hours. 46 of the City's 96 districts (the welcome card's 42).
+  2,839 sides are drawn only along their lines (2,261 blocks cut), 2,024 of them less a crosswalk, a taxi rank, a bike share station or
+  a loading or motorcycle bay.
+- **The sides**: each line on the street its own name gives, a square's on the square's side of the street that fronts it (21 lines);
+  each block's odd side from the City's lots and their door numbers (GeoSampa's `lote_cidadao`) where they settle it, 2,990 of the
+  3,851 blocks with lines; else from its lines or the next blocks of its street. A line the City's parity contradicts goes on the curb
+  it lies on, 4 m or more from the street's middle (70 lines, 5.2 km). GeoSampa's bays go where their address puts them (2,576 of
+  3,279), not their points, about 20 m off; a line ends at the door its own place names (37 lines).
 - **Left out**: 243 lines whose spaces are only for trucks (84, Zona Azul Caminhão, most with no hours in the layer), charter buses
-  (9), elderly or disabled permit holders (138), or have no hours at all (12); 15 lines (1.1 km) the City's own data puts on the curb
-  of the other numbers, near the street's middle, and 28 (1.2 km) nothing places on a side; 65 lines not placed, 54 of them whose
-  own street isn't near them in OpenStreetMap (a square's lines along the streets around it: Praça Buenos Aires, Praça Silvio
-  Romero); and 461 placed sides (a few spaces on a long block, less than a space, mostly a kind left out, or cut away: 31).
+  (9), elderly or disabled permit holders (138), or have no hours at all (12); 16 lines (1.1 km) the City's own data puts on the curb
+  of the other numbers, near the street's middle, and 28 (1.2 km) nothing places on a side; 44 lines not placed, their own street
+  not near them in OpenStreetMap and no square of their name with its side (Praça Silvio Romero's, most of Praça Charles Miller's);
+  703 bays no address places; and 466 placed sides (a few spaces on a long block, less than a space, mostly a kind left out, or cut
+  away: 32).
 - **Holidays**: the City's own notices settle it (below): on a holiday the Zona Azul runs only where its signs give holiday hours,
   which are this layer's lines with holiday hours, and the bus lanes are released; everywhere else no CAD is needed: follow the plate.
 - **Street View**: the 12 sides read on 18 December 2026: 8 agree, 1 partly, 1 disagree, 2 inconclusive (below). The disagreement
   (Rua Baltazar da Veiga) and the partly (Praça Ramos de Azevedo) were fixed at their causes; their recheck of 8 sides: 2 agree, 5
-  partly, 1 disagree, each cause fixed or answered (below); 13 sides wait for a [second recheck](#street-view-recheck-2).
+  partly, 1 disagree, each cause fixed or answered (below); the second recheck of 13 sides: 5 agree, 8 partly, 0 disagree, each
+  cause fixed or recorded as a known gap (below); 8 sides wait for a [third recheck](#street-view-recheck-3).
 - **In Brazil's Portuguese**: the page, the readable pages and the pushes; English on a browser whose first language is English.
 
 ## How parking works
@@ -101,8 +110,10 @@ existed, the stricter reading (Perth's: a window not marked free stays paid) wou
 | Districts | `geoportal:distrito_municipal` | 96 polygons, each block's neighborhood (`h`), accents put back (`DISTRICTS`) |
 | The bus lanes | `geoportal:faixa_onibus` (WFS, EPSG:31983, source CET; cache `faixa-onibus.json`, 6.4 MB) | 7,378 lines with their street (`nm_logradouro_faixa_corredor`), stretch, hours (`tx_horario_funcionamento`: "2ª a 6ª das 06-09h(C) e das 17-20h(B); Sáb. das 06-14h", "INTEGRAL"), side of the road (`tx_localizacao`: DIREITA 7,051, ESQUERDA 176), type (`nm_tipo_faixa_corredor`: EXCLUSIVA 7,003), direction (`tx_sentido_faixa_corredor`: CENTRO, BAIRRO, a compass point) and whether the road runs one way (`tx_sentido_via_cet`: ÚNICO 5,866). Drawn along the road's middle, not a curb (half within 0.7 m of OpenStreetMap's line), in either direction: the curb comes from the road's one way and the lane's direction. 6,778 right-hand exclusive lanes, every one's hours read |
 | Bus corridors | `geoportal:corredor_onibus` (SPTrans) | « Situam-se à esquerda da pista »: median corridors, with no hours nor a side. Not read |
-| Reserved spaces | `geoportal:vaga_especial` (cache `vagas-especiais.json`, 3 MB) | 6,734 points, loaded 7 June 2025, with an address ("R TAVARES BASTOS 612 OP"), a type (MO motorcycles 2,451, ID the elderly 1,642, DF the disabled 1,475, CA trucks 816, PK 217, BK bicycles 116, FR charter buses 12, MF couriers 5), the spaces signed and whether inside the Zona Azul (`in_rotativo`). None is a boarding and drop-off space. The trucks' loading bays (every one inside the Zona Azul: its Zona Azul Caminhão) and the charter buses' are cut out of a side |
-| Crosswalks, taxi ranks | OpenStreetMap through Overpass, the roads' cells (cache `osm-curb.json`) | 16,962 crosswalks (`highway=crossing`), 189 of them nodes of a Zona Azul block more than 20 m from its ends; 454 taxi ranks (`amenity=taxi`), 446 on a curb (2 m or more off the line) |
+| Reserved spaces | `geoportal:vaga_especial` (cache `vagas-especiais.json`, 3 MB) | 6,734 points, loaded 7 June 2025, with an address ("R TAVARES BASTOS 612 OP", or the number in its complement: "OPOSTO 834"), a type (MO motorcycles 2,451, ID the elderly 1,642, DF the disabled 1,475, CA trucks 816, PK 217, BK bicycles 116, FR charter buses 12, MF couriers 5), the spaces signed and whether inside the Zona Azul (`in_rotativo`). None is a boarding and drop-off space. The points lie about 20 m off their bays: the trucks' loading bays (every one inside the Zona Azul: its Zona Azul Caminhão), the charter buses' and the motorcycles' are cut out of a side where their address puts them (below). The bicycles' are the bike share stations in the parking lane, but their addresses misplace them: OpenStreetMap's stations are cut instead |
+| Crosswalks, taxi ranks, bike share stations | OpenStreetMap through Overpass, the roads' cells (caches `osm-curb.json`, `osm-bikes.json`) | 16,962 crosswalks (`highway=crossing`), 189 of them nodes of a Zona Azul block more than 20 m from its ends; 454 taxi ranks (`amenity=taxi`), 446 on a curb (2 m or more off the line); 330 bike share stations (`amenity=bicycle_rental`, read 19 December 2026), 11 also marked disused |
+| Taxi ranks of the City's | none | GeoSampa's 491 WFS layers (read 19 December 2026) have no taxi rank, and its WMS is off: OpenStreetMap's ranks only |
+| Squares and parks | `geoportal:GEOSAMPA_v_praca_largo` (the Cadastro de Praças e Largos: 3,830 outlines, cache `pracas.json`), `geoportal:GEOSAMPA_cadparcs_parque_unidade_conservacao` (376 parks, `parques.json`; Praça Buenos Aires is its Parque Buenos Aires) | Read only to put a square's lines on the square's side of the street that fronts it |
 | Licence | the City's page (SEI process 6066.2020/0003044-4) | GeoSampa's data are not public domain: CC BY-SA 4.0 |
 
 CET's own map download (`shapesZonaAzul.zip`, linked from its Zona Azul map page, no licence stated) carries more: each face's CAD time
@@ -126,11 +137,19 @@ with no space for any car (left out). No line in the layer says "no parking at o
   Aranha", an abbreviation a word's first letter and some of its letters in order; the cadastre's spellings, a Roman numeral or an
   ordinal as its number, "AV IV CENTENARIO" being "Avenida Quarto Centenário"; a letter apart in a word of 4 or more, "CASIMIRO" and
   OSM's "Casemiro"; one word OSM leaves out in a name of 3 or more) within 30 m running within 37° of it, never another street: 86,239
-  of 87,498 pieces; 65 lines not placed. Until the recheck a piece with no block of its street within 30 m took any street within 10 m:
-  78 lines changed street (4.8 km of pieces), 24 now wholly on their own (OSM's spelling: "Rua 13 de Maio", "Avenida Quarto
-  Centenário", or a corner's pieces off the cross street), 54 left out, their own street not near them in OSM: a square's lines along
-  the streets around it, drawn there by a parity the square's numbers give (Praça Buenos Aires on Rua Alagoas, Praça Silvio Romero on
-  Rua Tuiuti), Praça José Molina's on a tunnel's curbs, most of Praça Charles Miller's (its spaces are on the plaza, off its roads).
+  of 87,498 pieces. Until the recheck a piece with no block of its street within 30 m took any street within 10 m: 78 lines changed
+  street (4.8 km of pieces), 24 now wholly on their own (OSM's spelling: "Rua 13 de Maio", "Avenida Quarto Centenário", or a corner's
+  pieces off the cross street), 54 left out, their own street not near them in OSM: a square's lines along the streets around it, drawn
+  there by a parity the square's numbers give (Praça Buenos Aires on Rua Alagoas, Praça Silvio Romero on Rua Tuiuti), Praça José
+  Molina's on a tunnel's curbs, most of Praça Charles Miller's (its spaces are on the plaza, off its roads). **A square's lines** (since
+  the second recheck: N5 found Praça Buenos Aires's plate on its own curb of Rua Alagoas): a line whose own street isn't near it, named
+  for a square or a park of the City's registers within 40 m (`squareOf`), goes on the nearest named street within 10 m, not in a
+  tunnel, on the side the square's outline lies (80% of it: `squareSide`), never by parity, and never a median's; a piece lying 2 m or
+  more on the other curb is left out: 21 lines of 13 squares (1.8 km of pieces), Praça Buenos Aires's 5 on Rua Alagoas, Rua Bahia and
+  Rua Piauí among them; 44 stay out (33 with no square of their name near them: 13 a square's, a largo's or a median's the registers
+  lack (Praça Silvio Romero, Praça Alfredo Weiszflog, Praça Comandante Linneu Gomes), 20 a street's, a vila's or a viaduct's; 8 with no
+  named street within 10 m, 6 of them Praça Charles Miller's on its plaza; 2 on the other curb; 1 by a square on both sides of its
+  street).
 - **Sides by parity.** A street's odd numbers are on one side, and each piece goes on its parity's side of its block. A block's odd
   side (`o`), in this order: its own street's lots (`lote_cidadao`, the cadastre's spelling matched to OSM's: BALTHAZAR / BALTAZAR,
   MORAES / MORAIS, "R TREZE DE MAIO" / "Rua 13 de Maio"), an odd door left of the line or an even one right of it saying odd is left,
@@ -156,16 +175,36 @@ with no space for any car (left out). No line in the layer says "no parking at o
 - **A side's rule** is the hours of most of its curb, kept with 5 m of it and a quarter of the block (less 20 m of corners) or 30 m
   (Lisbon's thresholds). **It is drawn along its lines** (`zaSpans`), lines under 10 m apart as one stretch, each stretch run to the
   block's end where it stops within 20 m of it (the cross street's half, the 5 m the CTB keeps clear at a corner, art. 181, I, and a
-  space), all the block when that leaves none of it out: GeoSampa's lines end where the Zona Azul does. Lisbon's `sideSpans`, which
-  drew a side whole once its lines covered 60% of the block less its corners, drew 1,198 sides further than their lines. **Less what
-  cuts it** (since the recheck): OpenStreetMap's crosswalks more than 20 m from a block's ends (a node of its way; 3 m either side, both
-  curbs: the CTB forbids parking on one, art. 181, VIII), its taxi ranks on that curb (a way's stretch along the block, a node's
-  capacity of 6 m spaces, 2 without one), and GeoSampa's loading bays and charter bus bays on that curb (10 and 12 m a space about
-  their point, on the side they lie 2 m or more off the line, else by their door number and "OP"). A line's end short of the block's
-  (20 m or more from it) running less than 30 m past a crosswalk or a taxi rank, the rest of it longer, ends there: that is a line run
-  past its last bay (Avenida Angélica's even line ran 22 m past a crosswalk into the Ponto de Táxi Novo Horizonte, R7). 913 sides drawn
-  shorter, 23.8 km: 199 by crosswalks (1.8 km), 168 by taxi ranks (3.4 km), 628 by 677 loading bays (18.7 km), 1 by a charter bus bay;
-  31 sides cut away. A stretch never runs over a cut to the corner.
+  space), all the block when that leaves none of it out: GeoSampa's lines end where the Zona Azul does. Lisbon's `sideSpans`, which drew
+  a side whole once its lines covered 60% of the block less its corners, drew 1,198 sides further than their lines. **Less what cuts
+  it** (since the recheck): OpenStreetMap's crosswalks more than 20 m from a block's ends (a node of its way; 3 m either side, both
+  curbs: the CTB forbids parking on one, art. 181, VIII), its taxi ranks and bike share stations on that curb (a way's stretch along the
+  block; a node's capacity of 6 m spaces for a rank, 2 without one, of 1 m docks for a station, 15 without one), and GeoSampa's loading,
+  charter bus and motorcycle bays on that curb (10, 12 and 1 m a space, 3,15 m at least for motorcycles; since the second recheck where
+  their address puts them, `lotFront` and `doorT` below, and before it about their point). A line's end short of the block's (20 m or
+  more from it) running less than 30 m past a crosswalk, a taxi rank or a bike station, the rest of it longer, ends there: that is a
+  line run past its last bay (Avenida Angélica's even line ran 22 m past a crosswalk into the Ponto de Táxi Novo Horizonte, R7). A line
+  whose own place ends its stretch at a door ends there (below). 2,024 sides drawn shorter, 38.3 km: 1,487 by 1,723 motorcycle bays
+  (16.6 km), 528 by 577 loading bays (15.7 km), 199 by crosswalks (1.8 km), 168 by 172 taxi ranks (3.4 km), 93 by 95 bike stations (1.8
+  km), 11 stopped at a door short of the corner; 32 sides cut away. A stretch never runs over a cut to the corner.
+- **The bays by their address** (since the second recheck: R6's and N2's truck bays found about 20 m from their points' cuts). A bay
+  (`vaga_especial`) goes where its door's lot fronts the curb, its spaces about the middle of that front, on the lot's curb or across
+  the street for "OP" and "OPOSTO" (`vagaAddress`, the number in the complement where the address has none; `lotIndex.at`, the lots of
+  its street within 150 m with its number, the cadastre's spelling as loose as the number allows: `doorStreet`). Where no lot carries
+  its number, it goes where the number falls among its street's lots of its parity on one curb, between the nearest either side, else 10
+  numbers at most past the nearest (`doorT`: São Paulo numbers its doors by metres along a street, the numeração métrica). Where its
+  number fronts more than one curb or block, its point decides, within 10 m of one of them on its block; else, and with no number, it is
+  left out. Of GeoSampa's 3,279 truck, charter bus and motorcycle bays, 2,576 placed (1,920 by their own lot, 655 between their
+  neighbours' numbers, 1 by its point) and 703 left out (208 with no number, 475 whose number no lot of their street near them carries
+  nor brackets, 13 whose lot fronts no block of their street, 7 whose number falls on several curbs).
+- **A stretch ending at a door** (since the second recheck: R1's even line, "DO N 592 ATE R JACQUES FELIX", ran 18 m past No. 592's lot,
+  where the plate "Proibido estacionar … Início" stands). A line whose place ends its stretch at a door (`stretchEnds`) ends at that
+  door's lot, its far edge from the stretch's other end (the street the stretch names at one of its block's ends, or the other door's
+  lot), where it runs 5 to 20 m past it and less than half its length, the lot along the line and the line from that other end; a
+  stretch stops there rather than run on to the corner. Of the 434 lines whose place ends their stretch at a door, 37 end there (0.4
+  km); at 46 doors the line already ends within 5 m of the lot's far edge; 28 lines run further past it (20 to 111 m), the line and its
+  place disagreeing by more than a few spaces, and are left as drawn (`placement.doorEnds.farPastExamples`); the rest no lot places, or
+  the line doesn't run from the stretch's other end.
 - **Rules**: paid, flag 128 (a holiday stops them): weekdays, Saturday and Sunday as the line gives them, the holiday hours on the
   holidays' dates (`hol`, flag 128 | 1); "23:59" is midnight. A window past midnight is cut there, as the page reads a weekly rule from
   its own day (lib/sweep-core.js `nextSweep` never finds, at 1 AM, a window begun the evening before): the evening to midnight on its
@@ -359,6 +398,87 @@ them. A row agrees when the plates stand where the map draws the Zona Azul, at i
 | N4 | Rua Constantino de Sousa, odd side (Rua João de Sousa Dias - Rua Vieira de Morais; block 305196259-305196293) | A moved line: Zona Azul Mon-Fri 7-19, Sat 7-13 where the City's second even line lies (before, left out) | A Zona Azul plate on this curb | On the odd (southeast) curb by No. 905, about 56 m from Rua João de Sousa Dias: "E", "Rotativo pago, máximo 2h", "2ª a 6ª 07-19h", "Sáb. 07-13h", "Proibido motocicleta" | Dec 2024: [the curb](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.619647,-46.675764&heading=130&pitch=-5&fov=80), [the plate](https://www.google.com/maps/@-23.6196659,-46.6757565,3a,80y,130h,85t/data=!3m4!1e1!3m2!1sXwxu33vw_iWssPLTg3JPig!2e0) | Agree: the Zona Azul is on the curb where the City's second even line lies, at the map's hours |
 | N5 | Rua Alagoas by Praça Buenos Aires (Avenida Angélica - Rua Bahia; block 4503512770-7288145231) | A moved line: no longer drawn (the City's lines are the square's, "PC BUENOS AIRES (AV ANGELICA ATE R BAHIA)"; before, both curbs by the square's parity) | Which curb holds the Zona Azul, the square's or the houses', to decide whether a square's lines may go on the street that fronts it, on the side they lie | The square's (northeast) curb: "E", "Rotativo pago, máximo 2h", "2ª a 6ª 07-19h", "Sáb. 07-13h", "Proibido motocicleta" by the square's fence, cars and a taxi along it. The houses' curb (Nos. 487-505): no Zona Azul plate; a bay painted "CAMINHÃO" by the Dia market (No. 487) and bays with corner marks | Dec 2023: [one curb](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.546098,-46.659023&heading=205&pitch=-5&fov=80); [the other](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.546098,-46.659023&heading=25&pitch=-5&fov=80); [the square's plate](https://www.google.com/maps/@-23.546112,-46.6589821,3a,50y,345h,90t/data=!3m4!1e1!3m2!1s17L-1A6tks4p_Zy_lGd0_w!2e0), [the houses' curb](https://www.google.com/maps/@-23.546112,-46.6589821,3a,30y,135h,90t/data=!3m4!1e1!3m2!1s17L-1A6tks4p_Zy_lGd0_w!2e0) | **Partly**: the Zona Azul is the square's curb's, so a square's lines may go on the street that fronts it, on the square's side; the houses' curb is rightly blank, but so is the square's |
 
+### What the second recheck found, and the fixes
+
+**The bays, placed by their address** (R6, N2). GeoSampa's points for its reserved spaces (`vaga_especial`) lie about 20 m off their
+bays: Rua Silva Bueno's "CAMINHÃO" bay is painted in front of Nos. 1785-1791 (about 50 to 60 m), its point cut the side at 16 to 36 m;
+Rua Joaquim Floriano's at about 20 to 40 m, its point's cut at 39 to 59 m. Each bay has an address ("R SILVA BUENO 1791"; in the
+complement where the address has none: "OPOSTO 834", "Nº 650"), and GeoSampa's lots carry their door numbers. A bay now goes where its
+number's lot fronts the curb (`lotFront`: the stretch of the block its front faces; a building's lots of one number as one), its spaces
+about the middle of that front, on the lot's curb, or across the street for "OP" and "OPOSTO". Where no lot carries its number, it goes
+where the number falls between its street's lots of its parity (São Paulo numbers its doors by metres along a street, the numeração
+métrica; 10 numbers at most past the nearest lot: `doorT`). Where its number fronts more than one curb or block, its point decides,
+within 10 m of one of them on its block; else, and where its address has no number ("PROX R ESTADOS UNIDOS") or no lot of its street is
+near, it is left out, never guessed: 703 of them. Of the 3,279 bays a car may not park in (trucks', charter buses', motorcycles'), 2,576
+are placed (1,920 by their own lot, 655 between their neighbours', 1 by their point). **How far they moved**: of the 669 loading bays
+both ways place on a curb, 629 stay on their block, moved a median 10.6 m along it (a quarter 19.1 m or more, a tenth 27.7 m or more;
+330 moved 10 m or more, 140 20 m or more), 13 to the other curb; 40 go to another block. The motorcycle bays' points are as far off: a
+median 10.4 m (1,889 compared, 421 20 m or more). Rua Silva Bueno's truck bay (No. 1791, 2 spaces) now cuts the east curb at 51 to 71 m,
+Rua Joaquim Floriano's (No. 931, between Nos. 929 and 941) at 23 to 43 m, both where Street View found them.
+
+**Motorcycle bays** (R1's "MOTO" by No. 589). GeoSampa lists 2,451, nearly all outside the Zona Azul by its own field (`in_rotativo`)
+though many lie along its curbs, as Street View found R1's. They are cut out of a side as the loading bays are, placed by their address,
+a metre a motorcycle and CET's shortest motorcycle bay, 3,15 m, at least (MSU vol. 5, Sinalização Horizontal, rev. 04, 5.4.8: « o
+comprimento mínimo deve ser de 3,15m; em áreas de estacionamento rotativo pago, o comprimento recomendado é de 5,0m »). R1's (No. 589, 6
+spaces, its lot fronting 12 to 65 m) now cuts the odd curb at 35 to 41 m. Citywide 1,723 motorcycle bays cut a drawn stretch, 1,487
+sides drawn shorter, 16.6 km.
+
+**Bike share stations and taxi ranks** (N2, R5, N3). OpenStreetMap's bike share stations (`amenity=bicycle_rental`, nodes and ways: 330,
+11 of them also marked disused and left out, 279 on a curb, 2 m or more off the line, within 20 m of a Zona Azul block) cut the curb
+they sit along as its taxi ranks do: a way's own stretch, a node's docks a metre each (15 without a capacity). N2's Bike Itaú station is
+OpenStreetMap's "Clodomiro Amazonas", a node with no capacity, so its cut is 15 m about it, 73 to 88 m; Street View found it at about 63
+to 85 m, so its first 10 m stay drawn. GeoSampa's own bike bays (type BK, 116: the stations in the parking lane) were read too, but
+their addresses place them a median 13 m from OpenStreetMap's station on the same curb (17 of 39 within 10 m; N2's, "R JOAQUIM FLORIANO
+951", 32 m), so they are left out. GeoSampa has no layer of taxi ranks (its 491 WFS layers read on 19 December 2026; its WMS is off):
+OpenStreetMap's ranks only, as before. R5's rank ("Ponto n.º 1587", 6 spaces) is in neither, so it is still drawn; N3's is
+OpenStreetMap's node with no capacity, 2 spaces, about 15 m shorter than the taxis Street View found.
+
+**A square's lines** (N5). Praça Buenos Aires's Zona Azul plate stands on the square's own curb of Rua Alagoas, so a square's lines go
+back on the street that fronts the square, on the square's side only: a line whose own street isn't near it in OpenStreetMap, whose name
+is a square's or a park's in the City's registers (GeoSampa's Cadastro de Praças e Largos, 3,830, and its parks, 376: Praça Buenos Aires
+is its Parque Buenos Aires) within 40 m, goes on the nearest named street within 10 m (not in a tunnel), on the side its outline lies
+(80% of it), never by parity; a piece lying 2 m or more on the other curb is left out, and a median's line. Back on the street that
+fronts their square: 21 lines of 13 squares, 1.8 km of pieces (Praça Buenos Aires's on Rua Alagoas, its square's even curb, Rua Bahia
+and Rua Piauí; Praça Professor Rossini Tavares de Lima's on Avenida Sagres; Praça Túlio Fontoura's on Rua Abílio Soares); 44 stay out,
+as above. Rua Alagoas's square curb (N5) is now drawn 0 to 189 m from Avenida Angélica, Monday to Friday 7 to 19, Saturday 7 to 13; the
+houses' curb stays blank.
+
+**A line's stretch ending at a door** (R1). Rua Baltazar da Veiga's even line is "DO N 592 ATE R JACQUES FELIX", and No. 592's lot
+fronts the curb from 33 to 67 m, its west edge where the plate "Proibido estacionar … Início" stands; the line ran to 84 m. A line whose
+stretch ends at a door now ends at that door's lot, its far edge from the stretch's other end (the street the stretch names at one of
+its block's ends, or the other door's lot), where it runs 5 to 20 m past it and less than half its length, the lot along the line, and a
+stretch stops there rather than run on to the corner. 37 lines end at their door now, 0.4 km: R1's even side ends at 67 m, No. 592's
+west edge. At 46 doors the City's line already ends within 5 m of its lot's far edge. The 28 lines that run further past their door (20
+to 111 m: Rua São Vicente de Paulo's two run about 100 m past Nos. 401 and 416) are left as drawn: the line and its own place disagree
+by more than a few spaces there, and nothing yet says which is right (a question for CET, below).
+
+**Known gaps** (no layer has them: the plate and "Siga a placa" carry them). R3, Rua Coronel Xavier de Toledo's odd side: a plain
+"Proibido estacionar", no hours, on the lamp post south of No. 141, about 15 m into the first stretch. R8, Rua Tavares Bastos's odd
+side: the Hospital São Camilo's yellow drop-off line ("Proibido estacionar", "Na linha amarela", "Seja breve no embarque e desembarque")
+from about 50 to 83 m: GeoSampa's `vaga_especial` names no boarding and drop-off space. Both stay drawn as Zona Azul in its hours;
+outside them the map already says "Siga a placa". With them, R5's taxi rank (above).
+
+**The counts** (each block's odd or even side, 5,099 before): 3,401 unchanged, 1,443 drawn shorter (18.0 km), 234 longer (3.7 km: a
+loading bay's cut moved off them, or a bay its address no longer places), 21 gone (0.6 km), 37 added (2.3 km, most of them a square's
+curb). 5,115 sides on the map, 3,504 blocks (7,079 with the pieces of cut blocks).
+
+### Street View recheck 3
+
+The 8 partly sides of the second recheck, as the map now draws them (built 19 December 2026); not read yet. Links face the side,
+from the street, at each drawn stretch's middle; metres from the block's first named end. A row agrees when the plates stand where the
+map draws the Zona Azul, at its hours, and what the map cuts out (a bay, a station) is where the stretch breaks.
+
+| # | Side (block) | The map now | What to look for | Links | |
+|---|---|---|---|---|---|
+| R1 | Rua Baltazar da Veiga, both sides (Rua Jacques Felix - Avenida Santo Amaro; block 303987813-303987724) | Even (north): Zona Azul from Rua Jacques Felix to 67 m, No. 592's west edge, Mon-Fri 9-18, Sat 9-13; nothing past it (it ran to 84 m). Odd (south): 0 to 35 m and 41 to 96 m, the motorcycle bay by No. 589 cut out | The even stretch ending at the "Proibido estacionar … Início" plate; the odd curb's "MOTO" bay in the 35 to 41 m gap | [even](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.594004,-46.671991&heading=8&pitch=-5&fov=80), [odd, to the bay](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.594023,-46.671838&heading=188&pitch=-5&fov=80), [odd, past it](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.593960,-46.672335&heading=188&pitch=-5&fov=80); Feb 2024: [the no parking plate](https://www.google.com/maps/@-23.5939485,-46.6722486,3a,15y,303h,95t/data=!3m4!1e1!3m2!1szHG6bgaENxZ1pfQaa8K9Vg!2e0); Jul 2023: [the "MOTO" bay](https://www.google.com/maps/@-23.5939728,-46.6720454,3a,75y,200h,82t/data=!3m4!1e1!3m2!1s891g1guFXVRXKM_xNDnuNw!2e0) | |
+| R3 | Rua Coronel Xavier de Toledo, odd side (by Rua Sete de Abril; block 60641664-1477493418) | Unchanged: the night Zona Azul at 20 to 60, 84 to 100 and 131 to 161 m from Rua Sete de Abril | The plain "Proibido estacionar" about 15 m into the first stretch: still drawn, a known gap (no layer has it; outside 18 to 2 the map says no parking anyway) | [first](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.547124,-46.639541&heading=118&pitch=-5&fov=80), [second](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.546716,-46.639302&heading=118&pitch=-5&fov=80), [third](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.546286,-46.639049&heading=118&pitch=-5&fov=80) | |
+| R5 | Rua da Mooca, even side (Rua Marina Crespi - Rua João Antônio de Oliveira; block 9834337532-458787982) | Unchanged: 0 to 196 m, Mon-Fri 9-19, Sat 9-13, before 9 on weekdays "Siga a placa" | The taxi rank, "Ponto n.º 1587", 6 spaces, about 142 to 168 m: still drawn, a known gap (in neither OpenStreetMap nor GeoSampa) | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.555018,-46.605166&heading=186&pitch=-5&fov=80); Jan 2025: [the rank's "Término"](https://www.google.com/maps/@-23.5549911,-46.6053897,3a,15y,261h,91t/data=!3m4!1e1!3m2!1sbJdCnwErkREe_cRn1SDFRg!2e0) | |
+| R6 | Rua Silva Bueno, both sides (Rua Labatut - Rua Lima e Silva; block 409500879-409500906) | East (odd): 0 to 51 m and 71 to 118 m, Mon-Fri 7-19, Sat 7-13, the truck bay (No. 1791, 2 spaces) cut at 51 to 71 m (its point cut 16 to 36 m). West (even): unchanged, all of it, paid 7 to 16, no parking 17 to 20, Sat 7-13 | The "CAMINHÃO" bay, painted at about 50 to 60 m, inside the cut; cars' bays from 60 to 71 m (the cut gives a truck space 10 m) | [east, to the bay](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.593981,-46.601059&heading=85&pitch=-5&fov=80), [east, past it](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.594601,-46.601002&heading=85&pitch=-5&fov=80), [west](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.594283,-46.601033&heading=265&pitch=-5&fov=80); Jan 2024: [the truck bay](https://www.google.com/maps/@-23.5942629,-46.6010461,3a,70y,70h,85t/data=!3m4!1e1!3m2!1slt1xkKAx4WpaSPd0O_kYlA!2e0) | |
+| R8 | Rua Tavares Bastos, odd side (Avenida Pompeia - Rua Barão do Bananal; block 145214384-461151548) | Unchanged: 0 to 113 m, Mon-Fri 7-19, Sat 7-13 | The hospital's yellow line ("Na linha amarela", "Seja breve no embarque e desembarque") at about 50 to 83 m: still drawn, a known gap | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.533477,-46.688049&heading=213&pitch=-5&fov=80); Apr 2024: [the yellow line](https://www.google.com/maps/@-23.5332935,-46.6883399,3a,60y,150h,88t/data=!3m4!1e1!3m2!1sDBIbRk9pnVHWHmxeH_KcSg!2e0) | |
+| N2 | Rua Joaquim Floriano, odd side (Rua Manuel Guedes - Rua Clodomiro Amazonas; block 3316840662-3316840661) | 0 to 23 m, 43 to 73 m and 88 to 104 m, Mon-Fri 7-19, Sat 7-13: the truck bay (No. 931, between Nos. 929 and 941) cut at 23 to 43 m (its point cut 39 to 59 m), the Bike Itaú station (OpenStreetMap's "Clodomiro Amazonas", no capacity) at 73 to 88 m | The "CAMINHÃO" bay, about 20 to 40 m, inside the first cut; the station, about 63 to 85 m: its first 10 m still drawn | [first](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.585709,-46.678749&heading=164&pitch=-5&fov=80), [second](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.585828,-46.679186&heading=163&pitch=-5&fov=80), [third](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.585926,-46.679546&heading=166&pitch=-5&fov=80); Apr 2024: [the bike station](https://www.google.com/maps/@-23.5858835,-46.6794497,3a,75y,95h,87t/data=!3m4!1e1!3m2!1sEvRGLd3a4TkwX2GCTqrE8w!2e0) | |
+| N3 | Rua Lisboa, even side (Rua Artur de Azevedo - Praça Benedito Calixto; block 315638219-142788284) | Unchanged: 45 to 216 m, the taxi rank (OpenStreetMap's "Ponto de Táxi 2636", no capacity: 2 spaces) at 216 to 228 m | The taxis from about 201 m: about 15 m of the rank still drawn, a known gap | [the side](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.559881,-46.679465&heading=57&pitch=-5&fov=80); Mar 2023: [the rank](https://www.google.com/maps/@-23.5592336,-46.6799055,3a,75y,125h,85t/data=!3m4!1e1!3m2!1scKLgoFBUgBiD0GjuNRcl2A!2e0) | |
+| N5 | Rua Alagoas by Praça Buenos Aires (Avenida Angélica - Rua Bahia; block 4503512770-7288145231) | The square's (northeast, even) curb: Zona Azul 0 to 189 m from Avenida Angélica, Mon-Fri 7-19, Sat 7-13 (Praça Buenos Aires's lines); the houses' curb (Nos. 487-505) blank | The plate by the square's fence along the drawn stretch; nothing on the houses' curb | [the square's curb](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-23.546139,-46.658930&heading=25&pitch=-5&fov=80); Dec 2023: [its plate](https://www.google.com/maps/@-23.546112,-46.6589821,3a,50y,345h,90t/data=!3m4!1e1!3m2!1s17L-1A6tks4p_Zy_lGd0_w!2e0) | |
+
 ## What the page and the push say, in Brazil's Portuguese
 
 `lib/i18n-pt.js` with `{ dialect: 'pt-BR' }` (city.json `languages: ['pt-BR', 'en']` and `words_pt`; the neighborhoods are "bairros", the
@@ -436,39 +556,43 @@ them). What changed, and what stayed:
 - It can say: this side is Zona Azul until 19h (or 13h on Saturdays), at R$ 6,95 a CAD for two hours at most (four by the Ibirapuera
   and Aclimação parks and at night by the Theatro Municipal, six at Praça Charles Miller); by the Theatro Municipal, paid 18h to 2h and
   no parking from 2h to 18h; along a right-hand bus lane, no parking in its hours; outside those hours, to follow the plate (it never
-  says free); along a block whose spaces cover part of it, only where they are, less its crosswalks, taxi ranks and loading bays; on the
-  curb its house numbers are on, or the one its line clearly lies on.
+  says free); along a block whose spaces cover part of it, only where they are, less its crosswalks, taxi ranks, bike share stations
+  and loading and motorcycle bays; on the curb its house numbers are on, or the one its line clearly lies on, a square's on the square's
+  curb of the street that fronts it.
 - It cannot say: the truck, charter, elderly and disabled bays (left out; the truck bays' hours aren't in the layer), a face's CAD time
   where it isn't the general hour (the named parks', Praça Charles Miller's and the Theatro Municipal's come from CET), "proibido
-  estacionar" plates beyond the night Zona Azul's and the bus lanes' (hence "Siga a placa"), drop-off spaces (no layer has them: R8),
-  motorcycle bays inside a side, crosswalks and taxi ranks OpenStreetMap doesn't map, the rodízio (a driving rule by plate), and
-  temporary signs; the 43 lines left out above (near the street's middle on the curb of the other numbers, or with nothing to place
-  them) and the 65 not placed (54 whose street isn't near them in OpenStreetMap). A street the map leaves blank is not in the data,
-  not free. An address search finds the street, not the number: the map keeps no house numbers.
+  estacionar" plates beyond the night Zona Azul's and the bus lanes' (hence "Siga a placa": R3's plain plate), drop-off spaces (no
+  layer has them: R8's yellow line), a bay whose address no lot places (left as the Zona Azul's lines draw it), crosswalks, taxi ranks
+  and bike share stations OpenStreetMap doesn't map (R5's rank; GeoSampa has no taxi layer), a station OpenStreetMap maps on the
+  sidewalk (cut as if in the parking lane), the rodízio (a driving rule by plate), and temporary signs; the 43 lines left out above (near
+  the street's middle on the curb of the other numbers, or with nothing to place them) and the 44 not placed (their street
+  isn't near them in OpenStreetMap, nor a square of their name with its side). A street the map leaves blank is not in the data, not
+  free. An address search finds the street, not the number: the map keeps no house numbers.
 
 ## Decisions for the owner
 
 1. **Launch** (branch `build/sao-paulo-launch`, not pushed): data + licence + gates are done; Street View isn't. Recommendation: read
-   the [second recheck](#street-view-recheck-2)'s 13 sides in Chrome first (your standing rule), then launch.
+   the [third recheck](#street-view-recheck-3)'s 8 sides in Chrome first (your standing rule), then launch.
 2. **Taken, 19 December 2026: "Follow the plate"** (above): outside a side's paid hours, "Siga a placa" in gray, never free.
 3. **The other park areas** (Água Branca, Piqueri, Bicicletas, Museu do Ipiranga): CET's map download gives their faces 2-hour CADs too,
    but CET's page names only Ibirapuera and Aclimação. The map gives them the general rule (an hour a CAD, 2 hours at most), the
    stricter reading. Recommendation: keep it until a sign read in Street View says 2 hours.
-4. **Truck bays (Zona Azul Caminhão)**: 84 lines with only truck spaces, most without hours in the layer, are left out, and the 677
-   loading bays GeoSampa's reserved spaces place on a car's side are cut out of it (10 m a space, about the point: no layer gives their
-   length). Perth's loading zone kind could draw them, but CET's map download gives some a car's rule at other hours. Recommendation:
-   leave them out of the car's map; they are no car's rule in their hours.
+4. **Truck bays (Zona Azul Caminhão)**: 84 lines with only truck spaces, most without hours in the layer, are left out, and the
+   loading bays GeoSampa's reserved spaces place on a car's side are cut out of it (10 m a space, where their address puts them since
+   the second recheck: no layer gives their length). Perth's loading zone kind could draw them, but CET's map download gives some a
+   car's rule at other hours. Recommendation: leave them out of the car's map; they are no car's rule in their hours.
 5. **Carnival**: a "ponto facultativo", not a holiday: the map keeps the Zona Azul paid (the stricter reading).
-6. **A square's lines** (54 lines, about 4 km of pieces, left out since the recheck: their own street isn't near them in OpenStreetMap).
-   Most are a square's faces along the streets that front it (Praça Buenos Aires on Rua Alagoas, Praça Silvio Romero on Rua Tuiuti),
-   which the old build drew there by the square's parity, a guess on that street's curbs. They could go on the street that fronts them,
-   on the side they lie (2 m or more off its line), never by parity. Recommendation: read N5 first.
-7. **Motorcycle bays inside a side** (2,451 in GeoSampa's reserved spaces, most beside the Zona Azul's as Street View found them): no car
-   space, but cutting them all would cut 2,000 sides into pieces a few metres apart. Recommendation: leave them as the Zona Azul's
-   lines draw them.
+6. **Taken, 19 December 2026 ("One more pass", after N5): a square's lines** go on the street that fronts the square, on the square's
+   side only ([below](#what-the-second-recheck-found-and-the-fixes)); those whose square or side can't be told stay out.
+7. **Taken, 19 December 2026 ("One more pass", after R1's "MOTO"): motorcycle bays** are cut out of the Zona Azul's stretches, placed
+   by their address.
 8. **The night Zona Azul's 4 hours** rest on CET's 2023 announcement as Diário do Transporte reported it and a blurred plate; its no
    parking at every other hour on the plate alone, applied to its 7 lines. Recommendation: keep both (the stricter reading for the
    no parking hours), and read R2 and R3.
+9. **A stretch ending at a door, far past it**: a line whose own place ends its stretch at a door, running 20 m or more (or half its
+   length) past that door's lot: 28 lines, left as drawn (`placement.doorEnds.farPastExamples`). R1's, 18 m past, was the plate's;
+   nothing yet says which holds where they disagree by more. Recommendation: read two of them in Street View (Rua São Vicente de Paulo,
+   about 100 m past Nos. 401 and 416; Avenida Angélica's start, 34 m before No. 2546), and end them at their door if the plates agree.
 
 ## Questions for CET (none sent; the holiday one was asked on 14 December)
 
@@ -483,6 +607,10 @@ them). What changed, and what stayed:
 5. On 22 bus lane windows the lane's hours and the Zona Azul's meet (Avenida Jabaquara's lane 17 to 20 on a face paid to 19): which
    holds?
 6. Could GeoSampa publish the boarding and drop-off spaces (embarque e desembarque), by hospitals and schools?
+7. Where a face's line runs well past the door its own description ends it at (Rua São Vicente de Paulo's lines, "N 401 ATE R BSA DE
+   ITU", run about 110 m past No. 401's lot), which holds, the line or the description? (report.json `placement.doorEnds.farPastExamples`.)
+8. Could GeoSampa publish the taxi ranks (pontos de táxi) with their spaces, and the reserved spaces' points where their bays are? They
+   lie about 20 m off, and the bike bays' addresses (`BK`) a median 13 m from the stations.
 
 ## Launch (prepared on 18 December 2026, branch `build/sao-paulo-launch`, not pushed)
 
@@ -503,10 +631,12 @@ preço.", no lone word) and the tagline ("the Zona Azul's paid curbs on every st
 ## Build
 
 `node scripts/cities/sao-paulo.mjs` (GeoSampa's two layers, 3.2 MB and 4.9 MB, its lots near the lines, 356 POSTed queries, about 8
-minutes, kept as `lotes.json`, 17 MB, its bus lanes and reserved spaces, 6.4 MB and 3 MB, and Overpass's roads around the lines, 389
-cells of 0.005°, their crosswalks and taxi ranks, plus the named parks, cached in `private/cache/sao-paulo/`; the report's
-`placement.byName`, `byPlace`, `cuts` and `rules.busLanes` count what each fix does), then `node scripts/cities/configs.mjs`, the basemap
-(`basemap/cities/sao-paulo.pmtiles`, 9.3 MB, cut with `pmtiles extract` from planet 20261217 over basemap-city.mjs's region, z12 tiles
-around the blocks, to z13; its line in `basemap/cities/index.json`; the second rebuild drew the same 29 z12 tiles, so it wasn't cut
-again), `node scripts/cities/city-page.mjs sao-paulo`, and `node scripts/check-city.mjs sao-paulo <site>` (its posted sign block reads
-a side outside its paid hours in both languages).
+minutes, kept as `lotes.json`, 17 MB, its bus lanes and reserved spaces, 6.4 MB and 3 MB, its squares and parks registers, 7.1 MB and
+3.1 MB (`pracas.json`, `parques.json`, read 19 December 2026), and Overpass's roads around the lines, 389 cells of 0.005°, their
+crosswalks and taxi ranks, their bike share stations (`osm-bikes.json`, read 19 December 2026), plus the named parks, cached in
+`private/cache/sao-paulo/`; the report's `placement.byName`, `byPlace`, `squares`, `doorEnds`, `cuts` (with `vagasMoved`) and
+`rules.busLanes` count what each fix does), then `node scripts/cities/configs.mjs`, the basemap (`basemap/cities/sao-paulo.pmtiles`,
+9.3 MB, cut with `pmtiles extract` from planet 20261217 over basemap-city.mjs's region, z12 tiles around the blocks, to z13; its line
+in `basemap/cities/index.json`; the later rebuilds drew the same 29 z12 tiles, so it wasn't cut again), `node
+scripts/cities/city-page.mjs sao-paulo`, and `node scripts/check-city.mjs sao-paulo <site>` (its posted sign block reads a side outside
+its paid hours in both languages).
