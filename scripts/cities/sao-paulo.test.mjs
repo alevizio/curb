@@ -1,12 +1,13 @@
-// scripts/cities/sao-paulo.mjs: GeoSampa's Zona Azul lines read as CURB's rules (the layer as loaded 12 December 2026), the sides
-// placed by their parity (a block's odd side from the City's lots, its lines, its street's next blocks), the lines the City's data
-// contradicts left out, a side drawn along its lines, the night Zona Azul, Brazil's, São Paulo State's and the City's holidays, São
-// Paulo's clock, and the built data's shape.
+// scripts/cities/sao-paulo.mjs: GeoSampa's Zona Azul lines read as CURB's rules (the layer as loaded 12 December 2026), each on its own
+// street, the sides placed by their parity (a block's odd side from the City's lots, its lines, its street's next blocks) or, where the
+// City's data contradicts it, by where the line lies, a side drawn along its lines less crosswalks, taxi ranks and loading bays, the
+// night Zona Azul, the bus lanes' hours, Brazil's, São Paulo State's and the City's holidays, São Paulo's clock, and the built data's
+// shape.
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import { utmToLonLat, hourOf, windowOf, hoursOf, hoursKey, keyHours, useOf, paidRules, nightBan, isNight, sameStreet, nameWords, streetOf, oddSide, pairSide,
-  voteSide, pieceSide, sideRule, zaSpans, lotStreet, doorOf, lotSide, misplaced, streetSide, MEDIAN, holidaysOf, cityJson, PAID, CAD_PRICE, PRICE_CHECKED, FLAG,
-  DISTRICTS } from './sao-paulo.mjs';
+  voteSide, pieceSide, sideRule, zaSpans, lotStreet, lineStreet, doorOf, lotSide, misplaced, trustLines, streetSide, MEDIAN, holidaysOf, cityJson, PAID, CAD_PRICE,
+  PRICE_CHECKED, FLAG, DISTRICTS, crossCut, rankCut, vagaCut, vagaAddress, busWindows, onewayOf, laneWay, busRules, overlaps } from './sao-paulo.mjs';
 
 const json = (p) => JSON.parse(fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
 const built = fs.existsSync(new URL('../../data/sao-paulo/segments.json', import.meta.url));
@@ -82,6 +83,29 @@ describe('GeoSampa\'s Zona Azul layer', () => {
     expect(side.rules).toHaveLength(21);
     expect(side.rules.filter((r) => r[5] & FLAG.NO_PARKING).map((r) => [r[1], r[2]])).toEqual(Array(7).fill([2, 18]));
   });
+  it('a right-hand bus lane\'s hours: no parking on its curb, the curb right of its traffic, a holiday stopping them', () => {
+    expect(busWindows('2ª a 6ª das 17-20h')).toEqual([{ days: [1, 2, 3, 4, 5], from: 17, to: 20, dir: null }]);
+    expect(busWindows('2ª a 6ª das 06-09h(C) e das 17-20h(B); Sáb. das 06-14h')).toEqual([{ days: [1, 2, 3, 4, 5], from: 6, to: 9, dir: 'CENTRO' },
+      { days: [1, 2, 3, 4, 5], from: 17, to: 20, dir: 'BAIRRO' }, { days: [6], from: 6, to: 14, dir: null }]);
+    expect(busWindows('2ª a 6ª das 05h30-08h30')[0]).toMatchObject({ from: '5:30', to: '8:30' });
+    expect(busWindows('INTEGRAL')).toBe('all');
+    expect(busWindows('BLOQUEIO NA AV PAULISTA')).toBeNull();
+    // Rua Silva Bueno: one way south (OpenStreetMap), its lane "BAIRRO" on the right, the west curb (Street View: "Proibido 2ª a 6ª 17-20h")
+    expect(onewayOf({ oneway: 'yes' })).toBe(1);
+    expect(onewayOf({ oneway: '-1' })).toBe(-1);
+    expect(onewayOf({ highway: 'secondary' })).toBe(0);
+    expect(laneWay('BAIRRO', 1, [0, -1], [0.3, 0.95])).toBe(1);   // a one way street's own, the lane agreeing (away from the Marco Zero)
+    expect(laneWay('CENTRO', 1, [0, -1], [0.3, 0.95])).toBeNull();   // the lane clearly against the street's one way: the layers disagree
+    expect(laneWay('CENTRO', 0, [0, -1], [0.3, 0.95])).toBe(-1);   // a two way street: toward the Marco Zero
+    expect(laneWay('CENTRO', 0, [1, 0], [0.3, 0.95])).toBeNull();   // across the way to it: unclear, left out
+    expect(laneWay('NOROESTE', 0, [-0.6, 0.8], [1, 0])).toBe(1);
+    expect(laneWay(null, 0, [0, 1], [1, 0])).toBeNull();
+    expect(busRules([{ days: [1, 2], from: 17, to: 20 }])).toEqual([[1, 17, 20, 31, 0, FLAG.NO_PARKING], [2, 17, 20, 31, 0, FLAG.NO_PARKING]]);
+    // a window meeting the side's own paid hours (Avenida Jabaquara's 17 to 20 on a side the Zona Azul layer pays to 19) is left out
+    expect(overlaps([1, 17, 20, 31, 0, 32], [1, 7, 19, 31, 0, 128, 0, 'za'])).toBe(true);
+    expect(overlaps([1, 17, 20, 31, 0, 32], [1, 7, 17, 31, 0, 128, 0, 'za'])).toBe(false);   // they meet at 17: the "paid, then no parking" view
+    expect(overlaps([1, 6, 9, 31, 0, 32], [-1, 8, 18, 0, 0, 129, 'hol', 'parque'])).toBe(false);
+  });
   // the CAD's price changes every January (the concession's yearly IPCA adjustment: R$ 6,67 to R$ 6,95 on 20 January 2026); this
   // fails until someone reads it again, corrects CAD_PRICE and moves PRICE_CHECKED
   it('the CAD\'s price was read after its January adjustment', () => {
@@ -101,6 +125,21 @@ describe('street names and sides', () => {
     expect(sameStreet('R MQ DE ITU', 'Rua Marquês de Itu')).toBe(true);
     expect(sameStreet('AL SANTOS', 'Rua Santos Dumont')).toBe(false);
     expect(sameStreet('R AUGUSTA', 'Rua Haddock Lobo')).toBe(false);
+  });
+  it('puts a line on the street its own name gives, spelled as OpenStreetMap spells it, and never on another', () => {
+    expect(lineStreet('AV IV CENTENARIO', 'Avenida Quarto Centenário')).toBe(true);   // a Roman numeral, an ordinal
+    expect(lineStreet('R XV DE NOVEMBRO', 'Rua Quinze de Novembro')).toBe(true);
+    expect(lineStreet('R TREZE DE MAIO', 'Rua 13 de Maio')).toBe(true);
+    expect(lineStreet('AV SEN CASIMIRO DA ROCHA', 'Avenida Senador Casemiro da Rocha')).toBe(true);   // a letter apart
+    expect(lineStreet('R MUNIZ DE SOUSA', 'Rua Muniz de Souza')).toBe(true);
+    expect(lineStreet('LRG N SRA DO BOM PARTO', 'Largo Nossa Senhora do Parto')).toBe(true);   // a word OSM leaves out
+    expect(lineStreet('R D GENOVEVA D ASCOLI', 'Rua Dona Genoveva Dascoli')).toBe(true);
+    expect(lineStreet('R DR EDUARDO DE S ARANHA', 'Rua Doutor Eduardo de Souza Aranha')).toBe(true);
+    // a square's lines, along the streets around it (Praça Buenos Aires on Rua Alagoas): not their street, left out
+    expect(lineStreet('PC BUENOS AIRES', 'Rua Alagoas')).toBe(false);
+    expect(lineStreet('PC JOSE MOLINA', 'Túnel José Roberto Fanganiello Melhem')).toBe(false);
+    expect(lineStreet('AL SANTOS', 'Rua Santos Dumont')).toBe(false);
+    expect(lineStreet('R AUGUSTA', 'Rua Haddock Lobo')).toBe(false);
   });
   it('a block\'s odd side: its odd and even lines\' offsets, else the pieces clearly off the line; each piece on its parity\'s side', () => {
     const p = (off, odd, len = 5) => ({ off, odd, len });
@@ -148,10 +187,22 @@ describe('street names and sides', () => {
     // line lies 0.75 m left of the street's middle, Rua Curicharas's even one 2.3 m past it)
     expect(misplaced([p(A, true, 0.4)], { odd: 'L', mid: -0.35 }).size).toBe(0);
     expect(misplaced([p(A, false, 3.2)], { odd: 'L', mid: 0.9 }).size).toBe(0);
-    // a median's line goes on the side it lies, whatever its parity
+    // a median's line goes on the side it lies, 2 m or more off the line, whatever its parity
     expect(MEDIAN.test('PC RAMOS DE AZEVEDO (CANTEIRO CENTRAL FRENTE AO TEATRO)')).toBe(true);
     expect(MEDIAN.test('R MANUEL DA NOBREGA (R A ETZEL A AV MAL ESTENIO A LIMA CANT CENTRAL)')).toBe(true);
     expect(MEDIAN.test('LRG DO AROUCHE (AREA CENTRAL - BOLSOES)')).toBe(false);
+  });
+  it('trusts where a contradicted line lies when it is clearly on a curb: CET\'s parity is what is wrong there (Rua Silva Bueno, R6)', () => {
+    const A = { id: 'a' }, B = { id: 'b' }, C = { id: 'c' }, p = (f, odd, off, len = 20) => ({ f, odd, off, len });
+    // Rua Silva Bueno, Labatut to Lima e Silva: its second even line lies on the east curb, the odd one by its lots (Street View: Zona
+    // Azul there, 07-19h, a disabled bay)
+    const pieces = [p(A, false, -5.5), p(B, false, 6.2)], bad = misplaced(pieces, { odd: 'L', mid: 0 });
+    expect([...bad]).toEqual([[B, 'other curb']]);
+    expect([...trustLines(pieces, bad, 0)]).toEqual([[B, 'L']]);
+    // a lone line 5 m or more past the middle ('far') always lies 4 m or more off it; a contradicted one nearer the middle stays out
+    expect([...trustLines([p(C, false, 6.1)], new Map([[C, 'far']]), 0)]).toEqual([[C, 'L']]);
+    expect(trustLines([p(C, true, 2.5)], new Map([[C, 'swapped']]), 0).size).toBe(0);
+    expect(trustLines([p(C, true, 3.5)], new Map([[C, 'swapped']]), -1).get(C)).toBe('L');   // from the street's middle, between its lots
   });
   it('a block\'s odd side from its street\'s next blocks: the same side, looking the same way along the street', () => {
     const xy = ([lon, lat]) => [lon * 1e5, lat * 1e5], blk = (id, a, z, coords, name = 'Rua Augusta') => ({ id, name, ends: [a, z], coords });
@@ -171,6 +222,32 @@ describe('street names and sides', () => {
     expect(zaSpans([[12, 108]], 122)).toEqual([[0, 122]]);   // a line from corner to corner: all the block
     expect(zaSpans([[10, 50], [55, 110]], 122)).toEqual([[0, 122]]);   // a driveway's gap, joined
     expect(zaSpans([[10, 40], [70, 110]], 122)).toEqual([[0, 40], [70, 122]]);   // 30 m without a line: left blank
+  });
+  it('cuts a side at a crosswalk, a taxi rank and a loading bay; a line\'s end run past a crosswalk ends there (Avenida Angélica, R7)', () => {
+    // its even line 82 to 243 m of 276, a crosswalk at 214 m, the Ponto de Táxi Novo Horizonte at 244 m (OpenStreetMap): the bays end at
+    // the crosswalk (Street View, 18 December 2026)
+    expect(zaSpans([[82, 243]], 276, [crossCut(214.4, 276), rankCut(244.3, 244.3, '2')])).toEqual([[82, 211.4]]);
+    // its odd side: a taxi rank of 5 at its start, a loading bay of 3 in its middle, the crosswalk; the stretch between the bay and the
+    // crosswalk is no line's end, so it stays
+    const odd = zaSpans([[81, 266]], 276, [crossCut(214.4, 276), rankCut(94.2, 94.2, '5'), vagaCut({ cd_tipo_area: 'CA', qt_numero_vaga_sinalizada: 3, in_rotativo: 'S' }, 178.3)]);
+    expect(odd.map((x) => x.map(Math.round))).toEqual([[109, 163], [193, 211], [217, 276]]);
+    // a line running on to the corner past a crosswalk keeps its stretch there; a crosswalk by a corner is the corner's
+    expect(zaSpans([[5, 140]], 140, [crossCut(118, 140)])).toEqual([[0, 115], [121, 140]]);
+    expect(crossCut(12, 140)).toBeNull();
+    // a stretch stops at a cut short of the corner rather than running over it to the block's end
+    expect(zaSpans([[12, 108]], 122, [{ a: 5, b: 9, trim: false }])).toEqual([[9, 122]]);
+    // no cut, no change
+    expect(zaSpans([[16, 84]], 122, [])).toEqual(zaSpans([[16, 84]], 122));
+  });
+  it('the reserved spaces a car may only stop in: the trucks\' loading bays and the charter buses\', by their address\'s side', () => {
+    expect(vagaCut({ cd_tipo_area: 'CA', qt_numero_vaga_sinalizada: 2, in_rotativo: 'S' }, 50)).toMatchObject({ a: 40, b: 60, why: 'loading bay' });
+    expect(vagaCut({ cd_tipo_area: 'FR', qt_numero_vaga_sinalizada: 1, in_rotativo: 'S' }, 50)).toMatchObject({ a: 44, b: 56 });
+    // a motorcycle bay, a disabled bay: parking for someone, left as the Zona Azul's lines draw them
+    for (const k of ['MO', 'MF', 'DF', 'ID', 'BK', 'PK']) expect(vagaCut({ cd_tipo_area: k, qt_numero_vaga_sinalizada: 9, in_rotativo: 'N' }, 50), k).toBeNull();
+    expect(vagaAddress('R TAVARES BASTOS 612 OP', 'OPOSTO')).toEqual({ street: 'R TAVARES BASTOS', n: 612, opp: true });
+    expect(vagaAddress('RUA BENTO FREITAS OP 336', '')).toEqual({ street: 'RUA BENTO FREITAS', n: 336, opp: true });
+    expect(vagaAddress('R LAERTE ASSUNCAO, 367', ' ')).toEqual({ street: 'R LAERTE ASSUNCAO', n: 367, opp: false });
+    expect(vagaAddress('R TAMANDARE', '1008')).toBeNull();
   });
   it('a side takes the use with most curb, a quarter of the block or 30 m of it; its label by its parity', () => {
     const len = (use, m, parity = { odd: m }) => ({ use: { [use]: m }, hours: { '7-19|7-13||': m }, area: { za: m }, parity });
@@ -241,9 +318,25 @@ describe('the city\'s facts and the built data', () => {
     expect(seg._meta.license).toMatch(/GeoSampa/);
     expect(Object.keys(seg.paid).sort()).toEqual(['pacaembu', 'parque', 'teatro', 'za']);
     expect(seg.dates.hol).toEqual(Object.keys(city.holidays).sort());
-    // every rule paid, its card named; or the night Zona Azul's other hours, no parking (flag 32 | 1)
+    // every rule paid, its card named; or the night Zona Azul's other hours, no parking (flag 32 | 1); or a bus lane's on a paid side, no
+    // parking a holiday stops (flag 32), never meeting the side's paid hours
     const night = sides.filter((s) => s.rules.some((r) => r[7] === 'teatro'));
-    expect(sides.every((s) => s.rules.length && s.rules.every((r) => ((r[5] & 128) && seg.paid[r[7]]) || (r[5] === 33 && night.includes(s))))).toBe(true);
+    expect(sides.every((s) => s.rules.length && s.rules.every((r) => ((r[5] & 128) && seg.paid[r[7]]) || (r[5] === 33 && night.includes(s)) || r[5] === 32))).toBe(true);
+    const bus = sides.filter((s) => s.rules.some((r) => r[5] === 32));
+    expect(bus.length).toBeGreaterThan(100);
+    expect(bus.every((s) => !night.includes(s) && s.rules.some((r) => r[5] & 128) && s.rules.filter((r) => r[5] === 32).every((r) => r[0] >= 0 && !s.rules.some((q) => (q[5] & 128) && overlaps(r, q))))).toBe(true);
+    // Rua Silva Bueno, Labatut to Lima e Silva (R6): the west (even) curb paid 7 to 16 and no parking 17 to 20 on weekdays, its bus
+    // lane; the east (odd) curb Zona Azul 7 to 19, where the City's second even line lies
+    const silva = sides.filter((s) => s.b.c.startsWith('409500879-409500906'));
+    const west = silva.filter((s) => s.label === 'Even side'), east = silva.filter((s) => s.label === 'Odd side');
+    expect(west.length && west.every((s) => [1, 2, 3, 4, 5].every((d) => s.rules.some((r) => r[0] === d && r[1] === 17 && r[2] === 20 && r[5] === 32)))).toBe(true);
+    expect(east.length && east.every((s) => s.rules.some((r) => r[0] === 1 && r[1] === 7 && r[2] === 19 && r[5] === 128))).toBe(true);
+    // Praça Ramos de Azevedo's lane before the theatre (R2): its only line, the median's 1.5 m off the lane, no longer draws its curb;
+    // the side road, where the night plate stands, still does
+    expect(seg.b.some((b) => b.c.startsWith('2453466163-12113811917'))).toBe(false);
+    expect(seg.b.some((b) => b.c.startsWith('2453466171-12106413860') && b.d.some((d) => d[2].some((r) => r[7] === 'teatro')))).toBe(true);
+    expect(report.placement.byName.linesChangedStreet).toBeGreaterThan(0);
+    expect(report.placement.byPlace.lines['other curb']).toBeGreaterThan(0);
     // the Theatro Municipal's: paid 18 to 2 every day (cut at midnight), no parking 2 to 18, its card 4 hours
     expect(night.length).toBeGreaterThan(3);
     expect(night.every((s) => s.rules.length === 21 && s.rules.filter((r) => r[5] === 33).every((r) => r[1] === 2 && r[2] === 18))).toBe(true);
@@ -258,7 +351,7 @@ describe('the city\'s facts and the built data', () => {
     expect(sides.filter((s) => s.b.o).every((s) => (s.label === 'Odd side') === (s.lr === s.b.o))).toBe(true);
     // the odd sides: most from the City's lots; the lines the data contradicts left out, never guessed
     expect(report.placement.oddSide.byLots).toBeGreaterThan(0.7 * report.placement.oddSide.blocks);
-    expect(Object.keys(report.placement.leftOut.lines).sort()).toEqual(['far', 'other curb', 'side unknown', 'swapped']);
+    expect(Object.keys(report.placement.leftOut.lines).sort()).toEqual(['other curb', 'side unknown', 'swapped']);   // ('far' lines lie 5 m off: all trusted)
     // Rua Baltazar da Veiga (Street View, 18 December): the odd side's Zona Azul all along, the even side's only along its line, from
     // Rua Jacques Felix to No. 592 (No. 634 on is "Proibido estacionar"); the odd side the south, as its lots number it
     const balt = seg.b.filter((b) => b.c.startsWith('303987813-303987724'));

@@ -1264,7 +1264,7 @@ Sources:
 
 Map: https://curb.guide/sao-paulo. Rules page: https://curb.guide/sao-paulo/about. JSON: https://curb.guide/data/sao-paulo/city.json
 
-Parking rules. São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Sundays and holidays are free, except where the signs say otherwise.
+Parking rules. São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Along a bus lane, parking is forbidden in the lane's hours. Sundays and holidays are free, except where the signs say otherwise.
 
 Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.
 
@@ -1278,12 +1278,15 @@ Sources:
 - Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET) (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET); data/sao-paulo/segments.json is offered under the ODbL and CC BY-SA 4.0): https://geosampa.prefeitura.sp.gov.br/
 - Distritos (GeoSampa, Prefeitura de São Paulo): each block's neighborhood (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo): https://geosampa.prefeitura.sp.gov.br/
 - Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, by its lots' door numbers (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo): https://geosampa.prefeitura.sp.gov.br/
+- Faixas exclusivas (GeoSampa, Prefeitura de São Paulo; source CET): the bus lanes' hours, no parking on their curb (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET)): https://geosampa.prefeitura.sp.gov.br/
+- Vagas especiais (GeoSampa, Prefeitura de São Paulo): the loading bays cut out of the Zona Azul (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo): https://geosampa.prefeitura.sp.gov.br/
+- OpenStreetMap crosswalks and taxi ranks (cut out of the Zona Azul) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
 - OpenStreetMap streets (the blocks the lines are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
 - Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET) (license: CET page): https://www.cetsp.com.br/consultas/zona-azul/tudo-sobre-zona-azul-digital.aspx
 - Vagas especiais: the parks' and Praça Charles Miller's CADs (CET) (license: CET page): https://www.cetsp.com.br/consultas/zona-azul/vagas-especiais.aspx
 - The Theatro Municipal's night Zona Azul: 2 hours a CAD, 4 at most (CET, as Diário do Transporte reported it, 19 January 2023) (license: News report): https://diariodotransporte.com.br/2023/01/19/video-regiao-do-theatro-municipal-de-sp-recebe-275-vagas-noturnas-de-zona-azul/
 - Nova Zona Azul SP: the price of a CAD (the concession CET links) (license: Concession page): https://novazonaazulsp.estapar.com.br/
-- The holiday notices of 12 October and 2 November 2026: where the Zona Azul runs on a holiday (Prefeitura de São Paulo) (license: City page): https://prefeitura.sp.gov.br/w/rod%C3%ADzio-de-ve%C3%ADculos-n%C3%A3o-vigora-no-feriado-de-finados
+- The holiday notices of 12 October and 2 November 2026: where the Zona Azul runs on a holiday, and the bus lanes released (Prefeitura de São Paulo) (license: City page): https://prefeitura.sp.gov.br/w/rod%C3%ADzio-de-ve%C3%ADculos-n%C3%A3o-vigora-no-feriado-de-finados
 - Calendário de feriados 2026 (Decreto 64.862/2025, Prefeitura de São Paulo) (license: City page): https://prefeitura.sp.gov.br/web/gestao/w/calendario_2026
 - Código de Trânsito Brasileiro (Lei 9.503/1997), articles 181, 258 and 259: the fine, its points and the tow (license: Law): https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm
 
