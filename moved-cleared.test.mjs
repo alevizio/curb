@@ -48,7 +48,7 @@ const LANGS = [
   ['Belgium\'s Dutch (Gent)', 'gent', 'nl', ['Parkeerplek gewist', 'CURB waarschuwt je waar je de volgende keer parkeert.'], (t) => CURB_NL.nl(t, { be: true })],
   ['Portugal\'s Portuguese (Lisbon)', 'lisbon', 'pt', ['Lugar apagado', 'O CURB avisa-o onde estacionar da próxima vez.'], (t) => CURB_PT.pt(t)],
   ['Switzerland\'s German (Basel)', 'basel', 'de', ['Parkplatz gelöscht', 'CURB benachrichtigt dich dort, wo du als Nächstes parkierst.'], (t) => CURB_DE.de(t)],
-  ['Austria\'s German (Vienna)', 'vienna', 'de', ['Parkplatz gelöscht', 'CURB benachrichtigt dich dort, wo du als Nächstes parkst.'], (t) => CURB_DE.de(t, { dialect: 'de-AT' })],
+  ['Austria\'s German (Vienna)', 'vienna', 'de', ['Parkplatz gelöscht', 'CURB benachrichtigt Sie dort, wo Sie als Nächstes parken.'], (t) => CURB_DE.de(t, { dialect: 'de-AT' })],
 ];
 // the page banner's words, by language (the push's, in a sentence; Swedish says "är borttagen" there)
 const PAGE = {

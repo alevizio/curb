@@ -540,7 +540,7 @@ export function cityJson({ lats, lngs, holidays, fetched, zonesDe }) {
   const sources = [
     src('graph', 'the streets and their districts', 'die Straßen und ihre Bezirke'), src('surfaces', 'where the streets have parking along them', 'wo an den Straßen geparkt wird'),
     src('zones', 'the short-stay zone and its hours', 'die Kurzparkzone und ihre Zeiten'), src('stretches', 'the shopping streets\' own hours', 'die eigenen Zeiten der Geschäftsstraßen'),
-    src('loading', 'the loading zones and their hours', 'die Ladezonen und ihre Zeiten'), src('residents', 'the residents\' spots', 'die Anwohnerparkplätze'),
+    src('loading', 'the loading zones and their hours', 'die Ladezonen und ihre Zeiten'), src('residents', 'the residents\' spots', 'die Anrainerparkplätze'),
     src('pickerl', 'where each Parkpickerl is valid', 'wo welches Parkpickerl gilt'),
     { name: 'Flächendeckende Kurzparkzone (wien.gv.at): the hours, the longest stay, the Parkpickerl', url: PAGES.zone, license: 'CC BY 4.0, Stadt Wien', fetched: '2026-12-18', de: 'Flächendeckende Kurzparkzone (wien.gv.at): die Zeiten, die Höchstparkdauer, das Parkpickerl' },
     { name: 'Parken in Geschäftsstraßen (wien.gv.at)', url: PAGES.shopping, license: 'CC BY 4.0, Stadt Wien', fetched: '2026-12-18', de: 'Parken in Geschäftsstraßen (wien.gv.at)' },
@@ -564,8 +564,8 @@ export function cityJson({ lats, lngs, holidays, fetched, zonesDe }) {
     // what the map covers, on /cities and its about page (it draws a kerb only where the City maps parking along it)
     covers: ['Kurzparkzone', 'Shopping streets', 'Loading zones', 'Residents\' spots'],
     cardNote: 'Every district, on the kerbs the City\'s map shows parking along',
-    // its share card, in Austria's German, with the zone's sign
-    og: { h1: 'Wissen, wo du<br>in Wien<br>parken kannst', h1Size: 62, sub: 'Kurzparkzone, Geschäftsstraßen, Ladezonen und Anwohnerparken, Straßenseite für Straßenseite.',
+    // its share card, in Austria's German ("Sie", as the City's pages and apps), with the zone's sign
+    og: { h1: 'Wissen, wo Sie<br>in Wien<br>parken können', h1Size: 62, sub: 'Kurzparkzone, Geschäftsstraßen, Ladezonen und Anrainerparkplätze, Straßenseite für Straßenseite.',
       from: 'mit Daten der Stadt Wien', no: 'KURZPARK<br>ZONE', days: 'MO–FR (WERKTAGS)', time: '9 <span class="to">–</span> 22 <small>UHR</small>', tow: '',
       plate: 'Kurzparkzone <em>bis 22 Uhr</em>' },
     sources: sources.map(({ de, ...s }) => s),
@@ -584,26 +584,29 @@ export function cityJson({ lats, lngs, holidays, fetched, zonesDe }) {
       holidays: 'The short-stay zone and the shopping streets\' hours apply on workdays only, so they stop on Austria\'s 13 public holidays. Most loading zones do too; the ones signed for every day hold on them.',
       faq: [['What does CURB cover in Vienna?', 'The short-stay zone on every kerb the City\'s map of the streets shows parking along (about two fifths of the zone\'s kerb, more in the inner districts), the shopping streets\' own hours, loading zones and residents\' spots, all from the City\'s open data. Disabled bays, taxi and car sharing spots aren\'t in it, nor are kerbs the map shows no parking along: read the signs there. A blank street isn\'t free.']],
     },
+    // Austria's German as the City writes it (docs/multi-city/vienna.md, read 18 December 2026): "Sie", as wien.gv.at, the HANDYPARKEN
+    // app and WienMobil address their readers; "Anrainerparkplatz", the City's page title ("Anrainerparken") and its dataset's word
+    // (the plate itself says "Anwohnerparken"); the euro sign first, as the HANDYPARKEN app's tariff writes it ("€ 1,70")
     words_de: {
       name: 'Wien',
-      rule: 'Ganz Wien ist Kurzparkzone: werktags von Montag bis Freitag, 9–22 Uhr, zahlst du mit Parkschein oder HANDYPARKEN und parkst höchstens 2 Stunden; mit Parkpickerl für den Bezirk parkst du gratis. Geschäftsstraßen haben eigene Zeiten, Ladezonen und Anwohnerparkplätze eigene Schilder.',
-      afterpass: 'Anwohnerparken: Halte- und Parkverbot für jedes Auto ohne Parkpickerl für den Bezirk auf dem Schild. Das Schild vor Ort gilt.',
-      dataNotes: 'Jede Regel stammt aus den offenen Daten der Stadt Wien (data.wien.gv.at). Eine Straßenseite wird gezeichnet, wo die Stadtkarte entlang von mindestens 40 % Parkplätze zeigt (unter 60 % nur entlang der Parkplätze), mit den Zeiten der Kurzparkzone oder den eigenen: Geschäftsstraße, Ladezone, Anwohnerparken. Eine Straße, die die Karte leer lässt, fehlt in den Daten und ist nicht gratis.',
-      alerts: 'Benachrichtigungen und Kalendererinnerungen folgen der Wiener Zeit. Sie kommen, bevor die Zeiten einer Ladezone beginnen. Gebührenpflichtige Seiten haben keine Benachrichtigungen: Der Park-Timer erinnert dich, bevor dein Parkschein abläuft.',
+      rule: 'Ganz Wien ist Kurzparkzone: Montag bis Freitag (werktags) von 9 bis 22 Uhr zahlen Sie mit Parkschein oder HANDYPARKEN und parken höchstens 2 Stunden; mit Parkpickerl für den Bezirk parken Sie gratis. Geschäftsstraßen haben eigene Zeiten, Ladezonen und Anrainerparkplätze eigene Schilder.',
+      afterpass: 'Anrainerparkplätze (auf der Zusatztafel „Anwohnerparken“): Halte- und Parkverbot für jedes Auto ohne Parkpickerl für den Bezirk, den die Tafel nennt. Das Schild vor Ort gilt.',
+      dataNotes: 'Jede Regel stammt aus den offenen Daten der Stadt Wien (data.wien.gv.at). Eine Straßenseite wird gezeichnet, wo die Mehrzweckkarte der Stadt entlang von mindestens 40 % Parkflächen zeigt (unter 60 % nur entlang dieser Flächen), mit den Zeiten der Kurzparkzone oder ihren eigenen: Geschäftsstraße, Ladezone, Anrainerparkplatz. Eine Straße, die die Karte leer lässt, fehlt in den Daten und ist nicht gratis.',
+      alerts: 'Benachrichtigungen und Kalendererinnerungen richten sich nach der Wiener Zeit und kommen, bevor die Zeiten einer Ladezone beginnen. Für gebührenpflichtige Straßenseiten gibt es keine Benachrichtigungen: Der Park-Timer erinnert Sie, bevor Ihr Parkschein abläuft.',
       holidays: 'Die Kurzparkzone und die Zeiten der Geschäftsstraßen gelten nur werktags, an den 13 gesetzlichen Feiertagen also nicht. Die meisten Ladezonen auch nicht; die für jeden Tag beschilderten gelten auch an Feiertagen.',
-      tagline: 'die Kurzparkzone, Geschäftsstraßen, Ladezonen und Anwohnerparkplätze',
-      share: 'Parkregeln in Wien, Abschnitt für Abschnitt: die Kurzparkzone, Geschäftsstraßen, Ladezonen und Anwohnerparkplätze.',
+      tagline: 'die Kurzparkzone, Geschäftsstraßen, Ladezonen und Anrainerparkplätze',
+      share: 'Parkregeln in Wien, Abschnitt für Abschnitt: die Kurzparkzone, Geschäftsstraßen, Ladezonen und Anrainerparkplätze.',
       built: ' Mit den offenen Daten der Stadt Wien.',
       credit: `${CREDIT} (CC BY 4.0)`,
-      fineNote: 'Ohne gültigen Parkschein oder länger als erlaubt: eine Organstrafverfügung (Strafzettel) über 50 Euro, binnen 14 Tagen zu zahlen. Unbezahlt folgt per Post eine Anonymverfügung oder eine Strafverfügung mit höherem Betrag. Ein Auto in einer Ladezone kann in ihren Zeiten abgeschleppt werden',
-      paidNote: 'Bezahlen mit Parkschein oder HANDYPARKEN: 15 Minuten gratis, dann 1,70 Euro pro halbe Stunde',
-      paidAfterpass: 'Kurzparkzone: Parkschein oder HANDYPARKEN in ihren Zeiten, bis zur Höchstparkdauer; was ein Parkpickerl hier erlaubt, steht oben (welches Auto eines hat, weiß CURB nicht). Ohne gültigen Parkschein: Organstrafverfügung über 50 Euro.',
+      fineNote: 'Ohne gültigen Parkschein oder länger als erlaubt: eine Organstrafverfügung (Strafzettel) über € 50, binnen 14 Tagen zu zahlen. Unbezahlt folgt per Post eine Anonymverfügung oder eine Strafverfügung mit höherem Betrag. Ein Auto in einer Ladezone kann in ihren Zeiten abgeschleppt werden',
+      paidNote: 'Bezahlen mit Parkschein oder HANDYPARKEN: 15 Minuten gratis, dann € 1,70 pro halbe Stunde',
+      paidAfterpass: 'Kurzparkzone: Parkschein oder HANDYPARKEN in ihren Zeiten, bis zur Höchstparkdauer; was ein Parkpickerl hier erlaubt, steht oben (welches Auto eines hat, weiß CURB nicht). Ohne gültigen Parkschein: Organstrafverfügung über € 50.',
       mixedAfterpass: 'Ladezone: Halte- und Parkverbot in ihren Zeiten, ausgenommen Ladetätigkeit (mit Lastfahrzeugen, wo das Schild es sagt). Ein Auto dort bekommt eine Organstrafverfügung und kann abgeschleppt werden.',
       loadingAfterpass: 'Ladezone: Halte- und Parkverbot in ihren Zeiten, ausgenommen Ladetätigkeit (mit Lastfahrzeugen, wo das Schild es sagt). Ein Auto dort bekommt eine Organstrafverfügung und kann abgeschleppt werden.',
       source: 'den offenen Daten der Stadt Wien',
       // the menu's link to the data, its first letter up (scripts/cities/city-page.mjs)
       phrases: [['The City of Vienna\'s open data', 'Offene Daten der Stadt Wien']],
-      faq: [['Was zeigt CURB in Wien?', 'Die Kurzparkzone an jeder Straßenseite, an der die Stadtkarte Parkplätze zeigt (etwa zwei Fünftel der Zone, in den inneren Bezirken mehr), die eigenen Zeiten der Geschäftsstraßen, Ladezonen und Anwohnerparken, alles aus den offenen Daten der Stadt. Behindertenparkplätze, Taxi- und Carsharing-Plätze fehlen, ebenso Straßenseiten ohne Parkplätze auf der Karte: Dort gelten die Schilder. Eine leere Straße ist nicht gratis.']],
+      faq: [['Was zeigt CURB in Wien?', 'Die Kurzparkzone an jeder Straßenseite, an der die Mehrzweckkarte der Stadt Parkflächen zeigt (etwa zwei Fünftel der Zone, in den inneren Bezirken mehr), die eigenen Zeiten der Geschäftsstraßen, Ladezonen und Anrainerparkplätze, alles aus den offenen Daten der Stadt. Behindertenparkplätze, Taxi- und Carsharing-Plätze fehlen, ebenso Straßenseiten ohne Parkflächen auf der Karte: Dort gelten die Schilder. Eine leere Straße ist nicht gratis.']],
       zones: zonesDe,
       pages,
     },

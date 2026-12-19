@@ -29,8 +29,9 @@ number below is in `data/vienna/report.json`. No people's names.
   zone's window follows its own flags (below).
 - **Street View: 12 sides read** (13 verdicts, Zieglergasse's in two): 7 agree, 1 partly, 1 disagrees, 4 inconclusive (below). The miss
   and the partly were a side drawn whole along a stretch without parking; with the 60% rule both now read right by the data.
-- **In Austria's German**: the page, the readable pages and the pushes ("Kurzparkzone", "Parkschein", "Parkpickerl", "Ladezone",
-  "Halte- und Parkverbot", "Organstrafverfügung", "Jänner", ß, "18.30 Uhr", "3,40 Euro").
+- **In Austria's German**: the page, the readable pages and the pushes, in "Sie" as the City's pages and apps ("Kurzparkzone",
+  "Parkschein", "Parkpickerl", "Anrainerparkplätze", "Ladezone", "Halte- und Parkverbot", "Strafe", "Organstrafverfügung", "Jänner",
+  "Christtag", ß, „…“, "18.30 Uhr", "€ 3,40"); each word settled with its source below.
 
 ## How parking works
 
@@ -182,42 +183,61 @@ To look at again:
 ## What the page and the push say in Austria's German
 
 `lib/i18n-de.js` with `'de-AT'` (city.json `languages: ['de-AT', 'en']` and `words_de`, the name "Wien"): Germany's spelling, then
-Vienna's words, all in the layer's AT tables so Switzerland's and Germany's words never change (a test pins them). A paid side on a
-weekday afternoon:
+Vienna's words, all in the layer's AT tables so Switzerland's and Germany's words never change (a test pins them). A paid side out of
+its hours, as check-city read it (18 December):
 
-    KURZPARKZONE
-    BIS 22 UHR
+    GRATIS BIS
+    MO 9 UHR
     Abelegasse · zwischen Friedrich-Kaiser-Gasse und Lindauergasse
-    3,40 Euro pro Stunde · max. 2 Std.
+    € 3,40 pro Stunde · max. 2 Std.
     Mo–Fr, 9–22 Uhr
     Parkpickerl für den 16. oder 17. Bezirk: gratis und unbegrenzt
-    Bezahlen mit Parkschein oder HANDYPARKEN: 15 Minuten gratis, dann 1,70 Euro pro halbe Stunde
+    Bezahlen mit Parkschein oder HANDYPARKEN: 15 Minuten gratis, dann € 1,70 pro halbe Stunde
     Kurzparkzone: Parkschein oder HANDYPARKEN in ihren Zeiten, bis zur Höchstparkdauer; was ein Parkpickerl hier erlaubt, steht oben
-    (welches Auto eines hat, weiß CURB nicht). Ohne gültigen Parkschein: Organstrafverfügung über 50 Euro.
+    (welches Auto eines hat, weiß CURB nicht). Ohne gültigen Parkschein: Organstrafverfügung über € 50.
 
-A loading zone: "LADEZONE / BIS 17 UHR", "Ladezone 7–17 Uhr, ausgenommen Ladetätigkeit", "Strafe 50 Euro", then "Ladezone: Halte- und
-Parkverbot in ihren Zeiten, ausgenommen Ladetätigkeit (mit Lastfahrzeugen, wo das Schild es sagt). Ein Auto dort bekommt eine
-Organstrafverfügung und kann abgeschleppt werden." Residents' spots: "NUR MIT PARKPICKERL / JEDERZEIT". Dates "Mi 6. Jän.", "1. Jänner
-2026"; holidays by the law's and Vienna's names (Neujahr, Heilige Drei Könige, Staatsfeiertag, Fronleichnam, Mariä Empfängnis,
-Christtag, Stefanitag). Pushes (lib/notify-core.js, the city's `dialect` 'de-AT'): "Ladezone morgen ab 7 Uhr" / "Neubaugasse
-(Ostseite): Ladezone 7–17 Uhr. Fahr das Auto vorher weg. Es kann abgeschleppt werden."; the timer "Deine Parkzeit von 2 Stunden endet
-um 15.40 Uhr: Neubaugasse."; a fine "einer Organstrafverfügung von 50 Euro". Paid sides have no alerts, as everywhere.
+In its hours "KURZPARKZONE / BIS 22 UHR". A loading zone: "LADEZONE / BIS 17 UHR", "Ladezone 7–17 Uhr, ausgenommen Ladetätigkeit",
+"Strafe € 50", then "Ladezone: Halte- und Parkverbot in ihren Zeiten, ausgenommen Ladetätigkeit (mit Lastfahrzeugen, wo das Schild es
+sagt). Ein Auto dort bekommt eine Organstrafverfügung und kann abgeschleppt werden." Residents' spots: "NUR MIT PARKPICKERL /
+JEDERZEIT", "Anrainerparkplätze (auf der Zusatztafel „Anwohnerparken“): Halte- und Parkverbot für jedes Auto ohne Parkpickerl für den
+Bezirk, den die Tafel nennt." The welcome card: "Sie sind auf der Karte von Wien. Ganz Wien ist Kurzparkzone: Montag bis Freitag
+(werktags) von 9 bis 22 Uhr zahlen Sie mit Parkschein oder HANDYPARKEN …", "Tippen Sie, wo Sie geparkt haben, für die Regeln." Dates
+"Mi 6. Jän.", "1. Jänner 2026"; the holidays as the City lists them. Pushes (lib/notify-core.js, the city's `dialect` 'de-AT'):
+"Ladezone morgen ab 7 Uhr" / "Neubaugasse (Ostseite): Ladezone 7–17 Uhr. Fahren Sie das Auto vorher weg. Es kann abgeschleppt
+werden."; the timer "Ihre Parkzeit von 2 Stunden endet um 15.40 Uhr: Neubaugasse."; a fine "einer Organstrafverfügung von € 50";
+"I moved my car" "CURB benachrichtigt Sie dort, wo Sie als Nächstes parken." Paid sides have no alerts, as everywhere.
 
 Fixed only for Austria, though Switzerland's layer has the same gaps (left as they were, the brief's rule): the car pill's label in a
-window ("Dein Auto: jetzt Reinigung"), the alerts toast's night ("Wir erinnern dich an diesem Abend gegen 21 Uhr ans Wegfahren"), the
-street pages' source note.
+window ("Ihr Auto: jetzt Reinigung"), the alerts toast's night ("Wir erinnern Sie an diesem Abend gegen 21 Uhr ans Wegfahren"), the
+street pages' source note, "Wien, Österreich" on the about page, the about page's description (no comma before "und"), the map's name
+("Karte der Parkregeln in Wien": a "Parkkarte" reads as a parking card), „…“ for Switzerland's «…», "Kehrmaschine" for "Wischmaschine".
 
-### German phrases to read again (not checked by a native speaker)
+### The Austrian German, settled (read 18 December 2026; no native speaker has read it yet)
 
-- **"Anwohnerparken"**, the word on the City's signs and pages ("Anwohner*innen-Parken"), not "Anrainerparken" as the brief listed:
-  "Anrainer" is the dataset's title (AnrainerInnenparkplätze) and common speech. Recommendation: keep the sign's word.
-- **"Christtag" and "Stefanitag"** for 25 and 26 December, as Vienna says them; the law writes « Weihnachten » and « Stephanstag ».
-- **"Strafe"** for the card's "Fine" label (Germany's "Bußgeld" isn't Austrian), and "Organstrafverfügung über 50 Euro".
-- **"Kurzparkzone"** as the paid side's verdict ("KURZPARKZONE / BIS 22 UHR") and legend, and "Gebühr" in the narrow facts column.
-- **"3,40 Euro"**, euros after the amount in words, as wien.gv.at writes them; "€ 3,40" is the other Austrian form.
-- **"du"**, as the Swiss pages; the City writes "Sie".
-- "Halte- und Parkverbot in ihren Zeiten, ausgenommen Ladetätigkeit", "Parkpickerl für den 16. oder 17. Bezirk: gratis und unbegrenzt",
-  "Geschäftsstraße: mit Parkpickerl für den 7. Bezirk max. 1,5 Std. mit Parkuhr", "Parkregeln", "Parkkarte von Wien" (the map's name).
+- **"Sie", not "du"**: the City's pages (« Sie haben 2 Möglichkeiten, einen Parkschein zu buchen », [HANDYPARKEN](https://www.wien.gv.at/verkehr/handyparken)),
+  the City's parking app ([handyparken.at](https://www.handyparken.at/), A1 for the City: « Mit HANDYPARKEN buchen Sie Ihre
+  Parkscheine ») and its mobility app ([WienMobil](https://www.wienerlinien.at/wienmobil-app): « wir planen die beste Route für Sie »)
+  all address their readers as Sie. The page, the readable pages, the pushes, the city's words and the share card say Sie; the layer's
+  AT_SIE turns the Swiss tables' "du" formal after Austria's words (a test reads every fixed string and the page's sentences for a "du"
+  left), notify-core's ATDE_WORDS the pushes'.
+- **"Anrainerparkplätze"**, not "Anwohnerparken", for the kind: the City's own page is titled « Anrainerparken - Parkplätze für
+  Anwohnerinnen und Anwohner » ([wien.gv.at](https://www.wien.gv.at/verkehr/anwohnerparkplaetze)), its dataset is
+  « AnrainerInnenparkplätze », and ORF Wien and the ÖAMTC write "Anrainerparkplätze". The plate itself reads « Anwohnerparken … Bezirk
+  lt. Amtsblatt Wien » (verdict 1), so the residents' line quotes it: "Anrainerparkplätze (auf der Zusatztafel „Anwohnerparken“)".
+- **"Christtag" and "Stefanitag"**: the City's holiday list names them so, and the other eleven as the layer does
+  ([wien.gv.at/amtshelfer/feiertage](https://www.wien.gv.at/amtshelfer/feiertage/)); the law's « Weihnachten » and « Stephanstag » stay
+  in the law.
+- **"Strafe"** for the card's "Fine": the City's page on the ticket says « Die Strafe wird nicht überprüft oder herabgesetzt » and
+  « Strafbetrag », and names the ticket « Organstrafverfügung (= Strafzettel) » ([wien.gv.at](https://www.wien.gv.at/verkehr/organstrafverfuegung)).
+- **"Kurzparkzone"** for the paid side's verdict and legend, the zone's name on its sign and the City's page
+  ([Kurzparkzone](https://www.wien.gv.at/verkehr/kurzparkzonen)), and **"Gebühr"** in the narrow facts column and the badge, the City's
+  « Parkgebühr bezahlen » ([Parkgebühren](https://www.wien.gv.at/verkehr/parkgebuehren)).
+- **"€ 3,40"**, the euro sign first, as the parking app's tariff writes it (« € 1,70 / 30 Minuten », handyparken.at): CURB's card is a
+  price label like it. wien.gv.at writes « 3,40 Euro » in its list, so both are the City's; one form everywhere, the pushes' fines too.
+- Read again and kept: "Halte- und Parkverbot in ihren Zeiten, ausgenommen Ladetätigkeit" (the plate's « ausgen. Ladetätigkeit »),
+  "Parkpickerl für den 16. oder 17. Bezirk: gratis und unbegrenzt" (the City: « Mit Parkpickerl im eigenen Bezirk: unbegrenzt »),
+  "Geschäftsstraße: mit Parkpickerl für den 7. Bezirk max. 1,5 Std. mit Parkuhr" (« Parkuhr einlegen », the City's word for the disc),
+  "Parkregeln".
 
 ## What the map can and cannot say
 

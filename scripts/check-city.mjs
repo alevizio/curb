@@ -1051,8 +1051,9 @@ try {
   // Blue Zone side read German, in Switzerland's words ("Gebührenpflichtig", "Blaue Zone", "Parkscheibe", "Busse", ss for ß), with the
   // European checks of docs/multi-city/europe.md: dates day first ("Mi 16. Dez."), the 24 hour clock ("8–19 Uhr"), francs as the Canton
   // writes them ("CHF 3.00 pro Stunde" on the paid card), Celsius; and the parking timer's save carries lang 'de', so its push is German.
-  // In Austria's words (city.json languages 'de-AT': Vienna): "Kurzparkzone" for a paid side, its card in euros as the City writes them
-  // ("3,40 Euro pro Stunde"), its Parkpickerl line, the fine named "Organstrafverfügung", "Jänner", ß, a loading zone's "Ladezone"
+  // In Austria's words (city.json languages 'de-AT': Vienna): "Kurzparkzone" for a paid side, its card in euros as the HANDYPARKEN app's
+  // tariff writes them ("€ 3,40 pro Stunde"), its Parkpickerl line, the fine named "Organstrafverfügung", "Jänner", ß, a loading zone's
+  // "Ladezone", and "Sie" (never "du")
   if (langs.some((l) => /^de\b/.test(l))) {
     const swiss = langs.includes('de-CH'), austrian = langs.includes('de-AT');
     const f = await b.newPage();
@@ -1095,9 +1096,12 @@ try {
     const paid = sheets.find((x) => x.kind === 'paid'), disc = sheets.find((x) => x.kind === 'disc');
     if (paid && !austrian) check(/^CHF \d+\.\d{2}( bis CHF \d+\.\d{2})? pro Stunde/.test(paid.card) && /^(Gebührenpflichtig Bis \d|Gratis bis)/i.test(paid.verdict),
       `in German: a paid side and its card's price in francs (${paid.verdict} · ${paid.card})`);
-    if (paid && austrian) check(/^\d+,\d{2} Euro pro Stunde · max\. \d+(,5)? Std\./.test(paid.card) && /^(Kurzparkzone Bis \d|Gratis bis)/i.test(paid.verdict)
+    if (paid && austrian) check(/^€ \d+,\d{2} pro Stunde · max\. \d+(,5)? Std\./.test(paid.card) && /^(Kurzparkzone Bis \d|Gratis bis)/i.test(paid.verdict)
       && /Parkpickerl|Geschäftsstraße|Kurzparkzone/.test(paid.card) && /Organstrafverfügung/.test(paid.text) && /Kurzparkzone/.test(de.legend),
       `in Austria's German: a paid side is the Kurzparkzone, its card in euros with its Parkpickerl line, the fine an Organstrafverfügung (${paid.verdict} · ${paid.card})`);
+    const DU = /(?<![\p{L}])(du|Du|dich|dir|[Dd]ein(?:e[nmrs]?)?)(?![\p{L}])/u;
+    if (austrian) check(!DU.test(all + ' ' + de.legend + ' ' + de.bar),
+      `in Austria's German: the page says "Sie", as the City's pages and apps do, never "du" (${(new RegExp(`[^.]*${DU.source}[^.]*`, 'u').exec(all) || [''])[0].slice(0, 80)})`);
     const load = sheets.find((x) => x.kind === 'loading');
     if (austrian && load) check(/Ladezone/.test(load.verdict + ' ' + load.text) && !/Loading zone/i.test(load.text),
       `in Austria's German: a loading zone says "Ladezone" (${load.verdict} · ${load.text.slice(0, 120)})`);
