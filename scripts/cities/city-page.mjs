@@ -133,9 +133,10 @@ function legendKey(c, data, { MIX, mixLim, disc, limitName }) {
     }
     for (const r of rows) has.add(r.kind || (!mix.has(r) ? 'timed' : mix.get(r) && (r.flags & 512) ? (has.add('disc'), 'free') : mix.get(r) && (r.flags & 128) ? 'paid' : 'mix'));
   }
+  // (a city whose plates forbid parking outside the paid hours, city.json followSign: the legend's "Posted sign" after "Paid", São Paulo's)
   return [['--green', 'Clear', has.has('free') || has.has('timed')], ['--amber', 'Soon', has.has('timed')], ['--red', 'Now', has.has('timed') || has.has('mix')],
-    ['--meter', 'Paid', has.has('paid')], ...(disc ? [['--disc', limitName, has.has('disc')]] : []), ['--gray', 'Never', has.has('never')],
-    ['--ink', 'No stopping', has.has('nostop')]].filter(([, , on]) => on);
+    ['--meter', 'Paid', has.has('paid')], ['--gray', 'Posted sign', !!c.followSign && has.has('paid')], ...(disc ? [['--disc', limitName, has.has('disc')]] : []),
+    ['--gray', 'Never', has.has('never')], ['--ink', 'No stopping', has.has('nostop')]].filter(([, , on]) => on);
 }
 
 // The French of a winter rule's own words, as phrases: [english, french] from city.json winter and words_fr.winter
