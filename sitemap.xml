@@ -1099,6 +1099,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://curb.guide/vienna</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://curb.guide/vienna/about</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://curb.guide/prague</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>

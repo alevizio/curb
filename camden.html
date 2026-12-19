@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>71 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>72 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1151,7 +1151,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">71 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">72 cities</b>.</p>
   <p>You're on Camden's map. Most Camden streets are permit holders only in the zone's hours, usually Monday to Friday 8.30am to 6.30pm: without a permit, park in a pay by phone bay or come back after the hours on the sign. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>Clear</span>
@@ -1224,7 +1224,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="camden";</script>
-<script src="/lib/city-configs.js?v=a5214f6b"></script>
+<script src="/lib/city-configs.js?v=e788ed48"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/i18n-gb.js?v=bd3c9b7a"></script>
 <script>window.CURB_GB&&CURB_GB.startI18n([]);</script>
@@ -1667,7 +1667,7 @@ const WEEKDAY_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday',
 function paidHours(row){
   // this season's rules only, where a city's paid hours change with the months (Barcelona's beach zone, lib/city.js row.months)
   const mo=sfTodayParts().mo, rules=((row&&row.kindRules)||[]).filter(r=>!r.months||r.months.includes(mo));
-  const by=[1,2,3,4,5,6,0].map(d=>[d,rules.filter(r=>normDay(r.weekday)===d).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
+  const by=[1,2,3,4,5,6,0].map(d=>[d,rules.filter(r=>normDay(r.weekday)===d).map(r=>+r.fromhour===0&&+r.tohour===24?'all day':fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
   const out=[];
   for(const [d,w] of by){const g=out[out.length-1]; if(g&&g.w===w&&(g.to+1)%7===d)g.to=d; else out.push({from:d,to:d,w});}
   return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);
@@ -1696,6 +1696,16 @@ function paidCard(row,pn){
 }
 // the other side's badge: its next paid window on a 24 h clock ("8 TO 20"; Mar del Plata's summer "8 TO 23")
 const h24=h=>Math.floor(h)+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'');
+// A paid side's paid hours from the window it is in, run on through the windows that meet it (a day's paid hours to midnight and
+// the next day's from it, never past a holiday they stop on): their end, "6AM", "Wed 6AM", "Fri 8PM"; the window's own end where
+// none meets it, as before
+function paidRunEnd(row,pn,now){
+  const rules=(row&&row.kindRules)||[];let end=+pn.end;
+  for(let i=0;i<14;i++){const nx=rules.map(r=>nextSweep(r,new Date(end))).filter(n=>n&&+n.start<=end&&+n.end>end).sort((a,b)=>b.end-a.end)[0];if(!nx)break;end=+nx.end;}
+  if(end===+pn.end)return fmtHour(pn.toH);
+  const p=sfParts(new Date(end)),n=sfParts(now),h=fmtHour(p.h+p.mi/60);
+  return p.y===n.y&&p.mo===n.mo&&p.da===n.da?h:DAYLBL[new Date(Date.UTC(p.y,p.mo-1,p.da)).getUTCDay()]+' '+h;
+}
 function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
@@ -2268,7 +2278,7 @@ function openSheet(group, activeKey){
   const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
   if(_kind==='paid'){const pn=paidNext(active.rows[0]);
-    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
+    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+paidRunEnd(active.rows[0],pn,now);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
@@ -3840,8 +3850,8 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"toronto","name":"Toronto","region":"Ontario","path":"/toronto","center":[43.6588,-79.3925],"bounds":[[43.5865,-79.6393],[43.8555,-79.1219]]},
 {"id":"amsterdam","name":"Amsterdam","region":"Netherlands","path":"/amsterdam","center":[52.3667,4.886],"bounds":[[52.2872,4.7626],[52.4265,5.0586]]},
 {"id":"denver","name":"Denver","region":"Colorado","path":"/denver","center":[39.745,-104.95],"bounds":[[39.6144,-105.1099],[39.9141,-104.5997]]},
-{"id":"prague","name":"Prague","region":"Czech Republic","path":"/prague","center":[50.0755,14.4378],"bounds":[[49.9623,14.2833],[50.146,14.6907]]},
 {"id":"brisbane","name":"Brisbane","region":"Australia","path":"/brisbane","center":[-27.4698,153.0251],"bounds":[[-27.6598,152.807],[-27.2885,153.1929]]},
+{"id":"prague","name":"Prague","region":"Czech Republic","path":"/prague","center":[50.0755,14.4378],"bounds":[[49.9623,14.2833],[50.1463,14.6907]]},
 {"id":"oakland","name":"Oakland","region":"California","path":"/oakland","center":[37.8135,-122.2555],"bounds":[[37.72554,-122.303556],[37.853888,-122.138676]]},
 {"id":"madrid","name":"Madrid","region":"Spain","path":"/madrid","center":[40.4265,-3.7005],"bounds":[[40.378036,-3.742326],[40.489555,-3.641305]]},
 {"id":"la-county","name":"Unincorporated LA County","region":"California","path":"/la-county","center":[34.0352,-118.1598],"bounds":[[33.84663,-118.25645],[34.21669,-117.83765]]},
