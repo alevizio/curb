@@ -1264,7 +1264,7 @@ Sources:
 
 Map: https://curb.guide/sao-paulo. Rules page: https://curb.guide/sao-paulo/about. JSON: https://curb.guide/data/sao-paulo/city.json
 
-Parking rules. São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Along a bus lane, parking is forbidden in the lane's hours. Sundays and holidays are free, except where the signs say otherwise.
+Parking rules. São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Along a bus lane, parking is forbidden in the lane's hours. At any other hour, follow the posted sign: no CAD is needed, but the sign can forbid parking.
 
 Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.
 

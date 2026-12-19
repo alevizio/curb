@@ -337,6 +337,7 @@ describe('the city\'s facts and the built data', () => {
     expect(seg.b.some((b) => b.c.startsWith('2453466171-12106413860') && b.d.some((d) => d[2].some((r) => r[7] === 'teatro')))).toBe(true);
     expect(report.placement.byName.linesChangedStreet).toBeGreaterThan(0);
     expect(report.placement.byPlace.lines['other curb']).toBeGreaterThan(0);
+    expect(city.followSign).toBe(true);
     // the Theatro Municipal's: paid 18 to 2 every day (cut at midnight), no parking 2 to 18, its card 4 hours
     expect(night.length).toBeGreaterThan(3);
     expect(night.every((s) => s.rules.length === 21 && s.rules.filter((r) => r[5] === 33).every((r) => r[1] === 2 && r[2] === 18))).toBe(true);

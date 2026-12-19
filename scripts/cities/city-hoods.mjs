@@ -246,11 +246,15 @@ const paidWords = (rules, ctx) => `Paid ${sideWords(pastMidnight(rules.filter((r
 // (a side paid in set hours and free with a time limit in others, its paid rules beside time limited ones: Perth's, owner pick
 // 2026-12-16, "paid, then time limited", as the map says it, the time limit by the city's name for it)
 const paidThenLimit = (rules) => rules.some((r) => r[5] & 128) && rules.some((r) => (r[5] & 512) && !(r[5] & 128));
-export const kindWords = (kind, rules, ctx) => (paidThenPermit(rules) ? `${paidWords(rules, ctx)}; permit holders only ${permitWords(rules, ctx)}`
+const kindText = (kind, rules, ctx) => (paidThenPermit(rules) ? `${paidWords(rules, ctx)}; permit holders only ${permitWords(rules, ctx)}`
   : paidThenLimit(rules) ? `${paidWords(rules, ctx)}; ${ctx.limitName || 'Blue Zone'} ${sideWords(rules.filter((r) => !(r[5] & 128)), ctx).replace(/^Every day/, 'every day')}`
   : paidThenBan(rules) ? `${paidWords(rules, ctx)}; ${sideWords(rules.filter((r) => !(r[5] & 128)), ctx)}`
   : permitAlways(kind, rules) ? 'Permit holders only, any time' : loadingAlways(kind, rules) ? 'Loading zone, any time' : KIND_WORDS[kind])
   || (kind === 'paid' || kind === 'disc' ? `${kind === 'paid' ? 'Paid' : ctx.limitName || 'Blue Zone'} ${sideWords(kind === 'paid' ? pastMidnight(rules) : rules, ctx).replace(/^Every day/, 'every day')}` : sideWords(rules, ctx));
+// (a city whose plates can forbid parking at hours its data doesn't carry, city.json followSign: São Paulo's, owner pick 2026-12-19,
+// "Follow the plate": a paid side's other hours, where its rules leave some, are the posted sign's, as its map says)
+export const kindWords = (kind, rules, ctx) => { const t = kindText(kind, rules, ctx);
+  return ctx.followSign && t && (kind === 'paid' || paidThenBan(rules)) && !everyHour(rules) ? `${t}; other hours: follow the posted sign` : t; };
 function blockItem(b, ctx, withHood) {
   const kinds = ctx.place && new Map(ctx.place.rowsOf(b).map((r) => [r.cnnrightleft, r.kind]));
   const texts = b.d.map(([lr, label, rules]) => [label, kinds ? kindWords(kinds.get(lr), rules, ctx) : sideWords(rules, ctx)]).filter(([, t]) => t);
@@ -411,6 +415,7 @@ export function buildCity(id) {
     place: c.kinds ? makeCity(c) : null,   // a city of kinds of curb: each side's kind, as its map reads it
     holidays: new Set(Object.keys(c.holidays || {})),   // its holidays' dates (a loading zone's hours on them: Vienna's; a paid rule on them is the side's holiday hours: São Paulo's `hol`)
     limitName: c.limit && c.limit.name,    // its time limited kind's name (Copenhagen's "Time limit"), else the Blue Zone's
+    followSign: !!c.followSign,            // a paid side's other hours, the posted sign's (São Paulo's, kindWords)
     // a weekly rule (Duluth): the calendar's switches by the week's name, and its changeover hours
     weekly: c.winter && c.winter.weekly ? { odd: new Set(c.winter.weekly.odd), even: new Set(c.winter.weekly.even), from: c.winter.weekly.from, to: c.winter.weekly.to, end: c.winter.to } : null,
     // a daily rule (Syracuse): its switch hour and the season its seasonal signs give

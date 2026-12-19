@@ -71,7 +71,7 @@ const MAPLIBRE_LEAFLET = 'https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-lea
 const MIX_PERMIT = { test: (f) => (f & 256) && !(f & 128), what: 'for permit holders only outside them', res: '(r.flags&256)&&!(r.flags&128)', until: 'Permit holders only until', fact: 'Permit only' };
 const MIX_BAN = { test: (f) => (f & 32) && !(f & 384), what: 'no parking in others', res: '(r.flags&32)&&!(r.flags&384)', until: 'No parking until', fact: 'No parking' };
 const MIX_LIM = { test: (f) => (f & 512) && !(f & 128), res: '(r.flags&512)&&!(r.flags&128)' };
-const MIX_JS = (m, lim, load) => `// a side paid in set hours and ${[m && m.what, lim && 'free with a time limit in others'].filter(Boolean).join(', or ')} (scripts/cities/city-page.mjs MIX_JS)
+const MIX_JS = (m, lim, load, sign) => `// a side paid in set hours and ${[m && m.what, lim && 'free with a time limit in others'].filter(Boolean).join(', or ')} (scripts/cities/city-page.mjs MIX_JS)
 function markMix(rows){
   const by={};
   for(const r of rows)if(!r.kind){const k=r.cnn+'|'+sideKeyOf(r);(by[k]=by[k]||[]).push(r);}
@@ -108,14 +108,15 @@ function mixKind(rows,m){if(!m||!m.lim)return null;
 }
 `}// outside its paid hours: "Permit holders only until Mon 9AM" in its residents' hours, to when they end (the verdict says it in
 // two lines); else "Park until Sat 7PM", when they begin (the other side's row, the hover card)${lim ? `; a side time limited in some
-// hours, the time limit's name in them, "Free until Sun 12PM" in a free hour` : ''}
+// hours, the time limit's name in them, "Free until Sun 12PM" in a free hour` : ''}${sign ? `; in a city whose plates can forbid
+// parking at hours its data doesn't carry (city.json followSign), "Posted sign"` : ''}
 const mixEnd=m=>sweepWords({...m.until,fromH:m.until.toH,start:m.until.end},new Date()).head;
-const mixUntil=m=>${lim ? "m.lon?KIND.disc.v:mixFree(m)?'Free until '+sweepWords(m.nx,new Date()).head:" : ''}m.cur?${load ? `(m.cur.row&&(m.cur.row.flags&1024)?'Loading zone until ':'${(m || MIX_BAN).until} ')` : `'${(m || MIX_BAN).until} '`}+mixEnd(m):'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'');
+const mixUntil=m=>${lim ? "m.lon?KIND.disc.v:mixFree(m)?'Free until '+sweepWords(m.nx,new Date()).head:" : ''}m.cur?${load ? `(m.cur.row&&(m.cur.row.flags&1024)?'Loading zone until ':'${(m || MIX_BAN).until} ')` : `'${(m || MIX_BAN).until} '`}+mixEnd(m):${sign ? "'Posted sign'" : "'Park until'+(m.arm?' '+sweepWords(m.arm,new Date()).head:'')"};
 const mixRes=rows=>{const m=mixNow(rows);return !!(m&&m.cur);};
 // its color in the citywide view, from any of its rows: paid in its hours, red in the residents', else by the residents' hours
-// ahead, as any side's (worked out once a minute a side)${lim ? '; the time limit\'s in its time limited hours, green in a free hour' : ''}
+// ahead, as any side's (worked out once a minute a side)${lim ? '; the time limit\'s in its time limited hours, green in a free hour' : ''}${sign ? '; gray\n// in its other hours, the posted sign\'s (city.json followSign)' : ''}
 function mixStatus(r){const P=r.kindRules,t=Math.floor(Date.now()/6e4);
-  if(P._t!==t){const m=mixNow(r.mix);P._t=t;P._st=!m?statusFor(null):m.on?{rank:KIND.paid.rank,color:kindColor('paid')}:m.cur?{rank:5,color:getCSS('--red')}:${lim ? "m.lon?{rank:KIND.disc.rank,color:kindColor('disc')}:mixFree(m)?{rank:2,color:getCSS('--green')}:" : ''}statusFor(m.arm);}
+  if(P._t!==t){const m=mixNow(r.mix);P._t=t;P._st=!m?statusFor(null):m.on?{rank:KIND.paid.rank,color:kindColor('paid')}:m.cur?{rank:5,color:getCSS('--red')}:${lim ? "m.lon?{rank:KIND.disc.rank,color:kindColor('disc')}:mixFree(m)?{rank:2,color:getCSS('--green')}:" : ''}${sign ? "{rank:1,color:getCSS('--gray')}" : 'statusFor(m.arm)'};}
   return P._st;}`;
 
 // The welcome card's key on a page with no sweeping: the rows the bottom bar's legend shows there (index.html initMapBar, with the
@@ -1114,7 +1115,7 @@ function paidBadge(row){`],
   const permitMix = MIX === MIX_PERMIT;
   if (mixed) edits.push(
     ['mixed: the rows and the hour', "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}",
-      "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}\n" + MIX_JS(MIX, mixLim, loadMix)],
+      "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}\n" + MIX_JS(MIX, mixLim, loadMix, !!c.followSign)],
     ['mixed: its color and alerts by the hour', '  const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};',
       (mixLim ? "  const mx=mixNow(rows); if(mx){const mk=mixKind(rows,mx);return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}"
         : "  const mx=mixNow(rows); if(mx)return mx.on?{best:mx.arm,bestRow:mx.armRow,rank:KIND.paid.rank,color:kindColor('paid'),kind:'paid'}")
@@ -1163,6 +1164,48 @@ function paidBadge(row){`],
       "const tipCls=()=>mixFree(s.rows[0].mixLim&&mixNow(s.rows))?'ok':kind?KIND[kind].cls:verdictClass(side.ns);"],
     ['mixed: no holiday card for a side paid, then time limited', "  const _hol=typeof holidayNote==='function'" + (permitMix ? "&&!_mix" : '') + '?holidayNote(',
       "  const _hol=typeof holidayNote==='function'" + (permitMix ? "&&!_mix" : '') + "&&!(active.rows[0]&&active.rows[0].mixLim&&!_mix)?holidayNote("]] : []),
+  );
+  // A city whose plates can forbid parking at hours its data doesn't carry (city.json followSign, owner pick 2026-12-19, "Follow the
+  // plate": São Paulo's Zona Azul plates add "Proibido 2ª a 6ª 07-21h", "Proibido 2ª a 6ª 06-09h"): outside a paid side's paid hours,
+  // and outside a side's no parking hours where it has them (the mixed view), the side never reads free nor "Park until", but "Posted
+  // sign", in gray, with no countdown: the verdict ("Outside the paid hours" / "Posted sign"), the other side's row and fact, the hover
+  // card and the line's color, street and citywide, and the legend names that gray. Inside the paid hours, and in no parking hours, as
+  // before: the paid card, its hours and its price stay at every hour. No alert arms for those hours (they are no rule). A city
+  // without it keeps its page as it was.
+  // (its no parking hours read through the mixed view: São Paulo's night Zona Azul and bus lanes; a city without it needs these edits
+  // extended)
+  if (c.followSign && !mixed) throw new Error(`city-page ${id}: followSign reads a side's no parking hours through the mixed view, which this city has none of`);
+  if (c.followSign) edits.push(
+    ['posted sign: the paid window now', "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}",
+      "function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}\n"
+      + "// a paid side's paid window now (city.json followSign: outside it, the posted sign), and its color, worked out once a minute a side\n"
+      + "const paidOn=row=>{const pn=paidNext(row),t=Date.now();return !!pn&&t>=+pn.start&&t<+pn.end;};\n"
+      + "function paidStatus(r){const P=r.kindRules||[],t=Math.floor(Date.now()/6e4);\n"
+      + "  if(P._f!==t){P._f=t;P._fs=paidOn(r)?{rank:KIND.paid.rank,color:kindColor('paid')}:{rank:1,color:getCSS('--gray')};}\n"
+      + '  return P._fs;}'],
+    ['posted sign: the verdict outside the paid hours', "else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}",
+      "else{kicker='Outside the paid hours';head='Posted sign';vClass='never';}}"],
+    ['posted sign: the verdict outside the paid and no parking hours', '\n\n  // the active side IS the verdict at the top',
+      "\n  if(_mix&&!_kind&&!(ns&&now>=ns.start&&now<ns.end)){kicker='Outside the paid hours';head='Posted sign';vClass='never';}\n\n  // the active side IS the verdict at the top"],
+    // (and under it the next no parking hours' countdown in no green: the facts and schedule line never read clear before them)
+    ['posted sign: no green countdown under it', '  const _arp=relPhrase(ns);', "  const _arp=(r=>vClass==='never'&&r.cls==='green'?{...r,cls:''}:r)(relPhrase(ns));"],
+    ['posted sign: the street color outside them', ":{best:mx.arm,bestRow:mx.armRow,...statusFor(mx.arm)};\n", ":{best:mx.arm,bestRow:mx.armRow,rank:1,color:getCSS('--gray')};\n"],
+    ['posted sign: the street color', '  const kind=sideKind(rows); if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};',
+      "  const kind=sideKind(rows); if(kind==='paid'&&!paidOn(rows[0]))return {best:null,bestRow:rows[0],rank:1,color:getCSS('--gray'),kind};\n"
+      + '  if(kind)return {best:null,bestRow:rows[0],rank:KIND[kind].rank,color:kindColor(kind),kind};'],
+    ['posted sign: the citywide color', 'const st=r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:', "const st=r.kind==='paid'?paidStatus(r):r.kind?{rank:KIND[r.kind].rank,color:kindColor(r.kind)}:"],
+    ['posted sign: the other side\'s row', 'KIND[k].v}', "k==='paid'&&!paidOn(s.rows[0])?'Posted sign':KIND[k].v}"],
+    ['posted sign: the other side\'s fact, not a time', '  const _other=others.filter(o=>o.ns&&!o.kind&&!mixRes(o.rows)).sort(',
+      '  const _other=others.filter(o=>o.ns&&!o.kind&&!mixRes(o.rows)&&!(o.rows[0]&&o.rows[0].mix)).sort('],
+    ['posted sign: the other side\'s fact', "others.map(o=>o.kind||sideKind(o.rows)||(mixRes(o.rows)?'mix':null)).find(Boolean);",
+      "others.map(o=>{const k=o.kind||sideKind(o.rows)||(mixRes(o.rows)?'mix':o.rows[0]&&o.rows[0].mix?'sign':null);return k==='paid'&&!paidOn(o.rows[0])?'sign':k;}).find(Boolean);"],
+    ['posted sign: the other side\'s fact, its words', "KIND[_otherKind].fact,_otherKind==='free'", "_otherKind==='sign'?'Posted sign':KIND[_otherKind].fact,_otherKind==='free'"],
+    ['posted sign: the hover card', '  if(side.kind)return `<div class="tip-head">${KIND[side.kind].v}</div>',
+      "  if(side.kind)return `<div class=\"tip-head\">${side.kind==='paid'&&!paidOn(side.rows[0])?'Posted sign':KIND[side.kind].v}</div>"],
+    ['posted sign: the hover card\'s gray', 'const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);',
+      "const tipCls=()=>kind==='paid'&&!paidOn(s.rows[0])?'never':kind?KIND[kind].cls:s.rows[0]&&s.rows[0].mix&&!(side.ns&&Date.now()>=+side.ns.start&&Date.now()<+side.ns.end)?'never':verdictClass(side.ns);"],
+    ['posted sign: the legend', '<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span>',
+      '<span class="lst on" data-kind="paid"><i style="background:var(--meter)"></i>Paid</span><span class="lst on" data-kind="paid"><i style="background:var(--gray)"></i>Posted sign</span>'],
   );
   // a declared rule (Toronto's snow routes) or one that switches on a cycle (Duluth's weeks, Syracuse's days): the toast when its
   // alerts turn on says what they do

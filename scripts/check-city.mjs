@@ -166,8 +166,9 @@ try {
     for (const [kind, words] of [['free', /^Free parking All day$/i], ['never', /^No parking Any time$/i], ['permit', /^Permit holders only Any time$/i],
       // (a loading zone at all times, seven all-day rules flagged 1024: Perth's, its own kind on the page)
       ['loading', /^Loading zone (At )?any time$/i],
-      // (a city whose paid sides charge around the clock, Copenhagen's: "Paid parking Any time", city-page.mjs)
-      ['paid', /^(Paid parking (Until \d|Any time)|Free until \w+ \d)/i],
+      // (a city whose paid sides charge around the clock, Copenhagen's: "Paid parking Any time", city-page.mjs; one whose plates can
+      // forbid parking at hours its data doesn't carry, São Paulo's, city.json followSign: outside the paid hours, the posted sign)
+      ['paid', city.followSign ? /^(Paid parking Until \d|Outside the paid hours Posted sign$)/i : /^(Paid parking (Until \d|Any time)|Free until \w+ \d)/i],
       // a time limited side (rule flag 512): Geneva's Blue Zone "Parking disc / Until 7PM"; a city whose city.json has `limit` says the
       // stay, "Free for 3 hours / Until 2PM" or "Until Thu 8AM" (city-page.mjs); outside its hours "Free until / Mon 8AM"
       ['disc', city.limit ? /^(Free for \d+ (hours?|min) Until \w|Free until \w+ \d)/i : /^(Parking disc Until \d|Free until \w+ \d)/i]]) {
@@ -295,6 +296,47 @@ try {
           && free.alerts && free.arm === free.resNext && free.flags.length === free.res,
           `paid, then residents only, in a free hour: "Park until" its residents' hours, the card and line, alerts for them (${free && free.verdict})`);
       }
+    }
+  }
+
+  // A city whose plates can forbid parking at hours its data doesn't carry (city.json followSign, owner pick 2026-12-19, "Follow the
+  // plate": São Paulo's): on a block of two paid sides, half an hour into an hour outside both's paid hours, a side reads "Outside the
+  // paid hours" / "Posted sign" in gray, never free nor "Park until", its line gray on the street and citywide, no alerts, the hover card
+  // and the other side's row "Posted sign"; in the city's language too ("Fora do horário pago" / "Siga a placa")
+  if (city.followSign) {
+    const at = await p.evaluate(async () => {
+      const on = (r, t) => (r.kindRules || []).some((q) => { const n = nextSweep(q, new Date(t)); return n && +n.start <= t; });
+      for (const bl of await PLACE.load()) {
+        const rows = PLACE.rowsOf(bl);
+        if (rows.length !== 2 || !rows.every((r) => r.kind === 'paid')) continue;
+        for (let t = Math.ceil(Date.now() / 36e5) * 36e5 + 18e5; t < Date.now() + 7 * 864e5; t += 36e5) if (rows.every((r) => !on(r, t))) return { c: String(bl.c), m: PLACE.midpoint(bl.g), t };
+      }
+      return null;
+    });
+    if (!at) check(false, 'posted sign: a block of two paid sides to read outside their hours');
+    else for (const [l, w] of [['en', { k: 'Outside the paid hours', h: 'Posted sign' }], ...((city.languages || []).includes('pt-BR') ? [['pt', { k: 'Fora do horário pago', h: 'Siga a placa' }]] : [])]) {
+      const q = await b.newPage();
+      await q.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+      await q.setBypassServiceWorker(true);
+      q.on('pageerror', (e) => errors.push('posted sign: ' + e.message));
+      await q.evaluateOnNewDocument((t, lang) => {
+        try { localStorage.setItem('curbOnboarded', '1'); localStorage.setItem('curbFirstSheet', '1'); localStorage.setItem('curbLang', lang); } catch (_) {}
+        const D = Date, off = t - D.now(); class FD extends D { constructor(...a) { super(...(a.length ? a : [D.now() + off])); } static now() { return D.now() + off; } } window.Date = FD;
+      }, at.t, l);
+      await q.goto(`${SITE}/${ID}`, { waitUntil: 'load' });
+      await q.evaluate((x) => map.setView([x.m[1], x.m[0]], 17, { animate: false }), at);
+      await q.waitForFunction((c) => !ovMode && segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, at.c).catch(() => {});
+      const v = await q.evaluate((c) => { const o = segCache.find((x) => String(x.group.cnn) === c); if (!o) return null;
+        openSheet(o.group, o.side.key); const ov = overviewStyle({ rules: o.side.rows }, 2);
+        return { gray: getCSS('--gray'), color: o.side.color, ov: ov && ov.color, tip: previewHtml(o.group, o.side).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() }; }, at.c);
+      await new Promise((r) => setTimeout(r, 600));   // the language layer translates as the sheet renders
+      const t = await q.evaluate(() => { const el = (x) => document.querySelector('#sheetBody ' + x); const tx = (x) => el(x)?.innerText.replace(/\s+/g, ' ').trim() || '';
+        return { kicker: tx('.verdict .kicker'), head: tx('.verdict .head'), never: !!el('.verdict.never'), other: tx('.sides'), card: tx('.pcard'), alerts: !!document.getElementById('alertBtn') }; });
+      await q.close();
+      // (the hover card is the page's English, which the layer translates once shown)
+      check(!!v && t.kicker.toLowerCase() === w.k.toLowerCase() && t.head.toLowerCase() === w.h.toLowerCase() && t.never && v.color === v.gray && v.ov === v.gray && !t.alerts
+        && !!t.card && new RegExp(w.h, 'i').test(t.other) && !/Free|Grátis|Park until|Estacione até/i.test(`${t.kicker} ${t.head} ${t.other}`) && /^Posted sign /.test(v.tip),
+        `posted sign (${l}), ${new Date(at.t).toISOString()}: "${t.kicker} / ${t.head}" in gray, the line gray, no alerts, the card, the other side "${t.other.slice(0, 60)}"`);
     }
   }
 
@@ -1223,7 +1265,7 @@ try {
       && /\b(dom|seg|ter|qua|qui|sex|sáb)\. \d{1,2} (jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\./.test(pt.bar),
       `in Portuguese: dates day first and the 24 hour clock (${pt.bar})`);
     // (Brazil's, São Paulo's: reais as Brazil writes them, "R$ 6,95 por hora", the Zona Azul, and none of Portugal's words)
-    if (sheets.paid && ptDialect === 'pt-BR') check(/^(R\$\s\d+,\d{2} por hora · máximo|Máximo) \d+ horas/.test(sheets.paid.card) && /Zona Azul/.test(sheets.paid.card) && /Estacionamento pago|Grátis até/i.test(sheets.paid.verdict)
+    if (sheets.paid && ptDialect === 'pt-BR') check(/^(R\$\s\d+,\d{2} por hora · máximo|Máximo) \d+ horas/.test(sheets.paid.card) && /Zona Azul/.test(sheets.paid.card) && (city.followSign ? /Estacionamento pago|Siga a placa/i : /Estacionamento pago|Grátis até/i).test(sheets.paid.verdict)
       && /multa de R\$\s\d+,\d{2}/.test(sheets.paid.text) && !/\b(coima|troço|lugar|rebocad|ecrã|Mude o carro)/i.test(all),
       `in Brazil's Portuguese: the paid card's price, hours and zone, and the fine, as Brazil writes them (${sheets.paid.card})`);
     else if (sheets.paid) check(/^(De )?\d+,\d{2}( a \d+,\d{2})?\s€\/hora|bilhete diário/.test(sheets.paid.card) && /Estacionamento pago|Gratuito até/i.test(sheets.paid.verdict) && /Tarifa (verde|amarela|vermelha|castanha)/.test(sheets.paid.card),
