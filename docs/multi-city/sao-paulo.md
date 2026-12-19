@@ -625,7 +625,7 @@ a picture alone, Brazil and Argentina from the equator to Mar del Plata; the map
 north-america.json, whose window already reaches São Paulo) with São Paulo's pin and its card under Brazil; a first visit in São
 Paulo opening it (first-visit.test.mjs, check-first-visit.mjs); Request a city knowing it with or without its accents, as Sampa, by
 Brazil or its state (api/_live-cities.js); app events from Brazil (api/client-error.js); Celsius in Brazil (launch.test.mjs); the
-README's and /about's 71 cities, Brazil among the countries. Two words fixed in its build: the share card's line ("…com o horário e o
+README's and /about's 73 cities (71 when the launch was prepared; Vienna and Prague launched first), Brazil among the countries. Two words fixed in its build: the share card's line ("…com o horário e o
 preço.", no lone word) and the tagline ("the Zona Azul's paid curbs on every street").
 
 ## Build
