@@ -152,8 +152,8 @@ export const PUBLIC = [
   // sections and tariffs from Golemio; Prague's open data catalogue: no copyrighted work, not a protected database) on OpenStreetMap
   // streets (ODbL, segments.json marked); its page, readable pages and alerts in Czech
   'prague',
-  // owner's standing rule, data + licence + gates + Street View = publish (the date and the Street View result are the owner's to
-  // fill when he launches): São Paulo, CURB's first city in South America and Brazil's first, in Brazil's Portuguese (page, readable
+  // 2026-12-19, the owner's standing rule, data + licence + gates + Street View = publish (three Street View rechecks; the third: hours
+  // and sides agree on all 8 sides read, short stretches no layer places listed in docs/multi-city/sao-paulo.md): São Paulo, CURB's first city in South America and Brazil's first, in Brazil's Portuguese (page, readable
   // pages and alerts; English a tap away) with the shared paid card; the City's Zona Azul layer on GeoSampa (CC BY-SA 4.0, credited
   // "GeoSampa / Prefeitura de São Paulo", source CET) on OpenStreetMap streets (ODbL, segments.json marked for both), each side by
   // its parity; holidays stop the Zona Azul but where its signs give holiday hours, as the City's notices list them

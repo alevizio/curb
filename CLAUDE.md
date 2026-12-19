@@ -746,7 +746,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   sinal → a placa, a app → o app). Pushes from COPY_PT['pt-BR'] (and BAN_COPY_PT_BR, Brazil's timer and "I moved my car" words:
   "⏱ Seu tempo está acabando", "Vaga liberada"), "Já tirei o carro" on the web button. Portugal's words never change: none of it runs on a
   'pt-PT' page or watch. sweep-window-words.test.mjs fails a Brazilian page on Portugal's words too. São Paulo (built 2026-12-18,
-  public from its launch commit, the owner's call; /cities draws it on a South America picture of its own, hub-map.mjs PICTURES, while
+  public since 2026-12-19 after three Street View rechecks; /cities draws it on a South America picture of its own, hub-map.mjs PICTURES, while
   the maps zoomed out keep the Americas' outlines): the City's Zona Azul layer on GeoSampa (CC BY-SA
   4.0, source CET, credited "GeoSampa / Prefeitura de São Paulo") on OpenStreetMap streets (ODbL, segments.json marked for both), each
   line on the street its own name gives (scripts/cities/sao-paulo.mjs lineStreet: the cadastre's spellings, "IV" and "Quarto" as 4, a
