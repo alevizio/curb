@@ -750,14 +750,20 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   the maps zoomed out keep the Americas' outlines): the City's Zona Azul layer on GeoSampa (CC BY-SA
   4.0, source CET, credited "GeoSampa / Prefeitura de São Paulo") on OpenStreetMap streets (ODbL, segments.json marked for both), each
   line on the street its own name gives (scripts/cities/sao-paulo.mjs lineStreet: the cadastre's spellings, "IV" and "Quarto" as 4, a
-  letter apart; never another street, so a square's lines along the streets around it are left out), each side placed by its parity: a
-  block's odd side from GeoSampa's lots and their door numbers (lote_cidadao: lotSide), else its odd and even lines' offsets (oddSide),
-  its street's next blocks (streetSide), its pieces off the line; a line the City's parity contradicts goes on the curb it lies on, 4 m
-  or more from the street's middle (trustLines: Rua Silva Bueno's east curb), nearer it is left out, and a median's line says its side
-  only 2 m off the line. A side is drawn along its lines (zaSpans), less the mid-block crosswalks and taxi ranks on its curb
-  (OpenStreetMap) and GeoSampa's loading and charter bus bays (vaga_especial), a line's end run less than 30 m past a crosswalk or a
-  taxi rank ending there. The CAD at R$ 6,95 an hour, 2 hours at most (4 by the Ibirapuera and Aclimação parks, 6 at Praça Charles
-  Miller: the paid card's `parque` and `pacaembu`), holidays stopping every window but the lines' own holiday hours (rules on the list
+  letter apart; never another street, but a square's lines, named for a square or park of GeoSampa's registers, go on the named street
+  that fronts the square, on the square's side only: squareOf, squareSide), each side placed by its parity: a block's odd side from
+  GeoSampa's lots and their door numbers (lote_cidadao: lotSide), else its odd and even lines' offsets (oddSide), its street's next
+  blocks (streetSide), its pieces off the line; a line the City's parity contradicts goes on the curb it lies on, 4 m or more from the
+  street's middle (trustLines: Rua Silva Bueno's east curb), nearer it is left out, and a median's line says its side only 2 m off the
+  line. A side is drawn along its lines (zaSpans), less the mid-block crosswalks, taxi ranks and bike share stations on its curb
+  (OpenStreetMap) and GeoSampa's loading, charter bus and motorcycle bays (vaga_especial), each bay where its address puts it, not its
+  point (about 20 m off): its door's lot's front (lotFront), else where its number falls between its street's lots of its parity
+  (doorT, São Paulo's metric numbering), else its point within 10 m of that lot, else left out; a line's end run less than 30 m past a
+  crosswalk, a taxi rank or a bike station ending there, and a line whose own place ends its stretch at a door ("DO N 592 ATE R
+  JACQUES FELIX": stretchEnds) ending at that door's lot when it runs 5 to 20 m, and less than half its length, past it. GeoSampa's
+  bike bays (BK) are left out (their addresses misplace them) and it has no taxi layer. The CAD at R$ 6,95 an hour, 2 hours at most (4
+  by the Ibirapuera and Aclimação parks, 6 at Praça Charles Miller: the paid card's `parque` and `pacaembu`), holidays stopping every
+  window but the lines' own holiday hours (rules on the list
   `hol`, flag 128 | 1: the City's holiday notices list exactly those places), the fine R$ 195,23 (CTB art. 181, XVII). The Theatro
   Municipal's night Zona Azul (18 to 2, no parking at every other hour) and a right-hand bus lane's hours along a side (GeoSampa's
   faixa_onibus, no parking on the curb right of its traffic, flag 32, a holiday stopping them; never a window meeting the side's paid

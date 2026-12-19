@@ -12,8 +12,9 @@
 //      both, offered under the ODbL and, for the City's content, CC BY-SA 4.0 (its _meta says so).
 //   3. GeoSampa's districts (geoportal:distrito_municipal, CC BY-SA 4.0): each block's neighborhood, the district it lies in.
 //   4. GeoSampa's lots (geoportal:lote_cidadao, CC BY-SA 4.0), those within 40 m of a line: each lot's street and door number say
-//      which side of a block is odd, and a line the lots put on the other parity's curb is left out (read only for that, never
-//      published). A street's lines can lie 5 m off their curb, so a block's lots settle its odd side before its lines do.
+//      which side of a block is odd, and a line the lots put on the other parity's curb is left out (read only for that, and to put a
+//      reserved space or a stretch's end where its door is, never published). A street's lines can lie 5 m off their curb, so a
+//      block's lots settle its odd side before its lines do.
 //   5. Brazil's national holidays, São Paulo State's (9 July) and the City's (25 January, Good Friday, Corpus Christi): the City's
 //      2026 calendar (Decreto 64.862/2025), and the same laws for 2027.
 //
@@ -48,10 +49,17 @@ export const SOURCES = {
   // corridors (geoportal:corredor_onibus, SPTrans) aren't read: « Situam-se à esquerda da pista », along the median, with no hours
   busLanes: { url: WFS + 'geoportal:faixa_onibus', file: 'faixa-onibus.json', page: 'https://geosampa.prefeitura.sp.gov.br/' },
   vagas: { url: WFS + 'geoportal:vaga_especial', file: 'vagas-especiais.json', page: 'https://geosampa.prefeitura.sp.gov.br/' },
+  // the City's registers of squares and largos (Cadastro de Praças e Largos) and of parks (Praça Buenos Aires is its Parque Buenos
+  // Aires), CC BY-SA 4.0: which side of a street a square's lines are on. GeoSampa has no layer of taxi ranks (its 491 WFS layers read
+  // on 19 December 2026; its WMS is off)
+  squares: { url: WFS + 'geoportal:GEOSAMPA_v_praca_largo', file: 'pracas.json', page: 'https://geosampa.prefeitura.sp.gov.br/' },
+  cityParks: { url: WFS + 'geoportal:GEOSAMPA_cadparcs_parque_unidade_conservacao', file: 'parques.json', page: 'https://geosampa.prefeitura.sp.gov.br/' },
   osm: { file: 'osm-ways.json', page: 'https://www.openstreetmap.org/copyright' },
   parks: { file: 'osm-parks.json', page: 'https://www.openstreetmap.org/copyright' },
   // OpenStreetMap's crosswalks (highway=crossing) and taxi ranks (amenity=taxi) around the lines
   curb: { file: 'osm-curb.json', page: 'https://www.openstreetmap.org/copyright' },
+  // and its bike share stations (amenity=bicycle_rental)
+  bikes: { file: 'osm-bikes.json', page: 'https://www.openstreetmap.org/copyright' },
 };
 // CET's and the City's pages behind the rules (read 18 December 2026)
 export const PAGES = {
@@ -211,7 +219,7 @@ export function nightBan(hours) {
 
 const plain = (s) => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[’'´`.]/g, ' ').replace(/[^A-Z0-9]+/g, ' ').trim();
 // street words (the layer's abbreviations and OSM's words) and the articles a name leaves out
-const TYPES = new Set(['R', 'RUA', 'AV', 'AVENIDA', 'AL', 'ALAMEDA', 'PC', 'PCA', 'PRACA', 'LRG', 'LGO', 'LARGO', 'VD', 'VIADUTO', 'TV', 'TRAVESSA', 'LD', 'LADEIRA',
+const TYPES = new Set(['R', 'RUA', 'AV', 'AVENIDA', 'AL', 'ALAMEDA', 'PC', 'PCA', 'PRACA', 'LRG', 'LGO', 'LG', 'LARGO', 'VD', 'VIADUTO', 'TV', 'TRAVESSA', 'LD', 'LADEIRA',
   'PRQ', 'PQ', 'PARQUE', 'VLA', 'VL', 'VILA', 'EST', 'ESTRADA', 'BOLSAO', 'ESTACAO', 'PASSAGEM', 'ROTATORIA', 'RODOVIA', 'PONTE', 'COMPLEXO', 'ACESSO']);
 const ARTICLES = new Set(['DE', 'DA', 'DO', 'DAS', 'DOS', 'E']);
 /** A name's words that tell it apart: "R DR EDUARDO DE S ARANHA" → ["DR", "EDUARDO", "S", "ARANHA"], "Rua Doutor Eduardo de Souza
@@ -358,6 +366,14 @@ export function lineStreet(za, osm) {
   const a = placeWords(za), b = placeWords(osm), same = (x, y) => sameStreet(x, y, nearWord) || sameStreet(y, x, nearWord);
   return same(a, b) || (a.length >= 3 && a.some((_, i) => same(a.filter((__, k) => k !== i), b)));
 }
+const eitherWay = (a, b) => abbrev(a, b) || abbrev(b, a) || oneOff(a, b);
+/** Whether a lot's street (the cadastre's) is the one a door is on, as a reserved space's address or a line's place spells it, where
+ *  the door number already says much: each word an abbreviation of the other's, either way, or a letter apart ("R CONEGO EUG LEITE"
+ *  and the cadastre's "R CON EUGENIO LEITE", "R BENJAMIN EGAS" and "R BENJAMIM EGAS", "LGO MESTRE DE AVIZ" and "LG MEST DE AVIZ"). */
+export function doorStreet(lot, street) {
+  const a = placeWords(lot), b = placeWords(street);
+  return sameStreet(a, b, eitherWay) || sameStreet(b, a, eitherWay);
+}
 /** A lot's door number, the first of "79 89"; null for none ("S/N"). */
 export const doorOf = (s) => { const m = /^\s*(\d+)/.exec(ws(s)); return m ? +m[1] : null; };
 // a point against a block's line (metres): how far along it (t) and off it (+ left, - right looking along it)
@@ -373,10 +389,15 @@ function along(p, m) {
   return { ...best, len: run };
 }
 export const LOT = { min: 3, agree: 0.8, near: 60, front: 25 };
+/** A lot's door numbers: "79 89" → [79, 89]; [] for none ("S/N"). */
+export const doorsOf = (s) => (ws(s).match(/\d+/g) || []).map(Number);
+export const DOOR_AT = 150;   // a door's lot is looked for this near (m) the point or line that names it: a street's name is many streets'
 /**
  * GeoSampa's lots (the cache's lotes.json: each lot's street, door number and outline) on a 100 m grid. `of(b)`: the lots of block b's
  * own street along it, each { k: its door number, off: its middle's offset (m, + left of the line), front: its nearest corner's }, the
- * middle 3 to 60 m off the line and 3 m or more inside the block's ends.
+ * middle 3 to 60 m off the line and 3 m or more inside the block's ends. `streetLots(street, m)`: the lots of a street (as an address
+ * spells it: doorStreet) whose middle lies within DOOR_AT m of the point m, each { s, k, nums, c, ring }; `at(street, n, m)`: those with
+ * door number n.
  */
 export function lotIndex(xy, lots) {
   const CELL = 100, cell = (v) => Math.floor(v / CELL), grid = new Map(), same = new Map();
@@ -386,9 +407,18 @@ export function lotIndex(xy, lots) {
     const ring = l.g.map(([E, N]) => xy(utmToLonLat(E, N))), c = ring.reduce((m, q) => [m[0] + q[0] / ring.length, m[1] + q[1] / ring.length], [0, 0]);
     const key = cell(c[0]) + ',' + cell(c[1]);
     if (!grid.has(key)) grid.set(key, []);
-    grid.get(key).push({ s: l.s, k, c, ring });
+    grid.get(key).push({ s: l.s, k, nums: doorsOf(l.n), c, ring });
   }
   const named = (s, name) => { const k = s + '|' + name; if (!same.has(k)) same.set(k, lotStreet(s, name)); return same.get(k); };
+  const doorNamed = (s, name) => { const k = s + '||' + name; if (!same.has(k)) same.set(k, doorStreet(s, name)); return same.get(k); };
+  function streetLots(street, m, r = DOOR_AT) {
+    const out = [];
+    for (let cx = cell(m[0] - r); cx <= cell(m[0] + r); cx++)
+      for (let cy = cell(m[1] - r); cy <= cell(m[1] + r); cy++)
+        for (const l of grid.get(cx + ',' + cy) || []) if (Math.hypot(l.c[0] - m[0], l.c[1] - m[1]) <= r && doorNamed(l.s, street)) out.push(l);
+    return out;
+  }
+  const at = (street, n, m, r) => streetLots(street, m, r).filter((l) => l.nums.includes(n));
   function of(b) {
     const out = [];
     if (!b.name) return out;
@@ -404,7 +434,47 @@ export function lotIndex(xy, lots) {
         }
     return out;
   }
-  return { of };
+  return { of, at, streetLots };
+}
+export const FRONT_M = 3;   // a lot's front: the part of its outline this close (m) to the street as its nearest point
+/** Where a lot fronts a block (`ring`, its outline, and `p`, the block's line, both in metres): the stretch along the block [t0, t1] its
+ *  front faces, and its side ('L' left looking along the block, 'R'); `near`, how far its front lies off the line. */
+export function lotFront(ring, p) {
+  const pts = [];
+  for (let i = 1; i < ring.length; i++) {
+    const [x1, y1] = ring[i - 1], [x2, y2] = ring[i], n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1)));
+    for (let k = 0; k < n; k++) pts.push(along(p, [x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n]));
+  }
+  const near = Math.min(...pts.map((f) => Math.abs(f.off))), front = pts.filter((f) => Math.abs(f.off) <= near + FRONT_M);
+  return { t0: Math.min(...front.map((f) => f.t)), t1: Math.max(...front.map((f) => f.t)), side: front.reduce((s, f) => s + f.off, 0) > 0 ? 'L' : 'R', near };
+}
+/** How far (m) a point lies from a ring's outline (both in metres). */
+export const ringGap = (m, r) => Math.min(...r.slice(1).map((q, i) => along([r[i], q], m).d ?? Infinity));
+
+// ---------- a stretch's ends at doors, a square's lines ----------------------------------------------------------------------------
+
+/** A line's stretch as its place names its two ends, each a door ({ n }) or a street ({ street }): "R BALTAZAR DA VEIGA (DO N 592 ATE R
+ *  JACQUES FELIX)" → [{ n: 592 }, { street: 'R JACQUES FELIX' }], "(N 2152 ATE N 2226 FR PC DR S VIDAL)" → two doors, "(R AFONSO BRAZ
+ *  ATE OPOSTO N 785)" → a street, then a door; [] for a place that isn't "<end> ATE <end>" ("(FRENTE N 36)", "(R B PAULISTA A AV PRES J
+ *  KUBITSCHEK)"). */
+export function stretchEnds(nm) {
+  const m = /\(([^()]*)\)\s*$/.exec(ws(nm)), ends = m ? m[1].split(/\s+ATE\s+/) : [];
+  if (ends.length !== 2) return [];
+  return ends.map((e) => { const x = /^(?:(?:DO|DE|DEFR|DEFRONTE|OPOSTO|OP|FRENTE|FR)\s+(?:AO\s+)?)?N[º°]?\.?\s*(\d+)\b/.exec(ws(e)); return x ? { n: +x[1] } : { street: ws(e) }; });
+}
+export const DOOR_PAST = 5;   // a line running a space (m) or more past the door that ends its stretch ends there,
+export const DOOR_MAX = 20;   // when less than this (m) and half the line: a few spaces past it (R1, 18 m); else they disagree on more, as drawn
+export const SQUARE_NEAR = 40, SQUARE_M = 10, SQUARE_FAR = 60;
+/** Which side of a block a square lies on (`rings`, its outline, and `p`, the block's line, in metres): its outline's points along the
+ *  block (not past its ends) within SQUARE_FAR m of it, 80% on one side; null for a square on both sides of the street, or neither. */
+export function squareSide(rings, p) {
+  const v = { L: 0, R: 0 };
+  for (const r of rings) for (let i = 1; i < r.length; i++) {
+    const [x1, y1] = r[i - 1], [x2, y2] = r[i], n = Math.max(1, Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 2));
+    for (let k = 0; k < n; k++) { const f = along(p, [x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n]); if (f.t > 1 && f.t < f.len - 1 && Math.abs(f.off) <= SQUARE_FAR) v[f.off > 0 ? 'L' : 'R']++; }
+  }
+  const t = v.L + v.R;
+  return !t ? null : v.L >= 0.8 * t ? 'L' : v.R >= 0.8 * t ? 'R' : null;
 }
 /**
  * A block's odd side from its lots (lotIndex): an odd door left of the line, or an even one right of it, says odd is left; 'L' or 'R'
@@ -554,26 +624,82 @@ export const rankCut = (t0, t1, capacity) => {
   const half = t1 > t0 ? 0 : (Math.max(1, +capacity || 2) * RANK_M) / 2;
   return { a: t0 - half, b: t1 + half, trim: true, why: 'taxi rank' };
 };
+export const BIKE_M = 1;   // a bike share station's dock (m) along the curb: OpenStreetMap's capacity of them, else BIKE_DOCKS
+export const BIKE_DOCKS = 15;
+/** A bike share station on one curb (OpenStreetMap's amenity=bicycle_rental): a way's own stretch along the block, or a node's docks
+ *  about it (Bike Itaú's on Rua Joaquim Floriano, N2, about 22 m of the parking lane). */
+export const bikeCut = (t0, t1, capacity) => {
+  const half = t1 > t0 ? 0 : (Math.max(1, +capacity || BIKE_DOCKS) * BIKE_M) / 2;
+  return { a: t0 - half, b: t1 + half, trim: true, why: 'bike station' };
+};
 // GeoSampa's reserved spaces (geoportal:vaga_especial: an address, a type, the spaces signed, inside the Zona Azul or not). Its types
 // are spaces for the disabled (DF), the elderly (ID), trucks (CA), charter buses (FR), motorcycles (MO), couriers (MF) and bicycles
 // (BK), and PK, which its page doesn't name; none is a boarding and drop-off space (embarque e desembarque, Rua Tavares Bastos by the
-// Hospital São Camilo: R8), which no layer of GeoSampa's carries. The two of them a car may only stop in, to load or to board, are cut
-// out of a Zona Azul side: the trucks' loading bays (CET's « carga e descarga ») and the charter buses' (their passengers' boarding),
-// a space's metres by type, about its point. The others are parking spaces for someone (a motorcycle bay beside the Zona Azul's, a
-// disabled bay among them, as Street View found them), left as the Zona Azul's lines draw them.
-export const VAGA_M = { CA: 10, FR: 12 };
-/** A boarding or loading space's cut, `t` along its block: its spaces' length about it; null for any other reserved space. */
+// Hospital São Camilo: R8), which no layer of GeoSampa's carries. Those a car may not park in are cut out of a Zona Azul side: the
+// trucks' loading bays (CET's « carga e descarga »), the charter buses' (their passengers' boarding) and the motorcycles' (Street View,
+// 19 December 2026: a bay painted "MOTO" inside Rua Baltazar da Veiga's odd stretch by No. 589, R1), a space's metres by type, at
+// least CET's shortest motorcycle bay (MSU vol. 5, 5.4.8: 3,15 m; 5 m recommended in the Zona Azul). The bicycles' (BK) are bike share
+// stations in the parking lane, but their addresses place them a median 13 m from OpenStreetMap's station on the same curb (N2's "R
+// JOAQUIM FLORIANO 951" 32 m): OpenStreetMap's stations are cut instead. The others are parking spaces for someone (a disabled bay
+// among the Zona Azul's, as Street View found them), left as the Zona Azul's lines draw them.
+export const VAGA_M = { CA: 10, FR: 12, MO: 1 };
+export const MOTO_MIN = 3.15;
+const VAGA_WHY = { CA: 'loading bay', FR: 'charter bus bay', MO: 'motorcycle bay' };
+/** A bay's cut, `t` along its block: its spaces' length about it; null for a reserved space a car may park in (or one without spaces). */
 export function vagaCut(p, t) {
-  const k = ws(p.cd_tipo_area), m = (VAGA_M[k] || 0) * (+p.qt_numero_vaga_sinalizada || 0);
-  return m ? { a: t - m / 2, b: t + m / 2, trim: false, why: k === 'CA' ? 'loading bay' : 'charter bus bay' } : null;
+  const k = ws(p.cd_tipo_area), n = +p.qt_numero_vaga_sinalizada || 0, m = n ? Math.max((VAGA_M[k] || 0) * n, k === 'MO' ? MOTO_MIN : 0) : 0;
+  return m ? { a: t - m / 2, b: t + m / 2, trim: false, why: VAGA_WHY[k] } : null;
 }
-/** A reserved space's address ("R TAVARES BASTOS 612 OP", "RUA BENTO FREITAS OP 336", "R LAERTE ASSUNCAO, 367") → its street, door
- *  number and whether it is opposite that door (OP, OPOSTO, the complement's "OPOSTO"); null without a number. */
+export const POINT_M = 10;   // a bay's point, where its address can't place it, counts within this (m) of its number's lot on its block
+export const NUMBER_GAP = 10;   // a door number no lot carries: this many numbers (metres, in São Paulo's numbering) at most past the nearest
+/** Where a door number no lot carries falls along a block (São Paulo numbers its doors by metres along a street, the numeração
+ *  métrica): `ls`, the lots of its street on one side of the block, each { n: a door number, t: the middle of its front }; between the
+ *  two of its parity nearest either side of it, else NUMBER_GAP numbers or fewer past the nearest, the way its side's numbers run (its
+ *  own front when they say none); null where they don't place it. */
+export function doorT(ls, n) {
+  const s = ls.filter((l) => l.n % 2 === n % 2).sort((a, b) => a.n - b.n || a.t - b.t);
+  const lo = s.filter((l) => l.n < n).pop(), hi = s.find((l) => l.n > n);
+  if (lo && hi) return lo.t + ((n - lo.n) / (hi.n - lo.n)) * (hi.t - lo.t);
+  const near = lo || hi;
+  if (!near || Math.abs(n - near.n) > NUMBER_GAP) return null;
+  const a = s[0], z = s[s.length - 1], way = z.n > a.n ? Math.sign(z.t - a.t) : 0;
+  return near.t + way * (n - near.n);
+}
+/** How far the bays' doors move them from their points, by kind: on the same block, the metres along it (median, quarters, 90th
+ *  percentile, 10 m or more, 20 m or more) and the curb changed; else another block. */
+export function vagaMovedOf(byKind) {
+  const q = (s, f) => (s.length ? Math.round(s[Math.floor(f * (s.length - 1))] * 10) / 10 : null);
+  return Object.fromEntries(Object.entries(byKind).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => {
+    const s = v.d.slice().sort((x, y) => x - y);
+    return [k, { compared: v.compared, sameBlock: s.length, otherBlock: v.otherBlock, otherSide: v.otherSide, median: q(s, 0.5), p25: q(s, 0.25), p75: q(s, 0.75), p90: q(s, 0.9),
+      over10: s.filter((d) => d >= 10).length, over20: s.filter((d) => d >= 20).length }];
+  }));
+}
+// the words that lead or follow a door number in an address ("OPOSTO AO 190", "PROX 577", "FR. Nº 75", "1515 PROX"); OP and OPOSTO
+// put the space across the street from the door
+const DOOR_WORDS = /^(OPOSTO|OP|PROXIMO|PROX|PX|FRENTE|FR|DEFRONTE|DEFR|AO|A|NO|N|Nº|N°)$/, OPP_WORDS = /^(OPOSTO|OP)$/;
+const doorText = (s) => ws(s).toUpperCase().replace(/(\d)\.(\d{3})(?!\d)/g, '$1$2').replace(/N[º°]\.?\s*(?=\d)/g, 'Nº ').replace(/\bN\.\s*(?=\d)/g, 'Nº ')
+  .replace(/[(),.]/g, ' ').split(' ').filter(Boolean);
+const doorNum = (w) => { const m = /^(\d+)[A-Z]?(?:\/\d+[A-Z]?)?$/.exec(w); return m ? +m[1] : null; };   // "574A", "1044/1038": the first
+const hasName = (words) => words.some((w) => /[A-Z]{2,}/.test(w) && !TYPES.has(w));
+/** A reserved space's address → its street, door number and whether it is opposite that door; null without a number. The number is
+ *  the address's last one with a street before it ("R TAVARES BASTOS 612 OP", "RUA BENTO FREITAS OP 336", "R LAERTE ASSUNCAO, 367",
+ *  "R LOEFGREEN, 2.524", "R 24 DE MAIO (FRENTE N. 32)"), else the complement's alone ("1008", "Nº 650", "OPOSTO AO 190", "OPOSTO 834 -
+ *  PROX R JOSE MARIA LISBOA"; never "Setor 4 - Entre R Joaquim Floriano e R Tabapuã"). */
 export function vagaAddress(addr, complement = '') {
-  const m = /^(.*?)[\s,]+(?:(OP|OPOSTO|PX|PROX|N[º°]?)\s+)?(\d+)\b\s*(.*)$/i.exec(ws(addr));
-  if (!m) return null;
-  const opp = /^(OP|OPOSTO)$/i.test(m[2] || '') || /^(OP|OPOSTO)\b/i.test(m[4]) || /^OPOSTO\b/i.test(ws(complement));
-  return { street: ws(m[1]), n: +m[3], opp };
+  const a = doorText(addr), c = doorText(complement);
+  for (let i = a.length - 1; i > 0; i--) {
+    const n = doorNum(a[i]);
+    if (n == null) continue;
+    let j = i;
+    while (j > 0 && DOOR_WORDS.test(a[j - 1])) j--;
+    if (!hasName(a.slice(0, j))) continue;
+    const opp = a.slice(j, i).some((w) => OPP_WORDS.test(w)) || OPP_WORDS.test(a[i + 1] || '') || OPP_WORDS.test(c[0] || '');
+    return { street: a.slice(0, j).join(' '), n, opp };
+  }
+  const k = c.findIndex((w) => w === '-' || w === 'X'), head = k < 0 ? c : c.slice(0, k), n = doorNum(head[head.length - 1] || '');
+  if (n == null || !head.slice(0, -1).every((w) => DOOR_WORDS.test(w)) || !hasName(a)) return null;
+  return { street: a.join(' '), n, opp: head.some((w) => OPP_WORDS.test(w)) };
 }
 
 // ---------- the bus lanes (GeoSampa's faixa_onibus, source CET) -----------------------------------------------------------------
@@ -682,6 +808,10 @@ export function roadsQuery(cells) {
 export function curbQuery(cells) {
   return `[out:json][timeout:300];(${boxesOf(cells).map((b) => `node["highway"="crossing"](${b});node["amenity"="taxi"](${b});way["amenity"="taxi"](${b});`).join('')});out body geom;`;
 }
+/** The bike share stations (nodes or ways) in the same boxes. */
+export function bikeQuery(cells) {
+  return `[out:json][timeout:300];(${boxesOf(cells).map((b) => `node["amenity"="bicycle_rental"](${b});way["amenity"="bicycle_rental"](${b});`).join('')});out body geom;`;
+}
 const PARKS_QUERY = '[out:json][timeout:120];(way["leisure"="park"]["name"~"Ibirapuera|Aclimação|Bicicletas|Água Branca|Piqueri|Independência"](-23.66,-46.75,-23.48,-46.50);relation["leisure"="park"]["name"~"Ibirapuera|Aclimação|Bicicletas|Água Branca|Piqueri|Independência"](-23.66,-46.75,-23.48,-46.50););out geom;';
 async function overpassQuery(q) {
   for (const url of OVERPASS) {
@@ -765,7 +895,10 @@ async function main() {
   };
   const busRows = await wfs(SOURCES.busLanes, ['nm_logradouro_faixa_corredor', 'tx_horario_funcionamento', 'nm_tipo_faixa_corredor', 'tx_localizacao', 'tx_sentido_faixa_corredor', 'tx_sentido_via_cet'], 5000, 'LineString');
   const vagaRows = await wfs(SOURCES.vagas, ['nm_endereco_vaga_especial', 'tx_complemento_endereco', 'qt_numero_vaga_sinalizada', 'cd_tipo_area', 'in_rotativo'], 4000, 'Point');
-  log(`${rows.length} Zona Azul lines, ${osm.elements.length} OSM ways in ${cells.size} cells, ${parks.length} parks, ${lots.length} lots, ${busRows.length} bus lanes, ${vagaRows.length} reserved spaces, ${curbOsm.elements.length} crosswalks and taxi ranks`);
+  const squareRows = await wfs(SOURCES.squares, ['categoria', 'titulo', 'preposicao', 'nome'], 3000, 'MultiPolygon');
+  const parkRows = await wfs(SOURCES.cityParks, ['nm_area'], 300, 'MultiPolygon');
+  const bikeOsm = JSON.parse(await cached(SOURCES.bikes.file, () => overpassQuery(bikeQuery(cells)), refresh));
+  log(`${rows.length} Zona Azul lines, ${osm.elements.length} OSM ways in ${cells.size} cells, ${parks.length} parks, ${lots.length} lots, ${busRows.length} bus lanes, ${vagaRows.length} reserved spaces, ${squareRows.length} squares and ${parkRows.length} parks, ${curbOsm.elements.length} crosswalks and taxi ranks, ${bikeOsm.elements.length} bike share stations`);
 
   // the named parks: a line's nearest within 600 m
   const parkOf = Object.fromEntries(Object.keys(PARKS).map((k) => [k, parks.filter((p) => PARKS[k].test(p.name || ''))]));
@@ -784,17 +917,52 @@ async function main() {
   };
 
   const blocks = blocksOf(osm.elements), index = blockIndex(xy, blocks), blockById = new Map(blocks.map((b) => [b.id, b]));
+  const lotIdx = lotIndex(xy, lots);
+  // the block of `street` a lot fronts (an outline's corner within LOT.front m of its line) and where: lotFront's stretch and side
+  const frontOn = (l, street) => {
+    let best = null;
+    for (const q of l.ring) { const h = index.near(q, null, street, { maxD: LOT.front, maxOther: -1, cosMin: 0 }); if (h && (!best || h.d < best.d)) best = h; }
+    return best && { b: best.b, ...lotFront(l.ring, best.b.coords.map(xy)) };
+  };
+  // (the fronts of a street's lots with one door number, by block and side: a building's lots, or a lot with two doors, are one)
+  const frontsOf = (ls, street) => {
+    const g = new Map();
+    for (const x of ls.map((l) => frontOn(l, street)).filter(Boolean)) {
+      const k = x.b.id + '|' + x.side;
+      if (!g.has(k)) g.set(k, { b: x.b, side: x.side, t0: x.t0, t1: x.t1 }); else { const y = g.get(k); y.t0 = Math.min(y.t0, x.t0); y.t1 = Math.max(y.t1, x.t1); }
+    }
+    return [...g.values()];
+  };
+  // the City's squares and parks, named as a square's lines name them ("PC PROF ROSSINI T DE LIMA" is the register's "PC PROF ROSSINI
+  // TAVARES DE LIMA"; "PC BUENOS AIRES" its Parque Buenos Aires), their outlines in metres
+  const squares = [...squareRows.map((f) => ({ name: [ws(f.properties.categoria) === 'LG' ? 'LARGO' : 'PRACA', f.properties.titulo, f.properties.preposicao, f.properties.nome].map(ws).filter(Boolean).join(' '), g: f.geometry })),
+    ...parkRows.map((f) => ({ name: 'PARQUE ' + ws(f.properties.nm_area), g: f.geometry }))].map((s) => {
+    const rings = s.g.coordinates.flat().map((r) => r.map(([E, N]) => xy(utmToLonLat(E, N)))), pts = rings.flat();
+    return { name: s.name, rings, box: [Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1])), Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))] };
+  });
+  // (a square of the line's name within SQUARE_NEAR m of its middle)
+  const squareOf = (street, m) => squares.find((s) => m[0] >= s.box[0] - SQUARE_NEAR && m[0] <= s.box[2] + SQUARE_NEAR && m[1] >= s.box[1] - SQUARE_NEAR && m[1] <= s.box[3] + SQUARE_NEAR
+    && lineStreet(street, s.name) && s.rings.some((r) => inPolys(m, [[r]]) || ringGap(m, r) <= SQUARE_NEAR));
 
   // 1. each line's pieces (5 m) on the nearest block of the street its own name gives (nm_local's, lineStreet: never another street,
   // which put a square's lines on the streets around it and Praça José Molina's on a tunnel); before 19 December 2026 a piece with no
-  // block of its street within 30 m took any street within 10 m (oldIndex, read only to count the lines that changed street)
-  const oldIndex = blockIndex(xy, blocks, 50, sameStreet);
+  // block of its street within 30 m took any street within 10 m (oldIndex, read only to count the lines that changed street). A
+  // square's line (its street a square or a park of the City's registers) goes on the street that fronts the square, the square's side
+  // only (Street View, 19 December 2026: Praça Buenos Aires's Zona Azul plate on its own curb of Rua Alagoas, N5). A line whose stretch
+  // ends at a door ("DO N 592 ATE R JACQUES FELIX") ends at that door's lot, its far edge (R1: the plate "Proibido estacionar ... Início"
+  // there)
+  const oldIndex = blockIndex(xy, blocks, 50, sameStreet), cross = crossNames(blocks), wayTags = new Map(osm.elements.filter((e) => e.type === 'way').map((e) => [e.id, e.tags || {}]));
   const placed = [], lineUse = [], unplaced = [], moved = { lines: 0, metres: 0, ownNow: 0, outNow: 0, examples: [] };
+  const sqStats = { lines: 0, placed: 0, metres: 0, noSquare: 0, noStreet: 0, mixedSide: 0, otherCurb: 0, examples: [], leftOut: [] };
+  // (how far each line runs past its door's lot, by its far edge: less than -20, -10, -5, 0, 5, 10, 20, 40 m, more)
+  const PAST_BINS = [-20, -10, -5, 0, 5, 10, 20, 40, Infinity];
+  const doorStats = { lines: 0, ended: 0, metres: 0, noLot: 0, severalBlocks: 0, noDirection: 0, offTheLine: 0, short: 0, farPast: 0, past: PAST_BINS.map(() => 0), examples: [], farPastExamples: [] };
   let pieces = 0;
   for (const f of rows) {
-    const p = f.properties, u = useOf(p, parkNear), street = streetOf(p.nm_local);
+    const p = f.properties, u = useOf(p, parkNear), street = streetOf(p.nm_local), first = placed.length;
     lineUse.push(u);
     let got = 0, changed = 0, other = 0;
+    const own = (q) => ({ f, u, len: q.len, odd: ws(p.tx_lado) === 'IMPAR', median: MEDIAN.test(ws(p.nm_local)) });
     for (const q of piecesOf(xy, f.ll, 5)) {
       pieces++;
       const a = xy(q.from), z = xy(q.to), m = [(a[0] + z[0]) / 2, (a[1] + z[1]) / 2], l = Math.hypot(z[0] - a[0], z[1] - a[1]);
@@ -803,15 +971,74 @@ async function main() {
       if (was && (!hit || hit.b.name !== was.b.name)) { changed++; moved.metres += q.len; }
       if (!hit) continue;
       got++;
-      placed.push({ f, u, b: hit.b, t: hit.t, off: hit.off, len: q.len, odd: ws(p.tx_lado) === 'IMPAR', median: MEDIAN.test(ws(p.nm_local)) });
+      placed.push({ ...own(q), b: hit.b, t: hit.t, off: hit.off });
     }
     if (changed) {
       moved.lines++; if (got) moved.ownNow++; else moved.outNow++;
       if (moved.examples.length < 30) moved.examples.push(`${ws(p.nm_local)} (${ws(p.tx_lado)}): ${changed} of ${other || changed} pieces ${got ? 'now on its own street' : 'left out: no block of its street near it'}`);
     }
-    if (!got) unplaced.push(`${ws(p.nm_local)} (${ws(p.tx_lado)}, ${u.use})`);
+    // its stretch's ends at doors: the pieces past the door's lot, its far edge from the stretch's other end, out, the one across it cut
+    // there; the door's end of the line is the one away from the other end: a street at one of its block's ends, or the other door's lot
+    const ends = got ? stretchEnds(p.nm_local) : [], mine = placed.slice(first), mid = xy(f.ll[Math.floor(f.ll.length / 2)]);
+    if (ends.some((e) => e.n != null)) doorStats.lines++;
+    const doorLot = (n) => {
+      const fr = frontsOf(lotIdx.at(street, n, mid), street).filter((x) => mine.some((q) => q.b === x.b));
+      if (!fr.length) return 'noLot';
+      if (new Set(fr.map((x) => x.b)).size > 1) return 'severalBlocks';
+      return { b: fr[0].b, t0: Math.min(...fr.map((x) => x.t0)), t1: Math.max(...fr.map((x) => x.t1)) };
+    };
+    ends.forEach((e, i) => {
+      if (e.n == null) return;
+      const at = doorLot(e.n);
+      if (typeof at === 'string') { doorStats[at]++; return; }
+      const { b, t0, t1 } = at, o = ends[1 - i], on = mine.filter((q) => q.b === b);
+      const lo = Math.min(...on.map((q) => q.t - q.len / 2)), hi = Math.max(...on.map((q) => q.t + q.len / 2));
+      let atHi = null, reaches = false;
+      if (o.street) {
+        const [c0, c1] = cross.get(b), s0 = !!c0 && lineStreet(o.street, c0), s1 = !!c1 && lineStreet(o.street, c1);
+        if (s0 !== s1) { atHi = s0; reaches = s0 ? lo <= CORNER : hi >= b.len - CORNER; }
+      } else {
+        const oa = doorLot(o.n);
+        if (typeof oa !== 'string' && oa.b === b) { atHi = t0 + t1 > oa.t0 + oa.t1; reaches = oa.t0 >= lo - SNAP && oa.t1 <= hi + SNAP; }
+      }
+      if (atHi == null) { doorStats.noDirection++; return; }
+      // (the door's lot along the line, and the line from the stretch's other end, its street's corner or the other door: else the two
+      // disagree on more than where it ends, as drawn)
+      if (t0 < lo - SNAP || t1 > hi + SNAP || !reaches) { doorStats.offTheLine++; return; }
+      const past = atHi ? hi - t1 : t0 - lo, ex = `${ws(p.nm_local)} (${ws(p.tx_lado)}, ${b.name}, ${cross.get(b).join(' - ')}): No. ${e.n}'s lot ${Math.round(t0)}-${Math.round(t1)} m, the line ${Math.round(lo)}-${Math.round(hi)} m, ${Math.round(past)} m past it`;
+      doorStats.past[PAST_BINS.findIndex((x) => past < x)]++;
+      if (past < DOOR_PAST) { doorStats.short++; return; }
+      // (a line running DOOR_MAX m or more past its door, or half its length: the two disagree by more than a few spaces, left as drawn,
+      // for a look)
+      if (past >= DOOR_MAX || 2 * past >= hi - lo) { doorStats.farPast++; doorStats.farPastExamples.push(ex); return; }
+      doorStats.ended++; doorStats.metres += past;
+      for (const q of on) if (atHi) q.hi = Math.min(q.hi ?? Infinity, t1); else q.lo = Math.max(q.lo ?? -Infinity, t0);
+      doorStats.examples.push(ex);
+    });
+    if (!got) {
+      // a square's line: on the street that fronts the square (the nearest within SQUARE_M m), on the square's side of it only
+      // (never a median's line, "CANTEIRO CENTRAL": it lies along the square's median, not its curb; nor a street without a name or in a
+      // tunnel, Praça José Molina's)
+      const sq = !MEDIAN.test(ws(p.nm_local)) && squareOf(street, xy(f.ll[Math.floor(f.ll.length / 2)])), sideOf_ = new Map();
+      let gotSq = 0, why = sq ? '' : 'no square of its name';
+      if (!sq) sqStats.noSquare++;
+      for (const q of sq ? piecesOf(xy, f.ll, 5) : []) {
+        const a = xy(q.from), z = xy(q.to), m = [(a[0] + z[0]) / 2, (a[1] + z[1]) / 2], l = Math.hypot(z[0] - a[0], z[1] - a[1]);
+        const hit = index.near(m, l ? [(z[0] - a[0]) / l, (z[1] - a[1]) / l] : null, '', { maxOther: SQUARE_M }), tg = hit && (wayTags.get(hit.b.way) || {});
+        if (!hit || !hit.b.name || /^Túnel\b/i.test(hit.b.name) || /^(yes|building_passage)$/.test(tg.tunnel || '') || tg.covered === 'yes') { sqStats.noStreet += q.len; why ||= 'no named street, out of a tunnel, within 10 m'; continue; }
+        if (!sideOf_.has(hit.b)) sideOf_.set(hit.b, squareSide(sq.rings, hit.b.coords.map(xy)));
+        const side = sideOf_.get(hit.b);
+        if (!side) { sqStats.mixedSide += q.len; why ||= 'the square on both sides of the street, or neither'; continue; }
+        if (Math.abs(hit.off) >= SURE && (hit.off > 0 ? 'L' : 'R') !== side) { sqStats.otherCurb += q.len; why ||= 'the line on the other curb'; continue; }
+        gotSq++; sqStats.metres += q.len;
+        placed.push({ ...own(q), b: hit.b, t: hit.t, off: hit.off, median: false, square: side });
+      }
+      if (gotSq) { sqStats.placed++; if (sqStats.examples.length < 30) sqStats.examples.push(`${ws(p.nm_local)} (${ws(p.tx_lado)}): ${gotSq} pieces on ${[...new Set(placed.slice(first).map((q) => q.b.name))].join(', ')}, the side of ${sq.name}`); }
+      else { unplaced.push(`${ws(p.nm_local)} (${ws(p.tx_lado)}, ${u.use})`); sqStats.leftOut.push(`${ws(p.nm_local)} (${ws(p.tx_lado)}): ${why}`); }
+    }
   }
-  log(`${placed.length} of ${pieces} pieces placed, all on their own street; ${unplaced.length} lines not placed; ${moved.lines} lines changed street (${moved.ownNow} now on their own, ${moved.outNow} left out)`);
+  sqStats.lines = sqStats.placed + sqStats.leftOut.length;
+  log(`${placed.length} of ${pieces} pieces placed, all on their own street or a square's; ${unplaced.length} lines not placed; ${moved.lines} lines changed street (${moved.ownNow} now on their own, ${moved.outNow} left out); ${sqStats.placed} square lines on the streets that front them; ${doorStats.ended} lines ended at their door`);
 
   // 2. each block's odd side: its lots' door numbers where they settle it, else its pieces off the line; each piece on its parity's
   // side, but the lines the lots contradict (misplaced) on the curb they clearly lie on (trustLines), else left out, as are those on a
@@ -819,9 +1046,10 @@ async function main() {
   const byBlock = new Map();
   for (const q of placed) { if (!byBlock.has(q.b.id)) byBlock.set(q.b.id, []); byBlock.get(q.b.id).push(q); }
   // (a block's lots, else its odd and even lines, else the next blocks of its street, else its pieces clearly off the line)
-  const lotIdx = lotIndex(xy, lots), bySide = new Map(), oddOf = new Map(), lotOf = new Map(), strong = new Map(), endsOf = new Map();
-  // (a median's lines, MEDIAN, aren't read for the block's odd side: they lie along the median, on the side they lie)
-  const curbOf = (list) => list.filter((q) => !q.median);
+  const bySide = new Map(), oddOf = new Map(), lotOf = new Map(), strong = new Map(), endsOf = new Map();
+  // (a median's lines, MEDIAN, aren't read for the block's odd side: they lie along the median, on the side they lie; nor a square's,
+  // on the square's side of the street that fronts it)
+  const curbOf = (list) => list.filter((q) => !q.median && !q.square);
   for (const [id, list] of byBlock) { const ls = lotSide(lotIdx.of(blockById.get(id))); lotOf.set(id, ls); strong.set(id, ls.odd || pairSide(curbOf(list))); }
   for (const b of blocks) for (const n of b.ends) { if (!endsOf.has(n)) endsOf.set(n, []); endsOf.get(n).push(b); }
   const settled = { lots: 0, pair: 0, street: 0, vote: 0, neither: 0, linesAgainstLots: 0 }, outLines = new Map(), outM = {}, outEx = [];
@@ -838,9 +1066,13 @@ async function main() {
     // (of those, the ones lying clearly on a curb go on it: trustLines)
     const trust = trustLines(curb, bad, ls.odd ? ls.mid : 0);
     for (const q of list) {
+      // (a piece past the door that ends its line's stretch is out; the one across it cut there)
+      const from = Math.max(q.t - q.len / 2, q.lo ?? -Infinity), to = Math.min(q.t + q.len / 2, q.hi ?? Infinity);
+      if (to - from < 0.5) continue;
       // (a median's line says its side only SURE m off the line, as a piece's vote does: Praça Ramos de Azevedo's "canteiro central
-      // frente ao teatro", 1.5 m off the theatre's lane, drew its curb, which Street View found signed "Proibido estacionar")
-      const lone = q.median || !odd, kept = !lone && trust.get(q.f), why = lone ? Math.abs(q.off) < (q.median ? SURE : LIES_M) && 'side unknown' : !kept && bad.get(q.f);
+      // frente ao teatro", 1.5 m off the theatre's lane, drew its curb, which Street View found signed "Proibido estacionar"; a square's
+      // goes on the square's side)
+      const sq = q.square, lone = !sq && (q.median || !odd), kept = !sq && !lone && trust.get(q.f), why = sq ? '' : lone ? Math.abs(q.off) < (q.median ? SURE : LIES_M) && 'side unknown' : !kept && bad.get(q.f);
       if (kept) {
         trustM[bad.get(q.f)] = (trustM[bad.get(q.f)] || 0) + q.len;
         if (!trusted.has(q.f)) { trusted.set(q.f, bad.get(q.f)); if (trustEx.length < 40) trustEx.push(`${ws(q.f.properties.nm_local)} (${ws(q.f.properties.tx_lado)}, ${b.name || id}): ${bad.get(q.f)}, on the ${kept === odd ? 'odd' : 'even'} curb`); }
@@ -850,27 +1082,30 @@ async function main() {
         if (!outLines.has(q.f)) { outLines.set(q.f, why); if (outEx.length < 40) outEx.push(`${ws(q.f.properties.nm_local)} (${ws(q.f.properties.tx_lado)}, ${b.name || id}): ${why}`); }
         continue;
       }
-      const lies = q.off > 0 ? 'L' : 'R', side = kept || (lone ? lies : pieceSide(q, odd));
-      // (a piece placed where it lies, a median's or one on a block nothing settles, or one of a line placed by its place, says nothing of
-      // its parity)
-      if (!lone && !kept && side !== lies) byParity++;
-      if (!lone && !kept && Math.abs(q.off) >= SURE) { parityChecked += q.len; if (side !== lies) parityAgainst += q.len; }
+      const lies = q.off > 0 ? 'L' : 'R', side = sq || kept || (lone ? lies : pieceSide(q, odd)), byLine = sq || kept;
+      // (a piece placed where it lies, a median's or one on a block nothing settles, or one of a line placed by its place or its square,
+      // says nothing of its parity)
+      if (!lone && !byLine && side !== lies) byParity++;
+      if (!lone && !byLine && Math.abs(q.off) >= SURE) { parityChecked += q.len; if (side !== lies) parityAgainst += q.len; }
       const k = id + '|' + side;
-      if (!bySide.has(k)) bySide.set(k, { use: {}, hours: {}, area: {}, parity: {}, street: {}, at: {}, pieces: [] });
-      const s = bySide.get(k), add = (o, x, n = q.len) => { o[x] = (o[x] || 0) + n; };
-      add(s.use, q.u.use); add(s.street, streetOf(q.f.properties.nm_local)); add(s.parity, (kept ? side === odd : q.odd) ? 'odd' : 'even');
+      if (!bySide.has(k)) bySide.set(k, { use: {}, hours: {}, area: {}, parity: {}, street: {}, at: {}, pieces: [], stops: new Set() });
+      const s = bySide.get(k), n_ = to - from, add = (o, x, n = n_) => { o[x] = (o[x] || 0) + n; };
+      add(s.use, q.u.use); add(s.street, sq ? '' : streetOf(q.f.properties.nm_local)); add(s.parity, (byLine && odd ? side === odd : q.odd) ? 'odd' : 'even');
       if (q.u.use === 'paid') { add(s.hours, q.u.hours); add(s.area, q.u.area); }
-      (s.at[q.u.use] ||= []).push([q.t - q.len / 2, q.t + q.len / 2]);
+      (s.at[q.u.use] ||= []).push([from, to]);
+      if (q.hi != null) s.stops.add(q.hi); if (q.lo != null) s.stops.add(q.lo);
       s.pieces.push(q);
     }
   }
 
-  // 3. what cuts a side's stretches: OpenStreetMap's crosswalks mid-block (both curbs) and taxi ranks (their curb), GeoSampa's
-  // loading and charter bus bays (their curb)
+  // 3. what cuts a side's stretches: OpenStreetMap's crosswalks mid-block (both curbs), taxi ranks and bike share stations (their
+  // curb), GeoSampa's loading, charter bus and motorcycle bays (their curb, where their door's lot fronts it)
   const cutsAt = new Map(), addCut = (k, c) => { if (!cutsAt.has(k)) cutsAt.set(k, []); cutsAt.get(k).push(c); };
   const blocksOfWay = new Map();
   for (const b of blocks) { if (!blocksOfWay.has(b.way)) blocksOfWay.set(b.way, []); blocksOfWay.get(b.way).push(b); }
-  const curbStats = { crosswalks: 0, crosswalksMidBlock: 0, ranks: 0, ranksPlaced: 0, ranksOnTheLine: 0, vagas: vagaRows.length, vagasCutting: 0, vagasPlaced: 0, vagasByPlace: 0, vagasByNumber: 0, vagasPlaceAgainstNumber: 0, vagasUnplaced: 0, vagasCuttingByKind: {} };
+  const curbStats = { crosswalks: 0, crosswalksMidBlock: 0, ranks: 0, ranksPlaced: 0, ranksOnTheLine: 0, bikes: 0, bikesDisused: 0, bikesPlaced: 0, bikesWithCityBay: 0, bikesOnTheLine: 0, bikesFar: 0,
+    vagas: vagaRows.length, vagasCut: 0, vagasPlaced: 0, vagasByAddress: 0, vagasByNumber: 0, vagasByPoint: 0, vagasUnplaced: {}, vagasUnplacedExamples: [], cutting: 0, cuttingByKind: {}, cuttingBikesWithCityBay: 0 };
+  const vagaMoved = {};   // by kind: where the address puts a bay against where its point did
   {
     const crossing = new Map(curbOsm.elements.filter((e) => e.type === 'node' && e.tags && e.tags.highway === 'crossing').map((e) => [e.id, [e.lon, e.lat]]));
     curbStats.crosswalks = crossing.size;
@@ -883,28 +1118,91 @@ async function main() {
         if (c) { curbStats.crosswalksMidBlock++; addCut(b.id + '|L', c); addCut(b.id + '|R', c); }
       }
     }
+    // (a taxi rank or a bike share station: on the nearest block within 20 m, the curb it lies on 2 m or more off the line)
+    const onCurb = (e) => {
+      const pts = e.type === 'node' ? [[e.lon, e.lat]] : (e.geometry || []).map((g) => [g.lon, g.lat]);
+      if (!pts.length) return null;
+      const mid = pts[Math.floor(pts.length / 2)], hit = index.near(xy(mid), null, '', { maxOther: 20, cosMin: 0 });
+      if (!hit) return null;
+      const fs_ = pts.map((q) => along(hit.b.coords.map(xy), xy(q))), off = fs_.reduce((t, f) => t + f.off, 0) / fs_.length;
+      return { b: hit.b, off, t0: Math.min(...fs_.map((f) => f.t)), t1: Math.max(...fs_.map((f) => f.t)) };
+    };
     for (const e of curbOsm.elements.filter((x) => x.tags && x.tags.amenity === 'taxi')) {
       curbStats.ranks++;
-      const pts = e.type === 'node' ? [[e.lon, e.lat]] : (e.geometry || []).map((g) => [g.lon, g.lat]);
-      if (!pts.length) continue;
-      const mid = pts[Math.floor(pts.length / 2)], hit = index.near(xy(mid), null, '', { maxOther: 20, cosMin: 0 });
-      if (!hit) continue;
-      const fs_ = pts.map((q) => along(hit.b.coords.map(xy), xy(q))), off = fs_.reduce((t, f) => t + f.off, 0) / fs_.length;
-      if (Math.abs(off) < SURE) { curbStats.ranksOnTheLine++; continue; }
+      const at = onCurb(e);
+      if (!at) continue;
+      if (Math.abs(at.off) < SURE) { curbStats.ranksOnTheLine++; continue; }
       curbStats.ranksPlaced++;
-      addCut(hit.b.id + '|' + (off > 0 ? 'L' : 'R'), rankCut(Math.min(...fs_.map((f) => f.t)), Math.max(...fs_.map((f) => f.t)), e.tags.capacity));
+      addCut(at.b.id + '|' + (at.off > 0 ? 'L' : 'R'), { ...rankCut(at.t0, at.t1, e.tags.capacity), id: 'osm' + e.id });
     }
+    // (the City's bike bays, BK: stations in the parking lane, to count the OpenStreetMap stations they confirm)
+    const bikeBays = vagaRows.filter((f) => ws(f.properties.cd_tipo_area) === 'BK').map((f) => xy(utmToLonLat(...f.geometry.coordinates)));
+    for (const e of bikeOsm.elements.filter((x) => x.tags && x.tags.amenity === 'bicycle_rental')) {
+      curbStats.bikes++;
+      // (one OpenStreetMap also marks disused, an old Bike Sampa station, is gone)
+      if (e.tags['disused:amenity']) { curbStats.bikesDisused++; continue; }
+      const at = onCurb(e);
+      if (!at) { curbStats.bikesFar++; continue; }
+      if (Math.abs(at.off) < SURE) { curbStats.bikesOnTheLine++; continue; }
+      curbStats.bikesPlaced++;
+      const m = xy(e.type === 'node' ? [e.lon, e.lat] : [e.geometry[0].lon, e.geometry[0].lat]);
+      const city = bikeBays.some((q) => Math.hypot(q[0] - m[0], q[1] - m[1]) <= 30);
+      if (city) curbStats.bikesWithCityBay++;
+      addCut(at.b.id + '|' + (at.off > 0 ? 'L' : 'R'), { ...bikeCut(at.t0, at.t1, e.tags.capacity), id: 'osm' + e.id, city });
+    }
+    // GeoSampa's bays (vaga_especial) a car may not park in, where their door's lot fronts the curb: the points lie about 20 m off
+    // (Street View, 19 December 2026: Rua Silva Bueno's "CAMINHÃO" bay at Nos. 1785-1791, its point's cut at 16 to 36 m of the block,
+    // R6; Rua Joaquim Floriano's, N2); a bay whose door no lot fronts, its point within POINT_M m of its number's lot on that block, else
+    // left out
+    const other_ = (s) => (s === 'L' ? 'R' : 'L');
     for (const f of vagaRows) {
-      const p = f.properties, adr = vagaAddress(p.nm_endereco_vaga_especial, p.tx_complemento_endereco) || { street: streetOf(ws(p.nm_endereco_vaga_especial).replace(/\s+\d.*$/, '')), n: null, opp: false };
-      const [E, N] = f.geometry.coordinates, hit = index.near(xy(utmToLonLat(E, N)), null, adr.street, { maxD: 30, maxOther: -1, cosMin: 0 });
-      if (!hit) { curbStats.vagasUnplaced++; continue; }
-      const odd = oddOf.get(hit.b.id), byNumber = odd && adr.n ? ((adr.n % 2 === 1) !== adr.opp ? odd : odd === 'L' ? 'R' : 'L') : null;
-      const byPlace = Math.abs(hit.off) >= SURE ? (hit.off > 0 ? 'L' : 'R') : null, side = byPlace || byNumber;
-      if (byPlace && byNumber && byPlace !== byNumber) curbStats.vagasPlaceAgainstNumber++;
-      if (!side) { curbStats.vagasUnplaced++; continue; }
-      curbStats.vagasPlaced++; curbStats[byPlace ? 'vagasByPlace' : 'vagasByNumber']++;
-      const c = vagaCut(p, hit.t);
-      if (c) addCut(hit.b.id + '|' + side, { ...c, id: f.id });
+      const p = f.properties, kind = ws(p.cd_tipo_area);
+      if (!VAGA_M[kind]) continue;
+      curbStats.vagasCut++;
+      const adr = vagaAddress(p.nm_endereco_vaga_especial, p.tx_complemento_endereco), [E, N] = f.geometry.coordinates, pt = xy(utmToLonLat(E, N));
+      const street = adr ? adr.street : streetOf(ws(p.nm_endereco_vaga_especial).replace(/\s+\d.*$/, ''));
+      // (where its point put it before 19 December 2026: the nearest block of its street within 30 m, the side it lies on 2 m off the line)
+      const was = index.near(pt, null, street, { maxD: 30, maxOther: -1, cosMin: 0 }), wasSide = was && Math.abs(was.off) >= SURE ? (was.off > 0 ? 'L' : 'R') : null;
+      let place = null, why = '';
+      // (its point, where its number's lots front more than one curb or block: on its block, within POINT_M m of one)
+      const byPoint = (fr) => { const g = fr.filter((x) => was && x.b === was.b && was.t >= x.t0 - POINT_M && was.t <= x.t1 + POINT_M); return g.length === 1 ? g[0] : null; };
+      if (!adr) why = 'no door number';
+      else {
+        const lots_ = lotIdx.at(adr.street, adr.n, pt), fr = frontsOf(lots_, adr.street);
+        if (lots_.length && !fr.length) why = 'its lot on no block of its street';
+        else if (fr.length === 1) place = { b: fr[0].b, t: (fr[0].t0 + fr[0].t1) / 2, side: fr[0].side, by: 'address' };
+        else if (fr.length) { const g = byPoint(fr); if (g) place = { b: g.b, t: was.t, side: g.side, by: 'point' }; else why = 'its number on several curbs, its point by none'; }
+        else {
+          // (no lot carries its number: where it falls among its street's lots of its parity, by block and side)
+          const g = new Map();
+          for (const l of lotIdx.streetLots(adr.street, pt)) {
+            const ns = l.nums.filter((x) => x % 2 === adr.n % 2), fo = ns.length && frontOn(l, adr.street);
+            if (!fo) continue;
+            const k = fo.b.id + '|' + fo.side;
+            if (!g.has(k)) g.set(k, { b: fo.b, side: fo.side, ls: [] });
+            for (const x of ns) g.get(k).ls.push({ n: x, t: (fo.t0 + fo.t1) / 2 });
+          }
+          const at = [...g.values()].map((x) => ({ ...x, t: doorT(x.ls, adr.n) })).filter((x) => x.t != null && x.t >= -SNAP && x.t <= x.b.len + SNAP);
+          const one = at.length === 1 ? at[0] : byPoint(at.map((x) => ({ ...x, t0: x.t, t1: x.t })));
+          if (one) place = { b: one.b, t: Math.max(0, Math.min(one.b.len, one.t)), side: one.side, by: 'number' };
+          else why = at.length ? 'its number between lots on several curbs, its point by none' : 'no lot with its number, nor its neighbours\' numbers';
+        }
+      }
+      if (place && adr.opp) place.side = other_(place.side);
+      if (!place) {
+        curbStats.vagasUnplaced[why] = (curbStats.vagasUnplaced[why] || 0) + 1;
+        if (curbStats.vagasUnplacedExamples.length < 20) curbStats.vagasUnplacedExamples.push(`${kind} ${ws(p.nm_endereco_vaga_especial)} | ${ws(p.tx_complemento_endereco)}: ${why}`);
+        continue;
+      }
+      curbStats.vagasPlaced++; curbStats[{ address: 'vagasByAddress', number: 'vagasByNumber', point: 'vagasByPoint' }[place.by]]++;
+      if (was && wasSide) {
+        const v = (vagaMoved[kind] ||= { compared: 0, otherBlock: 0, otherSide: 0, d: [] });
+        v.compared++;
+        if (was.b !== place.b) v.otherBlock++;
+        else { v.d.push(Math.abs(was.t - place.t)); if (wasSide !== place.side) v.otherSide++; }
+      }
+      const c = vagaCut(p, place.t);
+      if (c) addCut(place.b.id + '|' + place.side, { ...c, id: f.id });
     }
   }
 
@@ -914,7 +1212,8 @@ async function main() {
   for (const [k, s] of bySide) {
     const b = blockById.get(k.split('|')[0]), r = sideRule(s, b.len);
     if (r.skip) { skipped.push({ side: k, street: b.name, why: r.skip }); continue; }
-    const cuts = cutsAt.get(k) || [], spans = zaSpans(s.at.paid, b.len, cuts);
+    // (and where a line's stretch ends at a door: a stretch stops there, never run on to the corner)
+    const cuts = [...(cutsAt.get(k) || []), ...[...s.stops].map((e) => ({ a: e, b: e, trim: false, why: 'door' }))], spans = zaSpans(s.at.paid, b.len, cuts);
     if (cuts.length) {
       const before = zaSpans(s.at.paid, b.len), lost = spanLen(before) - spanLen(spans);
       if (lost > 0.5) {
@@ -925,16 +1224,15 @@ async function main() {
           if (own > 0.5) { cutStats.byWhy[why] = (cutStats.byWhy[why] || 0) + 1; cutStats.metresByWhy[why] = (cutStats.metresByWhy[why] || 0) + own; }
         }
         if (cutStats.examples.length < 25) cutStats.examples.push(`${b.name} (${k}): ${before.map((x) => x.map(Math.round).join('-')).join(', ')} → ${spans.map((x) => x.map(Math.round).join('-')).join(', ') || 'none'} of ${Math.round(b.len)} m (${[...new Set(cuts.map((c) => c.why))].join(', ')})`);
-        for (const c of cuts) if (c.id && spanLen(zaSpans(s.at.paid, b.len, [c])) < spanLen(before) - 0.5) { curbStats.vagasCutting++; curbStats.vagasCuttingByKind[c.why] = (curbStats.vagasCuttingByKind[c.why] || 0) + 1; }
+        for (const c of cuts) if (c.id && spanLen(zaSpans(s.at.paid, b.len, [c])) < spanLen(before) - 0.5) { curbStats.cutting++; curbStats.cuttingByKind[c.why] = (curbStats.cuttingByKind[c.why] || 0) + 1; if (c.city) curbStats.cuttingBikesWithCityBay++; }
       }
     }
-    if (!spans.length) { cutStats.sidesGone++; skipped.push({ side: k, street: b.name, why: 'cut away (crosswalks, taxi ranks, loading bays)' }); continue; }
+    if (!spans.length) { cutStats.sidesGone++; skipped.push({ side: k, street: b.name, why: 'cut away (crosswalks, taxi ranks, bike stations, loading and motorcycle bays)' }); continue; }
     sideOut.set(k, { ...r, s, spans });
   }
 
   // 5. the bus lanes along the Zona Azul's sides: a right-hand exclusive lane's hours no parking on its curb (flag 32, a holiday
   // stopping them), the side's "paid, then no parking" view; never where they meet its paid hours (the City's two layers disagree)
-  const wayTags = new Map(osm.elements.filter((e) => e.type === 'way').map((e) => [e.id, e.tags || {}]));
   const busStats = { lanes: busRows.length, rightExclusive: 0, unread: 0, allHours: 0, alongZonaAzul: 0, sides: 0, windows: 0, clashing: 0, noDirection: 0, partly: 0, examples: [], clashExamples: [] };
   const busOn = new Map();   // side key → its lanes' windows, by days and hours
   for (const f of busRows) {
@@ -996,7 +1294,6 @@ async function main() {
 
   // 6. blocks out: names, cross streets, the district; a block with a side drawn only along its lines cut where its sides begin
   // and end (Lisbon's way: each piece "<block>.1", ".2"... carries the sides drawn along it)
-  const cross = crossNames(blocks);
   const sidesOf = new Map();
   for (const [k, v] of sideOut) { const [id, lr] = k.split('|'); if (!sidesOf.has(id)) sidesOf.set(id, []); sidesOf.get(id).push([lr, v]); }
   const out = [], counts = Object.fromEntries(Object.keys(PAID).map((k) => [k, 0])), partial = { sides: 0, examples: [] }, labelMixed = [];
@@ -1067,7 +1364,7 @@ async function main() {
     b: out }));
   const city = cityJson({ bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map((v) => +v.toFixed(4))),
     neighborhoods, holidays, fetched: { za: fetched(SOURCES.zonaAzul.file), osm: fetched(SOURCES.osm.file), districts: fetched(SOURCES.districts.file), lots: fetched(SOURCES.lots.file),
-      bus: fetched(SOURCES.busLanes.file), vagas: fetched(SOURCES.vagas.file), curb: fetched(SOURCES.curb.file) } });
+      bus: fetched(SOURCES.busLanes.file), vagas: fetched(SOURCES.vagas.file), curb: fetched(SOURCES.curb.file), squares: fetched(SOURCES.squares.file), bikes: fetched(SOURCES.bikes.file) } });
   fs.writeFileSync(OUT + 'city.json', JSON.stringify(city, null, 1) + '\n');
   const why = tally(lineUse.filter((u) => u.why), (u) => u.why);
   const props = rows.map((f) => f.properties);
@@ -1090,7 +1387,7 @@ async function main() {
       leftOut: why,
     },
     placement: {
-      method: 'Each line cut into 5 m pieces; each piece on the nearest OSM block of its street (the layer\'s abbreviated name matched word by word) within 30 m running within 37° of it, else any street within 10 m; its side the one its parity (PAR / IMPAR) has on that block. A block\'s odd side: its own street\'s lots (GeoSampa\'s lote_cidadao, within 40 m of a line) by their door numbers, an odd door left of the line or an even one right of it saying odd is left, where 3 or more say it and 80% agree; else its lines, where a block has both (10 m of each) whose offsets differ by 3 m or more, the one further left the left curb; else the next blocks of its street settled so, all agreeing (a street\'s odd numbers run on along it; the street turning 45° or less where they meet); else its pieces 2 m or more off the line (80% agreeing). A block none of these settles keeps each piece on the side it lies, 1 m or more off the line (a median\'s line too); nearer it, left out. Left out, never guessed, on a block the lots or its street settle: a line 6 m or more from another of its parity toward the other parity\'s curb, the odd and even lines in the order the lots contradict, and on a block without both a line 5 m or more past the street\'s middle (between its lots\' fronts) toward the other parity\'s curb. A side takes the use with the most curb, kept with 5 m of it and a quarter of the block\'s curb (less 20 m of corners) or 30 m.',
+      method: 'Each line cut into 5 m pieces; each piece on the nearest OSM block of its street (the layer\'s abbreviated name matched word by word) within 30 m running within 37° of it, never another street but a square\'s line on the street that fronts the square, within 10 m, on the square\'s side; its side the one its parity (PAR / IMPAR) has on that block. A block\'s odd side: its own street\'s lots (GeoSampa\'s lote_cidadao, within 40 m of a line) by their door numbers, an odd door left of the line or an even one right of it saying odd is left, where 3 or more say it and 80% agree; else its lines, where a block has both (10 m of each) whose offsets differ by 3 m or more, the one further left the left curb; else the next blocks of its street settled so, all agreeing (a street\'s odd numbers run on along it; the street turning 45° or less where they meet); else its pieces 2 m or more off the line (80% agreeing). A block none of these settles keeps each piece on the side it lies, 1 m or more off the line (a median\'s line too); nearer it, left out. Left out, never guessed, on a block the lots or its street settle: a line 6 m or more from another of its parity toward the other parity\'s curb, the odd and even lines in the order the lots contradict, and on a block without both a line 5 m or more past the street\'s middle (between its lots\' fronts) toward the other parity\'s curb. A side takes the use with the most curb, kept with 5 m of it and a quarter of the block\'s curb (less 20 m of corners) or 30 m.',
       pieces, placed: placed.length, onOwnStreet: placed.length, movedByParity: byParity,
       oddSide: { blocks: byBlock.size, byLots: settled.lots, byOddAndEvenLines: settled.pair, byTheStreetsNextBlocks: settled.street, byLinesOffTheLine: settled.vote,
         neither: settled.neither, linesAgainstLots: settled.linesAgainstLots,
@@ -1103,8 +1400,12 @@ async function main() {
       parityCheck: { metresOffTheLine: Math.round(parityChecked), againstTheirBlock: Math.round(parityAgainst), share: +(parityAgainst / Math.max(1, parityChecked)).toFixed(3),
         note: 'pieces 2 m or more off the line on a block whose odd side is settled: the metres lying on the other side than their parity\'s (moved to it)' },
       linesNotPlaced: unplaced.length, notPlacedExamples: unplaced.slice(0, 25),
-      cuts: { rule: `a side is drawn along its lines less OpenStreetMap's crosswalks more than ${CORNER} m from a block's ends (${CROSS_M} m either side, both curbs), its taxi ranks (a way's stretch, or a node's capacity of ${RANK_M} m spaces, 2 without one, on the curb it lies), each also taking a line's end short of its block's (${CORNER} m or more from it) less than ${TRIM} m past it, where the rest is longer, and GeoSampa's reserved spaces a car may only stop in, the trucks' loading bays (CA, ${VAGA_M.CA} m a space) and the charter buses' (FR, ${VAGA_M.FR} m), on the curb they lie (${SURE} m off the line), else by their door number; its other types (the disabled's, the elderly's, motorcycles', couriers', bicycles', PK) are parking for someone, and none is a boarding and drop-off space`,
-        ...curbStats, sidesDrawnShorter: cutStats.sides, metres: Math.round(cutStats.metres), sidesGone: cutStats.sidesGone, sidesByCut: cutStats.byWhy,
+      squares: { rule: `a line whose own street isn't near it in OpenStreetMap and is a square's or a park's of the City's registers (Cadastro de Praças e Largos, parques), within ${SQUARE_NEAR} m of it, and not a median's ("CANTEIRO CENTRAL"): on the street that fronts it (the nearest within ${SQUARE_M} m, named, not in a tunnel), on the square's side of that street only (its outline 80% on that side); a piece lying ${SURE} m or more on the other curb, or by a square on both sides, left out`,
+        ...sqStats, metres: Math.round(sqStats.metres), noStreet: Math.round(sqStats.noStreet), mixedSide: Math.round(sqStats.mixedSide), otherCurb: Math.round(sqStats.otherCurb) },
+      doorEnds: { rule: `a line whose stretch ends at a door ("DO N 592 ATE R JACQUES FELIX") ends at that door's lot (its street's, within ${DOOR_AT} m), the lot's far edge from the stretch's other end (the street the stretch names at one of its block's ends, or the other door's lot), where the line runs ${DOOR_PAST} to ${DOOR_MAX} m past it and less than half its length, the lot along it and the line from the stretch's other end (within ${CORNER} m of its street's corner, or past the other door); a stretch stops there, never run on to the corner. A line running further past its door is left as drawn (farPast: the two disagree on more than a few spaces). past: how far the lines run past their door's lot, by its far edge, in bins up to -20, -10, -5, 0, 5, 10, 20, 40 m and over`,
+        ...doorStats, metres: Math.round(doorStats.metres) },
+      cuts: { rule: `a side is drawn along its lines less OpenStreetMap's crosswalks more than ${CORNER} m from a block's ends (${CROSS_M} m either side, both curbs), its taxi ranks (a way's stretch, or a node's capacity of ${RANK_M} m spaces, 2 without one) and its bike share stations (a way's stretch, or a node's capacity of ${BIKE_M} m docks, ${BIKE_DOCKS} without one) on the curb they lie, each also taking a line's end short of its block's (${CORNER} m or more from it) less than ${TRIM} m past it, where the rest is longer, and GeoSampa's reserved spaces a car may not park in, the trucks' loading bays (CA, ${VAGA_M.CA} m a space), the charter buses' (FR, ${VAGA_M.FR} m) and the motorcycles' (MO, ${VAGA_M.MO} m, ${MOTO_MIN} m at least), where their door's lot fronts the curb (across from it for "OP"), or where no lot carries their number, where it falls between their street's lots of its parity (São Paulo numbers doors by metres along a street; ${NUMBER_GAP} numbers at most past the nearest), else their point within ${POINT_M} m of that place on its block, else left out; its other types (the disabled's, the elderly's, couriers', PK) are parking for someone, the bicycles' (BK) bike stations their addresses misplace (OpenStreetMap's are cut; bikesWithCityBay: those with one of the City's within 30 m), and none is a boarding and drop-off space`,
+        ...curbStats, vagasMoved: vagaMovedOf(vagaMoved), sidesDrawnShorter: cutStats.sides, metres: Math.round(cutStats.metres), sidesGone: cutStats.sidesGone, sidesByCut: cutStats.byWhy,
         metresByCut: Object.fromEntries(Object.entries(cutStats.metresByWhy).map(([k, v]) => [k, Math.round(v)])), examples: cutStats.examples },
     },
     sides: { placed: bySide.size, kept: nSides, skipped: tally(skipped, (x) => x.why), skippedExamples: skipped.slice(0, 15).map((x) => `${x.street} (${x.side}): ${x.why}`),
@@ -1151,10 +1452,12 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
     sources: [
       { name: 'Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET)', url: SOURCES.zonaAzul.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET); data/sao-paulo/segments.json is offered under the ODbL and CC BY-SA 4.0', licenseUrl: PAGES.licence, derived: true, fetched: fetched.za },
       { name: 'Distritos (GeoSampa, Prefeitura de São Paulo): each block\'s neighborhood', url: SOURCES.districts.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo', licenseUrl: PAGES.licence, derived: true, fetched: fetched.districts },
-      { name: 'Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, by its lots\' door numbers', url: SOURCES.lots.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo', licenseUrl: PAGES.licence, derived: true, fetched: fetched.lots },
+      { name: 'Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, and where a door is, by its lots\' door numbers', url: SOURCES.lots.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo', licenseUrl: PAGES.licence, derived: true, fetched: fetched.lots },
       { name: 'Faixas exclusivas (GeoSampa, Prefeitura de São Paulo; source CET): the bus lanes\' hours, no parking on their curb', url: SOURCES.busLanes.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET)', licenseUrl: PAGES.licence, derived: true, fetched: fetched.bus },
-      { name: 'Vagas especiais (GeoSampa, Prefeitura de São Paulo): the loading bays cut out of the Zona Azul', url: SOURCES.vagas.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo', licenseUrl: PAGES.licence, derived: true, fetched: fetched.vagas },
+      { name: 'Vagas especiais (GeoSampa, Prefeitura de São Paulo): the loading, charter bus and motorcycle bays cut out of the Zona Azul, by their address', url: SOURCES.vagas.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo', licenseUrl: PAGES.licence, derived: true, fetched: fetched.vagas },
+      { name: 'Praças e largos, parques (GeoSampa, Prefeitura de São Paulo): the side of the street a square\'s Zona Azul is on', url: SOURCES.squares.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo', licenseUrl: PAGES.licence, derived: true, fetched: fetched.squares },
       { name: 'OpenStreetMap crosswalks and taxi ranks (cut out of the Zona Azul)', url: SOURCES.curb.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.curb },
+      { name: 'OpenStreetMap bike share stations (cut out of the Zona Azul)', url: SOURCES.bikes.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.bikes },
       { name: 'OpenStreetMap streets (the blocks the lines are placed on)', url: SOURCES.osm.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.osm },
       { name: 'Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET)', url: PAGES.rules, license: 'CET page', fetched: read },
       { name: 'Vagas especiais: the parks\' and Praça Charles Miller\'s CADs (CET)', url: PAGES.special, license: 'CET page', fetched: read },
@@ -1173,7 +1476,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       source: 'GeoSampa\'s open data',
       rule: 'São Paulo\'s Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Along a bus lane, parking is forbidden in the lane\'s hours. At any other hour, follow the posted sign: no CAD is needed, but the sign can forbid parking.',
       afterpass: 'Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.',
-      dataNotes: 'The curbs come from the City\'s Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on its own street in OpenStreetMap, on the side its house numbers are on, as the City\'s lots number them, or on the curb it clearly lies on, and is drawn where its line runs, less the crosswalks, taxi ranks and loading bays along it; a side shows the hours of most of its curb. A right-hand bus lane\'s hours (GeoSampa, source CET) are no parking on its curb. Lines near the street\'s middle that the City\'s data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. Outside a curb\'s hours the map says to follow the posted sign: it can forbid parking at hours the data doesn\'t carry. A street the map leaves blank is not in the data, not free.',
+      dataNotes: 'The curbs come from the City\'s Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on its own street in OpenStreetMap (a square\'s on the street that fronts it, on the square\'s side), on the side its house numbers are on, as the City\'s lots number them, or on the curb it clearly lies on, and is drawn where its line runs, less the crosswalks, taxi ranks, bike share stations and loading and motorcycle bays along it; a side shows the hours of most of its curb. A right-hand bus lane\'s hours (GeoSampa, source CET) are no parking on its curb. Lines near the street\'s middle that the City\'s data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. Outside a curb\'s hours the map says to follow the posted sign: it can forbid parking at hours the data doesn\'t carry. A street the map leaves blank is not in the data, not free.',
       alerts: 'Alerts and calendar reminders run on São Paulo time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out.',
       holidays: 'On holidays the Zona Azul runs only where its signs give holiday hours: around the Ibirapuera, Bicicletas, Água Branca, Aclimação and Piqueri parks, the Museu do Ipiranga, Praça Charles Miller and the Mercado da Cantareira; the bus lanes are released. Everywhere else no CAD is needed: follow the posted sign.',
     },
@@ -1182,7 +1485,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       // (in a driver's words and CET's: "1 CAD vale 2 horas", "o CAD vencido", "no entorno do Parque do Ibirapuera")
       rule: 'A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Junto ao Theatro Municipal, a Zona Azul é noturna, das 18h às 2h: um CAD vale duas horas, quatro no máximo, e é proibido estacionar nos demais horários. Ao longo de uma faixa exclusiva de ônibus, é proibido estacionar no horário da faixa. Nas outras horas, siga a placa: não é preciso CAD, mas a placa pode proibir estacionar.',
       afterpass: 'Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado.',
-      dataNotes: 'As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada na sua própria rua do OpenStreetMap, no lado que tem a sua numeração, como os lotes da Prefeitura a dão, ou na guia em que ela claramente está, e desenhada por onde ela passa, menos as faixas de pedestres, os pontos de táxi e as vagas de carga e descarga ao longo dela; cada lado mostra o horário da maior parte da sua guia. O horário de uma faixa exclusiva de ônibus à direita (GeoSampa, fonte: CET) é proibido estacionar na sua guia. Ficam de fora as linhas perto do meio da rua que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Fora do horário de uma guia, o mapa diz para seguir a placa: ela pode proibir estacionar em horas que os dados não têm. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.',
+      dataNotes: 'As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada na sua própria rua do OpenStreetMap (a de uma praça, na rua em frente, do lado da praça), no lado que tem a sua numeração, como os lotes da Prefeitura a dão, ou na guia em que ela claramente está, e desenhada por onde ela passa, menos as faixas de pedestres, os pontos de táxi, as estações de bicicletas e as vagas de carga e descarga e de motos ao longo dela; cada lado mostra o horário da maior parte da sua guia. O horário de uma faixa exclusiva de ônibus à direita (GeoSampa, fonte: CET) é proibido estacionar na sua guia. Ficam de fora as linhas perto do meio da rua que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Fora do horário de uma guia, o mapa diz para seguir a placa: ela pode proibir estacionar em horas que os dados não têm. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.',
       alerts: 'Os alertas e os lembretes do calendário seguem o horário de São Paulo. Uma vaga paga não tem alerta: ative o temporizador, e ele avisa você antes de o tempo acabar.',
       holidays: 'Nos feriados, a Zona Azul só funciona onde as placas indicam horário de feriado: no entorno dos parques do Ibirapuera, das Bicicletas, da Água Branca, da Aclimação e do Piqueri; no entorno do Museu do Ipiranga; na Praça Charles Miller; e na Rua da Cantareira, junto ao Mercado Municipal; as faixas exclusivas de ônibus ficam liberadas. No resto da cidade, não é preciso CAD: siga a placa.',
       source: 'os dados abertos do GeoSampa',
@@ -1199,7 +1502,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       pages: {
         'Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET)': 'Zona Azul (GeoSampa, Prefeitura de São Paulo; fonte: CET)',
         'Distritos (GeoSampa, Prefeitura de São Paulo): each block\'s neighborhood': 'Distritos (GeoSampa, Prefeitura de São Paulo): o bairro de cada quadra',
-        'Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, by its lots\' door numbers': 'Lotes (GeoSampa, Prefeitura de São Paulo): o lado ímpar de cada quadra, pela numeração dos lotes',
+        'Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, and where a door is, by its lots\' door numbers': 'Lotes (GeoSampa, Prefeitura de São Paulo): o lado ímpar de cada quadra, e onde fica cada número, pela numeração dos lotes',
         'The Theatro Municipal\'s night Zona Azul: 2 hours a CAD, 4 at most (CET, as Diário do Transporte reported it, 19 January 2023)': 'A Zona Azul noturna do Theatro Municipal: 1 CAD vale 2 horas, 4 no máximo (CET, segundo o Diário do Transporte, 19 de janeiro de 2023)',
         'News report': 'reportagem',
         'OpenStreetMap streets (the blocks the lines are placed on)': 'Ruas do OpenStreetMap (as quadras onde as linhas foram colocadas)',
@@ -1208,8 +1511,10 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
         'Nova Zona Azul SP: the price of a CAD (the concession CET links)': 'Nova Zona Azul SP: o preço do CAD (a concessionária indicada pela CET)',
         'The holiday notices of 12 October and 2 November 2026: where the Zona Azul runs on a holiday, and the bus lanes released (Prefeitura de São Paulo)': 'Os avisos dos feriados de 12 de outubro e 2 de novembro de 2026: onde a Zona Azul funciona no feriado, e as faixas de ônibus liberadas (Prefeitura de São Paulo)',
         'Faixas exclusivas (GeoSampa, Prefeitura de São Paulo; source CET): the bus lanes\' hours, no parking on their curb': 'Faixas exclusivas (GeoSampa, Prefeitura de São Paulo; fonte: CET): o horário das faixas de ônibus, proibido estacionar na sua guia',
-        'Vagas especiais (GeoSampa, Prefeitura de São Paulo): the loading bays cut out of the Zona Azul': 'Vagas especiais (GeoSampa, Prefeitura de São Paulo): as vagas de carga e descarga, fora da Zona Azul do mapa',
+        'Vagas especiais (GeoSampa, Prefeitura de São Paulo): the loading, charter bus and motorcycle bays cut out of the Zona Azul, by their address': 'Vagas especiais (GeoSampa, Prefeitura de São Paulo): as vagas de carga e descarga, de fretamento e de motos, fora da Zona Azul do mapa, pelo endereço',
+        'Praças e largos, parques (GeoSampa, Prefeitura de São Paulo): the side of the street a square\'s Zona Azul is on': 'Praças e largos, parques (GeoSampa, Prefeitura de São Paulo): o lado da rua em que fica a Zona Azul de uma praça',
         'OpenStreetMap crosswalks and taxi ranks (cut out of the Zona Azul)': 'Faixas de pedestres e pontos de táxi do OpenStreetMap (fora da Zona Azul do mapa)',
+        'OpenStreetMap bike share stations (cut out of the Zona Azul)': 'Estações de bicicletas compartilhadas do OpenStreetMap (fora da Zona Azul do mapa)',
         'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET)': 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (fonte: CET)',
         'Calendário de feriados 2026 (Decreto 64.862/2025, Prefeitura de São Paulo)': 'Calendário de feriados 2026 (Decreto 64.862/2025, Prefeitura de São Paulo)',
         'Código de Trânsito Brasileiro (Lei 9.503/1997), articles 181, 258 and 259: the fine, its points and the tow': 'Código de Trânsito Brasileiro (Lei 9.503/1997), artigos 181, 258 e 259: a multa, os pontos e o guincho',

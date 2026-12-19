@@ -6,8 +6,9 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import { utmToLonLat, hourOf, windowOf, hoursOf, hoursKey, keyHours, useOf, paidRules, nightBan, isNight, sameStreet, nameWords, streetOf, oddSide, pairSide,
-  voteSide, pieceSide, sideRule, zaSpans, lotStreet, lineStreet, doorOf, lotSide, misplaced, trustLines, streetSide, MEDIAN, holidaysOf, cityJson, PAID, CAD_PRICE,
-  PRICE_CHECKED, FLAG, DISTRICTS, crossCut, rankCut, vagaCut, vagaAddress, busWindows, onewayOf, laneWay, busRules, overlaps } from './sao-paulo.mjs';
+  voteSide, pieceSide, sideRule, zaSpans, lotStreet, lineStreet, doorOf, doorsOf, lotSide, lotFront, misplaced, trustLines, streetSide, MEDIAN, holidaysOf, cityJson,
+  PAID, CAD_PRICE, PRICE_CHECKED, FLAG, DISTRICTS, crossCut, rankCut, bikeCut, vagaCut, vagaAddress, vagaMovedOf, stretchEnds, doorT, doorStreet, squareSide, busWindows, onewayOf, laneWay,
+  busRules, overlaps } from './sao-paulo.mjs';
 
 const json = (p) => JSON.parse(fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
 const built = fs.existsSync(new URL('../../data/sao-paulo/segments.json', import.meta.url));
@@ -166,6 +167,8 @@ describe('street names and sides', () => {
     expect(doorOf('634')).toBe(634);
     expect(doorOf('79 89')).toBe(79);
     expect(doorOf('S/N')).toBeNull();
+    expect(doorsOf('79 89')).toEqual([79, 89]);
+    expect(doorsOf('S/N')).toEqual([]);
     // Rua Baltazar da Veiga from Rua Jacques Felix to Avenida Santo Amaro (the build's block, looking west): Nos. 589 and 609 left of the
     // line, 592 and 634 right, so the odd side is the left; the street's middle between their fronts
     const lots = [[589, 7, 7.1], [609, 7, 7.6], [592, -8, -8.5], [634, -8, -8.3]].map(([k, off, front]) => ({ k, off, front }));
@@ -173,6 +176,45 @@ describe('street names and sides', () => {
     expect(lotSide(lots).mid).toBeCloseTo(-0.35, 5);
     expect(lotSide(lots.slice(0, 2)).odd).toBeNull();   // two lots settle nothing
     expect(lotSide([...lots, { k: 611, off: -8, front: -8 }, { k: 600, off: 8, front: 8 }]).odd).toBeNull();   // 4 of 6 agree: not 80%
+  });
+  it('where a lot fronts its block: the stretch its front faces and its side, a corner lot to the block\'s end', () => {
+    const block = [[0, 0], [100, 0]], round = (f) => ({ ...f, t0: Math.round(f.t0), t1: Math.round(f.t1), near: Math.round(f.near) });   // running east: left is north
+    expect(round(lotFront([[40, 8], [52, 8], [52, 30], [40, 30], [40, 8]], block))).toEqual({ t0: 40, t1: 52, side: 'L', near: 8 });
+    expect(round(lotFront([[90, -8], [110, -8], [110, -30], [90, -30], [90, -8]], block))).toEqual({ t0: 90, t1: 100, side: 'R', near: 8 });
+  });
+  it('a line\'s stretch as its place names its ends, a door or a street (Rua Baltazar da Veiga\'s even line, "DO N 592", R1)', () => {
+    expect(stretchEnds('R BALTAZAR DA VEIGA (DO N 592 ATE R JACQUES FELIX)')).toEqual([{ n: 592 }, { street: 'R JACQUES FELIX' }]);
+    expect(stretchEnds('AV ANGELICA (DO N 2546 ATE N 2466)')).toEqual([{ n: 2546 }, { n: 2466 }]);
+    expect(stretchEnds('R CAIO PRADO (R AFONSO BRAZ ATE OPOSTO N 785)')).toEqual([{ street: 'R AFONSO BRAZ' }, { n: 785 }]);
+    expect(stretchEnds('AV MAL TITO (N 270 OP ATE AV MAL TITO)')[0]).toEqual({ n: 270 });
+    expect(stretchEnds('R DOS PATRIOTAS (R DOS PATRIOTAS ATE N 1335 FR R DA CONSTITUINTE)')[1]).toEqual({ n: 1335 });
+    // in front of one door, or "A" between two streets: no stretch of two ends
+    expect(stretchEnds('R CAMPEVAS (FRENTE N 36)')).toEqual([]);
+    expect(stretchEnds('R DR EDUARDO DE S ARANHA (R B PAULISTA A AV PRES J KUBITSCHEK)')).toEqual([]);
+    expect(stretchEnds('R AUGUSTA')).toEqual([]);
+  });
+  it('a door number no lot carries, between its neighbours\' lots on its side (São Paulo\'s metric numbering)', () => {
+    // Rua Silva Bueno's west lots, numbers growing along the block: No. 1791 between No. 1785 (at 50 m) and No. 1799 (at 62 m)
+    const west = [{ n: 1771, t: 30 }, { n: 1785, t: 50 }, { n: 1799, t: 62 }, { n: 1794, t: 60 }];
+    expect(doorT(west, 1791)).toBeCloseTo(50 + 6 * 12 / 14, 5);
+    expect(doorT(west, 1805)).toBe(68);   // past the last: 6 numbers on, the way they run
+    expect(doorT(west, 1831)).toBeNull();   // 32 past the last: too far
+    expect(doorT([{ n: 1785, t: 50 }], 1789)).toBe(50);   // one lot says no way: its own front
+    expect(doorT(west, 1790)).toBe(60);   // the even side's one lot, No. 1794: no way to run, its own front
+  });
+  it('a door\'s street as an address or a line spells it, against the cadastre\'s', () => {
+    expect(doorStreet('R CON EUGENIO LEITE', 'R CONEGO EUG LEITE')).toBe(true);
+    expect(doorStreet('R BENJAMIM EGAS', 'R BENJAMIN EGAS')).toBe(true);
+    expect(doorStreet('LG MEST DE AVIZ', 'LGO MESTRE DE AVIZ')).toBe(true);
+    expect(doorStreet('R BALTHAZAR DA VEIGA', 'R BALTAZAR DA VEIGA')).toBe(true);
+    expect(doorStreet('R JACQUES FELIX', 'R BALTAZAR DA VEIGA')).toBe(false);
+  });
+  it('a square\'s side of the street that fronts it (Praça Buenos Aires on Rua Alagoas, N5); none for a square on both sides', () => {
+    const block = [[0, 0], [100, 0]], box = (x0, y0, x1, y1) => [[[x0, y0], [x1, y0], [x1, y1], [x0, y1], [x0, y0]]];
+    expect(squareSide(box(10, 6, 90, 50), block)).toBe('L');
+    expect(squareSide(box(10, -60, 90, -7), block)).toBe('R');
+    expect(squareSide(box(10, -20, 90, 20), block)).toBeNull();   // the street through it
+    expect(squareSide(box(120, 6, 150, 50), block)).toBeNull();   // past the block's end
   });
   it('leaves out what the City\'s own data contradicts: a line on its parity\'s other curb, lines the wrong way round, one far past the middle', () => {
     const A = { id: 'a' }, B = { id: 'b' }, p = (f, odd, off, len = 20) => ({ f, odd, off, len });
@@ -239,15 +281,39 @@ describe('street names and sides', () => {
     // no cut, no change
     expect(zaSpans([[16, 84]], 122, [])).toEqual(zaSpans([[16, 84]], 122));
   });
-  it('the reserved spaces a car may only stop in: the trucks\' loading bays and the charter buses\', by their address\'s side', () => {
+  it('cuts a side at a bike share station: a way\'s stretch, or a node\'s docks about it (Bike Itaú on Rua Joaquim Floriano, N2)', () => {
+    expect(bikeCut(63, 85, '19')).toMatchObject({ a: 63, b: 85, trim: true, why: 'bike station' });
+    expect(bikeCut(70, 70, '20')).toMatchObject({ a: 60, b: 80 });
+    expect(bikeCut(70, 70)).toMatchObject({ a: 62.5, b: 77.5 });   // no capacity: 15 docks
+  });
+  it('the bays a car may not park in: trucks\' loading bays, charter buses\' and motorcycles\', where their door\'s lot fronts the curb', () => {
     expect(vagaCut({ cd_tipo_area: 'CA', qt_numero_vaga_sinalizada: 2, in_rotativo: 'S' }, 50)).toMatchObject({ a: 40, b: 60, why: 'loading bay' });
     expect(vagaCut({ cd_tipo_area: 'FR', qt_numero_vaga_sinalizada: 1, in_rotativo: 'S' }, 50)).toMatchObject({ a: 44, b: 56 });
-    // a motorcycle bay, a disabled bay: parking for someone, left as the Zona Azul's lines draw them
-    for (const k of ['MO', 'MF', 'DF', 'ID', 'BK', 'PK']) expect(vagaCut({ cd_tipo_area: k, qt_numero_vaga_sinalizada: 9, in_rotativo: 'N' }, 50), k).toBeNull();
+    // a motorcycle bay inside a Zona Azul stretch (Rua Baltazar da Veiga by No. 589, R1): a metre a motorcycle, CET's 3,15 m at least
+    expect(vagaCut({ cd_tipo_area: 'MO', qt_numero_vaga_sinalizada: 9, in_rotativo: 'N' }, 50)).toMatchObject({ a: 45.5, b: 54.5, why: 'motorcycle bay' });
+    expect(vagaCut({ cd_tipo_area: 'MO', qt_numero_vaga_sinalizada: 2, in_rotativo: 'N' }, 50).b - 50).toBeCloseTo(1.575, 5);
+    // a disabled bay, an elderly one: parking for someone, left as the Zona Azul's lines draw them; a bike bay (the City's addresses
+    // misplace its stations: OpenStreetMap's are cut)
+    for (const k of ['MF', 'DF', 'ID', 'PK', 'BK']) expect(vagaCut({ cd_tipo_area: k, qt_numero_vaga_sinalizada: 9, in_rotativo: 'N' }, 50), k).toBeNull();
+    expect(vagaCut({ cd_tipo_area: 'CA', qt_numero_vaga_sinalizada: 0, in_rotativo: 'S' }, 50)).toBeNull();
+    // the address: its street, its door number, across from it or not; the number in the complement where the address has none
     expect(vagaAddress('R TAVARES BASTOS 612 OP', 'OPOSTO')).toEqual({ street: 'R TAVARES BASTOS', n: 612, opp: true });
     expect(vagaAddress('RUA BENTO FREITAS OP 336', '')).toEqual({ street: 'RUA BENTO FREITAS', n: 336, opp: true });
     expect(vagaAddress('R LAERTE ASSUNCAO, 367', ' ')).toEqual({ street: 'R LAERTE ASSUNCAO', n: 367, opp: false });
-    expect(vagaAddress('R TAMANDARE', '1008')).toBeNull();
+    expect(vagaAddress('R TAMANDARE', '1008')).toEqual({ street: 'R TAMANDARE', n: 1008, opp: false });
+    expect(vagaAddress('R LOEFGREEN, 2.524', '')).toMatchObject({ n: 2524 });
+    expect(vagaAddress('R SAO CAETANO 1044/1038', '')).toMatchObject({ street: 'R SAO CAETANO', n: 1044 });
+    expect(vagaAddress('R 24 DE MAIO (FRENTE N. 32)', '')).toEqual({ street: 'R 24 DE MAIO', n: 32, opp: false });
+    expect(vagaAddress('R ITAPURA', 'OP. Nº 981')).toEqual({ street: 'R ITAPURA', n: 981, opp: true });
+    expect(vagaAddress('AL MIN ROCHA AZEVEDO', 'OPOSTO 834 - PROX R JOSE MARIA LISBOA')).toEqual({ street: 'AL MIN ROCHA AZEVEDO', n: 834, opp: true });
+    // no door: a cross street, a corner, a street's own number, a sector
+    expect(vagaAddress('R JAMAICA', 'PROX R ESTADOS UNIDOS')).toBeNull();
+    expect(vagaAddress('R 24 DE MAIO', '')).toBeNull();
+    expect(vagaAddress('R TUIUTI ESQUINA COM R PEIXOTO GOMIDE', '')).toBeNull();
+    expect(vagaAddress('R MANUEL GUEDES', 'Setor 4 - Entre R Joaquim Floriano e R Tabapuã')).toBeNull();
+    // how far the doors move the bays from their points
+    expect(vagaMovedOf({ CA: { compared: 4, otherBlock: 1, otherSide: 1, d: [25, 5, 15] } }).CA).toEqual({ compared: 4, sameBlock: 3, otherBlock: 1, otherSide: 1, median: 15,
+      p25: 5, p75: 15, p90: 15, over10: 2, over20: 1 });
   });
   it('a side takes the use with most curb, a quarter of the block or 30 m of it; its label by its parity', () => {
     const len = (use, m, parity = { odd: m }) => ({ use: { [use]: m }, hours: { '7-19|7-13||': m }, area: { za: m }, parity });
@@ -353,12 +419,24 @@ describe('the city\'s facts and the built data', () => {
     // the odd sides: most from the City's lots; the lines the data contradicts left out, never guessed
     expect(report.placement.oddSide.byLots).toBeGreaterThan(0.7 * report.placement.oddSide.blocks);
     expect(Object.keys(report.placement.leftOut.lines).sort()).toEqual(['other curb', 'side unknown', 'swapped']);   // ('far' lines lie 5 m off: all trusted)
-    // Rua Baltazar da Veiga (Street View, 18 December): the odd side's Zona Azul all along, the even side's only along its line, from
-    // Rua Jacques Felix to No. 592 (No. 634 on is "Proibido estacionar"); the odd side the south, as its lots number it
+    // Rua Baltazar da Veiga (Street View, 18 and 19 December): the even side's Zona Azul from Rua Jacques Felix to No. 592's west edge,
+    // 67 m, where "Proibido estacionar ... Início" stands (its line, "DO N 592 ATE R JACQUES FELIX", ran to 84 m); the odd side's all
+    // along but the "MOTO" bay by No. 589, about 35 to 41 m; the odd side the south, as its lots number it
+    const R = 6371000, metres = (g) => g.slice(1).reduce((t, [c, d], i) => { const [a, b] = g[i]; return t + R * Math.hypot((c - a) * Math.PI / 180 * Math.cos((b + d) / 360 * Math.PI), (d - b) * Math.PI / 180); }, 0);
     const balt = seg.b.filter((b) => b.c.startsWith('303987813-303987724'));
-    expect(balt.map((b) => b.c)).toEqual(['303987813-303987724.1', '303987813-303987724.2']);
     expect(balt.every((b) => b.o === 'L')).toBe(true);
-    expect(balt.map((b) => b.d.map((d) => d[1]))).toEqual([['Odd side', 'Even side'], ['Odd side']]);
+    expect(balt.map((b) => b.d.map((d) => d[1]))).toEqual([['Odd side', 'Even side'], ['Even side'], ['Odd side', 'Even side'], ['Odd side']]);
+    expect(balt.filter((b) => b.d.some((d) => d[1] === 'Even side')).reduce((t, b) => t + metres(b.g), 0)).toBeCloseTo(67, -1);
+    expect(metres(balt[0].g)).toBeCloseTo(35, -1);
+    // Rua Silva Bueno's east curb cut at its "CAMINHÃO" bay, No. 1791's lot, about 51 to 71 m (its point cut 16 to 36 m); Rua Joaquim
+    // Floriano's odd curb at its truck bay, No. 931 between Nos. 929 and 941, about 23 to 43 m (Street View: 20 to 40 m)
+    const silvaEast = seg.b.filter((b) => b.c.startsWith('409500879-409500906') && b.d.some((d) => d[1] === 'Odd side'));
+    expect(silvaEast.map((b) => Math.round(metres(b.g)))).toEqual([51, 48]);
+    const joaquim = seg.b.filter((b) => b.c.startsWith('3316840662-3316840661'));
+    expect(Math.round(metres(joaquim[0].g))).toBe(23);
+    // Praça Buenos Aires's lines on Rua Alagoas, the square's (even) curb only (Street View, N5)
+    const alagoas = seg.b.filter((b) => b.c.startsWith('4503512770-7288145231'));
+    expect(alagoas.flatMap((b) => b.d.map((d) => d[1]))).toEqual(['Even side']);
     // by Ibirapuera, the park's card, weekends and holidays; in the Jardins the general rule
     const quarto = sides.filter((s) => s.b.s === 'Avenida Quarto Centenário');
     expect(quarto.length).toBeGreaterThan(0);
