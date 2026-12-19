@@ -15,7 +15,7 @@
    14.2833
   ],
   [
-   50.146,
+   50.1463,
    14.6907
   ]
  ],
@@ -26,35 +26,35 @@
  "neighborhoods": [
   {
    "name": "Praha 1",
-   "bbox": "14.3912,50.0779,14.4364,50.0929"
+   "bbox": "14.3906,50.0777,14.4358,50.0929"
   },
   {
    "name": "Praha 2",
-   "bbox": "14.4152,50.0641,14.4461,50.0802"
+   "bbox": "14.4152,50.0640,14.4461,50.0803"
   },
   {
    "name": "Praha 3",
-   "bbox": "14.4418,50.0757,14.4962,50.0944"
+   "bbox": "14.4419,50.0758,14.4961,50.0944"
   },
   {
    "name": "Praha 4",
-   "bbox": "14.4117,50.0201,14.4892,50.0648"
+   "bbox": "14.4116,50.0198,14.4896,50.0642"
   },
   {
    "name": "Praha 5",
-   "bbox": "14.3466,50.0297,14.4093,50.0783"
+   "bbox": "14.3467,50.0292,14.4090,50.0783"
   },
   {
    "name": "Praha 6",
-   "bbox": "14.3055,50.0775,14.4079,50.1157"
+   "bbox": "14.3051,50.0775,14.4076,50.1156"
   },
   {
    "name": "Praha 7",
-   "bbox": "14.4173,50.0969,14.4558,50.1111"
+   "bbox": "14.4172,50.0969,14.4558,50.1112"
   },
   {
    "name": "Praha 8",
-   "bbox": "14.4068,50.0910,14.4829,50.1424"
+   "bbox": "14.4068,50.0910,14.4830,50.1424"
   },
   {
    "name": "Praha 9",
@@ -62,7 +62,7 @@
   },
   {
    "name": "Praha 10",
-   "bbox": "14.4482,50.0533,14.5147,50.0854"
+   "bbox": "14.4487,50.0536,14.5148,50.0855"
   },
   {
    "name": "Praha 11",
@@ -86,7 +86,7 @@
   },
   {
    "name": "Praha 16",
-   "bbox": "14.3538,49.9803,14.3675,49.9879"
+   "bbox": "14.3565,49.9832,14.3676,49.9880"
   },
   {
    "name": "Praha 17",
@@ -94,7 +94,7 @@
   },
   {
    "name": "Praha 18",
-   "bbox": "14.4968,50.1265,14.5198,50.1396"
+   "bbox": "14.4970,50.1268,14.5242,50.1439"
   },
   {
    "name": "Praha 21",
@@ -102,7 +102,7 @@
   },
   {
    "name": "Praha 22",
-   "bbox": "14.5983,50.0303,14.6003,50.0327"
+   "bbox": "14.5957,50.0308,14.5997,50.0317"
   },
   {
    "name": "Praha-Kunratice",
@@ -239,7 +239,7 @@
  "og": {
   "h1": "Víte, kde<br>smíte parkovat<br>v Praze",
   "h1Size": 62,
-  "sub": "Blokové čištění a zóny placeného stání v každé ulici,\u00a0s\u00a0upozorněním.",
+  "sub": "Blokové čištění a zóny placeného stání v každé ulici, s upozorněním.",
   "from": "z dat TSK a hl. m. Prahy",
   "no": "ZÁKAZ<br>ZASTAVENÍ",
   "days": "ČIŠTĚNÍ KOMUNIKACE",
@@ -266,15 +266,15 @@
   "tagline": "dny blokového čištění a zóny placeného stání v každé ulici",
   "rule": "Dvakrát do roka, na jaře a na podzim, čistí TSK ulice po blocích, každý blok ve svůj den od 8:00 do 15:00. Po obou stranách ulice tehdy platí zákaz zastavení. V zónách placeného stání (modrá, fialová, oranžová) parkují návštěvníci ve stanovených hodinách za poplatek.",
   "when": "V den, který TSK určí pro každý blok, od 8:00 do 15:00. Přenosné značky „Zákaz zastavení“ s dodatkovou tabulkou „Čištění komunikace“ a datem se staví zhruba týden předem. Čištění v roce 2026 probíhalo od dubna do října; termíny na rok 2027 zveřejní TSK v únoru nebo v březnu.",
-  "afterpass": "Přenosné značky se staví zhruba týden předem. Za auto, které tam zůstane, hrozí pokuta až 1\u00a0500\u00a0Kč a odtah na náklady provozovatele.",
+  "afterpass": "Přenosné značky se staví zhruba týden předem. Za auto, které tam zůstane, hrozí pokuta až 1 500 Kč a odtah na náklady provozovatele.",
   "dataNotes": "Dny blokového čištění pocházejí z programu letní údržby komunikací TSK (LUK): každý blok má jeden den na jaře a jeden na podzim, vždy pro obě strany ulice, protože úseky TSK strany nerozlišují. Zóny placeného stání jsou úseky TSK z platformy Golemio, umístěné na ulice z OpenStreetMap. Kde platí obojí, mapa ukazuje placenou zónu.",
   "alerts": "Upozornění a připomínky v kalendáři se řídí pražským časem: na den čištění přijde jedno upozornění večer předem a druhé 30 minut před 8:00.",
   "holidays": "Blokové čištění probíhá v termínech, které stanoví TSK, bez ohledu na svátky. Většina zón placeného stání je ve svátky zdarma; ve fialové a oranžové zóně se tam, kde to stanoví tarif, platí i tehdy.",
   "source": "otevřená data TSK a hlavního města Prahy",
   "credit": "Blokové čištění: Technická správa komunikací hl. m. Prahy, a.s. Zóny placeného stání: TSK přes Golemio (Operátor ICT). Ulice: © přispěvatelé OpenStreetMap (ODbL).",
-  "fineNote": "Až 1\u00a0500\u00a0Kč na místě; 2\u00a0000 až 5\u00a0000\u00a0Kč ve správním řízení (zákon č. 361/2000 Sb., § 125c). Auto ponechané v ulici uzavřené kvůli čištění může být odtaženo na náklady provozovatele (zákon č. 13/1997 Sb., § 19b)",
+  "fineNote": "Až 1 500 Kč na místě; 2 000 až 5 000 Kč ve správním řízení (zákon č. 361/2000 Sb., § 125c). Auto ponechané v ulici uzavřené kvůli čištění může být odtaženo na náklady provozovatele (zákon č. 13/1997 Sb., § 19b)",
   "paidNote": "Plaťte u parkovacího automatu nebo online ve virtuálních parkovacích hodinách (parking.praha.eu), nejdéle na dobu uvedenou na značce",
-  "paidAfterpass": "Za nezaplacené stání hrozí pokuta až 1\u00a0500\u00a0Kč na místě.",
+  "paidAfterpass": "Za nezaplacené stání hrozí pokuta až 1 500 Kč na místě.",
   "zones": {
    "Blue zone: long-term parking permit holders park with no time limit; visitors pay online for a short stay": "Modrá zóna: držitelé dlouhodobého parkovacího oprávnění parkují bez časového omezení; návštěvníci platí online za krátkodobé stání",
    "Violet zone: anyone can pay to park for the time the sign allows, online or at the meter": "Fialová zóna: zaparkovat může každý na dobu uvedenou na dopravní značce, po zaplacení online nebo u automatu",

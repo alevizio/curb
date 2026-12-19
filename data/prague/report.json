@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T19:08:40.143Z",
+ "generated": "2026-12-19T02:13:23.195Z",
  "preview": true,
  "in": {
   "lukBlocks": 431,
@@ -108,18 +108,27 @@
   "upcoming": 0,
   "lastDate": "2026-10-29",
   "onPaidSides": {
-   "sides": 9143,
-   "blocks": 4943,
+   "sides": 6739,
+   "blocks": 4580,
    "note": "A paid side carries its zone's rules only: the page has no view for a paid side with a cleaning day (prague.md, open questions)"
   }
  },
  "zones": {
-  "placement": "Each section's outline, a point every 2 m, on the OpenStreetMap block of its street (the section's name) nearest within 22 m, on the side the points lie; a side is a zone's where one zone and tariff cover 40% of its curb (its length less 20 m).",
+  "placement": "Each section's bays (its parking spaces, a polygon per stretch of curb; not its outline, the section's share of the street across both sides), a point every metre of each, on the OpenStreetMap block of its street (the section's name) nearest within 22 m, on the side where its points lie on average; a bay whose middle is under 0.5 m from the centreline is drawn along the middle of the street and left out; a side is a zone's where the bays of one zone and tariff cover 40% of its curb (its length less 20 m). Bays for disabled drivers or coaches, and bays with no spaces, are not the zone's.",
+  "bays": {
+   "all": 15210,
+   "reserved": 1256,
+   "empty": 484,
+   "placed": 12083,
+   "alongCentre": 60,
+   "notPlaced": 1327
+  },
   "skipped": {
    "bus": 17,
    "tariff": 2,
    "noStreet": 27,
-   "notPlaced": 109
+   "alongCentre": 12,
+   "notPlaced": 135
   },
   "examples": {
    "bus": [
@@ -154,28 +163,42 @@
     "P4-1210",
     "P4-1219"
    ],
+   "alongCentre": [
+    "P10-1160; Na Křivce",
+    "P10-1171; Pod Sychrovem II",
+    "P3-0126; Pod Vítkovem",
+    "P4-1491",
+    "P5-1811; Tichá",
+    "P5-3618; U Blaženky",
+    "P5-3639; U Šalamounky",
+    "P6-0172; V Středu",
+    "P6-0609; Pod Drinopolem",
+    "P6-0611; Pod Drinopolem",
+    "P6-1564; Na Viničních horách",
+    "P6-1938; Pilotů"
+   ],
    "notPlaced": [
+    "P10-0102; Vršovická",
     "P10-0172; Moskevská",
     "P10-0173; Borodinská",
     "P10-0174; Borodinská",
+    "P10-0249; Novorossijská",
     "P10-0283; U Vodárny",
     "P10-0316",
     "P10-0325",
     "P10-0364; Kubánské náměstí",
     "P10-0434",
     "P10-0528; Ke Strašnické",
-    "P10-0580; Uhříněveská",
-    "P10-0698",
-    "P10-0745"
+    "P10-0580; Uhříněveská"
    ]
   },
-  "sidesUnderCover": 946,
-  "sidesWithSecondZone": 448,
-  "paidSides": 11509,
+  "sidesUnderCover": 1293,
+  "sidesWithSecondZone": 57,
+  "paidSides": 7880,
   "byColour": {
-   "violet": 3112,
-   "blue": 8292,
-   "orange": 105
+   "violet": 2232,
+   "blue": 5601,
+   "orange": 47
   },
   "paidEntries": 32,
   "tariffsNotShown": [
@@ -184,17 +207,17 @@
   ]
  },
  "out": {
-  "blocks": 10762,
-  "sides": 20986,
+  "blocks": 10249,
+  "sides": 19761,
   "byKind": {
-   "paid": 11509,
-   "cleaning": 9477
+   "paid": 7880,
+   "cleaning": 11881
   },
-  "bothSides": 10224,
-  "rules": 115644,
-  "dateLists": 408,
+  "bothSides": 9512,
+  "rules": 85919,
+  "dateLists": 417,
   "neighborhoods": 28,
-  "segmentsMB": 6.41
+  "segmentsMB": 5.37
  },
  "holidays": {
   "kept": 26,

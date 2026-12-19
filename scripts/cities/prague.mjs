@@ -12,18 +12,21 @@
 // blocks of its street that it runs along; TSK's network geometry is read only to place it, never published.
 //
 // Paid zones: Golemio (Operátor ICT, the City's data platform) serves TSK's ZPS sections (`/v3/parking`, primary source tsk_v2:
-// one polygon per section along the curb, its zone colour, blue, violet or orange, and its tariff) and the tariffs
-// (`/v3/parking-tariffs`: the paid hours by weekday, on and off public holidays, the price a minute and the longest stay). The
-// catalogue's terms of use for the Parkování API (lkod.cz, Prague's open data catalogue): no copyrighted work, not a protected
-// database, no personal data, free to reuse. Each section is placed on the OpenStreetMap block side it lies along. The key is
-// read from the macOS Keychain inside this process (security find-generic-password -s golemio-api-key) and sent only as the
-// X-Access-Token header: never printed, logged or written.
+// each section's zone colour, blue, violet or orange, its tariff, its outline and its bays, `space`: one polygon per stretch of
+// marked parking, with its number of spaces) and the tariffs (`/v3/parking-tariffs`: the paid hours by weekday, on and off public
+// holidays, the price a minute and the longest stay). The catalogue's terms of use for the Parkování API (lkod.cz, Prague's open
+// data catalogue): no copyrighted work, not a protected database, no personal data, free to reuse. Each bay is placed on the
+// OpenStreetMap block side it lies along. A section's outline is no curb: it is the section's share of the street, building line
+// to building line or to the next section's, across the carriageway (78% of them lie on both sides of their street, 28 m wide in
+// the middle), so read as a curb it put zones on sides with no parking (Street View, 18 December 2026); a bay drawn along the
+// middle of its street can't tell its side and is left out. The key is read from the macOS Keychain inside this process
+// (security find-generic-password -s golemio-api-key) and sent only as the X-Access-Token header: never printed, logged or written.
 //
-// A side the zones mark (most of its curb) is a paid side: its tariff's hours as paid rules (flag 128, rule[7] its rate, longest
-// stay and zone). The page has no view yet for a paid side with a cleaning day, so a paid side carries no cleaning rule; its
-// cleaning dates are counted in the report (docs/multi-city/prague.md, the open questions). Every other side a LUK segment covers
-// carries the cleaning rule: a rule on listed dates, 8 to 15, flags 1 (TSK's own dates: a holiday never stops one) | 2 (a car
-// left in the way can be removed at its operator's cost, zákon 13/1997 Sb. § 19b).
+// A side whose bays of one zone and tariff cover 40% of its curb is a paid side: its tariff's hours as paid rules (flag 128,
+// rule[7] its rate, longest stay and zone). The page has no view yet for a paid side with a cleaning day, so a paid side carries no
+// cleaning rule; its cleaning dates are counted in the report (docs/multi-city/prague.md, the open questions). Every other side a
+// LUK segment covers carries the cleaning rule: a rule on listed dates, 8 to 15, flags 1 (TSK's own dates: a holiday never stops
+// one) | 2 (a car left in the way can be removed at its operator's cost, zákon 13/1997 Sb. § 19b).
 //
 // Run: node scripts/cities/prague.mjs [--refresh]   (inputs cached in private/cache/prague/, gitignored)
 import fs from 'node:fs';
@@ -430,10 +433,42 @@ const r1 = (v) => Math.round(v * 10) / 10;
 
 // placement thresholds
 export const LUK_D = 15;          // TSK's centerline and OpenStreetMap's: a few metres apart; 15 m keeps a parallel street out
-export const ZPS_D = 22;          // a section's outline lies on the curb, up to about 12 m from a wide street's centerline
+export const ZPS_D = 22;          // a bay lies along the curb, up to about 12 m from a wide street's centerline, or set back from it
 export const LUK_COVER = 0.5;     // a block takes a cleaning list when its segments run along half of it
-export const ZPS_COVER = 0.4;     // a side is a zone's when its sections cover 40% of its curb (Camden's MIN_COVER)
+export const ZPS_COVER = 0.4;     // a side is a zone's when its bays cover 40% of its curb (Camden's MIN_COVER)
 export const zpsCover = (m, len) => m / Math.max(len - 20, len / 2);   // the corners have no parking: 10 m at each end
+// a bay lies on the side of its street its middle is on; one whose middle is under half a metre from the centreline is drawn along
+// the middle of the street, and its side can't be told (where OpenStreetMap tags a side's parking, it agrees with the bay's side
+// 91% of the time from 0.5 to 1 m off, 93% from 2 to 5 m; nearer, 1 time in 2)
+export const BAY_D = 0.5;
+
+/** A point's nearest block of a list (each with `coords` and `len`), within `maxD` m and inside its length (not past an end,
+ *  around a corner): { b, a: along(pt, b.coords) } or null. */
+export function nearestBlock(pt, list, maxD) {
+  let best = null;
+  for (const b of list) { const a = along(pt, b.coords); if (a && a.d <= maxD && a.t > 0.5 && a.t < b.len - 0.5 && (!best || a.d < best.a.d)) best = { b, a }; }
+  return best;
+}
+/** A bay (its polygon's ring) on the blocks of its street: a point every metre of its outline on the nearest block within ZPS_D,
+ *  and per block the side its points lie on, on average (L or R looking along the block), and the stretch of curb they span (2 m
+ *  or more). → { on: [{ b, side, t0, t1 }], centre: [b] }, `centre` the blocks it lies along the middle of (within BAY_D). */
+export function baySides(ring, list) {
+  const by = new Map();
+  for (const pt of densify([ring], 1)) {
+    const h = nearestBlock(pt, list, ZPS_D);
+    if (!h) continue;
+    if (!by.has(h.b)) by.set(h.b, []);
+    by.get(h.b).push(h.a);
+  }
+  const on = [], centre = [];
+  for (const [b, as] of by) {
+    const ts = as.map((a) => a.t), t0 = Math.min(...ts), t1 = Math.max(...ts);
+    if (as.length < 3 || t1 - t0 < 2) continue;
+    const mean = as.reduce((s, a) => s + (a.side === 'L' ? a.d : -a.d), 0) / as.length;
+    if (Math.abs(mean) < BAY_D) centre.push(b); else on.push({ b, side: mean > 0 ? 'L' : 'R', t0, t1 });
+  }
+  return { on, centre };
+}
 
 async function main() {
   const refresh = process.argv.includes('--refresh'), now = new Date().toISOString();
@@ -475,11 +510,6 @@ async function main() {
     const near = k.length > 6 ? names.filter((n) => n.length > 6 && editDistance(k, n) <= 2) : [];
     return { by: near.length ? 'spelling' : 'none', list: near.flatMap((n) => byName.get(n)) };
   };
-  const nearest = (pt, list, maxD) => {
-    let best = null;
-    for (const b of list) { const a = along(pt, b.coords); if (a && a.d <= maxD && a.t > 0.5 && a.t < b.len - 0.5 && (!best || a.d < best.a.d)) best = { b, a }; }
-    return best;
-  };
   log(`${ways.length} named ways → ${blocks.length} blocks`);
 
   // 3. block cleaning: each segment's line from TSK's network, on the blocks of its street
@@ -498,7 +528,7 @@ async function main() {
     if (!c.list.length) { lukSkip.noStreet.push(`${titleCase(s.STREETNAME)} (${s.LAPNAME})`); continue; }
     const hits = new Map();
     for (const pt of densify(line.paths, 4)) {
-      const h = nearest(pt, c.list, LUK_D);
+      const h = nearestBlock(pt, c.list, LUK_D);
       if (!h) continue;
       if (!hits.has(h.b)) hits.set(h.b, []);
       hits.get(h.b).push(h.a.t);
@@ -525,9 +555,11 @@ async function main() {
   log(`cleaning: ${cleanOf.size} blocks from ${segs.length - Object.values(lukSkip).reduce((t, v) => t + v.length, 0)} placed segments`, lukHow,
     '; skipped', Object.fromEntries(Object.entries(lukSkip).map(([k, v]) => [k, v.length])), `; ${lukPartial} list placements under half a block`);
 
-  // 4. paid zones: each section's outline on the block sides of its street
+  // 4. paid zones: each section's bays on the block sides of its street (its outline, the section's share of the street on both
+  // sides, tells no side)
   const tariffById = new Map(tariffs.map((t) => [t.id, t])), twCache = new Map();
-  const zpsSkip = { bus: [], tariff: [], noStreet: [], notPlaced: [] };
+  const zpsSkip = { bus: [], tariff: [], noStreet: [], alongCentre: [], notPlaced: [] };
+  const bays = { all: 0, reserved: 0, empty: 0, placed: 0, alongCentre: 0, notPlaced: 0 };
   const zpsOn = new Map();   // "<block>|<L|R>" → [{ cls, color, tw, t0, t1 }]
   for (const f of zps) {
     const p = f.properties || {};
@@ -538,24 +570,21 @@ async function main() {
     if (tw.why) { zpsSkip.tariff.push(`${p.name}: ${tw.why}`); continue; }
     const street = sectionStreet(p), c = candidates(street);
     if (!c.list.length) { zpsSkip.noStreet.push(`${p.name}`); continue; }
-    const g = f.geometry, rings = !g ? [] : g.type === 'Polygon' ? [g.coordinates[0]] : g.type === 'MultiPolygon' ? g.coordinates.map((q) => q[0]) : [];
-    const groups = new Map();
-    for (const pt of densify(rings, 2)) {
-      const h = nearest(pt, c.list, ZPS_D);
-      if (!h) continue;
-      const k = h.b.id + '|' + h.a.side;
-      if (!groups.has(k)) groups.set(k, []);
-      groups.get(k).push(h.a.t);
+    let placed = 0, centre = 0;
+    for (const s of (p.space && p.space.features) || []) {
+      const sp = s.properties || {}, g = s.geometry;
+      bays.all++;
+      if (sp.access_dedicated_to) { bays.reserved++; continue; }   // disabled drivers' and coaches' bays: not the zone's
+      if (!(sp.capacity > 0)) { bays.empty++; continue; }          // a bay with no spaces
+      const r = g && g.type === 'Polygon' ? baySides(g.coordinates[0], c.list) : { on: [], centre: [] };
+      for (const x of r.on) {
+        const k = x.b.id + '|' + x.side;
+        if (!zpsOn.has(k)) zpsOn.set(k, []);
+        zpsOn.get(k).push({ cls: `${p.filter}|${p.tariff}`, color: p.filter, tw, t0: x.t0, t1: x.t1, name: p.name });
+      }
+      if (r.on.length) { bays.placed++; placed++; } else if (r.centre.length) { bays.alongCentre++; centre++; } else bays.notPlaced++;
     }
-    let placed = 0;
-    for (const [k, ts] of groups) {
-      const t0 = Math.min(...ts), t1 = Math.max(...ts);
-      if (ts.length < 3 || t1 - t0 < 4) continue;
-      if (!zpsOn.has(k)) zpsOn.set(k, []);
-      zpsOn.get(k).push({ cls: `${p.filter}|${p.tariff}`, color: p.filter, tw, t0, t1, name: p.name });
-      placed++;
-    }
-    if (!placed) zpsSkip.notPlaced.push(p.name);
+    if (!placed) (centre ? zpsSkip.alongCentre : zpsSkip.notPlaced).push(p.name);
   }
   const paid = {}, paidOf = new Map();
   let zpsThin = 0, zpsMixed = 0;
@@ -569,7 +598,7 @@ async function main() {
     paidOf.set(k, { color: top.color, rules: paidRules(top.color, top.tw, paid) });
   }
   log(`zones: ${paidOf.size} paid sides (${zpsThin} sides under ${ZPS_COVER * 100}% of their curb left out, ${zpsMixed} with a second zone or tariff on a quarter of it)`,
-    '; skipped', Object.fromEntries(Object.entries(zpsSkip).map(([k, v]) => [k, v.length])));
+    '; bays', bays, '; sections skipped', Object.fromEntries(Object.entries(zpsSkip).map(([k, v]) => [k, v.length])));
 
   // 5. the sides: a paid side its zone's rules, every other side of a cleaned block the cleaning
   const hoodPolys = admin ? (admin.elements || []).filter((e) => e.type === 'relation' && e.tags && e.tags.name).map((e) => ({ name: e.tags.name,
@@ -642,7 +671,8 @@ async function main() {
       onPaidSides: { sides: paidWithClean.sides, blocks: paidWithClean.blocks.size, note: 'A paid side carries its zone\'s rules only: the page has no view for a paid side with a cleaning day (prague.md, open questions)' },
     },
     zones: {
-      placement: `Each section's outline, a point every 2 m, on the OpenStreetMap block of its street (the section's name) nearest within ${ZPS_D} m, on the side the points lie; a side is a zone's where one zone and tariff cover ${ZPS_COVER * 100}% of its curb (its length less 20 m).`,
+      placement: `Each section's bays (its parking spaces, a polygon per stretch of curb; not its outline, the section's share of the street across both sides), a point every metre of each, on the OpenStreetMap block of its street (the section's name) nearest within ${ZPS_D} m, on the side where its points lie on average; a bay whose middle is under ${BAY_D} m from the centreline is drawn along the middle of the street and left out; a side is a zone's where the bays of one zone and tariff cover ${ZPS_COVER * 100}% of its curb (its length less 20 m). Bays for disabled drivers or coaches, and bays with no spaces, are not the zone's.`,
+      bays,
       skipped: Object.fromEntries(Object.entries(zpsSkip).map(([k, v]) => [k, v.length])), examples: Object.fromEntries(Object.entries(zpsSkip).map(([k, v]) => [k, v.slice(0, 12)])),
       sidesUnderCover: zpsThin, sidesWithSecondZone: zpsMixed, paidSides: paidOf.size, byColour: tally([...paidOf.values()], (x) => x.color),
       paidEntries: Object.keys(paid).length,

@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { blockDates, cleanRule, segmentFinder, hourOf, tariffWindows, paidRules, sectionStreet, normName, titleCase, unnamed, holidaysOf,
-  cityJson, joinRings, ZONE, ZONE_CS, FLAG, FINE, CLEAN } from './prague.mjs';
+  cityJson, joinRings, baySides, lineLen, ZONE, ZONE_CS, FLAG, FINE, CLEAN, BAY_D } from './prague.mjs';
 
 // LUK, Termíny údržby: block 95408587 (P6-D6, Kafkova and Generála Píky in Dejvice), cleaned 7 April and 5 October 2026
 const DATES = [{ ID: 95408587, DAY_STRING: '2026-10-05' }, { ID: 95408587, DAY_STRING: '2026-04-07' }, { ID: 95408587, DAY_STRING: '2026-04-07' }];
@@ -98,6 +98,44 @@ describe('paid zones', () => {
   });
 });
 
+// Real geometry (Golemio's bays, OpenStreetMap's blocks, 18 December 2026): the bays the Street View sides stand on. A block runs
+// from its first point to its last; L is its left looking along it.
+const block = (id, coords) => ({ id, coords, len: lineLen(coords) });
+const STEFANIKOVA = block('o172512-300107261', [[14.4041946, 50.0775875], [14.4041859, 50.0772351], [14.4041771, 50.0769181]]);   // north to south
+const DIVADELNI = block('o10703812-10703813', [[14.4139458, 50.0828826], [14.4139533, 50.0829548], [14.4139308, 50.083112], [14.4138257, 50.0833442], [14.4137669, 50.0834231]]);   // south to north
+const NOVYCH_DOMU = block('o102437279-274866400', [[14.4425343, 50.046985], [14.4424883, 50.0469539], [14.4418562, 50.0465275], [14.4412746, 50.0461432], [14.4412274, 50.046112]]);   // northeast to southwest
+const SKRETOVA = block('o3554461271-3554461276', [[14.4315858, 50.0776807], [14.4315748, 50.0777459], [14.4315303, 50.0780088], [14.4315145, 50.0781337], [14.4315148, 50.0781904],
+  [14.4315318, 50.0782328], [14.4315551, 50.0782639], [14.4315812, 50.0782868], [14.4316208, 50.0783058], [14.4316824, 50.0783271]]);
+
+describe('paid zones: the side a bay lies on', () => {
+  it('Štefánikova: section P5-1435\'s bay is on the east side, where the cars and the meter are (its outline lay west of the centreline)', () => {
+    const r = baySides([[14.4042553, 50.0777531], [14.4042493, 50.0775243], [14.4042478, 50.0774613], [14.4042436, 50.0772602], [14.4042413, 50.0771239], [14.4042398, 50.0770525],
+      [14.4042684, 50.077052], [14.4042697, 50.0771185], [14.4042738, 50.0772522], [14.4042794, 50.0774258], [14.4042853, 50.077657], [14.404287, 50.0777528], [14.4042553, 50.0777531]], [STEFANIKOVA]);
+    expect(r.centre).toEqual([]);
+    expect(r.on).toHaveLength(1);
+    expect(r.on[0].side).toBe('L');   // east, looking south
+    expect(r.on[0].t0).toBeLessThan(2); expect(r.on[0].t1).toBeGreaterThan(55);
+  });
+  it('Divadelní: section P1-0363\'s bay is on the east side, the park wall\'s side has none', () => {
+    const r = baySides([[14.4138361, 50.0833909], [14.4138804, 50.0832957], [14.4138815, 50.0832959], [14.4139587, 50.0831046], [14.4139965, 50.082953], [14.4140242, 50.0829555],
+      [14.4139915, 50.083113], [14.4139049, 50.0833043], [14.4138638, 50.083396], [14.4138361, 50.0833909]], [DIVADELNI]);
+    expect(r.on.map((x) => x.side)).toEqual(['R']);   // east, looking north
+  });
+  it('U nových domů II: a bay a metre off the centreline keeps its side (Street View: the southeast side\'s blue line)', () => {
+    const r = baySides([[14.4413652, 50.0461955], [14.4413862, 50.0461837], [14.4423634, 50.0468473], [14.4424575, 50.0469114], [14.4424401, 50.0469248], [14.4413652, 50.0461955]], [NOVYCH_DOMU]);
+    expect(r.on.map((x) => x.side)).toEqual(['L']);   // southeast, looking southwest
+  });
+  it('Škrétova: a bay drawn along the middle of the street tells no side, and is left out', () => {
+    const r = baySides([[14.4315034, 50.0779512], [14.4315308, 50.0778012], [14.4316099, 50.0778066], [14.4315823, 50.0779579], [14.4315034, 50.0779512]], [SKRETOVA]);
+    expect(r.on).toEqual([]);
+    expect(r.centre).toEqual([SKRETOVA]);
+    expect(BAY_D).toBe(0.5);
+  });
+  it('places no bay that lies away from its street (more than 22 m from its blocks)', () => {
+    expect(baySides([[14.5, 50.1], [14.5001, 50.1], [14.5001, 50.10002], [14.5, 50.10002], [14.5, 50.1]], [DIVADELNI])).toEqual({ on: [], centre: [] });
+  });
+});
+
 describe('names', () => {
   it('matches TSK\'s names to OpenStreetMap\'s: capitals, accents and abbreviations aside', () => {
     expect(normName('GENERÁLA PÍKY')).toBe(normName('Generála Píky'));
@@ -161,4 +199,16 @@ describe.runIf(fs.existsSync(SEG) && fs.existsSync(CITY))('the built data', () =
     }
   });
   it('marks the file as OpenStreetMap\'s, under the ODbL', () => expect(seg._meta.license).toMatch(/ODbL/));
+  // the sides Street View read (docs/multi-city/prague.md): each zone on the side its bays are
+  it('puts a zone where its bays are: Divadelní\'s and Štefánikova\'s on the east side, Újezd\'s on the west', () => {
+    const rules = (c, lr) => { const b = seg.b.find((x) => x.c === c), d = b && b.d.find(([s]) => s === lr); return d ? d[2] : []; };
+    const zone = (c, lr) => { const r = rules(c, lr); return r.length && r.every((x) => x[5] & FLAG.PAID) ? r[0][7] : null; };
+    expect(zone('o10703812-10703813', 'R')).toMatch(/^b80-/);    // Divadelní, east: blue
+    expect(zone('o10703812-10703813', 'L')).toBeNull();          // west: the park's wall and a pavement
+    expect(zone('o172512-300107261', 'L')).toMatch(/^o40-/);     // Štefánikova, east: orange
+    expect(zone('o172512-300107261', 'R')).toBeNull();           // west: a widened pavement, bollards and benches
+    expect(zone('o1030967180-2100509959', 'R')).toMatch(/^v30-/);   // Újezd, west: violet
+    // Praha 5's paid hours since August 2026 (praha5.cz, 12 August 2026): Sunday 20:00 to Friday 20:00
+    expect(rules('o1030967180-2100509959', 'R').map((r) => r.slice(0, 3))).toEqual([[0, 20, 24], [1, 0, 24], [2, 0, 24], [3, 0, 24], [4, 0, 24], [5, 0, 20]]);
+  });
 });
