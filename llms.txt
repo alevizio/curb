@@ -1,6 +1,6 @@
 # CURB, curb.guide
 
-> Free, open source (MIT) street sweeping and parking maps for 72 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium and France. Every curb side is
+> Free, open source (MIT) street sweeping and parking maps for 73 cities in the US, Canada, Spain, the UK, Sweden, the Netherlands, Belgium and France. Every curb side is
 > colored by its next street sweep (or the city's other towable or ticketed rule, like alternate side or winter night
 > parking), with free alerts the evening before and 30 minutes before. No account, no ads. Each map is built from the
 > schedule its city publishes. The posted street sign always has the final word.
@@ -72,6 +72,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Santa Ana, California](https://curb.guide/santa-ana): street sweeping. Rules in plain words: https://curb.guide/santa-ana/about. Rules as JSON: https://curb.guide/data/santa-ana/city.json
 - [Santa Barbara, California](https://curb.guide/santa-barbara): street sweeping. Rules in plain words: https://curb.guide/santa-barbara/about. Rules as JSON: https://curb.guide/data/santa-barbara/city.json
 - [Santa Monica, California](https://curb.guide/santa-monica): street sweeping, $73 ticket. Rules in plain words: https://curb.guide/santa-monica/about. Rules as JSON: https://curb.guide/data/santa-monica/city.json
+- [São Paulo, Brazil](https://curb.guide/sao-paulo): parking rules, R$195.23 ticket, tow on some streets. Rules in plain words: https://curb.guide/sao-paulo/about. Rules as JSON: https://curb.guide/data/sao-paulo/city.json
 - [Sherbrooke, Quebec](https://curb.guide/sherbrooke): overnight parking, $130 ticket, tow on some streets. Rules in plain words: https://curb.guide/sherbrooke/about. Rules as JSON: https://curb.guide/data/sherbrooke/city.json
 - [Somerville, Massachusetts](https://curb.guide/somerville): street sweeping, $50 ticket, tow. Rules in plain words: https://curb.guide/somerville/about. Rules as JSON: https://curb.guide/data/somerville/city.json
 - [Stockholm, Sweden](https://curb.guide/stockholm): street cleaning, SEK 1,100 ticket, tow on some streets. Rules in plain words: https://curb.guide/stockholm/about. Rules as JSON: https://curb.guide/data/stockholm/city.json

@@ -1052,7 +1052,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>71 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>73 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1156,12 +1156,12 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">71 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">73 cities</b>.</p>
   <p>You're on São Paulo's map. São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Along a bus lane, parking is forbidden in the lane's hours. At any other hour, follow the posted sign: no CAD is needed, but the sign can forbid parking. Tap where you parked for the rules.</p>
   <div class="wkey">
-    <span class="k"><i style="background:var(--green)"></i>clear</span>
-    <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
-    <span class="k"><i style="background:var(--red)"></i>move it now</span>
+    <span class="k"><i style="background:var(--red)"></i>Now</span>
+    <span class="k"><i style="background:var(--meter)"></i>Paid</span>
+    <span class="k"><i style="background:var(--gray)"></i>Posted sign</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
   <a class="wabout" href="/sao-paulo/about">How it works →</a>
@@ -1227,9 +1227,9 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="sao-paulo";</script>
-<script src="/lib/city-configs.js?v=7c746205"></script>
+<script src="/lib/city-configs.js?v=00d7c7db"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
-<script src="/lib/i18n-pt.js?v=f6c93b87"></script>
+<script src="/lib/i18n-pt.js?v=ac5c39b8"></script>
 <script>window.CURB_PT&&CURB_PT.startI18n([["São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Along a bus lane, parking is forbidden in the lane's hours. At any other hour, follow the posted sign: no CAD is needed, but the sign can forbid parking.","A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Junto ao Theatro Municipal, a Zona Azul é noturna, das 18h às 2h: um CAD vale duas horas, quatro no máximo, e é proibido estacionar nos demais horários. Ao longo de uma faixa exclusiva de ônibus, é proibido estacionar no horário da faixa. Nas outras horas, siga a placa: não é preciso CAD, mas a placa pode proibir estacionar."],[" Tap where you parked for the rules."," Toque onde você estacionou para ver as regras."],["You're on São Paulo's map.","Está no mapa de São Paulo."],["You're on São Paulo's map,","Está no mapa de São Paulo,"],[" Built on the City's open data."," Feito com os dados abertos da Câmara."],["Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.","Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado."],["The curbs come from the City's Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on its own street in OpenStreetMap (a square's on the street that fronts it, on the square's side), on the side its house numbers are on, as the City's lots number them, or on the curb it clearly lies on, and is drawn where its line runs, less the crosswalks, taxi ranks, bike share stations and loading and motorcycle bays along it; a side shows the hours of most of its curb. A right-hand bus lane's hours (GeoSampa, source CET) are no parking on its curb. Lines near the street's middle that the City's data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. Outside a curb's hours the map says to follow the posted sign: it can forbid parking at hours the data doesn't carry. A street the map leaves blank is not in the data, not free.","As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada na sua própria rua do OpenStreetMap (a de uma praça, na rua em frente, do lado da praça), no lado que tem a sua numeração, como os lotes da Prefeitura a dão, ou na guia em que ela claramente está, e desenhada por onde ela passa, menos as faixas de pedestres, os pontos de táxi, as estações de bicicletas e as vagas de carga e descarga e de motos ao longo dela; cada lado mostra o horário da maior parte da sua guia. O horário de uma faixa exclusiva de ônibus à direita (GeoSampa, fonte: CET) é proibido estacionar na sua guia. Ficam de fora as linhas perto do meio da rua que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Fora do horário de uma guia, o mapa diz para seguir a placa: ela pode proibir estacionar em horas que os dados não têm. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis."],["Alerts and calendar reminders run on São Paulo time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out.","Os alertas e os lembretes do calendário seguem o horário de São Paulo. Uma vaga paga não tem alerta: ative o temporizador, e ele avisa você antes de o tempo acabar."],["the Zona Azul's paid curbs on every street","as vagas da Zona Azul de cada rua"],["Pay with a CAD (Cartão Azul Digital) in a Zona Azul app; nothing goes on the dashboard","Pague com um CAD (Cartão Azul Digital) em um aplicativo da Zona Azul; não precisa deixar comprovante no painel"],["Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.","Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos, e o carro pode ser guinchado."],["Parking in the no parking hours: a fine of R$130.16 and 4 points, and the car can be towed.","Estacionar no horário proibido: multa de R$ 130,16 e 4 pontos, e o carro pode ser guinchado."],["Parking without a CAD, or past its time: a serious infraction (CTB art. 181, XVII), a fine of R$195.23 and 5 points on the license, and the car can be towed","Estacionar sem CAD ou com o CAD vencido: infração grave (CTB, art. 181, XVII), multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado"],["Zona Azul: GeoSampa / Prefeitura de São Paulo, source CET (CC BY-SA 4.0). Streets: © OpenStreetMap contributors (ODbL).","Zona Azul: GeoSampa / Prefeitura de São Paulo, fonte CET (CC BY-SA 4.0). Ruas: © colaboradores do OpenStreetMap (ODbL)."],["Zona Azul: GeoSampa / Prefeitura de São Paulo, source CET (CC BY-SA 4.0). Streets: © OpenStreetMap contributors (ODbL)","Zona Azul: GeoSampa / Prefeitura de São Paulo, fonte CET (CC BY-SA 4.0). Ruas: © colaboradores do OpenStreetMap (ODbL)"],["Built on GeoSampa's open data.","Feito com os dados abertos do GeoSampa."],["GeoSampa's open data","Os dados abertos do GeoSampa"],["GeoSampa's open data","os dados abertos do GeoSampa"],["Zona Azul","Zona Azul"],["Zona Azul by the park: R$6.95 a CAD, 2 hours each","Zona Azul do parque: 1 CAD (R$ 6,95) vale 2 horas"],["Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each","Zona Azul da Praça Charles Miller: 1 CAD (R$ 6,95) vale 3 horas"],["Night Zona Azul by the Theatro Municipal: R$6.95 a CAD, 2 hours each","Zona Azul noturna do Theatro Municipal: 1 CAD (R$ 6,95) vale 2 horas"],["São Paulo","São Paulo"]],{"dialect":"pt-BR"});</script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
@@ -1660,10 +1660,7 @@ const KIND={free:{rank:2,head:'All day',kicker:'Free parking',v:'Free all day',b
 const kindColor=k=>getCSS(k==='free'?'--green':k==='paid'?'--meter':k==='never'?'--gray':'--ink');
 // A paid side's next paid window (its rows' kindRules, lib/city.js): "Paid until 8 PM" while it runs, "Free until Mon 8AM" before;
 // `rule` is the rule it comes from (its rate, paidCard)
-const paidNext=row=>{const rs=(row&&row.kindRules)||[],pn=rs.map(r=>{const n=nextSweep(r);return n&&Object.assign(n,{rule:r});}).filter(Boolean).sort((a,b)=>a.start-b.start)[0]||null;
-  // (a window cut at midnight runs on into the next day's from 12 AM: scripts/cities/city-page.mjs, paid past midnight)
-  for(let i=0;pn&&i<7;i++){const nx=rs.map(r=>nextSweep(r,pn.end)).filter(n=>n&&+n.start===+pn.end)[0];if(!nx)break;pn.end=nx.end;pn.toH=nx.toH;}
-  return pn;};
+const paidNext=row=>((row&&row.kindRules)||[]).map(r=>{const n=nextSweep(r);return n&&Object.assign(n,{rule:r});}).filter(Boolean).sort((a,b)=>a.start-b.start)[0]||null;
 // A paid side's hours from its own rules: days with the same windows grouped, Monday first ("Mon to Fri" · "8AM to 8PM",
 // "Saturday" · "8AM to 1PM"; Mendoza's "Mon to Sat" · "8:30AM to 1:30PM, 4:30PM to 9PM")
 const WEEKDAY_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WK3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
@@ -1671,9 +1668,9 @@ function paidHours(row){
   // this season's rules only, where a city's paid hours change with the months (Barcelona's beach zone, lib/city.js row.months)
   const mo=sfTodayParts().mo, rules=((row&&row.kindRules)||[]).filter(r=>!r.months||r.months.includes(mo));
   const W=[0,1,2,3,4,5,6].map(d=>rules.filter(r=>normDay(r.weekday)===d).map(r=>[r.fromhour,r.tohour]).sort((a,b)=>toHours(a[0])-toHours(b[0])));
-  // (a window cut at midnight with the next day's from 12 AM: "6PM to 2AM", that morning left out of the next day)
+  // (a window cut at midnight with the next day's from 12 AM: "6PM to 2AM", that morning left out of the next day; a whole day "all day")
   for(let d=0;d<7;d++){const n=(d+1)%7,e=W[d].find(w=>toHours(w[1])===24&&toHours(w[0])>0),m=W[n].find(w=>toHours(w[0])===0&&toHours(w[1])<24);if(e&&m){e[1]=m[1];W[n]=W[n].filter(w=>w!==m);}}
-  const by=[1,2,3,4,5,6,0].map(d=>[d,W[d].map(([f,t])=>fmtHour(f)+' to '+fmtHour(t)).join(', ')]).filter(([,w])=>w);
+  const by=[1,2,3,4,5,6,0].map(d=>[d,W[d].map(([f,t])=>toHours(f)===0&&toHours(t)===24?'all day':fmtHour(f)+' to '+fmtHour(t)).join(', ')]).filter(([,w])=>w);
   const out=[];
   for(const [d,w] of by){const g=out[out.length-1]; if(g&&g.w===w&&(g.to+1)%7===d)g.to=d; else out.push({from:d,to:d,w});}
   return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);
@@ -1702,6 +1699,16 @@ function paidCard(row,pn){
 }
 // the other side's badge: its next paid window on a 24 h clock ("8 TO 20"; Mar del Plata's summer "8 TO 23")
 const h24=h=>Math.floor(h)+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'');
+// A paid side's paid hours from the window it is in, run on through the windows that meet it (a day's paid hours to midnight and
+// the next day's from it, never past a holiday they stop on): their end, "6AM", "Wed 6AM", "Fri 8PM"; the window's own end where
+// none meets it, as before
+function paidRunEnd(row,pn,now){
+  const rules=(row&&row.kindRules)||[];let end=+pn.end;
+  for(let i=0;i<14;i++){const nx=rules.map(r=>nextSweep(r,new Date(end))).filter(n=>n&&+n.start<=end&&+n.end>end).sort((a,b)=>b.end-a.end)[0];if(!nx)break;end=+nx.end;}
+  if(end===+pn.end)return fmtHour(pn.toH);
+  const p=sfParts(new Date(end)),n=sfParts(now),h=fmtHour(p.h+p.mi/60);
+  return p.y===n.y&&p.mo===n.mo&&p.da===n.da?h:DAYLBL[new Date(Date.UTC(p.y,p.mo-1,p.da)).getUTCDay()]+' '+h;
+}
 function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}
 // a paid side's paid window now (city.json followSign: outside it, the posted sign), and its color, worked out once a minute a side
 const paidOn=row=>{const pn=paidNext(row),t=Date.now();return !!pn&&t>=+pn.start&&t<+pn.end;};
@@ -2319,7 +2326,7 @@ function openSheet(group, activeKey){
   const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
   if(_kind==='paid'){const pn=paidNext(active.rows[0]);
-    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else{kicker='Outside the paid hours';head='Posted sign';vClass='never';}}
+    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+paidRunEnd(active.rows[0],pn,now);}else{kicker='Outside the paid hours';head='Posted sign';vClass='never';}}
   // a side paid, then no parking (mixNow): outside its paid hours, its no parking hours read as any no parking side's
   const _mix=!!(active.rows[0]&&active.rows[0].mix);
   if(_mix&&!_kind&&!(ns&&now>=ns.start&&now<ns.end)){kicker='Outside the paid hours';head='Posted sign';vClass='never';}
@@ -3883,6 +3890,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"new-york","name":"New York City","region":"New York","path":"/new-york","center":[40.7835,-73.9765],"bounds":[[40.498323,-74.254958],[40.915111,-73.700021]]},
 {"id":"chicago","name":"Chicago","region":"Illinois","path":"/chicago","center":[41.8985,-87.6559],"bounds":[[41.645,-87.847],[42.023,-87.524]]},
 {"id":"los-angeles","name":"Los Angeles","region":"California","path":"/los-angeles","center":[34.0635,-118.301],"bounds":[[33.72424,-118.64078],[34.32274,-118.16039]]},
+{"id":"vienna","name":"Vienna","region":"Austria","path":"/vienna","center":[48.2004,16.3488],"bounds":[[48.123042,16.201852],[48.303747,16.546574]]},
 {"id":"calgary","name":"Calgary","region":"Alberta","path":"/calgary","center":[51.0453,-114.0705],"bounds":[[50.7977,-114.3054],[51.2125,-113.8598]]},
 {"id":"milwaukee","name":"Milwaukee","region":"Wisconsin","path":"/milwaukee","center":[42.99,-87.895],"bounds":[[42.9208,-88.0677],[43.1948,-87.8671]]},
 {"id":"edmonton","name":"Edmonton","region":"Alberta","path":"/edmonton","center":[53.5422,-113.4947],"bounds":[[53.3377,-113.7143],[53.7161,-113.2861]]},
@@ -3894,6 +3902,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"amsterdam","name":"Amsterdam","region":"Netherlands","path":"/amsterdam","center":[52.3667,4.886],"bounds":[[52.2872,4.7626],[52.4265,5.0586]]},
 {"id":"denver","name":"Denver","region":"Colorado","path":"/denver","center":[39.745,-104.95],"bounds":[[39.6144,-105.1099],[39.9141,-104.5997]]},
 {"id":"brisbane","name":"Brisbane","region":"Australia","path":"/brisbane","center":[-27.4698,153.0251],"bounds":[[-27.6598,152.807],[-27.2885,153.1929]]},
+{"id":"prague","name":"Prague","region":"Czech Republic","path":"/prague","center":[50.0755,14.4378],"bounds":[[49.9623,14.2833],[50.1463,14.6907]]},
 {"id":"oakland","name":"Oakland","region":"California","path":"/oakland","center":[37.8135,-122.2555],"bounds":[[37.72554,-122.303556],[37.853888,-122.138676]]},
 {"id":"madrid","name":"Madrid","region":"Spain","path":"/madrid","center":[40.4265,-3.7005],"bounds":[[40.378036,-3.742326],[40.489555,-3.641305]]},
 {"id":"la-county","name":"Unincorporated LA County","region":"California","path":"/la-county","center":[34.0352,-118.1598],"bounds":[[33.84663,-118.25645],[34.21669,-117.83765]]},
