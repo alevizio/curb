@@ -22,7 +22,7 @@ parking bays with their rules, so each kerb takes the rule of the paid area it l
   elsewhere, from €7.20, €5.00 and €3.00) and the 2027 holiday list. Until New Year the card's price is a few cents high.
 - **Holidays**: Christmas Day 2026 is free, Boxing Day 2026 charges as a Sunday; in 2027 only New Year's Day and Christmas Day are on
   the City's list, both as a Sunday. Every other holiday is an ordinary day.
-- **Street View: not read** (the Chrome extension wasn't connected to this session). The 10 sides to read are listed below.
+- **Street View**: the 10 sides read on 18 December 2026: 7 agree, 1 partly, 0 disagree, 2 inconclusive (below).
 
 ## How parking works
 
@@ -87,25 +87,29 @@ Nieuw-Mathenesserstraat, Gustoweg (€3.04). One disagrees: **Franselaan**, wher
 Boeierstraat and the annex names "FRANSELAAN 2 tussen Boeierstraat en Tjalklaan" (R3 below). The register agrees with the City's
 holiday list but for Summer Carnival 2026 (RDW 25 July, the decree 26 July).
 
-## Street View checks: to read
+## Street View checks
 
-Not done. On 18 December the Chrome extension wasn't connected to this session, so no side was read and nothing was put in its
-place. The 10 sides below, across the areas and their hours, are each a link opening Street View at the block's middle turned toward
-its side. Paid parking is signed where an area begins and at its meters (or a "betaald parkeren" sign with the hours), not on every
-block; a side agrees when nothing on it contradicts the map (a loading bay, a permit sign, a parking ban over most of it).
+**7 agree, 1 partly, 0 disagree, 2 inconclusive.**
 
-| # | Side (block) | The map | Imagery | |
-|---|---|---|---|---|
-| R1 | Witte de Withstraat, north side (Witte de Withhof - Hartmansstraat; Cool; block n600360933) | €7.32 an hour; Mon-Thu 9-23; Fri, Sat 9-1; Sun 12-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.916034,4.478812&heading=338&pitch=-5&fov=80) | to read |
-| R2 | Nieuwe Binnenweg, north side (Heemraadsplein - Heemraadssingel; Nieuwe Westen; block n181272044) | €5.08 an hour, Stop & Shop: €0.20 the first half hour; Mon-Sat 9-23; Sun 12-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.912185,4.454742&heading=342&pitch=-5&fov=80) | to read |
-| R3 | Franselaan, south side (Deensestraat - Boeierstraat; Oud Mathenesse; block n176274027) | €3.04 an hour, Stop & Shop: €0.20 the first half hour; Mon-Sat 9-23; Sun 12-23. The annex: Stop & Shop from Boeierstraat to Tjalklaan instead | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.917491,4.418393&heading=188&pitch=-5&fov=80) | to read |
-| R4 | Van Aerssenlaan, east side (Statensingel - Bentincklaan; Blijdorp; block n181275004) | €5.08 an hour; every day 9-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.926138,4.454990&heading=80&pitch=-5&fov=80) | to read |
-| R5 | Kleiweg, north side (Statenlaan - Graaf Adolf van Nassaustraat; Hillegersberg Zuid; block n184280031) | €3.04 an hour, Stop & Shop: €0.20 the first half hour; Mon-Sat 9-23, no Sunday | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.945332,4.478595&heading=10&pitch=-5&fov=80) | to read |
-| R6 | Kreeftstraat, north side (Voermanweg - Grote Beer; Oosterflank; block n195280039) | €3.04 an hour; Mon-Thu, Sat 9-18; Fri 9-21; Sun 12-18 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.946838,4.555618&heading=345&pitch=-5&fov=80) | to read |
-| R7 | Lilian Ngoyiweg, north side (Andrej Sacharovstraat - Salvador Allendestraat; 's-Gravenland; block n195274028) | €3.04 an hour; Mon-Fri 9-18 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.922091,4.558416&heading=355&pitch=-5&fov=80) | to read |
-| R8 | Spaanseweg, east side (Horváthweg - Laanslootseweg; Oud Mathenesse; block n600890352) | €3.04 an hour (a Stop & Sport zone: €1.52 the first 3 hours at its set times); Mon-Sat 9-23; Sun 12-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.919260,4.428675&heading=98&pitch=-5&fov=80) | to read |
-| R9 | Voorhaven, west side (Mouterbrug - Tussenwater; Delfshaven; block n180271045, the street on the harbour's east bank) | €5.08 an hour; Mon-Sat 9-23; Sun 12-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.906807,4.448693&heading=273&pitch=-5&fov=80) | to read |
-| R10 | Zweedsestraat, north side (Deensestraat - Belgischestraat; Oud Mathenesse; block n176273004) | €3.04 an hour; Mon-Sat 9-23; Sun 12-23 | [Street View](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.916897,4.417951&heading=8&pitch=-5&fov=80) | to read |
+Read in Google Street View on 18 December 2026 in Claude in Chrome, at each link and along its block. Paid parking is signed where an
+area begins and at its meters (or a "betaald parkeren" sign with the hours), not on every block; a side agrees when nothing on it
+contradicts the map (a loading bay, a permit sign, a parking ban over most of it). A sign older than the 2027 hours (R4), or imagery
+from 2020 with no sign on the side (R8), is inconclusive. Franselaan (R3) bears out the register, not the annex: by Boeierstraat an
+"einde zone" Stop en Shop sign faces drivers heading east, so the Stop & Shop area ends at Boeierstraat and lies west of it, on this
+block, as the map draws it. The partly (R2) is a taxi rank for permit holders on part of Nieuwe Binnenweg's north side.
+
+| # | Side (block) | The map | The street | Imagery | |
+|---|---|---|---|---|---|
+| R1 | Witte de Withstraat, north side (Witte de Withhof - Hartmansstraat; Cool; block n600360933) | €7.32 an hour; Mon-Thu 9-23; Fri, Sat 9-1; Sun 12-23 | Marked bays with cars parked along it, one hatched at No. 23; no meter or sign in view | [Aug 2022](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.916034,4.478812&heading=338&pitch=-5&fov=80) | Agree |
+| R2 | Nieuwe Binnenweg, north side (Heemraadsplein - Heemraadssingel; Nieuwe Westen; block n181272044) | €5.08 an hour, Stop & Shop: €0.20 the first half hour; Mon-Sat 9-23; Sun 12-23 | By Heemraadsplein a taxi rank: "P", "vergunninghouders", "RTX keurmerktaxi"; angled bays with cars along the rest; no Stop & Shop sign seen (across the street a loading bay, "ma t/m vr 08.00-18.00 h") | [Mar 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.912185,4.454742&heading=342&pitch=-5&fov=80) | **Partly**: the taxi rank, permit holders only, takes part of the side |
+| R3 | Franselaan, south side (Deensestraat - Boeierstraat; Oud Mathenesse; block n176274027) | €3.04 an hour, Stop & Shop: €0.20 the first half hour; Mon-Sat 9-23; Sun 12-23. The annex: Stop & Shop from Boeierstraat to Tjalklaan instead | At Nos. 262 to 266, by Boeierstraat, the end of zone sign: "Zone", "P" (meter), "Stop en Shop", crossed out, facing drivers heading east; the meter at Pinkstraat, on the north side, "P", "zone …571", "Parkeerautomaat", nothing on it about Stop & Shop | [Mar 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.917491,4.418393&heading=188&pitch=-5&fov=80); the sign read on [Mar 2023](https://www.google.com/maps/@51.9174438,4.4187303,3a,60y,125h,86t/data=!3m4!1e1!3m2!1sLE9df7Y8Vc0jNKnhCgX-FA!2e0), still there in Mar 2026 | Agree: Stop & Shop on this block, as the register has it; the sign contradicts the annex's Boeierstraat to Tjalklaan |
+| R4 | Van Aerssenlaan, east side (Statensingel - Bentincklaan; Blijdorp; block n181275004) | €5.08 an hour; every day 9-23 | A zone sign: "P", "zone 740", "09:00 - 18:00" | [Oct 2022](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.926138,4.454990&heading=80&pitch=-5&fov=80), the newest | Inconclusive: the sign is older than the 2027 hours |
+| R5 | Kleiweg, north side (Statenlaan - Graaf Adolf van Nassaustraat; Hillegersberg Zuid; block n184280031) | €3.04 an hour, Stop & Shop: €0.20 the first half hour; Mon-Sat 9-23, no Sunday | Parking strips with cars; only a P route sign in view | [Mar 2023](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.945332,4.478595&heading=10&pitch=-5&fov=80) | Agree |
+| R6 | Kreeftstraat, north side (Voermanweg - Grote Beer; Oosterflank; block n195280039) | €3.04 an hour; Mon-Thu, Sat 9-18; Fri 9-21; Sun 12-18 | Angled bays with cars along the shopping centre | [Sep 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.946838,4.555618&heading=345&pitch=-5&fov=80) | Agree |
+| R7 | Lilian Ngoyiweg, north side (Andrej Sacharovstraat - Salvador Allendestraat; 's-Gravenland; block n195274028) | €3.04 an hour; Mon-Fri 9-18 | Bays with cars; a short white zigzag (no stopping) by No. 86 | [Sep 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.922091,4.558416&heading=355&pitch=-5&fov=80) | Agree |
+| R8 | Spaanseweg, east side (Horváthweg - Laanslootseweg; Oud Mathenesse; block n600890352) | €3.04 an hour (a Stop & Sport zone: €1.52 the first 3 hours at its set times); Mon-Sat 9-23; Sun 12-23 | The road's east kerb is a cycle path; cars park along the service road and in the sports centre's car park ("P"); no Stop & Sport sign | [Nov 2020](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.919260,4.428675&heading=98&pitch=-5&fov=80), the newest | Inconclusive: 2020 imagery, no sign |
+| R9 | Voorhaven, west side (Mouterbrug - Tussenwater; Delfshaven; block n180271045, the street on the harbour's east bank) | €5.08 an hour; Mon-Sat 9-23; Sun 12-23 | Cars along the harbour quay | [Mar 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.906807,4.448693&heading=273&pitch=-5&fov=80) | Agree |
+| R10 | Zweedsestraat, north side (Deensestraat - Belgischestraat; Oud Mathenesse; block n176273004) | €3.04 an hour; Mon-Sat 9-23; Sun 12-23 | Cars along it; a works sign, "Werkzaamheden", "P", "Verboden te parkeren van 16-03/07h t/m 05-06/16h" (temporary) | [Mar 2026](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=51.916897,4.417951&heading=8&pitch=-5&fov=80) | Agree |
 
 ## What the page and the push say in Dutch
 
