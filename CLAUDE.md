@@ -749,11 +749,25 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   public from its launch commit, the owner's call; /cities draws it on a South America picture of its own, hub-map.mjs PICTURES, while
   the maps zoomed out keep the Americas' outlines): the City's Zona Azul layer on GeoSampa (CC BY-SA
   4.0, source CET, credited "GeoSampa / Prefeitura de São Paulo") on OpenStreetMap streets (ODbL, segments.json marked for both), each
-  side placed by its parity (a block's odd side from its odd and even lines' offsets: scripts/cities/sao-paulo.mjs oddSide), the CAD at
-  R$ 6,95 an hour, 2 hours at most (4 by the Ibirapuera and Aclimação parks, 6 at Praça Charles Miller: the paid card's `parque` and
-  `pacaembu`), holidays stopping every window but the lines' own holiday hours (rules on the list `hol`, flag 128 | 1: the City's holiday
-  notices list exactly those places), the fine R$ 195,23 (CTB art. 181, XVII), its share card's sign in Geneva's cerulean (city.json
-  og.sign; owner pick 2026-12-18, "Zona Azul blue"). See docs/multi-city/sao-paulo.md.
+  line on the street its own name gives (scripts/cities/sao-paulo.mjs lineStreet: the cadastre's spellings, "IV" and "Quarto" as 4, a
+  letter apart; never another street, so a square's lines along the streets around it are left out), each side placed by its parity: a
+  block's odd side from GeoSampa's lots and their door numbers (lote_cidadao: lotSide), else its odd and even lines' offsets (oddSide),
+  its street's next blocks (streetSide), its pieces off the line; a line the City's parity contradicts goes on the curb it lies on, 4 m
+  or more from the street's middle (trustLines: Rua Silva Bueno's east curb), nearer it is left out, and a median's line says its side
+  only 2 m off the line. A side is drawn along its lines (zaSpans), less the mid-block crosswalks and taxi ranks on its curb
+  (OpenStreetMap) and GeoSampa's loading and charter bus bays (vaga_especial), a line's end run less than 30 m past a crosswalk or a
+  taxi rank ending there. The CAD at R$ 6,95 an hour, 2 hours at most (4 by the Ibirapuera and Aclimação parks, 6 at Praça Charles
+  Miller: the paid card's `parque` and `pacaembu`), holidays stopping every window but the lines' own holiday hours (rules on the list
+  `hol`, flag 128 | 1: the City's holiday notices list exactly those places), the fine R$ 195,23 (CTB art. 181, XVII). The Theatro
+  Municipal's night Zona Azul (18 to 2, no parking at every other hour) and a right-hand bus lane's hours along a side (GeoSampa's
+  faixa_onibus, no parking on the curb right of its traffic, flag 32, a holiday stopping them; never a window meeting the side's paid
+  hours) are the "paid, then no parking" view, their fine R$ 130,16 (kindFines.ban). Outside a side's rules its plate rules (owner pick
+  2026-12-19, "Follow the plate": city.json `followSign`, city-page.mjs's followSign edits, only on a page with it): never free nor "Park
+  until", but "Outside the paid hours" / "Posted sign" in gray ("Fora do horário pago" / "Siga a placa", lib/i18n-pt.js EXACT_BR), no
+  countdown in green and no alert for those hours, the other side's row and fact, the hover card, the line on the street and citywide
+  and the legend the same; the street pages "other hours: follow the posted sign" ("outras horas: siga a placa", city-hoods.mjs); checks
+  in follow-sign.test.mjs and check-city's posted sign block. Its share card's sign in Geneva's cerulean (city.json og.sign; owner pick
+  2026-12-18, "Zona Azul blue"). See docs/multi-city/sao-paulo.md.
   A side inside its window reads in the page's language wherever it shows (2026-12-15, after French pages said "RESTRICTED / SWEEPING
   NOW"): the verdict, the facts and schedule line, the other side's row, the hover card, the car pill and its label, the alerts toast
   and the watch's pushes. sweep-window-words.test.mjs runs every language page (and Buenos Aires's and Brazil's dialects) in a VM, draws
