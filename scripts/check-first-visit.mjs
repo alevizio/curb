@@ -213,10 +213,10 @@ try {
   check(!v.errors.length, 'no page errors' + (v.errors.length ? ': ' + v.errors.slice(0, 3).join(' | ') : ''));
   await v.ctx.close();
 
-  // Europe and Oceania with no map there (their twenty-five maps taken out of CITY_MAPS): zoomed out over Europe, the world's
+  // Europe and Oceania with no map there (their twenty-six maps taken out of CITY_MAPS): zoomed out over Europe, the world's
   // land and the Americas' outlines alone (Europe's and Oceania's never fetched; the world file draws their windows)
-  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo|geneva|vienna|brisbane|sydney|perth|gold-coast|melbourne|darwin|casey)"[^\n]*\n/gm, '');
-  check(home.split('\n').length - noEU.split('\n').length === 25, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Vienna, Brisbane, Sydney, Perth, the Gold Coast, Melbourne, Darwin and Casey in CITY_MAPS');
+  const home = await (await fetch(SITE + '/')).text(), noEU = home.replace(/^\{"id":"(barcelona|camden|stockholm|amsterdam|den-haag|gent|valencia|madrid|strasbourg|rennes|paris|brussels|florence|lisbon|copenhagen|malmo|geneva|vienna|prague|brisbane|sydney|perth|gold-coast|melbourne|darwin|casey)"[^\n]*\n/gm, '');
+  check(home.split('\n').length - noEU.split('\n').length === 26, 'index.html lists Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Vienna, Prague, Brisbane, Sydney, Perth, the Gold Coast, Melbourne, Darwin and Casey in CITY_MAPS');
   v = await visit({ at: 'sf', seen: true, html: noEU });
   await v.p.evaluate(() => map.setView([46, 4], 5, { animate: false }));
   await v.p.waitForFunction(() => document.querySelector('.leaflet-outlines-pane path'), { timeout: 15000, polling: 250 }).catch(() => {});
