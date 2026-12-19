@@ -272,7 +272,9 @@ try {
         && peak.facts.includes(`Fine ${fine}`) && same(peak.after, city.mixedAfterpass) && !!peak.sched && armed(peak, peak.resAfter) && peak.tip.startsWith(mix.load ? 'Loading zone until ' : 'No parking until '),
         `paid, then ${word.toLowerCase()}: in its hours "${word} / ${peak && peak.resHead}", red, the card, its fine and line, alerts for the next (${peak && [peak.verdict, peak.facts.join(' · '), new Date(peak.arm || 0).toISOString()].join(' | ')})`);
       const later = await look(mix.later, 'en');
-      check(!!later && later.kind === 'paid' && later.color === later.meter && later.ov === later.meter && /^(Paid|Metered) parking Until \d/i.test(later.verdict) && priced(later.card)
+      // (paid hours that run on past midnight end on another day, city-page.mjs paidRunEnd: São Paulo's night Zona Azul on a Sunday
+      // evening, "Until Mon 2AM")
+      check(!!later && later.kind === 'paid' && later.color === later.meter && later.ov === later.meter && /^(Paid|Metered) parking Until (?:(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) )?\d/i.test(later.verdict) && priced(later.card)
         && same(later.after, `${city.paidAfterpass} ${city.mixedAfterpass}`) && armed(later, later.resNext) && /^Paid parking /.test(later.tip),
         `paid, then ${word.toLowerCase()}: an hour after them a paid side, its card, the paid line and the city's, alerts for the next (${later && [later.verdict, later.card, new Date(later.arm || 0).toISOString()].join(' | ')})`);
     } else {
