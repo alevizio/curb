@@ -46,3 +46,43 @@ describe('a paid side that charges around the clock says so', () => {
     }
   });
 });
+
+// A paid side whose paid hours run on past midnight into the next day's (scripts/cities/city-page.mjs `paidRunEnd`: Prague's blue
+// zones from 8:00 to 6:00 the next morning, Praha 5's from Sunday 20:00 to Friday 20:00) says where they end, not the midnight its
+// day's window ends at ("Until 12AM", "Do 24:00": free after midnight), and its card a whole day as "all day". Prague's page in a
+// VM, its first paid side with the hours given, at a Prague wall time (CET, UTC+1).
+async function pragueHead(week, at, lang) {
+  const P = cityPage('prague', lang);
+  P.g.__all = await P.run('PLACE.load()');
+  P.g.__week = JSON.stringify(week);
+  const side = P.run(`(() => { for (const b of __all) for (const [, k, rules] of b.d)
+    if (rules.length && rules.every((r) => r[5] & 128) && JSON.stringify(rules.map((r) => r.slice(0, 3))) === __week) return { c: String(b.c), k };
+    return null; })()`);
+  P.clock.now = Date.parse(at);
+  Object.assign(P.g, { __c: side.c, __k: side.k });
+  P.run('drawSegments(PLACE.rowsOf(__all.find((b) => String(b.c) === __c))); const o = segCache.find((x) => x.side.key === __k); openSheet(o.group, o.side.key);');
+  const body = new El('body', {}, null), sheet = parse(P.els.sheetBody.innerHTML, new El('div', {}, body));
+  body.childNodes.push(sheet);
+  if (lang !== 'en') P.translate(body);
+  return { verdict: words(sheet.querySelector('.verdict')), hours: words(sheet.querySelector('.phours')) };
+}
+const PRAHA5 = [[0, 20, 24], [1, 0, 24], [2, 0, 24], [3, 0, 24], [4, 0, 24], [5, 0, 20]];
+const PRAHA1 = [0, 1, 2, 3, 4, 5, 6].flatMap((d) => [[d, 0, 6], [d, 8, 24]]);
+
+describe('a paid side whose hours run on past midnight says where they end (Prague)', () => {
+  it('Praha 5, paid from Sunday 20:00 to Friday 20:00: on a Tuesday and a Sunday night "Until Fri 8PM", Friday night free', async () => {
+    expect(await pragueHead(PRAHA5, '2026-12-22T12:00:00+01:00', 'en')).toEqual({ verdict: 'Paid parking Until Fri 8PM',
+      hours: 'Mon to Thu, all day · Friday, 12AM to 8PM · Sunday, 8PM to 12AM' });
+    expect((await pragueHead(PRAHA5, '2026-12-20T21:00:00+01:00', 'en')).verdict).toBe('Paid parking Until Fri 8PM');
+    expect((await pragueHead(PRAHA5, '2026-12-18T21:00:00+01:00', 'en')).verdict).toBe('Free until Sun 8PM');
+    expect(await pragueHead(PRAHA5, '2026-12-22T12:00:00+01:00', 'cs')).toEqual({ verdict: 'Placené stání Do pátku 20:00',
+      hours: 'Po\u2060–\u2060čt, celý den · pátek, 0:00\u2060–\u206020:00 · neděle, 20:00\u2060–\u206024:00' });   // (word joiners hold the dashes)
+  });
+  it('Praha 1\'s blue zone, paid 8:00 to 6:00 the next morning: "Until Wed 6AM" in the evening, "Until 6AM" after midnight', async () => {
+    expect((await pragueHead(PRAHA1, '2026-12-22T23:00:00+01:00', 'en')).verdict).toBe('Paid parking Until Wed 6AM');
+    expect((await pragueHead(PRAHA1, '2026-12-23T03:00:00+01:00', 'en')).verdict).toBe('Paid parking Until 6AM');
+    expect((await pragueHead(PRAHA1, '2026-12-22T23:00:00+01:00', 'cs')).verdict).toBe('Placené stání Do středy 6:00');
+    // Christmas Eve is a public holiday, which the blue zones don't charge on: the evening before runs to midnight only
+    expect((await pragueHead(PRAHA1, '2026-12-23T22:00:00+01:00', 'en')).verdict).toBe('Paid parking Until 12AM');
+  });
+});

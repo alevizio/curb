@@ -879,6 +879,30 @@ if(CAN_HOVER){
         + (roundClock === paidSides.length ? "'Any time'" : "(paidHours(active.rows[0])[0]||[])[0]==='Daily'?'Any time':'Until '+fmtHour(pn.toH)") + ';}'],
     ['paid around the clock: the hours', "  return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);",
       "  if(out.length===1&&out[0].to===(out[0].from+6)%7&&out[0].w===fmtHour(0)+' to '+fmtHour(24))return [['Daily','all day']];\n  return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);"]);
+  // a paid side whose paid hours run on past midnight into the next day's, the rest of the week not around the clock (Prague's: its
+  // blue zones from 8:00 to 6:00 the next morning, Praha 5's from Sunday 20:00 to Friday 20:00; one of Camden's): the head says where
+  // they end, through the windows that meet it, "Until Wed 6AM", "Until Fri 8PM" ("Do středy 6:00", "Do pátku 20:00"), not the
+  // midnight the day's window ends at ("Until 12AM", "Do 24:00", read as free after midnight), and the card a whole day "all day",
+  // not "12AM to 12AM". A city with no such side keeps its page as it was.
+  const notRound = paidSides.filter((rules) => ![0, 1, 2, 3, 4, 5, 6].every((d) => rules.some((r) => r[0] === d && +r[1] === 0 && +r[2] === 24)));
+  const runOn = notRound.filter((rules) => rules.some((r) => +r[2] === 24 && rules.some((q) => q[0] === (r[0] + 1) % 7 && +q[1] === 0))).length;
+  const wholeDay = notRound.filter((rules) => rules.some((r) => r[0] >= 0 && +r[1] === 0 && +r[2] === 24)).length;
+  if (runOn) edits.push(
+    ['paid hours that run on: the head', "'Until '+fmtHour(pn.toH);}", "'Until '+paidRunEnd(active.rows[0],pn,now);}"],
+    ['paid hours that run on: their end', 'function paidBadge(row){', `// A paid side's paid hours from the window it is in, run on through the windows that meet it (a day's paid hours to midnight and
+// the next day's from it, never past a holiday they stop on): their end, "6AM", "Wed 6AM", "Fri 8PM"; the window's own end where
+// none meets it, as before
+function paidRunEnd(row,pn,now){
+  const rules=(row&&row.kindRules)||[];let end=+pn.end;
+  for(let i=0;i<14;i++){const nx=rules.map(r=>nextSweep(r,new Date(end))).filter(n=>n&&+n.start<=end&&+n.end>end).sort((a,b)=>b.end-a.end)[0];if(!nx)break;end=+nx.end;}
+  if(end===+pn.end)return fmtHour(pn.toH);
+  const p=sfParts(new Date(end)),n=sfParts(now),h=fmtHour(p.h+p.mi/60);
+  return p.y===n.y&&p.mo===n.mo&&p.da===n.da?h:DAYLBL[new Date(Date.UTC(p.y,p.mo-1,p.da)).getUTCDay()]+' '+h;
+}
+function paidBadge(row){`]);
+  if (wholeDay) edits.push(['paid hours: a whole day', "map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')",
+    "map(r=>+r.fromhour===0&&+r.tohour===24?'all day':fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')"]);
+  if (wholeDay && roundClock) edits.push(['paid hours: a whole day, around the clock', "out[0].w===fmtHour(0)+' to '+fmtHour(24)", "out[0].w==='all day'"]);
   // a longest stay of hours and a half on the paid card (Brussels's grey zone, 4 h 30): "4½ hours max", not "270 min max"
   if (Object.values(data.paid || {}).some((p) => p.max > 60 && p.max % 60 === 30)) edits.push(['the longest stay in hours and a half', "(p.max%60?p.max+' min':",
     "(p.max>60&&p.max%60===30?Math.floor(p.max/60)+'½ hours':p.max%60?p.max+' min':"]);

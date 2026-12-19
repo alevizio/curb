@@ -1229,7 +1229,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script>window.CURB_CITY="prague";</script>
 <script src="/lib/city-configs.js?v=be35d4ef"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
-<script src="/lib/i18n-cs.js?v=5e8db9af"></script>
+<script src="/lib/i18n-cs.js?v=24d88612"></script>
 <script>window.CURB_CS&&CURB_CS.startI18n([["Twice a year, in spring and in autumn, TSK cleans each block's streets on its own day, 8:00 to 15:00, with no stopping on both sides; the paid zones (blue, violet, orange) charge visitors in their hours.","Dvakrát do roka, na jaře a na podzim, čistí TSK ulice po blocích, každý blok ve svůj den od 8:00 do 15:00. Po obou stranách ulice tehdy platí zákaz zastavení. V zónách placeného stání (modrá, fialová, oranžová) parkují návštěvníci ve stanovených hodinách za poplatek."],[" Tap where you parked for the rules."," Klepněte na místo, kde stojí vaše auto, a uvidíte pravidla."],["You're on Prague's map.","Jste na mapě Prahy."],["You're on Prague's map,","Jste na mapě Prahy,"],["Prague neighborhoods","Městské části Prahy"],[" Built on the City's open data."," Zdroj dat: otevřená data města."],["Portable signs go up about a week before. A car left there gets a fine of up to CZK 1,500 and can be moved at its owner's cost.","Přenosné značky se staví zhruba týden předem. Za auto, které tam zůstane, hrozí pokuta až 1 500 Kč a odtah na náklady provozovatele."],["Block cleaning days are TSK's summer maintenance program (LUK), one day a block in spring and one in autumn, on both sides of each street: a segment has no side. Paid zones are TSK's sections, served by Golemio, placed on OpenStreetMap streets. A street with both shows its paid zone.","Dny blokového čištění pocházejí z programu letní údržby komunikací TSK (LUK): každý blok má jeden den na jaře a jeden na podzim, vždy pro obě strany ulice, protože úseky TSK strany nerozlišují. Zóny placeného stání jsou úseky TSK z platformy Golemio, umístěné na ulice z OpenStreetMap. Kde platí obojí, mapa ukazuje placenou zónu."],["Alerts and calendar reminders run on Prague time: a cleaning day gets one alert the evening before and one 30 minutes before 8:00.","Upozornění a připomínky v kalendáři se řídí pražským časem: na den čištění přijde jedno upozornění večer předem a druhé 30 minut před 8:00."],["the block cleaning days and paid zones of every street","dny blokového čištění a zóny placeného stání v každé ulici"],["Block cleaning: Technická správa komunikací hl. m. Prahy, a.s. Paid zones: TSK via Golemio (Operátor ICT). Streets: © OpenStreetMap contributors (ODbL)","Blokové čištění: Technická správa komunikací hl. m. Prahy, a.s. Zóny placeného stání: TSK přes Golemio (Operátor ICT). Ulice: © přispěvatelé OpenStreetMap (ODbL)"],["Block cleaning: Technická správa komunikací hl. m. Prahy, a.s. Paid zones: TSK via Golemio (Operátor ICT). Streets: © OpenStreetMap contributors (ODbL).","Blokové čištění: Technická správa komunikací hl. m. Prahy, a.s. Zóny placeného stání: TSK přes Golemio (Operátor ICT). Ulice: © přispěvatelé OpenStreetMap (ODbL)."],["Pay at the meter or online with the City's virtual parking meter (parking.praha.eu), for no longer than the sign allows","Plaťte u parkovacího automatu nebo online ve virtuálních parkovacích hodinách (parking.praha.eu), nejdéle na dobu uvedenou na značce"],["Not paying: a fine of up to CZK 1,500 on the spot.","Za nezaplacené stání hrozí pokuta až 1 500 Kč na místě."],["Built on TSK's and the City's open data.","Zdroj dat: otevřená data TSK a hlavního města Prahy."],["TSK's and the City's open data","Otevřená data TSK a hlavního města Prahy"],["TSK's and the City's open data","otevřená data TSK a hlavního města Prahy"],["Up to CZK 1,500 on the spot; CZK 2,000 to 5,000 when the City's office decides (Act 361/2000 Coll., § 125c). A car left where the street is closed for cleaning can be moved at its owner's cost (Act 13/1997 Coll., § 19b)","Až 1 500 Kč na místě; 2 000 až 5 000 Kč ve správním řízení (zákon č. 361/2000 Sb., § 125c). Auto ponechané v ulici uzavřené kvůli čištění může být odtaženo na náklady provozovatele (zákon č. 13/1997 Sb., § 19b)"],["Blue zone: long-term parking permit holders park with no time limit; visitors pay online for a short stay","Modrá zóna: držitelé dlouhodobého parkovacího oprávnění parkují bez časového omezení; návštěvníci platí online za krátkodobé stání"],["Violet zone: long-term parking permit holders park with no time limit; anyone else pays at the meter or online, for no longer than the sign allows","Fialová zóna: držitelé dlouhodobého parkovacího oprávnění parkují bez časového omezení; ostatní platí u automatu nebo online, nejdéle na dobu uvedenou na dopravní značce"],["Orange zone: anyone can pay to park for the time the sign allows, online or at the meter; long-term permits don't apply","Oranžová zóna: zaparkovat může každý na dobu uvedenou na dopravní značce, po zaplacení online nebo u automatu; dlouhodobé parkovací oprávnění zde neplatí"],["Prague","Praha"]]);</script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
@@ -1667,10 +1667,10 @@ const WEEKDAY_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday',
 function paidHours(row){
   // this season's rules only, where a city's paid hours change with the months (Barcelona's beach zone, lib/city.js row.months)
   const mo=sfTodayParts().mo, rules=((row&&row.kindRules)||[]).filter(r=>!r.months||r.months.includes(mo));
-  const by=[1,2,3,4,5,6,0].map(d=>[d,rules.filter(r=>normDay(r.weekday)===d).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
+  const by=[1,2,3,4,5,6,0].map(d=>[d,rules.filter(r=>normDay(r.weekday)===d).map(r=>+r.fromhour===0&&+r.tohour===24?'all day':fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
   const out=[];
   for(const [d,w] of by){const g=out[out.length-1]; if(g&&g.w===w&&(g.to+1)%7===d)g.to=d; else out.push({from:d,to:d,w});}
-  if(out.length===1&&out[0].to===(out[0].from+6)%7&&out[0].w===fmtHour(0)+' to '+fmtHour(24))return [['Daily','all day']];
+  if(out.length===1&&out[0].to===(out[0].from+6)%7&&out[0].w==='all day')return [['Daily','all day']];
   return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);
 }
 // A paid side's days from its own rules, the head when no paid window is coming: "Mon to Sat", "Mon to Fri", "Daily", "Saturday"
@@ -1697,6 +1697,16 @@ function paidCard(row,pn){
 }
 // the other side's badge: its next paid window on a 24 h clock ("8 TO 20"; Mar del Plata's summer "8 TO 23")
 const h24=h=>Math.floor(h)+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'');
+// A paid side's paid hours from the window it is in, run on through the windows that meet it (a day's paid hours to midnight and
+// the next day's from it, never past a holiday they stop on): their end, "6AM", "Wed 6AM", "Fri 8PM"; the window's own end where
+// none meets it, as before
+function paidRunEnd(row,pn,now){
+  const rules=(row&&row.kindRules)||[];let end=+pn.end;
+  for(let i=0;i<14;i++){const nx=rules.map(r=>nextSweep(r,new Date(end))).filter(n=>n&&+n.start<=end&&+n.end>end).sort((a,b)=>b.end-a.end)[0];if(!nx)break;end=+nx.end;}
+  if(end===+pn.end)return fmtHour(pn.toH);
+  const p=sfParts(new Date(end)),n=sfParts(now),h=fmtHour(p.h+p.mi/60);
+  return p.y===n.y&&p.mo===n.mo&&p.da===n.da?h:DAYLBL[new Date(Date.UTC(p.y,p.mo-1,p.da)).getUTCDay()]+' '+h;
+}
 function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}
 
 /* perpendicular offset of a polyline by N metres (sign = side) */
@@ -2270,7 +2280,7 @@ function openSheet(group, activeKey){
   const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
   if(_kind==='paid'){const pn=paidNext(active.rows[0]);
-    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head=(paidHours(active.rows[0])[0]||[])[0]==='Daily'?'Any time':'Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
+    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head=(paidHours(active.rows[0])[0]||[])[0]==='Daily'?'Any time':'Until '+paidRunEnd(active.rows[0],pn,now);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
 
   // the active side IS the verdict at the top — list only the OTHER side(s), no repeat
   const others=group.sides.filter(s=>s!==active);
