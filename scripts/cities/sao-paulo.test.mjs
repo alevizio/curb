@@ -1,9 +1,12 @@
 // scripts/cities/sao-paulo.mjs: GeoSampa's Zona Azul lines read as CURB's rules (the layer as loaded 12 December 2026), the sides
-// placed by their parity, Brazil's, São Paulo State's and the City's holidays, São Paulo's clock, and the built data's shape.
+// placed by their parity (a block's odd side from the City's lots, its lines, its street's next blocks), the lines the City's data
+// contradicts left out, a side drawn along its lines, Brazil's, São Paulo State's and the City's holidays, São Paulo's clock, and the
+// built data's shape.
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
-import { utmToLonLat, hourOf, windowOf, hoursOf, hoursKey, keyHours, useOf, paidRules, sameStreet, nameWords, streetOf, oddSide, pieceSide, sideRule,
-  holidaysOf, cityJson, PAID, CAD_PRICE, PRICE_CHECKED, FLAG, DISTRICTS } from './sao-paulo.mjs';
+import { utmToLonLat, hourOf, windowOf, hoursOf, hoursKey, keyHours, useOf, paidRules, sameStreet, nameWords, streetOf, oddSide, pairSide,
+  voteSide, pieceSide, sideRule, zaSpans, lotStreet, doorOf, lotSide, misplaced, streetSide, MEDIAN, holidaysOf, cityJson, PAID, CAD_PRICE, PRICE_CHECKED, FLAG,
+  DISTRICTS } from './sao-paulo.mjs';
 
 const json = (p) => JSON.parse(fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
 const built = fs.existsSync(new URL('../../data/sao-paulo/segments.json', import.meta.url));
@@ -84,6 +87,65 @@ describe('street names and sides', () => {
     expect(pieceSide(p(1, true), 'R')).toBe('R');
     expect(pieceSide(p(4, false), 'R')).toBe('L');
     expect(pieceSide(p(-4, false), null)).toBe('R');
+    // its two readings apart: the odd and even lines, then the pieces off the line
+    expect(pairSide([p(9, true), p(9, true), p(2, false), p(2, false)])).toBe('L');
+    expect(pairSide([p(-5, false), p(-5, false)])).toBeNull();
+    expect(voteSide([p(-5, false), p(-5, false)])).toBe('L');
+  });
+  it('a block\'s odd side from its lots: the street as the cadastre spells it, the door numbers either side of the line', () => {
+    expect(lotStreet('R BALTHAZAR DA VEIGA', 'Rua Baltazar da Veiga')).toBe(true);
+    expect(lotStreet('R TREZE DE MAIO', 'Rua 13 de Maio')).toBe(true);
+    expect(lotStreet('R VINTE E CINCO DE MARCO', 'Rua 25 de Março')).toBe(true);
+    expect(lotStreet('R JOAO AUGUSTO MORAIS', 'Rua João Augusto de Moraes')).toBe(true);
+    expect(lotStreet('AV STO AMARO', 'Avenida Santo Amaro')).toBe(true);
+    expect(lotStreet('R JACQUES FELIX', 'Rua Baltazar da Veiga')).toBe(false);
+    expect(doorOf('634')).toBe(634);
+    expect(doorOf('79 89')).toBe(79);
+    expect(doorOf('S/N')).toBeNull();
+    // Rua Baltazar da Veiga from Rua Jacques Felix to Avenida Santo Amaro (the build's block, looking west): Nos. 589 and 609 left of the
+    // line, 592 and 634 right, so the odd side is the left; the street's middle between their fronts
+    const lots = [[589, 7, 7.1], [609, 7, 7.6], [592, -8, -8.5], [634, -8, -8.3]].map(([k, off, front]) => ({ k, off, front }));
+    expect(lotSide(lots)).toMatchObject({ odd: 'L', L: 4, R: 0 });
+    expect(lotSide(lots).mid).toBeCloseTo(-0.35, 5);
+    expect(lotSide(lots.slice(0, 2)).odd).toBeNull();   // two lots settle nothing
+    expect(lotSide([...lots, { k: 611, off: -8, front: -8 }, { k: 600, off: 8, front: 8 }]).odd).toBeNull();   // 4 of 6 agree: not 80%
+  });
+  it('leaves out what the City\'s own data contradicts: a line on its parity\'s other curb, lines the wrong way round, one far past the middle', () => {
+    const A = { id: 'a' }, B = { id: 'b' }, p = (f, odd, off, len = 20) => ({ f, odd, off, len });
+    // Rua Constantino de Sousa: two even lines and the lots' even side left; the one lying right is on the odd curb
+    expect([...misplaced([p(A, false, 3.8), p(B, false, -6.1)], { odd: 'R', mid: -0.9 })]).toEqual([[B, 'other curb']]);
+    // the odd and even lines the other way round from the lots: both
+    expect([...misplaced([p(A, true, 5), p(B, false, -5)], { odd: 'R', mid: 0 }).values()]).toEqual(['swapped', 'swapped']);
+    expect(misplaced([p(A, true, 5), p(B, false, -5)], { odd: 'L', mid: 0 }).size).toBe(0);
+    // a lone parity's line 5 m or more past the street's middle toward the other's curb (Rua Silva Bueno's even lines, 6 m on the odd side)
+    expect([...misplaced([p(A, false, 6.1)], { odd: 'L', mid: 0 })]).toEqual([[A, 'far']]);
+    // nearer the middle it stays, on its parity's side: GeoSampa's lines lie up to about 5 m off their curb (Rua Baltazar da Veiga's odd
+    // line lies 0.75 m left of the street's middle, Rua Curicharas's even one 2.3 m past it)
+    expect(misplaced([p(A, true, 0.4)], { odd: 'L', mid: -0.35 }).size).toBe(0);
+    expect(misplaced([p(A, false, 3.2)], { odd: 'L', mid: 0.9 }).size).toBe(0);
+    // a median's line goes on the side it lies, whatever its parity
+    expect(MEDIAN.test('PC RAMOS DE AZEVEDO (CANTEIRO CENTRAL FRENTE AO TEATRO)')).toBe(true);
+    expect(MEDIAN.test('R MANUEL DA NOBREGA (R A ETZEL A AV MAL ESTENIO A LIMA CANT CENTRAL)')).toBe(true);
+    expect(MEDIAN.test('LRG DO AROUCHE (AREA CENTRAL - BOLSOES)')).toBe(false);
+  });
+  it('a block\'s odd side from its street\'s next blocks: the same side, looking the same way along the street', () => {
+    const xy = ([lon, lat]) => [lon * 1e5, lat * 1e5], blk = (id, a, z, coords, name = 'Rua Augusta') => ({ id, name, ends: [a, z], coords });
+    const ends = (list) => { const m = new Map(); for (const x of list) for (const n of x.ends) { if (!m.has(n)) m.set(n, []); m.get(n).push(x); } return m; };
+    const b = blk('b', 2, 3, [[1, 0], [2, 0]]), before = blk('a', 1, 2, [[0, 0], [1, 0]]), after = blk('c', 4, 3, [[3, 0], [2, 0]]);   // (after: drawn the other way)
+    expect(streetSide(b, ends([before, b]), new Map([['a', 'L']]), xy)).toBe('L');
+    expect(streetSide(b, ends([b, after]), new Map([['c', 'L']]), xy)).toBe('R');
+    expect(streetSide(b, ends([before, b, after]), new Map([['a', 'L'], ['c', 'R']]), xy)).toBe('L');
+    expect(streetSide(b, ends([before, b, after]), new Map([['a', 'L'], ['c', 'L']]), xy)).toBeNull();   // they disagree
+    // a corner (the street turning 90°) or another street says nothing
+    const corner = blk('d', 3, 5, [[2, 0], [2, 1]]), other = blk('e', 1, 2, [[0, 0], [1, 0]], 'Rua Haddock Lobo');
+    expect(streetSide(b, ends([b, corner]), new Map([['d', 'L']]), xy)).toBeNull();
+    expect(streetSide(b, ends([other, b]), new Map([['e', 'L']]), xy)).toBeNull();
+  });
+  it('a side is drawn along its lines, to its block\'s end within 20 m of it (Rua Baltazar da Veiga\'s even side: its line 16 to 84 m of 122)', () => {
+    expect(zaSpans([[16, 84]], 122)).toEqual([[0, 84]]);
+    expect(zaSpans([[12, 108]], 122)).toEqual([[0, 122]]);   // a line from corner to corner: all the block
+    expect(zaSpans([[10, 50], [55, 110]], 122)).toEqual([[0, 122]]);   // a driveway's gap, joined
+    expect(zaSpans([[10, 40], [70, 110]], 122)).toEqual([[0, 40], [70, 122]]);   // 30 m without a line: left blank
   });
   it('a side takes the use with most curb, a quarter of the block or 30 m of it; its label by its parity', () => {
     const len = (use, m, parity = { odd: m }) => ({ use: { [use]: m }, hours: { '7-19|7-13||': m }, area: { za: m }, parity });
@@ -144,8 +206,8 @@ describe('the city\'s facts and the built data', () => {
     expect(c.credit).toMatch(/GeoSampa \/ Prefeitura de São Paulo, source CET \(CC BY-SA 4\.0\)/);
     expect(c.credit).toMatch(/OpenStreetMap contributors \(ODbL\)/);
   });
-  it.runIf(built)('the built sides: every rule paid, a CAD\'s card for each, holiday hours only on the lines that have them, sides by parity', () => {
-    const seg = json('data/sao-paulo/segments.json'), city = json('data/sao-paulo/city.json');
+  it.runIf(built)('the built sides: every rule paid, a CAD\'s card for each, holiday hours only on the lines that have them, sides by parity, along their lines', () => {
+    const seg = json('data/sao-paulo/segments.json'), city = json('data/sao-paulo/city.json'), report = json('data/sao-paulo/report.json');
     const sides = seg.b.flatMap((b) => b.d.map((d) => ({ b, lr: d[0], label: d[1], rules: d[2] })));
     expect(seg.b.length).toBeGreaterThan(3500);
     expect(sides.length).toBeGreaterThan(5000);
@@ -160,6 +222,15 @@ describe('the city\'s facts and the built data', () => {
     // every side is the odd or the even one, and a block's odd side, where it says, is its odd side's
     expect(sides.every((s) => s.label === 'Odd side' || s.label === 'Even side')).toBe(true);
     expect(sides.filter((s) => s.b.o).every((s) => (s.label === 'Odd side') === (s.lr === s.b.o))).toBe(true);
+    // the odd sides: most from the City's lots; the lines the data contradicts left out, never guessed
+    expect(report.placement.oddSide.byLots).toBeGreaterThan(0.7 * report.placement.oddSide.blocks);
+    expect(Object.keys(report.placement.leftOut.lines).sort()).toEqual(['far', 'other curb', 'side unknown', 'swapped']);
+    // Rua Baltazar da Veiga (Street View, 18 December): the odd side's Zona Azul all along, the even side's only along its line, from
+    // Rua Jacques Felix to No. 592 (No. 634 on is "Proibido estacionar"); the odd side the south, as its lots number it
+    const balt = seg.b.filter((b) => b.c.startsWith('303987813-303987724'));
+    expect(balt.map((b) => b.c)).toEqual(['303987813-303987724.1', '303987813-303987724.2']);
+    expect(balt.every((b) => b.o === 'L')).toBe(true);
+    expect(balt.map((b) => b.d.map((d) => d[1]))).toEqual([['Odd side', 'Even side'], ['Odd side']]);
     // by Ibirapuera, the park's card, weekends and holidays; in the Jardins the general rule
     const quarto = sides.filter((s) => s.b.s === 'Avenida Quarto Centenário');
     expect(quarto.length).toBeGreaterThan(0);

@@ -11,7 +11,10 @@
 //      piece on the centerline takes the side its parity has on that block. data/sao-paulo/segments.json is a derived database of
 //      both, offered under the ODbL and, for the City's content, CC BY-SA 4.0 (its _meta says so).
 //   3. GeoSampa's districts (geoportal:distrito_municipal, CC BY-SA 4.0): each block's neighborhood, the district it lies in.
-//   4. Brazil's national holidays, São Paulo State's (9 July) and the City's (25 January, Good Friday, Corpus Christi): the City's
+//   4. GeoSampa's lots (geoportal:lote_cidadao, CC BY-SA 4.0), those within 40 m of a line: each lot's street and door number say
+//      which side of a block is odd, and a line the lots put on the other parity's curb is left out (read only for that, never
+//      published). A street's lines can lie 5 m off their curb, so a block's lots settle its odd side before its lines do.
+//   5. Brazil's national holidays, São Paulo State's (9 July) and the City's (25 January, Good Friday, Corpus Christi): the City's
 //      2026 calendar (Decreto 64.862/2025), and the same laws for 2027.
 //
 // The rules (docs/multi-city/sao-paulo.md), from CET's and the City's own pages: a Zona Azul space is paid with a Cartão Azul
@@ -28,7 +31,7 @@
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ws, r6, tally, easter, projector, lenOf, blocksOf, piecesOf, cacheIn, fetchRetry, OVERPASS, inPolys, polysOf } from './france.mjs';
-import { sideSpans, cutsOf, sliceLine, crossNames, WHOLE, GAP } from './lisbon.mjs';
+import { spansOf, cutsOf, sliceLine, crossNames, GAP, SNAP } from './lisbon.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = ROOT + 'data/sao-paulo/';
@@ -40,6 +43,7 @@ const WFS = 'https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/ows?service=WFS
 export const SOURCES = {
   zonaAzul: { url: WFS + 'geoportal:zona_azul', file: 'zona-azul.json', page: 'https://geosampa.prefeitura.sp.gov.br/' },
   districts: { url: WFS + 'geoportal:distrito_municipal', file: 'distritos.json', page: 'https://geosampa.prefeitura.sp.gov.br/' },
+  lots: { url: 'https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/wfs', file: 'lotes.json', page: 'https://geosampa.prefeitura.sp.gov.br/' },
   osm: { file: 'osm-ways.json', page: 'https://www.openstreetmap.org/copyright' },
   parks: { file: 'osm-parks.json', page: 'https://www.openstreetmap.org/copyright' },
 };
@@ -241,6 +245,13 @@ export function blockIndex(xy, blocks, CELL = 50) {
 
 export const SURE = 2;    // a piece this far off the centerline (m) or more says which side it lies on
 export const APART = 3;   // a block's odd and even curb lines whose offsets differ this much (m) or more say which is left
+// A line along a median ("PC RAMOS DE AZEVEDO (CANTEIRO CENTRAL FRENTE AO TEATRO)", "AV SARG MARIO KOZEL FO (CANTEIRO CENTRAL DEFRONTE
+// LADO PAR)"): its parity names the carriageway, not a curb its lots front, so it goes on the side it lies and never says which side
+// of the block is odd.
+export const MEDIAN = /\bCANT(EIRO)? CENTRAL\b/;
+// A piece's side where nothing settles its block's odd side (nor a median's): the side it lies, LIES_M m or more off the line (the
+// lots find 85% of the pieces 1 to 2 m off the line on their parity's side, 61% of those nearer it); nearer, left out, never guessed.
+export const LIES_M = 1;
 /**
  * The odd side of a block: a street's odd numbers are all on one side, so one side of each block. Where the block has both lines,
  * odd and even (10 m of each), the one further left is the left curb, even when OpenStreetMap's centerline runs off the middle of
@@ -248,12 +259,19 @@ export const APART = 3;   // a block's odd and even curb lines whose offsets dif
  * piece lying left: odd is left; a PAR one lying left: odd is right), by length, 80% agreeing. → 'L', 'R' or null.
  */
 export function oddSide(pieces) {
+  return pairSide(pieces) || voteSide(pieces);
+}
+/** oddSide's first reading: a block's odd and even lines (10 m of each) 3 m or more apart, the one further left the left curb
+ *  (GeoSampa's pairs agree with the City's lots on 99.8% of the blocks both settle). → 'L', 'R' or null. */
+export function pairSide(pieces) {
   const m = { odd: [0, 0], even: [0, 0] };
   for (const p of pieces) { const k = p.odd ? 'odd' : 'even'; m[k][0] += p.off * p.len; m[k][1] += p.len; }
-  if (m.odd[1] >= 10 && m.even[1] >= 10) {
-    const o = m.odd[0] / m.odd[1], e = m.even[0] / m.even[1];
-    if (Math.abs(o - e) >= APART) return o > e ? 'L' : 'R';
-  }
+  if (m.odd[1] < 10 || m.even[1] < 10) return null;
+  const o = m.odd[0] / m.odd[1], e = m.even[0] / m.even[1];
+  return Math.abs(o - e) >= APART ? (o > e ? 'L' : 'R') : null;
+}
+/** oddSide's second: its pieces clearly off the line, each saying which side its parity is on, 80% agreeing. → 'L', 'R' or null. */
+export function voteSide(pieces) {
   const v = { L: 0, R: 0 };
   for (const p of pieces) {
     if (Math.abs(p.off) < SURE) continue;
@@ -266,6 +284,137 @@ export function oddSide(pieces) {
 /** A piece's side: its parity's side on the block (`odd`, the block's odd side), else, where the block's odd side isn't settled,
  *  the side it lies on. */
 export const pieceSide = (p, odd) => (odd ? (p.odd ? odd : odd === 'L' ? 'R' : 'L') : p.off > 0 ? 'L' : 'R');
+
+// ---------- which side is odd: the City's lots and their door numbers --------------------------------------------------------------
+
+// The cadastre's spellings and OpenStreetMap's: BALTHAZAR / BALTAZAR, YPIRANGA / IPIRANGA, MORAES / MORAIS, LUIZ / LUIS, BRAZ / BRÁS,
+// numbers as words ("Rua 13 de Maio", "R TREZE DE MAIO"; "Rua 25 de Março", "R VINTE E CINCO DE MARCO")
+const NUM = ['', 'UM', 'DOIS', 'TRES', 'QUATRO', 'CINCO', 'SEIS', 'SETE', 'OITO', 'NOVE', 'DEZ', 'ONZE', 'DOZE', 'TREZE', 'QUATORZE', 'QUINZE',
+  'DEZESSEIS', 'DEZESSETE', 'DEZOITO', 'DEZENOVE', 'VINTE'];
+const numWords = (n) => (n <= 20 ? [NUM[n]] : n < 30 ? ['VINTE', NUM[n - 20]] : n === 30 ? ['TRINTA'] : ['TRINTA', 'UM']);
+const spelled = (w) => w.replace(/TH/g, 'T').replace(/PH/g, 'F').replace(/Y/g, 'I').replace(/AE/g, 'AI').replace(/Z/g, 'S').replace(/(.)\1/g, '$1');
+export const lotWords = (s) => nameWords(s).flatMap((w) => (/^\d+$/.test(w) && +w >= 1 && +w <= 31 ? numWords(+w) : [w])).map(spelled);
+/** Whether a lot's street (the cadastre's "R BALTHAZAR DA VEIGA") is a block's (OpenStreetMap's "Rua Baltazar da Veiga"). */
+export function lotStreet(lot, osm) { const a = lotWords(lot), b = lotWords(osm); return sameStreet(a, b) || sameStreet(b, a); }
+/** A lot's door number, the first of "79 89"; null for none ("S/N"). */
+export const doorOf = (s) => { const m = /^\s*(\d+)/.exec(ws(s)); return m ? +m[1] : null; };
+// a point against a block's line (metres): how far along it (t) and off it (+ left, - right looking along it)
+function along(p, m) {
+  let best = null, run = 0;
+  for (let i = 1; i < p.length; i++) {
+    const [x1, y1] = p[i - 1], [x2, y2] = p[i], dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+    if (!l2) continue;
+    const s = Math.max(0, Math.min(1, ((m[0] - x1) * dx + (m[1] - y1) * dy) / l2)), d = Math.hypot(m[0] - x1 - s * dx, m[1] - y1 - s * dy);
+    if (!best || d < best.d) best = { d, t: run + s * Math.sqrt(l2), off: (dx * (m[1] - y1) - dy * (m[0] - x1) > 0 ? 1 : -1) * d };
+    run += Math.sqrt(l2);
+  }
+  return { ...best, len: run };
+}
+export const LOT = { min: 3, agree: 0.8, near: 60, front: 25 };
+/**
+ * GeoSampa's lots (the cache's lotes.json: each lot's street, door number and outline) on a 100 m grid. `of(b)`: the lots of block b's
+ * own street along it, each { k: its door number, off: its middle's offset (m, + left of the line), front: its nearest corner's }, the
+ * middle 3 to 60 m off the line and 3 m or more inside the block's ends.
+ */
+export function lotIndex(xy, lots) {
+  const CELL = 100, cell = (v) => Math.floor(v / CELL), grid = new Map(), same = new Map();
+  for (const l of lots) {
+    const k = doorOf(l.n);
+    if (k == null || !Array.isArray(l.g) || l.g.length < 3) continue;
+    const ring = l.g.map(([E, N]) => xy(utmToLonLat(E, N))), c = ring.reduce((m, q) => [m[0] + q[0] / ring.length, m[1] + q[1] / ring.length], [0, 0]);
+    const key = cell(c[0]) + ',' + cell(c[1]);
+    if (!grid.has(key)) grid.set(key, []);
+    grid.get(key).push({ s: l.s, k, c, ring });
+  }
+  const named = (s, name) => { const k = s + '|' + name; if (!same.has(k)) same.set(k, lotStreet(s, name)); return same.get(k); };
+  function of(b) {
+    const out = [];
+    if (!b.name) return out;
+    const p = b.coords.map(xy), xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+    for (let cx = cell(Math.min(...xs) - LOT.near); cx <= cell(Math.max(...xs) + LOT.near); cx++)
+      for (let cy = cell(Math.min(...ys) - LOT.near); cy <= cell(Math.max(...ys) + LOT.near); cy++)
+        for (const l of grid.get(cx + ',' + cy) || []) {
+          if (!named(l.s, b.name)) continue;
+          const f = along(p, l.c);
+          if (f.t < 3 || f.t > f.len - 3 || Math.abs(f.off) < 3 || Math.abs(f.off) > LOT.near) continue;
+          const front = l.ring.map((q) => along(p, q).off).filter((o) => Math.sign(o) === Math.sign(f.off)).reduce((m, o) => (Math.abs(o) < Math.abs(m) ? o : m), f.off);
+          out.push({ k: l.k, off: f.off, front });
+        }
+    return out;
+  }
+  return { of };
+}
+/**
+ * A block's odd side from its lots (lotIndex): an odd door left of the line, or an even one right of it, says odd is left; 'L' or 'R'
+ * where 3 or more say it and 80% agree, else null. `mid`: the street's middle (m off the line) between where each side's lots front
+ * it (the median of their nearest corners within 25 m of the line); 0, the line, where a side has none.
+ */
+export function lotSide(lots) {
+  let L = 0, R = 0;
+  for (const l of lots) if ((l.k % 2 === 1) === (l.off > 0)) L++; else R++;
+  const n = L + R, odd = n >= LOT.min && Math.max(L, R) >= LOT.agree * n ? (L > R ? 'L' : 'R') : null;
+  const med = (a) => { const s = a.slice().sort((x, y) => x - y); return s.length ? s[Math.floor(s.length / 2)] : null; };
+  const fL = med(lots.filter((l) => l.off > 0 && Math.abs(l.front) <= LOT.front).map((l) => l.front));
+  const fR = med(lots.filter((l) => l.off < 0 && Math.abs(l.front) <= LOT.front).map((l) => l.front));
+  return { odd, L, R, mid: fL != null && fR != null ? (fL + fR) / 2 : 0 };
+}
+/**
+ * A block's odd side from the next blocks of its street, a street's odd numbers running on along it: each block of the same name
+ * meeting it end to end, the street turning 45° or less there, whose odd side is settled (`strong`: id → 'L' | 'R' | null, by its
+ * lots or by its odd and even lines) says it, the same side looking the same way along the street. → 'L' or 'R' where they all
+ * agree, else null. `ends`: node → the blocks ending there.
+ */
+export function streetSide(b, ends, strong, xy) {
+  if (!b.name) return null;
+  const p = b.coords.map(xy), says = new Set();
+  const tangent = (q, end) => { const [a, z] = end ? [q[q.length - 2], q[q.length - 1]] : [q[0], q[1]], l = Math.hypot(z[0] - a[0], z[1] - a[1]) || 1; return [(z[0] - a[0]) / l, (z[1] - a[1]) / l]; };
+  b.ends.forEach((node, i) => {
+    for (const n of ends.get(node) || []) {
+      const odd = n !== b && n.name === b.name && strong.get(n.id);
+      if (!odd || n.ends[0] === n.ends[1]) continue;
+      const j = n.ends[0] === node ? 0 : 1, same = i !== j;   // n runs the way b does along the street where it meets b's other end
+      const t = tangent(p, i), u = tangent(n.coords.map(xy), j), k = same ? 1 : -1;
+      if ((t[0] * u[0] + t[1] * u[1]) * k < Math.SQRT1_2) continue;   // a turn of more than 45°: a corner, not the street running on
+      says.add(same ? odd : odd === 'L' ? 'R' : 'L');
+    }
+  });
+  return says.size === 1 ? [...says][0] : null;
+}
+export const OPPOSITE = 6;   // two lines of one parity this far apart (m) lie on the street's two curbs (a block's odd and even lines: 6 to 14 m)
+export const FAR = 5;        // a line this far (m) past the street's middle, toward the other parity's curb, lies on that curb
+/**
+ * The lines the City's own data contradicts on a block whose lots (or its street's next blocks) settle its odd side (`ls`, lotSide):
+ * left out, never guessed. A GeoSampa line lies up to about 5 m off its curb (on the blocks with both lines, the middle between them
+ * lies 3 m or more off the street's middle on a third, 4 m or more on a quarter, up to 9 m), so only a line clearly on the other curb
+ * counts. → Map(line → why):
+ * - 'other curb': a line 6 m or more from the one of its parity lying furthest toward that parity's curb (two lines of one parity on
+ *   the street's two curbs: Rua Constantino de Sousa's even lines);
+ * - 'swapped': the odd and even lines (10 m of each, 3 m apart or more) in the order the lots contradict;
+ * - 'far': on a block without both, a line 5 m or more past the street's middle toward the other parity's curb.
+ * pieces: [{ f: its line, odd, off, len }].
+ */
+export function misplaced(pieces, ls) {
+  const by = new Map();
+  for (const q of pieces) { if (!by.has(q.f)) by.set(q.f, { f: q.f, odd: q.odd, off: 0, len: 0 }); const l = by.get(q.f); l.off += q.off * q.len; l.len += q.len; }
+  const lines = [...by.values()].map((l) => ({ ...l, off: l.off / l.len })), out = new Map();
+  // how far a line lies from x toward the other parity's curb (negative: toward its own)
+  const sideOf = (odd) => (odd ? ls.odd : ls.odd === 'L' ? 'R' : 'L'), toward = (l, x) => (sideOf(l.odd) === 'L' ? x - l.off : l.off - x);
+  for (const odd of [true, false]) {
+    const g = lines.filter((l) => l.odd === odd);
+    if (g.length < 2) continue;
+    const ref = g.reduce((a, l) => (toward(l, a.off) < 0 ? l : a));   // the line furthest toward its parity's curb
+    for (const l of g) if (toward(l, ref.off) >= OPPOSITE) out.set(l.f, 'other curb');
+  }
+  const left = lines.filter((l) => !out.has(l.f));
+  const mean = (odd) => { const g = left.filter((l) => l.odd === odd), t = g.reduce((s, l) => s + l.len, 0); return t >= 10 ? g.reduce((s, l) => s + l.off * l.len, 0) / t : null; };
+  const o = mean(true), e = mean(false);
+  if (o != null && e != null && Math.abs(o - e) >= APART) {
+    if ((o > e ? 'L' : 'R') !== ls.odd) for (const l of left) out.set(l.f, 'swapped');
+    return out;
+  }
+  for (const l of left) if (toward(l, ls.mid) >= FAR) out.set(l.f, 'far');
+  return out;
+}
 
 const topOf = (o) => Object.entries(o).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] || '';
 export const MIN_M = 5;          // a side's rule needs one space's worth of curb
@@ -282,6 +431,18 @@ export function sideRule(len, blockLen) {
   if (use !== 'paid') return { skip: `mostly ${use}` };
   const hours = topOf(len.hours), area = topOf(len.area);
   return { use, hours, area, rules: paidRules(hours, area), label: (len.parity.odd || 0) > (len.parity.even || 0) ? 'Odd side' : 'Even side' };
+}
+export const CORNER = 20;   // a stretch this close (m) to its block's end runs to it: the cross street's half, the 5 m the CTB keeps clear at a corner (art. 181, I), a space
+/** Where a kept side is drawn: along its lines (joined across GAP m, Lisbon's), each stretch run to the block's end where it stops
+ *  within CORNER m of it, a space (SNAP m) at least; all its block when that leaves none of it out. Stricter than Lisbon's sideSpans,
+ *  which draws a side whole once its lines cover 60% of it: GeoSampa's lines end where the Zona Azul does (Rua Baltazar da Veiga's even
+ *  side, its line 16 to 84 m of 122, "Proibido estacionar" from No. 634 to Avenida Santo Amaro). */
+export function zaSpans(stretches, len) {
+  return spansOf(spansOf(stretches, len).map(([a, b]) => {
+    if (a < CORNER) a = 0;
+    if (len - b < CORNER) b = len;
+    return b - a >= SNAP ? [a, b] : b === len ? [Math.max(0, len - SNAP), len] : [a, Math.min(len, a + SNAP)];
+  }), len, 0);
 }
 
 // ---------- the holidays: Brazil's, São Paulo State's and the City's -----------------------------------------------------------
@@ -359,6 +520,35 @@ function parkPolys(osm) {
   }
   return out;
 }
+export const LOT_M = 40;   // the lots read for a street's sides: those within this many metres of a Zona Azul line
+/** GeoSampa's WFS 2.0 query (POSTed) for its lots (geoportal:lote_cidadao: each lot's street, door number and outline) within
+ *  LOT_M m of `lines` (each a list of [E, N], EPSG:31983). */
+export function lotsQuery(lines) {
+  const curves = lines.map((c) => `<gml:curveMember><gml:LineString><gml:posList>${c.map(([E, N]) => `${E.toFixed(1)} ${N.toFixed(1)}`).join(' ')}</gml:posList></gml:LineString></gml:curveMember>`).join('');
+  return '<wfs:GetFeature service="WFS" version="2.0.0" outputFormat="application/json" count="20000" xmlns:wfs="http://www.opengis.net/wfs/2.0" xmlns:fes="http://www.opengis.net/fes/2.0" xmlns:gml="http://www.opengis.net/gml/3.2">'
+    + '<wfs:Query typeNames="geoportal:lote_cidadao" srsName="urn:ogc:def:crs:EPSG::31983">'
+    + ['cd_numero_porta', 'nm_logradouro_completo', 'ge_poligono'].map((p) => `<wfs:PropertyName>${p}</wfs:PropertyName>`).join('')
+    + `<fes:Filter><fes:DWithin><fes:ValueReference>ge_poligono</fes:ValueReference><gml:MultiCurve srsName="urn:ogc:def:crs:EPSG::31983">${curves}</gml:MultiCurve>`
+    + `<fes:Distance uom="m">${LOT_M}</fes:Distance></fes:DWithin></fes:Filter></wfs:Query></wfs:GetFeature>`;
+}
+/** The lots near the Zona Azul lines, one query per 0.005° cell of the lines' first points → the cache's JSON: { lots: [{ s: street,
+ *  n: door number, g: outline [[E, N], ...] (0.1 m) }] }, each lot once. */
+export async function fetchLots(rows) {
+  const groups = new Map();
+  for (const f of rows) { const k = `${Math.floor(f.ll[0][0] / 0.005)},${Math.floor(f.ll[0][1] / 0.005)}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(f.geometry.coordinates); }
+  const lots = new Map(), r1 = (v) => Math.round(v * 10) / 10;
+  let n = 0;
+  for (const [k, lines] of [...groups].sort(([a], [b]) => a.localeCompare(b))) {
+    const j = await (await fetchRetry(SOURCES.lots.url, { method: 'POST', headers: { 'Content-Type': 'text/xml' }, body: lotsQuery(lines) }, { log })).json();
+    if (!Array.isArray(j.features) || j.numberReturned < j.numberMatched) throw new Error(`GeoSampa lots, cell ${k}: ${j.numberReturned} of ${j.numberMatched}`);
+    for (const f of j.features) {
+      const g = f.geometry, ring = g && (g.type === 'MultiPolygon' ? g.coordinates[0][0] : g.type === 'Polygon' ? g.coordinates[0] : null);
+      if (ring) lots.set(f.id, { s: ws(f.properties.nm_logradouro_completo), n: ws(f.properties.cd_numero_porta), g: ring.map(([E, N]) => [r1(E), r1(N)]) });
+    }
+    if (++n % 50 === 0) log(`lots: ${n} of ${groups.size} cells, ${lots.size} lots`);
+  }
+  return JSON.stringify({ layer: 'geoportal:lote_cidadao', within: LOT_M, lots: [...lots.values()] });
+}
 
 // ---------- build ------------------------------------------------------------------------------------------------------------
 
@@ -381,7 +571,9 @@ async function main() {
   const cells = new Set(rows.flatMap((f) => f.ll.map(([lo, la]) => `${Math.floor(lo / 0.005)},${Math.floor(la / 0.005)}`)));
   const osm = JSON.parse(await cached(SOURCES.osm.file, () => overpassQuery(roadsQuery(cells)), refresh));
   const parks = parkPolys(JSON.parse(await cached(SOURCES.parks.file, () => overpassQuery(PARKS_QUERY), refresh)));
-  log(`${rows.length} Zona Azul lines, ${osm.elements.length} OSM ways in ${cells.size} cells, ${parks.length} parks`);
+  const { lots } = JSON.parse(await cached(SOURCES.lots.file, () => fetchLots(rows), refresh));
+  if (!Array.isArray(lots) || lots.length < 40000) throw new Error(`GeoSampa lots: ${lots && lots.length} (the layer or its query changed)`);
+  log(`${rows.length} Zona Azul lines, ${osm.elements.length} OSM ways in ${cells.size} cells, ${parks.length} parks, ${lots.length} lots`);
 
   // the named parks: a line's nearest within 600 m
   const parkOf = Object.fromEntries(Object.keys(PARKS).map((k) => [k, parks.filter((p) => PARKS[k].test(p.name || ''))]));
@@ -414,24 +606,43 @@ async function main() {
       const hit = index.near(m, l ? [(z[0] - a[0]) / l, (z[1] - a[1]) / l] : null, street);
       if (!hit) continue;
       got++; if (hit.named) named++;
-      placed.push({ f, u, b: hit.b, t: hit.t, off: hit.off, len: q.len, odd: ws(p.tx_lado) === 'IMPAR', named: hit.named });
+      placed.push({ f, u, b: hit.b, t: hit.t, off: hit.off, len: q.len, odd: ws(p.tx_lado) === 'IMPAR', named: hit.named, median: MEDIAN.test(ws(p.nm_local)) });
     }
     if (!got) unplaced.push(`${ws(p.nm_local)} (${ws(p.tx_lado)}, ${u.use})`);
   }
   log(`${placed.length} of ${pieces} pieces placed (${named} on their own street); ${unplaced.length} lines not placed`);
 
-  // 2. each block's odd side, from its pieces off the line; each piece's side
+  // 2. each block's odd side: its lots' door numbers where they settle it, else its pieces off the line; each piece on its parity's
+  // side, but the lines the lots contradict (misplaced) and those on a block neither settles, left out
   const byBlock = new Map();
   for (const q of placed) { if (!byBlock.has(q.b.id)) byBlock.set(q.b.id, []); byBlock.get(q.b.id).push(q); }
-  const bySide = new Map(), oddOf = new Map();
+  // (a block's lots, else its odd and even lines, else the next blocks of its street, else its pieces clearly off the line)
+  const lotIdx = lotIndex(xy, lots), bySide = new Map(), oddOf = new Map(), lotOf = new Map(), strong = new Map(), endsOf = new Map();
+  // (a median's lines, MEDIAN, aren't read for the block's odd side: they lie along the median, on the side they lie)
+  const curbOf = (list) => list.filter((q) => !q.median);
+  for (const [id, list] of byBlock) { const ls = lotSide(lotIdx.of(blockById.get(id))); lotOf.set(id, ls); strong.set(id, ls.odd || pairSide(curbOf(list))); }
+  for (const b of blocks) for (const n of b.ends) { if (!endsOf.has(n)) endsOf.set(n, []); endsOf.get(n).push(b); }
+  const settled = { lots: 0, pair: 0, street: 0, vote: 0, neither: 0, linesAgainstLots: 0 }, outLines = new Map(), outM = {}, outEx = [];
   let byParity = 0, parityAgainst = 0, parityChecked = 0;
   for (const [id, list] of byBlock) {
-    const odd = oddSide(list);
+    const b = blockById.get(id), ls = lotOf.get(id), curb = curbOf(list);
+    const pair = !ls.odd && pairSide(curb), street = !ls.odd && !pair && streetSide(b, endsOf, strong, xy);
+    const vote = !ls.odd && !pair && !street && voteSide(curb), odd = ls.odd || pair || street || vote || null, byLines = oddSide(curb);
+    settled[ls.odd ? 'lots' : pair ? 'pair' : street ? 'street' : vote ? 'vote' : 'neither']++;
+    if (ls.odd && byLines && byLines !== ls.odd) settled.linesAgainstLots++;
     oddOf.set(id, odd);
+    const bad = ls.odd ? misplaced(curb, ls) : street ? misplaced(curb, { odd: street, mid: 0 }) : new Map();
     for (const q of list) {
-      const side = pieceSide(q, odd), lies = q.off > 0 ? 'L' : 'R';
-      if (odd && side !== lies) byParity++;
-      if (Math.abs(q.off) >= SURE && odd) { parityChecked += q.len; if (side !== lies) parityAgainst += q.len; }
+      const lone = q.median || !odd, why = lone ? Math.abs(q.off) < LIES_M && 'side unknown' : bad.get(q.f);
+      if (why) {
+        outM[why] = (outM[why] || 0) + q.len;
+        if (!outLines.has(q.f)) { outLines.set(q.f, why); if (outEx.length < 40) outEx.push(`${ws(q.f.properties.nm_local)} (${ws(q.f.properties.tx_lado)}, ${b.name || id}): ${why}`); }
+        continue;
+      }
+      const lies = q.off > 0 ? 'L' : 'R', side = lone ? lies : pieceSide(q, odd);
+      // (a piece placed where it lies, a median's or one on a block nothing settles, says nothing of its parity)
+      if (!lone && side !== lies) byParity++;
+      if (!lone && Math.abs(q.off) >= SURE) { parityChecked += q.len; if (side !== lies) parityAgainst += q.len; }
       const k = id + '|' + side;
       if (!bySide.has(k)) bySide.set(k, { use: {}, hours: {}, area: {}, parity: {}, street: {}, at: {}, pieces: [] });
       const s = bySide.get(k), add = (o, x, n = q.len) => { o[x] = (o[x] || 0) + n; };
@@ -447,7 +658,7 @@ async function main() {
   for (const [k, s] of bySide) {
     const b = blockById.get(k.split('|')[0]), r = sideRule(s, b.len);
     if (r.skip) { skipped.push({ side: k, street: b.name, why: r.skip }); continue; }
-    sideOut.set(k, { ...r, s, spans: sideSpans(s.at.paid, b.len) });
+    sideOut.set(k, { ...r, s, spans: zaSpans(s.at.paid, b.len) });
   }
 
   // the districts: a block's is the one its middle lies in
@@ -461,7 +672,7 @@ async function main() {
   const cross = crossNames(blocks);
   const sidesOf = new Map();
   for (const [k, v] of sideOut) { const [id, lr] = k.split('|'); if (!sidesOf.has(id)) sidesOf.set(id, []); sidesOf.get(id).push([lr, v]); }
-  const out = [], counts = { za: 0, parque: 0, pacaembu: 0 }, partial = { sides: 0, examples: [] }, labelMixed = [];
+  const out = [], counts = Object.fromEntries(Object.keys(PAID).map((k) => [k, 0])), partial = { sides: 0, examples: [] }, labelMixed = [];
   let unnamedStreet = 0, nSides = 0, cutBlocks = 0, withOdd = 0;
   for (const [id, sides] of sidesOf) {
     const b = blockById.get(id), [a, z] = cross.get(b), odd = oddOf.get(id);
@@ -522,12 +733,12 @@ async function main() {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, preview: true, sources: [PAGES.licence, SOURCES.osm.page],
       license: 'A derived database of OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright) and of the Prefeitura de São Paulo\'s Zona Azul layer (GeoSampa, source CET, CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/); this file is offered under the ODbL 1.0, and the City\'s content in it under CC BY-SA 4.0, crediting GeoSampa / Prefeitura de São Paulo (source: CET).',
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".1", ".2" a piece of a block cut where its sides begin and end); paid sides (Zona Azul, flag 128: weekdays, Saturday and Sunday rules that holidays stop, and holiday hours as rules on the dates list `hol`, flag 128 | 1; the rate named by rule[7] in `paid`); o = the odd side; a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".1", ".2" a piece of a block cut where its sides begin and end); paid sides (Zona Azul, flag 128: weekdays, Saturday and Sunday rules that holidays stop, and holiday hours as rules on the dates list `hol`, flag 128 | 1; the rate named by rule[7] in `paid`); o = the odd side (from the City\'s lots where they settle it); a side not listed is not in the data' },
     paid: PAID,
     dates: { hol: Object.keys(holidays) },
     b: out }));
   const city = cityJson({ bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map((v) => +v.toFixed(4))),
-    neighborhoods, holidays, fetched: { za: fetched(SOURCES.zonaAzul.file), osm: fetched(SOURCES.osm.file), districts: fetched(SOURCES.districts.file) } });
+    neighborhoods, holidays, fetched: { za: fetched(SOURCES.zonaAzul.file), osm: fetched(SOURCES.osm.file), districts: fetched(SOURCES.districts.file), lots: fetched(SOURCES.lots.file) } });
   fs.writeFileSync(OUT + 'city.json', JSON.stringify(city, null, 1) + '\n');
   const why = tally(lineUse.filter((u) => u.why), (u) => u.why);
   const props = rows.map((f) => f.properties);
@@ -545,15 +756,19 @@ async function main() {
       leftOut: why,
     },
     placement: {
-      method: 'Each line cut into 5 m pieces; each piece on the nearest OSM block of its street (the layer\'s abbreviated name matched word by word) within 30 m running within 37° of it, else any street within 10 m; its side the one its parity (PAR / IMPAR) has on that block. A street\'s odd numbers are all on one side: where a block has both lines (10 m of each) whose offsets differ by 3 m or more, the one further left is the left curb; else its pieces 2 m or more off the line say it (80% agreeing); a block neither settles keeps each piece on the side it lies. A side takes the use with the most curb, kept with 5 m of it and a quarter of the block\'s curb (less 20 m of corners) or 30 m.',
+      method: 'Each line cut into 5 m pieces; each piece on the nearest OSM block of its street (the layer\'s abbreviated name matched word by word) within 30 m running within 37° of it, else any street within 10 m; its side the one its parity (PAR / IMPAR) has on that block. A block\'s odd side: its own street\'s lots (GeoSampa\'s lote_cidadao, within 40 m of a line) by their door numbers, an odd door left of the line or an even one right of it saying odd is left, where 3 or more say it and 80% agree; else its lines, where a block has both (10 m of each) whose offsets differ by 3 m or more, the one further left the left curb; else the next blocks of its street settled so, all agreeing (a street\'s odd numbers run on along it; the street turning 45° or less where they meet); else its pieces 2 m or more off the line (80% agreeing). A block none of these settles keeps each piece on the side it lies, 1 m or more off the line (a median\'s line too); nearer it, left out. Left out, never guessed, on a block the lots or its street settle: a line 6 m or more from another of its parity toward the other parity\'s curb, the odd and even lines in the order the lots contradict, and on a block without both a line 5 m or more past the street\'s middle (between its lots\' fronts) toward the other parity\'s curb. A side takes the use with the most curb, kept with 5 m of it and a quarter of the block\'s curb (less 20 m of corners) or 30 m.',
       pieces, placed: placed.length, onOwnStreet: named, movedByParity: byParity,
+      oddSide: { blocks: byBlock.size, byLots: settled.lots, byOddAndEvenLines: settled.pair, byTheStreetsNextBlocks: settled.street, byLinesOffTheLine: settled.vote,
+        neither: settled.neither, linesAgainstLots: settled.linesAgainstLots,
+        note: 'how each block\'s odd side was settled, in that order; linesAgainstLots: blocks the lots settle where the lines alone would have put it the other way (the lots win)' },
+      leftOut: { lines: tally([...outLines.values()], (w) => w), metres: Object.fromEntries(Object.entries(outM).map(([k, v]) => [k, Math.round(v)])), examples: outEx },
       parityCheck: { metresOffTheLine: Math.round(parityChecked), againstTheirBlock: Math.round(parityAgainst), share: +(parityAgainst / Math.max(1, parityChecked)).toFixed(3),
         note: 'pieces 2 m or more off the line on a block whose odd side is settled: the metres lying on the other side than their parity\'s (moved to it)' },
       linesNotPlaced: unplaced.length, notPlacedExamples: unplaced.slice(0, 25),
     },
     sides: { placed: bySide.size, kept: nSides, skipped: tally(skipped, (x) => x.why), skippedExamples: skipped.slice(0, 15).map((x) => `${x.street} (${x.side}): ${x.why}`),
       mixedParity: labelMixed.length, mixedParityExamples: labelMixed.slice(0, 10),
-      alongLines: { rule: `a side whose own lines cover under ${WHOLE * 100}% of its curb is drawn only along them (lines under ${GAP} m apart as one stretch), the block cut into pieces where its sides begin and end`,
+      alongLines: { rule: `a side is drawn along its lines (lines under ${GAP} m apart as one stretch), each stretch run to the block's end where it stops within ${CORNER} m of it; all its block when that leaves none of it out; the block cut into pieces where its sides begin and end`,
         sides: partial.sides, blocksCut: cutBlocks, examples: partial.examples.slice(0, 15) } },
     out: { blocks: sidesOf.size, entries: out.length, sides: nSides, bothSides: out.filter((x) => x.d.length === 2).length, byArea: counts, withOddSide: withOdd, unnamedStreet,
       districts: Object.keys(byHood).length, byHours: tally([...sideOut.values()], (v) => v.hours),
@@ -585,6 +800,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
     sources: [
       { name: 'Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET)', url: SOURCES.zonaAzul.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET); data/sao-paulo/segments.json is offered under the ODbL and CC BY-SA 4.0', licenseUrl: PAGES.licence, derived: true, fetched: fetched.za },
       { name: 'Distritos (GeoSampa, Prefeitura de São Paulo): each block\'s neighborhood', url: SOURCES.districts.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo', licenseUrl: PAGES.licence, derived: true, fetched: fetched.districts },
+      { name: 'Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, by its lots\' door numbers', url: SOURCES.lots.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo', licenseUrl: PAGES.licence, derived: true, fetched: fetched.lots },
       { name: 'OpenStreetMap streets (the blocks the lines are placed on)', url: SOURCES.osm.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.osm },
       { name: 'Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET)', url: PAGES.rules, license: 'CET page', fetched: read },
       { name: 'Vagas especiais: the parks\' and Praça Charles Miller\'s CADs (CET)', url: PAGES.special, license: 'CET page', fetched: read },
@@ -602,7 +818,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       source: 'GeoSampa\'s open data',
       rule: 'São Paulo\'s Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. Sundays and holidays are free, except where the signs say otherwise.',
       afterpass: 'Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.',
-      dataNotes: 'The curbs come from the City\'s Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on its side of the OpenStreetMap street it runs along, and a side shows the hours of most of its curb. Spaces only for trucks, charter buses or permit holders are left out, as are the truck bays whose hours the layer leaves blank. A street the map leaves blank is not in the data, not free.',
+      dataNotes: 'The curbs come from the City\'s Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on the side of the OpenStreetMap street its house numbers are on, as the City\'s lots number them, and is drawn where its line runs; a side shows the hours of most of its curb. Lines the City\'s data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. A street the map leaves blank is not in the data, not free.',
       alerts: 'Alerts and calendar reminders run on São Paulo time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out.',
       holidays: 'On holidays the Zona Azul runs only where its signs give holiday hours: around the Ibirapuera, Bicicletas, Água Branca, Aclimação and Piqueri parks, the Museu do Ipiranga, Praça Charles Miller and the Mercado da Cantareira. Everywhere else it is free.',
     },
@@ -611,7 +827,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       // (in a driver's words and CET's: "1 CAD vale 2 horas", "o CAD vencido", "no entorno do Parque do Ibirapuera")
       rule: 'A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Aos domingos e feriados é grátis, a não ser onde as placas dizem outra coisa.',
       afterpass: 'Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado.',
-      dataNotes: 'As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada no lado da rua do OpenStreetMap que ela acompanha, e cada lado mostra o horário da maior parte da sua guia. Ficam de fora as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.',
+      dataNotes: 'As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada no lado da rua do OpenStreetMap que tem a sua numeração, como os lotes da Prefeitura a dão, e desenhada por onde ela passa; cada lado mostra o horário da maior parte da sua guia. Ficam de fora as linhas que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.',
       alerts: 'Os alertas e os lembretes do calendário seguem o horário de São Paulo. Uma vaga paga não tem alerta: ative o temporizador, e ele avisa você antes de o tempo acabar.',
       holidays: 'Nos feriados, a Zona Azul só funciona onde as placas indicam horário de feriado: no entorno dos parques do Ibirapuera, das Bicicletas, da Água Branca, da Aclimação e do Piqueri; no entorno do Museu do Ipiranga; na Praça Charles Miller; e na Rua da Cantareira, junto ao Mercado Municipal. No resto da cidade é grátis.',
       source: 'os dados abertos do GeoSampa',
@@ -626,6 +842,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       pages: {
         'Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET)': 'Zona Azul (GeoSampa, Prefeitura de São Paulo; fonte: CET)',
         'Distritos (GeoSampa, Prefeitura de São Paulo): each block\'s neighborhood': 'Distritos (GeoSampa, Prefeitura de São Paulo): o bairro de cada quadra',
+        'Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, by its lots\' door numbers': 'Lotes (GeoSampa, Prefeitura de São Paulo): o lado ímpar de cada quadra, pela numeração dos lotes',
         'OpenStreetMap streets (the blocks the lines are placed on)': 'Ruas do OpenStreetMap (as quadras onde as linhas foram colocadas)',
         'Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET)': 'Tudo sobre Zona Azul Digital: o CAD, o horário e o tempo máximo (CET)',
         'Vagas especiais: the parks\' and Praça Charles Miller\'s CADs (CET)': 'Vagas especiais: o CAD dos parques e da Praça Charles Miller (CET)',

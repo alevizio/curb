@@ -1277,6 +1277,7 @@ The City's own page: https://www.cetsp.com.br/consultas/zona-azul/tudo-sobre-zon
 Sources:
 - Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET) (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET); data/sao-paulo/segments.json is offered under the ODbL and CC BY-SA 4.0): https://geosampa.prefeitura.sp.gov.br/
 - Distritos (GeoSampa, Prefeitura de São Paulo): each block's neighborhood (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo): https://geosampa.prefeitura.sp.gov.br/
+- Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, by its lots' door numbers (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo): https://geosampa.prefeitura.sp.gov.br/
 - OpenStreetMap streets (the blocks the lines are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
 - Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET) (license: CET page): https://www.cetsp.com.br/consultas/zona-azul/tudo-sobre-zona-azul-digital.aspx
 - Vagas especiais: the parks' and Praça Charles Miller's CADs (CET) (license: CET page): https://www.cetsp.com.br/consultas/zona-azul/vagas-especiais.aspx
