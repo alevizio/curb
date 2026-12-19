@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T03:26:46.658Z",
+ "generated": "2026-12-19T03:18:48.145Z",
  "preview": true,
  "in": {
   "lines": 4595,
@@ -93,11 +93,15 @@
   ]
  },
  "rules": {
-  "paid": "A line with spaces any car may use: paid with a CAD in its hours, weekdays, Saturdays and Sundays as the layer gives them (a holiday stops them), and its holiday hours, where it has them, on the holidays. One CAD is an hour and a car may stay two (CET); around the Ibirapuera and Aclimação parks two hours, four at most, and at Praça Charles Miller three, six at most (CET's \"Vagas especiais\").",
+  "paid": "A line with spaces any car may use: paid with a CAD in its hours, weekdays, Saturdays and Sundays as the layer gives them (a holiday stops them), and its holiday hours, where it has them, on the holidays. One CAD is an hour and a car may stay two (CET); around the Ibirapuera and Aclimação parks two hours, four at most, and at Praça Charles Miller three, six at most (CET's \"Vagas especiais\"). A window past midnight is cut there: its evening on its day, its morning on the next, whatever that date is.",
+  "night": "The night Zona Azul (a line whose every window begins in the evening and ends past midnight: the Theatro Municipal's, 18 to 2 every day, holidays too): a CAD 2 hours, 4 at most (CET, Diário do Transporte 19 January 2023), and no parking at every other hour, as its plates read (\"Rotativo pago, máximo 4h\", \"18-02h\", \"Proibido demais horários\"; the layer has no field for either): the page's \"paid, then no parking\" view.",
+  "nightLines": 7,
+  "pastMidnight": 11,
   "holidays": "On a holiday the Zona Azul runs only where its signs give holiday hours: the City's notices for 12 October and 2 November 2026 name the Mercado da Cantareira, the Ibirapuera, Bicicletas, Água Branca, Aclimação and Piqueri parks, Praça Charles Miller and the Museu do Ipiranga, the places of the layer's lines with holiday hours.",
   "byArea": {
-   "za": 4281,
+   "za": 4274,
    "parque": 56,
+   "teatro": 7,
    "pacaembu": 15
   },
   "leftOut": {
@@ -263,9 +267,10 @@
   "sides": 5149,
   "bothSides": 1655,
   "byArea": {
-   "za": 5072,
+   "za": 5066,
    "parque": 72,
-   "pacaembu": 5
+   "pacaembu": 5,
+   "teatro": 6
   },
   "withOddSide": 3529,
   "unnamedStreet": 6,
@@ -311,7 +316,7 @@
    "9-16|7-13||": 1,
    "9-18|9-18|9-18|9-18": 2
   },
-  "segmentsMB": 1.95
+  "segmentsMB": 1.96
  },
  "holidays": {
   "kept": 26,

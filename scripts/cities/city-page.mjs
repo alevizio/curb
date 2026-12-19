@@ -889,6 +889,14 @@ if(CAN_HOVER){
   const notRound = paidSides.filter((rules) => ![0, 1, 2, 3, 4, 5, 6].every((d) => rules.some((r) => r[0] === d && +r[1] === 0 && +r[2] === 24)));
   const runOn = notRound.filter((rules) => rules.some((r) => +r[2] === 24 && rules.some((q) => q[0] === (r[0] + 1) % 7 && +q[1] === 0))).length;
   const wholeDay = notRound.filter((rules) => rules.some((r) => r[0] >= 0 && +r[1] === 0 && +r[2] === 24)).length;
+  // a paid window past midnight, cut there as a page reads a weekly rule from its own day (scripts/cities/sao-paulo.mjs paidRules:
+  // the evening to 12 AM, the morning from 12 AM the next day; São Paulo's night Zona Azul, 6 PM to 2 AM; Prague's blue zones, 8:00 to
+  // 6:00): the head runs on through paidRunEnd above ("Until Tue 2AM", "Até ter. 2h"); the card's hours read the evening and the
+  // morning as one ("Daily, 6PM to 2AM", "Mon to Fri, 8AM to 6AM"), that morning left out of the next day, and a whole day "all day"
+  // as above (one edit for both, below: the two rewrite the same line). A city with no such side keeps its page as it was.
+  const hr = (v) => { const [h, m] = String(v).split(':'); return +h + (+m || 0) / 60; };
+  const pastMidnight = data.b.some((b) => b.d.some(([, , rules]) => { const p = rules.filter((r) => r[5] & 128 && r[0] >= 0);
+    return p.some((r) => hr(r[2]) === 24 && hr(r[1]) > 0 && p.some((q) => q[0] === (r[0] + 1) % 7 && hr(q[1]) === 0 && hr(q[2]) < 24)); }));
   if (runOn) edits.push(
     ['paid hours that run on: the head', "'Until '+fmtHour(pn.toH);}", "'Until '+paidRunEnd(active.rows[0],pn,now);}"],
     ['paid hours that run on: their end', 'function paidBadge(row){', `// A paid side's paid hours from the window it is in, run on through the windows that meet it (a day's paid hours to midnight and
@@ -902,9 +910,20 @@ function paidRunEnd(row,pn,now){
   return p.y===n.y&&p.mo===n.mo&&p.da===n.da?h:DAYLBL[new Date(Date.UTC(p.y,p.mo-1,p.da)).getUTCDay()]+' '+h;
 }
 function paidBadge(row){`]);
-  if (wholeDay) edits.push(['paid hours: a whole day', "map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')",
+  if (wholeDay && !pastMidnight) edits.push(['paid hours: a whole day', "map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')",
     "map(r=>+r.fromhour===0&&+r.tohour===24?'all day':fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')"]);
   if (wholeDay && roundClock) edits.push(['paid hours: a whole day, around the clock', "out[0].w===fmtHour(0)+' to '+fmtHour(24)", "out[0].w==='all day'"]);
+  if (pastMidnight) edits.push(['paid past midnight: the card\'s hours', "  const by=[1,2,3,4,5,6,0].map(d=>[d,rules.filter(r=>normDay(r.weekday)===d).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);",
+    "  const W=[0,1,2,3,4,5,6].map(d=>rules.filter(r=>normDay(r.weekday)===d).map(r=>[r.fromhour,r.tohour]).sort((a,b)=>toHours(a[0])-toHours(b[0])));\n"
+    + "  // (a window cut at midnight with the next day's from 12 AM: \"6PM to 2AM\", that morning left out of the next day; a whole day \"all day\")\n"
+    + "  for(let d=0;d<7;d++){const n=(d+1)%7,e=W[d].find(w=>toHours(w[1])===24&&toHours(w[0])>0),m=W[n].find(w=>toHours(w[0])===0&&toHours(w[1])<24);if(e&&m){e[1]=m[1];W[n]=W[n].filter(w=>w!==m);}}\n"
+    + "  const by=[1,2,3,4,5,6,0].map(d=>[d,W[d].map(([f,t])=>toHours(f)===0&&toHours(t)===24?'all day':fmtHour(f)+' to '+fmtHour(t)).join(', ')]).filter(([,w])=>w);"]);
+  // a no parking window every day from the small hours into the afternoon (São Paulo's night Zona Azul's other hours, 2 AM to 6 PM):
+  // "no parking every day" on the schedule line, not the "every night" of a ban that starts before 6 AM (Chicago's 3 to 7 AM). A city
+  // with no such rule keeps its page as it was.
+  if (data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => (r[5] & 32) && r[0] >= 0 && hr(r[1]) > 0 && hr(r[1]) < 6 && hr(r[2]) > 12))))
+    edits.push(['a no parking day from the small hours', "(_banRows.every(r=>toHours(r.fromhour)>=6)?' every day':' every night')",
+      "(_banRows.every(r=>toHours(r.fromhour)>=6||toHours(r.tohour)>12)?' every day':' every night')"]);
   // a longest stay of hours and a half on the paid card (Brussels's grey zone, 4 h 30): "4½ hours max", not "270 min max"
   if (Object.values(data.paid || {}).some((p) => p.max > 60 && p.max % 60 === 30)) edits.push(['the longest stay in hours and a half', "(p.max%60?p.max+' min':",
     "(p.max>60&&p.max%60===30?Math.floor(p.max/60)+'½ hours':p.max%60?p.max+' min':"]);
@@ -974,9 +993,10 @@ function paidBadge(row){`]);
   // a kind of side with a fine of its own (city.json kindFines: Brisbane's no stopping sides, "$345 to $518", a yellow line's or a
   // clearway's at all times, where its fine, $518, is a clearway's in its hours)
   // (kindFines.sweep: a side whose rules are all sweeps, none a no parking window: Sydney's Chatswood sweeping bans, $144, where
-  // city.fine is a clearway's, $339)
+  // city.fine is a clearway's, $339; kindFines.ban: a side in its no parking hours, São Paulo's night Zona Azul by day, R$130.16,
+  // where city.fine is the Zona Azul's, R$195.23)
   if (c.kindFines) edits.push(['a kind\'s own fine', "else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',_cfg.fine,'']);",
-    `else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&${JSON.stringify(c.kindFines).replace(/</g, '\\u003c')}[_kind])${c.kindFines.sweep ? `||(!_kind&&!active.rows.some(r=>r.flags&32)&&${js(c.kindFines.sweep)})` : ''}${loading && c.kindFines.loading ? `||(isLoadingRow(active.row)&&${js(c.kindFines.loading)})` : ''}||_cfg.fine,'']);`]);
+    `else if(_cfg&&_cfg.fine&&_kind!=='free')_facts.push(['Fine',(_kind&&${JSON.stringify(c.kindFines).replace(/</g, '\\u003c')}[_kind])${c.kindFines.sweep ? `||(!_kind&&!active.rows.some(r=>r.flags&32)&&${js(c.kindFines.sweep)})` : ''}${loading && c.kindFines.loading ? `||(isLoadingRow(active.row)&&${js(c.kindFines.loading)})` : ''}${c.kindFines.ban ? `||(!_kind&&isBanRow(active.row)&&${js(c.kindFines.ban)})` : ''}||_cfg.fine,'']);`]);
   if (onlyBans && !sweepless) edits.push(['welcome key: no parking', '<i style="background:var(--amber)"></i>sweeps soon</span>', '<i style="background:var(--amber)"></i>no parking soon</span>']);
   // a city with no sweeping (paid, time limited and no parking hours: Lisbon, Barcelona, Paris, Amsterdam): the welcome card's key
   // is the bottom bar's legend on that page, its words and colors (legendKey), never "sweeps soon" ("limpeza em breve" in Lisbon)

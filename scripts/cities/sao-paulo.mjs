@@ -56,6 +56,7 @@ export const PAGES = {
   trucks: 'https://www.cetsp.com.br/consultas/zona-azul/vagas-especiais/vagas-caminhao.aspx',
   price: 'https://novazonaazulsp.estapar.com.br/',
   priceAct: 'https://diariodotransporte.com.br/2026/01/14/zona-azul-na-cidade-de-sao-paulo-fica-mais-cara-a-partir-de-20-de-janeiro-de-2026/',
+  night: 'https://diariodotransporte.com.br/2023/01/19/video-regiao-do-theatro-municipal-de-sp-recebe-275-vagas-noturnas-de-zona-azul/',
   holidayOct12: 'https://prefeitura.sp.gov.br/w/rod%C3%ADzio-de-ve%C3%ADculos-n%C3%A3o-vigora-no-feriado-de-12-de-outubro',
   holidayNov2: 'https://prefeitura.sp.gov.br/w/rod%C3%ADzio-de-ve%C3%ADculos-n%C3%A3o-vigora-no-feriado-de-finados',
   calendar: 'https://prefeitura.sp.gov.br/web/gestao/w/calendario_2026',
@@ -136,9 +137,17 @@ export function useOf(p, parkNear) {
 export const PARKS = { ibirapuera: /^Parque (do )?Ibirapuera$/i, aclimacao: /^Parque da Aclimação$/i, bicicletas: /^Parque das Bicicletas$/i,
   aguaBranca: /^Parque (Estadual )?(da Água Branca|Fernando Costa)/i, piqueri: /^Parque (do )?Piqueri$/i, independencia: /^Parque da Independência$/i };
 export const CAD_PARKS = ['ibirapuera', 'aclimacao'];
+const crosses = (w) => !!w && w.from != null && w.to != null && toH(w.to) < toH(w.from);   // a window past midnight ("18:00" to "02:00")
+// The night Zona Azul, the Theatro Municipal's (Praça Ramos de Azevedo, Rua Coronel Xavier de Toledo, the Viaduto do Chá): a line
+// whose every window begins in the evening and ends past midnight, 18 to 2 every day in the layer. Its plates read "Rotativo pago,
+// máximo 4h", "18-02h", "Proibido demais horários" (Street View, January 2024): a CAD is 2 hours there, 4 at most (CET, as Diário do
+// Transporte reported it on 19 January 2023: "um crédito CAD dará direito a 2h de estacionamento e dois créditos a 4h"), and no parking
+// at every other hour, which the layer doesn't carry (it has no field for it, nor for the longest stay).
+export const isNight = (h) => { const ws_ = [h.week, h.sat, h.sun, h.hol].filter(Boolean); return ws_.length > 0 && ws_.every((w) => crosses(w) && toH(w.from) >= 17); };
 /** `parkNear`: a line's properties → the nearest named park (a PARKS key) within 600 m, or null (main's, from OSM's parks). */
 export function areaOf(p, parkNear = () => null) {
   if (/^PC CHARLES MILLER\b/.test(ws(p.nm_local))) return 'pacaembu';
+  if (isNight(hoursOf(p))) return 'teatro';
   if (!hoursOf(p).sun) return 'za';
   const park = parkNear(p);
   return CAD_PARKS.includes(park) ? 'parque' : 'za';
@@ -148,26 +157,48 @@ export function areaOf(p, parkNear = () => null) {
 // "O valor da tarifa atual para a compra do Cartão Azul Digital (CAD) é de R$6,95")
 export const CAD_PRICE = 'R$6.95';
 export const PRICE_CHECKED = '2026-12-18';   // when CAD_PRICE was last read (sao-paulo.test.mjs: the price changes every January)
-/** The paid card's entry for an area: the general rule an hour and 2 hours at most; the parks' and the Pacaembu's CADs by their time. */
+/** The paid card's entry for an area, the longest stay its lines' plates give: the general rule an hour and 2 hours at most; the
+ *  parks', the Pacaembu's and the Theatro Municipal's nights' CADs by their time. */
 export const PAID = {
   za: { rate: CAD_PRICE, max: 120, zone: 'Zona Azul' },
   parque: { max: 240, zone: `Zona Azul by the park: ${CAD_PRICE} a CAD, 2 hours each` },
   pacaembu: { max: 360, zone: `Zona Azul at Praça Charles Miller: ${CAD_PRICE} a CAD, 3 hours each` },
+  teatro: { max: 240, zone: `Night Zona Azul by the Theatro Municipal: ${CAD_PRICE} a CAD, 2 hours each` },
 };
 
 // ---------- the rule tuples (docs/multi-city/city-build.md) --------------------------------------------------------------------
 
-export const FLAG = { NOT_SUSPENDED: 1, PAID: 128 };
+export const FLAG = { NOT_SUSPENDED: 1, NO_PARKING: 32, PAID: 128 };
+const ruleOrder = (a, b) => (a[0] < 0) - (b[0] < 0) || a[0] - b[0] || toH(a[1]) - toH(b[1]);
+const sameEveryDay = (h) => [h.sat, h.sun, h.hol].every((w) => w && winKey(w) === winKey(h.week));   // and on the holidays
 /** A paid side's rules from its hours: weekdays, Saturday and Sunday each a weekly rule (flag 128: a holiday stops it), its holiday
  *  hours a rule on the holidays' dates (the list `hol` in segments.json `dates`, flag 128 | 1: it runs on them), the rate named at
- *  rule[7]. A window past midnight ("18:00" to "02:00") ends the next morning. */
+ *  rule[7]. A window past midnight ("18:00" to "02:00") is cut there, as the page reads a weekly rule from its own day (lib/sweep-core.js
+ *  nextSweep: at 1 AM it never finds the window begun the evening before): the evening to midnight on its day, a holiday stopping it,
+ *  and its morning from midnight on the next day, flag 1, whatever that date is (the morning after a holiday reads paid until the
+ *  window's end, the stricter reading); a holiday's evening runs on into the morning after it (the list `hol+1`). Hours the same every
+ *  day and on the holidays, past midnight (the Theatro Municipal's nights, 18 to 2), are the evening and the morning every day, flag 1. */
 export function paidRules(hours, key) {
   const h = typeof hours === 'string' ? keyHours(hours) : hours, out = [];
-  if (h.week) for (const d of [1, 2, 3, 4, 5]) out.push([d, h.week.from, h.week.to, 31, 0, FLAG.PAID, 0, key]);
-  if (h.sat) out.push([6, h.sat.from, h.sat.to, 31, 0, FLAG.PAID, 0, key]);
-  if (h.sun) out.push([0, h.sun.from, h.sun.to, 31, 0, FLAG.PAID, 0, key]);
-  if (h.hol) out.push([-1, h.hol.from, h.hol.to, 0, 0, FLAG.PAID | FLAG.NOT_SUSPENDED, 'hol', key]);
-  return out.sort((a, b) => (a[0] < 0) - (b[0] < 0) || a[0] - b[0] || toH(a[1]) - toH(b[1]));
+  const days = [[h.week, [1, 2, 3, 4, 5]], [h.sat, [6]], [h.sun, [0]]], { PAID: P, NOT_SUSPENDED: N } = FLAG;
+  if (crosses(h.week) && sameEveryDay(h)) {
+    for (let d = 0; d < 7; d++) out.push([d, 0, h.week.to, 31, 0, P | N, 0, key], [d, h.week.from, 24, 31, 0, P | N, 0, key]);
+    return out.sort(ruleOrder);
+  }
+  for (const [w, ds] of days) if (w) for (const d of ds) {
+    out.push([d, w.from, crosses(w) ? 24 : w.to, 31, 0, P, 0, key]);
+    if (crosses(w)) out.push([(d + 1) % 7, 0, w.to, 31, 0, P | N, 0, key]);
+  }
+  if (h.hol) out.push([-1, h.hol.from, crosses(h.hol) ? 24 : h.hol.to, 0, 0, P | N, 'hol', key]);
+  if (crosses(h.hol)) out.push([-1, 0, h.hol.to, 0, 0, P | N, 'hol+1', key]);
+  return out.sort(ruleOrder);
+}
+/** The night Zona Azul's other hours (isNight: "Proibido demais horários" on its plates): no parking every day from the end of its
+ *  window to its start, holidays too (flag 32 | 1), as its hours are the same every day; [] for any other line. */
+export function nightBan(hours) {
+  const h = typeof hours === 'string' ? keyHours(hours) : hours;
+  if (!isNight(h) || !sameEveryDay(h)) return [];
+  return [0, 1, 2, 3, 4, 5, 6].map((d) => [d, h.week.to, h.week.from, 31, 0, FLAG.NO_PARKING | FLAG.NOT_SUSPENDED]);
 }
 
 // ---------- street names -------------------------------------------------------------------------------------------------------
@@ -430,7 +461,9 @@ export function sideRule(len, blockLen) {
   if (own < MIN_OWN && own < MIN_SHARE * Math.max(blockLen - 20, blockLen / 2)) return { skip: 'a few spaces on a long block' };
   if (use !== 'paid') return { skip: `mostly ${use}` };
   const hours = topOf(len.hours), area = topOf(len.area);
-  return { use, hours, area, rules: paidRules(hours, area), label: (len.parity.odd || 0) > (len.parity.even || 0) ? 'Odd side' : 'Even side' };
+  // (the night Zona Azul: paid in its hours, no parking in the others, the page's "paid, then no parking" view)
+  return { use, hours, area, rules: [...paidRules(hours, area), ...(area === 'teatro' ? nightBan(hours) : [])],
+    label: (len.parity.odd || 0) > (len.parity.even || 0) ? 'Odd side' : 'Even side' };
 }
 export const CORNER = 20;   // a stretch this close (m) to its block's end runs to it: the cross street's half, the 5 m the CTB keeps clear at a corner (art. 181, I), a space
 /** Where a kept side is drawn: along its lines (joined across GAP m, Lisbon's), each stretch run to the block's end where it stops
@@ -729,13 +762,14 @@ async function main() {
   const holidays = holidaysOf([2026, 2027]);
   const lats = out.flatMap((x) => x.g.map((p) => p[1])), lngs = out.flatMap((x) => x.g.map((p) => p[0]));
   const generated = new Date().toISOString(), fetched = (file) => new Date(fs.statSync(CACHE + file).mtimeMs).toISOString().slice(0, 10);
+  const lists = new Set(out.flatMap((x) => x.d.flatMap(([, , rules]) => rules.map((r) => r[6]).filter((v) => typeof v === 'string'))));
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, preview: true, sources: [PAGES.licence, SOURCES.osm.page],
       license: 'A derived database of OpenStreetMap (© OpenStreetMap contributors, ODbL 1.0: https://www.openstreetmap.org/copyright) and of the Prefeitura de São Paulo\'s Zona Azul layer (GeoSampa, source CET, CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/); this file is offered under the ODbL 1.0, and the City\'s content in it under CC BY-SA 4.0, crediting GeoSampa / Prefeitura de São Paulo (source: CET).',
-      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".1", ".2" a piece of a block cut where its sides begin and end); paid sides (Zona Azul, flag 128: weekdays, Saturday and Sunday rules that holidays stop, and holiday hours as rules on the dates list `hol`, flag 128 | 1; the rate named by rule[7] in `paid`); o = the odd side (from the City\'s lots where they settle it); a side not listed is not in the data' },
+      format: 'CURB city segments (docs/multi-city/city-build.md): c = the OSM nodes at the block\'s two ends (".1", ".2" a piece of a block cut where its sides begin and end); paid sides (Zona Azul, flag 128: weekdays, Saturday and Sunday rules that holidays stop, and holiday hours as rules on the dates list `hol`, flag 128 | 1; a window past midnight cut there, its morning flag 128 | 1; the rate named by rule[7] in `paid`); the night Zona Azul\'s other hours no parking (flag 32 | 1); o = the odd side (from the City\'s lots where they settle it); a side not listed is not in the data' },
     paid: PAID,
-    dates: { hol: Object.keys(holidays) },
+    dates: { hol: Object.keys(holidays), ...(lists.has('hol+1') ? { 'hol+1': Object.keys(holidays).map((d) => shift(d, 1)) } : {}) },
     b: out }));
   const city = cityJson({ bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map((v) => +v.toFixed(4))),
     neighborhoods, holidays, fetched: { za: fetched(SOURCES.zonaAzul.file), osm: fetched(SOURCES.osm.file), districts: fetched(SOURCES.districts.file), lots: fetched(SOURCES.lots.file) } });
@@ -750,7 +784,10 @@ async function main() {
       sundays: tally(props, (p) => winKey(hoursOf(p).sun) || 'none'), holidays: tally(props, (p) => winKey(hoursOf(p).hol) || 'none'),
       osmWays: osm.elements.length, blocks: blocks.length, parks: parks.map((p) => p.name) },
     rules: {
-      paid: 'A line with spaces any car may use: paid with a CAD in its hours, weekdays, Saturdays and Sundays as the layer gives them (a holiday stops them), and its holiday hours, where it has them, on the holidays. One CAD is an hour and a car may stay two (CET); around the Ibirapuera and Aclimação parks two hours, four at most, and at Praça Charles Miller three, six at most (CET\'s "Vagas especiais").',
+      paid: 'A line with spaces any car may use: paid with a CAD in its hours, weekdays, Saturdays and Sundays as the layer gives them (a holiday stops them), and its holiday hours, where it has them, on the holidays. One CAD is an hour and a car may stay two (CET); around the Ibirapuera and Aclimação parks two hours, four at most, and at Praça Charles Miller three, six at most (CET\'s "Vagas especiais"). A window past midnight is cut there: its evening on its day, its morning on the next, whatever that date is.',
+      night: 'The night Zona Azul (a line whose every window begins in the evening and ends past midnight: the Theatro Municipal\'s, 18 to 2 every day, holidays too): a CAD 2 hours, 4 at most (CET, Diário do Transporte 19 January 2023), and no parking at every other hour, as its plates read ("Rotativo pago, máximo 4h", "18-02h", "Proibido demais horários"; the layer has no field for either): the page\'s "paid, then no parking" view.',
+      nightLines: rows.filter((f) => isNight(hoursOf(f.properties))).length,
+      pastMidnight: rows.filter((f) => Object.values(hoursOf(f.properties)).some(crosses)).length,
       holidays: 'On a holiday the Zona Azul runs only where its signs give holiday hours: the City\'s notices for 12 October and 2 November 2026 name the Mercado da Cantareira, the Ibirapuera, Bicicletas, Água Branca, Aclimação and Piqueri parks, Praça Charles Miller and the Museu do Ipiranga, the places of the layer\'s lines with holiday hours.',
       byArea: tally(lineUse.filter((u) => u.use === 'paid'), (u) => u.area),
       leftOut: why,
@@ -793,6 +830,10 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
     // Lei 13.281/2016), 5 points, the car towed (medida administrativa: remoção do veículo)
     fine: 'R$195.23', tow: 'sometimes', fineSource: PAGES.code,
     fineNote: 'Parking without a CAD, or past its time: a serious infraction (CTB art. 181, XVII), a fine of R$195.23 and 5 points on the license, and the car can be towed',
+    // the night Zona Azul's other hours, its plates' "Proibido demais horários": parking where a sign forbids it, CTB art. 181, XVIII,
+    // "média", R$ 130,16 (art. 258, III), 4 points (art. 259, III), the car towed (remoção do veículo)
+    kindFines: { ban: 'R$130.16' },
+    mixedAfterpass: 'No parking outside the paid hours: a fine of R$130.16 and 4 points, and the car can be towed.',
     agency: 'CET (Companhia de Engenharia de Tráfego), Prefeitura de São Paulo', scheduleUrl: PAGES.rules,
     portal: SOURCES.zonaAzul.page, currency: 'BRL',
     kinds: true,   // paid sides (lib/city.js, index.html KIND)
@@ -804,6 +845,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       { name: 'OpenStreetMap streets (the blocks the lines are placed on)', url: SOURCES.osm.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.osm },
       { name: 'Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET)', url: PAGES.rules, license: 'CET page', fetched: read },
       { name: 'Vagas especiais: the parks\' and Praça Charles Miller\'s CADs (CET)', url: PAGES.special, license: 'CET page', fetched: read },
+      { name: 'The Theatro Municipal\'s night Zona Azul: 2 hours a CAD, 4 at most (CET, as Diário do Transporte reported it, 19 January 2023)', url: PAGES.night, license: 'News report', fetched: read },
       { name: 'Nova Zona Azul SP: the price of a CAD (the concession CET links)', url: PAGES.price, license: 'Concession page', fetched: read },
       { name: 'The holiday notices of 12 October and 2 November 2026: where the Zona Azul runs on a holiday (Prefeitura de São Paulo)', url: PAGES.holidayNov2, license: 'City page', fetched: read },
       { name: 'Calendário de feriados 2026 (Decreto 64.862/2025, Prefeitura de São Paulo)', url: PAGES.calendar, license: 'City page', fetched: read },
@@ -816,7 +858,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
     words: {
       what: 'parking rules', tagline: 'the Zona Azul\'s paid curbs on every street',
       source: 'GeoSampa\'s open data',
-      rule: 'São Paulo\'s Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. Sundays and holidays are free, except where the signs say otherwise.',
+      rule: 'São Paulo\'s Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Sundays and holidays are free, except where the signs say otherwise.',
       afterpass: 'Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.',
       dataNotes: 'The curbs come from the City\'s Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on the side of the OpenStreetMap street its house numbers are on, as the City\'s lots number them, and is drawn where its line runs; a side shows the hours of most of its curb. Lines the City\'s data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. A street the map leaves blank is not in the data, not free.',
       alerts: 'Alerts and calendar reminders run on São Paulo time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out.',
@@ -825,7 +867,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
     words_pt: {
       name: 'São Paulo',
       // (in a driver's words and CET's: "1 CAD vale 2 horas", "o CAD vencido", "no entorno do Parque do Ibirapuera")
-      rule: 'A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Aos domingos e feriados é grátis, a não ser onde as placas dizem outra coisa.',
+      rule: 'A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Junto ao Theatro Municipal, a Zona Azul é noturna, das 18h às 2h: um CAD vale duas horas, quatro no máximo, e é proibido estacionar nos demais horários. Aos domingos e feriados é grátis, a não ser onde as placas dizem outra coisa.',
       afterpass: 'Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado.',
       dataNotes: 'As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada no lado da rua do OpenStreetMap que tem a sua numeração, como os lotes da Prefeitura a dão, e desenhada por onde ela passa; cada lado mostra o horário da maior parte da sua guia. Ficam de fora as linhas que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.',
       alerts: 'Os alertas e os lembretes do calendário seguem o horário de São Paulo. Uma vaga paga não tem alerta: ative o temporizador, e ele avisa você antes de o tempo acabar.',
@@ -835,14 +877,18 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       fineNote: 'Estacionar sem CAD ou com o CAD vencido: infração grave (CTB, art. 181, XVII), multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado',
       paidNote: 'Pague com um CAD (Cartão Azul Digital) em um aplicativo da Zona Azul; não precisa deixar comprovante no painel',
       paidAfterpass: 'Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos, e o carro pode ser guinchado.',
+      mixedAfterpass: 'Proibido estacionar fora do horário pago: multa de R$ 130,16 e 4 pontos, e o carro pode ser guinchado.',
       tagline: 'as vagas da Zona Azul de cada rua',
       zones: { 'Zona Azul': 'Zona Azul', 'Zona Azul by the park: R$6.95 a CAD, 2 hours each': 'Zona Azul do parque: 1 CAD (R$ 6,95) vale 2 horas',
-        'Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each': 'Zona Azul da Praça Charles Miller: 1 CAD (R$ 6,95) vale 3 horas' },
+        'Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each': 'Zona Azul da Praça Charles Miller: 1 CAD (R$ 6,95) vale 3 horas',
+        'Night Zona Azul by the Theatro Municipal: R$6.95 a CAD, 2 hours each': 'Zona Azul noturna do Theatro Municipal: 1 CAD (R$ 6,95) vale 2 horas' },
       // the readable pages' own words for this city's sources (scripts/cities/city-pages.mjs portugueseOf)
       pages: {
         'Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET)': 'Zona Azul (GeoSampa, Prefeitura de São Paulo; fonte: CET)',
         'Distritos (GeoSampa, Prefeitura de São Paulo): each block\'s neighborhood': 'Distritos (GeoSampa, Prefeitura de São Paulo): o bairro de cada quadra',
         'Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, by its lots\' door numbers': 'Lotes (GeoSampa, Prefeitura de São Paulo): o lado ímpar de cada quadra, pela numeração dos lotes',
+        'The Theatro Municipal\'s night Zona Azul: 2 hours a CAD, 4 at most (CET, as Diário do Transporte reported it, 19 January 2023)': 'A Zona Azul noturna do Theatro Municipal: 1 CAD vale 2 horas, 4 no máximo (CET, segundo o Diário do Transporte, 19 de janeiro de 2023)',
+        'News report': 'reportagem',
         'OpenStreetMap streets (the blocks the lines are placed on)': 'Ruas do OpenStreetMap (as quadras onde as linhas foram colocadas)',
         'Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET)': 'Tudo sobre Zona Azul Digital: o CAD, o horário e o tempo máximo (CET)',
         'Vagas especiais: the parks\' and Praça Charles Miller\'s CADs (CET)': 'Vagas especiais: o CAD dos parques e da Praça Charles Miller (CET)',

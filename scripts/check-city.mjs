@@ -262,13 +262,16 @@ try {
       // (the page's no parking words, as the city's own say them: Brisbane's "Clearway", words_au.phrases; a loading zone's where they
       // are a loading zone's hours, flag 1024, with its own fine: Melbourne's)
       const word = mix.load ? 'Loading zone' : (city.words_au && city.words_au.ban) || 'No parking', armed = (v, at) => v.alerts && v.arm === at && v.flags.length === v.res && v.flags.every((f) => (f & 32) && !(f & 384));
-      const fine = (mix.load && city.kindFines && city.kindFines.loading) || city.fine;
+      // (a city whose no parking hours have a fine of their own, city.json kindFines.ban: São Paulo's night Zona Azul by day)
+      const fine = (mix.load && city.kindFines && city.kindFines.loading) || (city.kindFines && city.kindFines.ban) || city.fine;
+      // (the card's price: a rate an hour, or a longest stay alone where a CAD's time is on its zone's line: São Paulo's night Zona Azul)
+      const priced = (card) => / an hour\b|^\d+(½)? (hours?|min) max\b/.test(card);
       const peak = await look(mix.peak, 'en');
-      check(!!peak && !peak.kind && peak.color === peak.red && peak.ov === peak.red && peak.verdict.toLowerCase() === `${word} ${peak.resHead}`.toLowerCase() && / an hour\b/.test(peak.card)
+      check(!!peak && !peak.kind && peak.color === peak.red && peak.ov === peak.red && peak.verdict.toLowerCase() === `${word} ${peak.resHead}`.toLowerCase() && priced(peak.card)
         && peak.facts.includes(`Fine ${fine}`) && same(peak.after, city.mixedAfterpass) && !!peak.sched && armed(peak, peak.resAfter) && peak.tip.startsWith(mix.load ? 'Loading zone until ' : 'No parking until '),
         `paid, then ${word.toLowerCase()}: in its hours "${word} / ${peak && peak.resHead}", red, the card, its fine and line, alerts for the next (${peak && [peak.verdict, peak.facts.join(' · '), new Date(peak.arm || 0).toISOString()].join(' | ')})`);
       const later = await look(mix.later, 'en');
-      check(!!later && later.kind === 'paid' && later.color === later.meter && later.ov === later.meter && /^(Paid|Metered) parking Until \d/i.test(later.verdict) && / an hour\b/.test(later.card)
+      check(!!later && later.kind === 'paid' && later.color === later.meter && later.ov === later.meter && /^(Paid|Metered) parking Until \d/i.test(later.verdict) && priced(later.card)
         && same(later.after, `${city.paidAfterpass} ${city.mixedAfterpass}`) && armed(later, later.resNext) && /^Paid parking /.test(later.tip),
         `paid, then ${word.toLowerCase()}: an hour after them a paid side, its card, the paid line and the city's, alerts for the next (${later && [later.verdict, later.card, new Date(later.arm || 0).toISOString()].join(' | ')})`);
     } else {

@@ -222,6 +222,10 @@
  "tow": "sometimes",
  "fineSource": "https://www.planalto.gov.br/ccivil_03/leis/l9503compilado.htm",
  "fineNote": "Parking without a CAD, or past its time: a serious infraction (CTB art. 181, XVII), a fine of R$195.23 and 5 points on the license, and the car can be towed",
+ "kindFines": {
+  "ban": "R$130.16"
+ },
+ "mixedAfterpass": "No parking outside the paid hours: a fine of R$130.16 and 4 points, and the car can be towed.",
  "agency": "CET (Companhia de Engenharia de Tráfego), Prefeitura de São Paulo",
  "scheduleUrl": "https://www.cetsp.com.br/consultas/zona-azul/tudo-sobre-zona-azul-digital.aspx",
  "portal": "https://geosampa.prefeitura.sp.gov.br/",
@@ -273,6 +277,12 @@
    "fetched": "2026-12-18"
   },
   {
+   "name": "The Theatro Municipal's night Zona Azul: 2 hours a CAD, 4 at most (CET, as Diário do Transporte reported it, 19 January 2023)",
+   "url": "https://diariodotransporte.com.br/2023/01/19/video-regiao-do-theatro-municipal-de-sp-recebe-275-vagas-noturnas-de-zona-azul/",
+   "license": "News report",
+   "fetched": "2026-12-18"
+  },
+  {
    "name": "Nova Zona Azul SP: the price of a CAD (the concession CET links)",
    "url": "https://novazonaazulsp.estapar.com.br/",
    "license": "Concession page",
@@ -305,7 +315,7 @@
   "what": "parking rules",
   "tagline": "the Zona Azul's paid curbs on every street",
   "source": "GeoSampa's open data",
-  "rule": "São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. Sundays and holidays are free, except where the signs say otherwise.",
+  "rule": "São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Sundays and holidays are free, except where the signs say otherwise.",
   "afterpass": "Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.",
   "dataNotes": "The curbs come from the City's Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on the side of the OpenStreetMap street its house numbers are on, as the City's lots number them, and is drawn where its line runs; a side shows the hours of most of its curb. Lines the City's data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. A street the map leaves blank is not in the data, not free.",
   "alerts": "Alerts and calendar reminders run on São Paulo time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out.",
@@ -313,7 +323,7 @@
  },
  "words_pt": {
   "name": "São Paulo",
-  "rule": "A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Aos domingos e feriados é grátis, a não ser onde as placas dizem outra coisa.",
+  "rule": "A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Junto ao Theatro Municipal, a Zona Azul é noturna, das 18h às 2h: um CAD vale duas horas, quatro no máximo, e é proibido estacionar nos demais horários. Aos domingos e feriados é grátis, a não ser onde as placas dizem outra coisa.",
   "afterpass": "Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado.",
   "dataNotes": "As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada no lado da rua do OpenStreetMap que tem a sua numeração, como os lotes da Prefeitura a dão, e desenhada por onde ela passa; cada lado mostra o horário da maior parte da sua guia. Ficam de fora as linhas que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.",
   "alerts": "Os alertas e os lembretes do calendário seguem o horário de São Paulo. Uma vaga paga não tem alerta: ative o temporizador, e ele avisa você antes de o tempo acabar.",
@@ -323,16 +333,20 @@
   "fineNote": "Estacionar sem CAD ou com o CAD vencido: infração grave (CTB, art. 181, XVII), multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado",
   "paidNote": "Pague com um CAD (Cartão Azul Digital) em um aplicativo da Zona Azul; não precisa deixar comprovante no painel",
   "paidAfterpass": "Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos, e o carro pode ser guinchado.",
+  "mixedAfterpass": "Proibido estacionar fora do horário pago: multa de R$ 130,16 e 4 pontos, e o carro pode ser guinchado.",
   "tagline": "as vagas da Zona Azul de cada rua",
   "zones": {
    "Zona Azul": "Zona Azul",
    "Zona Azul by the park: R$6.95 a CAD, 2 hours each": "Zona Azul do parque: 1 CAD (R$ 6,95) vale 2 horas",
-   "Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each": "Zona Azul da Praça Charles Miller: 1 CAD (R$ 6,95) vale 3 horas"
+   "Zona Azul at Praça Charles Miller: R$6.95 a CAD, 3 hours each": "Zona Azul da Praça Charles Miller: 1 CAD (R$ 6,95) vale 3 horas",
+   "Night Zona Azul by the Theatro Municipal: R$6.95 a CAD, 2 hours each": "Zona Azul noturna do Theatro Municipal: 1 CAD (R$ 6,95) vale 2 horas"
   },
   "pages": {
    "Zona Azul (GeoSampa, Prefeitura de São Paulo; source CET)": "Zona Azul (GeoSampa, Prefeitura de São Paulo; fonte: CET)",
    "Distritos (GeoSampa, Prefeitura de São Paulo): each block's neighborhood": "Distritos (GeoSampa, Prefeitura de São Paulo): o bairro de cada quadra",
    "Lotes (GeoSampa, Prefeitura de São Paulo): which side of each block is odd, by its lots' door numbers": "Lotes (GeoSampa, Prefeitura de São Paulo): o lado ímpar de cada quadra, pela numeração dos lotes",
+   "The Theatro Municipal's night Zona Azul: 2 hours a CAD, 4 at most (CET, as Diário do Transporte reported it, 19 January 2023)": "A Zona Azul noturna do Theatro Municipal: 1 CAD vale 2 horas, 4 no máximo (CET, segundo o Diário do Transporte, 19 de janeiro de 2023)",
+   "News report": "reportagem",
    "OpenStreetMap streets (the blocks the lines are placed on)": "Ruas do OpenStreetMap (as quadras onde as linhas foram colocadas)",
    "Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET)": "Tudo sobre Zona Azul Digital: o CAD, o horário e o tempo máximo (CET)",
    "Vagas especiais: the parks' and Praça Charles Miller's CADs (CET)": "Vagas especiais: o CAD dos parques e da Praça Charles Miller (CET)",

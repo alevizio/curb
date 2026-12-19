@@ -1,10 +1,10 @@
 // scripts/cities/sao-paulo.mjs: GeoSampa's Zona Azul lines read as CURB's rules (the layer as loaded 12 December 2026), the sides
 // placed by their parity (a block's odd side from the City's lots, its lines, its street's next blocks), the lines the City's data
-// contradicts left out, a side drawn along its lines, Brazil's, São Paulo State's and the City's holidays, São Paulo's clock, and the
-// built data's shape.
+// contradicts left out, a side drawn along its lines, the night Zona Azul, Brazil's, São Paulo State's and the City's holidays, São
+// Paulo's clock, and the built data's shape.
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
-import { utmToLonLat, hourOf, windowOf, hoursOf, hoursKey, keyHours, useOf, paidRules, sameStreet, nameWords, streetOf, oddSide, pairSide,
+import { utmToLonLat, hourOf, windowOf, hoursOf, hoursKey, keyHours, useOf, paidRules, nightBan, isNight, sameStreet, nameWords, streetOf, oddSide, pairSide,
   voteSide, pieceSide, sideRule, zaSpans, lotStreet, doorOf, lotSide, misplaced, streetSide, MEDIAN, holidaysOf, cityJson, PAID, CAD_PRICE, PRICE_CHECKED, FLAG,
   DISTRICTS } from './sao-paulo.mjs';
 
@@ -47,15 +47,40 @@ describe('GeoSampa\'s Zona Azul layer', () => {
     expect(paidRules('7-19|7-13||', 'za')).toEqual([1, 2, 3, 4, 5].map((d) => [d, 7, 19, 31, 0, FLAG.PAID, 0, 'za']).concat([[6, 7, 13, 31, 0, FLAG.PAID, 0, 'za']]));
     const park = paidRules('|8-18|8-18|8-18', 'parque');   // Avenida Quarto Centenário, by Ibirapuera: weekends and holidays only
     expect(park).toEqual([[0, 8, 18, 31, 0, 128, 0, 'parque'], [6, 8, 18, 31, 0, 128, 0, 'parque'], [-1, 8, 18, 0, 0, 129, 'hol', 'parque']]);
-    // the Theatro Municipal's nights: 18 to 2 every day, holidays too
-    expect(paidRules('18-2|18-2|18-2|18-2', 'za')).toHaveLength(8);
-    expect(paidRules('18-2|18-2|18-2|18-2', 'za').every((r) => r[1] === 18 && r[2] === 2)).toBe(true);
+    // a window past midnight is cut there (a page reads a weekly rule from its own day): the evening on its day, a holiday stopping it,
+    // the morning on the next, whatever that date is (Rua Vinte e Quatro de Maio, by the Theatro Municipal: 7 to 2, Monday to Saturday)
+    const late = paidRules('7-2|7-2||', 'za');
+    expect(late.filter((r) => r[1] === 7)).toEqual([1, 2, 3, 4, 5, 6].map((d) => [d, 7, 24, 31, 0, 128, 0, 'za']));
+    expect(late.filter((r) => r[1] === 0)).toEqual([0, 2, 3, 4, 5, 6].map((d) => [d, 0, 2, 31, 0, 129, 0, 'za']));
+    // the Theatro Municipal's nights, 18 to 2 every day and on the holidays: the evening and the morning every day, flag 1
+    const night = paidRules('18-2|18-2|18-2|18-2', 'teatro');
+    expect(night).toHaveLength(14);
+    expect(night.every((r) => r[0] >= 0 && r[5] === 129 && r[7] === 'teatro' && ((r[1] === 0 && r[2] === 2) || (r[1] === 18 && r[2] === 24)))).toBe(true);
+    // a holiday window past midnight on a line whose days differ: its morning on the dates after the holidays
+    expect(paidRules('8-18|||20-2', 'za').filter((r) => r[0] === -1)).toEqual([[-1, 0, 2, 0, 0, 129, 'hol+1', 'za'], [-1, 20, 24, 0, 0, 129, 'hol', 'za']]);
   });
   it('the paid card: a CAD an hour, 2 hours at most; by the parks 2 hours a CAD, 4 at most; at the Pacaembu 3, 6 at most', () => {
     expect(PAID.za).toEqual({ rate: CAD_PRICE, max: 120, zone: 'Zona Azul' });
     expect(PAID.parque.max).toBe(240);
     expect(PAID.pacaembu.max).toBe(360);
+    expect(PAID.teatro.max).toBe(240);
     expect(CAD_PRICE).toBe('R$6.95');
+  });
+  it('the night Zona Azul: paid 18 to 2, a CAD 2 hours, 4 at most, and no parking at every other hour, holidays too', () => {
+    const at = (f, t) => ({ hr_inicio_segunda_sexta: f, hr_termino_segunda_sexta: t, hr_inicio_sabado: f, hr_termino_sabado: t, hr_inicio_domingo: f, hr_termino_domingo: t,
+      hr_inicio_feriado: f, hr_termino_feriado: t });
+    const theatre = row({ nm_local: 'PC RAMOS DE AZEVEDO (LATERAL DO TEATRO)', ...at('18:00', '02:00') });
+    expect(isNight(hoursOf(theatre))).toBe(true);
+    expect(useOf(theatre)).toEqual({ use: 'paid', hours: '18-2|18-2|18-2|18-2', area: 'teatro' });
+    expect(nightBan('18-2|18-2|18-2|18-2')).toEqual([0, 1, 2, 3, 4, 5, 6].map((d) => [d, 2, 18, 31, 0, FLAG.NO_PARKING | FLAG.NOT_SUSPENDED]));
+    // Rua Vinte e Quatro de Maio, paid by day too: no plate read says otherwise, so the general rule and nothing more
+    const late = row({ hr_termino_segunda_sexta: '02:00', hr_termino_sabado: '02:00' });
+    expect(isNight(hoursOf(late))).toBe(false);
+    expect(useOf(late).area).toBe('za');
+    expect(nightBan('7-2|7-2||')).toEqual([]);
+    const side = sideRule({ use: { paid: 60 }, hours: { '18-2|18-2|18-2|18-2': 60 }, area: { teatro: 60 }, parity: { even: 60 } }, 80);
+    expect(side.rules).toHaveLength(21);
+    expect(side.rules.filter((r) => r[5] & FLAG.NO_PARKING).map((r) => [r[1], r[2]])).toEqual(Array(7).fill([2, 18]));
   });
   // the CAD's price changes every January (the concession's yearly IPCA adjustment: R$ 6,67 to R$ 6,95 on 20 January 2026); this
   // fails until someone reads it again, corrects CAD_PRICE and moves PRICE_CHECKED
@@ -206,7 +231,7 @@ describe('the city\'s facts and the built data', () => {
     expect(c.credit).toMatch(/GeoSampa \/ Prefeitura de São Paulo, source CET \(CC BY-SA 4\.0\)/);
     expect(c.credit).toMatch(/OpenStreetMap contributors \(ODbL\)/);
   });
-  it.runIf(built)('the built sides: every rule paid, a CAD\'s card for each, holiday hours only on the lines that have them, sides by parity, along their lines', () => {
+  it.runIf(built)('the built sides: paid with a CAD\'s card, the night Zona Azul no parking in its other hours, sides by parity, along their lines', () => {
     const seg = json('data/sao-paulo/segments.json'), city = json('data/sao-paulo/city.json'), report = json('data/sao-paulo/report.json');
     const sides = seg.b.flatMap((b) => b.d.map((d) => ({ b, lr: d[0], label: d[1], rules: d[2] })));
     expect(seg.b.length).toBeGreaterThan(3500);
@@ -214,9 +239,18 @@ describe('the city\'s facts and the built data', () => {
     expect(seg._meta.license).toMatch(/ODbL 1\.0/);
     expect(seg._meta.license).toMatch(/CC BY-SA 4\.0/);
     expect(seg._meta.license).toMatch(/GeoSampa/);
-    expect(Object.keys(seg.paid).sort()).toEqual(['pacaembu', 'parque', 'za']);
+    expect(Object.keys(seg.paid).sort()).toEqual(['pacaembu', 'parque', 'teatro', 'za']);
     expect(seg.dates.hol).toEqual(Object.keys(city.holidays).sort());
-    expect(sides.every((s) => s.rules.length && s.rules.every((r) => (r[5] & 128) && seg.paid[r[7]]))).toBe(true);
+    // every rule paid, its card named; or the night Zona Azul's other hours, no parking (flag 32 | 1)
+    const night = sides.filter((s) => s.rules.some((r) => r[7] === 'teatro'));
+    expect(sides.every((s) => s.rules.length && s.rules.every((r) => ((r[5] & 128) && seg.paid[r[7]]) || (r[5] === 33 && night.includes(s))))).toBe(true);
+    // the Theatro Municipal's: paid 18 to 2 every day (cut at midnight), no parking 2 to 18, its card 4 hours
+    expect(night.length).toBeGreaterThan(3);
+    expect(night.every((s) => s.rules.length === 21 && s.rules.filter((r) => r[5] === 33).every((r) => r[1] === 2 && r[2] === 18))).toBe(true);
+    expect(night.some((s) => s.b.s === 'Praça Ramos de Azevedo')).toBe(true);
+    // no rule runs past midnight: a window that does is cut there
+    const h = (v) => +String(v).split(':')[0] + (+String(v).split(':')[1] || 0) / 60;
+    expect(sides.flatMap((s) => s.rules).every((r) => h(r[2]) > h(r[1]))).toBe(true);
     // a rule on the holidays only where the line gives holiday hours, and it runs on them
     expect(sides.flatMap((s) => s.rules).filter((r) => r[0] === -1).every((r) => r[6] === 'hol' && r[5] === 129)).toBe(true);
     // every side is the odd or the even one, and a block's odd side, where it says, is its odd side's
