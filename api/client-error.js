@@ -71,11 +71,12 @@ export function staleDesktop(ua, now = Date.now()) {
 // CURB's maps are all in the US, Canada, Spain (Barcelona, 2026-12-15), the UK (Camden, 2026-12-15), Sweden (Stockholm,
 // 2026-12-15), the Netherlands (Amsterdam, Den Haag, 2026-12-15), Belgium (Gent, 2026-12-15), France (Strasbourg, Rennes,
 // Paris, 2026-12-15), Italy (Florence, 2026-12-15), Portugal (Lisbon, 2026-12-15), Denmark (Copenhagen, 2026-12-15), Switzerland
-// (Geneva, 2026-12-15), Australia (Brisbane and Sydney, 2026-12-15; Perth, the Gold Coast, Melbourne, Darwin and Casey, 2026-12-16),
+// (Geneva, 2026-12-15), Austria (Vienna, 2026-12-19), Australia (Brisbane and Sydney, 2026-12-15; Perth, the Gold Coast, Melbourne,
+// Darwin and Casey, 2026-12-16),
 // the Czech Republic (Prague, at its launch) and Brazil (São Paulo, at its launch), so an app event (a map load that failed, a block that never opened, a locate) sent from anywhere else is not a
 // driver on one of them: 90% of the scraper's reports came from abroad. The country is the request's (Vercel's x-vercel-ip-country),
 // only read here, never stored. Script errors count from anywhere.
-const MAP_COUNTRIES = new Set(['US', 'CA', 'ES', 'GB', 'SE', 'NL', 'BE', 'FR', 'IT', 'PT', 'DK', 'CH', 'AU', 'CZ', 'BR']);
+const MAP_COUNTRIES = new Set(['US', 'CA', 'ES', 'GB', 'SE', 'NL', 'BE', 'FR', 'IT', 'PT', 'DK', 'CH', 'AT', 'AU', 'CZ', 'BR']);
 // The browser's own push service failed (Chrome: "Registration failed - push service error", e.g. Brave with Google's
 // push messaging off, or a network that blocks it). The page tells the visitor; nothing in CURB can fix it.
 const PUSH_SERVICE = /push service (?:error|not available)/i;
