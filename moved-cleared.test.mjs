@@ -36,7 +36,7 @@ const LANGS = [
   ['English', 'sf', undefined, ['Parking spot cleared', 'CURB will alert you where you park next.'], (t) => t],
   ['British English (Camden)', 'camden', undefined, ['Parking spot cleared', 'CURB will alert you where you park next.'], (t) => CURB_GB.gb(t)],
   ['Australian English (Brisbane)', 'brisbane', undefined, ['Parking spot cleared', 'CURB will alert you where you park next.'], (t) => CURB_GB.au(t)],
-  ['Québec\'s French (Montréal)', 'montreal', 'fr', ['Stationnement effacé', 'CURB vous alertera là où vous vous stationnerez la prochaine fois.'], null],
+  ['Québec\'s French (Montréal)', 'montreal', 'fr', ['Stationnement effacé', 'CURB vous alertera là où vous vous stationnerez la prochaine fois.'], (t) => (CURB_FR.setDialect(), CURB_FR.fr(t))],
   ['France\'s French (Paris)', 'paris', 'fr', ['Place effacée', 'CURB vous alertera là où vous vous garerez la prochaine fois.'], (t) => (CURB_FR.setDialect('fr-FR'), CURB_FR.fr(t))],
   ['Switzerland\'s French (Geneva)', 'geneva', 'fr', ['Place effacée', 'CURB vous alertera là où vous vous garerez la prochaine fois.'], (t) => (CURB_FR.setDialect('fr-CH'), CURB_FR.fr(t))],
   ['Argentina\'s Spanish (Buenos Aires)', 'buenos-aires', 'es', ['Lugar borrado', 'CURB te va a avisar donde estaciones la próxima vez.'], (t) => (CURB_ES.setDialect(), CURB_ES.es(t))],
@@ -83,15 +83,17 @@ describe('"I moved my car" clears the car\'s own watch: its answer in every lang
   });
 });
 
-// "You're set." and "Got it. No more alerts for … this sweep." when no sweep follows: the banner holds their last word on its line
-// too ("You're&nbsp;set.", "this&nbsp;sweep."), and until 2026-12-20 every layer here matched them only with a plain space there,
-// so those pages showed them in English (with a next sweep, the date's last word takes the no-break space and they read).
-describe('"I moved my car" when no sweep follows: "You\'re set." and "Got it" in the page\'s language', () => {
-  const tie = (s) => s.replace(/ (\S+)$/, ' $1');   // as paintMoved writes it
+// "You're set." and "Got it. No more alerts for … this sweep." when no sweep follows, and an Undo's "Undone. Alerts stay on for
+// Main St (North side).": the banner holds their last word on its line too ("You're&nbsp;set.", "this&nbsp;sweep.",
+// "North&nbsp;side)."), and until 2026-12-20 every layer here matched them, or the Undo's side, only with a plain space there, so
+// those pages showed them in English (with a next sweep, the date's last word takes the no-break space and they read). Québec's
+// French had none of the banner's words until then; the push had them (lib/notify-core.js movedCopyFr).
+describe('"I moved my car" when no sweep follows, and its Undo: the answers in the page\'s language', () => {
+  const tie = (s) => s.replace(/ (\S+)$/, '\u00a0$1');   // as paintMoved writes it
   const block = { corridor: 'Main St', blockside: 'North side' };
-  const answers = [g.movedWords('muted', block, 0, null), g.movedWords('muted', block, 1, null)];
+  const answers = [g.movedWords('muted', block, 0, null), g.movedWords('muted', block, 1, null), g.movedWords('unmuted', block, 0, null)];
   it('the banner writes them with their last word held on its line', () => {
-    expect(answers.map(tie)).toEqual(["You're set.", 'Got it. No more alerts for Main St (North side) this sweep.']);
+    expect(answers.map(tie)).toEqual(["You're\u00a0set.", 'Got it. No more alerts for Main St (North side) this\u00a0sweep.', 'Undone. Alerts stay on for Main St (North\u00a0side).']);
   });
   for (const [lang, , , , read] of LANGS) {
     if (!read || /English/.test(lang)) continue;
@@ -99,7 +101,7 @@ describe('"I moved my car" when no sweep follows: "You\'re set." and "Got it" in
       for (const a of answers) {
         const out = plain(read(tie(a)));
         expect(out).toBe(plain(read(a)));
-        expect(out).not.toMatch(/You're|Got it|this sweep/);
+        expect(out).not.toMatch(/You're|Got it|this sweep|Undone|Alerts stay|North side/);
       }
     });
   }
