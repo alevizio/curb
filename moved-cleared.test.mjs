@@ -82,3 +82,25 @@ describe('"I moved my car" clears the car\'s own watch: its answer in every lang
     expect(r.body).toMatchObject({ title: 'Lugar apagado', body: 'O CURB avisa-o onde estacionar da próxima vez.' });
   });
 });
+
+// "You're set." and "Got it. No more alerts for … this sweep." when no sweep follows: the banner holds their last word on its line
+// too ("You're&nbsp;set.", "this&nbsp;sweep."), and until 2026-12-20 every layer here matched them only with a plain space there,
+// so those pages showed them in English (with a next sweep, the date's last word takes the no-break space and they read).
+describe('"I moved my car" when no sweep follows: "You\'re set." and "Got it" in the page\'s language', () => {
+  const tie = (s) => s.replace(/ (\S+)$/, ' $1');   // as paintMoved writes it
+  const block = { corridor: 'Main St', blockside: 'North side' };
+  const answers = [g.movedWords('muted', block, 0, null), g.movedWords('muted', block, 1, null)];
+  it('the banner writes them with their last word held on its line', () => {
+    expect(answers.map(tie)).toEqual(["You're set.", 'Got it. No more alerts for Main St (North side) this sweep.']);
+  });
+  for (const [lang, , , , read] of LANGS) {
+    if (!read || /English/.test(lang)) continue;
+    it(`${lang}: the banner reads them as it reads them with a plain space, never in English`, () => {
+      for (const a of answers) {
+        const out = plain(read(tie(a)));
+        expect(out).toBe(plain(read(a)));
+        expect(out).not.toMatch(/You're|Got it|this sweep/);
+      }
+    });
+  }
+});
