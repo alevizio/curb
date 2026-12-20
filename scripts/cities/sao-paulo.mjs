@@ -60,6 +60,8 @@ export const SOURCES = {
   curb: { file: 'osm-curb.json', page: 'https://www.openstreetmap.org/copyright' },
   // and its bike share stations (amenity=bicycle_rental)
   bikes: { file: 'osm-bikes.json', page: 'https://www.openstreetmap.org/copyright' },
+  // and its bus stops (highway=bus_stop, and the platforms marked bus=yes)
+  stops: { file: 'osm-bus-stops.json', page: 'https://www.openstreetmap.org/copyright' },
 };
 // CET's and the City's pages behind the rules (read 18 December 2026)
 export const PAGES = {
@@ -632,6 +634,18 @@ export const bikeCut = (t0, t1, capacity) => {
   const half = t1 > t0 ? 0 : (Math.max(1, +capacity || BIKE_DOCKS) * BIKE_M) / 2;
   return { a: t0 - half, b: t1 + half, trim: true, why: 'bike station' };
 };
+export const STOP_M = 10;   // a bus stop's reach either side of its marker (m), where no road marking delimits it (CTB art. 181, XIII)
+/** A bus stop on one curb (OpenStreetMap's highway=bus_stop, or a platform marked bus=yes): STOP_M m either side of a node, the
+ *  stop's marker (CTB art. 181, XIII: no parking « onde houver sinalização horizontal delimitadora de ponto de embarque ou
+ *  desembarque de passageiros de transporte coletivo ou, na inexistência desta sinalização, no intervalo compreendido entre dez
+ *  metros antes e depois do marco do ponto », a média infraction, the car towed), or a way's own stretch, STOP_M m at least either
+ *  side of its middle (Street View, 19 December 2026: a bus stop on Rua Silva Bueno's west curb, R6, inside its drawn stretch). */
+export const stopCut = (t0, t1) => {
+  const m = (t0 + t1) / 2;
+  return { a: Math.min(t0, m - STOP_M), b: Math.max(t1, m + STOP_M), trim: true, why: 'bus stop' };
+};
+// a stop whose own name says there is none (« — NÃO HÁ PARADA AÍ! — », a node on Rua Juruá read 20 December 2026) is left out
+export const NO_STOP = /n[ãa]o\s+h[áa]\s+parada/i;
 // GeoSampa's reserved spaces (geoportal:vaga_especial: an address, a type, the spaces signed, inside the Zona Azul or not). Its types
 // are spaces for the disabled (DF), the elderly (ID), trucks (CA), charter buses (FR), motorcycles (MO), couriers (MF) and bicycles
 // (BK), and PK, which its page doesn't name; none is a boarding and drop-off space (embarque e desembarque, Rua Tavares Bastos by the
@@ -812,6 +826,10 @@ export function curbQuery(cells) {
 export function bikeQuery(cells) {
   return `[out:json][timeout:300];(${boxesOf(cells).map((b) => `node["amenity"="bicycle_rental"](${b});way["amenity"="bicycle_rental"](${b});`).join('')});out body geom;`;
 }
+/** The bus stops (highway=bus_stop, nodes or ways, and the platforms marked bus=yes) in the same boxes. */
+export function stopQuery(cells) {
+  return `[out:json][timeout:300];(${boxesOf(cells).map((b) => `node["highway"="bus_stop"](${b});way["highway"="bus_stop"](${b});node["public_transport"="platform"]["bus"="yes"](${b});way["public_transport"="platform"]["bus"="yes"](${b});`).join('')});out body geom;`;
+}
 const PARKS_QUERY = '[out:json][timeout:120];(way["leisure"="park"]["name"~"Ibirapuera|Aclimação|Bicicletas|Água Branca|Piqueri|Independência"](-23.66,-46.75,-23.48,-46.50);relation["leisure"="park"]["name"~"Ibirapuera|Aclimação|Bicicletas|Água Branca|Piqueri|Independência"](-23.66,-46.75,-23.48,-46.50););out geom;';
 async function overpassQuery(q) {
   for (const url of OVERPASS) {
@@ -898,7 +916,8 @@ async function main() {
   const squareRows = await wfs(SOURCES.squares, ['categoria', 'titulo', 'preposicao', 'nome'], 3000, 'MultiPolygon');
   const parkRows = await wfs(SOURCES.cityParks, ['nm_area'], 300, 'MultiPolygon');
   const bikeOsm = JSON.parse(await cached(SOURCES.bikes.file, () => overpassQuery(bikeQuery(cells)), refresh));
-  log(`${rows.length} Zona Azul lines, ${osm.elements.length} OSM ways in ${cells.size} cells, ${parks.length} parks, ${lots.length} lots, ${busRows.length} bus lanes, ${vagaRows.length} reserved spaces, ${squareRows.length} squares and ${parkRows.length} parks, ${curbOsm.elements.length} crosswalks and taxi ranks, ${bikeOsm.elements.length} bike share stations`);
+  const stopOsm = JSON.parse(await cached(SOURCES.stops.file, () => overpassQuery(stopQuery(cells)), refresh));
+  log(`${rows.length} Zona Azul lines, ${osm.elements.length} OSM ways in ${cells.size} cells, ${parks.length} parks, ${lots.length} lots, ${busRows.length} bus lanes, ${vagaRows.length} reserved spaces, ${squareRows.length} squares and ${parkRows.length} parks, ${curbOsm.elements.length} crosswalks and taxi ranks, ${bikeOsm.elements.length} bike share stations, ${stopOsm.elements.length} bus stops`);
 
   // the named parks: a line's nearest within 600 m
   const parkOf = Object.fromEntries(Object.keys(PARKS).map((k) => [k, parks.filter((p) => PARKS[k].test(p.name || ''))]));
@@ -1098,12 +1117,12 @@ async function main() {
     }
   }
 
-  // 3. what cuts a side's stretches: OpenStreetMap's crosswalks mid-block (both curbs), taxi ranks and bike share stations (their
-  // curb), GeoSampa's loading, charter bus and motorcycle bays (their curb, where their door's lot fronts it)
+  // 3. what cuts a side's stretches: OpenStreetMap's crosswalks mid-block (both curbs), taxi ranks, bus stops and bike share stations
+  // (their curb), GeoSampa's loading, charter bus and motorcycle bays (their curb, where their door's lot fronts it)
   const cutsAt = new Map(), addCut = (k, c) => { if (!cutsAt.has(k)) cutsAt.set(k, []); cutsAt.get(k).push(c); };
   const blocksOfWay = new Map();
   for (const b of blocks) { if (!blocksOfWay.has(b.way)) blocksOfWay.set(b.way, []); blocksOfWay.get(b.way).push(b); }
-  const curbStats = { crosswalks: 0, crosswalksMidBlock: 0, ranks: 0, ranksPlaced: 0, ranksOnTheLine: 0, bikes: 0, bikesDisused: 0, bikesPlaced: 0, bikesWithCityBay: 0, bikesOnTheLine: 0, bikesFar: 0,
+  const curbStats = { crosswalks: 0, crosswalksMidBlock: 0, ranks: 0, ranksPlaced: 0, ranksOnTheLine: 0, stops: 0, stopsNamedNone: 0, stopsPlaced: 0, stopsOnTheLine: 0, stopsFar: 0, bikes: 0, bikesDisused: 0, bikesPlaced: 0, bikesWithCityBay: 0, bikesOnTheLine: 0, bikesFar: 0,
     vagas: vagaRows.length, vagasCut: 0, vagasPlaced: 0, vagasByAddress: 0, vagasByNumber: 0, vagasByPoint: 0, vagasUnplaced: {}, vagasUnplacedExamples: [], cutting: 0, cuttingByKind: {}, cuttingBikesWithCityBay: 0 };
   const vagaMoved = {};   // by kind: where the address puts a bay against where its point did
   {
@@ -1118,7 +1137,7 @@ async function main() {
         if (c) { curbStats.crosswalksMidBlock++; addCut(b.id + '|L', c); addCut(b.id + '|R', c); }
       }
     }
-    // (a taxi rank or a bike share station: on the nearest block within 20 m, the curb it lies on 2 m or more off the line)
+    // (a taxi rank, a bus stop or a bike share station: on the nearest block within 20 m, the curb it lies on 2 m or more off the line)
     const onCurb = (e) => {
       const pts = e.type === 'node' ? [[e.lon, e.lat]] : (e.geometry || []).map((g) => [g.lon, g.lat]);
       if (!pts.length) return null;
@@ -1134,6 +1153,16 @@ async function main() {
       if (Math.abs(at.off) < SURE) { curbStats.ranksOnTheLine++; continue; }
       curbStats.ranksPlaced++;
       addCut(at.b.id + '|' + (at.off > 0 ? 'L' : 'R'), { ...rankCut(at.t0, at.t1, e.tags.capacity), id: 'osm' + e.id });
+    }
+    // (a stop mapped on the road, a node of its way, says no curb: left out, as a taxi rank there)
+    for (const e of stopOsm.elements.filter((x) => x.tags && (x.tags.highway === 'bus_stop' || (x.tags.public_transport === 'platform' && x.tags.bus === 'yes')))) {
+      curbStats.stops++;
+      if (NO_STOP.test(e.tags.name || '')) { curbStats.stopsNamedNone++; continue; }
+      const at = onCurb(e);
+      if (!at) { curbStats.stopsFar++; continue; }
+      if (Math.abs(at.off) < SURE) { curbStats.stopsOnTheLine++; continue; }
+      curbStats.stopsPlaced++;
+      addCut(at.b.id + '|' + (at.off > 0 ? 'L' : 'R'), { ...stopCut(at.t0, at.t1), id: 'osm' + e.id });
     }
     // (the City's bike bays, BK: stations in the parking lane, to count the OpenStreetMap stations they confirm)
     const bikeBays = vagaRows.filter((f) => ws(f.properties.cd_tipo_area) === 'BK').map((f) => xy(utmToLonLat(...f.geometry.coordinates)));
@@ -1227,7 +1256,7 @@ async function main() {
         for (const c of cuts) if (c.id && spanLen(zaSpans(s.at.paid, b.len, [c])) < spanLen(before) - 0.5) { curbStats.cutting++; curbStats.cuttingByKind[c.why] = (curbStats.cuttingByKind[c.why] || 0) + 1; if (c.city) curbStats.cuttingBikesWithCityBay++; }
       }
     }
-    if (!spans.length) { cutStats.sidesGone++; skipped.push({ side: k, street: b.name, why: 'cut away (crosswalks, taxi ranks, bike stations, loading and motorcycle bays)' }); continue; }
+    if (!spans.length) { cutStats.sidesGone++; skipped.push({ side: k, street: b.name, why: 'cut away (crosswalks, taxi ranks, bus stops, bike stations, loading and motorcycle bays)' }); continue; }
     sideOut.set(k, { ...r, s, spans });
   }
 
@@ -1364,7 +1393,7 @@ async function main() {
     b: out }));
   const city = cityJson({ bounds: [[Math.min(...lats), Math.min(...lngs)], [Math.max(...lats), Math.max(...lngs)]].map((p) => p.map((v) => +v.toFixed(4))),
     neighborhoods, holidays, fetched: { za: fetched(SOURCES.zonaAzul.file), osm: fetched(SOURCES.osm.file), districts: fetched(SOURCES.districts.file), lots: fetched(SOURCES.lots.file),
-      bus: fetched(SOURCES.busLanes.file), vagas: fetched(SOURCES.vagas.file), curb: fetched(SOURCES.curb.file), squares: fetched(SOURCES.squares.file), bikes: fetched(SOURCES.bikes.file) } });
+      bus: fetched(SOURCES.busLanes.file), vagas: fetched(SOURCES.vagas.file), curb: fetched(SOURCES.curb.file), squares: fetched(SOURCES.squares.file), bikes: fetched(SOURCES.bikes.file), stops: fetched(SOURCES.stops.file) } });
   fs.writeFileSync(OUT + 'city.json', JSON.stringify(city, null, 1) + '\n');
   const why = tally(lineUse.filter((u) => u.why), (u) => u.why);
   const props = rows.map((f) => f.properties);
@@ -1404,7 +1433,7 @@ async function main() {
         ...sqStats, metres: Math.round(sqStats.metres), noStreet: Math.round(sqStats.noStreet), mixedSide: Math.round(sqStats.mixedSide), otherCurb: Math.round(sqStats.otherCurb) },
       doorEnds: { rule: `a line whose stretch ends at a door ("DO N 592 ATE R JACQUES FELIX") ends at that door's lot (its street's, within ${DOOR_AT} m), the lot's far edge from the stretch's other end (the street the stretch names at one of its block's ends, or the other door's lot), where the line runs ${DOOR_PAST} to ${DOOR_MAX} m past it and less than half its length, the lot along it and the line from the stretch's other end (within ${CORNER} m of its street's corner, or past the other door); a stretch stops there, never run on to the corner. A line running further past its door is left as drawn (farPast: the two disagree on more than a few spaces). past: how far the lines run past their door's lot, by its far edge, in bins up to -20, -10, -5, 0, 5, 10, 20, 40 m and over`,
         ...doorStats, metres: Math.round(doorStats.metres) },
-      cuts: { rule: `a side is drawn along its lines less OpenStreetMap's crosswalks more than ${CORNER} m from a block's ends (${CROSS_M} m either side, both curbs), its taxi ranks (a way's stretch, or a node's capacity of ${RANK_M} m spaces, 2 without one) and its bike share stations (a way's stretch, or a node's capacity of ${BIKE_M} m docks, ${BIKE_DOCKS} without one) on the curb they lie, each also taking a line's end short of its block's (${CORNER} m or more from it) less than ${TRIM} m past it, where the rest is longer, and GeoSampa's reserved spaces a car may not park in, the trucks' loading bays (CA, ${VAGA_M.CA} m a space), the charter buses' (FR, ${VAGA_M.FR} m) and the motorcycles' (MO, ${VAGA_M.MO} m, ${MOTO_MIN} m at least), where their door's lot fronts the curb (across from it for "OP"), or where no lot carries their number, where it falls between their street's lots of its parity (São Paulo numbers doors by metres along a street; ${NUMBER_GAP} numbers at most past the nearest), else their point within ${POINT_M} m of that place on its block, else left out; its other types (the disabled's, the elderly's, couriers', PK) are parking for someone, the bicycles' (BK) bike stations their addresses misplace (OpenStreetMap's are cut; bikesWithCityBay: those with one of the City's within 30 m), and none is a boarding and drop-off space`,
+      cuts: { rule: `a side is drawn along its lines less OpenStreetMap's crosswalks more than ${CORNER} m from a block's ends (${CROSS_M} m either side, both curbs), its taxi ranks (a way's stretch, or a node's capacity of ${RANK_M} m spaces, 2 without one), its bus stops (${STOP_M} m either side of a node, the stop's marker, CTB art. 181, XIII, or a way's stretch, ${STOP_M} m at least either side of its middle; one whose own name says there is none left out) and its bike share stations (a way's stretch, or a node's capacity of ${BIKE_M} m docks, ${BIKE_DOCKS} without one) on the curb they lie, each also taking a line's end short of its block's (${CORNER} m or more from it) less than ${TRIM} m past it, where the rest is longer, and GeoSampa's reserved spaces a car may not park in, the trucks' loading bays (CA, ${VAGA_M.CA} m a space), the charter buses' (FR, ${VAGA_M.FR} m) and the motorcycles' (MO, ${VAGA_M.MO} m, ${MOTO_MIN} m at least), where their door's lot fronts the curb (across from it for "OP"), or where no lot carries their number, where it falls between their street's lots of its parity (São Paulo numbers doors by metres along a street; ${NUMBER_GAP} numbers at most past the nearest), else their point within ${POINT_M} m of that place on its block, else left out; its other types (the disabled's, the elderly's, couriers', PK) are parking for someone, the bicycles' (BK) bike stations their addresses misplace (OpenStreetMap's are cut; bikesWithCityBay: those with one of the City's within 30 m), and none is a boarding and drop-off space`,
         ...curbStats, vagasMoved: vagaMovedOf(vagaMoved), sidesDrawnShorter: cutStats.sides, metres: Math.round(cutStats.metres), sidesGone: cutStats.sidesGone, sidesByCut: cutStats.byWhy,
         metresByCut: Object.fromEntries(Object.entries(cutStats.metresByWhy).map(([k, v]) => [k, Math.round(v)])), examples: cutStats.examples },
     },
@@ -1458,6 +1487,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       { name: 'Praças e largos, parques (GeoSampa, Prefeitura de São Paulo): the side of the street a square\'s Zona Azul is on', url: SOURCES.squares.page, license: 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo', licenseUrl: PAGES.licence, derived: true, fetched: fetched.squares },
       { name: 'OpenStreetMap crosswalks and taxi ranks (cut out of the Zona Azul)', url: SOURCES.curb.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.curb },
       { name: 'OpenStreetMap bike share stations (cut out of the Zona Azul)', url: SOURCES.bikes.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.bikes },
+      { name: 'OpenStreetMap bus stops (cut out of the Zona Azul)', url: SOURCES.stops.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.stops },
       { name: 'OpenStreetMap streets (the blocks the lines are placed on)', url: SOURCES.osm.page, license: 'ODbL 1.0, © OpenStreetMap contributors', derived: true, fetched: fetched.osm },
       { name: 'Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET)', url: PAGES.rules, license: 'CET page', fetched: read },
       { name: 'Vagas especiais: the parks\' and Praça Charles Miller\'s CADs (CET)', url: PAGES.special, license: 'CET page', fetched: read },
@@ -1476,7 +1506,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       source: 'GeoSampa\'s open data',
       rule: 'São Paulo\'s Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Along a bus lane, parking is forbidden in the lane\'s hours. At any other hour, follow the posted sign: no CAD is needed, but the sign can forbid parking.',
       afterpass: 'Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.',
-      dataNotes: 'The curbs come from the City\'s Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on its own street in OpenStreetMap (a square\'s on the street that fronts it, on the square\'s side), on the side its house numbers are on, as the City\'s lots number them, or on the curb it clearly lies on, and is drawn where its line runs, less the crosswalks, taxi ranks, bike share stations and loading and motorcycle bays along it; a side shows the hours of most of its curb. A right-hand bus lane\'s hours (GeoSampa, source CET) are no parking on its curb. Lines near the street\'s middle that the City\'s data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. Outside a curb\'s hours the map says to follow the posted sign: it can forbid parking at hours the data doesn\'t carry. A street the map leaves blank is not in the data, not free.',
+      dataNotes: 'The curbs come from the City\'s Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on its own street in OpenStreetMap (a square\'s on the street that fronts it, on the square\'s side), on the side its house numbers are on, as the City\'s lots number them, or on the curb it clearly lies on, and is drawn where its line runs, less the crosswalks, taxi ranks, bus stops, bike share stations and loading and motorcycle bays along it; a side shows the hours of most of its curb. A right-hand bus lane\'s hours (GeoSampa, source CET) are no parking on its curb. Lines near the street\'s middle that the City\'s data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. Outside a curb\'s hours the map says to follow the posted sign: it can forbid parking at hours the data doesn\'t carry. A street the map leaves blank is not in the data, not free.',
       alerts: 'Alerts and calendar reminders run on São Paulo time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out.',
       holidays: 'On holidays the Zona Azul runs only where its signs give holiday hours: around the Ibirapuera, Bicicletas, Água Branca, Aclimação and Piqueri parks, the Museu do Ipiranga, Praça Charles Miller and the Mercado da Cantareira; the bus lanes are released. Everywhere else no CAD is needed: follow the posted sign.',
     },
@@ -1485,7 +1515,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
       // (in a driver's words and CET's: "1 CAD vale 2 horas", "o CAD vencido", "no entorno do Parque do Ibirapuera")
       rule: 'A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Junto ao Theatro Municipal, a Zona Azul é noturna, das 18h às 2h: um CAD vale duas horas, quatro no máximo, e é proibido estacionar nos demais horários. Ao longo de uma faixa exclusiva de ônibus, é proibido estacionar no horário da faixa. Nas outras horas, siga a placa: não é preciso CAD, mas a placa pode proibir estacionar.',
       afterpass: 'Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado.',
-      dataNotes: 'As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada na sua própria rua do OpenStreetMap (a de uma praça, na rua em frente, do lado da praça), no lado que tem a sua numeração, como os lotes da Prefeitura a dão, ou na guia em que ela claramente está, e desenhada por onde ela passa, menos as faixas de pedestres, os pontos de táxi, as estações de bicicletas e as vagas de carga e descarga e de motos ao longo dela; cada lado mostra o horário da maior parte da sua guia. O horário de uma faixa exclusiva de ônibus à direita (GeoSampa, fonte: CET) é proibido estacionar na sua guia. Ficam de fora as linhas perto do meio da rua que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Fora do horário de uma guia, o mapa diz para seguir a placa: ela pode proibir estacionar em horas que os dados não têm. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.',
+      dataNotes: 'As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada na sua própria rua do OpenStreetMap (a de uma praça, na rua em frente, do lado da praça), no lado que tem a sua numeração, como os lotes da Prefeitura a dão, ou na guia em que ela claramente está, e desenhada por onde ela passa, menos as faixas de pedestres, os pontos de táxi, os pontos de ônibus, as estações de bicicletas e as vagas de carga e descarga e de motos ao longo dela; cada lado mostra o horário da maior parte da sua guia. O horário de uma faixa exclusiva de ônibus à direita (GeoSampa, fonte: CET) é proibido estacionar na sua guia. Ficam de fora as linhas perto do meio da rua que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Fora do horário de uma guia, o mapa diz para seguir a placa: ela pode proibir estacionar em horas que os dados não têm. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.',
       alerts: 'Os alertas e os lembretes do calendário seguem o horário de São Paulo. Uma vaga paga não tem alerta: ative o temporizador, e ele avisa você antes de o tempo acabar.',
       holidays: 'Nos feriados, a Zona Azul só funciona onde as placas indicam horário de feriado: no entorno dos parques do Ibirapuera, das Bicicletas, da Água Branca, da Aclimação e do Piqueri; no entorno do Museu do Ipiranga; na Praça Charles Miller; e na Rua da Cantareira, junto ao Mercado Municipal; as faixas exclusivas de ônibus ficam liberadas. No resto da cidade, não é preciso CAD: siga a placa.',
       source: 'os dados abertos do GeoSampa',
@@ -1515,6 +1545,7 @@ export function cityJson({ bounds, neighborhoods = [], holidays, fetched }) {
         'Praças e largos, parques (GeoSampa, Prefeitura de São Paulo): the side of the street a square\'s Zona Azul is on': 'Praças e largos, parques (GeoSampa, Prefeitura de São Paulo): o lado da rua em que fica a Zona Azul de uma praça',
         'OpenStreetMap crosswalks and taxi ranks (cut out of the Zona Azul)': 'Faixas de pedestres e pontos de táxi do OpenStreetMap (fora da Zona Azul do mapa)',
         'OpenStreetMap bike share stations (cut out of the Zona Azul)': 'Estações de bicicletas compartilhadas do OpenStreetMap (fora da Zona Azul do mapa)',
+        'OpenStreetMap bus stops (cut out of the Zona Azul)': 'Pontos de ônibus do OpenStreetMap (fora da Zona Azul do mapa)',
         'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET)': 'CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (fonte: CET)',
         'Calendário de feriados 2026 (Decreto 64.862/2025, Prefeitura de São Paulo)': 'Calendário de feriados 2026 (Decreto 64.862/2025, Prefeitura de São Paulo)',
         'Código de Trânsito Brasileiro (Lei 9.503/1997), articles 181, 258 and 259: the fine, its points and the tow': 'Código de Trânsito Brasileiro (Lei 9.503/1997), artigos 181, 258 e 259: a multa, os pontos e o guincho',

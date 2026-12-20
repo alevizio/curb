@@ -41,7 +41,7 @@
   },
   {
    "name": "Brás",
-   "bbox": "-46.6268,-23.5518,-46.6086,-23.5343"
+   "bbox": "-46.6268,-23.5518,-46.6087,-23.5343"
   },
   {
    "name": "Cambuci",
@@ -89,11 +89,11 @@
   },
   {
    "name": "Lapa",
-   "bbox": "-46.7089,-23.5282,-46.6932,-23.5188"
+   "bbox": "-46.7087,-23.5282,-46.6930,-23.5188"
   },
   {
    "name": "Liberdade",
-   "bbox": "-46.6396,-23.5767,-46.6288,-23.5571"
+   "bbox": "-46.6396,-23.5767,-46.6287,-23.5571"
   },
   {
    "name": "Moema",
@@ -101,7 +101,7 @@
   },
   {
    "name": "Mooca",
-   "bbox": "-46.6076,-23.5696,-46.5859,-23.5534"
+   "bbox": "-46.6077,-23.5696,-46.5859,-23.5536"
   },
   {
    "name": "Pari",
@@ -109,7 +109,7 @@
   },
   {
    "name": "Penha",
-   "bbox": "-46.5499,-23.5273,-46.5446,-23.5203"
+   "bbox": "-46.5499,-23.5271,-46.5446,-23.5203"
   },
   {
    "name": "Perdizes",
@@ -121,7 +121,7 @@
   },
   {
    "name": "República",
-   "bbox": "-46.6470,-23.5547,-46.6354,-23.5362"
+   "bbox": "-46.6470,-23.5546,-46.6354,-23.5362"
   },
   {
    "name": "Sacomã",
@@ -145,11 +145,11 @@
   },
   {
    "name": "Saúde",
-   "bbox": "-46.6441,-23.6282,-46.6355,-23.6000"
+   "bbox": "-46.6440,-23.6282,-46.6356,-23.6000"
   },
   {
    "name": "Sé",
-   "bbox": "-46.6380,-23.5556,-46.6277,-23.5373"
+   "bbox": "-46.6380,-23.5556,-46.6277,-23.5372"
   },
   {
    "name": "Socorro",
@@ -157,7 +157,7 @@
   },
   {
    "name": "Tatuapé",
-   "bbox": "-46.5769,-23.5531,-46.5585,-23.5320"
+   "bbox": "-46.5769,-23.5531,-46.5585,-23.5321"
   },
   {
    "name": "Vila Curuçá",
@@ -185,7 +185,7 @@
   },
   {
    "name": "Vila Medeiros",
-   "bbox": "-46.5756,-23.4930,-46.5733,-23.4885"
+   "bbox": "-46.5756,-23.4930,-46.5733,-23.4884"
   },
   {
    "name": "Vila Prudente",
@@ -301,6 +301,13 @@
    "fetched": "2026-12-19"
   },
   {
+   "name": "OpenStreetMap bus stops (cut out of the Zona Azul)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "ODbL 1.0, © OpenStreetMap contributors",
+   "derived": true,
+   "fetched": "2026-12-20"
+  },
+  {
    "name": "OpenStreetMap streets (the blocks the lines are placed on)",
    "url": "https://www.openstreetmap.org/copyright",
    "license": "ODbL 1.0, © OpenStreetMap contributors",
@@ -360,7 +367,7 @@
   "source": "GeoSampa's open data",
   "rule": "São Paulo's Zona Azul is paid street parking run by CET: pay with a CAD (Cartão Azul Digital) in an app, R$6.95 for an hour, two hours at most, in the hours its signs give, most often Monday to Friday 7 AM to 7 PM and Saturday 7 AM to 1 PM. Around the Ibirapuera and Aclimação parks a CAD is two hours, four at most. By the Theatro Municipal the Zona Azul runs at night, 6 PM to 2 AM, a CAD two hours, four at most, and parking is forbidden at every other hour. Along a bus lane, parking is forbidden in the lane's hours. At any other hour, follow the posted sign: no CAD is needed, but the sign can forbid parking.",
   "afterpass": "Without a CAD, or past its time: a fine of R$195.23 and 5 points, and the car can be towed.",
-  "dataNotes": "The curbs come from the City's Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on its own street in OpenStreetMap (a square's on the street that fronts it, on the square's side), on the side its house numbers are on, as the City's lots number them, or on the curb it clearly lies on, and is drawn where its line runs, less the crosswalks, taxi ranks, bike share stations and loading and motorcycle bays along it; a side shows the hours of most of its curb. A right-hand bus lane's hours (GeoSampa, source CET) are no parking on its curb. Lines near the street's middle that the City's data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. Outside a curb's hours the map says to follow the posted sign: it can forbid parking at hours the data doesn't carry. A street the map leaves blank is not in the data, not free.",
+  "dataNotes": "The curbs come from the City's Zona Azul layer on GeoSampa (source CET): lines along the curb with their side by house numbers, spaces and hours. Each was put on its own street in OpenStreetMap (a square's on the street that fronts it, on the square's side), on the side its house numbers are on, as the City's lots number them, or on the curb it clearly lies on, and is drawn where its line runs, less the crosswalks, taxi ranks, bus stops, bike share stations and loading and motorcycle bays along it; a side shows the hours of most of its curb. A right-hand bus lane's hours (GeoSampa, source CET) are no parking on its curb. Lines near the street's middle that the City's data puts on the curb of the other numbers are left out, as are spaces only for trucks, charter buses or permit holders and the truck bays whose hours the layer leaves blank. Outside a curb's hours the map says to follow the posted sign: it can forbid parking at hours the data doesn't carry. A street the map leaves blank is not in the data, not free.",
   "alerts": "Alerts and calendar reminders run on São Paulo time. A paid curb has no alert: start the parking timer, and it pings you before your time runs out.",
   "holidays": "On holidays the Zona Azul runs only where its signs give holiday hours: around the Ibirapuera, Bicicletas, Água Branca, Aclimação and Piqueri parks, the Museu do Ipiranga, Praça Charles Miller and the Mercado da Cantareira; the bus lanes are released. Everywhere else no CAD is needed: follow the posted sign."
  },
@@ -368,7 +375,7 @@
   "name": "São Paulo",
   "rule": "A Zona Azul de São Paulo é o estacionamento rotativo pago da CET: pague com um CAD (Cartão Azul Digital) comprado em um aplicativo, R$ 6,95 por uma hora, duas horas no máximo, no horário das placas, quase sempre de segunda a sexta, das 7h às 19h, e aos sábados, das 7h às 13h. No entorno dos parques do Ibirapuera e da Aclimação, um CAD vale duas horas, quatro no máximo. Junto ao Theatro Municipal, a Zona Azul é noturna, das 18h às 2h: um CAD vale duas horas, quatro no máximo, e é proibido estacionar nos demais horários. Ao longo de uma faixa exclusiva de ônibus, é proibido estacionar no horário da faixa. Nas outras horas, siga a placa: não é preciso CAD, mas a placa pode proibir estacionar.",
   "afterpass": "Sem CAD ou com o CAD vencido: multa de R$ 195,23 e 5 pontos na carteira, e o carro pode ser guinchado.",
-  "dataNotes": "As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada na sua própria rua do OpenStreetMap (a de uma praça, na rua em frente, do lado da praça), no lado que tem a sua numeração, como os lotes da Prefeitura a dão, ou na guia em que ela claramente está, e desenhada por onde ela passa, menos as faixas de pedestres, os pontos de táxi, as estações de bicicletas e as vagas de carga e descarga e de motos ao longo dela; cada lado mostra o horário da maior parte da sua guia. O horário de uma faixa exclusiva de ônibus à direita (GeoSampa, fonte: CET) é proibido estacionar na sua guia. Ficam de fora as linhas perto do meio da rua que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Fora do horário de uma guia, o mapa diz para seguir a placa: ela pode proibir estacionar em horas que os dados não têm. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.",
+  "dataNotes": "As vagas vêm da camada da Zona Azul da Prefeitura no GeoSampa (fonte: CET): linhas ao longo da guia, com o lado pela numeração, as vagas e o horário. Cada linha foi colocada na sua própria rua do OpenStreetMap (a de uma praça, na rua em frente, do lado da praça), no lado que tem a sua numeração, como os lotes da Prefeitura a dão, ou na guia em que ela claramente está, e desenhada por onde ela passa, menos as faixas de pedestres, os pontos de táxi, os pontos de ônibus, as estações de bicicletas e as vagas de carga e descarga e de motos ao longo dela; cada lado mostra o horário da maior parte da sua guia. O horário de uma faixa exclusiva de ônibus à direita (GeoSampa, fonte: CET) é proibido estacionar na sua guia. Ficam de fora as linhas perto do meio da rua que os dados da Prefeitura põem na guia da outra numeração, as vagas só para caminhões, fretados ou credenciados, e as vagas de caminhão sem horário na camada. Fora do horário de uma guia, o mapa diz para seguir a placa: ela pode proibir estacionar em horas que os dados não têm. Uma rua que o mapa deixa em branco não está nos dados; não quer dizer que seja grátis.",
   "alerts": "Os alertas e os lembretes do calendário seguem o horário de São Paulo. Uma vaga paga não tem alerta: ative o temporizador, e ele avisa você antes de o tempo acabar.",
   "holidays": "Nos feriados, a Zona Azul só funciona onde as placas indicam horário de feriado: no entorno dos parques do Ibirapuera, das Bicicletas, da Água Branca, da Aclimação e do Piqueri; no entorno do Museu do Ipiranga; na Praça Charles Miller; e na Rua da Cantareira, junto ao Mercado Municipal; as faixas exclusivas de ônibus ficam liberadas. No resto da cidade, não é preciso CAD: siga a placa.",
   "source": "os dados abertos do GeoSampa",
@@ -400,6 +407,7 @@
    "Praças e largos, parques (GeoSampa, Prefeitura de São Paulo): the side of the street a square's Zona Azul is on": "Praças e largos, parques (GeoSampa, Prefeitura de São Paulo): o lado da rua em que fica a Zona Azul de uma praça",
    "OpenStreetMap crosswalks and taxi ranks (cut out of the Zona Azul)": "Faixas de pedestres e pontos de táxi do OpenStreetMap (fora da Zona Azul do mapa)",
    "OpenStreetMap bike share stations (cut out of the Zona Azul)": "Estações de bicicletas compartilhadas do OpenStreetMap (fora da Zona Azul do mapa)",
+   "OpenStreetMap bus stops (cut out of the Zona Azul)": "Pontos de ônibus do OpenStreetMap (fora da Zona Azul do mapa)",
    "CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (source: CET)": "CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo (fonte: CET)",
    "Calendário de feriados 2026 (Decreto 64.862/2025, Prefeitura de São Paulo)": "Calendário de feriados 2026 (Decreto 64.862/2025, Prefeitura de São Paulo)",
    "Código de Trânsito Brasileiro (Lei 9.503/1997), articles 181, 258 and 259: the fine, its points and the tow": "Código de Trânsito Brasileiro (Lei 9.503/1997), artigos 181, 258 e 259: a multa, os pontos e o guincho",

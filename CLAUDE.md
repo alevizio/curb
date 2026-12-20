@@ -755,11 +755,12 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   GeoSampa's lots and their door numbers (lote_cidadao: lotSide), else its odd and even lines' offsets (oddSide), its street's next
   blocks (streetSide), its pieces off the line; a line the City's parity contradicts goes on the curb it lies on, 4 m or more from the
   street's middle (trustLines: Rua Silva Bueno's east curb), nearer it is left out, and a median's line says its side only 2 m off the
-  line. A side is drawn along its lines (zaSpans), less the mid-block crosswalks, taxi ranks and bike share stations on its curb
+  line. A side is drawn along its lines (zaSpans), less the mid-block crosswalks, taxi ranks, bus stops (10 m either side of the
+  stop, CTB art. 181, XIII: stopCut; one whose own name says there is none left out, NO_STOP) and bike share stations on its curb
   (OpenStreetMap) and GeoSampa's loading, charter bus and motorcycle bays (vaga_especial), each bay where its address puts it, not its
   point (about 20 m off): its door's lot's front (lotFront), else where its number falls between its street's lots of its parity
   (doorT, São Paulo's metric numbering), else its point within 10 m of that lot, else left out; a line's end run less than 30 m past a
-  crosswalk, a taxi rank or a bike station ending there, and a line whose own place ends its stretch at a door ("DO N 592 ATE R
+  crosswalk, a taxi rank, a bus stop or a bike station ending there, and a line whose own place ends its stretch at a door ("DO N 592 ATE R
   JACQUES FELIX": stretchEnds) ending at that door's lot when it runs 5 to 20 m, and less than half its length, past it. GeoSampa's
   bike bays (BK) are left out (their addresses misplace them) and it has no taxi layer. The CAD at R$ 6,95 an hour, 2 hours at most (4
   by the Ibirapuera and Aclimação parks, 6 at Praça Charles Miller: the paid card's `parque` and `pacaembu`), holidays stopping every

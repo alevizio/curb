@@ -1,13 +1,13 @@
 // scripts/cities/sao-paulo.mjs: GeoSampa's Zona Azul lines read as CURB's rules (the layer as loaded 12 December 2026), each on its own
 // street, the sides placed by their parity (a block's odd side from the City's lots, its lines, its street's next blocks) or, where the
-// City's data contradicts it, by where the line lies, a side drawn along its lines less crosswalks, taxi ranks and loading bays, the
+// City's data contradicts it, by where the line lies, a side drawn along its lines less crosswalks, taxi ranks, bus stops and loading bays, the
 // night Zona Azul, the bus lanes' hours, Brazil's, São Paulo State's and the City's holidays, São Paulo's clock, and the built data's
 // shape.
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import { utmToLonLat, hourOf, windowOf, hoursOf, hoursKey, keyHours, useOf, paidRules, nightBan, isNight, sameStreet, nameWords, streetOf, oddSide, pairSide,
   voteSide, pieceSide, sideRule, zaSpans, lotStreet, lineStreet, doorOf, doorsOf, lotSide, lotFront, misplaced, trustLines, streetSide, MEDIAN, holidaysOf, cityJson,
-  PAID, CAD_PRICE, PRICE_CHECKED, FLAG, DISTRICTS, crossCut, rankCut, bikeCut, vagaCut, vagaAddress, vagaMovedOf, stretchEnds, doorT, doorStreet, squareSide, busWindows, onewayOf, laneWay,
+  PAID, CAD_PRICE, PRICE_CHECKED, FLAG, DISTRICTS, crossCut, rankCut, bikeCut, stopCut, STOP_M, NO_STOP, stopQuery, vagaCut, vagaAddress, vagaMovedOf, stretchEnds, doorT, doorStreet, squareSide, busWindows, onewayOf, laneWay,
   busRules, overlaps } from './sao-paulo.mjs';
 
 const json = (p) => JSON.parse(fs.readFileSync(new URL('../../' + p, import.meta.url), 'utf8'));
@@ -285,6 +285,21 @@ describe('street names and sides', () => {
     expect(bikeCut(63, 85, '19')).toMatchObject({ a: 63, b: 85, trim: true, why: 'bike station' });
     expect(bikeCut(70, 70, '20')).toMatchObject({ a: 60, b: 80 });
     expect(bikeCut(70, 70)).toMatchObject({ a: 62.5, b: 77.5 });   // no capacity: 15 docks
+  });
+  it('cuts a side at a bus stop: 10 m either side of its marker, where no road marking delimits it (CTB art. 181, XIII)', () => {
+    expect(STOP_M).toBe(10);
+    expect(stopCut(62, 62)).toMatchObject({ a: 52, b: 72, trim: true, why: 'bus stop' });
+    expect(stopCut(40, 75)).toMatchObject({ a: 40, b: 75 });   // a platform's own stretch
+    expect(stopCut(60, 66)).toMatchObject({ a: 53, b: 73 });   // a short one: 10 m at least either side of its middle
+    expect(zaSpans([[0, 120]], 120, [stopCut(62, 62)])).toEqual([[0, 52], [72, 120]]);
+    // a stop whose own name says there is none is left out (a node on Rua Juruá); SPTrans's names are kept
+    expect(NO_STOP.test('— NÃO HÁ PARADA AÍ! —')).toBe(true);
+    expect(['Rua Silva Bueno, 1792', 'Parada Alfandega', 'Ponto Final  172Y-10'].some((n) => NO_STOP.test(n))).toBe(false);
+    // OpenStreetMap's stops: highway=bus_stop (nodes and ways) and the platforms marked bus=yes, in each cell's box
+    const q = stopQuery(new Set(['-9330,-4712']));
+    expect(q).toContain('node["highway"="bus_stop"]');
+    expect(q).toContain('way["public_transport"="platform"]["bus"="yes"]');
+    expect(q.match(/\(-23\.\d+,-46\.\d+,-23\.\d+,-46\.\d+\)/g)).toHaveLength(4);
   });
   it('the bays a car may not park in: trucks\' loading bays, charter buses\' and motorcycles\', where their door\'s lot fronts the curb', () => {
     expect(vagaCut({ cd_tipo_area: 'CA', qt_numero_vaga_sinalizada: 2, in_rotativo: 'S' }, 50)).toMatchObject({ a: 40, b: 60, why: 'loading bay' });

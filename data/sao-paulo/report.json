@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T17:05:20.044Z",
+ "generated": "2026-12-20T08:43:00.978Z",
  "preview": true,
  "in": {
   "lines": 4595,
@@ -102,9 +102,9 @@
    "rightExclusive": 6778,
    "unread": 0,
    "allHours": 0,
-   "alongZonaAzul": 219,
-   "sides": 204,
-   "windows": 263,
+   "alongZonaAzul": 218,
+   "sides": 203,
+   "windows": 262,
    "clashing": 22,
    "noDirection": 28,
    "partly": 23,
@@ -538,12 +538,17 @@
    ]
   },
   "cuts": {
-   "rule": "a side is drawn along its lines less OpenStreetMap's crosswalks more than 20 m from a block's ends (3 m either side, both curbs), its taxi ranks (a way's stretch, or a node's capacity of 6 m spaces, 2 without one) and its bike share stations (a way's stretch, or a node's capacity of 1 m docks, 15 without one) on the curb they lie, each also taking a line's end short of its block's (20 m or more from it) less than 30 m past it, where the rest is longer, and GeoSampa's reserved spaces a car may not park in, the trucks' loading bays (CA, 10 m a space), the charter buses' (FR, 12 m) and the motorcycles' (MO, 1 m, 3.15 m at least), where their door's lot fronts the curb (across from it for \"OP\"), or where no lot carries their number, where it falls between their street's lots of its parity (São Paulo numbers doors by metres along a street; 10 numbers at most past the nearest), else their point within 10 m of that place on its block, else left out; its other types (the disabled's, the elderly's, couriers', PK) are parking for someone, the bicycles' (BK) bike stations their addresses misplace (OpenStreetMap's are cut; bikesWithCityBay: those with one of the City's within 30 m), and none is a boarding and drop-off space",
+   "rule": "a side is drawn along its lines less OpenStreetMap's crosswalks more than 20 m from a block's ends (3 m either side, both curbs), its taxi ranks (a way's stretch, or a node's capacity of 6 m spaces, 2 without one), its bus stops (10 m either side of a node, the stop's marker, CTB art. 181, XIII, or a way's stretch, 10 m at least either side of its middle; one whose own name says there is none left out) and its bike share stations (a way's stretch, or a node's capacity of 1 m docks, 15 without one) on the curb they lie, each also taking a line's end short of its block's (20 m or more from it) less than 30 m past it, where the rest is longer, and GeoSampa's reserved spaces a car may not park in, the trucks' loading bays (CA, 10 m a space), the charter buses' (FR, 12 m) and the motorcycles' (MO, 1 m, 3.15 m at least), where their door's lot fronts the curb (across from it for \"OP\"), or where no lot carries their number, where it falls between their street's lots of its parity (São Paulo numbers doors by metres along a street; 10 numbers at most past the nearest), else their point within 10 m of that place on its block, else left out; its other types (the disabled's, the elderly's, couriers', PK) are parking for someone, the bicycles' (BK) bike stations their addresses misplace (OpenStreetMap's are cut; bikesWithCityBay: those with one of the City's within 30 m), and none is a boarding and drop-off space",
    "crosswalks": 16962,
    "crosswalksMidBlock": 189,
    "ranks": 454,
    "ranksPlaced": 446,
    "ranksOnTheLine": 7,
+   "stops": 3442,
+   "stopsNamedNone": 1,
+   "stopsPlaced": 3276,
+   "stopsOnTheLine": 116,
+   "stopsFar": 49,
    "bikes": 330,
    "bikesDisused": 11,
    "bikesPlaced": 279,
@@ -584,11 +589,12 @@
     "MO R CARLOS COMENALE 32 | -: no lot with its number, nor its neighbours' numbers",
     "MO R GEN ROBERTO A CARVALHO F 227 | : no lot with its number, nor its neighbours' numbers"
    ],
-   "cutting": 2567,
+   "cutting": 2809,
    "cuttingByKind": {
     "motorcycle bay": 1723,
     "loading bay": 577,
     "bike station": 95,
+    "bus stop": 242,
     "taxi rank": 172
    },
    "cuttingBikesWithCityBay": 52,
@@ -630,14 +636,15 @@
      "over20": 421
     }
    },
-   "sidesDrawnShorter": 2024,
-   "metres": 38335,
-   "sidesGone": 32,
+   "sidesDrawnShorter": 2163,
+   "metres": 42727,
+   "sidesGone": 37,
    "sidesByCut": {
     "motorcycle bay": 1487,
     "crosswalk": 199,
     "loading bay": 528,
     "bike station": 93,
+    "bus stop": 239,
     "taxi rank": 168,
     "door": 11
    },
@@ -646,6 +653,7 @@
     "crosswalk": 1811,
     "loading bay": 15748,
     "bike station": 1813,
+    "bus stop": 4631,
     "taxi rank": 3387,
     "door": 145
    },
@@ -666,6 +674,7 @@
     "Rua Castro Alves (5062838245-176021082|R): 0-44 → none of 44 m (loading bay)",
     "Rua Castro Alves (85723130-5062838245|R): 43-168 → 43-62, 74-168 of 168 m (motorcycle bay)",
     "Rua Tijuco Preto (181846276-135569403|R): 0-48 → 0-42 of 78 m (motorcycle bay)",
+    "Rua Doutor Manuel Carlos Ferraz de Almeida (465888622-173365261|R): 0-110 → 0-63, 83-110 of 110 m (bus stop)",
     "Rua Doutor Manuel Carlos Ferraz de Almeida (465888622-173365261|L): 0-110 → 0-82 of 110 m (taxi rank)",
     "Rua Maria Marcolina (1920057586-437564221|L): 0-114 → 0-36, 56-114 of 139 m (loading bay)",
     "Rua Princesa Isabel (299610839-299610804|R): 0-131 → 0-81, 91-131 of 155 m (loading bay)",
@@ -673,18 +682,17 @@
     "Rua Sergipe (11273420451-2079100814|L): 0-99 → 0-19, 25-99 of 131 m (crosswalk)",
     "Rua Sergipe (11273420451-2079100814|R): 0-100 → 0-19, 25-93 of 131 m (crosswalk, taxi rank)",
     "Alameda Campinas (3375721671-2006965214|R): 0-82 → 0-31, 42-82 of 82 m (motorcycle bay)",
-    "Rua Tenerife (25718048-302805856|R): 24-94 → 69-94 of 94 m (motorcycle bay, loading bay)",
-    "Rua Lisboa (315638219-142788284|R): 45-237 → 45-216 of 237 m (taxi rank)"
+    "Rua Tenerife (25718048-302805856|R): 24-94 → 69-94 of 94 m (motorcycle bay, loading bay)"
    ]
   }
  },
  "sides": {
   "placed": 5581,
-  "kept": 5115,
+  "kept": 5110,
   "skipped": {
    "mostly reserved": 79,
    "less than one space of curb": 99,
-   "cut away (crosswalks, taxi ranks, bike stations, loading and motorcycle bays)": 32,
+   "cut away (crosswalks, taxi ranks, bus stops, bike stations, loading and motorcycle bays)": 37,
    "mostly nohours": 13,
    "mostly truck": 88,
    "a few spaces on a long block": 147,
@@ -694,14 +702,14 @@
    "Rua Visconde de Itaboraí (3901480360-175676267|L): mostly reserved",
    "Rua Coronel de Oscar Porto (389063019-2583653705|L): less than one space of curb",
    "Rua Alcindo Guanabara (467820594-7292740523|L): mostly reserved",
-   "Rua Castro Alves (5062838245-176021082|R): cut away (crosswalks, taxi ranks, bike stations, loading and motorcycle bays)",
+   "Rua Castro Alves (5062838245-176021082|R): cut away (crosswalks, taxi ranks, bus stops, bike stations, loading and motorcycle bays)",
    "Rua Lino Coutinho (9045407751-409500998|R): mostly reserved",
    "Rua Brentano (298806259-298806263|L): mostly nohours",
    "Rua Pascoal Moreira (1417240909-458460093|R): mostly reserved",
    "Rua São Caetano (457055104-457055108|L): mostly reserved",
    "Rua Comendador Abdo Schahin (248110880-248111159|R): mostly truck",
    "Rua Comendador Abdo Schahin (248110880-248111159|L): mostly truck",
-   "Rua Hipólito de Camargo (1837020506-1837020507|L): cut away (crosswalks, taxi ranks, bike stations, loading and motorcycle bays)",
+   "Rua Hipólito de Camargo (1837020506-1837020507|L): cut away (crosswalks, taxi ranks, bus stops, bike stations, loading and motorcycle bays)",
    "Praça Mestre de Aviz (4583150341-1393379724|R): less than one space of curb",
    "Praça Doutor Sampaio Vidal (1079949890-2410454975|R): less than one space of curb",
    "Praça Doutor Sampaio Vidal (663895218-663895226|R): less than one space of curb",
@@ -714,8 +722,8 @@
   ],
   "alongLines": {
    "rule": "a side is drawn along its lines (lines under 10 m apart as one stretch), each stretch run to the block's end where it stops within 20 m of it; all its block when that leaves none of it out; the block cut into pieces where its sides begin and end",
-   "sides": 2839,
-   "blocksCut": 2261,
+   "sides": 2914,
+   "blocksCut": 2307,
    "examples": [
     "Rua Doutor Eduardo de Souza Aranha (4345247822-2554827896 L): 29-49 of 49 m",
     "Rua Doutor Eduardo de Souza Aranha (4345247822-2554827896 R): 29-49 of 49 m",
@@ -736,25 +744,25 @@
   }
  },
  "out": {
-  "blocks": 3504,
-  "entries": 7079,
-  "sides": 5115,
-  "bothSides": 2580,
+  "blocks": 3503,
+  "entries": 7234,
+  "sides": 5110,
+  "bothSides": 2609,
   "byArea": {
-   "za": 5034,
+   "za": 5029,
    "parque": 71,
    "pacaembu": 5,
    "teatro": 5
   },
-  "withOddSide": 3497,
+  "withOddSide": 3496,
   "unnamedStreet": 0,
   "districts": 46,
   "byHours": {
-   "7-19|7-13||": 3177,
+   "7-19|7-13||": 3174,
    "8-18|8-14||": 325,
    "7-19|||": 73,
    "9-19|9-14||": 242,
-   "9-19|9-13||": 660,
+   "9-19|9-13||": 659,
    "|8-18|8-18|8-18": 44,
    "7-17|7-13||": 54,
    "8-18|8-18|8-18|8-18": 45,
@@ -770,7 +778,7 @@
    "9-19|7-13||": 69,
    "9-16|||": 20,
    "9-18|9-15||": 17,
-   "10-17|7-13||": 8,
+   "10-17|7-13||": 7,
    "9-18|9-13||": 32,
    "9-18|||": 5,
    "9-17|9-15||": 3,
@@ -789,7 +797,7 @@
    "9-16|7-13||": 1,
    "9-18|9-18|9-18|9-18": 2
   },
-  "segmentsMB": 3.11
+  "segmentsMB": 3.17
  },
  "holidays": {
   "kept": 26,

@@ -1283,6 +1283,7 @@ Sources:
 - Praças e largos, parques (GeoSampa, Prefeitura de São Paulo): the side of the street a square's Zona Azul is on (license: CC BY-SA 4.0, GeoSampa / Prefeitura de São Paulo): https://geosampa.prefeitura.sp.gov.br/
 - OpenStreetMap crosswalks and taxi ranks (cut out of the Zona Azul) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
 - OpenStreetMap bike share stations (cut out of the Zona Azul) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
+- OpenStreetMap bus stops (cut out of the Zona Azul) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
 - OpenStreetMap streets (the blocks the lines are placed on) (license: ODbL 1.0, © OpenStreetMap contributors): https://www.openstreetmap.org/copyright
 - Tudo sobre Zona Azul Digital: the CAD, its hours and the longest stay (CET) (license: CET page): https://www.cetsp.com.br/consultas/zona-azul/tudo-sobre-zona-azul-digital.aspx
 - Vagas especiais: the parks' and Praça Charles Miller's CADs (CET) (license: CET page): https://www.cetsp.com.br/consultas/zona-azul/vagas-especiais.aspx
