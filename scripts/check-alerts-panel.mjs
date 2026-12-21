@@ -121,6 +121,7 @@ async function openPage(native, ctl, { ua, androidApp, autoPark, path = '/' } = 
       return json(r, ctl.status === 200 ? { ok: true } : { error: 'boom' }, ctl.status);
     }
     if (u.origin === new URL(BASE).origin && u.pathname === '/api/test-notification') { page.__tests.push(JSON.parse(r.postData() || '{}')); return json(r, { ok: true }); }
+    if (u.origin === new URL(BASE).origin && u.pathname === '/data/sweep-fallback.json' && ctl.bakedFail) return r.respond({ status: 503, body: '' });  // the baked copy (sweepFallback) down too
     if (u.origin === new URL(BASE).origin && u.pathname.startsWith('/api/')) return r.respond({ status: 204, body: '' });
     return r.continue();
   });
@@ -265,12 +266,17 @@ try {
   check('Show on map: the panel closes and the block\'s line is fetched', !(await isOpen(page)) && page.__lines.includes('7735000'));
   check('…and its sheet opens on the saved side (day chip and legend filters cleared)', await page.evaluate(() => !!sheetSpot && sheetSpot.cnn === '7735000' && sheetSpot.sideKey === 'West' && dayFilter === null && statusOn.green) && (await text(page, '#alertBtn')) === '✓ Alerts on', await page.evaluate(() => JSON.stringify([sheetSpot && sheetSpot.cnn, sheetSpot && sheetSpot.sideKey, dayFilter, statusOn])));
 
-  // The schedules can't load: the rows say so, nothing is re-saved
-  ctl.dataFail = true;
+  // The schedules can't load, from DataSF (a 500, retried once) nor from the baked copy: the rows say so, nothing is re-saved
+  ctl.dataFail = true; ctl.bakedFail = true;
   const p3 = page.__posts.length;
   await openPanel(page);
-  ctl.dataFail = false;
+  ctl.bakedFail = false;
   check('schedule load fails: the row says its alerts still work, no check save', (await text(page, '.ap-row .ap-next')) === "Couldn't load the schedule. Its alerts still work." && page.__posts.length === p3);
+  // DataSF still down, the baked copy back (data/sweep-fallback.json, the 21-Dec-2026 outage): the row reads its next sweep from it
+  await closePanel(page);
+  await openPanel(page);
+  ctl.dataFail = false;
+  check('DataSF down, the baked copy stands in: the row reads its next sweep', (await text(page, '.ap-row .ap-next')).startsWith('Next sweep '), await text(page, '.ap-row .ap-next'));
   await page.close();
 
   // ---------------- the iPhone app (build 7's real pushScript) ----------------
