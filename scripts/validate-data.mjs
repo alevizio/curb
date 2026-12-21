@@ -66,6 +66,13 @@ try {
   check('schedules.json', 'entries with a neighborhood', Object.values(sch.b || {}).filter((e) => e[3] >= 0).length, 8000, 20000);
   check('schedules.json', 'neighborhoods with a page', (sch.hoods || []).filter((h) => h[2]).length, 25, 60);
   check('schedules.json', 'entries with a house-number range', Object.values(sch.b || {}).filter((e) => e[9] && e[9].length).length, 8000, 20000);
+  // sweep-fallback.json — the City's rows as published, for the map when DataSF fails (same pull as schedules.json)
+  const fb = load('sweep-fallback.json');
+  const fbBlocks = Array.isArray(fb.b) ? fb.b : [];
+  check('sweep-fallback.json', 'meta.rows', fb._meta?.rows, 25000, 60000);
+  check('sweep-fallback.json', 'blocks', fbBlocks.length, 8000, 20000);
+  check('sweep-fallback.json', 'blocks with a line', fbBlocks.filter((x) => x[3].length >= 2).length, 8000, 20000);
+  check('sweep-fallback.json', 'rows', fbBlocks.reduce((n, x) => n + x[4].length, 0), 25000, 60000);
   // the posted holiday schedules (DataSF weekday 'Holiday', baked as dow 7; 590 blocks on 2026-10-05): without
   // them the map, /b/ pages and alerts would call every holiday-schedule block unswept on minor holidays
   check('schedules.json', 'entries with a holiday schedule', Object.values(sch.b || {}).filter((e) => (e[4] || []).some((r) => r[1] === 7)).length, 300, 1200);

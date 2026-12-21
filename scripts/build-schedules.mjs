@@ -23,6 +23,12 @@
 // the same street at both ends, and cross streets with their first letters clipped ("ission Bay
 // Blvd") repaired against every street name in the dataset.
 //
+// The same pull also writes data/sweep-fallback.json, the map's stand-in for DataSF when it fails (index.html
+// sweepFallback; 21-Dec-2026: an hour of 503s left the map empty at street zoom): every row as the City publishes
+// it, BEFORE sf-fixes (the page applies them once, as to live rows), grouped by block and packed small:
+//   { _meta, b: [[cnn, corridor, limits, [[lng, lat], ...], rows], ...] }   coords to 5 decimals, [] for a block with no line
+//   rows = [[blockside ('' = none), cnnrightleft, weekday as DataSF spells it, fromhour, tohour, weeksMask, holidays], ...]
+//
 // Run: npm run build:schedules   (Node 18+, no deps; after build:stats — reads data/stats.json)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { toHood, hoodAt } from './build-hood-maps.mjs';
@@ -229,6 +235,27 @@ export function samePage(old, oldHood, entry, hood, range) {
     (old.length < 10 || JSON.stringify(old[9]) === JSON.stringify(range));
 }
 
+// The City's rows packed for data/sweep-fallback.json (format in the header): every row kept, duplicates too (a fix in
+// lib/sf-fixes.js matches a side's rows exactly), blocks by cnn in order. Rounding the line to 5 decimals (about 1 m) is
+// the only loss.
+const WEEKS = ['week1', 'week2', 'week3', 'week4', 'week5'];
+const round5 = (x) => Math.round(x * 1e5) / 1e5;
+export function packFallback(rows) {
+  const by = new Map();
+  for (const r of rows) {
+    const cnn = String(r.cnn || '');
+    if (!/^\d{1,9}$/.test(cnn)) continue;
+    let b = by.get(cnn);
+    if (!b) by.set(cnn, (b = [cnn, r.corridor || '', r.limits || '', [], []]));
+    const c = r.line && r.line.coordinates;
+    if (!b[3].length && c) b[3] = c.map(([x, y]) => [round5(x), round5(y)]);
+    let mask = 0;
+    WEEKS.forEach((k, i) => { if (String(r[k]) === '1') mask |= 1 << i; });
+    b[4].push([r.blockside || '', r.cnnrightleft || '', r.weekday, +r.fromhour, +r.tohour, mask, String(r.holidays) === '1' ? 1 : 0]);
+  }
+  return [...by.values()].sort((p, q) => +p[0] - +q[0]);
+}
+
 async function fetchRanges() {
   const u = new URL(ADDR);
   u.searchParams.set('$select', 'cnn,min(address_number) as lo,max(address_number) as hi');
@@ -249,7 +276,7 @@ async function fetchAll() {
   let last = '';
   for (;;) {
     const u = new URL(SWEEP);
-    u.searchParams.set('$select', ':id,cnn,corridor,limits,blockside,weekday,fromhour,tohour,week1,week2,week3,week4,week5,holidays,line');
+    u.searchParams.set('$select', ':id,cnn,corridor,limits,blockside,cnnrightleft,weekday,fromhour,tohour,week1,week2,week3,week4,week5,holidays,line');  // cnnrightleft: the fallback file (the map's side keys)
     u.searchParams.set('$order', ':id');
     if (last) u.searchParams.set('$where', `:id > '${last}'`); // :id cursor, not deep $offset (CLAUDE.md)
     u.searchParams.set('$limit', PAGE);
@@ -266,7 +293,15 @@ async function fetchAll() {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const OUT = new URL('data/schedules.json', ROOT);
-  const rows = globalThis.applySweepFixes(await fetchAll());  // lib/sf-fixes.js
+  const raw = await fetchAll();
+  const rows = globalThis.applySweepFixes(raw);  // lib/sf-fixes.js
+  const fb = packFallback(raw);
+  writeFileSync(new URL('data/sweep-fallback.json', ROOT), JSON.stringify({
+    _meta: { generated: new Date().toISOString(), source: 'DataSF yhqp-riqs (street sweeping schedule), rows as published, before lib/sf-fixes.js', rows: raw.length, blocks: fb.length,
+      note: 'b = [[cnn, corridor, limits, line [[lng,lat]...] (5 decimals), rows [[blockside, cnnrightleft, weekday, fromhour, tohour, weeksMask, holidays]]]]; the map reads it when DataSF fails' },
+    b: fb,
+  }));
+  log(`wrote data/sweep-fallback.json — ${fb.length} blocks from ${raw.length} rows`);
   const ranges = await fetchRanges();
   const blocks = buildBlocks(rows);
 
