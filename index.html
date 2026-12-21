@@ -1755,6 +1755,55 @@ async function fetchRetry(url, wanted=()=>true, pause=1200){
   await new Promise(res=>setTimeout(res,pause));
   return wanted()?fetch(url):r;
 }
+/* ---------- the baked copy of the City's schedule, for when DataSF fails ----------
+   21-Dec-2026: DataSF answered 503 for an hour and visitors at street zoom got an empty map, taps and shared links timed
+   out. data/sweep-fallback.json (scripts/build-schedules.mjs, refreshed monthly) holds every row as the City publishes
+   it, packed by block; read once, on the first failure, and kept. Expanded rows are shaped exactly like DataSF's JSON,
+   so sf-fixes, drawSegments and the sheets can't tell them apart. */
+const BAKED_NOTICE="The city's data isn't answering, so the map shows CURB's saved rules from {date}.";  // {date} = the bake's day
+const bakedDate=iso=>new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Los_Angeles'});
+// {generated, by: cnn → rows, blocks: [{rows, w,s,e,n}]} from the packed file (format in build-schedules.mjs)
+function bakedRows(d){
+  const by={}, blocks=[];
+  for(const [cnn,corridor,limits,coords,rs] of d.b){
+    const line=coords.length?{type:'LineString',coordinates:coords}:null;
+    const rows=rs.map(([blockside,lr,weekday,from,to,mask,hol])=>{
+      const r={cnn,corridor,limits,cnnrightleft:lr,weekday,fromhour:String(from),tohour:String(to),
+        week1:mask&1?'1':'0',week2:mask&2?'1':'0',week3:mask&4?'1':'0',week4:mask&8?'1':'0',week5:mask&16?'1':'0',holidays:hol?'1':'0'};
+      if(blockside)r.blockside=blockside;  // DataSF leaves the key out on the ~840 rows without a side
+      if(line)r.line=line;
+      return r;
+    });
+    by[cnn]=rows;
+    if(line){const xs=coords.map(c=>c[0]),ys=coords.map(c=>c[1]);blocks.push({rows,w:Math.min(...xs),s:Math.min(...ys),e:Math.max(...xs),n:Math.max(...ys)});}
+  }
+  return {generated:d._meta.generated, by, blocks};
+}
+let bakedLoad=null;
+function sweepFallback(){
+  if(!bakedLoad)bakedLoad=fetch('data/sweep-fallback.json').then(r=>{if(!r.ok)throw new Error('baked HTTP '+r.status);return r.json();}).then(bakedRows)
+    .catch(e=>{bakedLoad=null;throw e;});  // the next failure tries the file again
+  return bakedLoad;
+}
+// The rows of the blocks whose line reaches into the box (the padded view), or null past SEG_CAP, as the count probe
+// would have said.
+function bakedRowsIn(fb,w,s,e,n){
+  const out=[];
+  for(const b of fb.blocks){
+    if(b.e<w||b.w>e||b.n<s||b.s>n)continue;
+    out.push(...b.rows); if(out.length>SEG_CAP)return null;
+  }
+  return out;
+}
+// A SWEEP request, or the baked copy's rows as its answer once DataSF has failed (an HTTP error, or a dropped connection
+// after fetchRetry's retry): the caller reads r.json() either way.
+async function sweepOrBaked(url, baked){
+  try{ const r=await fetchRetry(url); if(r.ok)return r; }catch(_){}
+  const rows=await baked(await sweepFallback());
+  return {ok:true, json:async()=>rows};
+}
+let bakedNoticed=false;  // one notice per page view
+function bakedNotice(fb){ if(bakedNoticed)return; bakedNoticed=true; toast(BAKED_NOTICE.replace('{date}',bakedDate(fb.generated))); }
 async function loadViewport(){
   const z=map.getZoom(), hint=document.getElementById('hint');
   if(z<MIN_ZOOM_DATA){enterOverviewMode(true);return;}
@@ -1778,13 +1827,22 @@ async function loadViewport(){
   try{
     const url=SWEEP+`?$select=cnn,corridor,limits,blockside,cnnrightleft,weekday,fromhour,tohour,week1,week2,week3,week4,week5,holidays,line`
       +`&$where=intersects(line,'${poly}')&$limit=${SEG_CAP}`;
-    const r=await fetchRetry(url, ()=>my===fetchTok); if(!r.ok)throw new Error('HTTP '+r.status); const data=(window.applySweepFixes||(x=>x))(await r.json());  // the data-load report carries it; lib/sf-fixes.js
+    let data, baked=null;
+    try{ const r=await fetchRetry(url, ()=>my===fetchTok); if(!r.ok)throw new Error('HTTP '+r.status); data=await r.json(); }  // the data-load report carries it
+    catch(e){  // DataSF is down: the baked copy stands in (sweepFallback); only its failure too reaches the visitor and the report
+      if(my!==fetchTok)return;
+      try{ baked=await sweepFallback(); }catch(e2){ throw new Error(String((e&&e.message)||e)+' · '+String((e2&&e2.message)||e2)); }
+      data=bakedRowsIn(baked,b.getWest(),b.getSouth(),b.getEast(),b.getNorth());
+    }
     if(my!==fetchTok)return;
+    if(!data){enterOverviewMode(false);return;}  // the baked copy past the cap: the complete overview, as a live count would have picked
+    data=(window.applySweepFixes||(x=>x))(data);  // lib/sf-fixes.js
     lastRows=data; segBounds=b;
     if(!data.length&&!noCovToasted){noCovToasted=true;
       toast('No street-sweeping data here. CURB covers San Francisco.');}
     drawSegments(data);
     tryPendingOpen();  // a locate / tap / link waiting on THIS area's rows
+    if(baked&&data.length)bakedNotice(baked);
   }catch(e){ if(my===fetchTok){ toast("Couldn't load that area. Pan and try again."); curbReport('data-load', String((e&&e.message)||e));
     if(pendingOpen&&b.contains([pendingOpen.lat,pendingOpen.lng]))endPendingOpen(); } }  // the fetch that should cover it failed: stop waiting
   loadRanges(poly);
@@ -3146,8 +3204,8 @@ async function alertSides(list){
   const cnns=[...new Set(list.map(a=>a.cnn).filter(c=>/^\d{1,12}$/.test(c)))];
   if(!cnns.length)return {};
   const where=`cnn in(${cnns.map(c=>`'${c}'`).join(',')})`;
-  const r=await fetchRetry(SWEEP+`?$select=cnn,corridor,limits,blockside,cnnrightleft,weekday,fromhour,tohour,week1,week2,week3,week4,week5,holidays&$where=${encodeURIComponent(where)}&$limit=500`);
-  if(!r.ok)throw new Error('HTTP '+r.status);
+  const r=await sweepOrBaked(SWEEP+`?$select=cnn,corridor,limits,blockside,cnnrightleft,weekday,fromhour,tohour,week1,week2,week3,week4,week5,holidays&$where=${encodeURIComponent(where)}&$limit=500`,
+    fb=>cnns.flatMap(c=>fb.by[c]||[]));
   const rows=(window.applySweepFixes||(x=>x))(await r.json()), now=new Date(), out={};
   for(const a of list){
     const block=rows.filter(x=>String(x.cnn)===a.cnn), mine=block.filter(x=>sideKeyOf(x)===a.sideKey);
@@ -3611,8 +3669,8 @@ function apTimerWire(){
 const CAR={link:null,own:null,on:'',marker:null,at:null,deg:0};
 const CARINFO={rows:null,lr:'',cnn:'',key:''};  // the car's side and its rules, for the status pill (updateCarPill)
 async function carRows(cnn){
-  const r=await fetchRetry(SWEEP+`?$select=cnn,corridor,line,blockside,cnnrightleft,weekday,fromhour,tohour,week1,week2,week3,week4,week5,holidays&$where=cnn='${cnn}'&$limit=50`);
-  if(!r.ok)throw new Error('HTTP '+r.status);
+  const r=await sweepOrBaked(SWEEP+`?$select=cnn,corridor,line,blockside,cnnrightleft,weekday,fromhour,tohour,week1,week2,week3,week4,week5,holidays&$where=cnn='${cnn}'&$limit=50`,
+    fb=>fb.by[cnn]||[]);
   return (window.applySweepFixes||(x=>x))(await r.json());
 }
 async function drawCar(){
@@ -4146,7 +4204,7 @@ function placeYou(lat,lng,fly,cnnHint,quiet){
    block that has none). */
 async function openCurb(cnn,side){
   try{
-    const r=await fetch(SWEEP+`?$select=line&$where=cnn='${cnn}'&$limit=1`);
+    const r=await sweepOrBaked(SWEEP+`?$select=line&$where=cnn='${cnn}'&$limit=1`, fb=>(fb.by[cnn]||[]).slice(0,1));
     const d=await r.json(); const c=d[0]&&d[0].line&&d[0].line.coordinates;
     if(!c||!c.length)return;
     const mid=c[Math.floor(c.length/2)];
