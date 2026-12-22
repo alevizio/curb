@@ -1,24 +1,29 @@
 # CURB — App Store Connect listing (paste-ready)
 
 **Name** (≤30): `CURB: Street Parking Map` (Ale's pick, 1 Nov 2026, live with 1.0.6; was `CURB: SF Street Parking`)
-**Subtitle** (≤30): `Sweeping alerts for 41 cities` (saved in App Store Connect on 9 Dec 2026, live with 1.0.10 since 10 Dec 2026; 41 = SF plus the 40 public city maps, after Culver City on 2 Dec and Edmonton, Ottawa, Sherbrooke and Trois-Rivières on 8 Dec). Before that `Sweeping alerts for 36 cities` (live with 1.0.9 since 2 Dec 2026: the owner's pick of 1 Dec 2026, "Build 1.0.9 for TestFlight" with the store copy for 35 cities, 36 once Revere went public the same day; 36 = SF plus the 35 public city maps). Live until then: `Sweeping alerts for 28 cities` (28 since 19 Nov 2026, when Lodi went public on the site: the owner's pick of 16 Nov, one version for both; 27 from the owner's pick of 13 Nov 2026, goes in with 1.0.8; was `Sweeping alerts for 25 cities`, live since 1.0.6, which left out Boston and Somerville). 28 = SF plus the 27 public city maps, as curb.guide/cities counts them
+**Subtitle** (≤30): `Parking alerts for 73 cities` (the owner's OK of 22 Dec 2026, goes live with 1.0.11; "sweeping" moved to the keywords, since Madrid or Sydney have no sweeping; 73 = SF, Boston and the 71 public city maps, as curb.guide/cities counts them). Before that `Sweeping alerts for 41 cities` (saved in App Store Connect on 9 Dec 2026, live with 1.0.10 since 10 Dec 2026; 41 = SF plus the 40 public city maps, after Culver City on 2 Dec and Edmonton, Ottawa, Sherbrooke and Trois-Rivières on 8 Dec). Before that `Sweeping alerts for 36 cities` (live with 1.0.9 since 2 Dec 2026: the owner's pick of 1 Dec 2026, "Build 1.0.9 for TestFlight" with the store copy for 35 cities, 36 once Revere went public the same day; 36 = SF plus the 35 public city maps). Live until then: `Sweeping alerts for 28 cities` (28 since 19 Nov 2026, when Lodi went public on the site: the owner's pick of 16 Nov, one version for both; 27 from the owner's pick of 13 Nov 2026, goes in with 1.0.8; was `Sweeping alerts for 25 cities`, live since 1.0.6, which left out Boston and Somerville). 28 = SF plus the 27 public city maps, as curb.guide/cities counts them
 **Category:** Navigation (primary), Utilities (secondary) · **Price:** Free · **Age:** 4+
 **Support URL:** https://curb.guide
 
 **Promotional text** (≤170, editable anytime without review):
+`One map for 73 cities in the US, Canada, Europe, Australia and Brazil, each in its own language with English a tap away.` (the owner's OK of 22 Dec 2026, with 1.0.11). Before that
 `New look, more map. Search in one pill, the answer first on every block card, and one map for 41 cities.` (41 since 8 Dec 2026, the owner's pick "Promo text now", saved through Itsyconnect; 36 with 1.0.9, the owner's pick of 1 Dec 2026; the owner's pick of 10 Nov 2026 with 1.0.7, the count moved from 25 to 27 on 13 Nov 2026 and to 28 on 19 Nov 2026; before that `New: CURB saves where you park by itself and puts a little car on that curb, so you know when to move it. Pick your car, or share where you parked.`, set 1 Nov 2026)
 
 **Keywords** (≤100 chars; words already in the name and subtitle left out, since Apple joins them):
+```
+sweeping,cleaning,SF,tickets,reminder,permit,los angeles,nyc,chicago,toronto,sydney,alternate side
+```
+With 1.0.11 (22 Dec 2026): "sweeping" (out of the subtitle) and "sydney" in; "citation" and "oakland" out. Before that:
 ```
 cleaning,SF,tickets,reminder,citation,permit,los angeles,oakland,nyc,chicago,toronto,alternate side
 ```
 
 ## Description
-Saved in App Store Connect on 1 Nov 2026 with 1.0.6 (the 13 Oct full records file text plus the MORE CITIES section). For 1.0.8 (13 Nov 2026) MORE CITIES counts 26 and names Boston and Somerville. Its first line said "from each city's open data" until 16 Nov 2026; the owner picked "from the schedules each city publishes", true for the open data portals, Somerville's web pages and a parking code alike (saved in App Store Connect that day). On 19 Nov 2026 Lodi went public on the site: MORE CITIES counts 27 and names Lodi. With 1.0.9 (the owner's pick of 1 Dec 2026) it counts 35 and names Santa Ana, Santa Barbara, Malden, Everett, Revere, Grand Rapids, Calgary and Winnipeg. With 1.0.10 (the owner's pick of 9 Dec 2026, "As drafted") it counts 40 and names Culver City, Edmonton, Ottawa, Sherbrooke and Trois-Rivières.
+Saved in App Store Connect on 1 Nov 2026 with 1.0.6 (the 13 Oct full records file text plus the MORE CITIES section). For 1.0.8 (13 Nov 2026) MORE CITIES counts 26 and names Boston and Somerville. Its first line said "from each city's open data" until 16 Nov 2026; the owner picked "from the schedules each city publishes", true for the open data portals, Somerville's web pages and a parking code alike (saved in App Store Connect that day). On 19 Nov 2026 Lodi went public on the site: MORE CITIES counts 27 and names Lodi. With 1.0.9 (the owner's pick of 1 Dec 2026) it counts 35 and names Santa Ana, Santa Barbara, Malden, Everett, Revere, Grand Rapids, Calgary and Winnipeg. With 1.0.10 (the owner's pick of 9 Dec 2026, "As drafted") it counts 40 and names Culver City, Edmonton, Ottawa, Sherbrooke and Trois-Rivières. With 1.0.11 (the owner's OK of 22 Dec 2026) the second paragraph covers all 73 cities and MORE CITIES lists the 72 by country.
 ```
 Your street-cleaning sign says 9 to 11am. The tickets say 9:12am.
 
-CURB is a free map of San Francisco street-parking rules, and the only one that shows you WHEN tickets actually get written, not just when the sign says you're at risk.
+CURB is a free map of street-parking rules in 73 cities. In San Francisco it's the only one that shows you WHEN tickets actually get written, not just when the sign says you're at risk.
 
 I obtained about 1.35 million GPS-located SFMTA street-cleaning citations through a public records request and matched over a million of them to the blocks where they were issued (2024 to mid 2026). The finding: that posted 2-hour window is mostly a 20-minute reality. On a typical block, most tickets land within about 20 minutes of each other. Citywide, about 77% are written in the first 45 minutes of the posted window and about 90% in the first hour.
 
@@ -38,17 +43,13 @@ MOVE-YOUR-CAR ALERTS
 • No more "I forgot it was Tuesday"
 
 MORE CITIES
-CURB now maps 40 more cities block by block, from the schedules each city publishes, with alerts before the rule starts:
-• Oakland, Berkeley, San Jose, Sacramento, Los Angeles, Unincorporated LA County, Santa Monica, Santa Ana, Santa Barbara, Culver City, Glendale, Riverside, San Diego, Denver, Saint Paul, Somerville, Malden, Everett, Revere, Lodi and Norfolk: street sweeping
-• New York City and Hoboken: alternate side parking
-• Boston, Philadelphia, Pittsburgh, Paterson, Washington DC and Montréal (in French or English): street cleaning
-• Chicago and Madison: street sweeping and winter rules
-• Grand Rapids: odd/even parking
-• Milwaukee: night parking and winter rules
-• Toronto, Calgary, Winnipeg and Edmonton: winter parking and snow route bans
-• Ottawa: winter night parking bans
-• Sherbrooke and Trois-Rivières (in French or English): night parking bans
-Zoom out and tap a city pin, or open Cities in the ⓘ menu.
+CURB now maps 72 more cities block by block, from the data each city publishes, with an alert before your curb closes:
+• United States: Oakland, Berkeley, San Jose, Sacramento, Los Angeles, Unincorporated LA County, Santa Monica, Culver City, Glendale, Santa Ana, Riverside, San Diego, Santa Barbara, Denver, Austin, Saint Paul, Rochester (MN), Duluth, Madison, Milwaukee, Chicago, Grand Rapids, Buffalo, Syracuse, New York City, Hoboken, Paterson, Lodi, Philadelphia, Pittsburgh, Washington DC, Norfolk, Boston, Somerville, Malden, Everett and Revere
+• Canada: Toronto, Montréal, Ottawa, Calgary, Edmonton, Winnipeg, Sherbrooke and Trois-Rivières
+• Europe: Barcelona, Madrid, Valencia, Paris, Rennes, Strasbourg, London (Camden), Amsterdam, The Hague, Ghent, Brussels, Geneva, Florence, Vienna, Prague, Copenhagen, Malmö, Stockholm and Lisbon
+• Australia: Sydney, Melbourne, Casey, Brisbane, Gold Coast, Perth and Darwin
+• Brazil: São Paulo
+Each city's page is in its own language, with English a tap away. Zoom out and tap a city pin, or open Cities in the ⓘ menu.
 
 THE SCALE OF IT
 • $105 street-cleaning fine in 2026
@@ -62,6 +63,93 @@ CURB reads the patterns in public data so you don't have to. But the posted phys
 Built by one person in San Francisco who got tired of the parking math.
 
 Free. No ads. No signup. No account. No cookies. If you turn on alerts, CURB stores an anonymous push token with the curb you picked.
+```
+
+## Spanish listings (with 1.0.11)
+The owner's picks of 22 Dec 2026: "Spain + Latin America" (two Spanish localizations in App Store Connect, Spanish (Spain) and Spanish
+(Mexico), which Apple shows across Latin America) and "ok" on these words. Screenshots stay the English set for now (a localization
+without its own uses the primary language's). Barcelona, Madrid and Valencia are live in Spain's Spanish; Buenos Aires and the other
+Latin American Spanish cities are still previews, so the Latin American text says which cities are in Spanish.
+
+### Spanish (Spain)
+**Name** (≤30): `CURB: Sabe dónde aparcar` · **Subtitle** (≤30): `Zonas de pago, calle por calle`
+**Promotional text**: `Barcelona, Madrid y Valencia, en español: la zona azul y la verde de cada calle, con su horario y su precio. Un solo mapa para 73 ciudades.`
+**Keywords**: `zona azul,zona verde,ser,ora,parquímetro,estacionamiento,multa,barcelona,madrid,valencia,coche`
+**Description**:
+```
+CURB es un mapa gratis con la regla de aparcamiento de cada acera. En Barcelona, Madrid y Valencia está en español: la zona azul y la verde de cada calle, con su horario y su precio, sacados de los datos abiertos de cada Ayuntamiento.
+
+EN ESPAÑA
+• Barcelona: el Àrea Blava y el Àrea Verda, y las aceras solo para residentes
+• Madrid: las plazas azules y verdes del SER, con el precio según la etiqueta ambiental del coche
+• Valencia: la zona azul, la naranja y la verde de la ORA
+• Un aviso antes de que empiecen las horas solo para residentes de tu acera, en Barcelona y en la zona naranja de Valencia
+• Un temporizador: ponlo al aparcar y CURB te avisa antes de que se acabe tu tiempo
+
+73 CIUDADES
+El mismo mapa cubre 38 ciudades de Estados Unidos, 8 de Canadá, 19 de Europa, 7 de Australia y São Paulo: limpieza de calles, zonas de pago, prohibiciones de aparcar por nieve y más.
+En Europa: Barcelona, Madrid, Valencia, París, Rennes, Estrasburgo, Londres (Camden), Ámsterdam, La Haya, Gante, Bruselas, Ginebra, Florencia, Viena, Praga, Copenhague, Malmö, Estocolmo y Lisboa.
+Cada ciudad se ve en su idioma, con el inglés a un toque.
+
+LA SEÑAL MANDA
+CURB lee los datos públicos de cada ciudad para que tú no tengas que hacerlo. Pero la señal y el parquímetro siempre tienen la última palabra. Una calle que el mapa deja en blanco no está en los datos, y eso no quiere decir que sea gratis.
+
+Gratis. Sin anuncios, sin registro, sin cuenta. Si activas los avisos, CURB guarda un identificador anónimo con la acera que elegiste.
+
+Lo hace una persona en San Francisco.
+```
+**What's New (v1.0.11)**:
+```
+32 ciudades más: un solo mapa para 73.
+
+• Mapas nuevos en Europa, Australia, Brasil y Estados Unidos, cada ciudad en su idioma, con el inglés a un toque en el menú ⓘ.
+
+La señal siempre tiene la última palabra.
+```
+
+### Spanish (Mexico)
+**Name** (≤30): `CURB: Dónde estacionar` · **Subtitle** (≤30): `Avisos para mover tu auto`
+**Promotional text**: `Un solo mapa para 73 ciudades: la regla de cada lado de la calle, y un aviso antes de que tengas que mover el auto.`
+**Keywords**: `estacionamiento,parquímetro,multa,grúa,barrido,limpieza,calle,san francisco,los angeles,nueva york`
+**Description**:
+```
+Tu letrero de limpieza dice de 9 a 11. Las multas dicen 9:12.
+
+CURB es un mapa gratis con la regla de estacionamiento de cada lado de la calle en 73 ciudades, y te avisa antes de que tengas que mover el auto.
+
+LO QUE DICEN LAS MULTAS
+Con una solicitud de información pública conseguí cerca de 1.35 millones de multas por limpieza de calles de San Francisco, cada una con su ubicación GPS, y ubiqué más de un millón en su cuadra (de 2024 a mediados de 2026). En una cuadra típica, la mayoría de las multas caen en unos 20 minutos. En toda la ciudad, cerca del 77% se pone en los primeros 45 minutos del horario del letrero y cerca del 90% en la primera hora.
+
+QUÉ TE MUESTRA
+• Cada cuadra pintada según su próxima limpieza
+• En San Francisco, a qué hora se ponen de verdad las multas en tu cuadra
+• Zonas de pago, de permiso para residentes y de carga, según la ciudad
+• Prohibiciones de estacionar por nieve en las ciudades con invierno
+
+AVISOS PARA MOVER EL AUTO
+• Elige cuánto te insiste: un aviso 30 minutos antes, también la noche anterior, o uno más esa mañana
+• Elige la voz: cálida y graciosa, de sargento, o seca y con datos
+• Notificaciones en el iPhone y un evento de calendario con un toque
+• Un temporizador para cuando el estacionamiento tiene límite de tiempo
+
+73 CIUDADES
+38 en Estados Unidos (entre ellas San Francisco, Los Ángeles, Nueva York, Chicago, Washington, Filadelfia, Boston y San Diego), 8 en Canadá, 19 en Europa, 7 en Australia y São Paulo.
+Barcelona, Madrid y Valencia están en español, con avisos en español. Las demás, en inglés o en el idioma de su ciudad.
+
+EL LETRERO MANDA
+CURB lee los datos públicos de cada ciudad para que tú no tengas que hacerlo. Pero el letrero de la calle siempre tiene la última palabra.
+
+Gratis. Sin anuncios, sin registro, sin cuenta. Si activas los avisos, CURB guarda un identificador anónimo con el lado de la calle que elegiste.
+
+Lo hace una persona en San Francisco.
+```
+**What's New (v1.0.11)**:
+```
+32 ciudades más: un solo mapa para 73.
+
+• Mapas nuevos en Europa, Australia, Brasil y Estados Unidos, cada ciudad en su idioma, con el inglés a un toque en el menú ⓘ.
+
+El letrero siempre tiene la última palabra.
 ```
 
 ## What's New (v1.0.10)
