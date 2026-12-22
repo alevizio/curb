@@ -11,51 +11,45 @@
 
 **Keywords** (≤100 chars; words already in the name and subtitle left out, since Apple joins them):
 ```
-sweeping,cleaning,SF,tickets,reminder,permit,los angeles,nyc,chicago,toronto,sydney,alternate side
+meter,permit,tow,tickets,reminder,sweeping,SF,los angeles,nyc,chicago,toronto,sydney,london,paris
 ```
-With 1.0.11 (22 Dec 2026): "sweeping" (out of the subtitle) and "sydney" in; "citation" and "oakland" out. Before that:
+With 1.0.11 (22 Dec 2026), the owner's pick "Swap, keep sweeping" after "its more about parking not so much about street sweeping": "meter", "tow", "london" and "paris" in, "cleaning" and "alternate side" out. The first 1.0.11 draft, approved the same day and replaced before submission: `sweeping,cleaning,SF,tickets,reminder,permit,los angeles,nyc,chicago,toronto,sydney,alternate side` ("sweeping" out of the subtitle and "sydney" in; "citation" and "oakland" out). Before that:
 ```
 cleaning,SF,tickets,reminder,citation,permit,los angeles,oakland,nyc,chicago,toronto,alternate side
 ```
 
 ## Description
-Saved in App Store Connect on 1 Nov 2026 with 1.0.6 (the 13 Oct full records file text plus the MORE CITIES section). For 1.0.8 (13 Nov 2026) MORE CITIES counts 26 and names Boston and Somerville. Its first line said "from each city's open data" until 16 Nov 2026; the owner picked "from the schedules each city publishes", true for the open data portals, Somerville's web pages and a parking code alike (saved in App Store Connect that day). On 19 Nov 2026 Lodi went public on the site: MORE CITIES counts 27 and names Lodi. With 1.0.9 (the owner's pick of 1 Dec 2026) it counts 35 and names Santa Ana, Santa Barbara, Malden, Everett, Revere, Grand Rapids, Calgary and Winnipeg. With 1.0.10 (the owner's pick of 9 Dec 2026, "As drafted") it counts 40 and names Culver City, Edmonton, Ottawa, Sherbrooke and Trois-Rivières. With 1.0.11 (the owner's OK of 22 Dec 2026) the second paragraph covers all 73 cities and MORE CITIES lists the 72 by country.
+Saved in App Store Connect on 1 Nov 2026 with 1.0.6 (the 13 Oct full records file text plus the MORE CITIES section). For 1.0.8 (13 Nov 2026) MORE CITIES counts 26 and names Boston and Somerville. Its first line said "from each city's open data" until 16 Nov 2026; the owner picked "from the schedules each city publishes", true for the open data portals, Somerville's web pages and a parking code alike (saved in App Store Connect that day). On 19 Nov 2026 Lodi went public on the site: MORE CITIES counts 27 and names Lodi. With 1.0.9 (the owner's pick of 1 Dec 2026) it counts 35 and names Santa Ana, Santa Barbara, Malden, Everett, Revere, Grand Rapids, Calgary and Winnipeg. With 1.0.10 (the owner's pick of 9 Dec 2026, "As drafted") it counts 40 and names Culver City, Edmonton, Ottawa, Sherbrooke and Trois-Rivières. With 1.0.11 (the owner's OK of 22 Dec 2026) the second paragraph covers all 73 cities and MORE CITIES lists the 72 by country. Then, before submission, the owner picked "A: parking first" ("its more about parking not so much about street sweeping"): it opens with every curb's rules, the SF ticket research is one bullet under IN SAN FRANCISCO, MORE CITIES becomes 73 CITIES, and THE SCALE OF IT (SF's sweeping numbers) is gone.
 ```
-Your street-cleaning sign says 9 to 11am. The tickets say 9:12am.
+Parking rules for every curb in 73 cities, on one map, and an alert before yours changes.
 
-CURB is a free map of street-parking rules in 73 cities. In San Francisco it's the only one that shows you WHEN tickets actually get written, not just when the sign says you're at risk.
-
-I obtained about 1.35 million GPS-located SFMTA street-cleaning citations through a public records request and matched over a million of them to the blocks where they were issued (2024 to mid 2026). The finding: that posted 2-hour window is mostly a 20-minute reality. On a typical block, most tickets land within about 20 minutes of each other. Citywide, about 77% are written in the first 45 minutes of the posted window and about 90% in the first hour.
-
-Take the 200 block of Steiner St. Posted window: 9 to 11am. From 2024 to mid 2026: 278 tickets, the earliest at 9:00am, the median at 9:12am, and 90% written by 9:21am. The "2 hours" was never real.
+CURB is a free map of street-parking rules: paid parking and meters, permit zones, time limits, loading zones, street cleaning and snow bans, block by block, from the data each city publishes. Tap a curb to see what applies, until when, and what a ticket costs.
 
 WHAT CURB SHOWS YOU
-• Every block colored by its next street sweep. See at a glance where it's safe to park
-• When tickets actually get written on your block, rebuilt from public SFMTA citation data
-• Residential permit (RPP) zones, meters, and color curb
-• ~1,975 unmetered white passenger-loading zones (627 of them by schools) pulled straight from the city's own curb map, the ones DataSF leaves out
+• Every block colored by its rules. See at a glance where it's safe to park
+• Paid parking with its hours and price, permit zones, time limits and loading zones, depending on the city
+• Street cleaning and snow bans, with the next time your side of the street closes
 • Holiday enforcement flags, like SF suspending daytime street-sweeping enforcement on Juneteenth
 
 MOVE-YOUR-CAR ALERTS
 • Pick how hard CURB nags you: a single 30-minute heads-up (Light), plus the night before (Normal), or add a morning-of warning too (Intense)
 • Choose the voice: warm and funny, drill-sergeant, or deadpan-with-the-receipts
-• Native iOS push, plus a one-tap calendar (.ics) sweep event
+• Native iOS push, plus a one-tap calendar (.ics) event
 • No more "I forgot it was Tuesday"
 
-MORE CITIES
-CURB now maps 72 more cities block by block, from the data each city publishes, with an alert before your curb closes:
+IN SAN FRANCISCO
+• Residential permit (RPP) zones, meters, and color curb
+• ~1,975 unmetered white passenger-loading zones (627 of them by schools) pulled straight from the city's own curb map, the ones DataSF leaves out
+• When street-cleaning tickets actually get written on your block. Your sign says 9 to 11am; the tickets say 9:12am. I obtained about 1.35 million GPS-located SFMTA street-cleaning citations through a public records request and matched over a million of them to their blocks (2024 to mid 2026): on a typical block, most tickets land within about 20 minutes of each other
+
+73 CITIES
+Beyond San Francisco, CURB maps 72 more cities block by block, from the data each city publishes:
 • United States: Oakland, Berkeley, San Jose, Sacramento, Los Angeles, Unincorporated LA County, Santa Monica, Culver City, Glendale, Santa Ana, Riverside, San Diego, Santa Barbara, Denver, Austin, Saint Paul, Rochester (MN), Duluth, Madison, Milwaukee, Chicago, Grand Rapids, Buffalo, Syracuse, New York City, Hoboken, Paterson, Lodi, Philadelphia, Pittsburgh, Washington DC, Norfolk, Boston, Somerville, Malden, Everett and Revere
 • Canada: Toronto, Montréal, Ottawa, Calgary, Edmonton, Winnipeg, Sherbrooke and Trois-Rivières
 • Europe: Barcelona, Madrid, Valencia, Paris, Rennes, Strasbourg, London (Camden), Amsterdam, The Hague, Ghent, Brussels, Geneva, Florence, Vienna, Prague, Copenhagen, Malmö, Stockholm and Lisbon
 • Australia: Sydney, Melbourne, Casey, Brisbane, Gold Coast, Perth and Darwin
 • Brazil: São Paulo
 Each city's page is in its own language, with English a tap away. Zoom out and tap a city pin, or open Cities in the ⓘ menu.
-
-THE SCALE OF IT
-• $105 street-cleaning fine in 2026
-• 24M total parking citations in SF since 2008
-• Over a million street-cleaning tickets since 2024 alone
-• Enforcement is surging where the city is building: Mission Bay and Financial District / South Beach are up the most vs. five years ago
 
 A NOTE ON HONESTY
 CURB reads the patterns in public data so you don't have to. But the posted physical sign is always the final authority. CURB never overrides it, and neither should you.
@@ -110,21 +104,18 @@ La señal siempre tiene la última palabra.
 ### Spanish (Mexico)
 **Name** (≤30): `CURB: Dónde estacionar` · **Subtitle** (≤30): `Avisos para mover tu auto`
 **Promotional text**: `Un solo mapa para 73 ciudades: la regla de cada lado de la calle, y un aviso antes de que tengas que mover el auto.`
-**Keywords**: `estacionamiento,parquímetro,multa,grúa,barrido,limpieza,calle,san francisco,los angeles,nueva york`
+**Keywords**: `estacionamiento,parquímetro,multa,grúa,permiso,barrido,san francisco,los angeles,nueva york,chicago` (the owner's pick of 22 Dec 2026, "Swap, keep sweeping": "permiso" and "chicago" in, "limpieza" and "calle" out)
 **Description**:
 ```
-Tu letrero de limpieza dice de 9 a 11. Las multas dicen 9:12.
-
-CURB es un mapa gratis con la regla de estacionamiento de cada lado de la calle en 73 ciudades, y te avisa antes de que tengas que mover el auto.
-
-LO QUE DICEN LAS MULTAS
-Con una solicitud de información pública conseguí cerca de 1.35 millones de multas por limpieza de calles de San Francisco, cada una con su ubicación GPS, y ubiqué más de un millón en su cuadra (de 2024 a mediados de 2026). En una cuadra típica, la mayoría de las multas caen en unos 20 minutos. En toda la ciudad, cerca del 77% se pone en los primeros 45 minutos del horario del letrero y cerca del 90% en la primera hora.
+CURB es un mapa gratis con la regla de estacionamiento de cada lado de la calle en 73 ciudades: zonas de pago, permisos para residentes, límites de tiempo, zonas de carga, limpieza de calles y prohibiciones por nieve. Y te avisa antes de que tengas que mover el auto.
 
 QUÉ TE MUESTRA
-• Cada cuadra pintada según su próxima limpieza
-• En San Francisco, a qué hora se ponen de verdad las multas en tu cuadra
+• Cada cuadra pintada según su regla: ves de un vistazo dónde puedes estacionar
 • Zonas de pago, de permiso para residentes y de carga, según la ciudad
-• Prohibiciones de estacionar por nieve en las ciudades con invierno
+• La limpieza de calles y las prohibiciones por nieve, con la próxima vez que se cierra tu lado
+
+EN SAN FRANCISCO, LO QUE DICEN LAS MULTAS
+Tu letrero de limpieza dice de 9 a 11. Las multas dicen 9:12. Con una solicitud de información pública conseguí cerca de 1.35 millones de multas por limpieza de calles de San Francisco, cada una con su ubicación GPS, y ubiqué más de un millón en su cuadra (de 2024 a mediados de 2026). En una cuadra típica, la mayoría de las multas caen en unos 20 minutos. En toda la ciudad, cerca del 77% se pone en los primeros 45 minutos del horario del letrero y cerca del 90% en la primera hora. CURB te muestra a qué hora se ponen de verdad en tu cuadra.
 
 AVISOS PARA MOVER EL AUTO
 • Elige cuánto te insiste: un aviso 30 minutos antes, también la noche anterior, o uno más esa mañana
@@ -160,6 +151,10 @@ nl, pt, sv), because an app with no .lproj folders gets the App Store's "Languag
 thread 836440): until 1.0.10 the store said English only. The app already showed each city in the phone's language: the iOS 27.2
 simulator, 22 Dec, showed Barcelona in Spanish on a Spanish and on a Japanese phone and in English on an English one, with and
 without the list. A first draft of this text said the opposite ("each city now opens in its own language"), and was replaced.
+Submitted 22 Dec 2026, 2:47 PM PT, with Xcode Cloud build 70 (Waiting for Review), automatic release, all users, rating kept;
+shot 8 "ONE MAP. 73 CITIES." swapped into the Face ID large slot (9 and 10 re-added from the Asset Library). The Spanish locales
+reuse the English screenshots and got the privacy policy URL; Spain's and Mexico's name and subtitle and the English subtitle went
+in on App Information. Every field was read back after a reload, the long texts by their SHA-256.
 ```
 32 more cities: one map for 73.
 
