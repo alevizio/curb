@@ -21,6 +21,10 @@ describe('llms.txt and llms-full.txt', () => {
     }
     expect(short).toContain(`maps for ${PUBLIC.length + 2} cities`);
   });
+  it('name the countries the README names (until 2026-12-22 llms.txt stopped at France, eight countries short)', () => {
+    const countries = (s) => s.match(/ cities in (the US, [^.]+)\./)[1];
+    expect(countries(llms(list))).toBe(countries(fs.readFileSync(ROOT + 'README.md', 'utf8')));
+  });
   it('give each city\'s fine as its rules page does (city-pages.mjs aboutPage, "What does a ticket cost?", in Camden a penalty charge notice, in Brisbane a fine)', () => {
     const full = llmsFull(list);
     for (const { id, name, region } of list) {
