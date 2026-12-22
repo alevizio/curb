@@ -1,7 +1,7 @@
 // Tests for the JavaScript bridge the iOS app injects into curb.guide (the WKUserScripts in ContentView.swift):
 // the geolocation/permissions shim and the push bridge, run in a bare VM with a fake window.webkit.
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 import { userScripts } from '../user-scripts.mjs';
 
@@ -225,5 +225,20 @@ describe('Info.plist', () => {
     const key = SWIFT.match(/precisePurposeKey = "(\w+)"/)[1];
     const dict = PLIST.match(/<key>NSLocationTemporaryUsageDescriptionDictionary<\/key>\s*<dict>([\s\S]*?)<\/dict>/)[1];
     expect(dict).toMatch(new RegExp(`<key>${key}</key>\\s*<string>[^<]{20,}</string>`));
+  });
+
+  it('declares every language a city page can show, so the App Store lists them (1.0.11)', () => {
+    // An app with no .lproj folders gets the App Store's "Languages" line from CFBundleLocalizations (Apple DTS, developer
+    // forum thread 836440); until 1.0.10 the store said English only. The pages already follow the phone's language without
+    // it (iOS 27.2 simulator, 22 Dec 2026). Each lib/i18n-<lang>.js is a language a page can show (i18n-gb.js is British
+    // English), so a new layer has to join the list.
+    const list = PLIST.match(/<key>CFBundleLocalizations<\/key>\s*<array>([\s\S]*?)<\/array>/);
+    expect(list).not.toBeNull();
+    const declared = [...list[1].matchAll(/<string>([a-z]{2})<\/string>/g)].map((m) => m[1]);
+    const layers = readdirSync(new URL('../../lib/', import.meta.url))
+      .map((f) => f.match(/^i18n-([a-z]{2})\.js$/)?.[1]).filter((l) => l && l !== 'gb');
+    expect(layers.length).toBeGreaterThan(8);
+    expect(declared[0]).toBe('en');
+    expect(new Set(declared)).toEqual(new Set(['en', ...layers]));
   });
 });

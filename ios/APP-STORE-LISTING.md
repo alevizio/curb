@@ -152,6 +152,22 @@ Lo hace una persona en San Francisco.
 El letrero siempre tiene la última palabra.
 ```
 
+## What's New (v1.0.11)
+Build 16. The owner's OK of 22 Dec 2026 ("Spain + Latin America", "let update the cities too", "Ok send", then "Keep it" and
+"Cities + languages"). Nothing changes inside the app: the version carries the store text for 73 cities, the Spanish listings and
+shot 8 redone for 73. Info.plist now lists the languages the city pages speak (CFBundleLocalizations: en, cs, da, de, es, fr, it,
+nl, pt, sv), because an app with no .lproj folders gets the App Store's "Languages" line from it (Apple DTS, developer forum
+thread 836440): until 1.0.10 the store said English only. The app already showed each city in the phone's language: the iOS 27.2
+simulator, 22 Dec, showed Barcelona in Spanish on a Spanish and on a Japanese phone and in English on an English one, with and
+without the list. A first draft of this text said the opposite ("each city now opens in its own language"), and was replaced.
+```
+32 more cities: one map for 73.
+
+• New maps across Europe, Australia, Brazil and the US, each city in its own language with English a tap away in the ⓘ menu.
+
+The posted sign is always the final authority.
+```
+
 ## What's New (v1.0.10)
 Build 15. The owner's picks of 9 Dec 2026: this text ("Full list"), shot 8 redone for 41, the MORE CITIES description
 for 40, and "Push, set up and submit". Nothing changes inside the app: the version carries the store text for 41 cities
