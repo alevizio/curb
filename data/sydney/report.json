@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T22:00:04.820Z",
+ "generated": "2026-12-23T03:20:28.419Z",
  "in": {
   "waverleyKerbs": 9996,
   "waverleyKerbsWithRules": 2373,
@@ -299,7 +299,7 @@
    "sweep": 20,
    "free": 37
   },
-  "events": 7,
+  "events": 6,
   "osmWays": 26728,
   "blocks": 39199,
   "suburbs": 177
@@ -380,30 +380,21 @@
    },
    "runs": 450
   },
-  "events": "Each event street's blocks between the junctions with its two cross streets (the pair nearest each other; through a roundabout, the streets' nearest points within 40 m), on the side the page names; on a divided road only each carriageway's kerb",
+  "events": "Each event street's blocks along it from the junction with one cross street to the other (the pair nearest each other; each carriageway of a divided road from its own junction node within 150 m; through a roundabout, the streets' nearest points within 40 m), however it bends, never a ramp (alongStreet; Falcon Street and Military Road as one route, as the page names them), on the side the page names; on a divided road only each carriageway's kerb",
   "sides": "A rule is drawn where it runs 25 m or more (a sweeping zone between its signs 10 m), joined across 10 m gaps, run to the block's end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (no stopping, a clearway, a sweep, a meter, a time limit, unrestricted)",
   "suburbs": "The nearest OpenStreetMap suburb (place=suburb) within 3 km of a kerb; Chatswood's signs all Chatswood"
  },
  "events": [
   {
    "event": "nye",
-   "street": "Falcon Street",
+   "street": "Falcon Street and Military Road",
    "from": "Pacific Highway",
-   "to": "Military Road",
-   "side": "both",
-   "blocks": 32,
-   "sides": 44,
-   "metres": 2494
-  },
-  {
-   "event": "nye",
-   "street": "Military Road",
-   "from": "Falcon Street",
    "to": "Spit Road",
    "side": "both",
-   "blocks": 59,
-   "sides": 63,
-   "metres": 4035
+   "via": "street",
+   "blocks": 128,
+   "sides": 159,
+   "metres": 8857
   },
   {
    "event": "nye",
@@ -411,7 +402,8 @@
    "from": "The Crescent",
    "to": "Westbourne Street",
    "side": "West",
-   "blocks": 98,
+   "via": "street",
+   "blocks": 100,
    "sides": 45,
    "metres": 3195
   },
@@ -421,6 +413,7 @@
    "from": "New South Head Road",
    "to": null,
    "side": "both",
+   "via": "from",
    "blocks": 2,
    "sides": 4,
    "metres": 216
@@ -431,9 +424,10 @@
    "from": "Oaks Avenue",
    "to": "Dee Why Parade",
    "side": "West",
-   "blocks": 2,
-   "sides": 2,
-   "metres": 230
+   "via": "street",
+   "blocks": 3,
+   "sides": 3,
+   "metres": 258
   },
   {
    "event": "nye",
@@ -441,9 +435,10 @@
    "from": "Dolphin Street",
    "to": "Alfreda Street",
    "side": "East",
-   "blocks": 1,
-   "sides": 1,
-   "metres": 125
+   "via": "street",
+   "blocks": 2,
+   "sides": 2,
+   "metres": 141
   },
   {
    "event": "ausday",
@@ -451,9 +446,10 @@
    "from": "Broughton Street",
    "to": "Alfred Street South",
    "side": "both",
-   "blocks": 1,
-   "sides": 2,
-   "metres": 452
+   "via": "street",
+   "blocks": 5,
+   "sides": 10,
+   "metres": 764
   }
  ],
  "sides": {
@@ -468,28 +464,28 @@
   }
  },
  "out": {
-  "entries": 1397,
-  "blocks": 1076,
+  "entries": 1440,
+  "blocks": 1119,
   "cutBlocks": 285,
-  "sides": 1970,
+  "sides": 2032,
   "nostop": 61,
   "clearway": 5,
   "sweep": 8,
   "paid": 137,
   "disc": 472,
   "free": 1126,
-  "event": 161,
-  "withEventRules": 161,
+  "event": 223,
+  "withEventRules": 223,
   "bySource": {
    "waverley": 1701,
    "chatswood": 108,
-   "nye": 159,
-   "ausday": 2
+   "nye": 213,
+   "ausday": 10
   },
   "eventSidesSkipped": 0,
   "paidKeys": 34,
   "suburbs": 24,
-  "segmentsMB": 0.48
+  "segmentsMB": 0.49
  },
  "holidays": {
   "kept": 27,

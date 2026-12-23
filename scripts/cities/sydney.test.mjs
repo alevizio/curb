@@ -4,7 +4,7 @@
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import { waverleyRule, limitRules, signClearwayRules, chatswoodFace, sweepRules, arrowAlong, signRuns, eventRules, EVENTS, HOLIDAYS,
-  weekdayHolidays, mgaToLonLat, cityJson, SRC } from './sydney.mjs';
+  weekdayHolidays, mgaToLonLat, cityJson, SRC, alongStreet } from './sydney.mjs';
 
 const MON_FRI = [1, 2, 3, 4, 5], ALL = [0, 1, 2, 3, 4, 5, 6];
 const json = (f) => JSON.parse(fs.readFileSync(new URL('../../' + f, import.meta.url), 'utf8'));
@@ -95,7 +95,39 @@ describe('special event clearways, typed from Transport for NSW\'s pages', () =>
       expect(e.start < e.end).toBe(true);
     }
     expect(EVENTS.map((e) => e.street)).not.toContain('George Street');
-    expect(EVENTS.find((e) => e.street === 'Military Road')).toMatchObject({ start: '2026-12-31T15:00', end: '2027-01-01T03:00', side: 'both' });
+    // Falcon Street and Military Road are one route on the page, from the Pacific Highway to Spit Road
+    expect(EVENTS.find((e) => (e.streets || [e.street]).includes('Military Road')))
+      .toMatchObject({ streets: ['Falcon Street', 'Military Road'], from: 'Pacific Highway', to: 'Spit Road', start: '2026-12-31T15:00', end: '2027-01-01T03:00', side: 'both' });
+  });
+
+  // a street in metres (xy is the identity): blocks { id, ends, coords, len }
+  const blk = (id, u, v, pts) => ({ id, ends: [u, v], coords: pts, len: pts.slice(1).reduce((t, p, i) => t + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0) });
+  const ids = (bs) => (bs ? bs.map((b) => b.id).sort() : bs);
+  const same = (p) => p;
+  it('follows a street that bends far off the line between its junctions (until 23 Dec 2026 Military Road lost its blocks through Neutral Bay)', () => {
+    // A (0,0) to B (1000,0), dipping 400 m south between; a divided stretch in the dip; a block before A, one past B, a spur
+    const own = [
+      blk('before', 'p', 'a', [[-200, 0], [0, 0]]),
+      blk('a1', 'a', 'n1', [[0, 0], [300, 0]]),
+      blk('east1', 'n1', 'm1', [[300, 0], [500, -380]]), blk('east2', 'm1', 'n3', [[500, -380], [700, 0]]),
+      blk('west1', 'n3', 'm2', [[700, 0], [500, -420]]), blk('west2', 'm2', 'n1', [[500, -420], [300, 0]]),
+      blk('a4', 'n3', 'b', [[700, 0], [1000, 0]]),
+      blk('past', 'b', 'q', [[1000, 0], [1200, 0]]),
+      blk('spur', 'n1', 's', [[300, 0], [300, 150]]),
+    ];
+    expect(ids(alongStreet(own, [[0, 0]], [[1000, 0]], same))).toEqual(['a1', 'a4', 'east1', 'east2', 'west1', 'west2']);
+  });
+  it('starts each carriageway of a divided road at its own junction node, and says when no way along the street joins them', () => {
+    // two one way carriageways 60 m apart, joined only before A and past B
+    const own = [
+      blk('join-a', 'x', 'y', [[-100, 0], [-100, 60]]), blk('in-a', 'x', 'a1', [[-100, 0], [0, 0]]), blk('in-a2', 'y', 'a2', [[-100, 60], [0, 60]]),
+      blk('north', 'a1', 'b1', [[0, 0], [800, 0]]), blk('south', 'a2', 'b2', [[0, 60], [800, 60]]),
+      blk('out-b', 'b1', 'z', [[800, 0], [900, 0]]), blk('out-b2', 'b2', 'w', [[800, 60], [900, 60]]), blk('join-b', 'z', 'w', [[900, 0], [900, 60]]),
+    ];
+    expect(ids(alongStreet(own, [[0, 0], [0, 60]], [[800, 0], [800, 60]], same))).toEqual(['north', 'south']);
+    // one carriageway's node alone: the other's way from A runs back through the join before A, so it is left out
+    expect(ids(alongStreet(own, [[0, 0]], [[800, 0]], same))).toEqual(['north']);
+    expect(alongStreet(own, [[0, 0]], [[5000, 5000]], same)).toBeNull();
   });
 });
 

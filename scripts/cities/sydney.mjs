@@ -227,18 +227,19 @@ export const sweepRules = (windows) => windows.flatMap((w) => w.days.map((d) => 
 // ---------- special event clearways, typed by hand from Transport for NSW's pages ---------------------------------------------
 
 /**
- * Each event clearway as Transport for NSW's page words it: the street, the stretch (from and to the cross streets it names, or
- * all of it), the side ('both', or the compass word the page uses), and its window as local dates and hours. Only the ones the
- * page places precisely: "sections of" a street is left out (the maps in the page's PDFs hold them; sydney.md). The window is a
- * rule on listed dates that runs whatever the day (flag 1 | 2 | 32); one that runs past the next day is cut at midnight.
+ * Each event clearway as Transport for NSW's page words it: the street (`streets` when the page names a route of two), the stretch
+ * (from and to the cross streets it names, or all of it), the side ('both', or the compass word the page uses), and its window as
+ * local dates and hours. Only the ones the page places precisely: "sections of" a street is left out (the maps in the page's PDFs
+ * hold them; sydney.md). The window is a rule on listed dates that runs whatever the day (flag 1 | 2 | 32); one that runs past the
+ * next day is cut at midnight.
  * `text` is the page's own words, kept to check against it.
  */
 export const EVENTS = [
   // New Year's Eve 2026 (transportnsw.info/events/2026/12/sydney-new-years-eve-2026 and the Live Traffic NSW entries it links,
   // read 15 December 2026)
-  { event: 'nye', street: 'Falcon Street', from: 'Pacific Highway', to: 'Military Road', side: 'both', start: '2026-12-31T15:00', end: '2027-01-01T03:00',
-    text: 'Clearways will be in effect along both sides of Falcon St and Military Rd between the Pacific Hwy, Crows Nest and Spit Rd, Mosman from 3pm NYE until 3am NYD.' },
-  { event: 'nye', street: 'Military Road', from: 'Falcon Street', to: 'Spit Road', side: 'both', start: '2026-12-31T15:00', end: '2027-01-01T03:00',
+  // one route, as the page words it: Falcon Street becomes Military Road at two places, one per carriageway, 300 m apart (west of
+  // the Warringah Freeway eastbound, at Neutral Bay Junction westbound)
+  { event: 'nye', street: 'Falcon Street', streets: ['Falcon Street', 'Military Road'], from: 'Pacific Highway', to: 'Spit Road', side: 'both', start: '2026-12-31T15:00', end: '2027-01-01T03:00',
     text: 'Clearways will be in effect along both sides of Falcon St and Military Rd between the Pacific Hwy, Crows Nest and Spit Rd, Mosman from 3pm NYE until 3am NYD.' },
   { event: 'nye', street: 'Victoria Road', from: 'The Crescent', to: 'Westbourne Street', side: 'West', start: '2026-12-31T14:00', end: '2027-01-01T02:00',
     text: 'A special event clearway will be in effect from 2pm NYE until 2am NYD on the western side of Victoria Rd from The Crescent (Rozelle) to Westbourne St (Drummoyne).' },
@@ -263,6 +264,40 @@ export function eventRules({ start, end }) {
   for (let d = dayAfter(d0); d < d1; d = dayAfter(d)) out.push([-1, 0, 24, 0, 0, flags, [d]]);
   if (h(t1) > 0) out.push([-1, 0, hh(h(t1)), 0, 0, flags, [d1]]);
   return out;
+}
+
+export const NEAR_JUNCTION = 40;   // a stretch starts (or ends) at the street's nodes within 40 m of a junction's points
+export const JUNCTION_SPREAD = 150;   // a junction's points: each carriageway's, within 150 m of the one chosen
+/** A street's blocks between two junctions, `JA` and `JB` (each its points in metres: one per carriageway of a divided road): the
+ *  blocks on a way along the street's own blocks (`own`: { ends: [node, node], coords, len }) from one to the other, however the
+ *  street bends. A block is kept when its way from JA to JB runs on, never back (the distance from JA grows along it and the one
+ *  to JB shrinks), and is at most 60 m and 5% longer than the shortest: a block past either junction or up a side road of the same
+ *  name goes back. → the blocks, or null when no way along the street joins the two. */
+export function alongStreet(own, JA, JB, xy) {
+  const at = new Map(), adj = new Map();
+  for (const b of own) {
+    const p = b.coords.map(xy), [u, v] = b.ends;
+    at.set(u, p[0]); at.set(v, p[p.length - 1]);
+    for (const [x, y] of [[u, v], [v, u]]) { if (!adj.has(x)) adj.set(x, []); adj.get(x).push([y, b.len]); }
+  }
+  // the distance along the street from the nodes near a junction (each starting at its own distance from the junction point)
+  const from = (J) => {
+    const d = new Map(), todo = [];
+    for (const [n, p] of at) { const e = Math.min(...J.map((j) => Math.hypot(p[0] - j[0], p[1] - j[1]))); if (e <= NEAR_JUNCTION) { d.set(n, e); todo.push(n); } }
+    while (todo.length) {
+      todo.sort((a, b) => d.get(b) - d.get(a));
+      const n = todo.pop();
+      for (const [m, l] of adj.get(n) || []) if (d.get(n) + l < (d.get(m) ?? Infinity)) { d.set(m, d.get(n) + l); todo.push(m); }
+    }
+    return d;
+  };
+  const dA = from(JA), dB = from(JB);
+  let D = Infinity;
+  for (const [n, a] of dA) if (dB.has(n)) D = Math.min(D, a + dB.get(n));
+  if (D === Infinity) return null;
+  const slack = 60 + 0.05 * D, on = (u, v, l) => dA.has(u) && dA.has(v) && dB.has(u) && dB.has(v)
+    && dA.get(u) < dA.get(v) && dB.get(v) < dB.get(u) && dA.get(u) + l + dB.get(v) <= D + slack;
+  return own.filter((b) => { const [u, v] = b.ends; return on(u, v, b.len) || on(v, u, b.len); });
 }
 
 // ---------- NSW public holidays (nsw.gov.au) ----------------------------------------------------------------------------------
@@ -522,34 +557,46 @@ async function main() {
   const eventLog = [], eventSides = new Map();
   const nodeAt = new Map();
   for (const b of blocks) for (const n of b.ends) { if (!nodeAt.has(n)) nodeAt.set(n, []); nodeAt.get(n).push(b); }
-  // where a street meets a cross street: the nodes they share, or (through a roundabout) their nearest points within 40 m
-  const junctions = (street, cross) => {
-    const k = nameKey(street), c = nameKey(cross), pts = [];
-    for (const [n, bs] of nodeAt) if (bs.some((b) => b.key === k) && bs.some((b) => b.key === c)) {
-      const b = bs.find((x) => x.key === k); pts.push(xy(b.ends[0] === n ? b.coords[0] : b.coords[b.coords.length - 1]));
+  // where a street (its keys: a route of two streets has both) meets a cross street: the nodes they share, or (through a
+  // roundabout) their nearest points within 40 m
+  const junctions = (keys, cross) => {
+    const c = nameKey(cross), pts = [];
+    for (const [n, bs] of nodeAt) if (bs.some((b) => keys.has(b.key)) && bs.some((b) => b.key === c)) {
+      const b = bs.find((x) => keys.has(x.key)); pts.push(xy(b.ends[0] === n ? b.coords[0] : b.coords[b.coords.length - 1]));
     }
     if (pts.length) return pts;
-    const A_ = blocks.filter((b) => b.key === k).flatMap((b) => b.coords.map(xy)), B_ = blocks.filter((b) => b.key === c).flatMap((b) => b.coords.map(xy));
+    const A_ = blocks.filter((b) => keys.has(b.key)).flatMap((b) => b.coords.map(xy)), B_ = blocks.filter((b) => b.key === c).flatMap((b) => b.coords.map(xy));
     for (const p of A_) for (const q of B_) if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 40) pts.push([(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]);
     return pts;
   };
+  // a junction's points around the one chosen: each carriageway of a divided road meets the cross street at its own node
+  const around = (pts, p) => pts.filter((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) <= JUNCTION_SPREAD);
   for (const ev of EVENTS) {
-    const k = nameKey(ev.street), own = blocks.filter((b) => b.key === k);
+    // (never a ramp: a _link road named for the street, Military Road's at the Warringah Freeway, has no kerb)
+    const names = ev.streets || [ev.street], route = names.join(' and '), keys = new Set(names.map(nameKey));
+    const own = blocks.filter((b) => keys.has(b.key) && !/_link$/.test(b.highway || ''));
     // (the two junctions nearest each other: a street name can come back elsewhere in Sydney)
-    const JA = junctions(ev.street, ev.from), JB = ev.to ? junctions(ev.street, ev.to) : [];
+    const JA = junctions(keys, ev.from), JB = ev.to ? junctions(keys, ev.to) : [];
     let ja = JA[0] || null, jb = null;
     if (ev.to) { let best = Infinity; for (const p of JA) for (const q of JB) { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < best) { best = d; ja = p; jb = q; } } }
-    if (!ja || (ev.to && !jb)) { eventLog.push({ event: ev.event, street: ev.street, sides: 0, why: `no junction of ${ev.street} with ${!JA.length ? ev.from : ev.to}` }); continue; }
-    let pick;
+    if (!ja || (ev.to && !jb)) { eventLog.push({ event: ev.event, street: route, sides: 0, why: `no junction of ${route} with ${!JA.length ? ev.from : ev.to}` }); continue; }
+    let pick, via = jb ? 'street' : 'from';
     if (jb) {
-      const dx = jb[0] - ja[0], dy = jb[1] - ja[1], l2 = dx * dx + dy * dy, wide = Math.max(60, 0.1 * Math.sqrt(l2));
-      pick = own.filter((b) => { const p = b.coords.map(xy), mid = p[Math.floor(p.length / 2)], s = ((mid[0] - ja[0]) * dx + (mid[1] - ja[1]) * dy) / l2;
-        const d = Math.abs((mid[0] - ja[0]) * dy - (mid[1] - ja[1]) * dx) / Math.sqrt(l2); return s > 0 && s < 1 && d < wide; });
+      // the street's own blocks from one junction to the other (alongStreet); a straight band between the two only when its
+      // blocks don't join them (until 23 Dec 2026 the band was all there was, and it lost Military Road's blocks through
+      // Neutral Bay, which bend 345 m off the line from Falcon Street to Spit Road)
+      pick = alongStreet(own, around(JA, ja), around(JB, jb), xy);
+      if (!pick) {
+        via = 'band';
+        const dx = jb[0] - ja[0], dy = jb[1] - ja[1], l2 = dx * dx + dy * dy, wide = Math.max(60, 0.1 * Math.sqrt(l2));
+        pick = own.filter((b) => { const p = b.coords.map(xy), mid = p[Math.floor(p.length / 2)], s = ((mid[0] - ja[0]) * dx + (mid[1] - ja[1]) * dy) / l2;
+          const d = Math.abs((mid[0] - ja[0]) * dy - (mid[1] - ja[1]) * dx) / Math.sqrt(l2); return s > 0 && s < 1 && d < wide; });
+      }
     } else {
       // all of a street from its junction (Caledonian Road, from New South Head Road): its blocks joined to that junction
-      const start = [...nodeAt.entries()].filter(([, bs]) => bs.some((b) => b.key === k) && bs.some((b) => b.key === nameKey(ev.from))).map(([n]) => n);
+      const start = [...nodeAt.entries()].filter(([, bs]) => bs.some((b) => keys.has(b.key)) && bs.some((b) => b.key === nameKey(ev.from))).map(([n]) => n);
       const got = new Set(), todo = [...start];
-      while (todo.length) { const n = todo.pop(); for (const b of nodeAt.get(n) || []) if (b.key === k && !got.has(b)) { got.add(b); todo.push(...b.ends); } }
+      while (todo.length) { const n = todo.pop(); for (const b of nodeAt.get(n) || []) if (keys.has(b.key) && !got.has(b)) { got.add(b); todo.push(...b.ends); } }
       pick = [...got];
     }
     const rules = eventRules(ev);
@@ -563,7 +610,7 @@ async function main() {
         placed++; metres += b.len;
       }
     }
-    eventLog.push({ event: ev.event, street: ev.street, from: ev.from, to: ev.to, side: ev.side, blocks: pick.length, sides: placed, metres: Math.round(metres) });
+    eventLog.push({ event: ev.event, street: route, from: ev.from, to: ev.to, side: ev.side, via, blocks: pick.length, sides: placed, metres: Math.round(metres) });
   }
   log(`events: ${eventLog.map((e) => `${e.street} ${e.sides ?? 0} sides${e.why ? ' (' + e.why + ')' : ''}`).join('; ')}`);
 
@@ -674,7 +721,7 @@ async function main() {
     placement: {
       waverley: { method: 'Each kerb line\'s 5 m pieces on the nearest block of its street within 25 m, on the side it lies; that side\'s compass word against the Council\'s Side field', placedMetres: Math.round(wvPlaced), ofMetres: Math.round(wvLen), sideCheck: wvSideCheck },
       chatswood: { method: 'Each pole on the nearest block within 22 m, on the side it stands; a face\'s rule runs the way its arrow points (signRuns): between two of its signs in a row whose arrows face each other (a start, repeaters, an end), or to a corner within 30 m. A clearway the survey marks "Inferred" takes the hours of its street\'s read clearway signs (Street View at 754 Pacific Highway: signed 6am to 7pm weekdays, 9am to 6pm weekends and public holidays, where the survey inferred 3 to 7pm), else is left out', faces: chFaces, inferredClearways: chInferred, runs: chRuns },
-      events: 'Each event street\'s blocks between the junctions with its two cross streets (the pair nearest each other; through a roundabout, the streets\' nearest points within 40 m), on the side the page names; on a divided road only each carriageway\'s kerb',
+      events: 'Each event street\'s blocks along it from the junction with one cross street to the other (the pair nearest each other; each carriageway of a divided road from its own junction node within 150 m; through a roundabout, the streets\' nearest points within 40 m), however it bends, never a ramp (alongStreet; Falcon Street and Military Road as one route, as the page names them), on the side the page names; on a divided road only each carriageway\'s kerb',
       sides: 'A rule is drawn where it runs 25 m or more (a sweeping zone between its signs 10 m), joined across 10 m gaps, run to the block\'s end within 10 m, all the block at 80% of its kerb; on each piece of a block a side takes its strictest rule covering half of it (no stopping, a clearway, a sweep, a meter, a time limit, unrestricted)',
       suburbs: 'The nearest OpenStreetMap suburb (place=suburb) within 3 km of a kerb; Chatswood\'s signs all Chatswood',
     },

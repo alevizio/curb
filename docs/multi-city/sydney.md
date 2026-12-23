@@ -8,12 +8,13 @@ Bronte, Bondi Junction), the Chatswood CBD and the New Year's Eve clearways outs
 
 ## Short version
 
-- **1,970 kerb sides on 1,076 blocks** (1,397 blocks and pieces):
+- **2,032 kerb sides on 1,119 blocks** (1,440 blocks and pieces):
   - **Waverley, 1,701 sides** (Waverley Council's kerb data, about 2021): 472 time limited ("2P 8am-10pm permit holders excepted area
     8"), 137 metered (their longest stay, no price), 1,126 unrestricted, the no stopping kerbs and one clearway.
   - **Chatswood CBD, 108 sides** (Willoughby Council's sign survey, May 2026): time limits, meters, no stopping, Pacific Highway's
     clearways and **8 street sweeping sides** ("No Parking 4:30a - 6:30a W, Street Sweeping", the only sweeping bans found in Sydney).
-  - **New Year's Eve, 159 sides; Australia Day, 2**: special event clearways typed from Transport for NSW's pages.
+  - **New Year's Eve, 213 sides; Australia Day, 10**: special event clearways typed from Transport for NSW's pages (159 and 2 until
+    the fix of 23 December 2026, below).
 - **Left out: the main roads' clearways.** Transport for NSW's NSW Clearways file (CC BY 4.0, 15,522 lines) is "current as of 2018".
   Street View read 8 of its clearway sides and 2 disagreed: Cleveland Street's north side is signed 6am to 7pm every day, Epping Road's
   north side 6am to 7pm on weekdays and 9am to 6pm on weekends and public holidays, where the file has the peaks only. Waverley's own
@@ -67,9 +68,11 @@ Not used: the City of Sydney's meters (its layer is "All rights reserved ... may
   Highway to Spit Road, both sides, 3pm 31 December to 3am 1 January; Victoria Road's western side from The Crescent to Westbourne Street,
   2pm to 2am; Caledonian Road both sides, 8am to 2am; The Strand's western side between Oaks Avenue and Dee Why Parade and Brook Street's
   eastern side between Dolphin and Alfreda streets, 12pm to 10:30pm; Olympic Drive between Broughton Street and Alfred Street South on
-  Australia Day, 9:30am to 1pm. Each entry keeps its page's sentence, checked against the page. A window is a rule on listed dates that
-  runs whatever the day (flag 1 | 2 | 32: a car is towed, residents and permit holders too); one across midnight is one window. On a
-  divided road only each carriageway's kerb takes it. Left out: "sections of" streets (North Sydney, Mosman, Manly, Coogee, Hunters Hill,
+  Australia Day, 9:30am to 1pm. Each entry keeps its page's sentence, checked against the page. A stretch is its street's blocks along
+  it from one junction to the other (`alongStreet`), however the street bends: each carriageway of a divided road from its own junction
+  node, never a ramp (a `_link` road has no kerb), and Falcon Street and Military Road as one route, as the page names them. A window is a
+  rule on listed dates that runs whatever the day (flag 1 | 2 | 32: a car is towed, residents and permit holders too); one across
+  midnight is one window. On a divided road only each carriageway's kerb takes it. Left out: "sections of" streets (North Sydney, Mosman, Manly, Coogee, Hunters Hill,
   Dover Heights, Potts Point, Darling Point) and the CBD's and Pyrmont's "most roads", whose stretches are on the PDF maps only.
 - **A side's rule**: on each piece of a block a side takes its strictest rule covering half of it (no stopping, a clearway, a sweep, a
   meter, a time limit, unrestricted); a Chatswood kerb metered 8:30am to 3pm and a clearway from 3pm shows the clearway.
@@ -129,6 +132,20 @@ For the owner:
 3. **Waverley's age**: its data is about five years old; 9 of 9 sides read in Street View agree, the line says how old it is.
 
 For the councils (not written to): Willoughby's survey infers 30 clearway faces' hours; Waverley's 2021 meter fees.
+
+## 23 December 2026: Military Road through Neutral Bay
+
+Building the New Year's Eve post, the map showed no clearway on Military Road from May Gibbs Place, Neutral Bay, to Cabramatta Road,
+Cremorne: about 500 m of the busiest stretch, both carriageways. The build kept an event street's blocks only within a straight band
+between its two junctions (223 m wide for Military Road), and Military Road bends 345 m south of the line from Falcon Street to Spit
+Road there. Now a stretch follows its street's own blocks (`alongStreet`). That needs each carriageway's start, and Falcon Street
+becomes Military Road at two places, one per carriageway, 300 m apart (west of the Warringah Freeway eastbound, at Neutral Bay Junction
+westbound), so the two streets are one route, as the page names them; ramps named for them are left out. Every event street was read
+again on the map after the rebuild: Falcon Street and Military Road run unbroken from the Pacific Highway to Spit Road (107 sides to
+159); The Strand gained its last 25 m or so, where it turns west to Dee Why Parade, and Brook Street its last 15 m before Alfreda
+Street; Olympic Drive (Australia Day) all of its curve under the bridge (2 sides to 10). Victoria Road and Caledonian Road are
+unchanged. Tests: `alongStreet` in sydney.test.mjs (a street bending far off the line, a divided
+stretch, a block past each junction, a spur of the same name).
 
 ## Launch (15 December 2026)
 
