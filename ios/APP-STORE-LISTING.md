@@ -1,7 +1,7 @@
 # CURB — App Store Connect listing (paste-ready)
 
 **Name** (≤30): `CURB: Street Parking Map` (Ale's pick, 1 Nov 2026, live with 1.0.6; was `CURB: SF Street Parking`)
-**Subtitle** (≤30): `Parking alerts for 73 cities` (the owner's OK of 22 Dec 2026, goes live with 1.0.11; "sweeping" moved to the keywords, since Madrid or Sydney have no sweeping; 73 = SF, Boston and the 71 public city maps, as curb.guide/cities counts them). Before that `Sweeping alerts for 41 cities` (saved in App Store Connect on 9 Dec 2026, live with 1.0.10 since 10 Dec 2026; 41 = SF plus the 40 public city maps, after Culver City on 2 Dec and Edmonton, Ottawa, Sherbrooke and Trois-Rivières on 8 Dec). Before that `Sweeping alerts for 36 cities` (live with 1.0.9 since 2 Dec 2026: the owner's pick of 1 Dec 2026, "Build 1.0.9 for TestFlight" with the store copy for 35 cities, 36 once Revere went public the same day; 36 = SF plus the 35 public city maps). Live until then: `Sweeping alerts for 28 cities` (28 since 19 Nov 2026, when Lodi went public on the site: the owner's pick of 16 Nov, one version for both; 27 from the owner's pick of 13 Nov 2026, goes in with 1.0.8; was `Sweeping alerts for 25 cities`, live since 1.0.6, which left out Boston and Somerville). 28 = SF plus the 27 public city maps, as curb.guide/cities counts them
+**Subtitle** (≤30): `Parking alerts for 73 cities` (the owner's OK of 22 Dec 2026, live with 1.0.11 since 23 Dec 2026; "sweeping" moved to the keywords, since Madrid or Sydney have no sweeping; 73 = SF, Boston and the 71 public city maps, as curb.guide/cities counts them). Before that `Sweeping alerts for 41 cities` (saved in App Store Connect on 9 Dec 2026, live with 1.0.10 since 10 Dec 2026; 41 = SF plus the 40 public city maps, after Culver City on 2 Dec and Edmonton, Ottawa, Sherbrooke and Trois-Rivières on 8 Dec). Before that `Sweeping alerts for 36 cities` (live with 1.0.9 since 2 Dec 2026: the owner's pick of 1 Dec 2026, "Build 1.0.9 for TestFlight" with the store copy for 35 cities, 36 once Revere went public the same day; 36 = SF plus the 35 public city maps). Live until then: `Sweeping alerts for 28 cities` (28 since 19 Nov 2026, when Lodi went public on the site: the owner's pick of 16 Nov, one version for both; 27 from the owner's pick of 13 Nov 2026, goes in with 1.0.8; was `Sweeping alerts for 25 cities`, live since 1.0.6, which left out Boston and Somerville). 28 = SF plus the 27 public city maps, as curb.guide/cities counts them
 **Category:** Navigation (primary), Utilities (secondary) · **Price:** Free · **Age:** 4+
 **Support URL:** https://curb.guide
 
@@ -154,7 +154,9 @@ without the list. A first draft of this text said the opposite ("each city now o
 Submitted 22 Dec 2026, 2:47 PM PT, with Xcode Cloud build 70 (Waiting for Review), automatic release, all users, rating kept;
 shot 8 "ONE MAP. 73 CITIES." swapped into the Face ID large slot (9 and 10 re-added from the Asset Library). The Spanish locales
 reuse the English screenshots and got the privacy policy URL; Spain's and Mexico's name and subtitle and the English subtitle went
-in on App Information. Every field was read back after a reload, the long texts by their SHA-256.
+in on App Information. Every field was read back after a reload, the long texts by their SHA-256. Approved and released
+23 Dec 2026, 6:35 PM PT, about 28 hours later (Apple's "Review of your CURB: Street Parking Map (iOS) submission is complete"
+email; the iTunes lookup shows 1.0.11 released 2026-12-24T02:35:01Z with "32 more cities: one map for 73.").
 ```
 32 more cities: one map for 73.
 
