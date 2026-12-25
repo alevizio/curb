@@ -13,8 +13,9 @@ in `report.json`. No people's names.
   paid zones most marked spaces are free. Delivery bays are for deliveries on working days, 7 AM to 7 PM.
 - **The data is the City's own, row by row** (data.strasbourg.eu, Licence Ouverte 2.0): a line along each row of marked parking
   with its use, placed on the side of the OpenStreetMap street it runs along (ODbL, so `segments.json` is marked).
-- **4,244 sides on 2,902 blocks**: 1,923 paid (293 red, 453 orange, 1,177 green), 2,114 free, 114 delivery, and 93 on the
-  Grande-Île that read no parking through 24 December, for the Christmas market (below).
+- **4,220 sides on 2,880 blocks** (rebuilt 25 December 2026, after the Christmas market): 1,992 paid (362 red, 453 orange,
+  1,177 green), 2,114 free, 114 delivery. From the launch through 24 December, 93 Grande-Île sides read no parking instead, for
+  the market (below).
 - **The paid card** (the owner's pick, "Hours + price"): "€3.50 to €9 an hour · 3 hours max", "Mon to Sat, 9AM to 7PM", "Red
   zone"; the grid goes by the duration, so the span runs from the first hour's price to the dearest hour's.
 - **Street View**: 8 of 9 conclusive checks agree (pay machines banded in the zone's colour, a delivery sign "les jours
@@ -67,13 +68,15 @@ service-public.fr (fines, holidays).
   its facts the side reads the City's words (city.json `datedAfterpass`, shown on a side whose rules list dates): « Marché de
   Noël : stationnement interdit en voirie sur l’ensemble de la Grande-Île, 24 h/24 et 7 j/7, jusqu’au jeudi 24 décembre. Tout
   véhicule présent pourra être mis en fourrière. » After the 24th those sides have no rule left; a test
-  (strasbourg.test.mjs) fails from 25 December until Strasbourg is rebuilt, which gives them their own rules back.
+  (strasbourg.test.mjs) fails from 25 December until Strasbourg is rebuilt, which gives them their own rules back. Rebuilt 25
+  December 2026 from the launch's inputs (fetched 15 December): the 69 red sides have their paid rules back, the 24 delivery
+  sides are left out again, and every other side is unchanged.
 - Sides are named by the compass (the rows carry no house numbers).
 
-## Result (15 December 2026)
+## Result (rebuilt 25 December 2026)
 
-2,902 blocks, 4,244 sides (1,342 with both): paid 1,923 (green 1,177, orange 453, red 293), free 2,114, delivery 114, the
-Christmas market's 93.
+2,880 blocks, 4,220 sides (1,340 with both): paid 1,992 (green 1,177, orange 453, red 362), free 2,114, delivery 114. At the
+launch (15 December), during the market: 2,902 blocks, 4,244 sides, the Christmas market's 93 among them.
 `scripts/check-city.mjs strasbourg` passes, French included.
 
 ## Street View checks (15 December 2026)
@@ -124,7 +127,8 @@ Déplacez votre voiture avant 7 h. Mise en fourrière possible."
 - It cannot say: blue zones, disabled, motorbike, car sharing and other reserved spaces, a mixed side's minority, house numbers.
 - **The Grande-Île** (visitor zones 14 and 17): its delivery bays are for deliveries 6 to 11:30, then paid parking 11:30 to 19
   (strasbourg.eu): a side paid at some hours and closed at others, which CURB's sides can't show yet. Those 24 sides are left out.
-- **The Christmas market** ends on 24 December: rebuild then (a test fails from the 25th until it is done, above).
+- **The Christmas market** ended on 24 December, and Strasbourg was rebuilt on the 25th (above). Next year's market needs its
+  dates in `MARKET` (strasbourg.mjs) and a build while it runs.
 - **4 January 2027**: the first 30 minutes become free once a day per car (council, 2 November 2026); the grid isn't published.
   A test fails from that day until the paid entries carry them (`free: 30` on each, and the City's new grid in `GRIDS`).
 
