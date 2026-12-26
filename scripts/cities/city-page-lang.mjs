@@ -169,7 +169,8 @@ export function langCopy({ id, html, lang, tag }) {
   const t = translate(out, { id, lang, tag, heads });
   if (!t.splices.length) throw new Error(`city-page-lang ${id}/${lang}: the layer translated nothing`);
   for (const [a, b, s] of t.splices.sort((x, y) => y[0] - x[0])) out = out.slice(0, a) + s + out.slice(b);
-  HEAD.forEach(([, re, put], i) => { out = out.replace(re, put(encAttr(t.heads[i]))); });
+  // (through a function: a sentence's "$1" or "$&", say an Argentine price, is text, never a replacement pattern)
+  HEAD.forEach(([, re, put], i) => { out = out.replace(re, () => put(encAttr(t.heads[i]))); });
   return { html: out, texts: t.splices.length, heads: Object.fromEntries(HEAD.map(([what], i) => [what, t.heads[i]])) };
 }
 

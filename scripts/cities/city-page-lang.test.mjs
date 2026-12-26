@@ -8,7 +8,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 import { PUBLIC } from './public.mjs';
-import { copiesOf, alternates, localeOf } from './city-page-lang.mjs';
+import { copiesOf, alternates, localeOf, langCopy } from './city-page-lang.mjs';
 import { El } from '../../lib/fixtures/city-page-vm.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -173,5 +173,16 @@ describe.each(LANGS)('lib/i18n-%s.js on a fixed page', (lang) => {
     expect(store.curbLang).toBe(lang);
     expect(g.location.reloaded).toBe(1);
     expect(g.location.href).toBe('');
+  });
+});
+
+describe('a head sentence', () => {
+  it('is written as text, a "$1", "$&" or "$$" in it too (an Argentine price reads "$1.500"), never as a replacement pattern', () => {
+    const html = read('prague.html'), cs = '"Mapa pravidel parkování v Praze"';
+    expect(html.split(cs).length - 1).toBe(1);   // the title's pair in the page's words
+    const r = langCopy({ id: 'prague', html: html.split(cs).join('"Mapa za $1 $& $$ v Praze"'), lang: 'cs', tag: 'cs' });
+    expect(r.heads.title).toContain('Mapa za $1 $& $$ v');
+    expect(r.html).toMatch(/<title>Mapa za \$1 \$&amp; \$\$ v/);
+    expect(r.html).not.toContain('Prague Parking Rules Map | CURB');
   });
 });
