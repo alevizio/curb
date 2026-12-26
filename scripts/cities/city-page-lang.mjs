@@ -156,7 +156,8 @@ export function langCopy({ id, html, lang, tag }) {
   // a page in three languages (Brussels): this copy's language, whatever the device remembers or the browser speaks, and its language
   // items open the page in that language (the alternate links), never a reload of this one
   else edits.push(['three languages: this one', /window\.CURB_LANG=\(function\(\)\{.*?\}\)\(\);/, `window.CURB_LANG=${JSON.stringify(lang)};`],
-    ['three languages: the items', "}catch(_){}location.reload();});</script>", "}catch(_){}var l=document.querySelector('link[rel=\"alternate\"][hreflang^=\"'+b.getAttribute('data-lang')+'\"]');location.href=l?l.getAttribute('href'):'/';});</script>"]);
+    // (the link's path, on the page's own origin: a preview deployment must never send anyone to curb.guide)
+    ['three languages: the items', "}catch(_){}location.reload();});</script>", "}catch(_){}var l=document.querySelector('link[rel=\"alternate\"][hreflang^=\"'+b.getAttribute('data-lang')+'\"]');location.href=l?new URL(l.href).pathname:'/';});</script>"]);
   let out = html;
   for (const [what, findIt, rep] of edits) {
     const n = typeof findIt === 'string' ? out.split(findIt).length - 1 : (out.match(new RegExp(findIt.source, findIt.flags.includes('g') ? findIt.flags : findIt.flags + 'g')) || []).length;

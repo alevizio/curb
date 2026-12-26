@@ -145,9 +145,9 @@ describe.each(LANGS)('lib/i18n-%s.js on a fixed page', (lang) => {
     item.querySelector = (sel) => (/\bb$/.test(sel) ? item.tx.b : item.tx.small);
     const doc = { readyState: 'complete', documentElement: { lang: 'en', getAttribute: (a) => (a === 'data-lang-fixed' && fixed ? '' : null) },
       body: new El('body', {}, null), getElementById: (eid) => (eid === 'imLang' ? item : null),
-      querySelector: (sel) => (/hreflang="en"/.test(sel) ? { getAttribute: () => 'https://curb.guide/prague' } : null),
+      querySelector: (sel) => (/hreflang="en"/.test(sel) ? { href: 'https://curb.guide/prague' } : null),
       createTreeWalker: () => ({ nextNode: () => null }), addEventListener() {} };
-    const g = { console, setTimeout: () => 0, document: doc, localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
+    const g = { console, URL, setTimeout: () => 0, document: doc, localStorage: { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } },
       navigator: { language: 'en-US', languages: ['en-US'], userAgent: 'node' }, location: { href: '', pathname: '/prague/cs', search: '', reloaded: 0, reload() { this.reloaded++; } },
       MutationObserver: class { observe() {} disconnect() {} }, NodeFilter: { SHOW_ELEMENT: 1, SHOW_TEXT: 4 } };
     g.window = g; g.globalThis = g;
@@ -156,13 +156,13 @@ describe.each(LANGS)('lib/i18n-%s.js on a fixed page', (lang) => {
     vm.runInContext(`CURB_${lang.toUpperCase()}.${start}`, g);
     return { g, doc, store, item };
   };
-  it('shows its language for an en-US browser that remembers English, and its item opens the English page', () => {
+  it('shows its language for an en-US browser that remembers English, and its item opens the English page on this origin', () => {
     const { g, doc, store, item } = page(true);
     expect(doc.documentElement.lang.startsWith(lang), doc.documentElement.lang).toBe(true);
     expect(item.tx.b.textContent).toBe('English');
     item.onclick();
     expect(store.curbLang).toBe('en');
-    expect(g.location.href).toBe('https://curb.guide/prague');
+    expect(g.location.href).toBe('/prague');   // the link's path: the page's own origin, never curb.guide from a preview
     expect(g.location.reloaded).toBe(0);
   });
   it('without the marker, the same browser gets English and the item reloads in place, as before', () => {

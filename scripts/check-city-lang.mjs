@@ -65,16 +65,16 @@ try {
 
   // the ⓘ menu's language item: English, at the English page, where the page then reads English
   await Promise.all([p.waitForNavigation({ waitUntil: 'load', timeout: 30000 }), p.evaluate(() => document.getElementById('imLang').click())]);
-  const after = await p.evaluate(() => ({ path: location.pathname, lang: document.documentElement.lang, fixed: document.documentElement.hasAttribute('data-lang-fixed'), stored: localStorage.getItem('curbLang'), q: document.getElementById('q').placeholder }));
-  check(after.path === `/${ID}` && !after.fixed, `the language item leads to /${ID} (${after.path})`);
+  const after = await p.evaluate(() => ({ origin: location.origin, path: location.pathname, lang: document.documentElement.lang, fixed: document.documentElement.hasAttribute('data-lang-fixed'), stored: localStorage.getItem('curbLang'), q: document.getElementById('q').placeholder }));
+  check(after.origin === new URL(SITE).origin && after.path === `/${ID}` && !after.fixed, `the language item leads to /${ID} on this site, never curb.guide (${after.origin}${after.path})`);
   check(after.stored === 'en' && after.lang === 'en' && after.q === 'Search a street…', `...where the page reads English, remembered (lang ${after.lang}, curbLang ${after.stored})`);
   // a page in three languages (Brussels): its other language's item opens that copy
   const other = await p.evaluate((l) => { const b = [...document.querySelectorAll('[data-lang]')].find((x) => x.getAttribute('data-lang') !== 'en' && x.getAttribute('data-lang') !== l); return b ? b.getAttribute('data-lang') : null; }, LANG);
   if (other) {
     await p.goto(`${SITE}/${ID}/${LANG}`, { waitUntil: 'load' });
     await Promise.all([p.waitForNavigation({ waitUntil: 'load', timeout: 30000 }), p.evaluate((l) => document.querySelector(`[data-lang="${l}"]`).click(), other)]);
-    const o = await p.evaluate(() => ({ path: location.pathname, lang: document.documentElement.lang }));
-    check(o.path === `/${ID}/${other}` && o.lang.startsWith(other), `the ${other} item leads to /${ID}/${other}, in ${other} (${o.path}, lang ${o.lang})`);
+    const o = await p.evaluate(() => ({ origin: location.origin, path: location.pathname, lang: document.documentElement.lang }));
+    check(o.origin === new URL(SITE).origin && o.path === `/${ID}/${other}` && o.lang.startsWith(other), `the ${other} item leads to /${ID}/${other}, in ${other} (${o.path}, lang ${o.lang})`);
   }
 
   check(!errors.length, 'no page errors' + (errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''));
