@@ -322,7 +322,7 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [] }) {
       holidays: 'Block cleaning runs on the dates TSK sets, holidays or not. Most paid zones are free on public holidays; the violet and orange zones charge on them too where their tariffs say so.',
     },
     words_cs: {
-      name: 'Praha', nameGen: 'Prahy',   // its genitive: "mapa Prahy" (city-page.mjs)
+      name: 'Praha', nameGen: 'Prahy', nameLoc: 'Praze',   // its genitive, "mapa Prahy", and locative, "v Praze" (city-page.mjs)
       // (the City's and TSK's words: blokové čištění, dodatková tabulka, odtah, provozovatel vozidla, virtuální parkovací hodiny,
       // svátky, never "státní svátky", which leave out Easter and Christmas; a no-break space between thousands, "1 500 Kč")
       tagline: 'dny blokového čištění a zóny placeného stání v každé ulici',

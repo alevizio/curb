@@ -179,6 +179,10 @@
       "destination": "/montreal.html"
     },
     {
+      "source": "/montreal/fr",
+      "destination": "/montreal/fr.html"
+    },
+    {
       "source": "/berkeley",
       "destination": "/berkeley.html"
     },
@@ -679,8 +683,16 @@
       "destination": "/sherbrooke.html"
     },
     {
+      "source": "/sherbrooke/fr",
+      "destination": "/sherbrooke/fr.html"
+    },
+    {
       "source": "/trois-rivieres",
       "destination": "/trois-rivieres.html"
+    },
+    {
+      "source": "/trois-rivieres/fr",
+      "destination": "/trois-rivieres/fr.html"
     },
     {
       "source": "/edmonton/about",
@@ -815,6 +827,10 @@
       "destination": "/barcelona.html"
     },
     {
+      "source": "/barcelona/es",
+      "destination": "/barcelona/es.html"
+    },
+    {
       "source": "/barcelona/about",
       "destination": "/barcelona/about.html"
     },
@@ -847,6 +863,10 @@
       "destination": "/stockholm.html"
     },
     {
+      "source": "/stockholm/sv",
+      "destination": "/stockholm/sv.html"
+    },
+    {
       "source": "/stockholm/about",
       "destination": "/stockholm/about.html"
     },
@@ -863,12 +883,24 @@
       "destination": "/amsterdam.html"
     },
     {
+      "source": "/amsterdam/nl",
+      "destination": "/amsterdam/nl.html"
+    },
+    {
       "source": "/den-haag",
       "destination": "/den-haag.html"
     },
     {
+      "source": "/den-haag/nl",
+      "destination": "/den-haag/nl.html"
+    },
+    {
       "source": "/gent",
       "destination": "/gent.html"
+    },
+    {
+      "source": "/gent/nl",
+      "destination": "/gent/nl.html"
     },
     {
       "source": "/amsterdam/about",
@@ -911,8 +943,16 @@
       "destination": "/valencia.html"
     },
     {
+      "source": "/valencia/es",
+      "destination": "/valencia/es.html"
+    },
+    {
       "source": "/madrid",
       "destination": "/madrid.html"
+    },
+    {
+      "source": "/madrid/es",
+      "destination": "/madrid/es.html"
     },
     {
       "source": "/valencia/about",
@@ -943,12 +983,24 @@
       "destination": "/paris.html"
     },
     {
+      "source": "/paris/fr",
+      "destination": "/paris/fr.html"
+    },
+    {
       "source": "/rennes",
       "destination": "/rennes.html"
     },
     {
+      "source": "/rennes/fr",
+      "destination": "/rennes/fr.html"
+    },
+    {
       "source": "/strasbourg",
       "destination": "/strasbourg.html"
+    },
+    {
+      "source": "/strasbourg/fr",
+      "destination": "/strasbourg/fr.html"
     },
     {
       "source": "/strasbourg/about",
@@ -991,6 +1043,14 @@
       "destination": "/brussels.html"
     },
     {
+      "source": "/brussels/nl",
+      "destination": "/brussels/nl.html"
+    },
+    {
+      "source": "/brussels/fr",
+      "destination": "/brussels/fr.html"
+    },
+    {
       "source": "/brussels/about",
       "destination": "/brussels/about.html"
     },
@@ -1005,6 +1065,10 @@
     {
       "source": "/florence",
       "destination": "/florence.html"
+    },
+    {
+      "source": "/florence/it",
+      "destination": "/florence/it.html"
     },
     {
       "source": "/florence/about",
@@ -1023,6 +1087,10 @@
       "destination": "/lisbon.html"
     },
     {
+      "source": "/lisbon/pt",
+      "destination": "/lisbon/pt.html"
+    },
+    {
       "source": "/lisbon/about",
       "destination": "/lisbon/about.html"
     },
@@ -1037,6 +1105,10 @@
     {
       "source": "/copenhagen",
       "destination": "/copenhagen.html"
+    },
+    {
+      "source": "/copenhagen/da",
+      "destination": "/copenhagen/da.html"
     },
     {
       "source": "/copenhagen/about",
@@ -1055,6 +1127,10 @@
       "destination": "/malmo.html"
     },
     {
+      "source": "/malmo/sv",
+      "destination": "/malmo/sv.html"
+    },
+    {
       "source": "/malmo/about",
       "destination": "/malmo/about.html"
     },
@@ -1069,6 +1145,10 @@
     {
       "source": "/geneva",
       "destination": "/geneva.html"
+    },
+    {
+      "source": "/geneva/fr",
+      "destination": "/geneva/fr.html"
     },
     {
       "source": "/geneva/about",
@@ -1199,6 +1279,10 @@
       "destination": "/vienna.html"
     },
     {
+      "source": "/vienna/de",
+      "destination": "/vienna/de.html"
+    },
+    {
       "source": "/vienna/about",
       "destination": "/vienna/about.html"
     },
@@ -1215,6 +1299,10 @@
       "destination": "/prague.html"
     },
     {
+      "source": "/prague/cs",
+      "destination": "/prague/cs.html"
+    },
+    {
       "source": "/prague/about",
       "destination": "/prague/about.html"
     },
@@ -1229,6 +1317,10 @@
     {
       "source": "/sao-paulo",
       "destination": "/sao-paulo.html"
+    },
+    {
+      "source": "/sao-paulo/pt",
+      "destination": "/sao-paulo/pt.html"
     },
     {
       "source": "/sao-paulo/about",

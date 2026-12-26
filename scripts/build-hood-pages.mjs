@@ -20,6 +20,7 @@ import { schedShort } from '../api/block.js';         // same schedule wording a
 import { gitDate, today, cityDataDate } from './lastmod.mjs';
 import { HOLIDAY_SCHEDULE_BLOCKS } from './build-holidays-page.mjs'; // the /holidays page's count, so the FAQ agrees
 import { PUBLIC, BOSTON } from './cities/public.mjs';  // the cities in the sitemap
+import { copiesOf } from './cities/city-page-lang.mjs'; // a city page's copies in the city's languages (/<id>/<lang>)
 import { renderSfPage } from './build-sf-page.mjs';     // /san-francisco: its neighborhood grid counts these blocks
 import '../lib/tickets.js';                             // the ticket history's words (curbTickets), as on the block sheet
 const { curbTickets } = globalThis;
@@ -757,8 +758,12 @@ const hoodUrls = hoods.map((h) => [`https://curb.guide/n/${slug(h.hood)}`, 'mont
 const cityIds = [...PUBLIC, BOSTON.id];
 const cityDates = Object.fromEntries(cityIds.map((id) => [id, cityDataDate(id)]));
 const newest = Object.values(cityDates).filter(Boolean).sort().pop() || null;
+// (a city's copies in its own languages, scripts/cities/city-page-lang.mjs, next to its page and dated the same)
+const cityCopies = (id) => (id === BOSTON.id ? [] : copiesOf(JSON.parse(readFileSync(new URL(`data/${id}/city.json`, ROOT), 'utf8'))));
 const cityUrls = [['https://curb.guide/cities', 'weekly', '0.8', null, newest],
-  ...cityIds.flatMap((id) => [[`https://curb.guide/${id}`, 'weekly', '0.7', null, cityDates[id]], [`https://curb.guide/${id}/about`, 'monthly', '0.6', null, cityDates[id]]]),
+  ...cityIds.flatMap((id) => [[`https://curb.guide/${id}`, 'weekly', '0.7', null, cityDates[id]],
+    ...cityCopies(id).map(({ lang }) => [`https://curb.guide/${id}/${lang}`, 'weekly', '0.7', null, cityDates[id]]),
+    [`https://curb.guide/${id}/about`, 'monthly', '0.6', null, cityDates[id]]]),
   [`https://curb.guide/${BOSTON.id}/fixes`, 'monthly', '0.6', null, cityDates[BOSTON.id]]];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

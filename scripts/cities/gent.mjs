@@ -168,6 +168,7 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods }) {
       from: 'met data van Stad Gent', no: 'BETALEND<br>PARKEREN', days: 'MA T.E.M. ZA', time: '9 <span class="to">–</span> 19 <small>UUR</small>', tow: '',
       plate: 'Betalend <em>tot 19:00</em>' },
     words_nl: {
+      tagline: 'de betalende plaatsen, bewonersplaatsen en voorbehouden plaatsen van elke straat',   // the rule's words in the copy's description (city-page.mjs headPairs)
       rule: 'In Gent betaal je per zone: rood en oranje elke dag van 9 tot 23 uur, ook op feestdagen; geel en groen van maandag tot en met zaterdag van 9 tot 19 uur; bewonersplaatsen zijn alleen voor wagens met een bewonerskaart.',
       afterpass: 'Bewonersplaatsen: zonder bewonerskaart een parkeerretributie van € 108. Voorbehouden plaatsen: een GAS-boete van € 58. Ook op zon- en feestdagen wordt gecontroleerd.',
       credit: 'Parkeerdata: Stad Gent, onder de Modellicentie Gratis Hergebruik.',

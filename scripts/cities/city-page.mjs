@@ -13,7 +13,8 @@
 // share card and a small JSON-LD block, and its welcome card and menu link to its readable page (/<id>/about,
 // scripts/cities/city-pages.mjs). Every other city stays a preview: noindex and "(preview)" in its title.
 //
-// Also writes manifest-<id>.json and the page's rewrite in vercel.json (/<id> → /<id>.html).
+// Also writes manifest-<id>.json and the page's rewrite in vercel.json (/<id> → /<id>.html), and, for a public city that offers a
+// language, the page's copy in it at /<id>/<lang> (scripts/cities/city-page-lang.mjs), the two linked by hreflang.
 // Run after a city's data changes: node scripts/cities/configs.mjs && node scripts/cities/city-page.mjs [id ...]
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -23,6 +24,7 @@ import '../../lib/city-configs.js';
 import '../../lib/city.js';
 import '../../lib/i18n-gb.js';
 import { isPublic, seoWords, jsonLd, fahrenheit } from './public.mjs';
+import { copiesOf, alternates, writeLangCopy } from './city-page-lang.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const src = fs.readFileSync(ROOT + 'index.html', 'utf8');
@@ -185,7 +187,7 @@ function cityPage(id) {
   : french ? [[words.rule, c.words_fr.rule], [' Tap where you parked for the rules.', ' Touchez la bordure où vous êtes stationné pour voir les règles.'],
     [`You're on ${c.name}'s map.`, `Vous êtes sur la carte de ${c.name}.`], [`${c.name} neighborhoods`, `Les arrondissements de ${c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Fait avec les données ouvertes de la Ville.']] : []),
-    [words.afterpass, c.words_fr.afterpass], [words.dataNotes, c.words_fr.dataNotes],
+    [words.afterpass, c.words_fr.afterpass], [words.dataNotes, c.words_fr.dataNotes], [words.tagline, c.words_fr.tagline],
     // a winter rule's own words (city.json winter, words_fr.winter): its name, and a per night rule's sentences (lib/winter-ui.js)
     ...winterFr(c)].filter(([en, f]) => en && f) : [];
   // A British city (city.json languages: ['en-GB'], Camden): lib/i18n-gb.js rewrites the page in British English as it renders
@@ -286,7 +288,7 @@ function cityPage(id) {
     [`You're on ${c.name}'s map.`, `Du er på kortet over ${daw.name || c.name}.`], [`You're on ${c.name}'s map,`, `Du er på kortet over ${daw.name || c.name},`],
     [`${c.name} neighborhoods`, `Bydele i ${daw.name || c.name}`],
     ...(pub ? [[' Built on the City\'s open data.', ' Bygget på kommunens åbne data.']] : []),
-    [words.afterpass, daw.afterpass], [words.dataNotes, daw.dataNotes], [words.alerts, daw.alerts], [credit0, (daw.credit || '').replace(/\.$/, '')],
+    [words.afterpass, daw.afterpass], [words.dataNotes, daw.dataNotes], [words.alerts, daw.alerts], [words.tagline, daw.tagline], [credit0, (daw.credit || '').replace(/\.$/, '')],
     [c.credit, daw.credit], [c.paidNote, daw.paidNote], [c.paidAfterpass, daw.paidAfterpass], [c.discAfterpass, daw.discAfterpass],
     [words.source && `Built on ${words.source}.`, daw.source && `Bygget på ${daw.source}.`], [words.source && cap1(words.source), daw.source && cap1(daw.source)], [words.source, daw.source],
     [c.fineNote, daw.fineNote], ...Object.entries(daw.zones || {}),
@@ -324,7 +326,7 @@ function cityPage(id) {
   const nlWords = dutch ? [...(c.words_nl.phrases || []), [words.rule, c.words_nl.rule], [' Tap where you parked for the rules.', ' Tik waar je geparkeerd staat voor de regels.'],
     [`You're on ${c.name}'s map.`, `Je bent op de kaart van ${c.name}.`],
     ...(pub ? [[' Built on the City\'s open data.', ' Gemaakt met de open data van de gemeente.']] : []),
-    [words.afterpass, c.words_nl.afterpass], [words.dataNotes, c.words_nl.dataNotes], [words.alerts, c.words_nl.alerts],
+    [words.afterpass, c.words_nl.afterpass], [words.dataNotes, c.words_nl.dataNotes], [words.alerts, c.words_nl.alerts], [words.tagline, c.words_nl.tagline],
     // the credit: in the menu with its period ("…. The posted sign is always the final word."), on the welcome card without
     [c.paidNote, c.words_nl.paidNote], [c.paidAfterpass, c.words_nl.paidAfterpass], [c.discAfterpass, c.words_nl.discAfterpass], [c.credit, c.words_nl.credit],
     [c.credit && c.credit.replace(/\.$/, ''), c.words_nl.credit && c.words_nl.credit.replace(/\.$/, '')],
@@ -367,6 +369,13 @@ function cityPage(id) {
     ...Object.entries(D.zones || {}),
     // the city's own name, wherever the page writes it (the welcome card, the menu, the toasts): Wien
     [c.name, D.name]].filter(([en, t]) => en && t) : [];
+  // A public city that offers a language also gets a copy of this page in it, at /<id>/<lang> (owner pick 2026-12-26; scripts/cities/
+  // city-page-lang.mjs, run below): its title, description and text in the HTML itself, for search engines, which render as en-US
+  // and so read these pages in English only. This page stays as it is but for the alternate links both carry (hreflang: en and
+  // x-default here, the city's full tag there). A copy's layer must be one this page starts.
+  const copies = pub ? copiesOf(c) : [];
+  const started = { fr: french, es: spanish, sv: swedish, it: italian, da: danish, cs: czech, nl: dutch, pt: portuguese, de: german };
+  for (const { lang } of copies) if (!started[lang]) throw new Error(`city-page ${id}: city.json lists ${lang} but the page does not start lib/i18n-${lang}.js`);
   // A city with a winter rule (city.json `winter`: Madison) gets lib/winter-ui.js: the plate under the day chips, tonight's
   // sides on the map and in the sheet, and alerts that can be on before the City turns the rule on (design A, 2026-10-18).
   const winter = !!c.winter;
@@ -433,6 +442,111 @@ function cityPage(id) {
   // words.tagline, "snow routes and ...")
   const shows = words.tagline || "tonight's side of every curb", showsShort = words.tagline || "tonight's side";
   const alertsWord = words.tagline ? 'with alerts' : 'with an alert the night your side closes';
+  // the share card's texts, plain (the card edits below escape them)
+  const ogDesc = `${sweeps ? 'Street sweeping block by block, with alerts before the sweeper comes' : `${Cap} block by block, ${alertsWord}`}. From ${words.source || `${name} open data`}.`;
+  const twDesc = `${name} ${sweeps ? 'street sweeping block by block, with alerts before the sweeper comes' : `${what} block by block, ${alertsWord}`}.`;
+  // The head of the page's copy in the city's language (scripts/cities/city-page-lang.mjs): its title, description and share texts
+  // as whole sentences, [english, in the language], the city's own words inside the language's sentence (its name as the language
+  // writes it, its tagline, its source: words_<xx>), given to the layer with the city's words. A sentence left in English fails
+  // scripts/cities/city-page-lang.test.mjs. Only a public city has a copy.
+  const title0 = seo.title.replace(/ \| CURB$/, ''), know = `Know where to park in ${name}`;
+  const headPairs = (T) => (pub ? [[title0, T.title], [seo.description, T.description], [ogDesc, T.card], [twDesc, T.tweet], [know, T.know]].filter(([en, x]) => en && x) : []);
+  if (french) {
+    const nm = F.name || name, topic = sweeps ? 'Nettoyage des rues' : c.kinds ? 'Stationnement' : cap1(F.what || 'stationnement'), topicAt = sweeps ? `${topic} de ${nm}` : `${topic} à ${nm}`;
+    // "the City's open data" / "<City> open data", or the city's words for its source (words_fr.source: Brussels's, Geneva's)
+    const src = F.source || 'les données ouvertes de la Ville', cardSrc = F.source || `les données ouvertes de ${nm}`, balai = sweeps ? ' avant le passage de la balayeuse' : '';
+    frWords.push(...headPairs({
+      title: sweeps ? `Carte du nettoyage des rues de ${nm} : les horaires par tronçon` : `Carte du ${c.kinds ? 'stationnement' : F.what || 'stationnement'} à ${nm}`,
+      description: `${topicAt}, tronçon par tronçon : ${sweeps ? 'chaque bordure colorée selon son prochain nettoyage' : F.tagline || shows}. Gratuit, avec alertes, à partir ${src.replace(/^les /, 'des ')}.`,
+      card: `${topic} tronçon par tronçon, avec alertes${balai}. ${cap1(cardSrc.replace(/^les /, ''))}.`,
+      tweet: `${topicAt}, tronçon par tronçon, avec alertes${balai}.`,
+      know: `Savoir où ${france ? 'se garer' : 'stationner'} à ${nm}`,
+    }));
+  }
+  if (spanish) {
+    const E = c.words_es, blk = spain ? 'tramo a tramo' : 'cuadra por cuadra', park = spain ? 'aparcamiento' : 'estacionamiento';
+    const src = E.source || `los datos abiertos ${spain ? 'del Ayuntamiento' : 'de la Ciudad'}`, cardSrc = E.source || `datos abiertos de ${name}`;
+    esWords.push(...headPairs({
+      title: `Mapa de ${park} de ${name}`,
+      description: `Normas de ${park} en ${name}, ${blk}: ${E.tagline || shows}. Gratis, con alertas, a partir de ${src}.`,
+      card: `Normas de ${park} ${blk}, con alertas. ${cap1(cardSrc)}.`,
+      tweet: `Normas de ${park} en ${name}, ${blk}, con alertas.`,
+      know: `Dónde ${spain ? 'aparcar' : 'estacionar'} en ${name}`,
+    }));
+  }
+  if (swedish) {
+    const src = sv.source || 'stadens öppna data';
+    svWords.push(...headPairs({
+      title: `Servicetider i ${name}: karta, sträcka för sträcka`,
+      description: `${name}: servicetider, sträcka för sträcka, varje gatukant färgad efter sin nästa servicetid.${c.fine && !words.tagline ? ` En missad servicetid kostar ${c.fine}.` : ''} Gratis, med aviseringar, från ${src}.`,
+      card: `Servicetider sträcka för sträcka, med aviseringar innan sopmaskinen kommer. Från ${src}.`,
+      tweet: `${name}: servicetider, sträcka för sträcka, med aviseringar innan sopmaskinen kommer.`,
+      know: `Vet var du kan parkera i ${name}`,
+    }));
+  }
+  if (italian) {
+    const nm = itw.name || name, src = itw.source || 'gli open data del Comune', da = src.replace(/^gli /, 'dagli ').replace(/^(?!dagli )/, 'da ');
+    itWords.push(...headPairs({
+      title: `Pulizia strade a ${nm}: la mappa, tratto per tratto`,
+      description: `${nm}: pulizia strade, tratto per tratto, ogni lato colorato secondo la sua prossima pulizia.${c.fine && !words.tagline ? ` Una pulizia mancata è una multa da ${c.fine}.` : ''} Gratis, con avvisi, ${da}.`,
+      card: `Pulizia strade tratto per tratto, con avvisi prima che passi la spazzatrice. ${cap1(da)}.`,
+      tweet: `${nm}: pulizia strade, tratto per tratto, con avvisi prima che passi la spazzatrice.`,
+      know: `Sai dove parcheggiare a ${nm}`,
+    }));
+  }
+  if (danish) {
+    const nm = daw.name || name, src = daw.source || 'kommunens åbne data';
+    daWords.push(...headPairs({
+      title: `Parkeringsregler i ${nm}: kort, strækning for strækning`,
+      description: `Parkeringsregler i ${nm}, strækning for strækning: ${daw.tagline || shows}. Gratis, med påmindelser, fra ${src}.`,
+      card: `Parkeringsregler strækning for strækning, med påmindelser. Fra ${src}.`,
+      tweet: `Parkeringsregler i ${nm}, strækning for strækning, med påmindelser.`,
+      know: `Ved, hvor du må parkere i ${nm}`,
+    }));
+  }
+  if (czech) {
+    // Czech declines the city's name: "v Praze" (words_cs.nameLoc); the source stays in the nominative after "Zdroj dat:", as the layer says it
+    const csIn = csw.nameLoc ? `v ${csw.nameLoc}` : `ve městě ${csw.name || name}`, src = csw.source || 'otevřená data města';
+    csWords.push(...headPairs({
+      title: `Mapa pravidel parkování ${csIn}`,
+      description: `Pravidla parkování ${csIn}, úsek po úseku: ${csw.tagline || shows}. Zdarma, s upozorněními. Zdroj dat: ${src}.`,
+      card: `Pravidla parkování úsek po úseku, s upozorněními. Zdroj dat: ${src}.`,
+      tweet: `Pravidla parkování ${csIn}, úsek po úseku, s upozorněními.`,
+      know: `Kde parkovat ${csIn}`,
+    }));
+  }
+  if (dutch) {
+    const N = c.words_nl, nm = N.name || name, owned = /^(.+?)'s open data$/.exec(words.source || '');   // "Amsterdam's open data" → "de open data van Amsterdam"
+    const src = N.source || (owned ? `de open data van ${owned[1]}` : 'de open data van de gemeente');
+    nlWords.push(...headPairs({
+      title: `Parkeerregels in ${nm}: kaart, straat voor straat`,
+      description: `Parkeerregels in ${nm}, straat voor straat: ${N.tagline || shows}. Gratis, met meldingen, uit ${src}.`,
+      card: `Parkeerregels straat voor straat, met meldingen. Uit ${src}.`,
+      tweet: `Parkeerregels in ${nm}, straat voor straat, met meldingen.`,
+      know: `Weet waar je kunt parkeren in ${nm}`,
+    }));
+  }
+  if (portuguese) {
+    const nm = P.name || name, br = ptDialect === 'pt-BR', blk = br ? 'quadra por quadra' : 'troço a troço';
+    const src = P.source || `os dados abertos da ${br ? 'Prefeitura' : 'Câmara'}`, dos = src.replace(/^os /, 'dos ').replace(/^as /, 'das ');   // "a partir dos dados abertos da EMEL"
+    ptWords.push(...headPairs({
+      title: `Regras de estacionamento em ${nm}: mapa ${blk}`,
+      description: `Regras de estacionamento em ${nm}, ${blk}: ${P.tagline || shows}. Grátis, com alertas, a partir ${dos}.`,
+      card: `Regras de estacionamento ${blk}, com alertas. Feito com ${src}.`,
+      tweet: `Regras de estacionamento em ${nm}, ${blk}, com alertas.`,
+      know: `Saiba onde estacionar em ${nm}`,
+    }));
+  }
+  if (german) {
+    const nm = D.name || name, CH = deDialect === 'de-CH', AT = deDialect === 'de-AT', rules = CH ? 'Parkierregeln' : 'Parkregeln', src = D.source || 'den offenen Daten der Stadt';
+    deWords.push(...headPairs({
+      title: `${rules} in ${nm}: Karte, Abschnitt für Abschnitt`,
+      description: `${rules} in ${nm}, Abschnitt für Abschnitt: ${D.tagline || shows}. Gratis, mit Benachrichtigungen, aus ${src}.`,
+      card: `${rules} Abschnitt für Abschnitt, mit Benachrichtigungen. Aus ${src}.`,
+      tweet: `${rules} in ${nm}, Abschnitt für Abschnitt, mit Benachrichtigungen.`,
+      know: AT ? `Wissen, wo Sie in ${nm} parken können` : `Wissen, wo du in ${nm} ${CH ? 'parkieren' : 'parken'} kannst`,
+    }));
+  }
   // A city with no parking rules that are not sweeps (flag 32: Toronto's North York night ban): its alerts keep the flag,
   // and the page says "no parking" where it would say swept
   const bans = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 32))), flagMask = (bans ? 61 : 29) | (permits ? 256 : 0) | (loading ? 1024 : 0);
@@ -465,15 +579,15 @@ function cityPage(id) {
       : `<title>${esc(name)} ${sweeps ? 'Street Cleaning' : esc(What)} Map (preview) | CURB</title>\n<meta name="robots" content="noindex">`],
     ['description', /<meta name="description" content="[^"]*">/, pub ? `<meta name="description" content="${esc(seo.description)}">`
       : `<meta name="description" content="${esc(name)} ${sweeps ? 'street sweeping, block by block: every swept curb colored by its next sweep' : `${esc(what)}, block by block: ${esc(shows)}`}, from ${source || "the City's open data"}. A CURB preview.">`],
-    ['canonical', '<link rel="canonical" href="https://curb.guide/">', `<link rel="canonical" href="${url}">`],
+    ['canonical', '<link rel="canonical" href="https://curb.guide/">', `<link rel="canonical" href="${url}">${copies.length ? '\n' + alternates(id, copies) : ''}`],
     ['no SF app schema', /<script type="application\/ld\+json">[\s\S]*?<\/script>\n/, pub ? `<script type="application/ld+json">\n${jsonLd(ld)}\n</script>\n` : ''],
     // Safari's App Store banner offers the San Francisco app: not on a city's page (its links are hidden below too)
     ['no SF app banner', '<meta name="apple-itunes-app" content="app-id=6780998238">\n', ''],
     ['card titles', 'Know where to park in SF', `Know where to park in ${esc(name)}`, 2],
     ['card description', '<meta property="og:description" content="Street parking rules block by block: sweeping schedules, permit zones & move-your-car alerts. From SF open data.">',
-      `<meta property="og:description" content="${sweeps ? 'Street sweeping block by block, with alerts before the sweeper comes' : `${esc(Cap)} block by block, ${alertsWord}`}. From ${source || `${esc(name)} open data`}.">`],
+      `<meta property="og:description" content="${esc(ogDesc)}">`],
     ['card description (X)', '<meta name="twitter:description" content="Street parking rules block by block: sweeping schedules, permit zones & move-your-car alerts.">',
-      `<meta name="twitter:description" content="${esc(name)} ${sweeps ? 'street sweeping block by block, with alerts before the sweeper comes' : `${esc(what)} block by block, ${alertsWord}`}.">`],
+      `<meta name="twitter:description" content="${esc(twDesc)}">`],
     ['card url', '<meta property="og:url" content="https://curb.guide/">', `<meta property="og:url" content="${url}">`],
     ['card image', '<meta property="og:image" content="https://curb.guide/og.png?v=3">', `<meta property="og:image" content="https://curb.guide/og-${id}.png?v=1">`],
     ['card image words', '<meta property="og:image:alt" content="CURB: SF street parking map with green, amber and red curb lines showing sweeping status">',
@@ -1308,7 +1422,9 @@ function paidBadge(row){`],
     vercel.rewrites.splice(at < 0 ? vercel.rewrites.length : at, 0, { source: '/' + id, destination: `/${id}.html` });
     fs.writeFileSync(ROOT + 'vercel.json', JSON.stringify(vercel, null, 2) + '\n');
   }
-  return { id, edits: edits.length, kb: Math.round(out.length / 1024), blocks: data.b.length, hoods: hoods.length };
+  // ...and the page's copy in each of the city's languages, <id>/<lang>.html with its own rewrite (scripts/cities/city-page-lang.mjs)
+  const written = copies.map((copy) => writeLangCopy({ id, html: out, ...copy }));
+  return { id, edits: edits.length, kb: Math.round(out.length / 1024), blocks: data.b.length, hoods: hoods.length, copies: written.map((w) => `${w.path} (${w.texts} texts)`) };
 }
 
 const all = Object.keys(globalThis.CITY_CONFIGS);
@@ -1316,5 +1432,5 @@ const ids = process.argv.slice(2).length ? process.argv.slice(2) : all;
 for (const id of ids) {
   if (!all.includes(id)) throw new Error(`${id} is not in lib/city-configs.js: run node scripts/cities/configs.mjs first`);
   const r = cityPage(id);
-  console.error(`[city-page] wrote ${id}.html (${r.edits} edits, ${r.kb} KB, ${r.blocks} blocks, ${r.hoods} neighborhoods), manifest-${id}.json and its route`);
+  console.error(`[city-page] wrote ${id}.html (${r.edits} edits, ${r.kb} KB, ${r.blocks} blocks, ${r.hoods} neighborhoods), manifest-${id}.json and its route${r.copies.length ? `, and ${r.copies.join(', ')}` : ''}`);
 }

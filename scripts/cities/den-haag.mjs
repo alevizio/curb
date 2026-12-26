@@ -258,6 +258,7 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods }) {
       from: 'met data van de Gemeente Den Haag', no: 'BETAALD<br>PARKEREN', days: 'MA T/M ZA', time: '9 <span class="to">–</span> 24 <small>UUR</small>', tow: '',
       plate: 'Betaald <em>tot 24:00</em>' },
     words_nl: {
+      tagline: 'de betaalde plekken, laad- en losplekken en parkeerverboden van elke straat',   // the rule's words in the copy's description (city-page.mjs headPairs)
       rule: 'De meeste straten in Den Haag zijn betaald parkeren in de tijden van hun gebied: in het centrum maandag tot en met zaterdag vanaf 9.00 uur, in veel wijken alleen \'s avonds (18.00 tot 24.00 uur); feestdagen zijn gewone dagen.',
       afterpass: 'Laden en lossen, parkeerverbod en gereserveerde plekken: een auto die daar niet mag staan krijgt een boete van € 130 plus € 9 kosten en kan worden weggesleept.',
       credit: 'Parkeerdata: Gemeente Den Haag en RDW (CC0). Straten: NWB, Rijkswaterstaat (CC0).',

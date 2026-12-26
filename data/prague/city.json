@@ -263,6 +263,7 @@
  "words_cs": {
   "name": "Praha",
   "nameGen": "Prahy",
+  "nameLoc": "Praze",
   "tagline": "dny blokového čištění a zóny placeného stání v každé ulici",
   "rule": "Dvakrát do roka, na jaře a na podzim, čistí TSK ulice po blocích, každý blok ve svůj den od 8:00 do 15:00. Po obou stranách ulice tehdy platí zákaz zastavení. V zónách placeného stání (modrá, fialová, oranžová) parkují návštěvníci ve stanovených hodinách za poplatek.",
   "when": "V den, který TSK určí pro každý blok, od 8:00 do 15:00. Přenosné značky „Zákaz zastavení“ s dodatkovou tabulkou „Čištění komunikace“ a datem se staví zhruba týden předem. Čištění v roce 2026 probíhalo od dubna do října; termíny na rok 2027 zveřejní TSK v únoru nebo v březnu.",

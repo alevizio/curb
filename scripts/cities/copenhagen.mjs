@@ -513,6 +513,7 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods = [], rates 
       plate: 'Betaling <em>hele døgnet</em>' },
     words_da: {
       name: 'København',
+      tagline: 'betalingszoner, 3-timers zoner, tider med parkeringsforbud og reserverede pladser i hver gade',   // the rule's words in the copy's description (city-page.mjs headPairs)
       rule: `Københavns fire betalingszoner koster penge hele døgnet, alle ugens dage: om dagen ${R['Rød'].day} kr. i timen i rød og grøn zone, ${R['Blå'].day} kr. i blå og ${R.Gul.day} kr. i gul, om aftenen ${R['Rød'].evening} kr. og om natten ${R['Rød'].night} kr. Med beboerlicens parkerer du gratis i din egen zone. Meget af resten er 3-timerszoner: gratis i op til 3 timer med P-skive på hverdage.`,
       afterpass: 'Parkerings- eller standsningsforbud i skiltets tidsrum, eller en plads forbeholdt andre: en parkeringsafgift på 510 kr., 1.020 kr. på en handicapplads.',
       credit: 'Indeholder data fra data.kk.dk (CC BY 4.0).',

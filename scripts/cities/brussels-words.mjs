@@ -41,6 +41,7 @@ export const WORDS_FR = {
   credit: 'Données de stationnement : parking.brussels (CC BY 4.0). Rues : © les contributeurs d’OpenStreetMap (ODbL).',
   fineNote: 'Sans paiement, ou au-delà du temps payé : une redevance forfaitaire de 37 € en zone verte ou bleue et de 47 € en zone grise par période de 4 h 30, de 42 € en zone rouge ou orange par période de 2 heures ; un emplacement riverain sans carte de riverain : 25 à 50 €',
   tagline: 'les zones payantes, les zones bleues, les emplacements riverains et réservés de chaque rue',
+  source: 'les données ouvertes de la Région bruxelloise',   // words.source, for the copy's description (city-page.mjs headPairs)
   zones: { 'Red zone': 'Zone rouge', 'Orange zone': 'Zone orange', 'Grey zone (free with a residents\' card)': 'Zone grise (gratuit avec une carte de riverain)',
     'Green zone (free with a residents\' card)': 'Zone verte (gratuit avec une carte de riverain)', 'Blue zone (no limit with a residents\' card)': 'Zone bleue (sans limite avec une carte de riverain)' },
   phrases: [
@@ -80,6 +81,7 @@ export const WORDS_NL = {
   credit: 'Parkeerdata: parking.brussels (CC BY 4.0). Straten: © OpenStreetMap-bijdragers (ODbL).',
   fineNote: 'Niet betaald, of langer dan betaald: een forfaitaire retributie van € 37 in de groene of blauwe zone en € 47 in de grijze zone per periode van 4 uur 30, € 42 in de rode of oranje zone per periode van 2 uur; een bewonersplaats zonder bewonerskaart: € 25 tot € 50',
   tagline: 'de betalende zones, blauwe zones, bewonersplaatsen en voorbehouden plaatsen van elke straat',
+  source: 'de open data van het Brussels Gewest',
   zones: { 'Red zone': 'Rode zone', 'Orange zone': 'Oranje zone', 'Grey zone (free with a residents\' card)': 'Grijze zone (gratis met een bewonerskaart)',
     'Green zone (free with a residents\' card)': 'Groene zone (gratis met een bewonerskaart)', 'Blue zone (no limit with a residents\' card)': 'Blauwe zone (zonder limiet met een bewonerskaart)' },
   phrases: [

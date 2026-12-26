@@ -190,6 +190,7 @@
  },
  "words_da": {
   "name": "København",
+  "tagline": "betalingszoner, 3-timers zoner, tider med parkeringsforbud og reserverede pladser i hver gade",
   "rule": "Københavns fire betalingszoner koster penge hele døgnet, alle ugens dage: om dagen 45 kr. i timen i rød og grøn zone, 26 kr. i blå og 17 kr. i gul, om aftenen 18 kr. og om natten 6 kr. Med beboerlicens parkerer du gratis i din egen zone. Meget af resten er 3-timerszoner: gratis i op til 3 timer med P-skive på hverdage.",
   "afterpass": "Parkerings- eller standsningsforbud i skiltets tidsrum, eller en plads forbeholdt andre: en parkeringsafgift på 510 kr., 1.020 kr. på en handicapplads.",
   "credit": "Indeholder data fra data.kk.dk (CC BY 4.0).",
