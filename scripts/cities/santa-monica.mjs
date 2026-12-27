@@ -30,6 +30,25 @@ export const SOURCES = {
   hoods: { url: GIS + 'Neighborhood_Organizations/FeatureServer/0', oid: 'objectid', file: 'neighborhoods.json' },
 };
 
+// ---------- the posted signs ----------------------------------------------------------------------
+// Curbs where a driver read the posted sign on the block and it gives other hours than the City's layer (GitHub issues). An
+// entry applies only while the City's rule for that side is still `was`, so a corrected or changed layer wins on the next
+// build; report.json `signs` lists what was applied and what no longer was. ids: Street Centerlines objectid_1 (the pieces
+// of one block); side: L or R of the centerline.
+export const SIGNS = [
+  { ids: [6216, 6220, 6217, 6218], side: 'L', was: [[1, '15:30', 17, 31, 0, 0]], now: [[1, 9, 11, 31, 0, 0]],
+    why: 'Grant St, 6th St to 7th St (nos. 601 to 653), northwest curb: the posted sign says Monday 9 AM to 11 AM (issue #89, 21-Dec-2026); the City layer says Monday 3:30 to 5' },
+  { ids: [6216, 6220, 6217], side: 'R', was: [[2, '15:30', 17, 31, 0, 0]], now: [[2, 11, 13, 31, 0, 0]],
+    why: 'Grant St, 6th St to 7th St (nos. 601 to 650), south curb: the posted sign says Tuesday 11 AM to 1 PM (issue #90, 21-Dec-2026); the City layer says Tuesday 3:30 to 5' },
+];
+// A side's rules after the signs: the sign's rules when an entry covers the side and the City's rules are its `was`
+export function signRules(id, side, rules, applied = []) {
+  const s = SIGNS.find((x) => x.side === side && x.ids.includes(id));
+  if (!s || JSON.stringify(rules) !== JSON.stringify(s.was)) return rules;
+  applied.push({ c: String(id), side, was: s.was, now: s.now, why: s.why });
+  return s.now;
+}
+
 // ---------- schedule ------------------------------------------------------------------------------
 
 const DAY = { sunday: [0], monday: [1], tuesday: [2], wednesday: [3], thursday: [4], friday: [5], saturday: [6],
@@ -405,13 +424,14 @@ async function main() {
 
   // 3. curbs → block sides
   const m = matchCurbs(curbs, blocks);
-  const multi = [], dropped = { sides: 0, m: 0 };
+  const multi = [], dropped = { sides: 0, m: 0 }, signed = [];
   const out = [];
   const sidesByBlock = new Map();
   for (const [key, side] of m.sides) {
     const [id, lr] = key.split('|'), b = byId.get(+id);
-    const { rules, kept } = keepRules(side, lineLen(b.coords));
-    if (!rules.length) { dropped.sides++; dropped.m += side.len; continue; }
+    const { rules: layer, kept } = keepRules(side, lineLen(b.coords));
+    if (!layer.length) { dropped.sides++; dropped.m += side.len; continue; }
+    const rules = signRules(b.id, lr, layer, signed);
     if (kept > 1) multi.push({ c: String(b.id), s: titleCase(b.name), side: compass(b.coords, lr), rules });
     if (!sidesByBlock.has(b.id)) sidesByBlock.set(b.id, []);
     sidesByBlock.get(b.id).push([lr, compass(b.coords, lr), rules]);
@@ -485,6 +505,8 @@ async function main() {
       sidesBelowThreshold: dropped.sides, sidesBelowThresholdKm: +(dropped.m / 1000).toFixed(2),
       sidesWithSeveralRules: multi.length, severalRulesExamples: multi.slice(0, 15),
     },
+    signs: { applied: signed, notApplied: SIGNS.flatMap((s) => s.ids.filter((id) => !signed.some((a) => a.c === String(id) && a.side === s.side))
+      .map((id) => ({ c: String(id), side: s.side, why: s.why }))) },
     output: { blocks: out.length, sides: sideCount, rules: ruleCount, rulesByDayAndHours: byRule,
       oddSideKnown: out.filter((b) => b.o).length, withNeighborhood: out.filter((b) => b.h).length },
     skipped: { noDay: `${skipped.noDay} curb lines (${(skipped.noDayLen / 1000).toFixed(1)} km) have no sweeping day: not swept, or not posted`,

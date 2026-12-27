@@ -2,7 +2,7 @@
 // streets and the holidays, on real rows of the City's Street Sweeping and Street Centerlines layers (2026-10-18).
 import fs from 'node:fs';
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
-import { parseSchedule, matchCurbs, keepRules, limits, compass, titleCase, addresses, HOLIDAYS, fetchLayer } from './santa-monica.mjs';
+import { parseSchedule, matchCurbs, keepRules, limits, compass, titleCase, addresses, HOLIDAYS, fetchLayer, signRules } from './santa-monica.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 const rule = (dow, from, to) => [dow, from, to, 31, 0, 0];
@@ -149,5 +149,31 @@ describe('fetchLayer: pages by the rows it got, so a server that pages at 1000 l
     };
     const got = await fetchLayer({ url: 'https://x.test/FeatureServer/0', oid: 'objectid' }, fake);
     expect(got.map((f) => f.properties.objectid)).toEqual(rows.map((f) => f.properties.objectid));
+  });
+});
+
+describe('the posted signs: a side the City layer gets wrong, read on the block (issues #89 and #90, 21-Dec-2026)', () => {
+  it('replaces a side\'s rules only while the City still says what the sign contradicts', () => {
+    const applied = [];
+    expect(signRules(6217, 'L', [rule(1, '15:30', 17)], applied)).toEqual([rule(1, 9, 11)]);
+    expect(signRules(6220, 'R', [rule(2, '15:30', 17)], applied)).toEqual([rule(2, 11, 13)]);
+    expect(applied.map((a) => a.c + a.side)).toEqual(['6217L', '6220R']);
+    // a corrected or changed layer wins
+    expect(signRules(6217, 'L', [rule(1, 9, 11)], applied)).toEqual([rule(1, 9, 11)]);
+    expect(signRules(6217, 'L', [rule(4, 12, 14)], applied)).toEqual([rule(4, 12, 14)]);
+    // other blocks and sides keep the City's rules: Grant St past 7th St, and the short piece by 7th St with no south curb
+    expect(signRules(6215, 'L', [rule(1, '15:30', 17)], applied)).toEqual([rule(1, '15:30', 17)]);
+    expect(signRules(6218, 'R', [rule(2, '15:30', 17)], applied)).toEqual([rule(2, '15:30', 17)]);
+    expect(applied).toHaveLength(2);
+  });
+  it('the built data carries the signs on Grant St, 6th St to 7th St, and only there', () => {
+    const read = (f) => JSON.parse(fs.readFileSync(new URL(`data/santa-monica/${f}`, ROOT), 'utf8'));
+    const seg = read('segments.json'), side = (c, lr) => seg.b.find((b) => b.c === c).d.find((d) => d[0] === lr)[2];
+    for (const c of ['6216', '6217', '6218', '6220']) expect(side(c, 'L')).toEqual([rule(1, 9, 11)]);
+    for (const c of ['6216', '6217', '6220']) expect(side(c, 'R')).toEqual([rule(2, 11, 13)]);
+    expect(side('6215', 'L')).toEqual([rule(1, '15:30', 17)]);
+    const { signs } = read('report.json');
+    expect(signs.applied).toHaveLength(7);
+    expect(signs.notApplied).toEqual([]);
   });
 });

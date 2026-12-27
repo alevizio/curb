@@ -69,6 +69,19 @@ Result (`data/santa-monica/report.json`): **1,649 blocks, 3,068 sides, 3,261 rul
 4. `objectid_1` is the only unique key in the centerline layer; if the City republishes it, ids could change (saved
    alerts are keyed on them).
 
+## Posted signs
+
+A driver read the signs on Grant St between 6th St and 7th St (nos. 601 to 653) and reported them on GitHub (issues #89
+and #90, 21 December 2026). The northwest curb says Monday 9 AM to 11 AM and the south curb Tuesday 11 AM to 1 PM, where
+the City's layer has Monday and Tuesday "3:30-5": the days match, the hours don't. `SIGNS` in
+`scripts/cities/santa-monica.mjs` puts the signs' hours on the block's four centerline pieces (6216, 6220, 6217 and 6218: 7
+sides), only while the City still publishes "3:30-5" there, so a corrected layer wins on the next build. `report.json`
+`signs` lists what was applied and anything no longer applied.
+
+"3:30-5" is the layer's only half hour window: 34 curb lines (about 730 m), all in Ocean Park between 4th St and 10th St
+(Bay St, Grant St, Pacific St and pieces of 5th, 6th and 7th St), 47 rules on 24 blocks. Only the Grant St block above has
+been read on the street. The rest stay as the City publishes them until a sign or the City says otherwise (question 6).
+
 ## Questions for the City
 
 1. Do the `time` values mean the hours on the signs, with the residential windows all between 9 AM and 5 PM and Pico
@@ -77,6 +90,8 @@ Result (`data/santa-monica/report.json`): **1,649 blocks, 3,068 sides, 3,261 rul
 3. Veterans Day and Juneteenth: which of the two holiday lists is current? Are 2027's exceptions known?
 4. Could the layer carry a stable curb or block id and the street name, and the three missing neighborhood areas?
 5. Would the City publish parking citations (date, time, location, violation) like Los Angeles does?
+6. Are the 34 "3:30-5" curb lines in Ocean Park current? On Grant St between 6th St and 7th St the signs say Monday 9 to 11
+   and Tuesday 11 to 1 (GitHub #89 and #90).
 
 ## What the page needs
 
