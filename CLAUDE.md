@@ -781,7 +781,10 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   a day and a night sweep and the city's no parking or permit hours inside their windows, lets the layer translate them and fails on
   the window's English. On any page whose city has no parking rules (flag 32; English ones too, since 2026-12-15: Austin, Chicago,
   Toronto), the car pill says the rule the car is under while it is on ("No parking now", "Permit holders only now"; city-page.mjs),
-  never "Sweeping now"; the verdict, facts and hover card already did.
+  never "Sweeping now"; the verdict, facts and hover card already did. The card's OTHER SIDE fact while the rule across the street is
+  on reads "now", in red, as the car pill counts it (index.html `_otherOn`; until 2026-12-26 it read the window's start, a Paris delivery
+  bay's "lun. 7 h" at Monday 6 PM), in French "en cours" (lib/i18n-fr.js FACT_VALUE: "maintenant" ran past a quarter of the card at 390
+  px); other-side-now.test.mjs reads it on every city's page.
   A city whose city.json has `winter` (Madison's alternate side parking, rules flagged 4 on date lists stored once in
   segments.json `dates`; the modes below: tonight's side, declared, per night, weekly and its daily kind) also gets lib/winter-ui.js (design A,
   "tonight's side", owner pick 2026-10-18): winter rules apply

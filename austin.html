@@ -2371,7 +2371,10 @@ function openSheet(group, activeKey){
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
   const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
-  if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
+  // a rule already on across the street reads "now", in red, as the car pill counts it, never by the start it is past (until
+  // 2026-12-26 a Paris delivery bay, no parking 7 to 20, read "lun. 7 h" at Monday 6 PM)
+  const _otherOn=!_otherSeason&&!!_other&&!!_other.ns&&now>=_other.ns.start&&now<_other.ns.end;
+  if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:_otherOn?'now':sweepWords(_other.ns,now).head,_otherOn?'red':'']);
   else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',KIND[_otherKind].fact,_otherKind==='free'?'green':'']);
   const factsHtml=_pcard+(_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'')
     +(_kind==='paid'&&_cfg&&_cfg.paidNote?`<div class="asched">${_cfg.paidNote}</div>`:'');   // city.json paidNote: when it's free, how to pay
