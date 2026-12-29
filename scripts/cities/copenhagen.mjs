@@ -34,7 +34,7 @@
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ST, FLAG, SLOTS, windowSlots, weekRules, frame, inPolygon, bboxOf, covered, cover, MIN_COVER, blocksOf, placeBays, sideWeek,
-  limitRules, limitAt, pricedRules, priceTable, sideLabel, easter, shiftDay, fetchText, r6, r1, tally, normName } from './dutch-curbs.mjs';
+  limitRules, limitAt, pricedRules, priceTable, sideLabel, easter, shiftDay, fetchText, asOfArg, r6, r1, tally, normName } from './dutch-curbs.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = ROOT + 'data/copenhagen/';
@@ -566,8 +566,7 @@ const mid = (c) => c[Math.floor(c.length / 2)];
 const majority = (xs) => Object.entries(tally(xs.filter((x) => x != null && x !== ''), (x) => x)).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]))[0]?.[0] || '';
 
 async function main() {
-  const refresh = process.argv.includes('--refresh'), i = process.argv.indexOf('--as-of');
-  const asOf = i > 0 ? process.argv[i + 1] : new Date().toISOString().slice(0, 10);
+  const refresh = process.argv.includes('--refresh'), asOf = asOfArg();
   const pp = await cached(SOURCES.stretches.file, SOURCES.stretches.url, refresh);
   if ((pp.features || []).length < 25000 || !('p_ordning' in pp.features[0].properties) || !('restriktionstekst' in pp.features[0].properties)) throw new Error('p_pladser: the dataset changed');
   const paidFc = await cached(SOURCES.paid.file, SOURCES.paid.url, refresh);

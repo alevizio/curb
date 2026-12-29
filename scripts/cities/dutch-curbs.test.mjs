@@ -3,10 +3,18 @@
 // Netherlands' and Belgium's public holidays, and the Dutch hour words.
 import { describe, it, expect } from 'vitest';
 import { ST, FLAG, SLOTS, frame, sideWeek, rulesOf, weekOf, blocksOf, placeBays, covered, holidaysNL, holidaysBE, easter, normName, inPolygon,
-  paidEntry, pricedRules, priceTable, limitRules, limitAt } from './dutch-curbs.mjs';
+  paidEntry, pricedRules, priceTable, limitRules, limitAt, asOfArg } from './dutch-curbs.mjs';
 
 const at = (day, h, m = 0) => day * 96 + h * 4 + m / 15;   // a quarter hour of the week
 const MON_SAT = [1, 2, 3, 4, 5, 6];
+
+describe('the day a build is for', () => {
+  it('is --as-of\'s, today without it, and never a date it can\'t read', () => {
+    expect(asOfArg(['node', 'x.mjs', '--refresh', '--as-of', '2027-01-01'])).toBe('2027-01-01');
+    expect(asOfArg(['node', 'x.mjs'])).toBe(new Date().toISOString().slice(0, 10));
+    expect(() => asOfArg(['node', 'x.mjs', '--as-of', '1 January'])).toThrow(/YYYY-MM-DD/);
+  });
+});
 
 describe('a side\'s rule from its bays', () => {
   const paid = weekOf(ST.FREE, [{ days: MON_SAT, from: 540, to: 1440 }, { days: [0], from: 720, to: 1440 }], ST.PAID);

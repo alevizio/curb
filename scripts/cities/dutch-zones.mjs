@@ -9,7 +9,7 @@
 // say what holds there (a parking disc zone, a permit area, a free street).
 import fs from 'node:fs';
 import { ST, FLAG, SLOTS, windowSlots, frame, inPolygon, bboxOf, covered, cover, MIN_COVER, blocksOf, blockGrid, sideWeek, rulesOf,
-  pricedRules, priceTable, sidePrices, sideLabel, fetchText, fetchJson, fetchNwb, r6, r1, tally } from './dutch-curbs.mjs';
+  pricedRules, priceTable, sidePrices, sideLabel, fetchText, fetchJson, fetchNwb, asOfArg, r6, r1, tally } from './dutch-curbs.mjs';
 import { nwbSegments, wkt } from './amsterdam.mjs';
 
 // ---------- the parking surfaces along the streets (WKD parkeervlakken) ----------------------------------------------------
@@ -339,7 +339,6 @@ export function buildSides({ nwb, gme, wkd, areas, buurten, F, zoneOf, sundays, 
 const RDW_TABLES = { areas: 'qtex-qwd8', shapes: 'nsk3-v9n7', regulations: 'yefi-qfiq', hours: 'ixf8-gtwq', fares: '534e-5vdg', days: 'hpi4-mynq' };
 export const RDW_PAGE = 'https://opendata.rdw.nl/browse?category=Parkeren';
 export const CC0 = 'https://creativecommons.org/publicdomain/zero/1.0/';
-const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * `node scripts/cities/<id>.mjs [--refresh] [--as-of YYYY-MM-DD]`: the register's hours and prices in force on that day (default:
@@ -351,9 +350,7 @@ const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
 export async function runCity(cfg, root) {
   const { id, gme, am } = cfg, log = (...a) => console.error(`[${id}]`, ...a);
   const OUT = `${root}data/${id}/`, CACHE = process.env.CURB_CACHE_DIR || `${root}private/cache/${id}/`;
-  const argv = process.argv, refresh = argv.includes('--refresh'), i = argv.indexOf('--as-of');
-  const asOf = i > 0 ? argv[i + 1] : new Date().toISOString().slice(0, 10);
-  if (!ISO_DAY.test(asOf)) throw new Error(`--as-of ${asOf}: a day as YYYY-MM-DD`);
+  const refresh = process.argv.includes('--refresh'), asOf = asOfArg();
   const cached = async (file, fetcher) => {
     const f = CACHE + file;
     if (!refresh && fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));

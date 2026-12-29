@@ -412,6 +412,13 @@ export async function fetchNwb(gme) {
   return [...out.values()];
 }
 
+/** The day a build is for, `--as-of YYYY-MM-DD` (default: today): a register or a price list can already hold the next year's rules. */
+export function asOfArg(argv = process.argv) {
+  const i = argv.indexOf('--as-of'), day = i > 0 ? argv[i + 1] : new Date().toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`--as-of ${day}: a day as YYYY-MM-DD`);
+  return day;
+}
+
 export const r6 = (v) => Math.round(v * 1e6) / 1e6;
 export const r5 = (v) => Math.round(v * 1e5) / 1e5;   // about a metre: Amsterdam's line points, to keep its file under 6 MB
 export const r1 = (v) => Math.round(v * 10) / 10;
