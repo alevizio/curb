@@ -1381,7 +1381,7 @@ Sources:
 
 Map: https://curb.guide/strasbourg. Rules page: https://curb.guide/strasbourg/about. JSON: https://curb.guide/data/strasbourg/city.json
 
-Parking rules. Strasbourg's paid parking runs Monday to Saturday, 9 AM to 7 PM, in three zones: red (3 hours at most), orange (4 hours) and green (5 hours). It's free on Sundays and public holidays, Good Friday and 26 December included. Outside the paid zones most marked spaces are free, and delivery bays are for deliveries on working days, 7 AM to 7 PM.
+Parking rules. Strasbourg's paid parking runs Monday to Saturday, 9 AM to 7 PM, in three zones: red (3 hours at most), orange (4 hours) and green (5 hours), with violet spaces near shops for up to 90 minutes. The first 30 minutes are free once a day for each car, with a ticket, and an hour's stay costs €3 in the red zone, €2 in the orange, €0.80 in the green and €1 on a violet space. Parking is free on Sundays and public holidays, Good Friday and 26 December included. Outside the paid zones most marked spaces are free, and delivery bays are for deliveries on working days, 7 AM to 7 PM.
 
 Delivery bay: for deliveries on working days, 7 AM to 7 PM; any car may park outside those hours. Parking there in them is a €35 fine (stationnement gênant), and the car can be towed.
 
