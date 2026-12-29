@@ -5,8 +5,9 @@
 import { execSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-// %x09 = a tab between the date and the subject (commit subjects don't contain tabs).
-const log = execSync('git log --no-merges --date=short --pretty=format:%ad%x09%s', { encoding: 'utf8' });
+// %x09 = a tab between the fields (commit subjects don't contain tabs). A commit prepared ahead of the day it ships names that day in a
+// Changelog-Date trailer (Rotterdam's and Utrecht's launch, written in December for 1 January 2027) and is listed under it.
+const log = execSync("git log --no-merges --date=short --pretty='format:%ad%x09%(trailers:key=Changelog-Date,valueonly,separator=%x20)%x09%s'", { encoding: 'utf8' });
 
 const TAGMAP = {
   feat: ['New', 'new'], data: ['Data', 'data'], fix: ['Fix', 'fix'], perf: ['Fix', 'fix'],
@@ -18,10 +19,10 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 const byDate = new Map();
 for (const line of log.split('\n')) {
-  const tab = line.indexOf('\t');
-  if (tab < 0) continue;
-  const date = line.slice(0, tab);
-  const subject = line.slice(tab + 1);
+  const [authored, shipped, ...rest] = line.split('\t');
+  if (!rest.length) continue;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(shipped) ? shipped : authored;
+  const subject = rest.join('\t');
   const m = subject.match(/^(\w+)(?:\(([^)]+)\))?!?:\s*(.+)$/);
   const type = m ? m[1].toLowerCase() : 'feat';
   let text = m ? m[3] : subject;
