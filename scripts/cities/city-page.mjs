@@ -1034,6 +1034,39 @@ function paidBadge(row){`]);
     + "  // (a window cut at midnight with the next day's from 12 AM: \"6PM to 2AM\", that morning left out of the next day; a whole day \"all day\")\n"
     + "  for(let d=0;d<7;d++){const n=(d+1)%7,e=W[d].find(w=>toHours(w[1])===24&&toHours(w[0])>0),m=W[n].find(w=>toHours(w[0])===0&&toHours(w[1])<24);if(e&&m){e[1]=m[1];W[n]=W[n].filter(w=>w!==m);}}\n"
     + "  const by=[1,2,3,4,5,6,0].map(d=>[d,W[d].map(([f,t])=>toHours(f)===0&&toHours(t)===24?'all day':fmtHour(f)+' to '+fmtHour(t)).join(', ')]).filter(([,w])=>w);"]);
+  // paid hours that meet within a day where the price or the longest stay changes (Melbourne's 7am to 7pm, then to 10pm at the
+  // evening's price; Brisbane's the same; Sydney's 30 minutes to noon, then 2 hours; Brussels's red zone to 6 PM, then the green
+  // zone's price to 9): the head says where the day's paid hours end, "Until 10PM", not where the terms change ("Until 7PM", read as
+  // free after it), the card what follows, "From 7PM · $4.20 an hour · 2 hours max", and the hours as one, "7AM to 10PM", as the
+  // other side's badge does. A city with no such side keeps its page as it was.
+  const meetInDay = data.b.some((b) => b.d.some(([, , rules]) => { const p = rules.filter((r) => r[5] & 128 && r[0] >= 0);
+    return p.some((r) => p.some((q) => q !== r && q[0] === r[0] && hr(q[1]) === hr(r[2]))); }));
+  if (meetInDay) edits.push(
+    ...(runOn ? [] : [['paid hours that meet: the head', "'Until '+fmtHour(pn.toH);}", "'Until '+fmtHour(paidDay(active.rows[0],pn).pop().toH);}"]]),
+    ['paid hours that meet: the hours', 'rules.filter(r=>normDay(r.weekday)===d).map(', 'joinHours(rules.filter(r=>normDay(r.weekday)===d)).map('],
+    ['paid hours that meet: joined', 'function paidHours(row){', `// a day's windows that meet, as one (7AM to 7PM and 7PM to 10PM: "7AM to 10PM")
+const joinHours=rs=>rs.map(r=>({fromhour:r.fromhour,tohour:r.tohour})).sort((a,b)=>toHours(a.fromhour)-toHours(b.fromhour))
+  .reduce((o,r)=>{const l=o[o.length-1];if(l&&toHours(l.tohour)===toHours(r.fromhour))l.tohour=r.tohour;else o.push(r);return o;},[]);
+function paidHours(row){`],
+    ['paid hours that meet: the terms of a window', "  const rate=Array.isArray(p.rate)?", "  const terms=p=>{if(!p)return '';\n  const rate=Array.isArray(p.rate)?"],
+    ['paid hours that meet: the terms that follow', "  const hours=paidHours(row)",
+      "  return price;};\n"
+      + "  // the day's next terms, where the price or the longest stay changes: \"From 7PM · $4.20 an hour · 2 hours max\"\n"
+      + "  const price=terms(p),then=(pn?paidDay(row,pn):[]).map((w,i,a)=>{const t=i?terms(w.rule.paid):'';\n"
+      + "    return t&&t!==terms(a[i-1].rule.paid)?`<div class=\"pthen\"><span>From ${fmtHour(w.fromH)}</span> · <span>${t}</span></div>`:'';}).join('');\n  const hours=paidHours(row)"],
+    ['paid hours that meet: the card', '${hours?`<div class="phours">', '${then}${hours?`<div class="phours">'],
+    ['paid hours that meet: the card\'s style', '  .pcard .phours{', '  .pcard .pthen{font-size:13.5px;font-weight:700;line-height:1.35;color:var(--meter)}\n  .pcard .phours{'],
+    ['paid hours that meet: the day\'s windows', 'function paidBadge(row){', `// A paid side's windows from \`pn\` on that day, each beginning as the one before it ends (paid 7AM to 7PM, then to 10PM)
+function paidDay(row,pn){
+  const out=[pn];
+  for(let w=pn;w&&w.toH<24&&out.length<9;){
+    w=row.kindRules.map(r=>{const n=nextSweep(r,new Date(+w.end));return n&&Object.assign(n,{rule:r});}).find(n=>n&&+n.start===+w.end);
+    if(w)out.push(w);
+  }
+  return out;
+}
+function paidBadge(row){`],
+  );
   // a no parking window every day from the small hours into the afternoon (São Paulo's night Zona Azul's other hours, 2 AM to 6 PM):
   // "no parking every day" on the schedule line, not the "every night" of a ban that starts before 6 AM (Chicago's 3 to 7 AM). A city
   // with no such rule keeps its page as it was.
@@ -1396,6 +1429,9 @@ function paidBadge(row){`],
   // QLDTraffic's event notices (lib/qld-events.js, Brisbane and the Gold Coast): their details are the event's own words, left as
   // written (never "No parking" turned into Brisbane's "Clearway" by lib/i18n-gb.js's phrases); the line is Australian already
   if (susp === 'qld-events') edits.push(['the event\'s own words, as written', '<div class="towdet" id="towDet" hidden>', '<div class="towdet" id="towDet" data-no-i18n hidden>']);
+
+  // the badge of paid hours that meet within a day (above), after the mixed and posted sign edits, which read its line as it was
+  if (meetInDay) edits.push(['paid hours that meet: the badge', "h24(pn.fromH)+' TO '+h24(pn.toH)", "h24(pn.fromH)+' TO '+h24(paidDay(row,pn).pop().toH)"]);
 
   let out = src;
   for (const [what, find, rep, count = 1] of edits) {

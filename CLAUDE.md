@@ -681,7 +681,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   sections' bays lie (a section's outline is its share of the whole street, no curb: Street View, 18 December 2026). Most of its paid
   hours run on past midnight (Praha 1's blue zone 8:00 to 6:00, Praha 5 Sunday 20:00 to Friday 20:00), so on a page with such sides
   the paid head follows the windows that meet, "Until Fri 8PM" / "Do pátku 20:00", never the day's "Until 12AM", and the card says a
-  whole day "all day" (city-page.mjs `paidRunEnd`). See docs/multi-city/prague.md.
+  whole day "all day" (city-page.mjs `paidRunEnd`). See docs/multi-city/prague.md. Paid windows that meet within a day, where the
+  price or the longest stay changes (Melbourne, Brisbane, Sydney, Brussels), read the same way: "Until 10pm", and under the price
+  "From 7pm · $4.20 an hour · 2 hours max" (`paidDay`); until 29 December 2026 the head stopped at the change, "Until 7pm".
   Dutch the same way through lib/i18n-nl.js (city.json `languages: ['nl','en']`, Gent's `['nl-BE','en']`, + `words_nl`; Amsterdam,
   Den Haag and Gent, public since 2026-12-15): the 24 hour clock ("9:00–19:00", an end at midnight "24:00"), dates day first ("di 15
   dec"), euros with a no-break space and a decimal comma ("€ 6,98 per uur"), "betaald parkeren", "parkeerverbod", "alleen

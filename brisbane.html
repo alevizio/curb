@@ -470,6 +470,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   /* the paid card's lines (paidCard): the rate and longest stay, the hours, the zone */
   .pcard{margin:12px 0 0;display:flex;flex-direction:column;gap:3px}
   .pcard .pprice{font-size:16px;font-weight:800;line-height:1.25;color:var(--meter)}
+  .pcard .pthen{font-size:13.5px;font-weight:700;line-height:1.35;color:var(--meter)}
   .pcard .phours{font-size:13.5px;font-weight:700;line-height:1.35}
   .pcard .pzone{font-size:12.5px;font-weight:700;line-height:1.35;color:var(--ink-soft)}
   .afterpass a{color:var(--meter);font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
@@ -1662,10 +1663,13 @@ const paidNext=row=>((row&&row.kindRules)||[]).map(r=>{const n=nextSweep(r);retu
 // A paid side's hours from its own rules: days with the same windows grouped, Monday first ("Mon to Fri" · "8AM to 8PM",
 // "Saturday" · "8AM to 1PM"; Mendoza's "Mon to Sat" · "8:30AM to 1:30PM, 4:30PM to 9PM")
 const WEEKDAY_LONG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],WK3=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+// a day's windows that meet, as one (7AM to 7PM and 7PM to 10PM: "7AM to 10PM")
+const joinHours=rs=>rs.map(r=>({fromhour:r.fromhour,tohour:r.tohour})).sort((a,b)=>toHours(a.fromhour)-toHours(b.fromhour))
+  .reduce((o,r)=>{const l=o[o.length-1];if(l&&toHours(l.tohour)===toHours(r.fromhour))l.tohour=r.tohour;else o.push(r);return o;},[]);
 function paidHours(row){
   // this season's rules only, where a city's paid hours change with the months (Barcelona's beach zone, lib/city.js row.months)
   const mo=sfTodayParts().mo, rules=((row&&row.kindRules)||[]).filter(r=>!r.months||r.months.includes(mo));
-  const by=[1,2,3,4,5,6,0].map(d=>[d,rules.filter(r=>normDay(r.weekday)===d).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
+  const by=[1,2,3,4,5,6,0].map(d=>[d,joinHours(rules.filter(r=>normDay(r.weekday)===d)).map(r=>fmtHour(r.fromhour)+' to '+fmtHour(r.tohour)).join(', ')]).filter(([,w])=>w);
   const out=[];
   for(const [d,w] of by){const g=out[out.length-1]; if(g&&g.w===w&&(g.to+1)%7===d)g.to=d; else out.push({from:d,to:d,w});}
   return out.map(g=>[g.from===g.to?WEEKDAY_LONG[g.from]:WK3[g.from]+' to '+WK3[g.to],g.w]);
@@ -1686,15 +1690,29 @@ function paidDays(row){
 function paidCard(row,pn){
   const p=(pn&&pn.rule&&pn.rule.paid)||((row&&row.kindRules)||[]).map(r=>r.paid).find(Boolean);
   if(!p)return '';
+  const terms=p=>{if(!p)return '';
   const rate=Array.isArray(p.rate)?p.rate[0]+' to '+p.rate[1]:p.rate||'';
   const max=p.max>0?(p.max%60?p.max+' min':p.max/60+(p.max===60?' hour':' hours'))+' max':'';
   const price=[rate&&rate+' an hour',max].filter(Boolean).join(' · ');
+  return price;};
+  // the day's next terms, where the price or the longest stay changes: "From 7PM · $4.20 an hour · 2 hours max"
+  const price=terms(p),then=(pn?paidDay(row,pn):[]).map((w,i,a)=>{const t=i?terms(w.rule.paid):'';
+    return t&&t!==terms(a[i-1].rule.paid)?`<div class="pthen"><span>From ${fmtHour(w.fromH)}</span> · <span>${t}</span></div>`:'';}).join('');
   const hours=paidHours(row).map(([d,w])=>d+', '+w).join(' · ');
-  return `<div class="pcard">${price?`<div class="pprice">${price}</div>`:''}${hours?`<div class="phours">${hours}</div>`:''}${p.zone?`<div class="pzone">${p.zone}</div>`:''}</div>`;
+  return `<div class="pcard">${price?`<div class="pprice">${price}</div>`:''}${then}${hours?`<div class="phours">${hours}</div>`:''}${p.zone?`<div class="pzone">${p.zone}</div>`:''}</div>`;
 }
 // the other side's badge: its next paid window on a 24 h clock ("8 TO 20"; Mar del Plata's summer "8 TO 23")
 const h24=h=>Math.floor(h)+(h%1?':'+String(Math.round(h%1*60)).padStart(2,'0'):'');
-function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(pn.toH):'PAID';}
+// A paid side's windows from `pn` on that day, each beginning as the one before it ends (paid 7AM to 7PM, then to 10PM)
+function paidDay(row,pn){
+  const out=[pn];
+  for(let w=pn;w&&w.toH<24&&out.length<9;){
+    w=row.kindRules.map(r=>{const n=nextSweep(r,new Date(+w.end));return n&&Object.assign(n,{rule:r});}).find(n=>n&&+n.start===+w.end);
+    if(w)out.push(w);
+  }
+  return out;
+}
+function paidBadge(row){const pn=paidNext(row); return pn?h24(pn.fromH)+' TO '+h24(paidDay(row,pn).pop().toH):'PAID';}
 // a side paid in set hours and no parking in others (scripts/cities/city-page.mjs MIX_JS)
 function markMix(rows){
   const by={};
@@ -2302,7 +2320,7 @@ function openSheet(group, activeKey){
   const _season=seasonFor(active.rows,ns); if(_season){kicker=_season.kicker;head=_season.month;}
   const _kind=active.kind||sideKind(active.rows); if(_kind){kicker=KIND[_kind].kicker;head=KIND[_kind].head;vClass=KIND[_kind].cls;}
   if(_kind==='paid'){const pn=paidNext(active.rows[0]);
-    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(pn.toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
+    if(pn&&now>=pn.start&&now<pn.end){kicker='Paid parking';head='Until '+fmtHour(paidDay(active.rows[0],pn).pop().toH);}else if(pn){kicker='Free until';head=sweepWords(pn,now).head;vClass='ok';}else head=paidDays(active.rows[0]);}
   // a side paid, then no parking (mixNow): outside its paid hours, its no parking hours read as any no parking side's
   const _mix=!!(active.rows[0]&&active.rows[0].mix);
 
