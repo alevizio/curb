@@ -117,6 +117,26 @@ a coloured top band, the same colour as the map's zone each time.
 8 of 9 conclusive checks agree; 1 disagrees, under the one in six that would stop the city. The delivery sign read on Route du
 Polygone is the City's rule word for word.
 
+## Street View checks of the violet sides (29 December 2026)
+
+The City marks these spaces with a violet line along the bays and a violet band on the meter.
+
+| Side | Imagery | What the street shows | Verdict |
+|---|---|---|---|
+| Boulevard de Lyon, east side | Sep 2024 | A violet line along the bays, a delivery bay in the middle | agrees (it was drawn as a delivery side) |
+| Rue de Lausanne, southeast side | Mar 2026 | A violet line on the bays in front of the shops | agrees (it was drawn red) |
+| Avenue de la Marseillaise, northeast side | Jun 2026 | A violet line along the parked cars | agrees |
+| Rue du Temple Neuf, southeast side | Jun 2026 | A violet line around the bays | agrees |
+| Rue des Récollets, both sides | Jun 2026 | A violet line along both kerbs | agrees, twice |
+| Rue Finkwiller, south side | Oct 2023 | A violet line along the bays | agrees |
+| Avenue des Vosges, northeast side | Mar 2026 | A meter with a violet band by no. 75 (the 2024 order still says the even side, nos. 70 to 76) | agrees |
+| Rue du Faubourg de Pierre, east side | Jun 2026 | A meter with a violet band by no. 17 | agrees |
+| Rue de Zurich, southwest side | Feb 2023 | Paid bays, before the violet ones | can't tell |
+| Rue de la Nuée Bleue, Rue du Faubourg de Saverne, Rue Oberlin | Mar and Jun 2026 | Paid bays with no violet line; none is in the 2024 order, and the City was adding spaces through December 2026 | can't tell |
+| Rue du 22 Novembre, Rue du Vieux Marché aux Poissons, Rue de la Division Leclerc, the station's drop-off | 2009 to Mar 2026 | Works, a delivery bay in front, or old imagery | can't tell |
+
+9 of 9 conclusive checks agree.
+
 ## What the page and the push say, in France's French
 
 A red zone side at 11 AM on a Wednesday:
