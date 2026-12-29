@@ -147,16 +147,18 @@ const euro = (v) => '€' + v.toFixed(2);
 /**
  * A City's tariff grid by duration, [[minutes, total euros], ...] (Strasbourg's "1h = 3.5€ / 2h = 8€ / … / 3h = 17€"), → the
  * paid card's entry: the rate an hour as a span, from the first hour's price to the dearest hour's (each whole hour's price is
- * the grid's total at its end less the total at its start), and the longest stay. A grid that varies by the hour can't be one
- * rate: the card says where it starts and how high an hour goes.
+ * the grid's total at its end less the total at its start; a grid that ends on part of an hour, Strasbourg's 1h30, adds that part's
+ * rate), and the longest stay. A grid that varies by the hour can't be one rate: the card says where it starts and how high an hour
+ * goes.
  */
 export function gridEntry(grid, zone) {
   const at = new Map(grid.map(([m, e]) => [m, e]));
-  const max = Math.max(...grid.map(([m]) => m)), hours = [];
+  const max = Math.max(...grid.map(([m]) => m)), hours = [], rest = max % 60;
   for (let h = 60, prev = 0; h <= max; h += 60) {
     if (!at.has(h)) throw new Error(`tariff grid: no price for ${h / 60} h (${JSON.stringify(grid)})`);
     hours.push(at.get(h) - prev); prev = at.get(h);
   }
+  if (rest && hours.length) hours.push((at.get(max) - at.get(max - rest)) * 60 / rest);
   const top = Math.max(...hours);
   return { rate: top > hours[0] + 1e-9 ? [euro(hours[0]), euro(top)] : euro(hours[0]), max, zone };
 }

@@ -2,20 +2,26 @@
 // and the built data's shape.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
-import { parseTariff, GRIDS, useOf, sideRule, paidRules, deliveryRules, GRANDE_ILE, MARKET, marketDates, marketRules } from './strasbourg.mjs';
+import { parseTariff, freeMinutes, zoneLine, GRIDS, useOf, sideRule, paidRules, deliveryRules, isGrandeIle, MARKET, marketDates, marketRules } from './strasbourg.mjs';
 import { gridEntry, FLAG } from './france.mjs';
 
 describe('the City\'s words', () => {
   it('reads a zone\'s tariff string as its grid, and the card\'s span and longest stay from it', () => {
-    expect(parseTariff('1h = 3.5€ / 2h = 8€ / 2h15 = 10€')).toEqual([[60, 3.5], [120, 8], [135, 10]]);
-    expect(gridEntry(parseTariff(GRIDS.rouge.text), 'Red zone')).toEqual({ rate: ['€3.50', '€9.00'], max: 180, zone: 'Red zone' });
-    expect(gridEntry(parseTariff(GRIDS.orange.text), 'Orange zone')).toEqual({ rate: ['€2.50', '€7.00'], max: 240, zone: 'Orange zone' });
-    expect(gridEntry(parseTariff(GRIDS.vert.text), 'Green zone')).toEqual({ rate: ['€1.00', '€7.00'], max: 300, zone: 'Green zone' });
-    expect(() => parseTariff('1h = gratuit')).toThrow(/can't read/);
+    expect(parseTariff('0h30 = gratuit / 0h45 = 0.50€ / 1h = 3€ / 2h15 = 10€')).toEqual([[30, 0], [45, 0.5], [60, 3], [135, 10]]);
+    expect(gridEntry(parseTariff(GRIDS.rouge.text), 'z')).toEqual({ rate: ['€3.00', '€9.00'], max: 180, zone: 'z' });
+    expect(gridEntry(parseTariff(GRIDS.orange.text), 'z')).toEqual({ rate: ['€2.00', '€7.00'], max: 240, zone: 'z' });
+    expect(gridEntry(parseTariff(GRIDS.vert.text), 'z')).toEqual({ rate: ['€0.80', '€7.00'], max: 300, zone: 'z' });
+    expect(gridEntry(parseTariff(GRIDS.violet.text), 'z')).toEqual({ rate: ['€1.00', '€2.00'], max: 90, zone: 'z' });
+    expect(() => parseTariff('1h = sur place')).toThrow(/can't read/);
+  });
+  it('says the minutes a grid gives free, in English and French', () => {
+    expect(Object.values(GRIDS).map((g) => freeMinutes(parseTariff(g.text)))).toEqual([30, 30, 30, 30]);
+    expect(freeMinutes(parseTariff('1h = 3.5€ / 2h = 8€'))).toBe(0);
+    expect(zoneLine(GRIDS.rouge)).toEqual(['Red zone, first 30 minutes free once a day', 'Zone rouge, 30 premières minutes gratuites une fois par jour']);
   });
   it('reads each row\'s use: what a car without a permit may do there', () => {
-    expect([useOf('payant'), useOf('gratuit'), useOf('livraison'), useOf('zone bleue'), useOf('PMR'), useOf('velo-moto'), useOf(null)])
-      .toEqual(['paid', 'free', 'delivery', 'blue', 'other', 'other', 'other']);
+    expect([useOf('payant'), useOf('place violette'), useOf('gratuit'), useOf('livraison'), useOf('zone bleue'), useOf('PMR'), useOf('velo-moto'), useOf(null)])
+      .toEqual(['paid', 'violet', 'free', 'delivery', 'blue', 'other', 'other', 'other']);
   });
 });
 
@@ -25,6 +31,10 @@ describe('a side\'s rule', () => {
     expect(paidRules('vert')).toEqual([1, 2, 3, 4, 5, 6].map((d) => [d, 9, 19, 31, 0, FLAG.PAID, 0, 'vert']));
     expect(sideRule({ free: 30, paid: 5 })).toEqual({ use: 'free', rules: [] });
   });
+  it('a side of violet spaces is paid at their own grid, whatever its zone', () => {
+    expect(sideRule({ violet: 25, paid: 10, other: 12 }, 'rouge')).toEqual({ use: 'paid', rules: paidRules('violet'), colour: 'violet' });
+    expect(sideRule({ violet: 10, paid: 25 }, 'rouge').colour).toBe('rouge');
+  });
   it('a delivery side: no parking on working days 7 to 19, holidays off', () => {
     expect(sideRule({ delivery: 12, free: 6 })).toEqual({ use: 'delivery', rules: deliveryRules() });
     expect(deliveryRules().every((r) => r[1] === 7 && r[2] === 19 && r[5] === FLAG.NO_PARKING)).toBe(true);
@@ -33,23 +43,37 @@ describe('a side\'s rule', () => {
     expect(sideRule({ paid: 8, other: 30 }, 'rouge').skip).toMatch(/reserved/);
     expect(sideRule({ blue: 25, free: 5 }).skip).toMatch(/blue zone/);
     expect(sideRule({ free: 3 }).skip).toMatch(/no space/);
-    expect(GRANDE_ILE).toEqual([14, 17]);
+  });
+  it('knows the Grande-Île by its two red zones (residents\' 2 and 3), not zone 3\'s orange ones', () => {
+    expect([['rouge', 2], ['rouge', 3], ['orange', 3], ['rouge', 4]].map(([colour, resident]) => isGrandeIle({ colour, resident }))).toEqual([true, true, false, false]);
   });
 });
 
 describe('the built data', () => {
   const seg = JSON.parse(fs.readFileSync(new URL('../../data/strasbourg/segments.json', import.meta.url), 'utf8'));
   const city = JSON.parse(fs.readFileSync(new URL('../../data/strasbourg/city.json', import.meta.url), 'utf8'));
+  const report = JSON.parse(fs.readFileSync(new URL('../../data/strasbourg/report.json', import.meta.url), 'utf8'));
   it('marks segments.json as a derived database of OpenStreetMap (ODbL), with the rates by zone colour', () => {
     expect(seg._meta.license).toMatch(/^ODbL 1\.0/);
-    expect(Object.keys(seg.paid).sort()).toEqual(['orange', 'rouge', 'vert']);
+    expect(Object.keys(seg.paid).sort()).toEqual(['orange', 'rouge', 'vert', 'violet']);
     expect(seg.b.length).toBeGreaterThan(2500);
   });
   it('speaks France\'s French, in euros, with Alsace-Moselle\'s holidays', () => {
     expect(city.languages).toEqual(['fr-FR', 'en']);
     expect(city.holidays['2026-12-26']).toBe('Saint-Étienne');
     expect(city.fine).toBe('€35');
-    expect(Object.keys(city.words_fr.zones)).toEqual(['Red zone', 'Orange zone', 'Green zone']);
+  });
+  // From 4 January 2027 (the council of 2 November 2026; the grid in the City's data since 29 December)
+  it('gives the first 30 minutes free once a day in every paid zone, and says so in French', () => {
+    const lines = Object.values(seg.paid).map((e) => e.zone);
+    expect(lines).toEqual(Object.values(GRIDS).map((g) => zoneLine(g)[0]));
+    expect(lines.map((l) => city.words_fr.zones[l])).toEqual(Object.values(GRIDS).map((g) => zoneLine(g)[1]));
+    expect(seg.paid.rouge.rate).toEqual(['€3.00', '€9.00']);
+  });
+  it('draws the violet spaces, and leaves the Grande-Île\'s delivery bays out', () => {
+    const n = (key) => seg.b.flatMap((b) => b.d).filter(([, , rules]) => rules.some((r) => r[7] === key)).length;
+    expect(n('violet')).toBeGreaterThan(20);
+    expect(report.sides.skippedWhy['a Grande-Île delivery bay: deliveries 6 to 11:30, then paid, a side CURB can\'t show yet']).toBeGreaterThan(15);
   });
 });
 
@@ -73,11 +97,5 @@ describe('the Christmas market and the dates that end it', () => {
   it('gives the Grande-Île its own rules back from 25 December 2026', () => {
     const due = Date.now() >= paris('2026-12-25');
     expect(!due || !marketSides.length, 'rebuild Strasbourg (node scripts/cities/strasbourg.mjs): the Christmas market ended on 24 December').toBe(true);
-  });
-  // The council (2 November 2026): the first 30 minutes free once a day per car from 4 January 2027, the grid not published yet.
-  // From that day this fails until the paid entries carry them (free: 30, the City's new grid in GRIDS: strasbourg.md says how).
-  it('has the 30 free minutes in its data from 4 January 2027', () => {
-    const due = Date.now() >= paris('2027-01-04');
-    expect(!due || Object.values(seg.paid).every((e) => e.free === 30), 'put Strasbourg\'s 30 free minutes and its new grid in the data').toBe(true);
   });
 });

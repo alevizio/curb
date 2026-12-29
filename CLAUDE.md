@@ -479,8 +479,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   price to the dearest hour's (French grids go by duration), the FPS in paidAfterpass, holidays from scripts/cities/france.mjs
   (Alsace-Moselle's two more in Strasbourg). A side whose rules list dates reads city.json `datedAfterpass` under its facts:
   Strasbourg's Christmas market, the Grande-Île's sides no parking each day through 24 December when built on or before it (a
-  test fails from the 25th until it is rebuilt). Dated guards fail when a known change is due: Strasbourg's 30 free minutes (4
-  January 2027), Paris's rules after the 2026 DVD 114 vote (1 March 2027). A page in another language than English gives the
+  test fails from the 25th until it is rebuilt). Strasbourg's 30 free minutes a
+  day (4 January 2027) are on the card's zone line, read from its grids, and its violet spaces are paid sides at a grid of their own. A
+  dated guard fails when a known change is due: Paris's rules after the 2026 DVD 114 vote (1 March 2027). A page in another language than English gives the
   verdict headline room above an accented capital (city-page.mjs, `html:not([lang^="en"])`). See docs/multi-city/strasbourg.md,
   rennes.md and paris.md.
   Switzerland's French is the layer's third dialect (city.json `languages: ['fr-CH', 'en']`, city-page.mjs starting the layer with

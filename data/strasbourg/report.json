@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T09:37:16.177Z",
+ "generated": "2026-12-29T14:51:37.619Z",
  "in": {
   "rows": 27211,
   "cityRows": 16466,
@@ -38,8 +38,9 @@
   "pieces": 28612,
   "byUse": {
    "free": 12626,
-   "other": 4400,
+   "other": 4274,
    "paid": 10432,
+   "violet": 126,
    "delivery": 637,
    "blue": 517
   },
@@ -106,13 +107,13 @@
  },
  "sides": {
   "withRows": 4992,
-  "drawn": 4220,
-  "skipped": 772,
+  "drawn": 4250,
+  "skipped": 742,
   "skippedWhy": {
-   "reserved spaces are most of the curb": 27,
-   "no space a car may use": 624,
+   "reserved spaces are most of the curb": 21,
+   "no space a car may use": 604,
    "blue zone: its time limit is on each sign": 95,
-   "a Grande-Île delivery bay: deliveries 6 to 11:30, then paid, a side CURB can't show yet": 24,
+   "a Grande-Île delivery bay: deliveries 6 to 11:30, then paid, a side CURB can't show yet": 20,
    "paid, outside every paid zone": 2
   },
   "skippedExamples": [
@@ -120,26 +121,6 @@
     "side": "33598283-266390428|R",
     "street": "Rue de Belfort",
     "why": "reserved spaces are most of the curb"
-   },
-   {
-    "side": "493781207-493781199|R",
-    "street": "Rue de Zurich",
-    "why": "reserved spaces are most of the curb"
-   },
-   {
-    "side": "494224167-130154933|R",
-    "street": "Rue de Zurich",
-    "why": "reserved spaces are most of the curb"
-   },
-   {
-    "side": "1375593101-1375593106|R",
-    "street": "Rue du Faubourg de Pierre",
-    "why": "no space a car may use"
-   },
-   {
-    "side": "502396521-502948451|L",
-    "street": "Dépose Minute",
-    "why": "no space a car may use"
    },
    {
     "side": "270658724-270658732|L",
@@ -175,30 +156,52 @@
     "side": "207155237-252180809|R",
     "street": "Route de Mittelhausbergen",
     "why": "blue zone: its time limit is on each sign"
+   },
+   {
+    "side": "30772131-2271357884|L",
+    "street": "Rue de la Division Leclerc",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "13001243726-130114305|R",
+    "street": "Rue des Bouchers",
+    "why": "no space a car may use"
+   },
+   {
+    "side": "565464434-9257682563|L",
+    "street": "Route du Polygone",
+    "why": "blue zone: its time limit is on each sign"
+   },
+   {
+    "side": "13089275174-199972437|L",
+    "street": "Rue Lucien Fèbvre",
+    "why": "no space a car may use"
    }
   ],
   "byUse": {
-   "paid": 1992,
+   "paid": 2023,
    "free": 2114,
-   "delivery": 114,
+   "delivery": 113,
    "market": 0
   },
   "paidByColour": {
-   "rouge": 362,
+   "rouge": 361,
    "vert": 1177,
+   "violet": 32,
    "orange": 453
   }
  },
  "out": {
-  "blocks": 2880,
-  "sides": 4220,
-  "bothSides": 1340,
+  "blocks": 2900,
+  "sides": 4250,
+  "bothSides": 1350,
   "noStreetName": 12
  },
  "rates": {
-  "rouge": "€3.50 to €9.00 an hour (the first hour, the dearest), 3 h at most",
-  "orange": "€2.50 to €7.00 an hour (the first hour, the dearest), 4 h at most",
-  "vert": "€1.00 to €7.00 an hour (the first hour, the dearest), 5 h at most"
+  "rouge": "€3.00 to €9.00 an hour (the first hour, the dearest), 3 h at most",
+  "orange": "€2.00 to €7.00 an hour (the first hour, the dearest), 4 h at most",
+  "vert": "€0.80 to €7.00 an hour (the first hour, the dearest), 5 h at most",
+  "violet": "€1.00 to €2.00 an hour (the first hour, the dearest), 1.5 h at most"
  },
  "holidays": {
   "count": 26,
@@ -212,8 +215,5 @@
   "sides": 0,
   "source": "https://www.strasbourg.eu/-/foire-aux-questions-marche-de-noel-2026",
   "note": "built after the market: the Grande-Île has its own rules"
- },
- "notIn": {
-  "freeFirstHalfHour": "From 4 January 2027 the first 30 minutes are free once a day per car (council, 2 November 2026); the new grid is not published yet."
  }
 }

@@ -66,13 +66,13 @@
    "name": "Le stationnement des véhicules (data.strasbourg.eu)",
    "url": "https://data.strasbourg.eu/explore/dataset/vo_st_stationmnt_vehi/",
    "license": "Licence Ouverte 2.0, Ville et Eurométropole de Strasbourg",
-   "fetched": "2026-12-15"
+   "fetched": "2026-12-29"
   },
   {
    "name": "Zones de stationnement payant (data.strasbourg.eu)",
    "url": "https://data.strasbourg.eu/explore/dataset/stationnement-payant/",
    "license": "Licence Ouverte 2.0, Ville et Eurométropole de Strasbourg",
-   "fetched": "2026-12-15"
+   "fetched": "2026-12-29"
   },
   {
    "name": "OpenStreetMap streets (the blocks the rows are placed on)",
@@ -85,13 +85,13 @@
    "name": "Stationnement visiteur: hours, tariffs and the forfait post-stationnement (strasbourg.eu)",
    "url": "https://www.strasbourg.eu/fr/stationnement-visiteur",
    "license": "City page",
-   "fetched": "2026-12-15"
+   "fetched": "2026-12-29"
   },
   {
    "name": "Arrêté P2024-106, stationnement payant, tous secteurs",
    "url": "https://www.strasbourg.eu/documents/976405/1084289/2024_09_STATIONNEMENT+PAYANT+-+ARRETE+MODIFICATIF+GENERAL+TOUS+SECTEURS.pdf/658c3a69-20d6-08ef-4c2e-6e04863595f8",
    "license": "City order",
-   "fetched": "2026-12-15"
+   "fetched": "2026-12-29"
   },
   {
    "name": "Aires de livraison: utilisation réglementée (strasbourg.eu)",
@@ -108,12 +108,12 @@
  ],
  "credit": "Data: Ville et Eurométropole de Strasbourg (Licence Ouverte 2.0). Streets: © OpenStreetMap contributors (ODbL)",
  "creditUrl": "https://data.strasbourg.eu/explore/dataset/vo_st_stationmnt_vehi/",
- "paidNote": "Pay at the meter or in the EasyPark or Indigo Neo app · the longest stay costs €17 in every zone",
+ "paidNote": "Take a ticket for the free minutes too, at the meter or in the Parcus +, EasyPark or Indigo Neo app · the longest stay costs €17 (violet: €2)",
  "paidAfterpass": "Not paying: a forfait post-stationnement (FPS) of €35, €17 if paid within the time on the notice.",
  "words": {
   "what": "parking rules",
   "tagline": "the paid, free and delivery curbs",
-  "rule": "Strasbourg's paid parking runs Monday to Saturday, 9 AM to 7 PM, in three zones: red (3 hours at most), orange (4 hours) and green (5 hours). It's free on Sundays and public holidays, Good Friday and 26 December included. Outside the paid zones most marked spaces are free, and delivery bays are for deliveries on working days, 7 AM to 7 PM.",
+  "rule": "Strasbourg's paid parking runs Monday to Saturday, 9 AM to 7 PM, in three zones: red (3 hours at most), orange (4 hours) and green (5 hours), with violet spaces near shops for up to 90 minutes. The first 30 minutes are free once a day for each car, with a ticket, and an hour's stay costs €3 in the red zone, €2 in the orange, €0.80 in the green and €1 on a violet space. Parking is free on Sundays and public holidays, Good Friday and 26 December included. Outside the paid zones most marked spaces are free, and delivery bays are for deliveries on working days, 7 AM to 7 PM.",
   "afterpass": "Delivery bay: for deliveries on working days, 7 AM to 7 PM; any car may park outside those hours. Parking there in them is a €35 fine (stationnement gênant), and the car can be towed.",
   "dataNotes": "The curbs come from the City's parking rows (data.strasbourg.eu), each placed on the side of the OpenStreetMap street it runs along; a side shows the use of most of its curb. Disabled, motorbike, car sharing and other reserved spaces and the blue zones are left out, and a street the map leaves blank is not in the data, not free.",
   "alerts": "Alerts and calendar reminders run on Strasbourg time. They come before a delivery bay's hours start. Paid and free sides have none.",
@@ -131,18 +131,25 @@
   "plate": "Payant <em>jusqu’à 19 h</em>"
  },
  "words_fr": {
-  "rule": "À Strasbourg, le stationnement est payant du lundi au samedi, 9 h–19 h, en trois zones : rouge (3 heures au plus), orange (4 heures) et verte (5 heures). Il est gratuit le dimanche et les jours fériés, Vendredi saint et 26 décembre compris. Hors des zones payantes, la plupart des places marquées sont gratuites, et les aires de livraison sont réservées aux livraisons les jours ouvrables, 7 h–19 h.",
+  "rule": "À Strasbourg, le stationnement est payant du lundi au samedi, 9 h–19 h, en trois zones : rouge (3 heures au plus), orange (4 heures) et verte (5 heures), avec des places violettes près des commerces pour 1 h 30 au plus. Les 30 premières minutes sont gratuites une fois par jour et par véhicule, avec un ticket, et une heure coûte 3 € en zone rouge, 2 € en zone orange, 0,80 € en zone verte et 1 € sur une place violette. Le stationnement est gratuit le dimanche et les jours fériés, Vendredi saint et 26 décembre compris. Hors des zones payantes, la plupart des places marquées sont gratuites, et les aires de livraison sont réservées aux livraisons les jours ouvrables, 7 h–19 h.",
   "afterpass": "Aire de livraison : réservée aux livraisons les jours ouvrables, 7 h–19 h ; en dehors, toute voiture peut s’y garer. S’y garer pendant ces heures : amende de 35 € (stationnement gênant) et mise en fourrière possible.",
   "paidAfterpass": "Sans paiement : forfait post-stationnement (FPS) de 35 €, ou 17 € s’il est payé dans le délai indiqué sur l’avis.",
-  "paidNote": "Payez à l’horodateur ou avec l’app EasyPark ou Indigo Neo · la durée maximale coûte 17 € dans toutes les zones",
+  "paidNote": "Prenez un ticket même pour les minutes gratuites, à l’horodateur ou avec l’app Parcus +, EasyPark ou Indigo Neo · la durée maximale coûte 17 € (violet : 2 €)",
   "dataNotes": "Les rues viennent des rangées de stationnement de la Ville (data.strasbourg.eu), chacune placée du côté de la rue OpenStreetMap qu’elle longe ; chaque côté montre l’usage de la plus grande partie de sa bordure. Les places réservées (personnes handicapées, deux-roues, autopartage…) et les zones bleues ne sont pas incluses, et une rue que la carte laisse en blanc n’est pas dans les données : elle n’est pas gratuite pour autant.",
   "alerts": "Les alertes et les rappels du calendrier suivent l’heure de Strasbourg. Elles arrivent avant les heures d’une aire de livraison. Les côtés payants et gratuits n’en ont pas.",
   "tagline": "les places payantes, gratuites et de livraison",
   "credit": "Données : Ville et Eurométropole de Strasbourg (Licence Ouverte 2.0). Rues : © les contributeurs d’OpenStreetMap (ODbL)",
   "zones": {
-   "Red zone": "Zone rouge",
-   "Orange zone": "Zone orange",
-   "Green zone": "Zone verte"
-  }
+   "Red zone, first 30 minutes free once a day": "Zone rouge, 30 premières minutes gratuites une fois par jour",
+   "Orange zone, first 30 minutes free once a day": "Zone orange, 30 premières minutes gratuites une fois par jour",
+   "Green zone, first 30 minutes free once a day": "Zone verte, 30 premières minutes gratuites une fois par jour",
+   "Violet zone, first 30 minutes free once a day": "Zone violette, 30 premières minutes gratuites une fois par jour"
+  },
+  "phrases": [
+   [
+    " · 1½ hours max",
+    " · 1 h 30 maximum"
+   ]
+  ]
  }
 }

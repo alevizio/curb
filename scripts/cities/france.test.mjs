@@ -41,6 +41,8 @@ describe('the paid card\'s rate', () => {
     expect(gridEntry([[60, 6], [120, 12], [180, 24], [240, 39], [300, 57], [360, 75]], 'Zone 1').rate).toEqual(['€6.00', '€18.00']);
     // one rate an hour: one amount
     expect(gridEntry([[60, 2], [120, 4]], 'z').rate).toBe('€2.00');
+    // Strasbourg's violet spaces: 1h 1, 1h30 2 → €1 the first hour, then €1 a half hour
+    expect(gridEntry([[30, 0], [45, 0.5], [60, 1], [75, 1.5], [90, 2]], 'Violet zone')).toEqual({ rate: ['€1.00', '€2.00'], max: 90, zone: 'Violet zone' });
     expect(() => gridEntry([[60, 2], [150, 5]], 'z')).toThrow(/no price for 2 h/);
   });
   it('reads a rate by the slice as euros an hour (Rennes: 0,20 € a 5 minute slice is 2,40 € an hour)', () => {
