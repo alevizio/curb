@@ -1,6 +1,7 @@
 // Tests for the Amsterdam build (scripts/cities/amsterdam.mjs): what a bay is for a car without a permit, hour by hour, the paid
 // areas' hours from the national parking register (RDW), and the road file's segments. Rows are real ones from the City's
 // Parkeervakken API and RDW's Open Data Parkeren (14 and 15 December 2026).
+import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { bayWeek, signUse, regimeWindows, paidAreas, paidAt, hourly, wkt, nwbSegments } from './amsterdam.mjs';
 import { ST, SLOTS } from './dutch-curbs.mjs';
@@ -79,6 +80,16 @@ describe('the paid areas (RDW)', () => {
   it('reads WKT polygons and multipolygons', () => {
     expect(wkt('POLYGON ((1 2, 3 4, 5 6, 1 2))')).toEqual({ type: 'Polygon', coordinates: [[[1, 2], [3, 4], [5, 6], [1, 2]]] });
     expect(wkt('MULTIPOLYGON (((1 2, 3 4, 1 2)), ((5 6, 7 8, 5 6)))').coordinates.length).toBe(2);
+  });
+});
+
+describe('the built prices', () => {
+  // The register, which the parking apps charge by, starts 2027's prices on Monday 11 January (the ordinance says the 1st, as in 2026,
+  // when the register's began on 12 January): the centre's €8.05 an hour becomes €8.34. From that day this fails until the data has them
+  it('are the register\'s of 2027 from 11 January 2027', () => {
+    const { paid } = JSON.parse(fs.readFileSync(new URL('../../data/amsterdam/segments.json', import.meta.url), 'utf8'));
+    const due = Date.now() >= Date.parse('2027-01-11T00:00:00+01:00');
+    expect(!due || Object.values(paid).some((p) => p.rate === '€8.34'), 'rebuild Amsterdam for its 2027 prices (--refresh)').toBe(true);
   });
 });
 

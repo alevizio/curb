@@ -43,9 +43,12 @@ Sources: the Nadere regels Parkeerverordening Amsterdam 2025 (version 1 July to 
    Koningsdag kunt u in de hele stad gratis parkeren op straat." RDW's SPECIALE DAG table for Amsterdam (area manager 363) lists the same
    dates (ZONDAG, VRIJPARK), 2026 and 2027: those are city.json's holidays. Good Friday is an ordinary Friday.
 4. **Fines**: an E9, E7, E5, E8 or E1 bay €130 (R 397 i, h, d; R 584) plus €9 costs, a disabled bay €400 (R 402 b); not paying, a
-   parking ticket (naheffingsaanslag) of €79.10 plus at least an hour's tax. city.json `fine` is €139 (shown on the never and timed
+   parking ticket (naheffingsaanslag) of €84.30 (2027, gmb-2026-585795; €79.10 in 2026) plus at least an hour's tax. city.json `fine` is €139 (shown on the never and timed
    sides), `paidAfterpass` the naheffingsaanslag.
-5. **Towing ("wegslepen")**: from a disabled or loading bay, a dangerous or blocking car, €484 the first 24 hours. `tow`: sometimes.
+5. **Towing ("wegslepen")**: from a disabled or loading bay, a dangerous or blocking car, €499 the first 24 hours (2027; €484 in 2026). `tow`: sometimes.
+6. **2027's hourly prices start on Monday 11 January** in the register, which the parking apps charge by and this map follows (€8.05
+   becomes €8.34, €6.98 €7.23, €5.37 €5.56, €4.19 €4.34, €3.01 €3.12, €1.72 €1.78, €1.29 €1.34); the ordinance says 1 January, as it
+   did a year before, when the register's began on 12 January. A test fails from the 11th until the data is rebuilt (`--refresh`).
 
 ## What the City and RDW publish
 

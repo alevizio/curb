@@ -16,12 +16,12 @@
 // a car without a permit: paid in the area's hours (flag 128), permit holders only (32 | 256), loading or another bay a car
 // can't use (32), free, or never.
 //
-// Run: node scripts/cities/amsterdam.mjs [--refresh]   (inputs cached in private/cache/amsterdam/)
+// Run: node scripts/cities/amsterdam.mjs [--refresh] [--as-of YYYY-MM-DD]   (the register's hours and prices on that day; inputs cached in private/cache/amsterdam/)
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ST, SLOTS, windowSlots, frame, ringOf, inPolygon, bboxOf, covered, cover, MIN_COVER, normName, blocksOf, blockGrid, placeBays, sideWeek, rulesOf,
   pricedRules, priceTable, sidePrices,
-  sideLabel, holidaysNL, fetchJson, fetchNwb, NWB_WFS, r5, r1, tally } from './dutch-curbs.mjs';
+  sideLabel, holidaysNL, fetchJson, fetchNwb, NWB_WFS, asOfArg, r5, r1, tally } from './dutch-curbs.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 const OUT = ROOT + 'data/amsterdam/';
@@ -223,7 +223,7 @@ export function cityJson({ bounds, fetched, holidays }) {
     holidays, holidaysSource: PAGES.holidays, holidayRule: 'all',
     // a permit holders', loading or no parking bay: the Openbaar Ministerie's €130 fine (R 397 h, R 397 i, R 584) and €9 costs
     fine: '€139', tow: 'sometimes', fineSource: PAGES.fines,
-    fineNote: 'Parking in a permit holders\' bay, a loading bay or a no parking spot: a €130 fine plus €9 administration costs; in a disabled bay €400. Not paying in a paid bay: a parking ticket (naheffingsaanslag) of €79.10 plus at least an hour\'s parking tax. Cars in a disabled or loading bay can be towed (€484 the first day)',
+    fineNote: 'Parking in a permit holders\' bay, a loading bay or a no parking spot: a €130 fine plus €9 administration costs; in a disabled bay €400. Not paying in a paid bay: a parking ticket (naheffingsaanslag) of €84.30 plus at least an hour\'s parking tax. Cars in a disabled or loading bay can be towed (€499 the first day)',
     agency: 'Gemeente Amsterdam, Parkeren', scheduleUrl: PAGES.hours,
     kinds: true,
     currency: 'EUR',   // the JSON-LD's price currency (scripts/cities/city-page.mjs)
@@ -237,7 +237,7 @@ export function cityJson({ bounds, fetched, holidays }) {
     credit: 'Parking data: Gemeente Amsterdam and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0).',
     creditUrl: SOURCES.bays.page,
     paidNote: 'Pay with a parking app or at the parking meter, with your licence plate',
-    paidAfterpass: 'Not paying: a parking ticket (naheffingsaanslag) of €79.10 plus at least an hour\'s parking tax.',
+    paidAfterpass: 'Not paying: a parking ticket (naheffingsaanslag) of €84.30 plus at least an hour\'s parking tax.',
     words: {
       what: 'parking rules', tagline: 'the paid, permit and loading bays of every street',
       source: 'Amsterdam\'s open data',
@@ -259,9 +259,9 @@ export function cityJson({ bounds, fetched, holidays }) {
       dataNotes: 'De vakken komen uit de parkeervakkendata van Amsterdam; elk vak staat op de kant van de straat waar het ligt, en een kant toont de regel van de meeste vakken, uur na uur. De betaaltijden komen uit het Nationaal Parkeerregister (RDW). Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.',
       alerts: 'Meldingen en agenda-herinneringen volgen de Amsterdamse tijd. Ze komen voordat de vergunning- of laad- en lostijden van een kant beginnen. Betaalde en gratis kanten krijgen er geen.',
       paidNote: 'Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken',
-      paidAfterpass: 'Niet betaald: een naheffingsaanslag (parkeerbon) van € 79,10 plus minstens een uur parkeerbelasting.',
+      paidAfterpass: 'Niet betaald: een naheffingsaanslag (parkeerbon) van € 84,30 plus minstens een uur parkeerbelasting.',
       holidays: 'Op feestdagen gelden voor betaald parkeren de tijden van zondag, dus een straat zonder zondagtijden is dan gratis; op Koningsdag parkeer je overal gratis. Laad- en losplaatsen, plekken voor vergunninghouders en andere vakken met een bord gelden ook op feestdagen. De kleuren en meldingen van CURB houden er al rekening mee.',
-      fineNote: 'Parkeren op een plek voor vergunninghouders, een laad- en losplaats of bij een parkeerverbod: een boete van € 130 plus € 9 administratiekosten; op een gehandicaptenparkeerplaats € 400. Niet betalen op een betaalde plek: een naheffingsaanslag (parkeerbon) van € 79,10 plus minstens een uur parkeerbelasting. Auto\'s op een gehandicaptenparkeerplaats of laad- en losplaats kunnen worden weggesleept (€ 484 voor het eerste etmaal)',
+      fineNote: 'Parkeren op een plek voor vergunninghouders, een laad- en losplaats of bij een parkeerverbod: een boete van € 130 plus € 9 administratiekosten; op een gehandicaptenparkeerplaats € 400. Niet betalen op een betaalde plek: een naheffingsaanslag (parkeerbon) van € 84,30 plus minstens een uur parkeerbelasting. Auto\'s op een gehandicaptenparkeerplaats of laad- en losplaats kunnen worden weggesleept (€ 499 voor het eerste etmaal)',
       agency: 'Gemeente Amsterdam, Parkeren',
       // the sources' names, in the order of `sources`
       sources: ['Parkeervakken (Gemeente Amsterdam)', 'Open Data Parkeren: de betaalgebieden, hun tijden, tarieven en speciale dagen (RDW)',
@@ -295,8 +295,7 @@ async function fetchBays() {
 
 const unnamed = (s) => !s || /^onbekend$/i.test(String(s).trim());
 async function main() {
-  const refresh = process.argv.includes('--refresh');
-  const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const refresh = process.argv.includes('--refresh'), asOf = asOfArg(), today = asOf.replace(/-/g, '');
   const bays = await cached(SOURCES.bays.file, fetchBays, refresh);
   if (bays.length < 200000 || !bays[0].properties || !('soort' in bays[0].properties) || !('regimes' in bays[0].properties)) throw new Error(`bays: ${bays.length} or a missing field (the API changed)`);
   const nwb = await cached(SOURCES.nwb.file, () => fetchNwb('Amsterdam'), refresh);
@@ -377,7 +376,7 @@ async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const generated = new Date().toISOString();
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
-    _meta: { generated, preview: true, sources: [SOURCES.bays.page, 'https://opendata.rdw.nl/browse?category=Parkeren', SOURCES.nwb.page],
+    _meta: { generated, asOf, preview: true, sources: [SOURCES.bays.page, 'https://opendata.rdw.nl/browse?category=Parkeren', SOURCES.nwb.page],
       license: 'Bays: Gemeente Amsterdam, CC0 1.0. Paid hours: RDW Open Data Parkeren, CC0 1.0. Streets: NWB Wegen, Rijkswaterstaat, CC0 1.0. This file: CC0 1.0.',
       format: 'CURB city segments (docs/multi-city/city-build.md): c = "n" + the block\'s first NWB wegvak id; paid sides (flag 128; holidays priced as Sundays as rules on the listed dates `dates.sundays`, flag 129), permit holders only (32 | 256 | 1), loading or other no parking hours (32 | 1), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
     // the holidays priced as a Sunday, named by every paid side's holiday rules
