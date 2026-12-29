@@ -3,9 +3,10 @@
 Built 18 December 2026 (`scripts/cities/rotterdam.mjs` → `data/rotterdam/`), following [city-build.md](city-build.md), in Dutch
 (`lib/i18n-nl.js`) like [amsterdam.md](amsterdam.md) and [den-haag.md](den-haag.md), but as a **zone fill**: the City publishes no
 parking bays with their rules, so each kerb takes the rule of the paid area it lies in (`scripts/cities/dutch-zones.mjs`, shared with
-[utrecht.md](utrecht.md)). **Public from the owner's go**: the launch commit, prepared 18 December 2026 on build/rotterdam-utrecht-launch
-(`scripts/cities/public.mjs`), waits on it. Every number below is in
-`data/rotterdam/report.json`. No people's names.
+[utrecht.md](utrecht.md)). **Public since 1 January 2027**, the owner's pick of 18 December 2026 ("Yes, on January 1", parking kerbs
+only; `scripts/cities/public.mjs`): the launch commit was prepared that day on build/rotterdam-utrecht-launch, and the branch rebased
+onto main and rebuilt from the register of 29 December for the launch. Every number below is in `data/rotterdam/report.json`. No
+people's names.
 
 ## Short version
 
@@ -16,10 +17,11 @@ parking bays with their rules, so each kerb takes the rule of the paid area it l
   their outlines, hours and prices, **drawn only where a street has parking along it**: Rijkswaterstaat's road features database
   (Wegkenmerkendatabase, WKD, CC0) lists the parking surfaces of the national topography (BGT, which the City keeps) along each side
   of every national road file (NWB) segment. Each side with parking shows the hours and price of the area it lies in.
-- **5,823 blocks, 8,718 paid sides, 501 km of kerb.** No loading, permit holders', disabled or car sharing bays (not in the data):
+- **5,807 blocks, 8,696 paid sides, 500 km of kerb.** No loading, permit holders', disabled or car sharing bays (not in the data):
   the map says so, and leaves a kerb outside every paid area blank, never free.
-- **Built as of 1 January 2027** (`--as-of 2027-01-01`): the 2027 prices (€7.32 an hour in the centre, €5.08 in the ring, €3.04
-  elsewhere, from €7.20, €5.00 and €3.00) and the 2027 holiday list. Until New Year the card's price is a few cents high.
+- **Built as of 1 January 2027** (`--as-of 2027-01-01`), the day it went public: the 2027 prices (€7.32 an hour in the centre, €5.08 in
+  the ring, €3.04 elsewhere, from €7.20, €5.00 and €3.00) and the 2027 holiday list.
+- **The stretch of a weekly market is left out** (below): parking is banned there around the market, hours the register prices as paid.
 - **Holidays**: Christmas Day 2026 is free, Boxing Day 2026 charges as a Sunday; in 2027 only New Year's Day and Christmas Day are on
   the City's list, both as a Sunday. Every other holiday is an ordinary day.
 - **Street View**: the 10 sides read on 18 December 2026: 7 agree, 1 partly, 0 disagree, 2 inconclusive (below).
@@ -51,7 +53,7 @@ parkeerbelastingen 2027 (gmb-2026-548635: the parking ticket), rotterdam.nl/beta
 | Need | Dataset | Notes |
 |---|---|---|
 | Paid areas, hours, prices | RDW Open Data Parkeren: GEBIED REGELING, GEOMETRIE GEBIED, REGELING, TIJDVAK, TARIEFDEEL, SPECIALE DAG; area manager 599 | Public domain (CC0), daily. 252 outlines; 128 paid areas in force on 1 January 2027. Day types for holidays, football matches at De Kuip and Ahoy events ("FEEST ZOND", "VOETBAL1430", "AHOY_ZATERDAG") with their own prices: left out (the City's holiday list is read instead; event days are noted below) |
-| Where streets have parking | Wegkenmerkendatabase parkeervlakken (Rijkswaterstaat, [data.overheid.nl](https://data.overheid.nl/dataset/73736-wegkenmerkendatabase-voor-parkeervlakken)) | CC0, NWB edition of 1 January 2026. 1.32 million stretches nationwide: an NWB segment, its side, the metres along it ("van", "tot") and the parking surface's area |
+| Where streets have parking | Wegkenmerkendatabase parkeervlakken (Rijkswaterstaat, [data.overheid.nl](https://data.overheid.nl/dataset/73736-wegkenmerkendatabase-voor-parkeervlakken)) | CC0, NWB edition of 1 January 2026. 1.32 million stretches nationwide: an NWB segment, its side, the metres along it ("van", "tot") and the parking surface's area. Read again on 29 December 2026: 102,475 in Rotterdam's box, 55 fewer than on 18 December, none of them along a Rotterdam block |
 | Streets | NWB Wegen, gmeNaam Rotterdam, through PDOK | CC0, 29,973 segments |
 | Neighbourhoods | CBS Wijken en Buurten 2025, through PDOK | CC0, 91 buurten |
 
@@ -61,23 +63,51 @@ parkeerbelastingen 2027 (gmb-2026-548635: the parking ticket), rotterdam.nl/beta
   first wegvak id.
 - **Parking kerb**: each WKD stretch is cut out of its segment's line (from its "van" to its "tot" metre) and put on the block whose
   line passes within 4 m of its middle in the same direction (by place, not by segment id: the WKD follows the NWB of 1 January 2026,
-  and in a sample about one stretch in eight named a segment redrawn since), its side turned where the block runs the other way. 42,037 placed; 11,610 left out as car parks reaching
-  the street (over 15 m² of surface a metre of kerb); 48,883 lie along no Rotterdam block (the box takes in Schiedam, Capelle and the
+  and in a sample about one stretch in eight named a segment redrawn since), its side turned where the block runs the other way. 42,037 placed; 11,604 left out as car parks reaching
+  the street (over 15 m² of surface a metre of kerb); 48,834 lie along no Rotterdam block (the box takes in Schiedam, Capelle and the
   rest, and cycle paths).
 - **A side's rule**: each stretch is paid in the hours of the paid area it lies in (a point 5 m off the centreline on its side),
   free outside them; a side takes the rule of most of its parking kerb, quarter hour by quarter hour (`dutch-curbs.mjs sideWeek`),
   and is drawn where that kerb covers 40% of it. Left out: 2,842 sides with less parking along them, 5,225 outside every paid area, 3
-  mostly outside.
+  mostly outside, 22 on the stretch of a weekly market (below).
 - **Rules**: paid runs flagged 128 (stopped by the holidays), with the price at rule[7]; on the days charged as a Sunday each side's
   Sunday hours as rules on those dates (flag 129, segments.json `dates.sundays`). A day or evening card is a product, not hours, and
   is left out. A Stop & Shop zone's card says its first half hour ("Stop & Shop: €0.20 the first half hour"); a Stop & Sport zone's
   first three hours apply only at some of its hours, so its card shows the area's rate alone, the most a stay costs an hour.
 
-## Result (18 December 2026, as of 1 January 2027)
+## Weekly markets
 
-5,823 blocks, 8,718 sides (2,895 blocks with both), all paid, 501.1 km of kerb. 69,270 rules; `segments.json` 3.65 MB. Prices on the
-card: €3.04 (5,726 sides), €5.08 (2,456), €7.32 (532); 321 of them Stop & Shop. 60 neighbourhoods. `scripts/check-city.mjs rotterdam`
-passes, with the Dutch checks.
+Parking is banned on a market's stretch around the market (in Utrecht, Breedstraat's sign: Friday 7 PM to Saturday 4 PM, with towing,
+[utrecht.md](utrecht.md) U2), hours the register prices as paid, so since 29 December 2026 the build leaves such sides out, never drawn
+(Amsterdam's rule for its market streets): a side that would be drawn, on a block named after the market's square or street within the
+market's radius (`scripts/cities/rotterdam.mjs` MARKETS, `dutch-zones.mjs` marketOf; the list in `report.json` `markets`). The markets
+are the Marktreglement Rotterdam 2025's (gmb-2025-268851, art. 2, read 29 December 2026), each placed by the address rotterdam.nl/markten
+gives it, through PDOK's Locatieserver (CC0). No decree or page read gives the hours of the parking ban itself, and the register and the
+City's parking pages don't mention the markets: the ban's hours are for a sign to tell. The City's page gives shorter hours than the
+reglement for Noordplein (10 to 17), Overschie (8 to 16), Hoek van Holland (8 to 15) and Rozenburg (9 to 15:30).
+
+| Market | Days and hours (the reglement) | Paid sides left out |
+|---|---|---|
+| Binnenrotte, the Centrummarkt | Tue 8-17:30, Fri 12-18, Sat 8-17; Sun 12-17 from 15 April to 30 September | 2: the square's north end (Galerij to Sint-Jacobsplaats, block n185275035, both sides), the only block named Binnenrotte with parking along it |
+| Eendrachtsplein (the organic market) | Tue 8:30-17:30 | 2 (blocks n600727712 and n600909856) |
+| Afrikaanderplein | Wed 8-17:30, Sat 8-17 | 2 (block n188270056, both sides) |
+| Noordplein, the Oogstmarkt | Sat 7-19 | 13, on the 9 blocks named Noordplein around the square |
+| IJsselmonde, Herenwaard | Thu 8-17:30 | 3, on the 3 blocks named Herenwaard by the shopping centre |
+| Visserijplein | Thu 8-17:30, Sat 8-17 | 0: no block named Visserijplein has parking along it in the data. The Gijsingstraat kerbs beside the square (the City's address for the market is Gijsingstraat 106) stay paid: they aren't the market's stretch |
+| Prins Alexander (Samuel Esmeijerplein, Fri), Zuidwijk (Asterlo, Fri), Hoogvliet (Middenbaan, Thu), Ommoord (Hesseplaats, Wed), Schiebroek (Peppelweg, Fri), Overschie (Duyvesteynstraat, Fri), Hoek van Holland (Brinkplein and Rietdijkstraat, Tue), Rozenburg (Raadhuisplein, Wed) | 8-17:30 but for the last three | 0: no paid side on any of them (outside every paid area, or no parking surfaces along them); the list keeps them so a paid area that reaches one later leaves it out by itself |
+
+Every market in the reglement has a place on the City's page; none was left unplaced.
+
+## Result (29 December 2026, as of 1 January 2027)
+
+5,807 blocks, 8,696 sides (2,889 blocks with both), all paid, 500.1 km of kerb. 69,094 rules; `segments.json` 3.64 MB. Prices on the
+card: €3.04 (5,723 sides), €5.08 (2,441), €7.32 (528), 4 with both; 317 of them Stop & Shop. 60 neighbourhoods. `scripts/check-city.mjs
+rotterdam` passes, with the Dutch checks.
+
+Rebuilt 29 December 2026 from fresh inputs (`--refresh --as-of 2027-01-01`) for the launch: the register's 128 paid areas, their
+hours, prices and special days are the ones read on 18 December (not one area, regulation or fare changed), so the prices and ticket
+below weren't read again; the WKD gave 55 fewer stretches, none placed. The 22 sides that went are the market ones (above): 18
+December's build had 5,823 blocks, 8,718 sides, 501.1 km, 69,270 rules.
 
 Checked against the 2027 annex by hand: Witte de Withstraat, Eendrachtsstraat (centre hours, €7.32), Nieuwe Binnenweg 2 and
 Stadhoudersweg 1 (Stop & Shop, €5.08), Kleiweg 1 and Freericksplaats (Stop & Shop, €3.04, no Sunday; Freericksplaats to 18), Van
@@ -130,7 +160,7 @@ For the owner:
    bus street) stays blank instead of reading paid. Every kerb in a paid area would be 22,829 sides, 14,111 more than drawn, many of
    them no place to park, but some parked on the carriageway with no surface of their own; every side with any parking along it (no
    40% rule) would be 11,560.
-3. **Built as of 1 January 2027.** Launching before New Year shows the 2027 prices (a few cents more) a fortnight early.
+3. **Built as of 1 January 2027.** Settled 18 December: "Yes, on January 1", so the 2027 prices never showed early.
 4. **Stop & Sport** shows the area's rate alone (its lower first three hours hold only at some hours); and event days at De Kuip and
    Ahoy, when the register charges more nearby, aren't drawn.
 5. **The about page's holiday line** is the shared one for a city whose holidays are priced as Sundays (Amsterdam's reads the same):

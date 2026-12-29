@@ -158,11 +158,12 @@ export const PUBLIC = [
   // "GeoSampa / Prefeitura de São Paulo", source CET) on OpenStreetMap streets (ODbL, segments.json marked for both), each side by
   // its parity; holidays stop the Zona Azul but where its signs give holiday hours, as the City's notices list them
   'sao-paulo',
-  // prepared 2026-12-18 on build/rotterdam-utrecht-launch for the owner's go (data + licence + gates; Street View not read yet, its
-  // sides listed in docs/multi-city/rotterdam.md and utrecht.md): Rotterdam and Utrecht, in Dutch, a zone fill (scripts/cities/
-  // dutch-zones.mjs): the national parking register's paid areas (RDW, public domain) on the kerbs Rijkswaterstaat's WKD (CC0) has
-  // parking along, on NWB streets (CC0), since neither City publishes its bays with their rules; their title, about page and /cities
-  // card say they cover the paid areas
+  // owner pick 2026-12-18, "Yes, on January 1" (2027), parking kerbs only: public since 2027-01-01, the launch prepared on
+  // build/rotterdam-utrecht-launch (data + licence + gates + Street View: Rotterdam 7 of 10 sides agree, 1 partly, 2 inconclusive;
+  // Utrecht 8 of 12, 1 partly, 3 inconclusive; docs/multi-city/rotterdam.md, utrecht.md): Rotterdam and Utrecht, in Dutch, a zone fill
+  // (scripts/cities/dutch-zones.mjs): the national parking register's paid areas (RDW, public domain) on the kerbs Rijkswaterstaat's
+  // WKD (CC0) has parking along, on NWB streets (CC0), since neither City publishes its bays with their rules; the stretch of a weekly
+  // market left out (parking banned around the market); their title, about page and /cities card say they cover the paid areas
   'rotterdam', 'utrecht',
 ];
 

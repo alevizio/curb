@@ -697,13 +697,17 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   kind on a page that has one ("Permit holders only" / "Any time", city-page.mjs `permitKind`), not "No parking". Gent's live
   temporary parking bans show on a street's card where SF's tow line goes (lib/gent-bans.js, lib/tow.js's names; city.json
   `suspensions.script`). See docs/multi-city/amsterdam.md, den-haag.md and gent.md.
-  Rotterdam and Utrecht (built 2026-12-18; public with the launch commit prepared that day, on the owner's go) are a zone fill (scripts/cities/dutch-zones.mjs): neither City publishes its bays
+  Rotterdam and Utrecht (built 2026-12-18; public since 2027-01-01, the owner's pick of 2026-12-18: "Yes, on January 1", parking kerbs
+  only) are a zone fill (scripts/cities/dutch-zones.mjs): neither City publishes its bays
   with their rules, so a side takes the hours and price of the RDW paid area (area managers 599 and 344) its parking kerb lies in,
   drawn only where Rijkswaterstaat's Wegkenmerkendatabase parkeervlakken (CC0: the BGT's parking surfaces along each side of every
   NWB segment) puts parking along it, by the 40% rule; a kerb outside every paid area stays blank, never free. Paid sides only (flag
   128; Utrecht's 129: no holiday exception), a day or evening card left out; the card's zone line says Rotterdam's Stop & Shop first
-  half hour and Utrecht's zone (A1, A2, BC). Built `--as-of 2027-01-01` (the 2027 prices, Utrecht's new Sunday hours, Rotterdam's
-  2027 holiday list). See docs/multi-city/rotterdam.md and utrecht.md.
+  half hour and Utrecht's zone (A1, A2, BC). The stretch of a weekly market (each City's market decree, typed in rotterdam.mjs and
+  utrecht.mjs MARKETS with its square or street and the City's address; dutch-zones.mjs `marketOf`) is left out, never drawn:
+  Breedstraat's sign in Utrecht bans parking there Friday 7 PM to Saturday 4 PM, with towing, hours the register prices as paid.
+  Built `--as-of 2027-01-01` (the 2027 prices, Utrecht's new Sunday hours, Rotterdam's 2027 holiday list), rebuilt from the register
+  of 2026-12-29 for the launch. See docs/multi-city/rotterdam.md and utrecht.md.
   Brussels (public 2026-12-15) speaks three languages (city.json `languages: ['fr-BE', 'nl-BE', 'en']`, `words_fr` + `words_nl`):
   its French is France's (`dialect: 'fr-FR'`) with Belgian words only where its signs differ, as the city's phrases
   (scripts/cities/brussels-words.mjs: "riverains", "redevance forfaitaire", Belgium's holidays), and its Dutch Gent's Belgian words.
