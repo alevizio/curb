@@ -3,7 +3,7 @@
 // by conventional-commit type. Injects between the <!-- changelog:start/end --> markers in
 // changelog.html (leaving the design-timelapse + chrome untouched). Run: npm run build:changelog
 import { execSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 // %x09 = a tab between the fields (commit subjects don't contain tabs). A commit prepared ahead of the day it ships names that day in a
 // Changelog-Date trailer (Rotterdam's and Utrecht's launch, written in December for 1 January 2027) and is listed under it.
@@ -17,6 +17,14 @@ const SKIP = new Set(['chore', 'docs', 'test', 'ci', 'build']);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+// A commit's scope names its city ("data(copenhagen): 2027's prices"), so its entry does too, unless the text already says it.
+const CITIES = { boston: 'Boston', sf: 'San Francisco' };
+for (const id of readdirSync(new URL('../data/', import.meta.url))) {
+  const file = new URL(`../data/${id}/city.json`, import.meta.url);
+  if (existsSync(file)) CITIES[id] = JSON.parse(readFileSync(file, 'utf8')).name;
+}
+const cityOf = (scope) => { const names = scope.split(/,\s*/).map((s) => CITIES[s]); return names.every(Boolean) ? names.join(' and ') : ''; };
+
 const byDate = new Map();
 for (const line of log.split('\n')) {
   const [authored, shipped, ...rest] = line.split('\t');
@@ -29,7 +37,9 @@ for (const line of log.split('\n')) {
   if (SKIP.has(type)) continue;
   let [tag, cls] = TAGMAP[type] || ['New', 'new'];
   if (/\b(ios|apns|wkwebview|xcode|app ?store|swift)\b/i.test(subject)) { tag = 'iOS'; cls = 'ios'; }
-  text = cap(text.replace(/\s*\[(?:ci|skip) (?:skip|ci)\]/gi, '').replace(/\s*\((?:WEB|ALE)-[\d-]+\)\s*$/i, '').trim());   // [ci skip] is for Xcode Cloud, not readers
+  text = text.replace(/\s*\[(?:ci|skip) (?:skip|ci)\]/gi, '').replace(/\s*\((?:WEB|ALE)-[\d-]+\)\s*$/i, '').trim();   // [ci skip] is for Xcode Cloud, not readers
+  const city = cityOf(m?.[2] || '');
+  text = city && !text.includes(city) ? `${city}: ${text}` : cap(text);
   if (!byDate.has(date)) byDate.set(date, []);
   byDate.get(date).push({ tag, cls, text });
 }
