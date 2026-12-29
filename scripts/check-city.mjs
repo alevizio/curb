@@ -456,7 +456,9 @@ try {
     await p.waitForFunction((q) => !ovMode && segCache.some((x) => String(x.group.cnn) === q.c), { timeout: 30000, polling: 250 }, priced).catch(() => {});
     const v = await p.evaluate((q) => { const o = segCache.find((x) => String(x.group.cnn) === q.c && x.side.kind === 'paid' && x.side.rows[0].kindRules.some((k) => k.paid && k.paid.rate)); if (!o) return null;
       openSheet(o.group, o.side.key); const el = (c) => document.querySelector('#sheetBody ' + c)?.innerText.replace(/\s+/g, ' ').trim() || '';
-      const p0 = o.side.rows[0].kindRules.find((k) => k.paid && k.paid.rate).paid;
+      // (the price of the window on now or next, as the card says it: Melbourne's weekend and evening price is not its weekday's)
+      const pn = paidNext(o.side.rows[0]), rated = (k) => k && k.paid && k.paid.rate;
+      const p0 = (pn && rated(pn.rule) ? pn.rule : o.side.rows[0].kindRules.find(rated)).paid;
       return { price: el('.pcard .pprice'), hours: el('.pcard .phours'), zone: el('.pcard .pzone'), facts: el('.facts'), want: p0 }; }, priced);
     // (a city whose data leaves the longest stay or the zone out, Camden: the card says the rate alone)
     const stay = v && v.want.max > 0 ? ` · ${v.want.max > 60 && v.want.max % 60 === 30 ? Math.floor(v.want.max / 60) + '½ hours' : v.want.max % 60 ? v.want.max + ' min' : v.want.max / 60 + (v.want.max === 60 ? ' hour' : ' hours')} max` : '';
