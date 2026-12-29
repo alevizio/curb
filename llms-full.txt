@@ -1131,7 +1131,7 @@ Loading, permit holders' and disabled bays aren't on this map: their signs apply
 
 Fine: Not paying, or parking longer than you paid for: a parking ticket (naheffingsaanslag) of €84.30 plus an hour's parking tax at that street's rate. Loading, permit holders' and disabled bays aren't on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed. Tow: no.
 
-Gemeente Rotterdam, Parkeren holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Chinese New Year (Tue, Feb 17, 2026); Holi Phagwa (Wed, Mar 4, 2026); Eid al-Fitr (Fri, Mar 20, 2026); Easter Sunday (Sun, Apr 5, 2026); Easter Monday (Mon, Apr 6, 2026); King's Day (Mon, Apr 27, 2026); Liberation Day (Tue, May 5, 2026); Ascension Day (Thu, May 14, 2026); Rotterdam Reconstruction Day (Mon, May 18, 2026); Whit Sunday (Sun, May 24, 2026); Whit Monday (Mon, May 25, 2026); Eid al-Adha (Wed, May 27, 2026); Summer Carnival (Sun, Jul 26, 2026); World Port Days (Sat, Sep 5, 2026); Rosh Hashanah (Sat, Sep 12, 2026); Christmas Day (Fri, Dec 25, 2026); Boxing Day (Sat, Dec 26, 2026); New Year's Day (Fri, Jan 1, 2027); Christmas Day (Sat, Dec 25, 2027).
+Gemeente Rotterdam, Parkeren holidays in CURB's data: New Year's Day (Fri, Jan 1, 2027); Christmas Day (Sat, Dec 25, 2027).
 
 The City's own page: https://zoek.officielebekendmakingen.nl/gmb-2026-567243.html
 
@@ -1141,7 +1141,6 @@ Sources:
 - Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK) (license: CC0 1.0): https://www.pdok.nl/introductie/-/article/nationaal-wegen-bestand-nwb-
 - Wijken en Buurten 2025: neighbourhoods (CBS, via PDOK) (license: CC0 1.0): https://www.pdok.nl/introductie/-/article/cbs-wijken-en-buurten
 - Nadere regels parkeerregulering en parkeerbelastingen 2027 (prices, holidays, every street's hours) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2026-567243.html
-- Tarievenoverzicht straatparkeren Rotterdam 2026 (the 2026 holidays) (license: Official publication): https://lokaleregelgeving.overheid.nl/CVDR749974
 - Verordening parkeerregulering en parkeerbelastingen 2027 (the parking ticket) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2026-548635.html
 - Marktreglement Rotterdam 2025 (the weekly markets, whose stretches are left out) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2025-268851.html
 
