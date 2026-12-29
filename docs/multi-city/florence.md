@@ -34,7 +34,7 @@ number below is in `data/florence/report.json` or the Comune's file. No people's
 | Odd and even days | Alia's FAQ ["Cartello spazzamento: martedì dispari, cosa significa?"](https://aliaestra.it/aiuto-e-guide/waste/pulizia-citt/spazzamento-strade/cartello-spazzamento-marted-dispari-cosa-significa) (also on its old site, archived November 2025) and its [lookup](https://aliaestra.it/ambiente/raccolta-e-pulizia-strade/pulizia-strade) | below |
 | Working days, holidays | Alia's FAQ ["Pulizia strade: giorni feriali e divieto di sosta"](https://aliaestra.it/aiuto-e-guide/waste/pulizia-citt/spazzamento-strade/pulizia-strade-giorni-feriali-e-divieto-di-sosta); its notices of 20 December 2023 (day cleaning "su ordinanza" suspended on 25 and 26 December, 1 and 6 January) and 30 April 2024 (1 May) | below |
 | The ban lasts its hours | Alia's FAQ ["Spazzatrice passata: posso parcheggiare?"](https://aliaestra.it/aiuto-e-guide/waste/pulizia-citt/spazzamento-strade/spazzatrice-passata-posso-parcheggiare) | no: the ban covers the whole window even after the sweeper |
-| Fine | Codice della Strada art. 7 c. 15 | €42 to €173 (the biennial update froze through 2026; a rise is expected in 2027) |
+| Fine | Codice della Strada art. 7 c. 15 | €42 to €173 (the biennial update stays frozen through 2027, by the Milleproroghe decree the government approved in December 2026) |
 | Holidays | law 260/1949; law 151/2025 (4 October, St Francis, from 2026) | and 24 June, San Giovanni, Florence's patron day |
 
 Contacts for the data: opendata@comune.fi.it, sit@comune.fi.it (not written to).
