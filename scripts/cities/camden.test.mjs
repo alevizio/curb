@@ -1,7 +1,7 @@
 // Tests for the Camden build (scripts/cities/camden.mjs): the Council's hours as its bays give them, what each bay means for a car
 // without a permit, a side's rule quarter hour by quarter hour, CURB rules from a week, OpenStreetMap's ways cut into blocks, where
 // a bay goes, the bank holidays. Rows are real ones from Camden's Parking Bays (7hiv-3r9k, 14 December 2026).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { parseHours, bayWeek, sideWeek, rulesOf, buildBlocks, waysOf, placeBay, covered, cover, normName, bankHolidays, cityJson,
   pointsOf, tariffSpan, ST, FLAG, USE, MIN_COVER } from './camden.mjs';
 import { SLOTS } from './austin.mjs';
@@ -131,10 +131,14 @@ describe('a bank holiday on a held side (Monday 28 December 2026, Boxing Day\'s 
   it('keeps the held side\'s hours and stops the permit side\'s', () => {
     const camden = globalThis.makeCity(globalThis.CITY_CONFIGS.camden);
     expect(camden.HOLIDAYS['2026-12-28']).toMatch(/Boxing Day/);
+    // nextSweep scans from today, so the clock is that Sunday's (the test failed from Monday 28 December 2026 8:30 UTC on)
     const rows = camden.rowsOf(block), sunday = new Date('2026-12-27T12:00:00Z');
-    const next = (lr) => rows.filter((r) => r.cnnrightleft === lr).map((r) => camden.core.nextSweep(r, sunday)).filter(Boolean).sort((a, b) => a.start - b.start)[0];
-    expect(next('L').start.toISOString()).toBe('2026-12-28T08:30:00.000Z');   // Blue Badge bays: enforced on the bank holiday
-    expect(next('R').start.toISOString()).toBe('2026-12-29T08:30:00.000Z');   // permit holders only: free on it, back on Tuesday
+    vi.useFakeTimers(); vi.setSystemTime(sunday);
+    try {
+      const next = (lr) => rows.filter((r) => r.cnnrightleft === lr).map((r) => camden.core.nextSweep(r, sunday)).filter(Boolean).sort((a, b) => a.start - b.start)[0];
+      expect(next('L').start.toISOString()).toBe('2026-12-28T08:30:00.000Z');   // Blue Badge bays: enforced on the bank holiday
+      expect(next('R').start.toISOString()).toBe('2026-12-29T08:30:00.000Z');   // permit holders only: free on it, back on Tuesday
+    } finally { vi.useRealTimers(); }
   });
 });
 
