@@ -31,11 +31,11 @@ const OWN = { it: ['a', 'in', 'open', 'data'], nl: ['in', 'open', 'data', 'zone'
 const english = (lang, text) => [...new Set((text.replace(NAMES, '').match(ENGLISH) || []).map((w) => w.toLowerCase()))].filter((w) => !OWN[lang].includes(w));
 
 describe('the copies', () => {
-  it('are one per language of each public city that offers one: 23 (owner, 2026-12-26)', () => {
+  it('are one per language of each public city that offers one: 25 (owner, 2026-12-26; Rotterdam and Utrecht from 2027-01-01)', () => {
     expect(COPIES.map((c) => `${c.id}/${c.lang}`).sort()).toEqual([
       'amsterdam/nl', 'barcelona/es', 'brussels/fr', 'brussels/nl', 'copenhagen/da', 'den-haag/nl', 'florence/it', 'geneva/fr', 'gent/nl',
-      'lisbon/pt', 'madrid/es', 'malmo/sv', 'montreal/fr', 'paris/fr', 'prague/cs', 'rennes/fr', 'sao-paulo/pt', 'sherbrooke/fr',
-      'stockholm/sv', 'strasbourg/fr', 'trois-rivieres/fr', 'valencia/es', 'vienna/de']);
+      'lisbon/pt', 'madrid/es', 'malmo/sv', 'montreal/fr', 'paris/fr', 'prague/cs', 'rennes/fr', 'rotterdam/nl', 'sao-paulo/pt', 'sherbrooke/fr',
+      'stockholm/sv', 'strasbourg/fr', 'trois-rivieres/fr', 'utrecht/nl', 'valencia/es', 'vienna/de']);
     for (const { id, lang } of COPIES) expect(existsSync(new URL(`${id}/${lang}.html`, ROOT)), `${id}/${lang}.html`).toBe(true);
     // ...and no other: a city without a language, a preview, keeps none
     const built = readdirSync(ROOT).filter((f) => f.endsWith('.html') && existsSync(new URL(`data/${f.slice(0, -5)}/city.json`, ROOT))).map((f) => f.slice(0, -5));

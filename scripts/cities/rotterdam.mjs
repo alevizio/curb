@@ -117,6 +117,7 @@ export function cityJson({ bounds, neighborhoods, areas, fetched }) {
       from: 'met data van RDW en Rijkswaterstaat', no: 'BETAALD<br>PARKEREN', days: 'MA T/M ZA', time: '9 <span class="to">–</span> 23 <small>UUR</small>', tow: '',
       plate: 'Betaald <em>tot 23:00</em>' },
     words_nl: {
+      tagline: 'de tijden en tarieven van betaald parkeren in elke straat',   // the Dutch copy's description and heading (city-page.mjs)
       rule: 'De betaalgebieden van Rotterdam rekenen in hun tijden, meestal maandag tot en met zaterdag van 9.00 tot 23.00 uur en zondag van 12.00 tot 23.00 uur, in het centrum op vrijdag- en zaterdagnacht tot 1.00 uur. In 2027 kost een uur € 7,32 in het centrum, € 5,08 in de ring eromheen en € 3,04 elders.',
       afterpass: 'Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept.',
       credit: 'Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0).',

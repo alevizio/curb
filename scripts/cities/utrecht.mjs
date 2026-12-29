@@ -100,6 +100,7 @@ export function cityJson({ bounds, neighborhoods, fetched }) {
       from: 'met data van RDW en Rijkswaterstaat', no: 'BETAALD<br>PARKEREN', days: 'MA T/M ZO', time: '9 <span class="to">–</span> 23 <small>UUR</small>', tow: '',
       plate: 'Betaald <em>tot 23:00</em>' },
     words_nl: {
+      tagline: 'de tijden en tarieven van betaald parkeren in elke straat',   // the Dutch copy's description and heading (city-page.mjs)
       rule: 'De betaalzones van Utrecht rekenen in hun tijden: de binnenstad (zone A1) maandag tot en met zaterdag van 7.00 tot 1.00 uur en zondag van 9.00 tot 23.00 uur, de wijken eromheen (zone A2) elke dag van 9.00 tot 23.00 uur, en verder weg (zone BC) elk gebied op eigen tijden, soms alleen op doordeweekse ochtenden. In 2027 kost een uur € 8,30 in A1, € 7,19 in A2 en € 5,53 in BC.',
       afterpass: 'Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept.',
       credit: 'Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0).',
