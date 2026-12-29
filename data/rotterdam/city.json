@@ -265,24 +265,6 @@
   }
  ],
  "holidays": {
-  "2026-01-01": "New Year's Day",
-  "2026-02-17": "Chinese New Year",
-  "2026-03-04": "Holi Phagwa",
-  "2026-03-20": "Eid al-Fitr",
-  "2026-04-05": "Easter Sunday",
-  "2026-04-06": "Easter Monday",
-  "2026-04-27": "King's Day",
-  "2026-05-05": "Liberation Day",
-  "2026-05-14": "Ascension Day",
-  "2026-05-18": "Rotterdam Reconstruction Day",
-  "2026-05-24": "Whit Sunday",
-  "2026-05-25": "Whit Monday",
-  "2026-05-27": "Eid al-Adha",
-  "2026-07-26": "Summer Carnival",
-  "2026-09-05": "World Port Days",
-  "2026-09-12": "Rosh Hashanah",
-  "2026-12-25": "Christmas Day",
-  "2026-12-26": "Boxing Day",
   "2027-01-01": "New Year's Day",
   "2027-12-25": "Christmas Day"
  },
@@ -336,12 +318,6 @@
    "fetched": "2026-12-18"
   },
   {
-   "name": "Tarievenoverzicht straatparkeren Rotterdam 2026 (the 2026 holidays)",
-   "url": "https://lokaleregelgeving.overheid.nl/CVDR749974",
-   "license": "Official publication",
-   "fetched": "2026-12-18"
-  },
-  {
    "name": "Verordening parkeerregulering en parkeerbelastingen 2027 (the parking ticket)",
    "url": "https://zoek.officielebekendmakingen.nl/gmb-2026-548635.html",
    "license": "Official publication",
@@ -374,7 +350,7 @@
    ]
   ],
   "alerts": "Alerts and calendar reminders run on Rotterdam time. Paid sides have none: tap your side for its hours and price.",
-  "holidays": "Christmas Day 2026 is free. Boxing Day 2026 and, in 2027, New Year's Day and Christmas Day charge as a Sunday; every other holiday has the usual hours. CURB's colors already know."
+  "holidays": "In 2027, New Year's Day and Christmas Day charge as a Sunday; every other holiday has the usual hours. CURB's colors already know."
  },
  "og": {
   "h1": "Weet waar je<br>kunt parkeren<br>in Rotterdam",
@@ -403,7 +379,7 @@
   ],
   "paidNote": "Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken",
   "paidAfterpass": "Niet betaald: een naheffingsaanslag (parkeerbon) van € 84,30 plus een uur parkeerbelasting.",
-  "holidays": "Eerste kerstdag 2026 is gratis. Op tweede kerstdag 2026 en in 2027 op nieuwjaarsdag en eerste kerstdag geldt het zondagtarief; op alle andere feestdagen gelden de gewone tijden. De kleuren van CURB houden er al rekening mee.",
+  "holidays": "In 2027 geldt op nieuwjaarsdag en eerste kerstdag het zondagtarief; op alle andere feestdagen gelden de gewone tijden. De kleuren van CURB houden er al rekening mee.",
   "fineNote": "Niet betalen, of langer parkeren dan je betaald hebt: een naheffingsaanslag (parkeerbon) van € 84,30 plus een uur parkeerbelasting tegen het tarief van die straat. Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept",
   "agency": "Gemeente Rotterdam, Parkeren",
   "hood": "buurt",
@@ -416,7 +392,6 @@
    "Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)",
    "Wijken en Buurten 2025: de buurten (CBS, via PDOK)",
    "Nadere regels parkeerregulering en parkeerbelastingen 2027 (tarieven, feestdagen, de tijden van elke straat)",
-   "Tarievenoverzicht straatparkeren Rotterdam 2026 (de feestdagen van 2026)",
    "Verordening parkeerregulering en parkeerbelastingen 2027 (de naheffingsaanslag)",
    "Marktreglement Rotterdam 2025 (de weekmarkten, waarvan de straten zijn weggelaten)"
   ]

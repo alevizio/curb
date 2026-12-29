@@ -17,10 +17,10 @@ describe('the City\'s holidays', () => {
     expect(Object.keys(AS_SUNDAY).filter((d) => d < '2027')).toHaveLength(14);
     expect(Object.keys(AS_SUNDAY).filter((d) => d >= '2027')).toEqual(['2027-01-01', '2027-12-25']);
     expect(HOLIDAYS['2026-12-26']).toBe('Boxing Day');
-    expect(city.holidays).toEqual(HOLIDAYS);
+    expect(city.holidays).toEqual({ '2027-01-01': "New Year's Day", '2027-12-25': 'Christmas Day' });   // from the build's --as-of on
   });
   it('the days charged as a Sunday get each paid side\'s Sunday hours, as rules on those dates', () => {
-    expect(data.dates.sundays).toEqual(Object.keys(AS_SUNDAY).sort());
+    expect(data.dates.sundays).toEqual(['2027-01-01', '2027-12-25']);
     expect(side('n600360933', 'R')).toContainEqual([-1, 12, 23, 0, 0, 129, 'sundays', 'p2']);
   });
   it('the register agrees but for Summer Carnival 2026 (RDW 25 July, the decree 26 July)', () => {

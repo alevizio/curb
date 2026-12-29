@@ -374,7 +374,7 @@ export async function runCity(cfg, root) {
   log(`${nwb.length} NWB segments, ${wkd.length} parking surface stretches, ${buurten.length} neighbourhoods; RDW: ${rdw.areas.length} area regulations, ${rdw.hours.length} windows, ${rdw.fares.length} fare parts`);
 
   const day = asOf.replace(/-/g, ''), areas = paidAreas(rdw, day), F = frame(cfg.lat, cfg.lon);
-  const sundays = [...(cfg.sundays || [])].sort();
+  const sundays = (cfg.sundays || []).filter((d) => d >= asOf).sort();   // the days still to come: a past one only lengthens every street's line
   const r = buildSides({ nwb, gme, wkd, areas, buurten, F, zoneOf: cfg.zoneOf || (() => ''), sundays, sundaysName: sundays.length ? 'sundays' : '', runOnHolidays: !!cfg.runOnHolidays, markets: cfg.markets });
   const sideCount = Object.values(r.kinds).reduce((t, v) => t + v, 0);
   log(`${areas.length} paid areas as of ${asOf}; ${r.out.length} blocks, ${sideCount} sides`, r.kinds, `${r.rules} rules; skipped`, tally(r.skipped, (x) => x.why));
@@ -396,6 +396,7 @@ export async function runCity(cfg, root) {
     return { name, bbox: bb.map((v) => v.toFixed(4)).join(',') };
   });
   const city = cfg.cityJson({ bounds, neighborhoods, areas, prices: r.prices, fetched: { nwb: fetched('nwb.json'), rdw: fetched('rdw-areas.json'), wkd: fetched('wkd.json'), cbs: fetched('buurten.json') } });
+  city.holidays = Object.fromEntries(Object.entries(city.holidays).filter(([d]) => d >= asOf));
   fs.writeFileSync(OUT + 'city.json', JSON.stringify(city, null, 1) + '\n');
   const km = (m) => +(m / 1000).toFixed(1);
   const report = {

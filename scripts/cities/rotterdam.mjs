@@ -94,7 +94,6 @@ export function cityJson({ bounds, neighborhoods, areas, fetched }) {
       { name: 'Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)', url: PAGES.nwb, license: 'CC0 1.0', licenseUrl: CC0, fetched: fetched.nwb },
       { name: 'Wijken en Buurten 2025: neighbourhoods (CBS, via PDOK)', url: CBS_PAGE, license: 'CC0 1.0', licenseUrl: CC0, fetched: fetched.cbs },
       { name: 'Nadere regels parkeerregulering en parkeerbelastingen 2027 (prices, holidays, every street\'s hours)', url: PAGES.rules2027, license: 'Official publication', fetched: '2026-12-18' },
-      { name: 'Tarievenoverzicht straatparkeren Rotterdam 2026 (the 2026 holidays)', url: PAGES.tariffs2026, license: 'Official publication', fetched: '2026-12-18' },
       { name: 'Verordening parkeerregulering en parkeerbelastingen 2027 (the parking ticket)', url: PAGES.ordinance2027, license: 'Official publication', fetched: '2026-12-18' },
       { name: 'Marktreglement Rotterdam 2025 (the weekly markets, whose stretches are left out)', url: PAGES.marketRules, license: 'Official publication', fetched: '2026-12-29' },
     ],
@@ -112,7 +111,7 @@ export function cityJson({ bounds, neighborhoods, areas, fetched }) {
       dataNotes: 'CURB\'s Rotterdam covers the City\'s paid parking areas. Each area\'s hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat\'s road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders\', disabled and car sharing bays aren\'t in these data, so they aren\'t drawn, and nor is the stretch of a weekly market, where parking is banned around the market. A street the map leaves blank is not in the data, not free.',
       faq: [['What does CURB cover in Rotterdam?', 'The City\'s paid parking areas, on the streets with parking along them: where and when you pay and what an hour costs, from the national parking register the parking apps charge by. Loading, permit holders\', disabled and car sharing bays aren\'t in the data, so they aren\'t drawn: read the signs there. A kerb outside the paid areas stays blank.']],
       alerts: 'Alerts and calendar reminders run on Rotterdam time. Paid sides have none: tap your side for its hours and price.',
-      holidays: 'Christmas Day 2026 is free. Boxing Day 2026 and, in 2027, New Year\'s Day and Christmas Day charge as a Sunday; every other holiday has the usual hours. CURB\'s colors already know.',
+      holidays: 'In 2027, New Year\'s Day and Christmas Day charge as a Sunday; every other holiday has the usual hours. CURB\'s colors already know.',
     },
     // the share card (scripts/cities/og-city.mjs) in Dutch: most of the city's paid streets
     og: { h1: 'Weet waar je<br>kunt parkeren<br>in Rotterdam', h1Size: 62, sub: 'Betaald parkeren per straatkant: de tijden en het tarief van elk gebied.',
@@ -128,7 +127,7 @@ export function cityJson({ bounds, neighborhoods, areas, fetched }) {
       faq: [['Wat laat CURB zien in Rotterdam?', 'De betaalgebieden van de gemeente, in de straten met parkeerplaatsen langs de stoep: waar en wanneer je betaalt en wat een uur kost, uit het Nationaal Parkeerregister waarmee de parkeerapps rekenen. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in de data en staan dus niet op de kaart: kijk daar naar de borden. Een stoep buiten de betaalgebieden blijft leeg.']],
       paidNote: 'Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken',
       paidAfterpass: 'Niet betaald: een naheffingsaanslag (parkeerbon) van € 84,30 plus een uur parkeerbelasting.',
-      holidays: 'Eerste kerstdag 2026 is gratis. Op tweede kerstdag 2026 en in 2027 op nieuwjaarsdag en eerste kerstdag geldt het zondagtarief; op alle andere feestdagen gelden de gewone tijden. De kleuren van CURB houden er al rekening mee.',
+      holidays: 'In 2027 geldt op nieuwjaarsdag en eerste kerstdag het zondagtarief; op alle andere feestdagen gelden de gewone tijden. De kleuren van CURB houden er al rekening mee.',
       fineNote: 'Niet betalen, of langer parkeren dan je betaald hebt: een naheffingsaanslag (parkeerbon) van € 84,30 plus een uur parkeerbelasting tegen het tarief van die straat. Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept',
       agency: 'Gemeente Rotterdam, Parkeren',
       hood: 'buurt',   // its neighbourhoods are CBS's buurten
@@ -137,7 +136,7 @@ export function cityJson({ bounds, neighborhoods, areas, fetched }) {
       // the sources' names, in the order of `sources`
       sources: ['Open Data Parkeren: de betaalgebieden, hun tijden en tarieven (RDW)', 'Wegkenmerkendatabase: parkeervlakken, waar straten parkeerplaatsen hebben (Rijkswaterstaat)',
         'Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)', 'Wijken en Buurten 2025: de buurten (CBS, via PDOK)',
-        'Nadere regels parkeerregulering en parkeerbelastingen 2027 (tarieven, feestdagen, de tijden van elke straat)', 'Tarievenoverzicht straatparkeren Rotterdam 2026 (de feestdagen van 2026)',
+        'Nadere regels parkeerregulering en parkeerbelastingen 2027 (tarieven, feestdagen, de tijden van elke straat)',
         'Verordening parkeerregulering en parkeerbelastingen 2027 (de naheffingsaanslag)', 'Marktreglement Rotterdam 2025 (de weekmarkten, waarvan de straten zijn weggelaten)'],
     },
   };

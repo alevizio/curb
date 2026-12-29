@@ -22,8 +22,8 @@ people's names.
 - **Built as of 1 January 2027** (`--as-of 2027-01-01`), the day it went public: the 2027 prices (€7.32 an hour in the centre, €5.08 in
   the ring, €3.04 elsewhere, from €7.20, €5.00 and €3.00) and the 2027 holiday list.
 - **The stretch of a weekly market is left out** (below): parking is banned there around the market, hours the register prices as paid.
-- **Holidays**: Christmas Day 2026 is free, Boxing Day 2026 charges as a Sunday; in 2027 only New Year's Day and Christmas Day are on
-  the City's list, both as a Sunday. Every other holiday is an ordinary day.
+- **Holidays**: in 2027 only New Year's Day and Christmas Day are on the City's list, both charged as a Sunday. Every other holiday is
+  an ordinary day. A build lists the days from its `--as-of` on, so 2026's (below) are not on the pages.
 - **Street View**: the 10 sides read on 18 December 2026: 7 agree, 1 partly, 0 disagree, 2 inconclusive (below).
 
 ## How parking works
@@ -159,8 +159,7 @@ block, as the map draws it. The partly (R2) is a taxi rank for permit holders on
 9:00–23:00 · zondag, 12:00–23:00", the Stop & Shop line "Stop & Shop: € 0,20 het eerste half uur" (city.json `words_nl.zones`), dates
 day first, the 24 hour clock; the neighbourhoods are "buurten" (`words_nl.hood`). Paid sides have no alerts, so there is no push to
 word; the parking timer's push is Dutch from a Dutch page. The readable pages (`/rotterdam/about`, `/rotterdam/n`) come with the
-launch; their holiday table needs the 2026 days' Dutch names (Chinees Nieuwjaar, Wederopbouwdag Rotterdam...), added to
-`lib/i18n-nl.js` in the launch commit.
+launch.
 
 ## Open questions
 
