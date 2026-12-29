@@ -1143,6 +1143,7 @@ Sources:
 - Nadere regels parkeerregulering en parkeerbelastingen 2027 (prices, holidays, every street's hours) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2026-567243.html
 - Tarievenoverzicht straatparkeren Rotterdam 2026 (the 2026 holidays) (license: Official publication): https://lokaleregelgeving.overheid.nl/CVDR749974
 - Verordening parkeerregulering en parkeerbelastingen 2027 (the parking ticket) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2026-548635.html
+- Marktreglement Rotterdam 2025 (the weekly markets, whose stretches are left out) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2025-268851.html
 
 ## Sacramento, California
 
@@ -1530,6 +1531,7 @@ Sources:
 - Wijken en Buurten 2025: neighbourhoods (CBS, via PDOK) (license: CC0 1.0): https://www.pdok.nl/introductie/-/article/cbs-wijken-en-buurten
 - Verordening parkeerbelastingen gemeente Utrecht 2027 (the zones, their prices, the parking ticket) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2026-537252.html
 - Aanwijzingsbesluit parkeerapparatuurplaatsen, change of 1 January 2027 (Sunday hours in zones A1 and A2) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2026-558915.html
+- Inrichtingsplan markten gemeente Utrecht (the weekly markets, whose stretches are left out) (license: Official publication): https://zoek.officielebekendmakingen.nl/gmb-2024-484501.html
 
 ## Valencia, Spain
 

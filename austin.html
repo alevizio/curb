@@ -1047,7 +1047,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>73 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>75 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1147,7 +1147,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">73 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">75 cities</b>.</p>
   <p>You're on Austin's map. Most central Austin curbs are paid, at a pay station or in the Park ATX app, downtown until midnight Wednesday to Saturday. On residential permit streets, only cars with the area's permit may park in the posted hours. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>Clear</span>
@@ -1220,7 +1220,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="austin";</script>
-<script src="/lib/city-configs.js?v=aea6e121"></script>
+<script src="/lib/city-configs.js?v=19a1d9b5"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
@@ -3851,6 +3851,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"saint-paul","name":"Saint Paul","region":"Minnesota","path":"/saint-paul","center":[44.9395,-93.146],"bounds":[[44.8858,-93.2128],[44.997,-92.9994]]},
 {"id":"sherbrooke","name":"Sherbrooke","region":"Quebec","path":"/sherbrooke","center":[45.401,-71.8924],"bounds":[[45.3002,-72.1087],[45.5241,-71.8121]]},
 {"id":"lisbon","name":"Lisbon","region":"Portugal","path":"/lisbon","center":[38.733,-9.146],"bounds":[[38.6921,-9.2139],[38.7953,-9.092]]},
+{"id":"rotterdam","name":"Rotterdam","region":"Netherlands","path":"/rotterdam","center":[51.9195,4.4772],"bounds":[[51.8645,4.407],[51.9929,4.6003]]},
 {"id":"florence","name":"Florence","region":"Italy","path":"/florence","center":[43.7765,11.2585],"bounds":[[43.7312,11.1551],[43.8232,11.3279]]},
 {"id":"rochester-mn","name":"Rochester","region":"Minnesota","path":"/rochester-mn","center":[44.031,-92.47],"bounds":[[43.8845,-92.5734],[44.1082,-92.389]]},
 {"id":"copenhagen","name":"Copenhagen","region":"Denmark","path":"/copenhagen","center":[55.6786,12.5737],"bounds":[[55.617,12.4514],[55.7335,12.6453]]},
@@ -3862,6 +3863,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"duluth","name":"Duluth","region":"Minnesota","path":"/duluth","center":[46.8051,-92.0866],"bounds":[[46.6541,-92.2779],[46.8805,-91.9257]]},
 {"id":"geneva","name":"Geneva","region":"Switzerland","path":"/geneva","center":[46.2017,6.1466],"bounds":[[46.139251,5.965679],[46.3116,6.265323]]},
 {"id":"strasbourg","name":"Strasbourg","region":"France","path":"/strasbourg","center":[48.5833,7.7458],"bounds":[[48.522112,7.687372],[48.627224,7.805125]]},
+{"id":"utrecht","name":"Utrecht","region":"Netherlands","path":"/utrecht","center":[52.0907,5.1186],"bounds":[[52.0584,5.0553],[52.1161,5.1574]]},
 {"id":"casey","name":"Casey","region":"Australia","path":"/casey","center":[-38.0362,145.3478],"bounds":[[-38.2273,145.2275],[-37.9552,145.3852]]},
 {"id":"buffalo","name":"Buffalo","region":"New York","path":"/buffalo","center":[42.9125,-78.8765],"bounds":[[42.8261,-78.912],[42.9644,-78.799]]},
 {"id":"paterson","name":"Paterson","region":"New Jersey","path":"/paterson","center":[40.9165,-74.1718],"bounds":[[40.8847,-74.2095],[40.945,-74.1272]]},

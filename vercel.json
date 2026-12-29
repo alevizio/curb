@@ -1339,6 +1339,10 @@
       "destination": "/utrecht.html"
     },
     {
+      "source": "/utrecht/nl",
+      "destination": "/utrecht/nl.html"
+    },
+    {
       "source": "/rotterdam/about",
       "destination": "/rotterdam/about.html"
     },
@@ -1361,6 +1365,14 @@
     {
       "source": "/utrecht/n/:slug",
       "destination": "/utrecht/n/:slug.html"
+    },
+    {
+      "source": "/rotterdam",
+      "destination": "/rotterdam.html"
+    },
+    {
+      "source": "/rotterdam/nl",
+      "destination": "/rotterdam/nl.html"
     },
     {
       "source": "/tickets",

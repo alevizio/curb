@@ -7,6 +7,9 @@
 <title>Utrecht Parking Map: Paid Zones, Hours and Prices | CURB</title>
 <meta name="description" content="Utrecht parking rules, block by block: the paid parking hours and prices of its streets. Free, with alerts, from the national parking register (RDW) and Rijkswaterstaat's road data.">
 <link rel="canonical" href="https://curb.guide/utrecht">
+<link rel="alternate" hreflang="en" href="https://curb.guide/utrecht">
+<link rel="alternate" hreflang="nl" href="https://curb.guide/utrecht/nl">
+<link rel="alternate" hreflang="x-default" href="https://curb.guide/utrecht">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"CURB Utrecht","url":"https://curb.guide/utrecht","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"isAccessibleForFree":true,"description":"Utrecht parking rules, block by block: the paid parking hours and prices of its streets. Free, with alerts, from the national parking register (RDW) and Rijkswaterstaat's road data.","image":"https://curb.guide/og-utrecht.png?v=1","areaServed":{"@type":"City","name":"Utrecht, Netherlands"},"publisher":{"@type":"Organization","name":"CURB","url":"https://curb.guide/"}}
 </script>
@@ -954,7 +957,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   .facts>div{display:flex;flex-direction:column;gap:3px;padding:0 8px;border-left:1px solid rgba(23,21,15,.18);min-width:0}
   .facts>div:first-child{border-left:0;padding-left:0}
   .facts .fl{font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);white-space:nowrap}
-  .facts .fv{font-size:15.5px;font-weight:800;line-height:1.15}
+  .facts .fv{font-size:15.5px;font-weight:800;line-height:1.15;text-wrap:balance}  /* two lines split evenly, never a word alone: "Thu 3pm / to 3am" (owner, 2026-12-23) */
   .fv.red,.fv.tk{color:var(--red-text)} .fv.amber{color:var(--amber-text)} .fv.green{color:var(--green-text)}
   .peek .afterpass{margin:10px 0 0;font-size:12.5px}
   .verdict.now~.afterpass{padding:9px 11px;border:1.5px solid var(--red);border-radius:12px;background:rgba(193,18,31,.09);color:var(--ink);font-weight:700}
@@ -1052,7 +1055,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
         </button>
         <a class="im-item" href="/cities" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3.5 6v14L9 18l6 2 5.5-2V4L15 6 9 4Z"/><path d="M9 4v14M15 6v14"/></svg></span>
-          <span class="im-tx"><b>Cities</b><small>72 cities, or ask for yours</small></span>
+          <span class="im-tx"><b>Cities</b><small>75 cities, or ask for yours</small></span>
         </a>
         <a class="im-item" href="/about" role="menuitem">
           <span class="im-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
@@ -1156,12 +1159,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 
 <div class="welcome" id="welcome" role="dialog" aria-label="Welcome to CURB">
   <div class="big wmark"><img class="clogo" src="/icons/logo.svg" alt="" aria-hidden="true"></div>
-  <p class="wlead">Street sweeping maps for <b class="ncities">72 cities</b>.</p>
+  <p class="wlead">Street sweeping maps for <b class="ncities">75 cities</b>.</p>
   <p>You're on Utrecht's map. Utrecht's paid parking zones charge in their hours: the city centre (zone A1) Monday to Saturday 7 AM to 1 AM and Sunday 9 AM to 11 PM, around it (zone A2) every day 9 AM to 11 PM, and further out (zone BC) each area at its own hours, some only on weekday mornings. In 2027 an hour costs €8.30 in A1, €7.19 in A2 and €5.53 in BC. Tap where you parked for the rules.</p>
   <div class="wkey">
-    <span class="k"><i style="background:var(--green)"></i>clear</span>
-    <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
-    <span class="k"><i style="background:var(--red)"></i>move it now</span>
+    <span class="k"><i style="background:var(--meter)"></i>Paid</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
   <a class="wabout" href="/utrecht/about">How it works →</a>
@@ -1227,10 +1228,10 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
      stale-while-revalidate, so a fresh page could otherwise run against a cached older core. -->
 <script src="/lib/sweep-core.js?v=9"></script>
 <script>window.CURB_CITY="utrecht";</script>
-<script src="/lib/city-configs.js?v=e4c7fd51"></script>
+<script src="/lib/city-configs.js?v=19a1d9b5"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
-<script src="/lib/i18n-nl.js?v=28f1be64"></script>
-<script>window.CURB_NL&&CURB_NL.startI18n([["Utrecht's paid parking zones charge in their hours: the city centre (zone A1) Monday to Saturday 7 AM to 1 AM and Sunday 9 AM to 11 PM, around it (zone A2) every day 9 AM to 11 PM, and further out (zone BC) each area at its own hours, some only on weekday mornings. In 2027 an hour costs €8.30 in A1, €7.19 in A2 and €5.53 in BC.","De betaalzones van Utrecht rekenen in hun tijden: de binnenstad (zone A1) maandag tot en met zaterdag van 7.00 tot 1.00 uur en zondag van 9.00 tot 23.00 uur, de wijken eromheen (zone A2) elke dag van 9.00 tot 23.00 uur, en verder weg (zone BC) elk gebied op eigen tijden, soms alleen op doordeweekse ochtenden. In 2027 kost een uur € 8,30 in A1, € 7,19 in A2 en € 5,53 in BC."],[" Tap where you parked for the rules."," Tik waar je geparkeerd staat voor de regels."],["You're on Utrecht's map.","Je bent op de kaart van Utrecht."],[" Built on the City's open data."," Gemaakt met de open data van de gemeente."],["Loading, permit holders' and disabled bays aren't on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed.","Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept."],["CURB's Utrecht covers the City's paid parking zones. Each area's hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat's road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders', disabled and car sharing bays aren't in these data, so they aren't drawn. A street the map leaves blank is not in the data, not free.","CURB toont in Utrecht de betaalzones van de gemeente. De tijden en tarieven van elk gebied komen uit het Nationaal Parkeerregister (RDW), waarmee de parkeerapps rekenen; waar een straat parkeerplaatsen heeft, komt uit de wegdata van Rijkswaterstaat (de parkeervlakken van de landelijke topografie). Elke kant met parkeerplaatsen toont de tijden en het tarief van het gebied waarin hij ligt. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in deze data en staan dus niet op de kaart. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis."],["Alerts and calendar reminders run on Utrecht time. Paid sides have none: tap your side for its hours and price.","Meldingen en agenda-herinneringen volgen de Utrechtse tijd. Betaalde kanten krijgen er geen: tik op je kant voor de tijden en het tarief."],["Pay with a parking app or at the parking meter, with your licence plate","Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken"],["Not paying: a parking ticket (naheffingsaanslag) of €78.41 plus the parking tax for the time parked.","Niet betaald: een naheffingsaanslag (parkeerbon) van € 78,41 plus de parkeerbelasting voor de tijd dat je er stond."],["Parking data: RDW and Rijkswaterstaat (CC0). Streets: NWB, Rijkswaterstaat (CC0).","Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0)."],["Parking data: RDW and Rijkswaterstaat (CC0). Streets: NWB, Rijkswaterstaat (CC0)","Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0)"]],{"hood":"buurt"});</script>
+<script src="/lib/i18n-nl.js?v=43077a6e"></script>
+<script>window.CURB_NL&&CURB_NL.startI18n([["Utrecht's paid parking zones charge in their hours: the city centre (zone A1) Monday to Saturday 7 AM to 1 AM and Sunday 9 AM to 11 PM, around it (zone A2) every day 9 AM to 11 PM, and further out (zone BC) each area at its own hours, some only on weekday mornings. In 2027 an hour costs €8.30 in A1, €7.19 in A2 and €5.53 in BC.","De betaalzones van Utrecht rekenen in hun tijden: de binnenstad (zone A1) maandag tot en met zaterdag van 7.00 tot 1.00 uur en zondag van 9.00 tot 23.00 uur, de wijken eromheen (zone A2) elke dag van 9.00 tot 23.00 uur, en verder weg (zone BC) elk gebied op eigen tijden, soms alleen op doordeweekse ochtenden. In 2027 kost een uur € 8,30 in A1, € 7,19 in A2 en € 5,53 in BC."],[" Tap where you parked for the rules."," Tik waar je geparkeerd staat voor de regels."],["You're on Utrecht's map.","Je bent op de kaart van Utrecht."],[" Built on the City's open data."," Gemaakt met de open data van de gemeente."],["Loading, permit holders' and disabled bays aren't on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed.","Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept."],["CURB's Utrecht covers the City's paid parking zones. Each area's hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat's road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders', disabled and car sharing bays aren't in these data, so they aren't drawn, and nor is the stretch of a weekly market, where parking is banned around the market. A street the map leaves blank is not in the data, not free.","CURB toont in Utrecht de betaalzones van de gemeente. De tijden en tarieven van elk gebied komen uit het Nationaal Parkeerregister (RDW), waarmee de parkeerapps rekenen; waar een straat parkeerplaatsen heeft, komt uit de wegdata van Rijkswaterstaat (de parkeervlakken van de landelijke topografie). Elke kant met parkeerplaatsen toont de tijden en het tarief van het gebied waarin hij ligt. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in deze data en staan dus niet op de kaart, en de straat van een weekmarkt ook niet: rond de markt geldt daar een parkeerverbod. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis."],["Alerts and calendar reminders run on Utrecht time. Paid sides have none: tap your side for its hours and price.","Meldingen en agenda-herinneringen volgen de Utrechtse tijd. Betaalde kanten krijgen er geen: tik op je kant voor de tijden en het tarief."],["the paid parking hours and prices of its streets","de tijden en tarieven van betaald parkeren in elke straat"],["Pay with a parking app or at the parking meter, with your licence plate","Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken"],["Not paying: a parking ticket (naheffingsaanslag) of €78.41 plus the parking tax for the time parked.","Niet betaald: een naheffingsaanslag (parkeerbon) van € 78,41 plus de parkeerbelasting voor de tijd dat je er stond."],["Parking data: RDW and Rijkswaterstaat (CC0). Streets: NWB, Rijkswaterstaat (CC0).","Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0)."],["Parking data: RDW and Rijkswaterstaat (CC0). Streets: NWB, Rijkswaterstaat (CC0)","Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0)"],["Utrecht Parking Map: Paid Zones, Hours and Prices","Parkeerregels in Utrecht: kaart, straat voor straat"],["Utrecht parking rules, block by block: the paid parking hours and prices of its streets. Free, with alerts, from the national parking register (RDW) and Rijkswaterstaat's road data.","Parkeerregels in Utrecht, straat voor straat: de tijden en tarieven van betaald parkeren in elke straat. Gratis, met meldingen, uit de open data van de gemeente."],["Parking rules block by block, with alerts. From the national parking register (RDW) and Rijkswaterstaat's road data.","Parkeerregels straat voor straat, met meldingen. Uit de open data van de gemeente."],["Utrecht parking rules block by block, with alerts.","Parkeerregels in Utrecht, straat voor straat, met meldingen."],["Know where to park in Utrecht","Weet waar je kunt parkeren in Utrecht"]],{"hood":"buurt"});</script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -2379,7 +2380,10 @@ function openSheet(group, activeKey){
   const _other=others.filter(o=>o.ns).sort((a,b)=>a.ns.start-b.ns.start)[0]||others.find(o=>seasonFor(o.rows,o.ns));  // else one the City extended
   const _otherSeason=_other&&seasonFor(_other.rows,_other.ns);
   const _otherKind=!_other&&others.map(o=>o.kind||sideKind(o.rows)).find(Boolean);
-  if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:sweepWords(_other.ns,now).head,'']);
+  // a rule already on across the street reads "now", in red, as the car pill counts it, never by the start it is past (until
+  // 2026-12-26 a Paris delivery bay, no parking 7 to 20, read "lun. 7 h" at Monday 6 PM)
+  const _otherOn=!_otherSeason&&!!_other&&!!_other.ns&&now>=_other.ns.start&&now<_other.ns.end;
+  if(_other)_facts.push([others.length>1?'Other sides':'Other side',_otherSeason?_otherSeason.short:_otherOn?'now':sweepWords(_other.ns,now).head,_otherOn?'red':'']);
   else if(_otherKind)_facts.push([others.length>1?'Other sides':'Other side',KIND[_otherKind].fact,_otherKind==='free'?'green':'']);
   const factsHtml=_pcard+(_facts.length?`<div class="facts">${_facts.map(([l,v,c])=>`<div><span class="fl">${l}</span><span class="fv ${c}">${v}</span></div>`).join('')}</div>`:'')
     +(_kind==='paid'&&_cfg&&_cfg.paidNote?`<div class="asched">${_cfg.paidNote}</div>`:'');   // city.json paidNote: when it's free, how to pay
@@ -2445,7 +2449,7 @@ function openSheet(group, activeKey){
     </details>`:''}
     <details class="noted">
       <summary>The <b>posted sign</b> wins. Temporary signs &amp; holidays override. <b class="dn">Data notes ▸</b></summary>
-      <p>CURB's Utrecht covers the City's paid parking zones. Each area's hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat's road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders', disabled and car sharing bays aren't in these data, so they aren't drawn. A street the map leaves blank is not in the data, not free. Alerts and calendar reminders run on Utrecht time. Paid sides have none: tap your side for its hours and price.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
+      <p>CURB's Utrecht covers the City's paid parking zones. Each area's hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat's road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders', disabled and car sharing bays aren't in these data, so they aren't drawn, and nor is the stretch of a weekly market, where parking is banned around the market. A street the map leaves blank is not in the data, not free. Alerts and calendar reminders run on Utrecht time. Paid sides have none: tap your side for its hours and price.</p>${GRADES&&GRADES.b[group.cnn]?'<p>Hill grades are measured from USGS elevation data, so treat them as close, not exact.</p>':''}
     </details>
     <div class="signfix"><a href="${_report}" target="_blank" rel="noopener" id="signfixLink">Doesn't match the posted sign? <b>Report a fix →</b></a></div>`;
   // the sheet can open before data/grades.json lands (a block link, right after parking): fill the card in then
@@ -3828,6 +3832,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"new-york","name":"New York City","region":"New York","path":"/new-york","center":[40.7835,-73.9765],"bounds":[[40.498323,-74.254958],[40.915111,-73.700021]]},
 {"id":"chicago","name":"Chicago","region":"Illinois","path":"/chicago","center":[41.8985,-87.6559],"bounds":[[41.645,-87.847],[42.023,-87.524]]},
 {"id":"los-angeles","name":"Los Angeles","region":"California","path":"/los-angeles","center":[34.0635,-118.301],"bounds":[[33.72424,-118.64078],[34.32274,-118.16039]]},
+{"id":"vienna","name":"Vienna","region":"Austria","path":"/vienna","center":[48.2004,16.3488],"bounds":[[48.123042,16.201852],[48.303747,16.546574]]},
 {"id":"calgary","name":"Calgary","region":"Alberta","path":"/calgary","center":[51.0453,-114.0705],"bounds":[[50.7977,-114.3054],[51.2125,-113.8598]]},
 {"id":"milwaukee","name":"Milwaukee","region":"Wisconsin","path":"/milwaukee","center":[42.99,-87.895],"bounds":[[42.9208,-88.0677],[43.1948,-87.8671]]},
 {"id":"edmonton","name":"Edmonton","region":"Alberta","path":"/edmonton","center":[53.5422,-113.4947],"bounds":[[53.3377,-113.7143],[53.7161,-113.2861]]},
@@ -3839,6 +3844,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"amsterdam","name":"Amsterdam","region":"Netherlands","path":"/amsterdam","center":[52.3667,4.886],"bounds":[[52.2872,4.7626],[52.4265,5.0586]]},
 {"id":"denver","name":"Denver","region":"Colorado","path":"/denver","center":[39.745,-104.95],"bounds":[[39.6144,-105.1099],[39.9141,-104.5997]]},
 {"id":"brisbane","name":"Brisbane","region":"Australia","path":"/brisbane","center":[-27.4698,153.0251],"bounds":[[-27.6598,152.807],[-27.2885,153.1929]]},
+{"id":"prague","name":"Prague","region":"Czech Republic","path":"/prague","center":[50.0755,14.4378],"bounds":[[49.9623,14.2833],[50.1463,14.6907]]},
 {"id":"oakland","name":"Oakland","region":"California","path":"/oakland","center":[37.8135,-122.2555],"bounds":[[37.72554,-122.303556],[37.853888,-122.138676]]},
 {"id":"madrid","name":"Madrid","region":"Spain","path":"/madrid","center":[40.4265,-3.7005],"bounds":[[40.378036,-3.742326],[40.489555,-3.641305]]},
 {"id":"la-county","name":"Unincorporated LA County","region":"California","path":"/la-county","center":[34.0352,-118.1598],"bounds":[[33.84663,-118.25645],[34.21669,-117.83765]]},
@@ -3848,6 +3854,7 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"riverside","name":"Riverside","region":"California","path":"/riverside","center":[33.961,-117.3915],"bounds":[[33.8676,-117.5284],[34.0237,-117.2738]]},
 {"id":"stockholm","name":"Stockholm","region":"Sweden","path":"/stockholm","center":[59.3165,18.0715],"bounds":[[59.2291,17.7939],[59.422,18.1955]]},
 {"id":"boston","name":"Boston","region":"Massachusetts","path":"/boston","center":[42.355,-71.0656],"bounds":[[42.24,-71.18],[42.4,-70.99]]},
+{"id":"sao-paulo","name":"São Paulo","region":"Brazil","path":"/sao-paulo","center":[-23.5615,-46.656],"bounds":[[-23.6689,-46.7331],[-23.4882,-46.4004]]},
 {"id":"den-haag","name":"Den Haag","region":"Netherlands","path":"/den-haag","center":[52.0786,4.3007],"bounds":[[52.0138,4.2096],[52.1192,4.4235]]},
 {"id":"trois-rivieres","name":"Trois-Rivières","region":"Quebec","path":"/trois-rivieres","center":[46.3445,-72.544],"bounds":[[46.279,-72.7717],[46.4614,-72.4255]]},
 {"id":"saint-paul","name":"Saint Paul","region":"Minnesota","path":"/saint-paul","center":[44.9395,-93.146],"bounds":[[44.8858,-93.2128],[44.997,-92.9994]]},
@@ -3878,8 +3885,8 @@ const CITY_MAPS=[{"id":"sf","name":"San Francisco","region":"California","path":
 {"id":"camden","name":"Camden","region":"United Kingdom","path":"/camden","center":[51.5418,-0.1468],"bounds":[[51.5109,-0.2152],[51.5737,-0.1042]]},
 {"id":"santa-monica","name":"Santa Monica","region":"California","path":"/santa-monica","center":[34.011,-118.4654],"bounds":[[33.9958,-118.5172],[34.0519,-118.4468]]},
 {"id":"glendale","name":"Glendale","region":"California","path":"/glendale","center":[34.1469,-118.2469],"bounds":[[34.1173,-118.3065],[34.2234,-118.2261]]},
+{"id":"sydney","name":"Sydney","region":"Australia","path":"/sydney","center":[-33.8915,151.2595],"bounds":[[-33.9198,151.1519],[-33.7527,151.2967]]},
 {"id":"revere","name":"Revere","region":"Massachusetts","path":"/revere","center":[42.4085,-71.012],"bounds":[[42.392,-71.033],[42.4474,-70.9608]]},
-{"id":"sydney","name":"Sydney","region":"Australia","path":"/sydney","center":[-33.8915,151.2595],"bounds":[[-33.9197,151.1519],[-33.7528,151.2967]]},
 {"id":"grand-rapids","name":"Grand Rapids","region":"Michigan","path":"/grand-rapids","center":[42.974,-85.688],"bounds":[[42.8837,-85.7517],[43.029,-85.5687]]},
 {"id":"berkeley","name":"Berkeley","region":"California","path":"/berkeley","center":[37.8765,-122.29],"bounds":[[37.8463,-122.3198],[37.9049,-122.2346]]},
 {"id":"austin","name":"Austin","region":"Texas","path":"/austin","center":[30.2686,-97.7428],"bounds":[[30.1435,-97.8864],[30.4591,-97.6026]]},
@@ -4352,7 +4359,7 @@ map.whenReady(()=>{drawOutlines();drawCityPins();chromeAtZoom();});
 let dayChips=[];
 // Approx citywide blocks swept per weekday (distinct cnn, yhqp-riqs, 2026-06-13).
 // Refresh if the sweep dataset changes materially; kept rounded so drift doesn't matter.
-const DAY_BLOCKS=[894,2865,2865,2865,2865,2865,1665];  // Sun..Sat, JS getDay order
+const DAY_BLOCKS=[887,2848,2848,2848,2848,2848,1653];  // Sun..Sat, JS getDay order
 const FULLDAY=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function dayHeadsUp(v){
   const n=DAY_BLOCKS[v]; if(n==null||!n)return;
