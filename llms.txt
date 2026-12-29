@@ -82,7 +82,7 @@ for its next sweep) and its rules page, and remind them the posted sign wins.
 - [Syracuse, New York](https://curb.guide/syracuse): odd/even parking, $40 to $75 ticket, tow on some streets. Rules in plain words: https://curb.guide/syracuse/about. Rules as JSON: https://curb.guide/data/syracuse/city.json
 - [Toronto, Ontario](https://curb.guide/toronto): winter parking, $50 ticket, tow on some streets. Rules in plain words: https://curb.guide/toronto/about. Rules as JSON: https://curb.guide/data/toronto/city.json
 - [Trois-Rivières, Quebec](https://curb.guide/trois-rivieres): night parking, $60 ticket, tow on some streets. Rules in plain words: https://curb.guide/trois-rivieres/about. Rules as JSON: https://curb.guide/data/trois-rivieres/city.json
-- [Unincorporated LA County, California](https://curb.guide/la-county): street sweeping, $60 ticket. Rules in plain words: https://curb.guide/la-county/about. Rules as JSON: https://curb.guide/data/la-county/city.json
+- [Unincorporated LA County, California](https://curb.guide/la-county): street sweeping, $63 ticket. Rules in plain words: https://curb.guide/la-county/about. Rules as JSON: https://curb.guide/data/la-county/city.json
 - [Utrecht, Netherlands](https://curb.guide/utrecht): parking rules, €78.41 ticket. Rules in plain words: https://curb.guide/utrecht/about. Rules as JSON: https://curb.guide/data/utrecht/city.json
 - [Valencia, Spain](https://curb.guide/valencia): parking rules. Rules in plain words: https://curb.guide/valencia/about. Rules as JSON: https://curb.guide/data/valencia/city.json
 - [Vienna, Austria](https://curb.guide/vienna): parking rules, €50 ticket, tow on some streets. Rules in plain words: https://curb.guide/vienna/about. Rules as JSON: https://curb.guide/data/vienna/city.json
