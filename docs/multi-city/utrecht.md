@@ -87,6 +87,11 @@ page read gives the others', and the register doesn't mention the markets.
 
 Every market in the Inrichtingsplan is placed; the Oudegracht market's stretch is the one not placed from an official source.
 
+The paid kerbs by those markets that bear another street's name were read in Google Street View on 29 December 2026: no market sign on
+any, so they stay paid. Predikherenkerkhof, at Breedstraat's west end, has the ordinary paid sign
+([May 2023](https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=52.095200,5.118080&heading=181&pitch=3&fov=12)), and so has Wijde Begijnestraat at its east end (Dec 2020, its hours hard
+to read); Drift by the Janskerkhof (Dec 2020) and Trumanlaan by the Van Starkenborghhof (Aug 2026) have marked bays and no sign about a market.
+
 ## Result (29 December 2026, as of 1 January 2027)
 
 2,848 blocks, 4,156 sides (1,308 blocks with both), all paid, 205.7 km of kerb. 24,538 rules; `segments.json` 1.51 MB. 72

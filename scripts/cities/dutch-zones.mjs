@@ -242,18 +242,20 @@ export function stretchWeek(paid) {
  * the market on its stretch, or null. Parking is banned on a market's stretch around the market (Breedstraat's sign in Utrecht: Friday
  * 7 PM to Saturday 4 PM, with towing), hours the register still prices as paid, so sideRules leaves its sides out, never drawn
  * (Amsterdam's rule for its market streets). A block is on a market when it bears the market's street or square name (`streets`) and
- * comes within `within` metres of `at` ([lon, lat]: the market's square, or the City's address for it).
+ * comes within `within` metres of `at` ([lon, lat]: the market's square, or the City's address for it). A square's kerbs can bear other
+ * streets' names (the Visserijplein's in Rotterdam): those are the market's `kerbs`, 'n<block> <L or R>', typed from its signs.
  */
 export function marketOf(markets, F) {
   const dist = (a, b) => { const [ax, ay] = F.xy(a), [bx, by] = F.xy(b); return Math.hypot(ax - bx, ay - by); };
-  return (b) => markets.find((m) => m.streets.includes(b.name) && b.coords.some((c) => dist(c, m.at) <= m.within)) || null;
+  return (b, lr) => markets.find((m) => (m.kerbs || []).includes(`n${b.id} ${lr}`)
+    || (m.streets.includes(b.name) && b.coords.some((c) => dist(c, m.at) <= m.within))) || null;
 }
 export const MARKET_WHY = 'the stretch of a weekly market';
 
 /**
  * Every side with parking along it → its CURB rules, or why it was left out. `paidAt` (paidAtFor), `zoneOf(stretches)` the card's
  * zone words for a side (or ''), `holidays`: { sundays: [ISO dates priced as a Sunday], sundaysName, runOnHolidays (paid hours
- * charge on holidays too: flag 1) }, `marketOf(block)` the weekly market on a block's stretch (marketOf above), whose sides are left
+ * charge on holidays too: flag 1) }, `marketOf(block, side)` the weekly market on a side's stretch (marketOf above), whose sides are left
  * out. → { kept: Map(block id → { b, sides: { L|R: { rules, kind, areas, rates, fares, multi } } }),
  *   skipped: [{ c, side, s, why, cover, market? }], prices (the file's `paid` table), lens (m of kerb by kind) }
  */
@@ -269,7 +271,7 @@ export function sideRules(sides, blocks, paidAt, { zoneOf = () => '', sundays = 
     const r = sideWeek(bays);
     if (r.skip) { skip(r.skip === 'bays of an unknown rule' ? 'half of it or more outside every paid area' : r.skip); continue; }
     // a side that would be drawn, on a market's stretch: left out, so the count of those is the count the market costs
-    const market = marketOf(b);
+    const market = marketOf(b, lr);
     if (market) { skip(MARKET_WHY, market); continue; }
     let rules = rulesOf(r, { sundays, sundaysName });
     if (runOnHolidays) rules = rules.map((x) => (x[5] & FLAG.PAID ? [...x.slice(0, 5), x[5] | FLAG.NOT_SUSPENDED, ...x.slice(6)] : x));

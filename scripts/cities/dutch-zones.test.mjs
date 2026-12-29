@@ -168,4 +168,10 @@ describe('a weekly market\'s stretch', () => {
     expect(on({ name: 'Breedstraat', coords: [[4.485, 51.923], [4.486, 51.923]] })).toBe(null);   // 450 m away: another stretch of the street
     expect(on({ name: 'Dwarsstraat', coords: [[4.48, 51.92], [4.481, 51.92]] })).toBe(null);
   });
+  it('is also a kerb of the market\'s square that bears another street\'s name, on that side only', () => {
+    const square = { ...markets[0], kerbs: ['n12 R'] }, side = marketOf([square], F), b = { id: '12', name: 'Dwarsstraat', coords: [[4.485, 51.923], [4.486, 51.923]] };
+    expect(side(b, 'R')).toBe(square);
+    expect(side(b, 'L')).toBe(null);
+    expect(side({ ...b, id: '13' }, 'R')).toBe(null);
+  });
 });

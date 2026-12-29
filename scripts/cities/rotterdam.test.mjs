@@ -65,16 +65,20 @@ describe('the weekly markets', () => {
     expect(report.markets.sources).toHaveLength(2);
     expect(Object.keys(leftOut)).toEqual(MARKETS.map((m) => m.name));
   });
-  it('leave out the Binnenrotte\'s, Eendrachtsplein\'s, Afrikaanderplein\'s, Noordplein\'s and Herenwaard\'s paid sides, and no other', () => {
+  it('leave out the Binnenrotte\'s, Eendrachtsplein\'s, Afrikaanderplein\'s, Visserijplein\'s, Noordplein\'s and Herenwaard\'s paid sides, and no other', () => {
     for (const c of ['n185275035', 'n600727712', 'n600909856', 'n188270056', 'n185276109', 'n601753357', 'n600361135', 'n194267070']) expect(data.b.find((b) => b.c === c), c).toBeUndefined();
     for (const name of ['Binnenrotte', 'Eendrachtsplein', 'Afrikaanderplein', 'Noordplein', 'Herenwaard']) expect(data.b.find((b) => b.s === name), name).toBeUndefined();
     expect(leftOut['Binnenrotte (Centrummarkt)']).toHaveLength(2);
     expect(leftOut['Noordplein']).toHaveLength(13);
     expect(leftOut['IJsselmonde (Herenwaard)']).toHaveLength(3);
-    // a market whose square has no paid side costs nothing; the Gijsingstraat kerbs beside the Visserijplein stay
-    expect(leftOut['Visserijplein']).toEqual([]);
-    expect(data.b.filter((b) => b.s === 'Gijsingstraat').length).toBeGreaterThan(0);
-    expect(Object.values(leftOut).flat()).toHaveLength(22);
+    // the Visserijplein's kerbs bear its neighbours' names (its signs ban parking there on market days); across Gijsingstraat it stays paid.
+    // A block renumbered in the road file fails here: find its new id
+    expect(leftOut['Visserijplein']).toEqual(expect.arrayContaining(['Gijsingstraat (n600226898 R)', 'Jan Kobellstraat (n600226932 R)', 'Grote Visserijstraat (n179272086 R)']));
+    expect(leftOut['Visserijplein']).toHaveLength(MARKETS.flatMap((m) => m.kerbs || []).length);
+    expect(data.b.find((b) => b.c === 'n600226898').d.map(([lr]) => lr)).toEqual(['L']);
+    // a market whose square has no paid side costs nothing
+    expect(leftOut['Zuidwijk (Asterlo)']).toEqual([]);
+    expect(Object.values(leftOut).flat()).toHaveLength(25);
   });
 });
 

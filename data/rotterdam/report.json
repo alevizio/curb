@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T06:23:24.769Z",
+ "generated": "2026-12-29T06:50:48.148Z",
  "asOf": "2027-01-01",
  "preview": true,
  "in": {
@@ -1055,12 +1055,12 @@
   "sidesWithParking": 16788
  },
  "sides": {
-  "drawn": 8696,
-  "skipped": 8092,
+  "drawn": 8693,
+  "skipped": 8095,
   "skippedWhy": {
    "parking along under 40% of its kerb": 2842,
    "outside every paid area": 5225,
-   "the stretch of a weekly market": 22,
+   "the stretch of a weekly market": 25,
    "half of it or more outside every paid area": 3
   },
   "skippedExamples": {
@@ -1086,7 +1086,7 @@
     "Herenwaard (n600959211 L, 53.2% of its kerb)",
     "Afrikaanderplein (n188270056 L, 78.7% of its kerb)",
     "Afrikaanderplein (n188270056 R, 67.1% of its kerb)",
-    "Noordplein (n600361136 L, 90.6% of its kerb)"
+    "Grote Visserijstraat (n179272086 R, 50.8% of its kerb)"
    ],
    "half of it or more outside every paid area": [
     "Roel Langerakweg (n179274086 L, 56.6% of its kerb)",
@@ -1097,15 +1097,15 @@
   "coverRule": "A side is drawn when its parking stretches cover 40% or more of its kerb (the block less 10 m at each end)"
  },
  "out": {
-  "blocks": 5807,
-  "sides": 8696,
-  "bothSides": 2889,
-  "rules": 69094,
+  "blocks": 5806,
+  "sides": 8693,
+  "bothSides": 2887,
+  "rules": 69070,
   "byKind": {
-   "paid": 8696
+   "paid": 8693
   },
   "km": {
-   "paid": 500.1,
+   "paid": 499.8,
    "free": 0
   },
   "neighbourhoods": 60,
@@ -1113,9 +1113,9 @@
   "segmentsMB": 3.64
  },
  "paidFacts": {
-  "sides": 8696,
+  "sides": 8693,
   "rates": {
-   "€3.04": 5723,
+   "€3.04": 5720,
    "€7.32": 528,
    "€5.08": 2441,
    "€3.04 / €5.08": 4
@@ -1265,8 +1265,12 @@
    },
    {
     "market": "Visserijplein",
-    "when": "Thursday 8:00-17:30, Saturday 8:00-17:00",
-    "sides": []
+    "when": "Thursday 8:00-17:30, Saturday 8:00-17:00; its signs ban parking 5:00 to 19:00 on both days",
+    "sides": [
+     "Grote Visserijstraat (n179272086 R)",
+     "Jan Kobellstraat (n600226932 R)",
+     "Gijsingstraat (n600226898 R)"
+    ]
    },
    {
     "market": "Noordplein",

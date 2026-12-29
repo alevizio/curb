@@ -704,8 +704,9 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   NWB segment) puts parking along it, by the 40% rule; a kerb outside every paid area stays blank, never free. Paid sides only (flag
   128; Utrecht's 129: no holiday exception), a day or evening card left out; the card's zone line says Rotterdam's Stop & Shop first
   half hour and Utrecht's zone (A1, A2, BC). The stretch of a weekly market (each City's market decree, typed in rotterdam.mjs and
-  utrecht.mjs MARKETS with its square or street and the City's address; dutch-zones.mjs `marketOf`) is left out, never drawn:
-  Breedstraat's sign in Utrecht bans parking there Friday 7 PM to Saturday 4 PM, with towing, hours the register prices as paid.
+  utrecht.mjs MARKETS with its square or street and the City's address, and in `kerbs` the square's kerbs that bear another street's
+  name, from their signs; dutch-zones.mjs `marketOf`) is left out, never drawn: Breedstraat's sign in Utrecht bans parking there Friday
+  7 PM to Saturday 4 PM, with towing, the Visserijplein's in Rotterdam Thursday and Saturday 5 to 19, hours the register prices as paid.
   Built `--as-of 2027-01-01` (the 2027 prices, Utrecht's new Sunday hours, Rotterdam's 2027 holiday list), rebuilt from the register
   of 2026-12-29 for the launch. See docs/multi-city/rotterdam.md and utrecht.md.
   Brussels (public 2026-12-15) speaks three languages (city.json `languages: ['fr-BE', 'nl-BE', 'en']`, `words_fr` + `words_nl`):

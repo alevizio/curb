@@ -36,7 +36,9 @@ export const MARKETS = [
   { name: 'Binnenrotte (Centrummarkt)', when: 'Tuesday 8:00-17:30, Friday 12:00-18:00, Saturday 8:00-17:00; Sunday 12:00-17:00 from 15 April to 30 September', streets: ['Binnenrotte'], at: [4.48465, 51.92271], within: 400 },
   { name: 'Eendrachtsplein', when: 'Tuesday 8:30-17:30', streets: ['Eendrachtsplein'], at: [4.47390, 51.91689], within: 150 },
   { name: 'Afrikaanderplein', when: 'Wednesday 8:00-17:30, Saturday 8:00-17:00', streets: ['Afrikaanderplein'], at: [4.50307, 51.90037], within: 200 },
-  { name: 'Visserijplein', when: 'Thursday 8:00-17:30, Saturday 8:00-17:00', streets: ['Visserijplein'], at: [4.44152, 51.91162], within: 150 },
+  // the square's kerbs bear its neighbours' names; signs at its corners: no parking "op marktdagen donderdag en zaterdag van 5.00 tot 19.00"
+  { name: 'Visserijplein', when: 'Thursday 8:00-17:30, Saturday 8:00-17:00; its signs ban parking 5:00 to 19:00 on both days', streets: ['Visserijplein'], at: [4.44152, 51.91162], within: 150,
+    kerbs: ['n600226898 R', 'n600226932 R', 'n179272086 R'] },   // Gijsingstraat's north, Jan Kobellstraat's west, Grote Visserijstraat's east side
   { name: 'Noordplein', when: 'Saturday 7:00-19:00 (the City\'s page: the Oogstmarkt, 10:00-17:00)', streets: ['Noordplein'], at: [4.48393, 51.93013], within: 200 },
   { name: 'IJsselmonde (Herenwaard)', when: 'Thursday 8:00-17:30', streets: ['Herenwaard'], at: [4.54708, 51.88767], within: 200 },
   { name: 'Prins Alexander (Samuel Esmeijerplein)', when: 'Friday 8:00-17:30', streets: ['Samuel Esmeijerplein'], at: [4.54866, 51.94054], within: 150 },
