@@ -510,7 +510,7 @@ export function aboutPage(f) {
       ['Is a blank street free?', `No. The map draws only the curbs in ${words.source ? esc(words.source) : `the ${owner}'s data`}. A street it leaves blank is one the data leaves out. Read its signs: the posted sign always wins.`]]
       // words.when: a city whose sheet line (afterpass) is one rule's of two (Buffalo's bus route ban beside its alternate parking)
       : [['When does it apply?', esc(words.when || words.afterpass || '')], ...(words.faq || []).map(([q, a]) => [q, esc(a)])]),
-    showHolidays && line && [K ? 'Is parking free on holidays?' : `Is there ${term} on holidays?`, `${esc(line)} <a href="#holidays">The ${owner}'s holidays&nbsp;↓</a>`],
+    (showHolidays || words.holidays) && line && [K ? 'Is parking free on holidays?' : `Is there ${term} on holidays?`, `${esc(line)} <a href="#holidays">The ${owner}'s holidays&nbsp;↓</a>`],
     ['What does a ticket cost?', `${esc(fines)}${c.fineSource ? ` <a href="${esc(c.fineSource)}" rel="noopener">The ${owner}'s page&nbsp;↗</a>` : ''}`],
     ['Can CURB remind me?', remind],
     ['Is CURB free?', `Yes. Free, with no account and no ads, and open source on <a href="https://github.com/alevizio/curb" rel="noopener">GitHub</a>. CURB started in San Francisco; the ${esc(name)} map is built on ${words.source ? esc(words.source) : `the ${owner}'s open data`}.`],
@@ -524,9 +524,10 @@ export function aboutPage(f) {
     faqLd(qas),
   ] };
   const links = hoodLinks(f.id), hoods = links.hoods.length > 0;
-  // a city where a holiday changes nothing, or with no holiday list, says so: every landing page has the section
-  const noTable = holidays.length ? `${K ? 'Every rule here runs' : `${cap(term)} rules run`} on holidays too, so a holiday changes nothing on the map.`
-    : `The ${owner} names no ${K ? '' : term + ' '}holidays, so CURB's colors and alerts keep the rules on holidays too. The posted sign has the final word.`;
+  // a city where a holiday changes nothing, or with no holiday list, says so, in its own words when it has them (Utrecht, which charges
+  // on every holiday): every landing page has the section
+  const noTable = words.holidays || (holidays.length ? `${K ? 'Every rule here runs' : `${cap(term)} rules run`} on holidays too, so a holiday changes nothing on the map.`
+    : `The ${owner} names no ${K ? '' : term + ' '}holidays, so CURB's colors and alerts keep the rules on holidays too. The posted sign has the final word.`);
   const body = `  <section class="wrap hero" style="grid-template-columns:1fr">
     <div>
       <nav class="crumbs rise d1" aria-label="Breadcrumb"><a href="/cities">Cities</a><span aria-hidden="true">›</span><span>${esc(name)}${f.region ? ', ' + esc(f.region) : ''}</span></nav>

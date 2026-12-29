@@ -25,7 +25,7 @@ number below is in `data/utrecht/report.json`. No people's names.
   towing, hours the register prices as paid.
 - **Holidays change nothing**: "Er is geen uitzondering meer voor betaald parkeren op feestdagen. Op feestdagen geldt het
   parkeertarief van de zone waar u parkeert." Every paid rule runs on holidays (flag 1), and city.json lists none, as Den Haag's: the
-  pages say the City names no holidays for parking.
+  landing page says in the City's terms that you pay as on any other day (`words.holidays`).
 - **Street View**: the 12 sides read on 18 December 2026: 8 agree, 1 partly, 0 disagree, 3 inconclusive (below).
 
 ## How parking works
