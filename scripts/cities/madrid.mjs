@@ -420,7 +420,7 @@ async function main() {
       holidays: 'The SER is free on Spain\'s, the Comunidad de Madrid\'s and the City\'s holidays, 14 a year, and on Sundays. On 24 and 31 December it runs 9 AM to 3 PM.',
       faq: [
         ['Where and when do you pay?', 'Everywhere inside the SER area: Monday to Friday 9 AM to 9 PM and Saturday 9 AM to 3 PM; in August, Monday to Saturday 9 AM to 3 PM, and on 24 and 31 December 9 AM to 3 PM. Sundays and holidays are free.'],
-        ['How much is it?', 'It goes by your car\'s environmental label: a blue space costs €0.30 (ECO) to €1.30 (B) the first hour, and more each hour after, up to 4 hours; a green space €0.50 to €2.45 an hour, 2 hours at most. 0 Emisiones cars don\'t pay. C label cars pay 10% less than the base rate until the end of 2026.'],
+        ['How much is it?', 'It goes by your car\'s environmental label: a blue space costs €0.30 (ECO) to €1.30 (B) the first hour, and more each hour after, up to 4 hours; a green space €0.50 to €2.45 an hour, 2 hours at most. 0 Emisiones cars don\'t pay. C label cars pay the base rate: their 10% discount ended on 31 December 2026.'],
         ['What if I stay too long?', 'Up to an hour past your ticket can be settled at the meter for €4. Past that, or with no ticket, the fine is €30 or €90, half if paid within 20 days.'],
       ],
     },

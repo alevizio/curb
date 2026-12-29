@@ -13,8 +13,8 @@ twelve rules a side), `city.json`, `report.json`. Every number below is in `repo
   Sundays and holidays. **Blue** spaces: anyone, 4 hours at most. **Green** spaces: the barrio's residents first, anyone else
   pays more, 2 hours at most. A few long stay areas (orange and blue dashes, 0.50 € an hour, the whole day) and the hospital
   area by La Paz (4 hours).
-- **The price goes by the car's environmental label** (the Ordenanza Fiscal, art. 6.6): ECO 75% less, C 10% less (until 31
-  December 2026), B 20% more, 0 Emisiones don't pay. The paid card says the span from ECO to B for the first hour: blue
+- **The price goes by the car's environmental label** (the Ordenanza Fiscal, art. 6.6): ECO 75% less, C the base (10% less until
+  31 December 2026), B 20% more, 0 Emisiones don't pay. The paid card says the span from ECO to B for the first hour: blue
   "€0.30 to €1.30 an hour · 4 hours max", green "€0.50 to €2.45 an hour · 2 hours max", and its note says the label sets the
   price and that blue spaces cost more after the first hour (the owner's "Madrid notes its label-based price").
 - **The data is the City's, one point per building number** (datos.madrid.es, CC BY 4.0, credit "Ayuntamiento de Madrid"):
