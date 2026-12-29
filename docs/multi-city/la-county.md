@@ -32,8 +32,9 @@ own streets and are not part of this; the City of Los Angeles is [los-angeles.md
   Parking Enforcement provides enforcement of parking regulations" (Public Works FAQ). So every rule carries flag 1 (not
   suspended on holidays): a parked car can still be ticketed on a holiday. The holiday list in `city.json` is for showing
   only.
-- **Fine.** $50 for failure to obey signs (County Code 15.200.010, amended 2025) plus $5 and $5 of court assessments
-  (15.200.020): about $60. No tow.
+- **Fine.** $63: the County's own list of citations (Beaches and Harbors, https://beaches.lacounty.gov/citation/, read 29 December
+  2026) has "Failure to Obey Signs, 15.20.070, L.A. CO." at $63. That is the Code's $50 (15.200.010, amended 2025) plus court
+  assessments: two of $5 are in 15.200.020, the rest in state law. CURB said $60 until then. No tow.
 - No season.
 
 ## Data
@@ -70,7 +71,8 @@ data, access may change).
 2. Holiday enforcement is from one Public Works FAQ answer; the Sheriff's own rule was not found in writing.
 3. The holiday dates follow the FAQ's list (written for 2023) plus Juneteenth, with César Chávez Day on March 31 and weekend
    holidays moved to the Friday before or the Monday after. Not checked against a County calendar.
-4. The $60 total assumes street sweeping tickets are the $50 "failure to obey signs" penalty, as the Sheriff's notices cite.
+4. The $63 is Beaches and Harbors' for the section the Sheriff's street sweeping notices cite; no County page names a street
+   sweeping ticket's own amount.
 5. The layer calls its hours the "time route is typically swept"; they are used as the posted hours.
 6. No ticket data, so no check of which blocks are really enforced.
 

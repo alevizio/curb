@@ -50,10 +50,10 @@
  "holidaysSource": "https://pw.lacounty.gov/general/faq/index.cfm?Action=getAnswers&FaqID=JiNNNzBRTV9cCg%3D%3D",
  "holidaysNote": "Public Works does not sweep on County holidays, but the Sheriff still enforces posted parking rules: every rule carries flag 1 (not suspended). Dates by the County's holiday rules; Juneteenth and the weekend shifts unverified",
  "holidayRule": "all",
- "fine": "$60",
+ "fine": "$63",
  "tow": "no",
- "fineSource": "https://library.municode.com/ca/los_angeles_county/codes/code_of_ordinances?nodeId=TIT15VETR_DIV3PEFEREVISTPALA",
- "fineNote": "$50 civil penalty for failure to obey signs (County Code 15.20.070, under which the Sheriff writes street sweeping tickets) plus $10 of court assessments (15.200.020)",
+ "fineSource": "https://beaches.lacounty.gov/citation/",
+ "fineNote": "The County's list has $63 for failure to obey signs, County Code 15.20.070, under which the Sheriff writes street sweeping tickets: the Code's $50 penalty plus assessments",
  "agency": "LA County Public Works (Road Maintenance)",
  "ticketAgency": "LA County Sheriff (Parking Enforcement Detail)",
  "scheduleUrl": "https://pw.lacounty.gov/rmd/streetsweeping/faqs.shtml",
@@ -79,7 +79,7 @@
  ],
  "words": {
   "rule": "Posted streets are swept once a week, on the day and in the hours on the sign, one curb at a time: each side of a street has its own sign.",
-  "afterpass": "All year. On County holidays the sweeper skips, but the Sheriff still tickets during posted hours. About $60, no tow.",
+  "afterpass": "All year. On County holidays the sweeper skips, but the Sheriff still tickets during posted hours. About $63, no tow.",
   "dataNotes": "Days and hours are Public Works' street sweeping map, which draws each curb as its own line; CURB laid each posted curb on the County's street centerline on the side it runs along. Streets without sweeping signs (16,685 of the map's lines) are left out: nobody is ticketed there."
  },
  "neighborhoods": [

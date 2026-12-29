@@ -1475,9 +1475,9 @@ Map: https://curb.guide/la-county. Rules page: https://curb.guide/la-county/abou
 
 Street sweeping. Posted streets are swept once a week, on the day and in the hours on the sign, one curb at a time: each side of a street has its own sign.
 
-All year. On County holidays the sweeper skips, but the Sheriff still tickets during posted hours. About $60, no tow.
+All year. On County holidays the sweeper skips, but the Sheriff still tickets during posted hours. About $63, no tow.
 
-Fine: $60. $50 civil penalty for failure to obey signs (County Code 15.20.070, under which the Sheriff writes street sweeping tickets) plus $10 of court assessments (15.200.020). Tow: no.
+Fine: $63. The County's list has $63 for failure to obey signs, County Code 15.20.070, under which the Sheriff writes street sweeping tickets: the Code's $50 penalty plus assessments. Tow: no.
 
 LA County Public Works (Road Maintenance) holidays in CURB's data: New Year's Day (Thu, Jan 1, 2026); Martin Luther King Jr. Day (Mon, Jan 19, 2026); Presidents' Day (Mon, Feb 16, 2026); César Chávez Day (Tue, Mar 31, 2026); Memorial Day (Mon, May 25, 2026); Juneteenth (Fri, Jun 19, 2026); Independence Day (observed) (Fri, Jul 3, 2026); Labor Day (Mon, Sep 7, 2026); Indigenous Peoples' Day (Mon, Oct 12, 2026); Veterans Day (Wed, Nov 11, 2026); Thanksgiving (Thu, Nov 26, 2026); Day after Thanksgiving (Fri, Nov 27, 2026); Christmas Day (Fri, Dec 25, 2026); New Year's Day (Fri, Jan 1, 2027); Martin Luther King Jr. Day (Mon, Jan 18, 2027); Presidents' Day (Mon, Feb 15, 2027); César Chávez Day (Wed, Mar 31, 2027); Memorial Day (Mon, May 31, 2027); Juneteenth (observed) (Fri, Jun 18, 2027); Independence Day (observed) (Mon, Jul 5, 2027); Labor Day (Mon, Sep 6, 2027); Indigenous Peoples' Day (Mon, Oct 11, 2027); Veterans Day (Thu, Nov 11, 2027); Thanksgiving (Thu, Nov 25, 2027); Day after Thanksgiving (Fri, Nov 26, 2027); Christmas Day (observed) (Fri, Dec 24, 2027); New Year's Day (observed) (Fri, Dec 31, 2027).
 
