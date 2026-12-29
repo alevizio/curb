@@ -29,7 +29,8 @@
 // (5. below). A posted time limit outside the zones stays out, as before. A text the parser can't read is left out too, never
 // guessed (report.json).
 //
-// Run: node scripts/cities/copenhagen.mjs [--refresh]   (inputs cached in private/cache/copenhagen/)
+// Run: node scripts/cities/copenhagen.mjs [--refresh] [--as-of YYYY-MM-DD]   (inputs cached in private/cache/copenhagen/; the prices
+// are that day's year's, PRICES below: default today)
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ST, FLAG, SLOTS, windowSlots, weekRules, frame, inPolygon, bboxOf, covered, cover, MIN_COVER, blocksOf, placeBays, sideWeek,
@@ -190,6 +191,12 @@ export const SCHEME = {
   'Off. reguleret, privat grund': 'other', 'Privat ordning, diverse': 'other',
 };
 export const ZONE_OF = { 'Rød betalingszone': 'Rød', 'Grøn betalingszone': 'Grøn', 'Blå betalingszone': 'Blå', 'Gul betalingszone': 'Gul' };
+
+// kk.dk's price table (PAGES.prices) by year: it names the next year's rates before the map layer carries them (read 29 December 2026,
+// the layer still at 2026's). A year not typed here takes the layer's.
+export const PRICES = {
+  2027: { 'Rød': { day: 47, evening: 18, night: 6 }, 'Grøn': { day: 47, evening: 18, night: 6 }, 'Blå': { day: 27, evening: 18, night: 6 }, 'Gul': { day: 17, evening: 18, night: 6 } },
+};
 
 /** A paid zone's prices by the quarter hour, from its rates by day (8 to 18), evening (18 to 23) and night (23 to 8). */
 export function zonePrices({ day, evening, night }) {
@@ -559,7 +566,8 @@ const mid = (c) => c[Math.floor(c.length / 2)];
 const majority = (xs) => Object.entries(tally(xs.filter((x) => x != null && x !== ''), (x) => x)).sort((p, q) => q[1] - p[1] || p[0].localeCompare(q[0]))[0]?.[0] || '';
 
 async function main() {
-  const refresh = process.argv.includes('--refresh');
+  const refresh = process.argv.includes('--refresh'), i = process.argv.indexOf('--as-of');
+  const asOf = i > 0 ? process.argv[i + 1] : new Date().toISOString().slice(0, 10);
   const pp = await cached(SOURCES.stretches.file, SOURCES.stretches.url, refresh);
   if ((pp.features || []).length < 25000 || !('p_ordning' in pp.features[0].properties) || !('restriktionstekst' in pp.features[0].properties)) throw new Error('p_pladser: the dataset changed');
   const paidFc = await cached(SOURCES.paid.file, SOURCES.paid.url, refresh);
@@ -579,6 +587,7 @@ async function main() {
     rates[p.zone_navn] = r;
   }
   for (const z of Object.values(ZONE_OF)) if (!rates[z]) throw new Error(`betalingszone: no ${z} zone`);
+  Object.assign(rates, PRICES[asOf.slice(0, 4)]);
   const zones = Object.fromEntries(Object.entries(rates).map(([z, r]) => [z, zonePrices(r)]));
   const paidOutlines = paidFc.features.map((f) => ({ g: f.geometry, bb: bboxOf(f.geometry) }));
   const licOutlines = licFc.features.map((f) => ({ code: f.properties.zone_kode, name: f.properties.zone_navn, g: f.geometry, bb: bboxOf(f.geometry) }));
@@ -689,7 +698,7 @@ async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const generated = new Date().toISOString();
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
-    _meta: { generated, preview: true, sources: [SOURCES.stretches.page, SOURCES.paid.page, SOURCES.streets.page, PAGES.prices],
+    _meta: { generated, asOf, preview: true, sources: [SOURCES.stretches.page, SOURCES.paid.page, SOURCES.streets.page, PAGES.prices],
       license: `Parking stretches, zones and street centerlines: Københavns Kommune, ${LICENSE}; "${CREDIT}." This file is derived from them.`,
       format: 'CURB city segments (docs/multi-city/city-build.md): c = "k" + the block\'s first street piece (the Kommune\'s centerline id, its part and piece, joined by dashes); paid sides (flag 129: paid every hour, holidays too; the paid card\'s price at rule[7]), time limited sides (flag 512 in a 3 hour zone\'s hours, weekdays: free with a parking disc up to the longest stay of the entry at rule[7]), no parking hours (32; a Sunday\'s red hours 33, and again on each holiday from `dates.holidays`), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
     dates: { holidays: Object.keys(holidays) },
@@ -718,7 +727,7 @@ async function main() {
     in: { stretches: pp.features.length, spaces: pp.features.reduce((s, f) => s + (+f.properties.antal_pladser || 0), 0),
       schemes: tally(pp.features, (x) => x.properties.p_ordning || '(none)'), sides: tally(pp.features, (x) => x.properties.vejside || '(none)'),
       restrictionTypes: tally(pp.features, (x) => x.properties.restriktionstype || '(none)'), centerlines: vm.features.length, streetSegments: segs.length, blocks: blocks.length },
-    rates: { zones: rates, source: PAGES.prices, note: 'kk.dk, Priser 2026: red and green DKK 45 an hour by day (8 to 18), blue 26, yellow 17; every zone DKK 18 in the evening (18 to 23) and DKK 6 at night (23 to 8). Priser 2027: red and green 47, blue 27.' },
+    rates: { zones: rates, source: PAGES.prices, note: 'kk.dk, Priser 2027: red and green DKK 47 an hour by day (8 to 18), blue 27, yellow 17; every zone DKK 18 in the evening (18 to 23) and DKK 6 at night (23 to 8). Priser 2026: red and green 45, blue 26.' },
     hoursText: { meaning: 'Danish signs: plain hours Monday to Friday, hours in brackets Saturdays, red hours (the data\'s "søndag") Sundays and public holidays; a sign with no hours holds at every hour.',
       restricted: restricted.length, read: restricted.length - notRead.length - bagged, notRead: notRead.length, bagged,
       notReadTexts: Object.entries(tally(notRead, (x) => `${x.type} | ${x.text}`)).sort((p, q) => q[1] - p[1]).map(([t, n]) => `${n} × ${t}`) },

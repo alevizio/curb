@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T18:00:22.407Z",
+ "generated": "2026-12-29T07:59:59.501Z",
  "preview": true,
  "in": {
   "stretches": 29665,
@@ -54,17 +54,17 @@
  "rates": {
   "zones": {
    "Rød": {
-    "day": 45,
+    "day": 47,
     "evening": 18,
     "night": 6
    },
    "Grøn": {
-    "day": 45,
+    "day": 47,
     "evening": 18,
     "night": 6
    },
    "Blå": {
-    "day": 26,
+    "day": 27,
     "evening": 18,
     "night": 6
    },
@@ -75,7 +75,7 @@
    }
   },
   "source": "https://www.kk.dk/borger/parkering-trafik-og-veje/parkering/priser-og-parkeringszoner",
-  "note": "kk.dk, Priser 2026: red and green DKK 45 an hour by day (8 to 18), blue 26, yellow 17; every zone DKK 18 in the evening (18 to 23) and DKK 6 at night (23 to 8). Priser 2027: red and green 47, blue 27."
+  "note": "kk.dk, Priser 2027: red and green DKK 47 an hour by day (8 to 18), blue 27, yellow 17; every zone DKK 18 in the evening (18 to 23) and DKK 6 at night (23 to 8). Priser 2026: red and green 45, blue 26."
  },
  "hoursText": {
   "meaning": "Danish signs: plain hours Monday to Friday, hours in brackets Saturdays, red hours (the data's \"søndag\") Sundays and public holidays; a sign with no hours holds at every hour.",
@@ -370,23 +370,23 @@
    "p1": {
     "rate": [
      "DKK 6",
-     "DKK 45"
+     "DKK 47"
     ],
-    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB)"
+    "zone": "Green zone: DKK 47 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB)"
    },
    "p2": {
     "rate": [
      "DKK 6",
-     "DKK 45"
+     "DKK 47"
     ],
-    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB)"
+    "zone": "Green zone: DKK 47 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB)"
    },
    "p3": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB)"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB)"
    },
    "p4": {
     "max": 180,
@@ -396,16 +396,16 @@
    "p5": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ)"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ)"
    },
    "p6": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Nørrebro (IN)"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Nørrebro (IN)"
    },
    "p7": {
     "max": 180,
@@ -415,9 +415,9 @@
    "p8": {
     "rate": [
      "DKK 6",
-     "DKK 45"
+     "DKK 47"
     ],
-    "zone": "Red zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB)"
+    "zone": "Red zone: DKK 47 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB)"
    },
    "p9": {
     "max": 180,
@@ -441,9 +441,9 @@
    "p12": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Amager Nord (AN)"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Amager Nord (AN)"
    },
    "p13": {
     "max": 180,
@@ -458,9 +458,9 @@
    "p15": {
     "rate": [
      "DKK 6",
-     "DKK 45"
+     "DKK 47"
     ],
-    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Christianshavn (CH)"
+    "zone": "Green zone: DKK 47 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Christianshavn (CH)"
    },
    "p16": {
     "rate": [
@@ -487,9 +487,9 @@
    "p20": {
     "rate": [
      "DKK 6",
-     "DKK 45"
+     "DKK 47"
     ],
-    "zone": "Red zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB), except weekdays 10 AM to 5 PM"
+    "zone": "Red zone: DKK 47 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB), except weekdays 10 AM to 5 PM"
    },
    "p21": {
     "max": 180,
@@ -504,9 +504,9 @@
    "p23": {
     "rate": [
      "DKK 6",
-     "DKK 45"
+     "DKK 47"
     ],
-    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ)"
+    "zone": "Green zone: DKK 47 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ)"
    },
    "p24": {
     "max": 180,
@@ -581,9 +581,9 @@
    "p37": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Nørrebro (IN), except weekdays 10 AM to 5 PM"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Nørrebro (IN), except weekdays 10 AM to 5 PM"
    },
    "p38": {
     "max": 60,
@@ -603,9 +603,9 @@
    "p41": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Amager Nord (AN), except weekdays 10 AM to 5 PM"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Amager Nord (AN), except weekdays 10 AM to 5 PM"
    },
    "p42": {
     "max": 15,
@@ -615,16 +615,16 @@
    "p43": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Nørrebro (YN)"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Nørrebro (YN)"
    },
    "p44": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Østerbro (YØ)"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Ydre Østerbro (YØ)"
    },
    "p45": {
     "max": 60,
@@ -634,10 +634,10 @@
    "p46": {
     "rate": [
      "DKK 6",
-     "DKK 45"
+     "DKK 47"
     ],
     "max": 15,
-    "zone": "Red zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB), except weekdays 10 AM to 5 PM"
+    "zone": "Red zone: DKK 47 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB), except weekdays 10 AM to 5 PM"
    },
    "p47": {
     "max": 180,
@@ -654,17 +654,17 @@
    "p49": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ), except weekdays 10 AM to 5 PM"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ), except weekdays 10 AM to 5 PM"
    },
    "p50": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
     "max": 60,
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ)"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre Østerbro (IØ)"
    },
    "p51": {
     "max": 60,
@@ -674,10 +674,10 @@
    "p52": {
     "rate": [
      "DKK 6",
-     "DKK 45"
+     "DKK 47"
     ],
     "max": 15,
-    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB)"
+    "zone": "Green zone: DKK 47 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Indre By (IB)"
    },
    "p53": {
     "max": 120,
@@ -703,16 +703,16 @@
    "p57": {
     "rate": [
      "DKK 6",
-     "DKK 45"
+     "DKK 47"
     ],
-    "zone": "Green zone: DKK 45 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB), except weekdays 10 AM to 5 PM"
+    "zone": "Green zone: DKK 47 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB), except weekdays 10 AM to 5 PM"
    },
    "p58": {
     "rate": [
      "DKK 6",
-     "DKK 26"
+     "DKK 27"
     ],
-    "zone": "Blue zone: DKK 26 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB), except weekdays 10 AM to 5 PM"
+    "zone": "Blue zone: DKK 27 8 AM to 6 PM, DKK 18 to 11 PM, DKK 6 at night · no charge with a residents' licence for Vesterbro (VB), except weekdays 10 AM to 5 PM"
    },
    "p59": {
     "max": 15,

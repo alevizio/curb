@@ -14,9 +14,9 @@ below is in `data/copenhagen/report.json`. No people's names.
   (8-17)", "2 timer 07-24 (07-24) (07-24 søndag)").
 - **The hours text parses for 8,419 of 8,572 restricted stretches (98.2%)**; the 72 it can't read and 81 car share bays whose signs
   are still bagged are left out, never guessed (report.json `hoursText`, every unread text listed).
-- **The paid zones charge every hour of every day**, holidays too: red and green DKK 45 an hour by day (8 to 18), blue 26, yellow 17;
-  every zone DKK 18 in the evening (18 to 23) and DKK 6 at night (23 to 8). The paid card shows the span ("6–45 kr. i timen"), "Alle
-  dage, hele døgnet", and the zone line with its rates and the residents' licence that parks there for free ("Grøn zone: 45 kr. kl.
+- **The paid zones charge every hour of every day**, holidays too: red and green DKK 47 an hour by day (8 to 18), blue 27, yellow 17 (2027);
+  every zone DKK 18 in the evening (18 to 23) and DKK 6 at night (23 to 8). The paid card shows the span ("6–47 kr. i timen"), "Alle
+  dage, hele døgnet", and the zone line with its rates and the residents' licence that parks there for free ("Grøn zone: 47 kr. kl.
   8–18, 18 kr. til 23, 6 kr. om natten · gratis med beboerlicens til Indre By (IB)"), the 60 prikgader sides with their weekday 10
   to 17 exception.
 - **The map**: 5,172 blocks, 7,441 sides: paid 2,814, time limit 2,132 (the 3 hour zones, below), free 2,003 (no scheme, outside the
@@ -200,8 +200,12 @@ hub-map.mjs `main`), Request a city's names (København, Kobenhavn, Kopenhagen, 
 Region, never for Copenhagen, New York: api/_live-cities.js), app events from Denmark (api/client-error.js), the first visit checks'
 fifteenth map in Europe, and the README's and /about's 61 cities. Before it, the rebase onto Lisbon's launch: Lisbon's readable pages
 join a block whose id ends in ".N" to the one before it (public.mjs `wholeBlocks`), so Copenhagen's block ids join their numbers
-with dashes ("k5722683-0-8"). From 1 January 2027 a test fails until the data is rebuilt for kk.dk's 2027 prices (red and green DKK
-47 by day, blue 27).
+with dashes ("k5722683-0-8").
+
+**2027's prices** (rebuilt 29 December 2026 with `--as-of 2027-01-01`, live from 1 January): kk.dk's table raises the day rate of red and
+green from DKK 45 to 47 and of blue from 26 to 27; yellow, the evenings and the nights stay. The map layer still carried 2026's rates that
+day, so the build takes kk.dk's by year (`PRICES` in copenhagen.mjs). Built from the inputs of 15 December: nothing else changed. A test
+fails from 1 January 2028 until the next year's are typed in.
 
 ## Build
 

@@ -214,10 +214,10 @@ describe('Copenhagen\'s built data', () => {
     expect(seg.b.filter((b) => !/^k\d+-\d+-\d+$/.test(b.c)).map((b) => b.c)).toEqual([]);
     expect(wholeBlocks(seg.b)).toHaveLength(seg.b.length);
   });
-  // kk.dk's price table for 2027 raises the day rate (red and green DKK 47, blue 27): from 1 January 2027 the data must have been
-  // rebuilt (node scripts/cities/copenhagen.mjs --refresh) so the card shows the year's prices
+  // kk.dk's price table for 2027: the day rate of red and green DKK 47, blue 27, yellow 17 (its evening's 18 is the card's top)
   it.skipIf(!built)('carries the year\'s prices', () => {
-    const generated = JSON.parse(fs.readFileSync(new URL('segments.json', dir), 'utf8'))._meta.generated;
-    if (Date.now() >= Date.parse('2027-01-01T00:00:00+01:00')) expect(generated >= '2027-01-01', 'rebuild Copenhagen for its 2027 prices').toBe(true);
+    const { paid } = JSON.parse(fs.readFileSync(new URL('segments.json', dir), 'utf8'));
+    expect([...new Set(Object.values(paid).filter((p) => p.rate).map((p) => p.rate[1]))].sort()).toEqual(['DKK 18', 'DKK 27', 'DKK 47']);
+    expect(Date.now(), 'read kk.dk\'s 2028 prices, add them to PRICES in copenhagen.mjs and rebuild').toBeLessThan(Date.parse('2028-01-01T00:00:00+01:00'));
   });
 });
