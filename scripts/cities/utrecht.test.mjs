@@ -23,7 +23,7 @@ describe('the zones on the card', () => {
 describe('holidays', () => {
   it('change nothing: every paid rule runs on them too (the City: "Er is geen uitzondering meer voor betaald parkeren op feestdagen")', () => {
     for (const b of data.b) for (const [, , rules] of b.d) expect(rules.every((r) => r[5] === 129)).toBe(true);
-    expect(city.holidays).toEqual(HOLIDAYS);
+    expect(city.holidays).toEqual({});   // as Den Haag's: the pages say the City names no holidays for parking
     expect(Object.keys(HOLIDAYS).filter((d) => d.startsWith('2027'))).toContain('2027-04-27');
   });
 });

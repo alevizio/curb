@@ -1,7 +1,7 @@
 {
-  "name": "CURB Rotterdam (preview)",
+  "name": "CURB Rotterdam",
   "short_name": "CURB Rotterd",
-  "description": "Rotterdam parking rules, block by block. A preview on the national parking register (RDW) and Rijkswaterstaat's road data.",
+  "description": "Rotterdam parking rules, block by block, from the national parking register (RDW) and Rijkswaterstaat's road data.",
   "start_url": "/rotterdam",
   "scope": "/",
   "display": "standalone",

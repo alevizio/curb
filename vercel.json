@@ -1339,6 +1339,30 @@
       "destination": "/utrecht.html"
     },
     {
+      "source": "/rotterdam/about",
+      "destination": "/rotterdam/about.html"
+    },
+    {
+      "source": "/utrecht/about",
+      "destination": "/utrecht/about.html"
+    },
+    {
+      "source": "/rotterdam/n",
+      "destination": "/rotterdam/n/index.html"
+    },
+    {
+      "source": "/rotterdam/n/:slug",
+      "destination": "/rotterdam/n/:slug.html"
+    },
+    {
+      "source": "/utrecht/n",
+      "destination": "/utrecht/n/index.html"
+    },
+    {
+      "source": "/utrecht/n/:slug",
+      "destination": "/utrecht/n/:slug.html"
+    },
+    {
       "source": "/tickets",
       "destination": "/tickets.html"
     },

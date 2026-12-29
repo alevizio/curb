@@ -3,7 +3,8 @@
 Built 18 December 2026 (`scripts/cities/rotterdam.mjs` → `data/rotterdam/`), following [city-build.md](city-build.md), in Dutch
 (`lib/i18n-nl.js`) like [amsterdam.md](amsterdam.md) and [den-haag.md](den-haag.md), but as a **zone fill**: the City publishes no
 parking bays with their rules, so each kerb takes the rule of the paid area it lies in (`scripts/cities/dutch-zones.mjs`, shared with
-[utrecht.md](utrecht.md)). **A local preview, not public**: the launch is the owner's call. Every number below is in
+[utrecht.md](utrecht.md)). **Public from the owner's go**: the launch commit, prepared 18 December 2026 on build/rotterdam-utrecht-launch
+(`scripts/cities/public.mjs`), waits on it. Every number below is in
 `data/rotterdam/report.json`. No people's names.
 
 ## Short version
@@ -128,6 +129,11 @@ For the owner:
 3. **Built as of 1 January 2027.** Launching before New Year shows the 2027 prices (a few cents more) a fortnight early.
 4. **Stop & Sport** shows the area's rate alone (its lower first three hours hold only at some hours); and event days at De Kuip and
    Ahoy, when the register charges more nearby, aren't drawn.
+5. **The about page's holiday line** is the shared one for a city whose holidays are priced as Sundays (Amsterdam's reads the same):
+   "Most paid curbs are free on the City's holidays", and on a holiday "Today is Boxing Day: most paid curbs are free." Most
+   Rotterdam sides charge their Sunday hours then. Its own question, "Is parking free on holidays?", says it right (city.json
+   `words.holidays`); fixing the shared line is one change in `scripts/cities/city-pages.mjs` (`kindsOf`, `kindsHolidays`) and
+   `lib/i18n-nl.js`, for Amsterdam too.
 
 For the City (via data.overheid.nl, no role address found):
 1. Are the parking bays (the "parkeervak-statussen" a 2018 request was pointed to) still published, with their signs?

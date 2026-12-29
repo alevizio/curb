@@ -312,30 +312,7 @@
    "bbox": "5.1290,52.0956,5.1420,52.1035"
   }
  ],
- "holidays": {
-  "2026-01-01": "New Year's Day",
-  "2026-04-03": "Good Friday",
-  "2026-04-05": "Easter Sunday",
-  "2026-04-06": "Easter Monday",
-  "2026-04-27": "King's Day",
-  "2026-05-05": "Liberation Day",
-  "2026-05-14": "Ascension Day",
-  "2026-05-24": "Whit Sunday",
-  "2026-05-25": "Whit Monday",
-  "2026-12-25": "Christmas Day",
-  "2026-12-26": "Boxing Day",
-  "2027-01-01": "New Year's Day",
-  "2027-03-26": "Good Friday",
-  "2027-03-28": "Easter Sunday",
-  "2027-03-29": "Easter Monday",
-  "2027-04-27": "King's Day",
-  "2027-05-05": "Liberation Day",
-  "2027-05-06": "Ascension Day",
-  "2027-05-16": "Whit Sunday",
-  "2027-05-17": "Whit Monday",
-  "2027-12-25": "Christmas Day",
-  "2027-12-26": "Boxing Day"
- },
+ "holidays": {},
  "holidaysSource": "https://www.utrecht.nl/wonen-en-leven/parkeren/bezoeker/betaald-parkeren",
  "holidayRule": "all",
  "fine": "€78.41",
@@ -405,6 +382,12 @@
   "rule": "Utrecht's paid parking zones charge in their hours: the city centre (zone A1) Monday to Saturday 7 AM to 1 AM and Sunday 9 AM to 11 PM, around it (zone A2) every day 9 AM to 11 PM, and further out (zone BC) each area at its own hours, some only on weekday mornings. In 2027 an hour costs €8.30 in A1, €7.19 in A2 and €5.53 in BC.",
   "afterpass": "Loading, permit holders' and disabled bays aren't on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed.",
   "dataNotes": "CURB's Utrecht covers the City's paid parking zones. Each area's hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat's road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders', disabled and car sharing bays aren't in these data, so they aren't drawn. A street the map leaves blank is not in the data, not free.",
+  "faq": [
+   [
+    "What does CURB cover in Utrecht?",
+    "The City's paid parking zones, on the streets with parking along them: where and when you pay and what an hour costs, from the national parking register the parking apps charge by. Loading, permit holders', disabled and car sharing bays aren't in the data, so they aren't drawn: read the signs there. A kerb outside the paid zones stays blank."
+   ]
+  ],
   "alerts": "Alerts and calendar reminders run on Utrecht time. Paid sides have none: tap your side for its hours and price.",
   "holidays": "Utrecht has no holiday exception: on public holidays you pay as on any other day of the week. CURB's colors already know."
  },
@@ -425,6 +408,12 @@
   "credit": "Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0).",
   "dataNotes": "CURB toont in Utrecht de betaalzones van de gemeente. De tijden en tarieven van elk gebied komen uit het Nationaal Parkeerregister (RDW), waarmee de parkeerapps rekenen; waar een straat parkeerplaatsen heeft, komt uit de wegdata van Rijkswaterstaat (de parkeervlakken van de landelijke topografie). Elke kant met parkeerplaatsen toont de tijden en het tarief van het gebied waarin hij ligt. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in deze data en staan dus niet op de kaart. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.",
   "alerts": "Meldingen en agenda-herinneringen volgen de Utrechtse tijd. Betaalde kanten krijgen er geen: tik op je kant voor de tijden en het tarief.",
+  "faq": [
+   [
+    "Wat laat CURB zien in Utrecht?",
+    "De betaalzones van de gemeente, in de straten met parkeerplaatsen langs de stoep: waar en wanneer je betaalt en wat een uur kost, uit het Nationaal Parkeerregister waarmee de parkeerapps rekenen. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in de data en staan dus niet op de kaart: kijk daar naar de borden. Een stoep buiten de betaalzones blijft leeg."
+   ]
+  ],
   "paidNote": "Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken",
   "paidAfterpass": "Niet betaald: een naheffingsaanslag (parkeerbon) van € 78,41 plus de parkeerbelasting voor de tijd dat je er stond.",
   "holidays": "Utrecht kent geen uitzondering voor feestdagen: op feestdagen betaal je zoals op elke andere dag van de week. De kleuren van CURB houden er al rekening mee.",

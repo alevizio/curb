@@ -163,7 +163,10 @@ describe('liveCity', () => {
     }
     expect(id('Amsterdam', 'NY')).toBeNull();   // Amsterdam, New York
     expect(id('Ghent', 'Kentucky')).toBeNull();
-    expect(id('Rotterdam', 'Netherlands')).toBeNull();
+    expect(id('Rotterdam', 'Netherlands')).toBe(PUBLIC.includes('rotterdam') ? 'rotterdam' : null);
+    expect(id('Rotterdam', 'Zuid-Holland')).toBe(PUBLIC.includes('rotterdam') ? 'rotterdam' : null);
+    expect(id('Utrecht', 'Utrecht')).toBe(PUBLIC.includes('utrecht') ? 'utrecht' : null);
+    expect(id('Rotterdam', 'NY')).toBeNull();   // Rotterdam, New York
   });
   it('Brussels is found by its names in French, Dutch and English, its country or its Region', () => {
     for (const [city, region] of [['Brussels', ''], ['Bruxelles', ''], ['Brussel', ''], ['Brussels', 'Belgium'], ['Bruxelles', 'Belgique'],

@@ -697,7 +697,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   kind on a page that has one ("Permit holders only" / "Any time", city-page.mjs `permitKind`), not "No parking". Gent's live
   temporary parking bans show on a street's card where SF's tow line goes (lib/gent-bans.js, lib/tow.js's names; city.json
   `suspensions.script`). See docs/multi-city/amsterdam.md, den-haag.md and gent.md.
-  Rotterdam and Utrecht (local previews, 2026-12-18) are a zone fill (scripts/cities/dutch-zones.mjs): neither City publishes its bays
+  Rotterdam and Utrecht (built 2026-12-18; public with the launch commit prepared that day, on the owner's go) are a zone fill (scripts/cities/dutch-zones.mjs): neither City publishes its bays
   with their rules, so a side takes the hours and price of the RDW paid area (area managers 599 and 344) its parking kerb lies in,
   drawn only where Rijkswaterstaat's Wegkenmerkendatabase parkeervlakken (CC0: the BGT's parking surfaces along each side of every
   NWB segment) puts parking along it, by the 40% rule; a kerb outside every paid area stays blank, never free. Paid sides only (flag

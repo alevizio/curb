@@ -21,6 +21,7 @@ const AT = { sf: [37.7596, -122.4148], chicago: [41.8818, -87.6278], hoboken: [4
   berkeley: [37.8716, -122.2727], oakland: [37.8044, -122.2712], lodi: [40.8779, -74.0834],
   culverCity: [34.0219, -118.3965], palms: [34.0222, -118.4045], marVista: [34.0024, -118.431],
   barcelona: [41.3851, 2.1734], camden: [51.5390, -0.1426], stockholm: [59.3293, 18.0686], amsterdam: [52.3728, 4.8936], denHaag: [52.0799, 4.3113],
+  rotterdam: [51.9195, 4.4772], utrecht: [52.0907, 5.1186],
   gent: [51.0543, 3.7174], valencia: [39.4699, -0.3763], madrid: [40.4168, -3.7038], strasbourg: [48.5833, 7.7458], rennes: [48.1113, -1.68],
   paris: [48.8606, 2.3376], brussels: [50.8467, 4.3525], florence: [43.7731, 11.256], lisbon: [38.7369, -9.1427], copenhagen: [55.6786, 12.5737], malmo: [55.605, 13.0038], geneva: [46.2044, 6.1432], vienna: [48.2082, 16.3738], prague: [50.0755, 14.4378], lyon: [45.764, 4.8357], buenosAires: [-34.6037, -58.3816], tokyo: [35.6762, 139.6503],
   brisbane: [-27.4698, 153.0251], sydney: [-33.8688, 151.2093], melbourne: [-37.8136, 144.9631], perth: [-31.9523, 115.8613],
@@ -105,25 +106,25 @@ describe('the continents (index.html CONTINENTS: Natural Earth\'s outlines under
     expect(continentAt(...AT.lyon)?.id).toBe('europe');
     expect(continentAt(...AT.tokyo)).toBe(null);
   });
-  it('Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Vienna and Prague are the maps in Europe, and no "soon" pin is there, so its outlines load for them alone (2026-12-15)', () => {
+  it('Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö, Geneva, Vienna, Prague, Rotterdam and Utrecht are the maps in Europe, and no "soon" pin is there, so its outlines load for them alone (2026-12-15)', () => {
     const { CITY_MAPS, CITY_SOON, continentAt } = maps();
     expect([...CITY_MAPS, ...CITY_SOON].filter((m) => continentAt(...m.center)?.id === 'europe').map((m) => m.id))
-      .toEqual(['vienna', 'brussels', 'amsterdam', 'prague', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'florence', 'copenhagen', 'barcelona', 'gent', 'geneva', 'strasbourg', 'camden', 'malmo', 'rennes', 'valencia']);   // biggest map first (Brussels's blue zones and Copenhagen's 3 hour zones, 2026-12-15)
+      .toEqual(['vienna', 'brussels', 'amsterdam', 'prague', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'rotterdam', 'florence', 'copenhagen', 'barcelona', 'gent', 'geneva', 'strasbourg', 'utrecht', 'camden', 'malmo', 'rennes', 'valencia']);   // biggest map first (Brussels's blue zones and Copenhagen's 3 hour zones, 2026-12-15)
   });
   it('outside every map, the view of every map; on a continent with maps, of those alone', () => {
     // a visitor in Europe sees its maps, one in Florida North America's, one in Japan every map, at any zoom fitBounds picks
     // (never closer than 6)
-    expect(allView('lyon').ids).toEqual(['vienna', 'brussels', 'amsterdam', 'prague', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'florence', 'copenhagen', 'barcelona', 'gent', 'geneva', 'strasbourg', 'camden', 'malmo', 'rennes', 'valencia']);
+    expect(allView('lyon').ids).toEqual(['vienna', 'brussels', 'amsterdam', 'prague', 'madrid', 'paris', 'stockholm', 'den-haag', 'lisbon', 'rotterdam', 'florence', 'copenhagen', 'barcelona', 'gent', 'geneva', 'strasbourg', 'utrecht', 'camden', 'malmo', 'rennes', 'valencia']);
     const us = allView('miami');
-    for (const id of ['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva', 'vienna', 'prague', 'brisbane', 'sydney', 'perth', 'gold-coast', 'melbourne', 'darwin', 'casey']) expect(us.ids).not.toContain(id);
-    expect(us.ids.length).toBe(us.all - 26);
+    for (const id of ['barcelona', 'camden', 'stockholm', 'amsterdam', 'den-haag', 'gent', 'valencia', 'madrid', 'strasbourg', 'rennes', 'paris', 'brussels', 'florence', 'lisbon', 'copenhagen', 'malmo', 'geneva', 'vienna', 'prague', 'rotterdam', 'utrecht', 'brisbane', 'sydney', 'perth', 'gold-coast', 'melbourne', 'darwin', 'casey']) expect(us.ids).not.toContain(id);
+    expect(us.ids.length).toBe(us.all - 28);
     const jp = allView('tokyo');
     expect(jp.ids.length).toBe(jp.all);
     for (const v of [us, jp]) expect(v.opts).toEqual({ animate: false, maxZoom: 6 });
   });
 });
 
-describe('a European city (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö and Geneva, public since 2026-12-15, and Prague)', () => {
+describe('a European city (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Gent, Valencia, Madrid, Strasbourg, Rennes, Paris, Brussels, Florence, Lisbon, Copenhagen, Malmö and Geneva, public since 2026-12-15, Prague, Rotterdam and Utrecht)', () => {
   it('its map is found by its bounds, and nothing else changes', () => {
     const { mapAt } = maps();
     expect(mapAt(...AT.barcelona)?.id).toBe('barcelona');
@@ -144,6 +145,8 @@ describe('a European city (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Ge
     expect(mapAt(...AT.malmo)?.id).toBe('malmo');
     expect(mapAt(...AT.geneva)?.id).toBe('geneva');
     expect(mapAt(...AT.vienna)?.id).toBe('vienna');
+    expect(mapAt(...AT.rotterdam)?.id).toBe('rotterdam');
+    expect(mapAt(...AT.utrecht)?.id).toBe('utrecht');
     expect(mapAt(...AT.lyon)).toBe(null);
     expect(mapAt(...AT.chicago)?.id).toBe('chicago');
   });
@@ -165,6 +168,8 @@ describe('a European city (Barcelona, Camden, Stockholm, Amsterdam, Den Haag, Ge
     expect(visit({ at: 'copenhagen' }).did.replaced).toBe('/copenhagen');
     expect(visit({ at: 'malmo' }).did.replaced).toBe('/malmo');
     expect(visit({ at: 'geneva' }).did.replaced).toBe('/geneva');
+    expect(visit({ at: 'rotterdam' }).did.replaced).toBe('/rotterdam');
+    expect(visit({ at: 'utrecht' }).did.replaced).toBe('/utrecht');
     const { did } = visit({ at: 'lyon' });
     expect(did.replaced).toBe(null);
     expect(did.allAt).toEqual(AT.lyon);   // showAllCities picks the visitor's continent from the fix

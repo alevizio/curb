@@ -2,8 +2,8 @@
 
 Built 18 December 2026 (`scripts/cities/utrecht.mjs` → `data/utrecht/`), following [city-build.md](city-build.md), in Dutch
 (`lib/i18n-nl.js`), as a **zone fill** like [rotterdam.md](rotterdam.md) (`scripts/cities/dutch-zones.mjs`): the City publishes no
-parking bays with their rules, so each kerb takes the rule of the paid area it lies in. **A local preview, not public**: the launch is
-the owner's call. Every number below is in `data/utrecht/report.json`. No people's names.
+parking bays with their rules, so each kerb takes the rule of the paid area it lies in. **Public from the owner's go**: the launch commit, prepared 18 December 2026 on
+build/rotterdam-utrecht-launch (`scripts/cities/public.mjs`), waits on it. Every number below is in `data/utrecht/report.json`. No people's names.
 
 ## Short version
 
@@ -19,8 +19,8 @@ the owner's call. Every number below is in `data/utrecht/report.json`. No people
 - **Built as of 1 January 2027** (`--as-of 2027-01-01`): zones A1 and A2 charge on Sundays from then, 9 AM to 11 PM (decided 12 November
   2026), and the 2027 prices. Until New Year the map shows Sunday hours a fortnight early, and prices a few cents high.
 - **Holidays change nothing**: "Er is geen uitzondering meer voor betaald parkeren op feestdagen. Op feestdagen geldt het
-  parkeertarief van de zone waar u parkeert." Every paid rule runs on holidays (flag 1); the Dutch public holidays are listed so the
-  pages can say so.
+  parkeertarief van de zone waar u parkeert." Every paid rule runs on holidays (flag 1), and city.json lists none, as Den Haag's: the
+  pages say the City names no holidays for parking.
 - **Street View: not read** (the Chrome extension wasn't connected to this session). The 12 sides to read are listed below.
 
 ## How parking works

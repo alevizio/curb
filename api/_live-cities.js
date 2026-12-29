@@ -55,6 +55,8 @@ const REGION_EU = { barcelona: ['catalonia', 'catalunya', 'cataluna', 'barcelona
   // their provinces, in Dutch and English; Gent's Flanders too
   amsterdam: ['north holland', 'noord holland'], 'den-haag': ['south holland', 'zuid holland'],
   gent: ['east flanders', 'oost vlaanderen', 'flanders', 'vlaanderen'],
+  // (Utrecht's province shares its name)
+  rotterdam: ['south holland', 'zuid holland'], utrecht: ['utrecht', 'provincie utrecht', 'province of utrecht'],
   // the Region, in English, French and Dutch, and as people name it, by the city
   brussels: ['brussels capital region', 'brussels region', 'region de bruxelles capitale', 'bruxelles capitale', 'brussels hoofdstedelijk gewest',
     'brussels gewest', 'brussels', 'bruxelles', 'brussel'],

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T21:15:57.512Z",
+ "generated": "2026-12-18T21:34:09.265Z",
  "asOf": "2027-01-01",
  "preview": true,
  "in": {
@@ -740,7 +740,8 @@
   ]
  },
  "holidays": {
-  "kept": {
+  "kept": {},
+  "publicHolidays": {
    "2026-01-01": "New Year's Day",
    "2026-04-03": "Good Friday",
    "2026-04-05": "Easter Sunday",
@@ -765,7 +766,7 @@
    "2027-12-26": "Boxing Day"
   },
   "source": "https://www.utrecht.nl/wonen-en-leven/parkeren/bezoeker/betaald-parkeren",
-  "rule": "No holiday exception: \"Er is geen uitzondering meer voor betaald parkeren op feestdagen. Op feestdagen geldt het parkeertarief van de zone waar u parkeert.\" Every paid rule runs on holidays (flag 1); the Dutch public holidays are listed so the pages can say so.",
+  "rule": "No holiday exception: \"Er is geen uitzondering meer voor betaald parkeren op feestdagen. Op feestdagen geldt het parkeertarief van de zone waar u parkeert.\" Every paid rule runs on the public holidays (flag 1), and city.json lists none, as Den Haag's.",
   "rdwSpecialDays2026and2027": 0
  }
 }

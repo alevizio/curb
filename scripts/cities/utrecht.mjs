@@ -29,8 +29,8 @@ export const PAGES = {
 export const ZONES = { TAR01: 'Zone A1', TAR02: 'Zone A2', TAR03: 'Zone BC' };
 /** The paid card's zone for a side: the one its paid areas' fares name, when they name one. */
 export const zoneOf = (ps) => { const z = new Set(ps.flatMap((p) => p.fares.map((f) => ZONES[f] || ''))); return z.size === 1 ? [...z][0] : ''; };
-// The Dutch public holidays (scripts/cities/dutch-curbs.mjs), listed so the pages can say a holiday changes nothing here: every paid
-// rule runs on them (flag 1)
+// The Dutch public holidays (scripts/cities/dutch-curbs.mjs), for the report: every paid rule runs on them (flag 1), and city.json lists
+// none, as Den Haag's, so the pages say the City names no holidays for parking
 export const HOLIDAYS = { ...holidaysNL(2026), ...holidaysNL(2027) };
 
 export function cityJson({ bounds, neighborhoods, fetched }) {
@@ -39,7 +39,7 @@ export function cityJson({ bounds, neighborhoods, fetched }) {
     center: [52.0907, 5.1186], zoom: 15, bounds,   // the city centre by the Neude: zone A1, 7 AM to 1 AM
     languages: ['nl', 'en'],
     ...(neighborhoods.length ? { neighborhoods } : {}),
-    holidays: HOLIDAYS, holidaysSource: PAGES.city, holidayRule: 'all',
+    holidays: {}, holidaysSource: PAGES.city, holidayRule: 'all',
     // not paying: the parking ticket (naheffingsaanslag), the Verordening 2027 art. 11
     fine: '€78.41', tow: 'no', fineSource: PAGES.ordinance2027,
     fineNote: 'Not paying, or parking longer than you paid for: a parking ticket (naheffingsaanslag) of €78.41 plus the parking tax for the time you parked. Loading, permit holders\' and disabled bays aren\'t on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed',
@@ -68,6 +68,7 @@ export function cityJson({ bounds, neighborhoods, fetched }) {
       rule: 'Utrecht\'s paid parking zones charge in their hours: the city centre (zone A1) Monday to Saturday 7 AM to 1 AM and Sunday 9 AM to 11 PM, around it (zone A2) every day 9 AM to 11 PM, and further out (zone BC) each area at its own hours, some only on weekday mornings. In 2027 an hour costs €8.30 in A1, €7.19 in A2 and €5.53 in BC.',
       afterpass: 'Loading, permit holders\' and disabled bays aren\'t on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed.',
       dataNotes: 'CURB\'s Utrecht covers the City\'s paid parking zones. Each area\'s hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat\'s road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders\', disabled and car sharing bays aren\'t in these data, so they aren\'t drawn. A street the map leaves blank is not in the data, not free.',
+      faq: [['What does CURB cover in Utrecht?', 'The City\'s paid parking zones, on the streets with parking along them: where and when you pay and what an hour costs, from the national parking register the parking apps charge by. Loading, permit holders\', disabled and car sharing bays aren\'t in the data, so they aren\'t drawn: read the signs there. A kerb outside the paid zones stays blank.']],
       alerts: 'Alerts and calendar reminders run on Utrecht time. Paid sides have none: tap your side for its hours and price.',
       holidays: 'Utrecht has no holiday exception: on public holidays you pay as on any other day of the week. CURB\'s colors already know.',
     },
@@ -81,6 +82,7 @@ export function cityJson({ bounds, neighborhoods, fetched }) {
       credit: 'Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0).',
       dataNotes: 'CURB toont in Utrecht de betaalzones van de gemeente. De tijden en tarieven van elk gebied komen uit het Nationaal Parkeerregister (RDW), waarmee de parkeerapps rekenen; waar een straat parkeerplaatsen heeft, komt uit de wegdata van Rijkswaterstaat (de parkeervlakken van de landelijke topografie). Elke kant met parkeerplaatsen toont de tijden en het tarief van het gebied waarin hij ligt. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in deze data en staan dus niet op de kaart. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.',
       alerts: 'Meldingen en agenda-herinneringen volgen de Utrechtse tijd. Betaalde kanten krijgen er geen: tik op je kant voor de tijden en het tarief.',
+      faq: [['Wat laat CURB zien in Utrecht?', 'De betaalzones van de gemeente, in de straten met parkeerplaatsen langs de stoep: waar en wanneer je betaalt en wat een uur kost, uit het Nationaal Parkeerregister waarmee de parkeerapps rekenen. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in de data en staan dus niet op de kaart: kijk daar naar de borden. Een stoep buiten de betaalzones blijft leeg.']],
       paidNote: 'Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken',
       paidAfterpass: 'Niet betaald: een naheffingsaanslag (parkeerbon) van € 78,41 plus de parkeerbelasting voor de tijd dat je er stond.',
       holidays: 'Utrecht kent geen uitzondering voor feestdagen: op feestdagen betaal je zoals op elke andere dag van de week. De kleuren van CURB houden er al rekening mee.',
@@ -97,7 +99,7 @@ export function cityJson({ bounds, neighborhoods, fetched }) {
 
 export const CONFIG = {
   id: 'utrecht', gme: 'Utrecht', am: '344', lat: 52.09, lon: 5.12, runOnHolidays: true, zoneOf, cityJson,
-  report: ({ rdw }) => ({ holidays: { kept: HOLIDAYS, source: PAGES.city, rule: 'No holiday exception: "Er is geen uitzondering meer voor betaald parkeren op feestdagen. Op feestdagen geldt het parkeertarief van de zone waar u parkeert." Every paid rule runs on holidays (flag 1); the Dutch public holidays are listed so the pages can say so.',
+  report: ({ rdw }) => ({ holidays: { kept: {}, publicHolidays: HOLIDAYS, source: PAGES.city, rule: 'No holiday exception: "Er is geen uitzondering meer voor betaald parkeren op feestdagen. Op feestdagen geldt het parkeertarief van de zone waar u parkeert." Every paid rule runs on the public holidays (flag 1), and city.json lists none, as Den Haag\'s.',
     rdwSpecialDays2026and2027: rdw.days.filter((d) => /^202[67]/.test(d.datespecialday)).length } }),
 };
 
