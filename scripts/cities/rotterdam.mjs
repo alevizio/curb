@@ -23,8 +23,31 @@ export const PAGES = {
   // Verordening parkeerregulering en parkeerbelastingen 2027, tariff table chapter 2: the parking ticket's costs
   ordinance2027: 'https://zoek.officielebekendmakingen.nl/gmb-2026-548635.html',
   city: 'https://www.rotterdam.nl/betaald-parkeren',
+  // Marktreglement Rotterdam 2025 (gmb-2025-268851), art. 2: the weekly markets, their days and hours; rotterdam.nl/markten: where each is
+  marketRules: 'https://zoek.officielebekendmakingen.nl/gmb-2025-268851.html',
+  markets: 'https://www.rotterdam.nl/markten',
   nwb: 'https://www.pdok.nl/introductie/-/article/nationaal-wegen-bestand-nwb-',
 };
+
+// The weekly markets (PAGES.marketRules art. 2, read 29 December 2026; each market's square or street and address from PAGES.markets,
+// placed with PDOK's Locatieserver). A side on a market's stretch is left out (dutch-zones.mjs marketOf): parking is banned there around
+// the market, hours the register prices as paid. `streets` are the national road file's names; `within` metres of `at` ([lon, lat]).
+export const MARKETS = [
+  { name: 'Binnenrotte (Centrummarkt)', when: 'Tuesday 8:00-17:30, Friday 12:00-18:00, Saturday 8:00-17:00; Sunday 12:00-17:00 from 15 April to 30 September', streets: ['Binnenrotte'], at: [4.48465, 51.92271], within: 400 },
+  { name: 'Eendrachtsplein', when: 'Tuesday 8:30-17:30', streets: ['Eendrachtsplein'], at: [4.47390, 51.91689], within: 150 },
+  { name: 'Afrikaanderplein', when: 'Wednesday 8:00-17:30, Saturday 8:00-17:00', streets: ['Afrikaanderplein'], at: [4.50307, 51.90037], within: 200 },
+  { name: 'Visserijplein', when: 'Thursday 8:00-17:30, Saturday 8:00-17:00', streets: ['Visserijplein'], at: [4.44152, 51.91162], within: 150 },
+  { name: 'Noordplein', when: 'Saturday 7:00-19:00 (the City\'s page: the Oogstmarkt, 10:00-17:00)', streets: ['Noordplein'], at: [4.48393, 51.93013], within: 200 },
+  { name: 'IJsselmonde (Herenwaard)', when: 'Thursday 8:00-17:30', streets: ['Herenwaard'], at: [4.54708, 51.88767], within: 200 },
+  { name: 'Prins Alexander (Samuel Esmeijerplein)', when: 'Friday 8:00-17:30', streets: ['Samuel Esmeijerplein'], at: [4.54866, 51.94054], within: 150 },
+  { name: 'Zuidwijk (Asterlo)', when: 'Friday 8:00-17:30', streets: ['Asterlo'], at: [4.48317, 51.87421], within: 150 },
+  { name: 'Hoogvliet (Middenbaan)', when: 'Thursday 8:00-17:30', streets: ['Middenbaan-Noord', 'Middenbaan-Zuid'], at: [4.35379, 51.86548], within: 200 },
+  { name: 'Ommoord (Hesseplaats)', when: 'Wednesday 8:00-17:30', streets: ['Hesseplaats'], at: [4.55363, 51.96266], within: 150 },
+  { name: 'Schiebroek (Peppelweg)', when: 'Friday 8:00-17:30', streets: ['Peppelweg'], at: [4.47385, 51.95912], within: 150 },
+  { name: 'Overschie (Duyvesteynstraat)', when: 'Friday 6:00-18:00 (the City\'s page: 8:00-16:00)', streets: ['Duyvesteynstraat'], at: [4.42744, 51.93257], within: 150 },
+  { name: 'Hoek van Holland (Brinkplein)', when: 'Tuesday 5:00-17:00 (the City\'s page: 8:00-15:00)', streets: ['Brinkplein', 'Rietdijkstraat'], at: [4.12388, 51.97539], within: 200 },
+  { name: 'Rozenburg (Raadhuisplein)', when: 'Wednesday 6:00-18:00 (the City\'s page: 9:00-15:30)', streets: ['Raadhuisplein'], at: [4.24948, 51.90546], within: 150 },
+];
 
 // The City's holidays (Tarievenoverzicht straatparkeren Rotterdam 2026 art. 7, Nadere regels 2027 art. 21): free ("geen
 // parkeerbelasting verschuldigd") or charged as a Sunday ("de parkeerbelasting verschuldigd die op een zondag verschuldigd is"). In 2027
@@ -71,6 +94,7 @@ export function cityJson({ bounds, neighborhoods, areas, fetched }) {
       { name: 'Nadere regels parkeerregulering en parkeerbelastingen 2027 (prices, holidays, every street\'s hours)', url: PAGES.rules2027, license: 'Official publication', fetched: '2026-12-18' },
       { name: 'Tarievenoverzicht straatparkeren Rotterdam 2026 (the 2026 holidays)', url: PAGES.tariffs2026, license: 'Official publication', fetched: '2026-12-18' },
       { name: 'Verordening parkeerregulering en parkeerbelastingen 2027 (the parking ticket)', url: PAGES.ordinance2027, license: 'Official publication', fetched: '2026-12-18' },
+      { name: 'Marktreglement Rotterdam 2025 (the weekly markets, whose stretches are left out)', url: PAGES.marketRules, license: 'Official publication', fetched: '2026-12-29' },
     ],
     credit: 'Parking data: RDW and Rijkswaterstaat (CC0). Streets: NWB, Rijkswaterstaat (CC0).',
     creditUrl: RDW_PAGE,
@@ -83,7 +107,7 @@ export function cityJson({ bounds, neighborhoods, areas, fetched }) {
       source: 'the national parking register (RDW) and Rijkswaterstaat\'s road data',
       rule: 'Rotterdam\'s paid parking areas charge in their hours, usually Monday to Saturday 9 AM to 11 PM and Sunday noon to 11 PM, in the centre until 1 AM on Friday and Saturday nights. In 2027 an hour costs €7.32 in the centre, €5.08 in the ring around it and €3.04 elsewhere.',
       afterpass: 'Loading, permit holders\' and disabled bays aren\'t on this map: their signs apply, and a car without the right to park there gets a traffic fine and can be towed.',
-      dataNotes: 'CURB\'s Rotterdam covers the City\'s paid parking areas. Each area\'s hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat\'s road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders\', disabled and car sharing bays aren\'t in these data, so they aren\'t drawn. A street the map leaves blank is not in the data, not free.',
+      dataNotes: 'CURB\'s Rotterdam covers the City\'s paid parking areas. Each area\'s hours and prices come from the national parking register (RDW), which the parking apps charge by; where a street has parking along it comes from Rijkswaterstaat\'s road data (the parking surfaces of the national topography). Each side with parking shows the hours and price of the area it lies in. Loading, permit holders\', disabled and car sharing bays aren\'t in these data, so they aren\'t drawn, and nor is the stretch of a weekly market, where parking is banned around the market. A street the map leaves blank is not in the data, not free.',
       faq: [['What does CURB cover in Rotterdam?', 'The City\'s paid parking areas, on the streets with parking along them: where and when you pay and what an hour costs, from the national parking register the parking apps charge by. Loading, permit holders\', disabled and car sharing bays aren\'t in the data, so they aren\'t drawn: read the signs there. A kerb outside the paid areas stays blank.']],
       alerts: 'Alerts and calendar reminders run on Rotterdam time. Paid sides have none: tap your side for its hours and price.',
       holidays: 'Christmas Day 2026 is free. Boxing Day 2026 and, in 2027, New Year\'s Day and Christmas Day charge as a Sunday; every other holiday has the usual hours. CURB\'s colors already know.',
@@ -96,7 +120,7 @@ export function cityJson({ bounds, neighborhoods, areas, fetched }) {
       rule: 'De betaalgebieden van Rotterdam rekenen in hun tijden, meestal maandag tot en met zaterdag van 9.00 tot 23.00 uur en zondag van 12.00 tot 23.00 uur, in het centrum op vrijdag- en zaterdagnacht tot 1.00 uur. In 2027 kost een uur € 7,32 in het centrum, € 5,08 in de ring eromheen en € 3,04 elders.',
       afterpass: 'Laad- en losplaatsen, plekken voor vergunninghouders en gehandicaptenparkeerplaatsen staan niet op deze kaart: daar geldt het bord, en een auto zonder recht om daar te staan krijgt een verkeersboete en kan worden weggesleept.',
       credit: 'Parkeerdata: RDW en Rijkswaterstaat (CC0). Straten: NWB, Rijkswaterstaat (CC0).',
-      dataNotes: 'CURB toont in Rotterdam de betaalgebieden van de gemeente. De tijden en tarieven van elk gebied komen uit het Nationaal Parkeerregister (RDW), waarmee de parkeerapps rekenen; waar een straat parkeerplaatsen heeft, komt uit de wegdata van Rijkswaterstaat (de parkeervlakken van de landelijke topografie). Elke kant met parkeerplaatsen toont de tijden en het tarief van het gebied waarin hij ligt. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in deze data en staan dus niet op de kaart. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.',
+      dataNotes: 'CURB toont in Rotterdam de betaalgebieden van de gemeente. De tijden en tarieven van elk gebied komen uit het Nationaal Parkeerregister (RDW), waarmee de parkeerapps rekenen; waar een straat parkeerplaatsen heeft, komt uit de wegdata van Rijkswaterstaat (de parkeervlakken van de landelijke topografie). Elke kant met parkeerplaatsen toont de tijden en het tarief van het gebied waarin hij ligt. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in deze data en staan dus niet op de kaart, en de straat van een weekmarkt ook niet: rond de markt geldt daar een parkeerverbod. Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.',
       alerts: 'Meldingen en agenda-herinneringen volgen de Rotterdamse tijd. Betaalde kanten krijgen er geen: tik op je kant voor de tijden en het tarief.',
       faq: [['Wat laat CURB zien in Rotterdam?', 'De betaalgebieden van de gemeente, in de straten met parkeerplaatsen langs de stoep: waar en wanneer je betaalt en wat een uur kost, uit het Nationaal Parkeerregister waarmee de parkeerapps rekenen. Laad- en losplaatsen, plekken voor vergunninghouders, gehandicaptenparkeerplaatsen en deelautoplekken zitten niet in de data en staan dus niet op de kaart: kijk daar naar de borden. Een stoep buiten de betaalgebieden blijft leeg.']],
       paidNote: 'Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken',
@@ -111,14 +135,14 @@ export function cityJson({ bounds, neighborhoods, areas, fetched }) {
       sources: ['Open Data Parkeren: de betaalgebieden, hun tijden en tarieven (RDW)', 'Wegkenmerkendatabase: parkeervlakken, waar straten parkeerplaatsen hebben (Rijkswaterstaat)',
         'Nationaal Wegenbestand (NWB) Wegen (Rijkswaterstaat, via PDOK)', 'Wijken en Buurten 2025: de buurten (CBS, via PDOK)',
         'Nadere regels parkeerregulering en parkeerbelastingen 2027 (tarieven, feestdagen, de tijden van elke straat)', 'Tarievenoverzicht straatparkeren Rotterdam 2026 (de feestdagen van 2026)',
-        'Verordening parkeerregulering en parkeerbelastingen 2027 (de naheffingsaanslag)'],
+        'Verordening parkeerregulering en parkeerbelastingen 2027 (de naheffingsaanslag)', 'Marktreglement Rotterdam 2025 (de weekmarkten, waarvan de straten zijn weggelaten)'],
     },
   };
 }
 
 export const CONFIG = {
   id: 'rotterdam', gme: 'Rotterdam', am: '599', lat: 51.92, lon: 4.48,
-  sundays: Object.keys(AS_SUNDAY), zoneOf: introZone, cityJson,
+  sundays: Object.keys(AS_SUNDAY), zoneOf: introZone, cityJson, markets: MARKETS, marketsSources: [PAGES.marketRules, PAGES.markets],
   report: ({ rdw }) => ({ holidays: { kept: HOLIDAYS, free: Object.keys(FREE), asSunday: Object.keys(AS_SUNDAY), source: [PAGES.tariffs2026, PAGES.rules2027],
     rule: 'The City\'s decrees: on a free day (2026: 1 January, Easter Sunday, Whit Sunday, Christmas Day) no paid hours; on a day charged as a Sunday each paid side\'s Sunday hours, as rules on the listed dates (segments.json dates.sundays).',
     againstRdw: specialDaysCheck(rdw.days) } }),

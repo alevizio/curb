@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-18T21:30:47.907Z",
+ "generated": "2026-12-29T06:03:48.130Z",
  "asOf": "2027-01-01",
  "preview": true,
  "in": {
   "nwbSegments": 29973,
   "carSegments": 28558,
   "blocks": 22523,
-  "wkdStretches": 102530,
+  "wkdStretches": 102475,
   "neighbourhoods": 91,
   "rdw": {
    "areas": 697,
@@ -1049,17 +1049,18 @@
   "method": "Each WKD stretch (the parking surface along one side of an NWB segment, from its \"van\" to its \"tot\" metre) on the block (current NWB, joined end to end) whose line passes within 4 m of its middle in the same direction; its side turned where the block runs the other way. Left out: stretches deeper than 15 m² of surface a metre of kerb (a car park reaching the street).",
   "placed": 42037,
   "notPlaced": {
-   "a car park reaching the street": 11610,
-   "no block of the City's streets along it": 48883
+   "a car park reaching the street": 11604,
+   "no block of the City's streets along it": 48834
   },
   "sidesWithParking": 16788
  },
  "sides": {
-  "drawn": 8718,
-  "skipped": 8070,
+  "drawn": 8696,
+  "skipped": 8092,
   "skippedWhy": {
    "parking along under 40% of its kerb": 2842,
    "outside every paid area": 5225,
+   "the stretch of a weekly market": 22,
    "half of it or more outside every paid area": 3
   },
   "skippedExamples": {
@@ -1079,6 +1080,14 @@
     "Zevenkampse Ring (n196284022 L, 79.1% of its kerb)",
     "Zevenkampse Ring (n196284025 R, 70.9% of its kerb)"
    ],
+   "the stretch of a weekly market": [
+    "Noordplein (n185276109 L, 44.7% of its kerb)",
+    "Noordplein (n185276109 R, 46.6% of its kerb)",
+    "Herenwaard (n600959211 L, 53.2% of its kerb)",
+    "Afrikaanderplein (n188270056 L, 78.7% of its kerb)",
+    "Afrikaanderplein (n188270056 R, 67.1% of its kerb)",
+    "Noordplein (n600361136 L, 90.6% of its kerb)"
+   ],
    "half of it or more outside every paid area": [
     "Roel Langerakweg (n179274086 L, 56.6% of its kerb)",
     "Berglustlaan (n600361300 R, 71.6% of its kerb)",
@@ -1088,27 +1097,27 @@
   "coverRule": "A side is drawn when its parking stretches cover 40% or more of its kerb (the block less 10 m at each end)"
  },
  "out": {
-  "blocks": 5823,
-  "sides": 8718,
-  "bothSides": 2895,
-  "rules": 69270,
+  "blocks": 5807,
+  "sides": 8696,
+  "bothSides": 2889,
+  "rules": 69094,
   "byKind": {
-   "paid": 8718
+   "paid": 8696
   },
   "km": {
-   "paid": 501.1,
+   "paid": 500.1,
    "free": 0
   },
   "neighbourhoods": 60,
   "noNeighbourhood": 2,
-  "segmentsMB": 3.65
+  "segmentsMB": 3.64
  },
  "paidFacts": {
-  "sides": 8718,
+  "sides": 8696,
   "rates": {
-   "€3.04": 5726,
-   "€7.32": 532,
-   "€5.08": 2456,
+   "€3.04": 5723,
+   "€7.32": 528,
+   "€5.08": 2441,
    "€3.04 / €5.08": 4
   },
   "entries": {
@@ -1220,6 +1229,112 @@
      "TAR03"
     ],
     "multi": false
+   }
+  ]
+ },
+ "markets": {
+  "rule": "A side that would be drawn on a weekly market's stretch (a block named after the market's street or square, within its radius of the market) is left out, never drawn: parking is banned there around the market, hours the register prices as paid (Breedstraat's sign in Utrecht: no parking Friday 7 PM to Saturday 4 PM, towing).",
+  "sources": [
+   "https://zoek.officielebekendmakingen.nl/gmb-2025-268851.html",
+   "https://www.rotterdam.nl/markten"
+  ],
+  "leftOut": [
+   {
+    "market": "Binnenrotte (Centrummarkt)",
+    "when": "Tuesday 8:00-17:30, Friday 12:00-18:00, Saturday 8:00-17:00; Sunday 12:00-17:00 from 15 April to 30 September",
+    "sides": [
+     "Binnenrotte (n185275035 R)",
+     "Binnenrotte (n185275035 L)"
+    ]
+   },
+   {
+    "market": "Eendrachtsplein",
+    "when": "Tuesday 8:30-17:30",
+    "sides": [
+     "Eendrachtsplein (n600727712 R)",
+     "Eendrachtsplein (n600909856 R)"
+    ]
+   },
+   {
+    "market": "Afrikaanderplein",
+    "when": "Wednesday 8:00-17:30, Saturday 8:00-17:00",
+    "sides": [
+     "Afrikaanderplein (n188270056 L)",
+     "Afrikaanderplein (n188270056 R)"
+    ]
+   },
+   {
+    "market": "Visserijplein",
+    "when": "Thursday 8:00-17:30, Saturday 8:00-17:00",
+    "sides": []
+   },
+   {
+    "market": "Noordplein",
+    "when": "Saturday 7:00-19:00 (the City's page: the Oogstmarkt, 10:00-17:00)",
+    "sides": [
+     "Noordplein (n185276109 L)",
+     "Noordplein (n185276109 R)",
+     "Noordplein (n600361136 L)",
+     "Noordplein (n600361137 R)",
+     "Noordplein (n185276081 R)",
+     "Noordplein (n185276081 L)",
+     "Noordplein (n601753357 R)",
+     "Noordplein (n601753357 L)",
+     "Noordplein (n185276082 L)",
+     "Noordplein (n185276082 R)",
+     "Noordplein (n185276070 L)",
+     "Noordplein (n600361135 R)",
+     "Noordplein (n185276067 L)"
+    ]
+   },
+   {
+    "market": "IJsselmonde (Herenwaard)",
+    "when": "Thursday 8:00-17:30",
+    "sides": [
+     "Herenwaard (n600959211 L)",
+     "Herenwaard (n194267070 R)",
+     "Herenwaard (n194267065 R)"
+    ]
+   },
+   {
+    "market": "Prins Alexander (Samuel Esmeijerplein)",
+    "when": "Friday 8:00-17:30",
+    "sides": []
+   },
+   {
+    "market": "Zuidwijk (Asterlo)",
+    "when": "Friday 8:00-17:30",
+    "sides": []
+   },
+   {
+    "market": "Hoogvliet (Middenbaan)",
+    "when": "Thursday 8:00-17:30",
+    "sides": []
+   },
+   {
+    "market": "Ommoord (Hesseplaats)",
+    "when": "Wednesday 8:00-17:30",
+    "sides": []
+   },
+   {
+    "market": "Schiebroek (Peppelweg)",
+    "when": "Friday 8:00-17:30",
+    "sides": []
+   },
+   {
+    "market": "Overschie (Duyvesteynstraat)",
+    "when": "Friday 6:00-18:00 (the City's page: 8:00-16:00)",
+    "sides": []
+   },
+   {
+    "market": "Hoek van Holland (Brinkplein)",
+    "when": "Tuesday 5:00-17:00 (the City's page: 8:00-15:00)",
+    "sides": []
+   },
+   {
+    "market": "Rozenburg (Raadhuisplein)",
+    "when": "Wednesday 6:00-18:00 (the City's page: 9:00-15:30)",
+    "sides": []
    }
   ]
  },

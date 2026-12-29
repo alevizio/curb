@@ -238,22 +238,39 @@ export function stretchWeek(paid) {
 }
 
 /**
+ * A City's weekly markets (its market decree: scripts/cities/rotterdam.mjs MARKETS, utrecht.mjs MARKETS) → a function from a block to
+ * the market on its stretch, or null. Parking is banned on a market's stretch around the market (Breedstraat's sign in Utrecht: Friday
+ * 7 PM to Saturday 4 PM, with towing), hours the register still prices as paid, so sideRules leaves its sides out, never drawn
+ * (Amsterdam's rule for its market streets). A block is on a market when it bears the market's street or square name (`streets`) and
+ * comes within `within` metres of `at` ([lon, lat]: the market's square, or the City's address for it).
+ */
+export function marketOf(markets, F) {
+  const dist = (a, b) => { const [ax, ay] = F.xy(a), [bx, by] = F.xy(b); return Math.hypot(ax - bx, ay - by); };
+  return (b) => markets.find((m) => m.streets.includes(b.name) && b.coords.some((c) => dist(c, m.at) <= m.within)) || null;
+}
+export const MARKET_WHY = 'the stretch of a weekly market';
+
+/**
  * Every side with parking along it → its CURB rules, or why it was left out. `paidAt` (paidAtFor), `zoneOf(stretches)` the card's
  * zone words for a side (or ''), `holidays`: { sundays: [ISO dates priced as a Sunday], sundaysName, runOnHolidays (paid hours
- * charge on holidays too: flag 1) }. → { kept: Map(block id → { b, sides: { L|R: { rules, kind, areas, rates, fares, multi } } }),
- *   skipped: [{ c, side, s, why, cover }], prices (the file's `paid` table), lens (m of kerb by kind) }
+ * charge on holidays too: flag 1) }, `marketOf(block)` the weekly market on a block's stretch (marketOf above), whose sides are left
+ * out. → { kept: Map(block id → { b, sides: { L|R: { rules, kind, areas, rates, fares, multi } } }),
+ *   skipped: [{ c, side, s, why, cover, market? }], prices (the file's `paid` table), lens (m of kerb by kind) }
  */
-export function sideRules(sides, blocks, paidAt, { zoneOf = () => '', sundays = [], sundaysName = '', runOnHolidays = false } = {}) {
+export function sideRules(sides, blocks, paidAt, { zoneOf = () => '', sundays = [], sundaysName = '', runOnHolidays = false, marketOf = () => null } = {}) {
   const byId = new Map(blocks.map((b) => [b.id, b]));
   const kept = new Map(), skipped = [], prices = priceTable(), lens = { paid: 0, free: 0 };
   for (const [key, xs] of sides) {
     const [id, lr] = key.split('|'), b = byId.get(id), cv = cover(covered(xs.map((x) => [x.t0, x.t1]), b.len), b.len);
-    const skip = (why) => skipped.push({ c: id, side: lr, s: b.name, why, cover: r1(cv * 100) });
+    const skip = (why, market) => skipped.push({ c: id, side: lr, s: b.name, why, cover: r1(cv * 100), ...(market ? { market: market.name } : {}) });
     if (cv < MIN_COVER) { skip(`parking along under ${MIN_COVER * 100}% of its kerb`); continue; }
     const bays = xs.map((x) => { const p = paidAt(x.pt); return { len: x.len, slots: stretchWeek(p), price: p && p.price, max: p && p.max, p }; });
     if (bays.every((x) => !x.p)) { skip('outside every paid area'); continue; }
     const r = sideWeek(bays);
     if (r.skip) { skip(r.skip === 'bays of an unknown rule' ? 'half of it or more outside every paid area' : r.skip); continue; }
+    // a side that would be drawn, on a market's stretch: left out, so the count of those is the count the market costs
+    const market = marketOf(b);
+    if (market) { skip(MARKET_WHY, market); continue; }
     let rules = rulesOf(r, { sundays, sundaysName });
     if (runOnHolidays) rules = rules.map((x) => (x[5] & FLAG.PAID ? [...x.slice(0, 5), x[5] | FLAG.NOT_SUSPENDED, ...x.slice(6)] : x));
     const inside = bays.filter((x) => x.p);
@@ -290,12 +307,12 @@ export function hoodFinder(buurten) {
  * The whole build for one City: blocks from the national road file, the parking kerb along them, each side's rule from its paid
  * areas. → { out (segments.json's blocks), kinds, skipped, stats, prices, paidFacts }
  */
-export function buildSides({ nwb, gme, wkd, areas, buurten, F, zoneOf, sundays, sundaysName, runOnHolidays }) {
+export function buildSides({ nwb, gme, wkd, areas, buurten, F, zoneOf, sundays, sundaysName, runOnHolidays, markets = [] }) {
   const segs = nwbSegments(nwb, gme), blocks = blocksOf(segs);
   for (const b of blocks) b.len = F.lineLen(b.coords);
   const placed = placeStretches(wkd, blocks, F);
   const paidAt = paidAtFor(areas), hoodAt = hoodFinder(buurten);
-  const { kept, skipped, prices, lens } = sideRules(placed.sides, blocks, paidAt, { zoneOf, sundays, sundaysName, runOnHolidays });
+  const { kept, skipped, prices, lens } = sideRules(placed.sides, blocks, paidAt, { zoneOf, sundays, sundaysName, runOnHolidays, marketOf: marketOf(markets, F) });
   const out = [], kinds = {}, paidFacts = [];
   let rules = 0;
   for (const [id, { b, sides }] of kept) {
@@ -326,8 +343,8 @@ const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;
  * `node scripts/cities/<id>.mjs [--refresh] [--as-of YYYY-MM-DD]`: the register's hours and prices in force on that day (default:
  * today; Rotterdam's and Utrecht's 2027 rules start on 1 January, so the preview was built as of then: docs/multi-city/<id>.md).
  * `cfg`: { id, gme (the national road file's municipality), am (RDW area manager), lat, lon (the frame's centre), holidays (city.json's
- * list), sundays (the dates priced as a Sunday), runOnHolidays, zoneOf, zonesNl (the card's zone words in Dutch), cityJson(facts),
- * report(extra facts) }
+ * list), sundays (the dates priced as a Sunday), runOnHolidays, zoneOf, zonesNl (the card's zone words in Dutch), markets (the weekly
+ * markets, marketOf) and marketsSources (their decree and the City's page), cityJson(facts), report(extra facts) }
  */
 export async function runCity(cfg, root) {
   const { id, gme, am } = cfg, log = (...a) => console.error(`[${id}]`, ...a);
@@ -356,7 +373,7 @@ export async function runCity(cfg, root) {
 
   const day = asOf.replace(/-/g, ''), areas = paidAreas(rdw, day), F = frame(cfg.lat, cfg.lon);
   const sundays = [...(cfg.sundays || [])].sort();
-  const r = buildSides({ nwb, gme, wkd, areas, buurten, F, zoneOf: cfg.zoneOf || (() => ''), sundays, sundaysName: sundays.length ? 'sundays' : '', runOnHolidays: !!cfg.runOnHolidays });
+  const r = buildSides({ nwb, gme, wkd, areas, buurten, F, zoneOf: cfg.zoneOf || (() => ''), sundays, sundaysName: sundays.length ? 'sundays' : '', runOnHolidays: !!cfg.runOnHolidays, markets: cfg.markets });
   const sideCount = Object.values(r.kinds).reduce((t, v) => t + v, 0);
   log(`${areas.length} paid areas as of ${asOf}; ${r.out.length} blocks, ${sideCount} sides`, r.kinds, `${r.rules} rules; skipped`, tally(r.skipped, (x) => x.why));
 
@@ -365,7 +382,7 @@ export async function runCity(cfg, root) {
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
     _meta: { generated, asOf, preview: true, sources: [RDW_PAGE, WKD_PAGE, 'https://www.pdok.nl/introductie/-/article/nationaal-wegen-bestand-nwb-', CBS_PAGE],
       license: 'Paid areas, hours and prices: RDW Open Data Parkeren, public domain (CC0 1.0). Parking surfaces: Wegkenmerkendatabase parkeervlakken (Rijkswaterstaat), CC0 1.0. Streets: NWB Wegen (Rijkswaterstaat), CC0 1.0. Neighbourhoods: CBS Wijken en Buurten 2025 (via PDOK), CC0 1.0. This file, derived from them: CC0 1.0.',
-      format: `CURB city segments (docs/multi-city/city-build.md): c = "n" + the block's first NWB wegvak id; paid sides only (flag 128${cfg.runOnHolidays ? ' | 1: paid on holidays too' : ''}${sundays.length ? '; the dates priced as a Sunday, `dates.sundays`, as listed rules, flag 129' : ''}; the paid card's price at rule[7]), each the hours of the RDW paid area its parking kerb lies in; a side not listed is not in the data, not free` },
+      format: `CURB city segments (docs/multi-city/city-build.md): c = "n" + the block's first NWB wegvak id; paid sides only (flag 128${cfg.runOnHolidays ? ' | 1: paid on holidays too' : ''}${sundays.length ? '; the dates priced as a Sunday, `dates.sundays`, as listed rules, flag 129' : ''}; the paid card's price at rule[7]), each the hours of the RDW paid area its parking kerb lies in; a weekly market's stretch left out; a side not listed is not in the data, not free` },
     ...(sundays.length ? { dates: { sundays } } : {}),
     paid: r.prices,
     b: r.out }));
@@ -395,6 +412,8 @@ export async function runCity(cfg, root) {
       segmentsMB: +(fs.statSync(OUT + 'segments.json').size / 1e6).toFixed(2) },
     paidFacts: { sides: r.paidFacts.length, rates: tally(r.paidFacts, (x) => x.rates.map((v) => '€' + v.toFixed(2)).join(' / ') || '(a fare that changes with the stay)'),
       entries: r.prices, examples: r.paidFacts.slice(0, 6) },
+    ...(cfg.markets ? { markets: { rule: 'A side that would be drawn on a weekly market\'s stretch (a block named after the market\'s street or square, within its radius of the market) is left out, never drawn: parking is banned there around the market, hours the register prices as paid (Breedstraat\'s sign in Utrecht: no parking Friday 7 PM to Saturday 4 PM, towing).',
+      sources: cfg.marketsSources, leftOut: cfg.markets.map((m) => ({ market: m.name, when: m.when, sides: r.skipped.filter((x) => x.market === m.name).map((x) => `${x.s} (n${x.c} ${x.side})`) })) } } : {}),
     ...(cfg.report ? cfg.report({ rdw, asOf }) : {}),
   };
   fs.writeFileSync(OUT + 'report.json', JSON.stringify(report, null, 1) + '\n');

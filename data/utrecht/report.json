@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-18T21:34:09.265Z",
+ "generated": "2026-12-29T06:05:00.415Z",
  "asOf": "2027-01-01",
  "preview": true,
  "in": {
   "nwbSegments": 17214,
   "carSegments": 16433,
   "blocks": 13129,
-  "wkdStretches": 34548,
+  "wkdStretches": 34561,
   "neighbourhoods": 111,
   "rdw": {
    "areas": 760,
@@ -561,17 +561,18 @@
   "method": "Each WKD stretch (the parking surface along one side of an NWB segment, from its \"van\" to its \"tot\" metre) on the block (current NWB, joined end to end) whose line passes within 4 m of its middle in the same direction; its side turned where the block runs the other way. Left out: stretches deeper than 15 m² of surface a metre of kerb (a car park reaching the street).",
   "placed": 20831,
   "notPlaced": {
-   "a car park reaching the street": 4144,
-   "no block of the City's streets along it": 9573
+   "a car park reaching the street": 4148,
+   "no block of the City's streets along it": 9582
   },
   "sidesWithParking": 9562
  },
  "sides": {
-  "drawn": 4179,
-  "skipped": 5383,
+  "drawn": 4156,
+  "skipped": 5406,
   "skippedWhy": {
    "parking along under 40% of its kerb": 1825,
    "outside every paid area": 3554,
+   "the stretch of a weekly market": 23,
    "half of it or more outside every paid area": 4
   },
   "skippedExamples": {
@@ -591,6 +592,14 @@
     "Furkabaan (n275304096 L, 81.2% of its kerb)",
     "Reactorweg (n263317007 R, 82.3% of its kerb)"
    ],
+   "the stretch of a weekly market": [
+    "Janskerkhof (n601652678 R, 120.2% of its kerb)",
+    "Breedstraat (n273312079 L, 73.6% of its kerb)",
+    "Breedstraat (n273312079 R, 108.7% of its kerb)",
+    "Breedstraat (n273312145 L, 75.8% of its kerb)",
+    "Plantage (n270314004 R, 85.1% of its kerb)",
+    "Smaragdplein (n273307017 L, 53.9% of its kerb)"
+   ],
    "half of it or more outside every paid area": [
     "Furkabaan (n275305124 R, 82.9% of its kerb)",
     "Furkabaan (n275305124 L, 80.2% of its kerb)",
@@ -601,27 +610,27 @@
   "coverRule": "A side is drawn when its parking stretches cover 40% or more of its kerb (the block less 10 m at each end)"
  },
  "out": {
-  "blocks": 2865,
-  "sides": 4179,
-  "bothSides": 1314,
-  "rules": 24678,
+  "blocks": 2848,
+  "sides": 4156,
+  "bothSides": 1308,
+  "rules": 24538,
   "byKind": {
-   "paid": 4179
+   "paid": 4156
   },
   "km": {
-   "paid": 206.8,
+   "paid": 205.7,
    "free": 0
   },
   "neighbourhoods": 72,
   "noNeighbourhood": 0,
-  "segmentsMB": 1.52
+  "segmentsMB": 1.51
  },
  "paidFacts": {
-  "sides": 4179,
+  "sides": 4156,
   "rates": {
-   "€5.53": 2884,
+   "€5.53": 2870,
    "€7.19": 1184,
-   "€8.30": 105,
+   "€8.30": 96,
    "€5.53 / €7.19": 6
   },
   "entries": {
@@ -736,6 +745,97 @@
      "TAR03"
     ],
     "multi": false
+   }
+  ]
+ },
+ "markets": {
+  "rule": "A side that would be drawn on a weekly market's stretch (a block named after the market's street or square, within its radius of the market) is left out, never drawn: parking is banned there around the market, hours the register prices as paid (Breedstraat's sign in Utrecht: no parking Friday 7 PM to Saturday 4 PM, towing).",
+  "sources": [
+   "https://zoek.officielebekendmakingen.nl/gmb-2024-484501.html",
+   "https://www.utrecht.nl/wonen-en-leven/vrije-tijd/markten/"
+  ],
+  "leftOut": [
+   {
+    "market": "Vredenburg",
+    "when": "Wednesday 9:00-17:00, Friday 9:00-17:00 (with the Boerenmarkt), Saturday 8:00-17:00; Sunday 11:00-17:00 once a month",
+    "sides": []
+   },
+   {
+    "market": "Breedstraat (Lapjesmarkt)",
+    "when": "Saturday 8:00-13:00; its sign bans parking Friday 19:00 to Saturday 16:00",
+    "sides": [
+     "Breedstraat (n273312079 L)",
+     "Breedstraat (n273312079 R)",
+     "Breedstraat (n273312145 L)",
+     "Breedstraat (n273312146 L)",
+     "Breedstraat (n273312098 R)",
+     "Breedstraat (n273312098 L)",
+     "Breedstraat (n273312083 L)"
+    ]
+   },
+   {
+    "market": "Janskerkhof (flowers)",
+    "when": "Saturday 8:00-17:00",
+    "sides": [
+     "Janskerkhof (n601652678 R)",
+     "Janskerkhof (n601763196 R)"
+    ]
+   },
+   {
+    "market": "Oudegracht (flowers)",
+    "when": "Saturday 8:00-17:00",
+    "sides": []
+   },
+   {
+    "market": "Hoograven (Smaragdplein)",
+    "when": "Tuesday 9:00-14:00",
+    "sides": [
+     "Smaragdplein (n273307017 L)",
+     "Smaragdplein (n273307017 R)",
+     "Smaragdplein (n274307034 R)",
+     "Smaragdplein (n274307036 R)",
+     "Smaragdplein (n274307036 L)",
+     "Smaragdplein (n600777571 L)",
+     "Smaragdplein (n274307037 L)"
+    ]
+   },
+   {
+    "market": "Ondiep (Plantage)",
+    "when": "Wednesday 9:00-13:00",
+    "sides": [
+     "Plantage (n270314004 R)",
+     "Plantage (n270314003 L)",
+     "Plantage (n270314003 R)",
+     "Plantage (n270314160 L)",
+     "Plantage (n270314166 R)",
+     "Plantage (n270314165 R)",
+     "Plantage (n270314165 L)"
+    ]
+   },
+   {
+    "market": "Overvecht (Zamenhofdreef)",
+    "when": "Thursday 9:00-13:00",
+    "sides": []
+   },
+   {
+    "market": "Kanaleneiland (Van Starkenborghhof)",
+    "when": "Friday 9:00-13:00",
+    "sides": []
+   },
+   {
+    "market": "Vleuten (Hindersteinlaan)",
+    "when": "Tuesday 12:00-17:00",
+    "sides": []
+   },
+   {
+    "market": "Parkwijk (Verlengde Houtrakgracht)",
+    "when": "Friday 9:00-16:00",
+    "sides": []
+   },
+   {
+    "market": "Leidsche Rijn Centrum (Brusselplein)",
+    "when": "Thursday 9:00-18:00",
+    "sides": []
    }
   ]
  },

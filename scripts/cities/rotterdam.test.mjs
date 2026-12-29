@@ -3,10 +3,11 @@
 // en parkeerbelastingen 2027 (gmb-2026-567243), whose annex gives every street's hours and price.
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { FREE, AS_SUNDAY, HOLIDAYS, specialDaysCheck, cityJson } from './rotterdam.mjs';
+import { FREE, AS_SUNDAY, HOLIDAYS, MARKETS, specialDaysCheck, cityJson } from './rotterdam.mjs';
 
 const data = JSON.parse(fs.readFileSync(new URL('../../data/rotterdam/segments.json', import.meta.url), 'utf8'));
 const city = JSON.parse(fs.readFileSync(new URL('../../data/rotterdam/city.json', import.meta.url), 'utf8'));
+const report = JSON.parse(fs.readFileSync(new URL('../../data/rotterdam/report.json', import.meta.url), 'utf8'));
 const side = (c, lr) => data.b.find((b) => b.c === c).d.find((d) => d[0] === lr)[2];
 const priced = (rules) => [...new Set(rules.map((r) => r[7]))].map((k) => data.paid[k]);
 
@@ -50,6 +51,30 @@ describe('real blocks against the City\'s 2027 annex', () => {
   it('Sportlaan (IJsselmonde): €3.04, Monday to Saturday 9 to 23, Sunday 12 to 23', () => {
     expect(side('n192267020', 'L').filter((x) => x[0] >= 0).map((x) => x.slice(0, 3))).toEqual([[0, 12, 23], [1, 9, 23], [2, 9, 23], [3, 9, 23], [4, 9, 23], [5, 9, 23], [6, 9, 23]]);
     expect(priced(side('n192267020', 'L'))).toEqual([{ rate: '€3.04' }]);
+  });
+});
+
+// the weekly markets (Marktreglement Rotterdam 2025, gmb-2025-268851, art. 2): parking is banned on a market's stretch around the
+// market, hours the register prices as paid, so the sides there are left out (dutch-zones.mjs marketOf)
+describe('the weekly markets', () => {
+  const leftOut = Object.fromEntries((report.markets?.leftOut || []).map((x) => [x.market, x.sides]));
+  it('are the reglement\'s fourteen, each with its days and a place', () => {
+    expect(MARKETS.map((m) => m.name.split(' (')[0])).toEqual(['Binnenrotte', 'Eendrachtsplein', 'Afrikaanderplein', 'Visserijplein', 'Noordplein', 'IJsselmonde',
+      'Prins Alexander', 'Zuidwijk', 'Hoogvliet', 'Ommoord', 'Schiebroek', 'Overschie', 'Hoek van Holland', 'Rozenburg']);
+    for (const m of MARKETS) { expect(m.when).toMatch(/day/); expect(m.streets.length).toBeGreaterThan(0); expect(m.at).toHaveLength(2); expect(m.within).toBeGreaterThanOrEqual(150); }
+    expect(report.markets.sources).toHaveLength(2);
+    expect(Object.keys(leftOut)).toEqual(MARKETS.map((m) => m.name));
+  });
+  it('leave out the Binnenrotte\'s, Eendrachtsplein\'s, Afrikaanderplein\'s, Noordplein\'s and Herenwaard\'s paid sides, and no other', () => {
+    for (const c of ['n185275035', 'n600727712', 'n600909856', 'n188270056', 'n185276109', 'n601753357', 'n600361135', 'n194267070']) expect(data.b.find((b) => b.c === c), c).toBeUndefined();
+    for (const name of ['Binnenrotte', 'Eendrachtsplein', 'Afrikaanderplein', 'Noordplein', 'Herenwaard']) expect(data.b.find((b) => b.s === name), name).toBeUndefined();
+    expect(leftOut['Binnenrotte (Centrummarkt)']).toHaveLength(2);
+    expect(leftOut['Noordplein']).toHaveLength(13);
+    expect(leftOut['IJsselmonde (Herenwaard)']).toHaveLength(3);
+    // a market whose square has no paid side costs nothing; the Gijsingstraat kerbs beside the Visserijplein stay
+    expect(leftOut['Visserijplein']).toEqual([]);
+    expect(data.b.filter((b) => b.s === 'Gijsingstraat').length).toBeGreaterThan(0);
+    expect(Object.values(leftOut).flat()).toHaveLength(22);
   });
 });
 

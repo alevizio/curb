@@ -2,7 +2,7 @@
 // areas' weeks from the national parking register (RDW), a parking surface stretch (Rijkswaterstaat's WKD) read and put on its block
 // side, and a side's rule. Rows are real ones from RDW Open Data Parkeren (area managers 599 and 344) and the WKD, 18 December 2026.
 import { describe, it, expect } from 'vitest';
-import { fareOf, introWords, paidAreas, paidAtFor, introZone, wkdStretch, subLine, placeStretches, sideRules, stretchWeek } from './dutch-zones.mjs';
+import { fareOf, introWords, paidAreas, paidAtFor, introZone, wkdStretch, subLine, placeStretches, sideRules, stretchWeek, marketOf, MARKET_WHY } from './dutch-zones.mjs';
 import { ST, SLOTS, frame, blocksOf } from './dutch-curbs.mjs';
 
 const at = (day, h, m = 0) => day * 96 + h * 4 + m / 15;
@@ -147,5 +147,25 @@ describe('a side\'s rule', () => {
     expect(r.skipped.map((x) => x.why)).toEqual(['parking along under 40% of its kerb', 'outside every paid area']);
     const m = sideRules(new Map([['7|L', [stretch(10, 30), stretch(30, 90, false)]]]), [block], paidAt);
     expect(m.skipped.map((x) => x.why)).toEqual(['half of it or more outside every paid area']);
+  });
+  // a weekly market's stretch (Breedstraat's sign in Utrecht: no parking Friday 7 PM to Saturday 4 PM, towing, hours the register
+  // prices as paid): a side that would be drawn there is left out, named after its market; one left out anyway keeps its own reason
+  it('leaves out a side on a weekly market\'s stretch, and says which market', () => {
+    const market = { name: 'Lapjesmarkt', when: 'Saturday 8:00-13:00', streets: ['Teststraat'], at: [4.4805, 51.92], within: 150 };
+    const r = sideRules(new Map([['7|L', [stretch(10, 90)]], ['7|R', [stretch(10, 30)]]]), [block], paidAt, { marketOf: () => market });
+    expect(r.kept.size).toBe(0);
+    expect(r.skipped).toEqual([{ c: '7', side: 'L', s: 'Teststraat', why: MARKET_WHY, cover: 100, market: 'Lapjesmarkt' },
+      { c: '7', side: 'R', s: 'Teststraat', why: 'parking along under 40% of its kerb', cover: 25 }]);
+    expect(sideRules(new Map([['7|L', [stretch(10, 90)]]]), [block], paidAt, { marketOf: () => null }).kept.size).toBe(1);
+  });
+});
+
+describe('a weekly market\'s stretch', () => {
+  const markets = [{ name: 'Lapjesmarkt', when: 'Saturday 8:00-13:00', streets: ['Breedstraat'], at: [4.4805, 51.9201], within: 150 }];
+  const on = marketOf(markets, F);
+  it('is a block named after the market\'s street or square, within its radius of the market', () => {
+    expect(on({ name: 'Breedstraat', coords: [[4.48, 51.92], [4.481, 51.92]] })).toBe(markets[0]);
+    expect(on({ name: 'Breedstraat', coords: [[4.485, 51.923], [4.486, 51.923]] })).toBe(null);   // 450 m away: another stretch of the street
+    expect(on({ name: 'Dwarsstraat', coords: [[4.48, 51.92], [4.481, 51.92]] })).toBe(null);
   });
 });

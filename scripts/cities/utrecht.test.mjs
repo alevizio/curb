@@ -4,10 +4,11 @@
 // tot 23.00 uur, rayon 3, 4, 5, 8: maandag t/m zondag van 09.00 tot 23.00 uur") and prices (gmb-2026-537252: A1 € 8,30, A2 € 7,19, BC € 5,53).
 import fs from 'node:fs';
 import { describe, it, expect } from 'vitest';
-import { ZONES, zoneOf, HOLIDAYS, cityJson } from './utrecht.mjs';
+import { ZONES, zoneOf, HOLIDAYS, MARKETS, cityJson } from './utrecht.mjs';
 
 const data = JSON.parse(fs.readFileSync(new URL('../../data/utrecht/segments.json', import.meta.url), 'utf8'));
 const city = JSON.parse(fs.readFileSync(new URL('../../data/utrecht/city.json', import.meta.url), 'utf8'));
+const report = JSON.parse(fs.readFileSync(new URL('../../data/utrecht/report.json', import.meta.url), 'utf8'));
 const side = (c, lr) => data.b.find((b) => b.c === c).d.find((d) => d[0] === lr)[2];
 const priced = (rules) => [...new Set(rules.map((r) => r[7]))].map((k) => data.paid[k]);
 const hours = (rules) => rules.map((r) => r.slice(0, 3));
@@ -46,6 +47,30 @@ describe('real blocks against the City\'s 2027 hours and prices', () => {
   });
   it('a shopping street\'s longest stay: 9 hours (Amsterdamsestraatweg\'s winkelgebied)', () => {
     expect(Object.values(data.paid)).toContainEqual({ rate: '€5.53', max: 540, zone: 'Zone BC' });
+  });
+});
+
+// the weekly markets (Inrichtingsplan markten gemeente Utrecht, gmb-2024-484501, art. 1): Breedstraat's sign bans parking from Friday
+// 7 PM to Saturday 4 PM for the Saturday market, with towing, hours the register prices as paid, so the sides on a market's stretch
+// are left out (dutch-zones.mjs marketOf)
+describe('the weekly markets', () => {
+  const leftOut = Object.fromEntries((report.markets?.leftOut || []).map((x) => [x.market, x.sides]));
+  it('are the Inrichtingsplan\'s eleven, each with its days and a place', () => {
+    expect(MARKETS.map((m) => m.name.split(' (')[0])).toEqual(['Vredenburg', 'Breedstraat', 'Janskerkhof', 'Oudegracht', 'Hoograven', 'Ondiep', 'Overvecht', 'Kanaleneiland',
+      'Vleuten', 'Parkwijk', 'Leidsche Rijn Centrum']);
+    for (const m of MARKETS) { expect(m.when).toMatch(/day/); expect(m.streets.length).toBeGreaterThan(0); expect(m.at).toHaveLength(2); expect(m.within).toBe(150); }
+    expect(report.markets.sources).toHaveLength(2);
+    expect(Object.keys(leftOut)).toEqual(MARKETS.map((m) => m.name));
+  });
+  it('leave out Breedstraat (U2), the Janskerkhof, the Smaragdplein and the Plantage, and keep the Oudegracht\'s sides far from its flower market (U1)', () => {
+    for (const name of ['Breedstraat', 'Janskerkhof', 'Smaragdplein', 'Plantage']) expect(data.b.find((b) => b.s === name), name).toBeUndefined();
+    expect(data.b.find((b) => b.c === 'n273312079')).toBeUndefined();
+    expect(data.b.find((b) => b.c === 'n273310044')).toBeDefined();
+    expect(leftOut['Breedstraat (Lapjesmarkt)']).toHaveLength(7);
+    expect(leftOut['Janskerkhof (flowers)']).toHaveLength(2);
+    expect(leftOut['Oudegracht (flowers)']).toEqual([]);
+    expect(leftOut['Vredenburg']).toEqual([]);
+    expect(Object.values(leftOut).flat()).toHaveLength(23);
   });
 });
 
