@@ -86,6 +86,15 @@ describe('a paid area\'s price for the paid card', () => {
   });
 });
 
+describe('the built prices', () => {
+  // the 2027 ordinance (gmb-2026-546505) and RDW's rows from 1 January 2027 agree; €2.94 and €3.13 are day cards by the hour
+  it('are 2027\'s', () => {
+    const { paid } = JSON.parse(fs.readFileSync(new URL('../../data/den-haag/segments.json', import.meta.url), 'utf8'));
+    expect([...new Set(Object.values(paid).map((p) => p.rate).filter(Boolean))].sort()).toEqual(['€2.85', '€2.94', '€3.13', '€5.15', '€7.40']);
+    expect(Date.now(), 'rebuild Den Haag for its 2028 prices (--refresh)').toBeLessThan(Date.parse('2028-01-01T00:00:00+01:00'));
+  });
+});
+
 describe('Scheveningen\'s summer hours', () => {
   // The build reads the paid hours in force on its day, so data built in winter carries Scheveningen's winter hours (mostly 13 to
   // 24); from 1 April to 30 September they are 10 to 24 ("1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur", in the City's own

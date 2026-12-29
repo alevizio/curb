@@ -14,12 +14,12 @@
 // quarter hour by quarter hour (scripts/cities/dutch-curbs.mjs), for a car without a permit: paid in its area's hours (flag
 // 128), no parking (loading, a spot for disabled drivers or electric cars, a no parking or no stopping spot: 32), free, never.
 //
-// Run: node scripts/cities/den-haag.mjs [--refresh]   (inputs cached in private/cache/den-haag/)
+// Run: node scripts/cities/den-haag.mjs [--refresh] [--as-of YYYY-MM-DD]   (the register's hours and prices on that day; inputs cached in private/cache/den-haag/)
 import fs from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { ST, FLAG, SLOTS, windowSlots, frame, ringOf, inPolygon, bboxOf, covered, cover, MIN_COVER, blocksOf, blockGrid, placeBays, sideWeek, rulesOf,
   pricedRules, priceTable, sidePrices,
-  sideLabel, fetchJson, fetchText, fetchNwb, NWB_WFS, r6, r1, tally } from './dutch-curbs.mjs';
+  sideLabel, fetchJson, fetchText, fetchNwb, NWB_WFS, asOfArg, r6, r1, tally } from './dutch-curbs.mjs';
 import { nwbSegments, hourly } from './amsterdam.mjs';
 
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
@@ -228,7 +228,7 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods }) {
     // parkeren", and no special day for Den Haag in the national parking register
     holidays, holidaysSource: PAGES.newYear, holidayRule: 'all',
     fine: '€139', tow: 'sometimes', fineSource: PAGES.fines,
-    fineNote: 'Parking in a loading spot, a no parking or no stopping spot or a reserved spot: a €130 fine plus €9 administration costs; in a disabled spot €400. Not paying in a paid street: a parking ticket (naheffingsaanslag) of €82 plus the hour\'s rate. Wrongly parked cars can be towed (€306 the first day)',
+    fineNote: 'Parking in a loading spot, a no parking or no stopping spot or a reserved spot: a €130 fine plus €9 administration costs; in a disabled spot €400. Not paying in a paid street: a parking ticket (naheffingsaanslag) of €84.30 plus the hour\'s rate. Wrongly parked cars can be towed (€306 the first day)',
     agency: 'Gemeente Den Haag, Parkeren', scheduleUrl: PAGES.decree,
     kinds: true,
     currency: 'EUR',   // the JSON-LD's price currency (scripts/cities/city-page.mjs)
@@ -244,7 +244,7 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods }) {
     credit: 'Parking data: Gemeente Den Haag and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0).',
     creditUrl: SOURCES.spots.page,
     paidNote: 'Pay with a parking app or at the parking meter, with your licence plate',
-    paidAfterpass: 'Not paying: a parking ticket (naheffingsaanslag) of €82 plus the hour\'s rate.',
+    paidAfterpass: 'Not paying: a parking ticket (naheffingsaanslag) of €84.30 plus the hour\'s rate.',
     words: {
       what: 'parking rules', tagline: 'the paid, loading and no parking spots of every street',
       source: 'Den Haag\'s open data',
@@ -265,8 +265,8 @@ export function cityJson({ bounds, fetched, holidays, neighborhoods }) {
       dataNotes: 'De plekken komen uit de parkeerplekkendata van Den Haag; elke plek staat op de kant van de straat waar hij ligt, en een kant toont de regel van de meeste plekken, uur na uur. De betaaltijden komen per betaalgebied uit het Nationaal Parkeerregister (RDW). Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.',
       alerts: 'Meldingen en agenda-herinneringen volgen de Haagse tijd. Ze komen voordat de laad- en lostijden of het parkeerverbod van een kant beginnen. Betaalde en gratis kanten krijgen er geen.',
       paidNote: 'Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken',
-      paidAfterpass: 'Niet betaald: een naheffingsaanslag (parkeerbon) van € 82 plus het uurtarief.',
-      fineNote: 'Parkeren op een laad- en losplaats, bij een parkeer- of stopverbod of op een gereserveerde plek: een boete van € 130 plus € 9 administratiekosten; op een gehandicaptenparkeerplaats € 400. Niet betalen in een betaalde straat: een naheffingsaanslag (parkeerbon) van € 82 plus het uurtarief. Fout geparkeerde auto\'s kunnen worden weggesleept (€ 306 voor het eerste etmaal)',
+      paidAfterpass: 'Niet betaald: een naheffingsaanslag (parkeerbon) van € 84,30 plus het uurtarief.',
+      fineNote: 'Parkeren op een laad- en losplaats, bij een parkeer- of stopverbod of op een gereserveerde plek: een boete van € 130 plus € 9 administratiekosten; op een gehandicaptenparkeerplaats € 400. Niet betalen in een betaalde straat: een naheffingsaanslag (parkeerbon) van € 84,30 plus het uurtarief. Fout geparkeerde auto\'s kunnen worden weggesleept (€ 306 voor het eerste etmaal)',
       agency: 'Gemeente Den Haag, Parkeren',
       hood: 'wijk',   // its neighborhoods are the City's permit areas, its wijken (lib/i18n-nl.js)
       // the sources' names, in the order of `sources`
@@ -292,8 +292,7 @@ async function cached(name, fetcher, refresh, json = true) {
 const centroid = (pts) => pts.reduce((a, q) => [a[0] + q[0] / pts.length, a[1] + q[1] / pts.length], [0, 0]);
 
 async function main() {
-  const refresh = process.argv.includes('--refresh');
-  const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+  const refresh = process.argv.includes('--refresh'), asOf = asOfArg(), today = asOf.replace(/-/g, '');
   const spots = await cached(SOURCES.spots.file, () => fetchText(SOURCES.spots.url), refresh);
   if ((spots.features || []).length < 50000 || !('type_parkeerplek' in spots.features[0].properties)) throw new Error('spots: the dataset changed');
   const tariffs = await cached(SOURCES.tariffs.file, () => fetchText(SOURCES.tariffs.url), refresh);
@@ -379,7 +378,7 @@ async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const generated = new Date().toISOString();
   fs.writeFileSync(OUT + 'segments.json', JSON.stringify({
-    _meta: { generated, preview: true, sources: [SOURCES.spots.page, SOURCES.tariffs.page, 'https://opendata.rdw.nl/browse?category=Parkeren', SOURCES.nwb.page],
+    _meta: { generated, asOf, preview: true, sources: [SOURCES.spots.page, SOURCES.tariffs.page, 'https://opendata.rdw.nl/browse?category=Parkeren', SOURCES.nwb.page],
       license: 'Spots and paid areas: Gemeente Den Haag, CC0 1.0. Paid hours: RDW Open Data Parkeren, CC0 1.0. Streets: NWB Wegen, Rijkswaterstaat, CC0 1.0. This file: CC0 1.0.',
       format: 'CURB city segments (docs/multi-city/city-build.md): c = "n" + the block\'s first NWB wegvak id; paid sides (flag 129: holidays are ordinary days; the paid card\'s price at rule[7]), loading or other no parking hours (32 | 1), never sides (1 | 32, all week), free sides with no rules; a side not listed is not in the data' },
     paid: prices.paid,

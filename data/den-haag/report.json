@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15T08:58:19.512Z",
+ "generated": "2026-12-29T08:37:13.369Z",
  "preview": true,
  "in": {
   "records": 58789,
@@ -78,7 +78,7 @@
    "cityWords": "Zondag tot en met donderdag van 10.00 tot 24.00 uur, vrijdag van 10.00 tot zaterdag 02.00 uur, zaterdag van 10.00 tot zondag 02.00 uur; tarief €7,15 per uur max aanmeldduur 120 minuten",
    "rdw": "R55",
    "rates": [
-    7.15
+    7.4
    ]
   },
   {
@@ -87,7 +87,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
    "rdw": "R16",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -96,7 +96,7 @@
    "cityWords": "Maandag tot en met zaterdag van 10.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R33",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -105,7 +105,7 @@
    "cityWords": "Maandag tot en met zaterdag van 10.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 180 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R61",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -114,7 +114,7 @@
    "cityWords": "Maandag, woensdag, vrijdag en zaterdag van 09.00 tot 24.00 uur en dinsdag, donderdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R27",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -123,7 +123,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -132,7 +132,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -141,7 +141,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -151,7 +151,7 @@
    "rdw": "PROG5",
    "rates": [
     1,
-    2.75
+    2.85
    ]
   },
   {
@@ -160,7 +160,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 30 minuten",
    "rdw": "R29",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -179,7 +179,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -189,7 +189,7 @@
    "rdw": "PROG4",
    "rates": [
     1,
-    2.75
+    2.85
    ]
   },
   {
@@ -198,7 +198,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R11",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -207,7 +207,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R08A",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -216,8 +216,8 @@
    "cityWords": "Zondag tot en met donderdag van 10.00 tot 24.00 uur, vrijdag van 10.00 tot zaterdag 02.00 uur, zaterdag van 10.00 tot zondag 02.00 uur, tarief €7,15 per uur, dagtarief €30,65",
    "rdw": "DAGLAAG-SZ, R69",
    "rates": [
-    1.92,
-    7.15
+    1.98,
+    7.4
    ]
   },
   {
@@ -244,7 +244,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
    "rdw": "R10A",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -253,7 +253,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -262,7 +262,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -271,7 +271,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -280,7 +280,7 @@
    "cityWords": "Zondag tot en met donderdag van 10.00 tot 24.00 uur, vrijdag van 10.00 tot zaterdag 02.00 uur, zaterdag van 10.00 tot zondag 02.00 uur; tarief €7,15 per uur max aanmeldduur 60 minuten",
    "rdw": "R56",
    "rates": [
-    7.15
+    7.4
    ]
   },
   {
@@ -289,7 +289,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 14.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
    "rdw": "R15",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -298,7 +298,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -307,7 +307,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur en zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R03",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -316,7 +316,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R03",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -325,7 +325,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -334,7 +334,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -343,7 +343,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 17.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
    "rdw": "R14",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -352,7 +352,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €7,15 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R51",
    "rates": [
-    7.15
+    7.4
    ]
   },
   {
@@ -361,7 +361,7 @@
    "cityWords": "Maandag tot en met donderdag van 09.00 tot 24.00 uur, vrijdag van 09.00 tot zaterdag 02.00 uur, zaterdag van 09.00 tot zondag 02.00 uur, zondag van 13.00 tot 24.00 uur; tarief tot 18.00 u €7,15 p/u max 120 minuten, na 18.00 u €7,15 p/u max 240 minuten",
    "rdw": "R62",
    "rates": [
-    7.15
+    7.4
    ]
   },
   {
@@ -370,7 +370,7 @@
    "cityWords": "Maandag tot en met donderdag van 09.00 tot 24.00 uur, vrijdag van 09.00 tot zaterdag 02.00 uur, zaterdag van 09.00 tot zondag 02.00 uur, zondag van 13.00 tot 24.00 uur; tarief €7,15 per uur, max aanmeldduur 120 minuten",
    "rdw": "R47",
    "rates": [
-    7.15
+    7.4
    ]
   },
   {
@@ -379,8 +379,8 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur, dagtarief €7,65",
    "rdw": "AVONDLAAG, R17",
    "rates": [
-    1.27,
-    2.75
+    1.33,
+    2.85
    ]
   },
   {
@@ -389,7 +389,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -398,7 +398,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -407,7 +407,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R11",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -416,7 +416,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 17.00 uur en donderdag tot 21.00 uur; tarief €2,75 per uur",
    "rdw": "R20",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -425,7 +425,7 @@
    "cityWords": "Maandag tot en met zondag van 09.00 tot 24.00 uur; tarief €2,75 per uur maximum aanmeldduur 30 minuten",
    "rdw": "R39",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -434,7 +434,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -443,7 +443,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
    "rdw": "R10A",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -452,7 +452,7 @@
    "cityWords": "Maandag tot en met zaterdag van 10.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R53",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -461,7 +461,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur, zaterdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R25",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -470,7 +470,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -479,7 +479,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -488,7 +488,7 @@
    "cityWords": "Maandag tot en met zondag van 09.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R49",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -497,7 +497,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R11",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -506,7 +506,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -515,7 +515,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur, zaterdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R25",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -524,8 +524,8 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur, dagtarief €7,65",
    "rdw": "AVONDLAAG, R17",
    "rates": [
-    1.27,
-    2.75
+    1.33,
+    2.85
    ]
   },
   {
@@ -534,7 +534,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 30 minuten",
    "rdw": "R29",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -543,7 +543,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R11",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -552,7 +552,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €4,95 per uur",
    "rdw": "R70",
    "rates": [
-    4.95
+    5.15
    ]
   },
   {
@@ -561,7 +561,7 @@
    "cityWords": "Maandag, woensdag, vrijdag en zaterdag van 09.00 tot 24.00 uur; tarief van 09.00 tot 19.00 uur €2,75 p/u  max 30 minuten, van 19.00 tot 24.00 uur €2,75 p/u onbeperkt. Dinsdag, donderdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 p/u onbeperkt",
    "rdw": "R41",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -570,7 +570,7 @@
    "cityWords": "Maandag, woensdag, vrijdag en zaterdag van 09.00 tot 24.00 uur en dinsdag, donderdag en zondag van 18.00 tot 24.00 uur; tarief van 09.00 tot 18.00 uur €2,75 per uur max aanmeldduur 120 minuten, van 18.00 tot 24.00 uur €2,75 per uur onbeperkt",
    "rdw": "R30",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -579,7 +579,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R03",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -608,7 +608,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -617,7 +617,7 @@
    "cityWords": "Maandag tot en met zaterdag van 9.00 - 24.00 uur en zondag van 18.00 - 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -626,7 +626,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -635,7 +635,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -644,7 +644,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R18",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -653,7 +653,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur en zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
    "rdw": "R10",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -662,7 +662,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
    "rdw": "R08",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -671,7 +671,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
    "rdw": "R08",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -680,7 +680,7 @@
    "cityWords": "Maandag tot en met zaterdag van 10.00 tot 17.00 uur; tarief €2,75 per uur max aanmeldduur 180 minuten",
    "rdw": "R64",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -689,7 +689,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €7,15 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R51",
    "rates": [
-    7.15
+    7.4
    ]
   },
   {
@@ -698,7 +698,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -707,7 +707,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R03",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -716,7 +716,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -725,7 +725,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -734,7 +734,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R12",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -743,7 +743,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €7,15 per uur max aanmeldduur 120 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R13",
    "rates": [
-    7.15
+    7.4
    ]
   },
   {
@@ -752,7 +752,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -761,7 +761,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -770,7 +770,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -779,7 +779,7 @@
    "cityWords": "Maandag tot en met zondag van 10.00 tot 24.00 uur; tarief €7,15 per uur",
    "rdw": "R50",
    "rates": [
-    7.15
+    7.4
    ]
   },
   {
@@ -788,7 +788,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 14.00 uur; tarief €2,75 per uur",
    "rdw": "R09",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -797,7 +797,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 24.00 uur en zaterdag van 09.00 tot 17.00 uur; tarief €2,75 per uur",
    "rdw": "R10",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -806,7 +806,7 @@
    "cityWords": "Maandag tot en met zaterdag van 10.00 tot 24.00 uur, zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 180 minuten (1-4 t/m 30-9 dagelijks van 10.00 tot 24.00 uur)",
    "rdw": "R61",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -815,7 +815,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 14.00 uur; tarief €2,75 per uur",
    "rdw": "R09",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -824,7 +824,7 @@
    "cityWords": "Maandag tot en met zaterdag van 9.00 tot 24.00 uur en zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
    "rdw": "R67",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -833,7 +833,7 @@
    "cityWords": "Maandag tot en met zondag van 09.00 tot 24.00 uur; tarief €2,75 per uur, max aanmeldduur 120 minuten",
    "rdw": "R68",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -842,7 +842,7 @@
    "cityWords": "Maandag tot en met vrijdag van 09.00 tot 17.00 uur; tarief €2,75 per uur max aanmeldduur 120 minuten",
    "rdw": "R14",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -851,7 +851,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R11",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -860,7 +860,7 @@
    "cityWords": "Maandag, woensdag, vrijdag en zaterdag van 09.00 tot 24.00 uur en dinsdag, donderdag en zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R27",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -869,7 +869,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R34",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -878,7 +878,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R34",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -887,7 +887,7 @@
    "cityWords": "Maandag tot en met zaterdag van 09.00 tot 24.00 uur, zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R34",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -896,7 +896,7 @@
    "cityWords": "Maandag tot en met zondag van 13.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R11",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -905,7 +905,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   },
   {
@@ -914,7 +914,7 @@
    "cityWords": "Maandag tot en met zondag van 18.00 tot 24.00 uur; tarief €2,75 per uur",
    "rdw": "R17",
    "rates": [
-    2.75
+    2.85
    ]
   }
  ],
@@ -1059,14 +1059,14 @@
  "paidFacts": {
   "sides": 7267,
   "rates": {
-   "€2.75": 6784,
-   "€4.95": 137,
+   "€2.85": 6784,
+   "€5.15": 137,
    "€2.94 / €21.00": 53,
-   "€7.15": 259,
+   "€7.40": 259,
    "€3.13 / €21.00": 10,
-   "€1.27 / €2.75": 22,
-   "€1.00 / €2.75": 1,
-   "€3.13 / €7.15 / €21.00": 1
+   "€1.33 / €2.85": 22,
+   "€1.00 / €2.85": 1,
+   "€3.13 / €7.40 / €21.00": 1
   },
   "entries": 62,
   "examples": [
@@ -1074,7 +1074,7 @@
     "c": "158313057",
     "side": "R",
     "rates": [
-     2.75
+     2.85
     ],
     "areas": [
      "T14"
@@ -1084,7 +1084,7 @@
     "c": "162313044",
     "side": "L",
     "rates": [
-     2.75
+     2.85
     ],
     "areas": [
      "T10B"
@@ -1094,7 +1094,7 @@
     "c": "600378703",
     "side": "R",
     "rates": [
-     2.75
+     2.85
     ],
     "areas": [
      "T38"
@@ -1104,7 +1104,7 @@
     "c": "153310027",
     "side": "L",
     "rates": [
-     2.75
+     2.85
     ],
     "areas": [
      "T38"
@@ -1114,7 +1114,7 @@
     "c": "600912586",
     "side": "L",
     "rates": [
-     2.75
+     2.85
     ],
     "areas": [
      "T14"
@@ -1124,7 +1124,7 @@
     "c": "600384221",
     "side": "L",
     "rates": [
-     2.75
+     2.85
     ],
     "areas": [
      "T08"
@@ -1134,7 +1134,7 @@
     "c": "153310024",
     "side": "R",
     "rates": [
-     2.75
+     2.85
     ],
     "areas": [
      "T38"
@@ -1144,7 +1144,7 @@
     "c": "600716185",
     "side": "R",
     "rates": [
-     2.75
+     2.85
     ],
     "areas": [
      "T08"

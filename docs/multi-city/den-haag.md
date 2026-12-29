@@ -13,7 +13,7 @@ below is in `data/den-haag/report.json`. No people's names.
   hours and price) with RDW's hours for the same codes; the **permit areas** (Parkeervergunninggebieden, 106) give the hours a permit is
   needed.
 - 7,027 blocks, 10,486 sides: paid 7,267, never 476, loading or no parking at set hours 4, free 2,739. The paid card says each side's
-  rate (€2.75 an hour in most areas, €4.95 and €7.15 in the centre and on the boulevard) and the area by the City's name.
+  rate (2027: €2.85 an hour in most areas, €5.15 and €7.40 in the centre and on the boulevard) and the area by the City's name.
 - **Holidays are ordinary days** in Den Haag: no holiday text in the 2026 decree, the ordinance or the datasets, no special day for
   Den Haag in RDW's register, and "Op 31 december 2026 (oudjaarsdag) en 1 januari 2027 (nieuwjaarsdag) gelden dezelfde regels als
   normaal voor betaald parkeren." city.json lists no holidays.
@@ -29,7 +29,7 @@ Sources: the Aanwijzingsbesluit betaald parkeren 2026 (gmb-2025-575489: every st
 
 1. **Paid parking** by area: in the centre mostly "ma-za 9-24h, zo 13-24h" (nightlife streets until 2 on Friday and Saturday nights),
    in many neighbourhoods only the evening, "ma-zo 18-24h" (Bomenbuurt, Laak, Moerwijk, Vogelwijk), Geuzen- and Statenkwartier "ma-zo
-   13-24h", Benoordenhout "ma-vr 9-17h". Prices: €2.75 an hour in most areas, €4.95 and €7.15 in the centre and Scheveningen, rising
+   13-24h", Benoordenhout "ma-vr 9-17h". Prices in 2027 (gmb-2026-546505, and RDW's rows from 1 January): €2.85 an hour in most areas, €5.15 and €7.40 in the centre and Scheveningen (2026: €2.75, €4.95, €7.15), rising
    rates in parts of the old centre and Scheveningen (€7 for the first 20 minutes). Maximum stays where set ("120 minuten").
    Licence plate parking: "The parking meters operate on the basis of number plate parking."
 2. **Permit areas**: the decree designates the same street sections for paid parking and for permit holders; at hours a permit is
@@ -38,7 +38,7 @@ Sources: the Aanwijzingsbesluit betaald parkeren 2026 (gmb-2025-575489: every st
    13-24h"); the build reads the hours in force on its day, so this preview shows the winter hours. A test fails from 1 March 2027
    until the data carries the summer hours (open question 2 below).
 4. **Fines**: a loading spot, a no parking or no stopping spot, a reserved spot €130 plus €9 costs, a disabled spot €400; not paying, a
-   naheffingsaanslag of €82 plus the hour's rate. **Towing**: "Staat een voertuig fout geparkeerd? Dan kan de gemeente het voertuig
+   naheffingsaanslag of €84.30 (2027; €82 in 2026) plus the hour's rate. **Towing**: "Staat een voertuig fout geparkeerd? Dan kan de gemeente het voertuig
    wegslepen", €306 the first 24 hours.
 
 ## What the City and RDW publish

@@ -222,7 +222,7 @@
  "fine": "€139",
  "tow": "sometimes",
  "fineSource": "https://www2.om.nl/boetebase/",
- "fineNote": "Parking in a loading spot, a no parking or no stopping spot or a reserved spot: a €130 fine plus €9 administration costs; in a disabled spot €400. Not paying in a paid street: a parking ticket (naheffingsaanslag) of €82 plus the hour's rate. Wrongly parked cars can be towed (€306 the first day)",
+ "fineNote": "Parking in a loading spot, a no parking or no stopping spot or a reserved spot: a €130 fine plus €9 administration costs; in a disabled spot €400. Not paying in a paid street: a parking ticket (naheffingsaanslag) of €84.30 plus the hour's rate. Wrongly parked cars can be towed (€306 the first day)",
  "agency": "Gemeente Den Haag, Parkeren",
  "scheduleUrl": "https://zoek.officielebekendmakingen.nl/gmb-2025-575489.html",
  "kinds": true,
@@ -274,7 +274,7 @@
  "credit": "Parking data: Gemeente Den Haag and RDW (CC0). Streets: NWB, Rijkswaterstaat (CC0).",
  "creditUrl": "https://data.overheid.nl/dataset/parkeerplekken",
  "paidNote": "Pay with a parking app or at the parking meter, with your licence plate",
- "paidAfterpass": "Not paying: a parking ticket (naheffingsaanslag) of €82 plus the hour's rate.",
+ "paidAfterpass": "Not paying: a parking ticket (naheffingsaanslag) of €84.30 plus the hour's rate.",
  "words": {
   "what": "parking rules",
   "tagline": "the paid, loading and no parking spots of every street",
@@ -303,8 +303,8 @@
   "dataNotes": "De plekken komen uit de parkeerplekkendata van Den Haag; elke plek staat op de kant van de straat waar hij ligt, en een kant toont de regel van de meeste plekken, uur na uur. De betaaltijden komen per betaalgebied uit het Nationaal Parkeerregister (RDW). Een straat die de kaart leeg laat, ontbreekt in de data en is niet gratis.",
   "alerts": "Meldingen en agenda-herinneringen volgen de Haagse tijd. Ze komen voordat de laad- en lostijden of het parkeerverbod van een kant beginnen. Betaalde en gratis kanten krijgen er geen.",
   "paidNote": "Betaal met een parkeerapp of bij de parkeerautomaat, met je kenteken",
-  "paidAfterpass": "Niet betaald: een naheffingsaanslag (parkeerbon) van € 82 plus het uurtarief.",
-  "fineNote": "Parkeren op een laad- en losplaats, bij een parkeer- of stopverbod of op een gereserveerde plek: een boete van € 130 plus € 9 administratiekosten; op een gehandicaptenparkeerplaats € 400. Niet betalen in een betaalde straat: een naheffingsaanslag (parkeerbon) van € 82 plus het uurtarief. Fout geparkeerde auto's kunnen worden weggesleept (€ 306 voor het eerste etmaal)",
+  "paidAfterpass": "Niet betaald: een naheffingsaanslag (parkeerbon) van € 84,30 plus het uurtarief.",
+  "fineNote": "Parkeren op een laad- en losplaats, bij een parkeer- of stopverbod of op een gereserveerde plek: een boete van € 130 plus € 9 administratiekosten; op een gehandicaptenparkeerplaats € 400. Niet betalen in een betaalde straat: een naheffingsaanslag (parkeerbon) van € 84,30 plus het uurtarief. Fout geparkeerde auto's kunnen worden weggesleept (€ 306 voor het eerste etmaal)",
   "agency": "Gemeente Den Haag, Parkeren",
   "hood": "wijk",
   "sources": [
