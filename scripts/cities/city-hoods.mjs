@@ -450,7 +450,10 @@ export function buildCity(id) {
   // ---- one area (one part of it, when split) ----
   function streetsOf(blocks) {
     const by = new Map();
-    for (const b of blocks) (by.get(b.s) || by.set(b.s, []).get(b.s)).push(b);
+    for (const b of blocks) {
+      const s = b.s || 'Unnamed street';   // a road its City and the street map leave without a name (Geneva's squares), in Paris's words
+      (by.get(s) || by.set(s, []).get(s)).push(b);
+    }
     // a street's blocks by house number, where the data has them (the rest after, in the data's order)
     const byNum = (x, y) => (x.n && x.n[1] > 0 ? x.n[0] : Infinity) - (y.n && y.n[1] > 0 ? y.n[0] : Infinity) || 0;
     return [...by].map(([street, bs]) => ({ street, key: keyOf(street), blocks: bs.sort(byNum) }))

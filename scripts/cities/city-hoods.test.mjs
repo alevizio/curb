@@ -62,6 +62,12 @@ describe('the pages', () => {
     }
   });
 
+  it('name every street they list, and both ends of the letters a part holds', () => {
+    for (const { path, html } of PAGES) {
+      expect(html, path).not.toMatch(/<summary>\s/);
+      expect(html.match(/<title>(.*?)<\/title>/)[1], path).not.toMatch(/, {2}| {2}to/);   // Strasbourg's "Every street,  to K"
+    }
+  });
   it('stay under the size a page splits at, and link only pages that exist', () => {
     const all = new Set(PAGES.map((p) => p.path));
     for (const { path, html } of PAGES) {
