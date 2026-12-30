@@ -1554,6 +1554,12 @@ try {
     const sheetOf = (w, q) => w.evaluate((c) => { const o = segCache.find((x) => String(x.group.cnn) === c); openSheet(o.group, o.side.key);
       return { text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(), cal: !!document.getElementById('calBtn'), alert: !!document.getElementById('alertBtn'),
         spot: sheetSpot && { next: sheetSpot.nextSweepISO, declared: (sheetSpot.rules || []).filter((r) => r.flags & 4 && Array.isArray(r.dates) && r.dates.length > 20).length } }; }, q);
+    // what Share sends from its two buttons, and the report form's field: the rule in the city's words, never a sweep
+    const sharesOf = (w, q) => w.evaluate(async (c) => { const o = segCache.find((x) => String(x.group.cnn) === c), sent = [], $ = (id) => document.getElementById(id); openSheet(o.group, o.side.key);
+      Object.defineProperty(navigator, 'share', { value: async (x) => { sent.push(x.text); }, configurable: true });
+      for (const id of ['shareBlockBtn', 'parkShareBtn']) { $('shareBtn').click(); $(id).click(); await new Promise((r) => setTimeout(r, 20)); }
+      return [...sent, new URL($('signfixLink').href).searchParams.get('app')]; }, q);
+    const saysRule = (texts, words) => texts.length === 3 && texts.every((t) => t.toLowerCase().includes(`${route}: `.toLowerCase()) && t.includes(words) && !/sweep|no more dates/i.test(t));
     // the sheet's facts and the pill of a car parked there: "No parking", never a sweep; no end time for a rule at all hours, nor
     // "Move by" while the side is closed
     const factsOf = (w, q) => w.evaluate(async (c) => { const o = segCache.find((x) => String(x.group.cnn) === c), t = (e) => e.innerText.replace(/\s+/g, ' ').trim().toLowerCase(); openSheet(o.group, o.side.key);
@@ -1569,6 +1575,8 @@ try {
       const s1 = await sheetOf(w, q);
       check(s1.text.toLowerCase().includes(route.toLowerCase()) && s1.alert && !s1.cal && s1.spot && s1.spot.declared >= 1,
         `declared rule (${sw.state}): the sheet says so, alerts can be on, no calendar (${s1.text.slice(0, 70)})`);
+      const t1 = await sharesOf(w, q);
+      check(saysRule(t1, 'no parking'), `declared rule (${sw.state}): Share and the report prefill say the rule (${t1[0]})`);
       await w.close();
     }
     // a day of the season, 4 PM, declared that day
@@ -1580,6 +1588,8 @@ try {
     const s2 = await sheetOf(w, q);
     check(/No parking/i.test(s2.text) && /until the City ends/i.test(s2.text) && s2.alert && !s2.cal && s2.spot && Date.parse(s2.spot.next) > clock,
       `declared rule on: the sheet says no parking until the City ends it, and alerts arm the next day (${s2.text.slice(0, 70)})`);
+    const t2 = await sharesOf(w, q);
+    check(saysRule(t2, 'until the City ends it'), `declared rule on: Share and the report prefill say so (${t2[1]})`);
     const f2 = await factsOf(w, q), allDay = !city.winter.start && city.winter.end === 24;
     check(allDay ? /^no parking all day fine/.test(f2.facts) && /no parking now$/.test(f2.pill) : /^no parking \w{3} .* when tonight/.test(f2.facts) && /move by/.test(f2.pill),
       `declared rule on: the facts and the car pill say no parking${allDay ? ' all day, with no end time' : ', its hours and when'} (${f2.facts.slice(0, 50)} · ${f2.pill})`);
