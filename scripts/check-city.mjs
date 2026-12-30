@@ -1554,6 +1554,11 @@ try {
     const sheetOf = (w, q) => w.evaluate((c) => { const o = segCache.find((x) => String(x.group.cnn) === c); openSheet(o.group, o.side.key);
       return { text: document.getElementById('sheetBody').innerText.replace(/\s+/g, ' ').trim(), cal: !!document.getElementById('calBtn'), alert: !!document.getElementById('alertBtn'),
         spot: sheetSpot && { next: sheetSpot.nextSweepISO, declared: (sheetSpot.rules || []).filter((r) => r.flags & 4 && Array.isArray(r.dates) && r.dates.length > 20).length } }; }, q);
+    // the sheet's facts and the pill of a car parked there: "No parking", never a sweep; no end time for a rule at all hours, nor
+    // "Move by" while the side is closed
+    const factsOf = (w, q) => w.evaluate(async (c) => { const o = segCache.find((x) => String(x.group.cnn) === c), t = (e) => e.innerText.replace(/\s+/g, ' ').trim().toLowerCase(); openSheet(o.group, o.side.key);
+      CAR.link = { cnn: c, side: o.side.key, style: 'd' }; CAR.on = ''; await drawCar(); const pill = document.getElementById('carPill');
+      return { facts: t(document.querySelector('#sheetBody .facts')), pill: pill.hidden ? '' : t(pill) }; }, q);
     const plate = (w) => w.evaluate(() => document.getElementById('wPlate').innerText.replace(/\s+/g, ' ').trim());
     const sideColors = (w, q) => w.evaluate((c) => segCache.filter((x) => String(x.group.cnn) === c).map((x) => x.side.color), q);
     if (sw.state !== 'on') {
@@ -1575,6 +1580,9 @@ try {
     const s2 = await sheetOf(w, q);
     check(/No parking/i.test(s2.text) && /until the City ends/i.test(s2.text) && s2.alert && !s2.cal && s2.spot && Date.parse(s2.spot.next) > clock,
       `declared rule on: the sheet says no parking until the City ends it, and alerts arm the next day (${s2.text.slice(0, 70)})`);
+    const f2 = await factsOf(w, q), allDay = !city.winter.start && city.winter.end === 24;
+    check(allDay ? /^no parking all day fine/.test(f2.facts) && /no parking now$/.test(f2.pill) : /^no parking \w{3} .* when tonight/.test(f2.facts) && /move by/.test(f2.pill),
+      `declared rule on: the facts and the car pill say no parking${allDay ? ' all day, with no end time' : ', its hours and when'} (${f2.facts.slice(0, 50)} · ${f2.pill})`);
     await w.close();
     // a declared rule with its own hours (Calgary's downtown and business area routes, 9 PM to 6 AM during a ban): on the same
     // declared day, open 6 hours before its night (amber) and closed an hour into it (red), in its words
@@ -1597,6 +1605,8 @@ try {
       const red2 = await during.w.evaluate(() => getCSS('--red')), c2 = await sideColors(during.w, during.q), s4 = await sheetOf(during.w, during.q);
       check(c2.length === 2 && c2.every((x) => x === red2) && /No parking/i.test(s4.text) && /Until \d+ AM/i.test(s4.text),
         `declared rule with its own hours, an hour into its night: both sides red, the sheet says no parking until morning (${s4.text.slice(0, 60)})`);
+      const f4 = await factsOf(during.w, during.q);
+      check(/^no parking \w{3} .* ends in \d+ hr/.test(f4.facts) && /no parking now$/.test(f4.pill), `declared rule with its own hours: the facts keep them and their end, the car pill says no parking (${f4.facts.slice(0, 50)} · ${f4.pill})`);
       await during.w.close();
       // before any declaration the same block waits, dashed, in its own hours
       const wait = await declaredPage(wall(toH(ownRule[1]) + 1), { state: 'waiting' }, true);
