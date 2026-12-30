@@ -1225,7 +1225,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script>window.CURB_CITY="winnipeg";</script>
 <script src="/lib/city-configs.js?v=64bd5d13"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
-<script src="/lib/winter-ui.js?v=9bd1561f"></script>
+<script src="/lib/winter-ui.js?v=dd31a18e"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -2427,8 +2427,9 @@ function openSheet(group, activeKey){
   const _holRow=_hr&&!(ns&&ns.holiday)&&!_holSched&&!_holNone?`<div class="holrow">${holSign(_hr)}<span>on city holidays, when regular sweeps stop</span></div>`:'';
 
   const _facts=[], _sweeping=!!ns&&now>=ns.start&&now<ns.end;
-  if(ns){
-    _facts.push([_ban?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
+  if(ns&&WS&&WS.facts)_facts.push(...WS.facts);
+  else if(ns){
+    _facts.push([_ban||PLACE.isWinterRule(active.row)?'No parking':'Sweeps',(ns.holiday?'Holiday':DAYLBL[ns.dow])+' '+badgeWin(ns.fromH,ns.toH).replace(' TO ',' to '),'']);
     if(_sweeping){const m=Math.max(1,Math.round((ns.end-now)/6e4));_facts.push(['Ends in',m<60?m+' min':Math.floor(m/60)+' hr'+(m%60?' '+m%60+' min':''),'red']);}
     else if(_season)_facts.push([_season.fact,_season.short,_arp.cls]);
     else if(_arp.rel)_facts.push([/^in /.test(_arp.rel)?'In':'When',_arp.rel.replace(/^in /,''),_arp.cls]);
@@ -3677,7 +3678,7 @@ async function drawCar(){
     CAR.marker=L.marker(mid.at,{keyboard:true,title:'Where you parked: '+(geom.corridor||'this block'),zIndexOffset:500,icon:carIcon()})
       .on('click',()=>{userPicked();showEveryCurb();openCurb(c.cnn,s.key);}).addTo(map);
     syncCarPick();
-    Object.assign(CARINFO,{rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday),lr:s.lr,cnn:String(c.cnn),key:s.key}); updateCarPill();
+    Object.assign(CARINFO,{rows:rows.filter(r=>sideKeyOf(r)===s.key&&(r.weekday||PLACE.isWinterRule(r))),lr:s.lr,cnn:String(c.cnn),key:s.key}); updateCarPill();
   }catch(_){if(CAR.on===id)CAR.on='';}  // the next refresh tries again
 }
 // Option B (owner, 2026-11-09): the car's status under the search, from anywhere on the map: when to move it and how long
@@ -3687,6 +3688,9 @@ function updateCarPill(){
   const on=!!(CAR.marker&&CAR.at), now=new Date();
   btn.hidden=!on;
   let ns=null; if(on&&CARINFO.rows)CARINFO.rows.forEach(r=>{const n=nextSweep(r);if(n&&(!ns||n.start<ns.start))ns=n;});
+  const _wp=on&&CARINFO.rows&&window.WINTER&&WINTER.carPill(CARINFO.rows);
+  if(_wp){pill.setAttribute('aria-label',(CAR.link?'The car':'Your car')+': '+_wp.t.toLowerCase()+', '+_wp.c+'. Open its side');
+    pill.innerHTML=`<span class="cp-main">${carTop(0,carStyle())}<span class="cp-k">${CAR.link?'The car':'Your car'}</span><span class="cp-t">${_wp.t}</span><span class="cp-c ${_wp.cls}">${_wp.c}</span></span>`;pill.hidden=false;return;}
   if(!on||!ns){pill.hidden=true;return;}
   const sw=now>=ns.start&&now<ns.end, rp=relPhrase(ns), own=!CAR.link, by=sweepWords(ns,now).head, so=seasonFor(CARINFO.rows,ns);
   const h=hillFor(CARINFO.cnn,CARINFO.lr);

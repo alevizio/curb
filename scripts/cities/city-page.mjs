@@ -1362,10 +1362,13 @@ function paidBadge(row){`],
   // not a sweep: the sheet's facts, its verdict during a window and its other side say "no parking", like flag 32
   if (winter && c.winter.nightly) edits.push(['per night: no parking words', 'const isBanRow=r=>!!r&&(Number(r.flags)&32)!==0;',
     'const isBanRow=r=>!!r&&((Number(r.flags)&32)!==0||(Number(r.flags)&4)!==0);']);
-  // a side-switching rule (Madison, Milwaukee, Grand Rapids) is no sweep either: the sheet's first fact says "No parking", the
-  // word lib/winter-ui.js gives the rest of its sheet
-  if (winter && !c.winter.declared) edits.push(['side-switching: the no parking fact', "_facts.push([_ban?'No parking':'Sweeps',",
+  // a side-switching rule (Madison, Milwaukee, Grand Rapids) or a declared one (Toronto) is no sweep either: the sheet's first fact
+  // says "No parking", the word lib/winter-ui.js gives the rest of its sheet
+  const declared = winter && c.winter.declared && !c.winter.nightly;
+  if (winter && !c.winter.nightly) edits.push(['side-switching: the no parking fact', "_facts.push([_ban?'No parking':'Sweeps',",
     "_facts.push([_ban||PLACE.isWinterRule(active.row)?'No parking':'Sweeps',"]);
+  // ...and lib/winter-ui.js gives a declared rule at all hours its own facts: "All day", with no end time
+  if (declared) edits.push(['declared: the first facts', '  if(ns){\n    _facts.push([', '  if(ns&&WS&&WS.facts)_facts.push(...WS.facts);\n  else if(ns){\n    _facts.push([']);
   if (snow) edits.push(
     ['snow: the card\'s line', '${towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}',
       '${(window.SNOW&&SNOW.line(group,active))||towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}'],
@@ -1408,8 +1411,7 @@ function paidBadge(row){`],
   );
   // a side closed from one switch to the next (city.json winter.weekly: Duluth's weeks; winter.daily: Syracuse's days from
   // 6 PM): lib/winter-ui.js also words the
-  // sheet's facts, the Share texts, the report prefill, the hover card's color and the car pill, which now reads the car's side's
-  // weekly rule (listed dates carry no weekday, so the pill skipped them). The page's own words would read one evening's window.
+  // sheet's facts, the Share texts, the report prefill and the hover card's color. The page's own words would read one evening's window.
   if (winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly)) edits.push(
     ['weekly: the facts', '  const factsHtml=_pcard+(_facts.length?', '  if(WS&&WS.facts)_facts.splice(0,_facts.length,...WS.facts);\n  const factsHtml=_pcard+(_facts.length?'],
     ['weekly: the hover card\'s color', 'const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);', 'const tipCls=()=>kind?KIND[kind].cls:(window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns);'],
@@ -1419,6 +1421,10 @@ function paidBadge(row){`],
     ['weekly: share where I parked', "      +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');",
       "      +((window.WINTER&&WINTER.shareText(group,active,'parked'))||(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:''));"],
     ['weekly: the report prefill', '  const _repSched = ns ? ', "  const _repSched = window.WINTER&&WINTER.shareText(group,active,'report') ? WINTER.shareText(group,active,'report') : ns ? "],
+  );
+  // ...and the car pill, a declared rule's too: it now reads the car's side's winter rule (listed dates carry no weekday, so the pill
+  // skipped them)
+  if (winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly || declared)) edits.push(
     ['weekly: the car pill reads the weekly rule', 'rows:rows.filter(r=>sideKeyOf(r)===s.key&&r.weekday)', 'rows:rows.filter(r=>sideKeyOf(r)===s.key&&(r.weekday||PLACE.isWinterRule(r)))'],
     ['weekly: the car pill', '  if(!on||!ns){pill.hidden=true;return;}',
       "  const _wp=on&&CARINFO.rows&&window.WINTER&&WINTER.carPill(CARINFO.rows);\n"
