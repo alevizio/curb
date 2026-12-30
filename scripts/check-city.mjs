@@ -168,7 +168,8 @@ try {
       ['loading', /^Loading zone (At )?any time$/i],
       // (a city whose paid sides charge around the clock, Copenhagen's: "Paid parking Any time", city-page.mjs; one whose plates can
       // forbid parking at hours its data doesn't carry, São Paulo's, city.json followSign: outside the paid hours, the posted sign)
-      ['paid', city.followSign ? /^(Paid parking Until \d|Outside the paid hours Posted sign$)/i : /^(Paid parking (Until \d|Any time)|Free until \w+ \d)/i],
+      // (paid hours that run on past midnight end on another day: Prague's, all day Monday to Thursday, "Until Fri 8PM")
+      ['paid', city.followSign ? /^(Paid parking Until (?:(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) )?\d|Outside the paid hours Posted sign$)/i : /^(Paid parking (Until (?:(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat) )?\d|Any time)|Free until \w+ \d)/i],
       // a time limited side (rule flag 512): Geneva's Blue Zone "Parking disc / Until 7PM"; a city whose city.json has `limit` says the
       // stay, "Free for 3 hours / Until 2PM" or "Until Thu 8AM" (city-page.mjs); outside its hours "Free until / Mon 8AM"
       ['disc', city.limit ? /^(Free for \d+ (hours?|min) Until \w|Free until \w+ \d)/i : /^(Parking disc Until \d|Free until \w+ \d)/i]]) {
