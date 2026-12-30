@@ -1225,7 +1225,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script>window.CURB_CITY="milwaukee";</script>
 <script src="/lib/city-configs.js?v=64bd5d13"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
-<script src="/lib/winter-ui.js?v=9b9f94e9"></script>
+<script src="/lib/winter-ui.js?v=f548b7c0"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -2307,6 +2307,18 @@ function alertSpotFor(group, side, armNs, armRow){
 // repaints the sheet only when it is about that side
 let sheetSpot=null;
 // The share sheet (in the app, its native one), else the link to the clipboard; `event` is counted once it went out
+// What Share says of a side whose rule isn't a sweep: its kind in the report's words, a paid or time limited one with its card's
+// hours, and a no parking rule in the hover card's, with the day and hours a sweep would get ("Share this block"), or its next
+// window (`arm`: "Share where I parked"). '' for a sweep: the page's own text.
+function shareRule(group,side,arm){
+  const say=t=>(t), r0=side.rows[0], row=arm?arm.row:side.row||r0, k=side.kind||sideKind(side.rows)||(r0.mix?'paid':null);
+  const hours=k==='paid'||k==='disc'?paidHours(r0).map(([d,w])=>d+', '+w).join(' · '):'', season=row&&PLACE.seasonText(row.months);
+  const when=!isBanRow(row)&&!PLACE.isWinterRule(row)?'':arm?arm.ns&&sweepWords(arm.ns,new Date()).when
+    :side.ns&&dayTag(row).replace(/\B[A-Z]+/g,x=>x.toLowerCase())+' '+fmtHour(row.fromhour)+' to '+fmtHour(row.tohour)+(season?', '+season:'');
+  const rule=[k&&[KIND[k].v,hours].filter(Boolean).map(say).join(' · '),when&&say('no parking'+' '+when)].filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join('. ');
+  const street=(group.corridor||'This block')+(group.limits?` (${fmtLimits(group.limits)})`:'');
+  return rule&&(arm?' '+rule+'.':street+': '+rule);
+}
 async function shareOut(text,url,copied,event){
   try{
     if(navigator.share)await navigator.share({title:'CURB',text,url});
@@ -2455,7 +2467,7 @@ function openSheet(group, activeKey){
   // Crowdsourced "Correct a Sign": opens the repo's existing wrong-data issue FORM with this block's
   // context pre-filled (block + what CURB shows), so the reporter just adds the sign + a photo. The
   // form auto-applies the "data" label.
-  const _repSched = ns ? `${ns.holiday?'Holidays':DAYLBL[ns.dow]} ${fmtHour(ns.fromH)} to ${fmtHour(ns.toH)}` : _kind ? KIND[_kind].v : 'no posted street-sweeping';
+  const _repSched = window.WINTER&&WINTER.shareText(group,active,'report') ? WINTER.shareText(group,active,'report') : ns ? `${ns.holiday?'Holidays':DAYLBL[ns.dow]} ${fmtHour(ns.fromH)} to ${fmtHour(ns.toH)}` : _kind ? KIND[_kind].v : 'no posted street-sweeping';
   const _repBlock = "Milwaukee: "+(group.corridor||'')+(group.limits?' · '+fmtLimits(group.limits):'')+((active&&active.blockside)?' ('+active.blockside.replace(/ side$/i,'')+' side)':'')+(group.cnn?'  ·  curb.guide/milwaukee?b='+group.cnn:'');
   const _report = `https://github.com/alevizio/curb/issues/new?template=wrong-data.yml&block=${encodeURIComponent(_repBlock)}&app=${encodeURIComponent(_repSched)}`;
   document.getElementById('sheetBody').innerHTML=`
@@ -2574,7 +2586,7 @@ function openSheet(group, activeKey){
     const url=location.origin+'/milwaukee?b='+group.cnn+(active.blockside?'&side='+encodeURIComponent(active.blockside):'');
     const r0=active.row||active.rows[0];
     const e=enfFor(group.cnn, normDay(r0.weekday));
-    const text=`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
+    const text=window.WINTER&&WINTER.shareText(group,active)||shareRule(group,active)||`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
       +(e?`, tickets usually ~${fmtMin(e.avg)}`:'');
     shareOut(text,url,'Link copied. Text it to whoever asked.','block_shared');
   };
@@ -2584,7 +2596,7 @@ function openSheet(group, activeKey){
     _choice.hidden=true;
     const url=location.origin+(CITY_PAGE[CITY]||'/')+'?b='+encodeURIComponent(group.cnn)+'&side='+encodeURIComponent(active.key)+'&car='+myCarStyle();
     const text=`I parked on ${group.corridor||'this block'}${group.limits?` (${fmtLimits(group.limits)})`:''}${active.blockside?', '+(SIDE_ABBR[active.blockside]||active.blockside)+' side':''}.`
-      +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');
+      +((window.WINTER&&WINTER.shareText(group,active,'parked'))||(shareRule(group,active,{ns:armNs,row:armRow})||(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'')));
     shareOut(text,url,'Link copied. Send it to whoever needs the car.','parked_shared');
   };
   document.querySelectorAll('#carPick button').forEach(b=>{b.onclick=()=>setCarStyle(b.dataset.v);});
@@ -2619,7 +2631,7 @@ function openSheet(group, activeKey){
       // (alertAnchors / lib/notify-core.js); and the tip never covers a toast that arrived in the meantime
       const night=!!(active.ns&&alertAnchors(active.ns.start).night), shown=document.getElementById('toast').textContent;
       const tip="That's this curb's verdict. 🔔 Sweep alerts pings you "+(night?"around 9 PM the evening before it starts.":_ban?"~30 min before the no parking starts.":"~30 min before the truck.");
-      setTimeout(()=>{ if(document.getElementById('toast').textContent===shown) toast(tip); },800);
+      setTimeout(()=>{ if(document.getElementById('toast').textContent===shown) toast(window.WINTER&&WINTER.alertTip(active)||tip); },800);
     }
   }catch(_){}
 }

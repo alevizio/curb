@@ -1369,8 +1369,8 @@ function paidBadge(row){`],
     "_facts.push([_ban||PLACE.isWinterRule(active.row)?'No parking':'Sweeps',"]);
   // ...and lib/winter-ui.js gives a declared rule at all hours its own facts: "All day", with no end time
   if (declared) edits.push(['declared: the first facts', '  if(ns){\n    _facts.push([', '  if(ns&&WS&&WS.facts)_facts.push(...WS.facts);\n  else if(ns){\n    _facts.push([']);
-  // ...and any declared rule's first sheet's tip says when its alerts come, never "before the truck"
-  if (winter && c.winter.declared) edits.push(['declared: the first sheet\'s tip', 'toast(tip); },800);', 'toast(window.WINTER&&WINTER.alertTip(active)||tip); },800);']);
+  // ...and a winter rule's first sheet's tip says when its alerts come, never "before the truck"
+  if (winter) edits.push(['winter: the first sheet\'s tip', 'toast(tip); },800);', 'toast(window.WINTER&&WINTER.alertTip(active)||tip); },800);']);
   if (snow) edits.push(
     ['snow: the card\'s line', '${towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}',
       '${(window.SNOW&&SNOW.line(group,active))||towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}'],
@@ -1419,14 +1419,39 @@ function paidBadge(row){`],
     ['weekly: the hover card\'s color', 'const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);', 'const tipCls=()=>kind?KIND[kind].cls:(window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns);'],
     ['weekly: the citywide hover card\'s color', 'el.classList.add(verdictClass(side.ns));', 'el.classList.add((window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns));'],
   );
-  // ...and the Share texts and the report prefill, a declared rule's too: the page's say "sweeps", with a date or "no more dates"
-  if (winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly || c.winter.declared)) edits.push(
-    ['weekly: share this block', "    const text=`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ",
+  // ...and the Share texts and the report prefill, every winter rule's: the page's say "sweeps", with a date or "no more dates"
+  if (winter) edits.push(
+    ['winter: share this block', "    const text=`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ",
       "    const text=window.WINTER&&WINTER.shareText(group,active)||`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps "],
-    ['weekly: share where I parked', "      +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');",
+    ['winter: share where I parked', "      +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');",
       "      +((window.WINTER&&WINTER.shareText(group,active,'parked'))||(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:''));"],
-    ['weekly: the report prefill', '  const _repSched = ns ? ', "  const _repSched = window.WINTER&&WINTER.shareText(group,active,'report') ? WINTER.shareText(group,active,'report') : ns ? "],
+    ['winter: the report prefill', '  const _repSched = ns ? ', "  const _repSched = window.WINTER&&WINTER.shareText(group,active,'report') ? WINTER.shareText(group,active,'report') : ns ? "],
   );
+  // Share on a side whose rule isn't a sweep (until 2026-12-29 Madrid's paid sides were shared as "sweeps  12AM to 12AM", a no parking
+  // window as "Next sweep"): the page's own words for it, in its language where its Share has one. After the winter edits, which
+  // word a winter rule's; a declared city's are all theirs. A side that is swept keeps the page's text.
+  const [block, armed] = ["`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ", "(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'')"];
+  const inPage = british ? 'window.CURB_GB?CURB_GB.gb(t):t' : `${french && france ? '_frt' : danish ? '_dat' : german ? '_det' : portuguese ? '_ptt' : czech ? '_cst' : ''}(t)`;
+  const byDate = winter && !(c.winter.weekly || c.winter.daily || c.winter.semiweekly || c.winter.declared);   // Madison, Milwaukee: a side by the date
+  if (byDate || ((bans || c.kinds) && !(winter && c.winter.declared))) edits.push(
+    ['share: a rule that isn\'t a sweep', 'async function shareOut(text,url,copied,event){', `// What Share says of a side whose rule isn't a sweep: its kind in the report's words, a paid or time limited one with its card's
+// hours, and a no parking rule in the hover card's, with the day and hours a sweep would get ("Share this block"), or its next
+// window (\`arm\`: "Share where I parked"). '' for a sweep: the page's own text.
+function shareRule(group,side,arm){
+  const say=t=>${inPage}, r0=side.rows[0], row=arm?arm.row:side.row||r0, k=side.kind||sideKind(side.rows)||(r0.mix?'paid':null);
+  const hours=k==='paid'||k==='disc'?paidHours(r0).map(([d,w])=>d+', '+w).join(' · '):'', season=row&&PLACE.seasonText(row.months);
+  const when=!isBanRow(row)${byDate ? '&&!PLACE.isWinterRule(row)' : ''}?'':arm?arm.ns&&sweepWords(arm.ns,new Date()).when
+    :side.ns&&dayTag(row).replace(/\\B[A-Z]+/g,x=>x.toLowerCase())+' '+fmtHour(row.fromhour)+' to '+fmtHour(row.tohour)+(season?', '+season:'');
+  const rule=[k&&[KIND[k].v,hours].filter(Boolean).map(say).join(' · '),when&&say(${permits || loading ? 'banWord(row).toLowerCase()' : "'no parking'"}+' '+when)].filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join('. ');
+  const street=(group.corridor||'This block')+(group.limits?\` (\${fmtLimits(group.limits)})\`:'');
+  return rule&&(arm?' '+rule+'.':${french && france ? "say(street+': sweeps @').replace(/(sweeps )?@$/,()=>rule)" : "street+': '+rule"});
+}
+async function shareOut(text,url,copied,event){`],
+    ['share: this block', block, 'shareRule(group,active)||' + block],
+    ['share: where I parked', armed, `(shareRule(group,active,{ns:armNs,row:armRow})||${armed})`],
+  );
+  // a side whose name has the word (Brisbane's "East side"): once, as the report says it
+  if (data.b.some((b) => b.d.some(([, side]) => / side$/i.test(side || '')))) edits.push(['share: the side, once', "(SIDE_ABBR[active.blockside]||active.blockside)+' side'", "(SIDE_ABBR[active.blockside]||active.blockside).replace(/ side$/i,'')+' side'"]);
   // ...and the car pill, a declared rule's too: it now reads the car's side's winter rule (listed dates carry no weekday, so the pill
   // skipped them)
   if (winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly || declared)) edits.push(

@@ -2588,7 +2588,7 @@ function openSheet(group, activeKey){
   document.getElementById('parkShareBtn').onclick=()=>{
     _choice.hidden=true;
     const url=location.origin+(CITY_PAGE[CITY]||'/')+'?b='+encodeURIComponent(group.cnn)+'&side='+encodeURIComponent(active.key)+'&car='+myCarStyle();
-    const text=`I parked on ${group.corridor||'this block'}${group.limits?` (${fmtLimits(group.limits)})`:''}${active.blockside?', '+(SIDE_ABBR[active.blockside]||active.blockside)+' side':''}.`
+    const text=`I parked on ${group.corridor||'this block'}${group.limits?` (${fmtLimits(group.limits)})`:''}${active.blockside?', '+(SIDE_ABBR[active.blockside]||active.blockside).replace(/ side$/i,'')+' side':''}.`
       +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');
     shareOut(text,url,'Link copied. Send it to whoever needs the car.','parked_shared');
   };
