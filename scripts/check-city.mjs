@@ -1577,6 +1577,15 @@ try {
         `declared rule (${sw.state}): the sheet says so, alerts can be on, no calendar (${s1.text.slice(0, 70)})`);
       const t1 = await sharesOf(w, q);
       check(saysRule(t1, 'no parking'), `declared rule (${sw.state}): Share and the report prefill say the rule (${t1[0]})`);
+      // a side with only a night ban (Toronto's North York): Share says it, with its next night, never "sweeps"
+      const ban = await w.evaluate(async () => { const b = (await PLACE.load()).find((x) => x.d.length && x.d.every((d) => d[2].length && d[2].every((r) => r[5] & 32 && !(r[5] & 4))));
+        if (!b) return null;
+        const m = PLACE.midpoint(b.g); map.setView([m[1], m[0]], 17, { animate: false }); return String(b.c); });
+      if (ban) {
+        await w.waitForFunction((c) => segCache.some((x) => String(x.group.cnn) === c), { timeout: 30000, polling: 250 }, ban).catch(() => {});
+        const t = await sharesOf(w, ban);
+        check(t.length === 3 && t.every((x) => /No parking \d.* to \d/.test(x) && !/sweep/i.test(x)) && /(Next: |Now, until )/.test(t[1]), `a side with only a night ban: Share and the report prefill say it (${t[1]})`);
+      }
       await w.close();
     }
     // a day of the season, 4 PM, declared that day

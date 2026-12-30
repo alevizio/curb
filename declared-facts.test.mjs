@@ -106,10 +106,12 @@ describe('the Share texts and the report prefill of a declared side: its rule, i
     P.show(NIGHTLY.ottawa[0], { nights: { '2026-12-16': { state: 'on', windows: ['daytime'], at: '2026-12-15T12:00:00Z' } } }, DAY);
     expect((await sharesOf(P))[2]).toBe('No parking 10 AM to 7 PM, Wed Dec 16');
   });
-  it('a side with only the weekly rule keeps the page\'s own texts', async () => {
-    const { run, show } = await pageOf('toronto');
-    show('weekly 2-6', ON, DAY);
-    expect(run("[undefined, 'parked', 'report'].map((k) => WINTER.shareText(__o.group, __o.side, k))")).toEqual([null, null, null]);
+  it('toronto: a side with only the night ban says it too, with its next night, whatever the City declares', async () => {
+    const P = await pageOf('toronto');
+    for (const [state, at, next] of [[OFF, DAY, 'Next: Tue night 12/15 → Wed 2 to 6 AM'], [OFF, NIGHT, 'Now, until 6 AM'], [ON, DAY, 'Next: Tue night 12/15 → Wed 2 to 6 AM'], [ON, NIGHT, 'Now, until 6 AM']]) {
+      P.show('weekly 2-6', state, at);
+      expect(await sharesOf(P), next).toEqual([`${NIGHT_BAN}.`, `${NIGHT_BAN}. ${next}.`, NIGHT_BAN]);
+    }
   });
 });
 
