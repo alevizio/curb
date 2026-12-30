@@ -1156,7 +1156,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
   <p>You're on Calgary's map. No parking on snow routes while the City declares a snow route parking ban, for up to 72 hours or until the City lifts it. Downtown and Business Improvement Area snow routes close only from 9 PM to 6 AM. Tap where you parked for the rules.</p>
   <div class="wkey">
     <span class="k"><i style="background:var(--green)"></i>clear</span>
-    <span class="k"><i style="background:var(--amber)"></i>sweeps soon</span>
+    <span class="k"><i style="background:var(--amber)"></i>no parking soon</span>
     <span class="k"><i style="background:var(--red)"></i>move it now</span>
   </div>
   <button class="btn-go" id="welcomeGo">Show me the map</button>
@@ -1225,7 +1225,7 @@ window.__curbAndroidApp=a; if(a)document.querySelector('meta[name="theme-color"]
 <script>window.CURB_CITY="calgary";</script>
 <script src="/lib/city-configs.js?v=64bd5d13"></script>
 <script src="/lib/city.js?v=c86aebe3"></script>
-<script src="/lib/winter-ui.js?v=dd31a18e"></script>
+<script src="/lib/winter-ui.js?v=3d71d8e1"></script>
 <script src="/lib/curb-timer.js?v=3"></script>
 <!-- A dropped request for Leaflet or the time core used to leave a dead map and no message. Ask for the
      missing one once more (document.write keeps it in order, ahead of the main script), then say so. The
@@ -2456,7 +2456,7 @@ function openSheet(group, activeKey){
   // Crowdsourced "Correct a Sign": opens the repo's existing wrong-data issue FORM with this block's
   // context pre-filled (block + what CURB shows), so the reporter just adds the sign + a photo. The
   // form auto-applies the "data" label.
-  const _repSched = ns ? `${ns.holiday?'Holidays':DAYLBL[ns.dow]} ${fmtHour(ns.fromH)} to ${fmtHour(ns.toH)}` : _kind ? KIND[_kind].v : 'no posted street-sweeping';
+  const _repSched = window.WINTER&&WINTER.shareText(group,active,'report') ? WINTER.shareText(group,active,'report') : ns ? `${ns.holiday?'Holidays':DAYLBL[ns.dow]} ${fmtHour(ns.fromH)} to ${fmtHour(ns.toH)}` : _kind ? KIND[_kind].v : 'no posted street-sweeping';
   const _repBlock = "Calgary: "+(group.corridor||'')+(group.limits?' · '+fmtLimits(group.limits):'')+((active&&active.blockside)?' ('+active.blockside.replace(/ side$/i,'')+' side)':'')+(group.cnn?'  ·  curb.guide/calgary?b='+group.cnn:'');
   const _report = `https://github.com/alevizio/curb/issues/new?template=wrong-data.yml&block=${encodeURIComponent(_repBlock)}&app=${encodeURIComponent(_repSched)}`;
   document.getElementById('sheetBody').innerHTML=`
@@ -2575,7 +2575,7 @@ function openSheet(group, activeKey){
     const url=location.origin+'/calgary?b='+group.cnn+(active.blockside?'&side='+encodeURIComponent(active.blockside):'');
     const r0=active.row||active.rows[0];
     const e=enfFor(group.cnn, normDay(r0.weekday));
-    const text=`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
+    const text=window.WINTER&&WINTER.shareText(group,active)||`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
       +(e?`, tickets usually ~${fmtMin(e.avg)}`:'');
     shareOut(text,url,'Link copied. Text it to whoever asked.','block_shared');
   };
@@ -2585,7 +2585,7 @@ function openSheet(group, activeKey){
     _choice.hidden=true;
     const url=location.origin+(CITY_PAGE[CITY]||'/')+'?b='+encodeURIComponent(group.cnn)+'&side='+encodeURIComponent(active.key)+'&car='+myCarStyle();
     const text=`I parked on ${group.corridor||'this block'}${group.limits?` (${fmtLimits(group.limits)})`:''}${active.blockside?', '+(SIDE_ABBR[active.blockside]||active.blockside)+' side':''}.`
-      +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');
+      +((window.WINTER&&WINTER.shareText(group,active,'parked'))||(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:''));
     shareOut(text,url,'Link copied. Send it to whoever needs the car.','parked_shared');
   };
   document.querySelectorAll('#carPick button').forEach(b=>{b.onclick=()=>setCarStyle(b.dataset.v);});
@@ -2620,7 +2620,7 @@ function openSheet(group, activeKey){
       // (alertAnchors / lib/notify-core.js); and the tip never covers a toast that arrived in the meantime
       const night=!!(active.ns&&alertAnchors(active.ns.start).night), shown=document.getElementById('toast').textContent;
       const tip="That's this curb's verdict. 🔔 Sweep alerts pings you "+(night?"around 9 PM the evening before it starts.":_ban?"~30 min before the no parking starts.":"~30 min before the truck.");
-      setTimeout(()=>{ if(document.getElementById('toast').textContent===shown) toast(tip); },800);
+      setTimeout(()=>{ if(document.getElementById('toast').textContent===shown) toast(window.WINTER&&WINTER.alertTip(active)||tip); },800);
     }
   }catch(_){}
 }

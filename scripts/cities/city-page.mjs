@@ -552,7 +552,7 @@ function cityPage(id) {
   const bans = data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => r[5] & 32))), flagMask = (bans ? 61 : 29) | (permits ? 256 : 0) | (loading ? 1024 : 0);
   const zones = !!(c.winter && c.winter.nightly && c.winter.nightly.zones);   // closures by zone (Trois-Rivières)
   // no sweeping at all, only no parking and declared rules (Toronto; not Chicago, whose winter ban sits beside its sweeps)
-  const onlyBans = bans && data.b.every((b) => b.d.every(([, , rules]) => rules.every((r) => r[5] & 36)));
+  const onlyBans = (bans || !!(c.winter && c.winter.declared)) && data.b.every((b) => b.d.every(([, , rules]) => rules.every((r) => r[5] & 36)));
   // no sweeping at all in a city of kinds of curb: its rules are paid, time limited or no parking hours (Lisbon, Barcelona, Paris,
   // Amsterdam; not Sydney, whose Chatswood has sweeping bans)
   const sweepless = !!c.kinds && !data.b.some((b) => b.d.some(([, , rules]) => rules.some((r) => !(r[5] & (4 | 32 | 128 | 512)))));
@@ -1138,7 +1138,7 @@ function paidBadge(row){`],
       "    +'&details='+encodeURIComponent(_cst('Street sweeping starts. Move your car.')+'\\n'+_cst('Block:')+' '+block);"],
     ['Czech: the words helper', 'function downloadICS(street,block,ns){', "const _cst=t=>window.CURB_CS?CURB_CS.text(t):t;\nfunction downloadICS(street,block,ns){"],
   );
-  // a city whose rules are no parking, not sweeps (Toronto): the welcome card's key says so
+  // a city whose rules are no parking, not sweeps (Toronto, Calgary): the welcome card's key says so
   // a kind of side with a fine of its own (city.json kindFines: Brisbane's no stopping sides, "$345 to $518", a yellow line's or a
   // clearway's at all times, where its fine, $518, is a clearway's in its hours)
   // (kindFines.sweep: a side whose rules are all sweeps, none a no parking window: Sydney's Chatswood sweeping bans, $144, where
@@ -1369,6 +1369,8 @@ function paidBadge(row){`],
     "_facts.push([_ban||PLACE.isWinterRule(active.row)?'No parking':'Sweeps',"]);
   // ...and lib/winter-ui.js gives a declared rule at all hours its own facts: "All day", with no end time
   if (declared) edits.push(['declared: the first facts', '  if(ns){\n    _facts.push([', '  if(ns&&WS&&WS.facts)_facts.push(...WS.facts);\n  else if(ns){\n    _facts.push([']);
+  // ...and any declared rule's first sheet's tip says when its alerts come, never "before the truck"
+  if (winter && c.winter.declared) edits.push(['declared: the first sheet\'s tip', 'toast(tip); },800);', 'toast(window.WINTER&&WINTER.alertTip(active)||tip); },800);']);
   if (snow) edits.push(
     ['snow: the card\'s line', '${towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}',
       '${(window.SNOW&&SNOW.line(group,active))||towHtml(group.cnn,active.blockside)||signTowHtml(active.rows)}'],
@@ -1411,11 +1413,14 @@ function paidBadge(row){`],
   );
   // a side closed from one switch to the next (city.json winter.weekly: Duluth's weeks; winter.daily: Syracuse's days from
   // 6 PM): lib/winter-ui.js also words the
-  // sheet's facts, the Share texts, the report prefill and the hover card's color. The page's own words would read one evening's window.
+  // sheet's facts and gives the hover card's color. The page's own words would read one evening's window.
   if (winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly)) edits.push(
     ['weekly: the facts', '  const factsHtml=_pcard+(_facts.length?', '  if(WS&&WS.facts)_facts.splice(0,_facts.length,...WS.facts);\n  const factsHtml=_pcard+(_facts.length?'],
     ['weekly: the hover card\'s color', 'const tipCls=()=>kind?KIND[kind].cls:verdictClass(side.ns);', 'const tipCls=()=>kind?KIND[kind].cls:(window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns);'],
     ['weekly: the citywide hover card\'s color', 'el.classList.add(verdictClass(side.ns));', 'el.classList.add((window.WINTER&&WINTER.tipClass(side))||verdictClass(side.ns));'],
+  );
+  // ...and the Share texts and the report prefill, a declared rule's too: the page's say "sweeps", with a date or "no more dates"
+  if (winter && (c.winter.weekly || c.winter.daily || c.winter.semiweekly || c.winter.declared)) edits.push(
     ['weekly: share this block', "    const text=`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ",
       "    const text=window.WINTER&&WINTER.shareText(group,active)||`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps "],
     ['weekly: share where I parked', "      +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');",
