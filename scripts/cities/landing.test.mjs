@@ -35,8 +35,13 @@ describe('a city\'s landing page', () => {
       expect(sec.includes('<details class="hall">'), id).toBe(links.hoods.length > GRID);
       expect(page.includes(' data-city-hoods="0"'), id).toBe(!links.hoods.length);
     });
-    // a city of kinds of curb (city.json `kinds`: Austin, public since 2026-12-14): the same frame, in its own terms
     const c = JSON.parse(read(`data/${id}/city.json`));
+    // "Is there street sweeping today?" said Everett's and Revere's stops on holidays, and their holidays section that the City names none
+    if (!Object.keys(c.holidays || {}).length) it(`${id}: names no holidays, so its page never says a rule stops on them`, () => {
+      expect(page).not.toMatch(/stops? on the \w+'s holidays|free on the \w+'s holidays|"holidays":"(?:stop|mixed)"/);
+      expect(page).toContain('keep the rules on holidays too');
+    });
+    // a city of kinds of curb (city.json `kinds`: Austin, public since 2026-12-14): the same frame, in its own terms
     if (c.kinds) it(`${id}: asks if you pay today and where, says a blank street isn't free and what a holiday stops, as FAQ data too`, () => {
       const ld = JSON.parse(page.match(/<script type="application\/ld\+json">\n([^\n]+)\n<\/script>/)[1]);
       const qs = ld['@graph'].find((x) => x['@type'] === 'FAQPage').mainEntity.map((q) => q.name);

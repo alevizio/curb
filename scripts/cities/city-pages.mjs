@@ -349,7 +349,9 @@ function monthsWords(mask) {
 // "Is there street sweeping today?": the answer for any day (the page is static), and the facts the page's script reads to
 // answer for today, in the city's time. Sweeping cities only: a winter or night rule (Milwaukee, Toronto) runs by its own switch.
 function todayFacts(f, owner) {
-  const holidays = !f.flagged ? 'stop' : f.flagged === f.nonWinter ? 'run' : 'mixed';   // called only with rules (f.nonWinter)
+  // a City that names no holidays has none to stop on (Everett, Revere): CURB keeps its rules on, as the page's holidays section says
+  const listsHolidays = Object.keys(f.c.holidays || {}).length > 0;
+  const holidays = !listsHolidays || f.flagged === f.nonWinter ? 'run' : f.flagged ? 'mixed' : 'stop';   // called only with rules (f.nonWinter)
   const when = f.season === 4095 ? 'It runs all year.'
     : f.season ? `It runs ${monthsWords(f.season)}.`
     : f.listed.length ? `It runs on the dates the ${owner} lists for each block: in CURB's data, ${longDay(f.listed[0])} to ${longDay(f.listed[f.listed.length - 1])}.` : '';
