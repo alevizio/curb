@@ -424,7 +424,8 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   for byte). A paid head with no window coming says the side's own days (`paidDays`), never Buenos Aires's "Mon to Sat".
   "Paid, then residents only" (owner pick 2026-12-15, "Build the view"): a side paid in set hours and for permit holders only
   outside them is its paid rules (flag 128, the rate at rule[7]) beside permit rules (flags 1 | 32 | 256), always cut at midnight
-  (lib/sweep-core.js nextSweep looks from today, so a window begun yesterday is never found). Valencia's orange zone is theirs at
+  (until 2026-12-31 lib/sweep-core.js nextSweep looked from today and never found a window begun yesterday; it does now, until
+  the window ends). Valencia's orange zone is theirs at
   every other hour, on holidays (which stop the paid rules) the paid hours too, as rules on the holidays' dates (segments.json
   `dates`, "hol12345", "hol6"; scripts/cities/valencia.mjs residentsAround); Lisbon's curbs are theirs every night only, as their
   signs read ("EXCLUSIVO A RESIDENTES COM DÍSTICO DA ZONA DAS 19.00H ÀS 9.00H", no days), free by day on weekends and holidays
