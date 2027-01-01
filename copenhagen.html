@@ -1825,11 +1825,28 @@ function bakedRowsIn(fb,w,s,e,n){
   }
   return out;
 }
-// A SWEEP request, or the baked copy's rows as its answer once DataSF has failed (an HTTP error, or a dropped connection
-// after fetchRetry's retry): the caller reads r.json() either way.
+// A DataSF that's down is often slow first (31-Dec-2026: 10 to 23 s before each 500), and nobody waits that long for a map:
+// a request gets CITY_WAIT, its retry included. Once the baked copy has stood in, requests fail at once for CITY_REST, so
+// the next pan doesn't wait again; then the City is asked again.
+const CITY_WAIT=5000, CITY_REST=120000;
+let cityRestUntil=0;
+async function cityFetch(url, wanted){
+  if(Date.now()<cityRestUntil)throw new Error('DataSF failed moments ago');
+  let t;
+  const late=new Promise((_,no)=>{ t=setTimeout(()=>no(new Error(`no answer in ${CITY_WAIT/1000} s`)),CITY_WAIT); });
+  try{ return await Promise.race([fetchRetry(url,wanted),late]); }finally{ clearTimeout(t); }
+}
+// The baked copy, in for DataSF. If it can't load either, the connection is the visitor's own: DataSF isn't left alone.
+async function standIn(){
+  const fb=await sweepFallback();
+  if(Date.now()>=cityRestUntil)cityRestUntil=Date.now()+CITY_REST;
+  return fb;
+}
+// A SWEEP request, or the baked copy's rows as its answer once DataSF has failed (an HTTP error, a dropped connection, no
+// answer in time): the caller reads r.json() either way.
 async function sweepOrBaked(url, baked){
-  try{ const r=await fetchRetry(url); if(r.ok)return r; }catch(_){}
-  const rows=await baked(await sweepFallback());
+  try{ const r=await cityFetch(url); if(r.ok)return r; }catch(_){}
+  const rows=await baked(await standIn());
   return {ok:true, json:async()=>rows};
 }
 let bakedNoticed=false;  // one notice per page view
