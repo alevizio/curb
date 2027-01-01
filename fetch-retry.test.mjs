@@ -17,7 +17,8 @@ function load(responses) {
 
 describe('fetchRetry (map data loads)', () => {
   it('is what loadViewport uses for the block data', () => {
-    expect(PAGE).toMatch(/const r=await fetchRetry\(url, \(\)=>my===fetchTok\);/);
+    expect(PAGE).toMatch(/const r=await cityFetch\(url, \(\)=>my===fetchTok\);/);
+    expect(PAGE).toMatch(/async function cityFetch\(url, wanted\)\{[\s\S]{0,400}?Promise\.race\(\[fetchRetry\(url,wanted\),late\]\)/);   // the retry, inside a time limit
   });
   it('recovers from one dropped connection', async () => {
     const { fetchRetry, calls } = load([new TypeError('Load failed'), { ok: true, status: 200 }]);
