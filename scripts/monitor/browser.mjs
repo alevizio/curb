@@ -5,10 +5,13 @@
 //   map on SF → no script errors along the way.
 // It never taps "Sweep alerts" (that would create a real push subscription in production).
 //
-//   node scripts/monitor/browser.mjs [--out results.json] [--shots dir]
+//   node scripts/monitor/browser.mjs [--out results.json] [--shots dir] [--strict]
+// --strict (the verify workflow): a failing check fails the job, but San Francisco's own server errors are only a warning
+// (datasf.mjs).
 // Env: MONITOR_SITE (default https://curb.guide), CHROME_PATH (default: macOS Chrome / google-chrome).
 import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
+import { cityDown, cityDownLine } from './datasf.mjs';
 
 const SITE = process.env.MONITOR_SITE || 'https://curb.guide';
 // A local copy (CI, the on-call routine) has no /config.js (on Vercel a rewrite to /api/config) and no
@@ -23,12 +26,13 @@ const TAP = [37.7597, -122.4216];                                       // Valen
 const args = process.argv.slice(2);
 const out = args.includes('--out') ? args[args.indexOf('--out') + 1] : null;
 const shots = args.includes('--shots') ? args[args.indexOf('--shots') + 1] : null;
+const strict = args.includes('--strict');
 if (shots) mkdirSync(shots, { recursive: true });
 
 const results = [];
 const ok = (name, detail = '') => results.push({ name, status: 'ok', detail });
 const fail = (name, detail) => results.push({ name, status: 'fail', detail });
-const errors = [];
+const errors = [], cityErrors = [];
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox'] });
 try {
@@ -38,10 +42,13 @@ try {
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
   await page.setGeolocation(HERE);
   page.on('pageerror', (e) => errors.push(`page error: ${e.message}`));
-  page.on('console', (m) => { if (m.type() === 'error' && !localOnly(m.location()?.url)) errors.push(`console: ${m.text()}`); });
+  page.on('console', (m) => {
+    const u = m.location()?.url;
+    if (m.type() === 'error' && !localOnly(u)) (strict && cityDownLine(m.text(), u) ? cityErrors : errors).push(`console: ${m.text()}`);
+  });
   page.on('response', (r) => {
     const u = r.url();
-    if (r.status() >= 400 && (u.startsWith(origin) || u.includes('data.sf.gov')) && !u.includes('/_vercel/') && !localOnly(u)) errors.push(`HTTP ${r.status()} ${u.split('?')[0]}`);
+    if (r.status() >= 400 && (u.startsWith(origin) || u.includes('data.sf.gov')) && !u.includes('/_vercel/') && !localOnly(u)) (strict && cityDown(u, r.status()) ? cityErrors : errors).push(`HTTP ${r.status()} ${u.split('?')[0]}`);
   });
   const shot = (n) => shots && page.screenshot({ path: `${shots}/${n}.png` }).catch(() => {});
   const waitFor = (fn, ms, ...a) => page.waitForFunction(fn, { timeout: ms, polling: 250 }, ...a).then(() => true, () => false);
@@ -113,9 +120,10 @@ try {
 } finally {
   await browser.close();
 }
-errors.length ? fail('browser: no script or network errors', [...new Set(errors)].slice(0, 8).join(' · ')) : ok('browser: no script or network errors');
+const listed = (list) => [...new Set(list)].slice(0, 8).join(' · ');
+errors.length ? fail('browser: no script or network errors', listed(errors)) : ok('browser: no script or network errors');
+if (cityErrors.length) results.push({ name: "browser: San Francisco's data server failed during the walk, not a bug of ours", status: 'warn', detail: listed(cityErrors) });
 
-for (const r of results) console.log(`${r.status === 'ok' ? '✅' : '❌'} ${r.name}${r.detail ? ' — ' + r.detail : ''}`);
+for (const r of results) console.log(`${{ ok: '✅', warn: '⚠️' }[r.status] || '❌'} ${r.name}${r.detail ? ' — ' + r.detail : ''}`);
 if (out) writeFileSync(out, JSON.stringify(results, null, 2));
-// --strict (the verify workflow): a failing check fails the job
-if (args.includes('--strict') && results.some((r) => r.status === 'fail')) process.exitCode = 1;
+if (strict && results.some((r) => r.status === 'fail')) process.exitCode = 1;

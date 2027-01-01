@@ -59,6 +59,8 @@ since its last update. If there are none, end the run without writing anything a
      turn certificate checks off).
      Wait for it on your exact commit with `node scripts/monitor/wait-verify.mjs <sha>` (don't write your
      own poller): exit 0 means it passed; anything else, stop at step 5 and include the run URL it prints.
+     DataSF's own server errors (a 5xx from data.sf.gov) are a warning there, not a failure (owner, 2027-01-01,
+     scripts/monitor/datasf.mjs); a 4xx still fails it, since that's a request of ours it refused.
    - **Ship**: `git checkout main && git pull --ff-only && git merge --no-ff <branch>` (a merge commit, never a
      rebase or force push), rerun `npm test`, `git push origin main`.
    - **Verify**: wait for the Vercel deploy of the merge commit

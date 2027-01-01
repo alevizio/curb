@@ -14,6 +14,7 @@
 // Usage: node scripts/check-first-visit.mjs [site]   (default http://localhost:3077, `npm run dev`)
 import { createRequire } from 'node:module';
 import { existsSync } from 'node:fs';
+import { SAVED_RULES, watchCity } from './monitor/datasf.mjs';
 const puppeteer = createRequire(import.meta.url)('puppeteer-core');
 const SITE = process.argv[2] || 'http://localhost:3077';
 const CHROME = process.env.CHROME_PATH || ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].find((p) => existsSync(p));
@@ -63,6 +64,7 @@ async function visitOnce({ at, answer = 'allow', person = true, seen = false, ap
   const p = await ctx.newPage();
   await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const errors = []; p.on('pageerror', (e) => errors.push(e.message));
+  const city = watchCity(p);
   // count the page's own location requests, answer them like the browser would (a refusal: code 1)
   await p.evaluateOnNewDocument((cfg) => {
     if (cfg.person) { Object.defineProperty(navigator, 'webdriver', { get: () => false }); }
@@ -102,7 +104,14 @@ async function visitOnce({ at, answer = 'allow', person = true, seen = false, ap
         noLeaflet: !window.L, center: window.L && window.map ? [map.getCenter().lat, map.getCenter().lng] : null, zoom: window.L && window.map ? map.getZoom() : null }));
     } catch (e) { if (!/context|navigat|detached/i.test(String(e && e.message))) throw e; await new Promise((r) => setTimeout(r, 1000)); }
   }
-  return { p, ctx, out: out || {}, errors, basemaps };
+  return { p, ctx, out: out || {}, errors, basemaps, city };
+}
+// Nothing said on San Francisco's map. When the city's own data server fails, the map says it shows the saved copy: that's the
+// page working, so it's a warning (owner, 2027-01-01). The same message with the server answering is a bug, and still fails.
+function quiet(v) {
+  const down = SAVED_RULES.test(v.out.toast) ? v.city.down() : '';
+  if (down) console.log(`warn San Francisco's data server failed during this visit (${down}), so the map said it shows the saved rules`);
+  return !v.out.toast || !!down;
 }
 const outlinePaths = (p) => p.evaluate(() => document.querySelectorAll('.leaflet-outlines-pane path').length);
 const landChars = (p) => p.evaluate(() => (document.querySelector('.leaflet-outlines-pane path')?.getAttribute('d') || '').length);
@@ -119,7 +128,7 @@ try {
 
   v = await visit({ at: 'sf' });
   const near = v.out.center && Math.abs(v.out.center[0] - PLACES.sf.latitude) < 0.01 && Math.abs(v.out.center[1] - PLACES.sf.longitude) < 0.01;
-  check(v.out.path === '/' && !v.out.toast && near, `a first visit in San Francisco stays, quietly, centered on the visitor (${v.out.path}, toast "${v.out.toast}", center ${v.out.center})`);
+  check(v.out.path === '/' && quiet(v) && near, `a first visit in San Francisco stays, quietly, centered on the visitor (${v.out.path}, toast "${v.out.toast}", center ${v.out.center})`);
   check(v.out.asked === 1 && v.out.stored === '1', `it asked for the location once and remembered asking (${v.out.asked} prompting asks, curbCityAsk=${v.out.stored})`);
   // the same visitor again: no second ask
   await v.p.reload({ waitUntil: 'load' }); await new Promise((r) => setTimeout(r, 2500));
@@ -137,7 +146,7 @@ try {
   await v.ctx.close();
 
   v = await visit({ at: 'chicago', answer: 'deny' });
-  check(v.out.path === '/' && !v.out.toast && v.out.stored === '1', `a refusal stays on San Francisco, quietly, and isn't asked again (${v.out.path}, "${v.out.toast}")`);
+  check(v.out.path === '/' && quiet(v) && v.out.stored === '1', `a refusal stays on San Francisco, quietly, and isn't asked again (${v.out.path}, "${v.out.toast}")`);
   await v.ctx.close();
 
   v = await visit({ at: 'chicago', seen: true });
