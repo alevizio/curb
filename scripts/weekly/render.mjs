@@ -155,10 +155,10 @@ export function needsYou(report) {
   if (err && fin(err.total) && fin(err.prevTotal) && !err.capped && +err.total > 50 && +err.total > 2 * +err.prevTotal) {
     out.push({ text: `Browser errors jumped to ${num(err.total)} (last week ${num(err.prevTotal)})` });
   }
-  // only issues still open: one already answered and closed during the week needs nothing more
+  // only issues still open and waiting: one already answered, or closed during the week, needs nothing more
   const closed = new Set(list(gh?.issues?.closed).map((i) => i.number));
   const open = Array.isArray(gh?.issues?.open) ? new Set(gh.issues.open.map((i) => i.number)) : null;
-  for (const i of list(gh?.issues?.opened).filter((i) => !i.automated && !closed.has(i.number) && (!open || open.has(i.number)))) {
+  for (const i of list(gh?.issues?.opened).filter((i) => !i.automated && !i.answered && !closed.has(i.number) && (!open || open.has(i.number)))) {
     out.push({ text: `New issue from a person: #${i.number} ${clip(i.title, 90)}`, url: i.url });
   }
   const mon = gh?.runs?.monitor;

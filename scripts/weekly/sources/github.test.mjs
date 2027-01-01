@@ -172,7 +172,7 @@ const starAt = (i) => (i <= 194 ? at(-(200 - i)) : i <= 249 ? at(i - 194) : at(W
 const STARS = Array.from({ length: 250 }, (_, k) => ({ starred_at: starAt(k + 1), user: { login: `u${k + 1}` } }));
 const HISTORY = [{ week: Date.parse('2026-10-04T00:00:00Z') / 1000, total: 1, days: [1, 0, 0, 0, 0, 0, 0] }, { week: Date.parse('2026-09-27T00:00:00Z') / 1000, total: 6, days: [0, 0, 0, 2, 2, 2, 0] }];
 
-function repoHandler({ fail = {}, refuseStars = false, repo = 'alevizio/curb' } = {}) {
+function repoHandler({ fail = {}, refuseStars = false, repo = 'alevizio/curb', comments = [] } = {}) {
   return (u, headers) => {
     const p = u.pathname.replace(`/repos/${repo}`, '');
     const q = u.searchParams;
@@ -182,6 +182,7 @@ function repoHandler({ fail = {}, refuseStars = false, repo = 'alevizio/curb' } 
     if (fail[name]) return { status: fail[name], body: { message: 'nope' } };
     if (p === '/commits') return { body: slice(GRAPH) };
     if (p === '/issues') return { body: slice(q.get('state') === 'open' ? OPEN : RECENT) };
+    if (p === '/issues/41/comments') return { body: slice(comments) };
     if (p === '/actions/workflows/monitor.yml/runs') return { body: { total_count: MONITOR.length, workflow_runs: slice(MONITOR) } };
     if (p === '/actions/workflows/verify.yml/runs') return { body: { total_count: 2, workflow_runs: [run(1, 'success'), run(2, 'failure')] } };
     if (p === '/actions/workflows/data-refresh.yml/runs') return { body: { total_count: 9, workflow_runs: [run(25, 'success')] } };
@@ -242,6 +243,22 @@ describe('collect', () => {
     const s = await collect({ week: WEEK, env: { GITHUB_TOKEN: TOKEN }, fetch: f, now: NOW });
     expect(s.repo).toEqual({ stars: 250, forks: 3, starsGained: 6 + 1, starsSource: 'history' });
     expect(f.calls.find((c) => c.url.includes('/stargazers/history')).headers['x-github-api-version']).toBe('2026-03-10');
+  });
+
+  it('marks a person\'s open issue as answered when the owner spoke last (Dec 2026: #93)', async () => {
+    const by = (author_association) => ({ author_association });
+    const answered = async (opts) => {
+      const f = mockFetch(repoHandler(opts));
+      const s = await collect({ week: WEEK, env: { GITHUB_TOKEN: TOKEN }, fetch: f, now: NOW });
+      expect(f.calls.filter((c) => /\/comments/.test(c.url)).every((c) => c.url.includes('/issues/41/'))).toBe(true); // never an automated or closed one
+      expect(s.issues.opened).toHaveLength(2);
+      return s.issues.opened.find((i) => i.number === 41).answered;
+    };
+    expect(await answered({ comments: [by('NONE'), by('OWNER')] })).toBe(true);
+    expect(await answered({ comments: [...Array(100).fill(by('NONE')), by('OWNER')] })).toBe(true); // the last of two pages
+    expect(await answered({ comments: [by('OWNER'), by('NONE')] })).toBeUndefined();                // they wrote back
+    expect(await answered({ comments: [] })).toBeUndefined();
+    expect(await answered({ comments: [by('OWNER')], fail: { 'issues/41/comments': 502 } })).toBeUndefined(); // unread: still listed
   });
 
   it('a failing part carries its error, the rest still reports', async () => {

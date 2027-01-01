@@ -5,7 +5,8 @@
 //    the commits of the last LOOKBACK_DAYS are listed from main and each one is dated by the first-parent
 //    commit (merge or direct push) that brought it in. Merges themselves are dropped.
 //  - issues: opened / closed in the window (pull requests skipped), every open issue, and the open
-//    monitor alerts (label monitor:*, opened by scripts/monitor/alert.mjs).
+//    monitor alerts (label monitor:*, opened by scripts/monitor/alert.mjs). A person's open issue whose last
+//    comment is the owner's carries answered: true.
 //  - runs: monitor.yml and verify.yml runs created in the window, and the latest data-refresh.yml run.
 //  - repo: stars, forks and stars gained in the window. Since Jul 2026 GitHub lists stargazers (with
 //    starred_at) only to admins and collaborators; when that list is refused the count comes from
@@ -152,6 +153,17 @@ function client(ctx, token, repo) {
   return { get, all };
 }
 
+/** The issues part, with answered: true on each open issue a person opened this week where the owner spoke
+ *  last. Comments that can't be read leave it unmarked, so it is listed rather than missed. */
+async function markAnswered(gh, issues) {
+  const open = new Set(issues.open.map((i) => i.number));
+  await Promise.all(issues.opened.filter((i) => !i.automated && open.has(i.number)).map(async (i) => {
+    const comments = await gh.all(`/issues/${i.number}/comments`, 'issue comments').catch(() => []);
+    if (comments.at(-1)?.author_association === 'OWNER') i.answered = true;
+  }));
+  return issues;
+}
+
 /** Stars gained in the week: exact from the stargazer list (newest page first, it is sorted oldest
  *  first), or GitHub's daily counts when the list is refused (it is for non-collaborator tokens). */
 async function starsGained(gh, stars, week) {
@@ -190,7 +202,7 @@ export async function collect(ctx) {
     part(gh.all(`/commits?sha=main&since=${iso(week.start - LOOKBACK_DAYS * DAY)}`, 'commits', null, MAX_COMMIT_PAGES)
       .then((list) => summarizeShipped(list, week))),
     part(Promise.all([gh.all(`/issues?state=all&since=${iso(week.prevStart)}`, 'issues'), gh.all('/issues?state=open', 'open issues')])
-      .then(([recent, open]) => summarizeIssues(recent, open, week))),
+      .then(([recent, open]) => markAnswered(gh, summarizeIssues(recent, open, week)))),
     part(gh.all(runs('monitor.yml') + created, 'monitor runs', 'workflow_runs').then((r) => countRuns(r, week))),
     part(gh.all(runs('verify.yml') + created, 'verify runs', 'workflow_runs').then((r) => countRuns(r, week))),
     part(gh.get(`${runs('data-refresh.yml')}&per_page=1`, 'data-refresh runs').then((b) => latestRun(b?.workflow_runs || []))),

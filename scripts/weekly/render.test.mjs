@@ -226,6 +226,12 @@ describe('needsYou rules', () => {
     r.sections.github.issues.open = [];
     expect(needsYou(r)).toEqual([]); // closed after the week ended: it is in neither list, and no longer open
   });
+  it('a person\'s issue the owner already answered needs nothing, open or not (Dec 2026: #93)', () => {
+    const r = base();
+    r.sections.github.issues.opened = [{ number: 93, title: '[data]', automated: false, answered: true }, { number: 99, title: '[data]', automated: false }];
+    r.sections.github.issues.open = [{ number: 93 }, { number: 99 }];
+    expect(needsYou(r).map((n) => n.text)).toEqual(['New issue from a person: #99 [data]']);
+  });
   it('monitor failure rate over 5%', () => {
     const r = base(); r.sections.github.runs.monitor = { total: 100, failed: 6 };
     expect(needsYou(r)[0].text).toBe('Monitor runs failed 6 of 100 times (6.0%)');
