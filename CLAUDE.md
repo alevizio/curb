@@ -250,7 +250,7 @@ query using `$select`), which silently broke every browser fetch. Always use `ht
   confidence sides of `scripts/scan-sf-ticket-days.mjs` (a year of tickets against every side's rows; results in the
   gitignored private/sf-ticket-scan.json, owner's pick 2026-11-18: all of them), written by `scripts/sf-fixes-from-scan.mjs`,
   which reads `was` from DataSF at that moment. A side the City doesn't list (`was` empty, `lr` its cnnrightleft) is built
-  from the block's other side. After a rerun: the converter, then build:overview, build:schedules, build:hoodpages,
+  from the block's other side; an empty `now` is a side that isn't swept any more (McLaren Park, #99): no rows. After a rerun: the converter, then build:overview, build:schedules, build:hoodpages,
   build:blocksitemap.
 - scripts/build-curb-limits.mjs + data/curb-limits.json + lib/curb-timer.js — San Francisco's curb rules for the parking timer (owner pick
   2026-12-01, Option B of curb-research-2026-11-30/meter-timer.md; the timer itself is in the push section below). `npm run build:curblimits`,
