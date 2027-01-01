@@ -740,7 +740,7 @@ const placeSides=rows=>new Set(rows.map(r=>r.cnn+r.cnnrightleft)).size;
     ['no SF tow words', '<script src="/lib/tow.js?v=2"></script>\n', susp ? `<script src="/lib/${susp}.js?v=${ver(`lib/${susp}.js`)}"></script>\n` : ''],
     ['no SF tow permits', '  loadTow(group.cnn);\n', susp ? '  loadTow(group.cnn);\n' : ''],
     ['no SF ticket history words', '<script src="/lib/tickets.js?v=1"></script>\n', ''],
-    ['no SF schedule fixes', '<script src="/lib/sf-fixes.js?v=2"></script>\n', ''],
+    ['no SF schedule fixes', '<script src="/lib/sf-fixes.js?v=3"></script>\n', ''],
     ['no SF meter or permit lookups in the sheet', '  loadMeterBlock(active.latlngs, group.cnn);\n  loadRppBlock(active.latlngs, active.mid, group.cnn);\n', ''],
     ['no SF permit-area list', "buildAreaDrop(document.getElementById('areaDropPanel'),'Browse an area…');", ''],
     ['no SF permit-area fetch', /  \(async\(\)=>\{\n    try\{\n      const r=await fetch\(RPP\+`\?\$select=rpparea1,count\(\*\) as n[\s\S]*?\}\)\(\);\n/, ''],
