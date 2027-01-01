@@ -1,7 +1,7 @@
 // The baked copy of the City's schedule the map reads when DataSF fails: scripts/build-schedules.mjs packs the rows
 // (packFallback), index.html expands them back (bakedRows) into rows shaped exactly like DataSF's JSON, picks a view's
 // blocks under the cap (bakedRowsIn) and words the one notice (BAKED_NOTICE).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { packFallback } from './scripts/build-schedules.mjs';
@@ -67,9 +67,68 @@ describe('the baked copy of the City\'s schedule (DataSF down)', () => {
 
   it('stands in for DataSF on the map, the alerts panel, the little car and a shared link', () => {
     for (const name of ['async function loadViewport(', 'async function alertSides(', 'async function carRows(', 'async function openCurb(']) {
-      expect(fn(name), name).toMatch(/sweepFallback\(\)|sweepOrBaked\(/);
+      expect(fn(name), name).toMatch(/standIn\(\)|sweepOrBaked\(/);
     }
     expect(fn('async function loadViewport(')).toContain('bakedNotice(baked)');
-    expect(PAGE).toMatch(/const r=await fetchRetry\(url, \(\)=>my===fetchTok\);/);   // the live request still comes first, retried
+    expect(PAGE).toMatch(/const r=await cityFetch\(url, \(\)=>my===fetchTok\);/);   // the live request still comes first, retried
+  });
+
+  it('answers street search, and its suggestions, from the same copy', () => {
+    expect(fn('async function doSearch(')).toContain('sweepOrBaked(');
+    expect(fn('async function ensureCorridors(')).toContain('sweepOrBaked(');
+  });
+});
+
+// 31-Dec-2026: DataSF took 10 to 23 s to fail, three requests in a row, so the baked copy came after 30 s of empty map
+describe('a slow DataSF', () => {
+  afterEach(() => vi.useRealTimers());
+  const page = (city) => {
+    vi.useFakeTimers({ now: Date.parse('2027-01-01T04:40:00Z') });
+    const asked = [], ctx = { Date, setTimeout, clearTimeout, Promise, Error, asked,
+      fetch: (url) => { asked.push(url); return url.startsWith('data/') ? Promise.resolve({ ok: ctx.fileOk, status: ctx.fileOk ? 200 : 503, json: async () => ({ _meta: { generated: '2026-12-21T20:47:40Z' }, b: packFallback(RAW) }) }) : city(asked); }, fileOk: true };
+    vm.createContext(ctx);
+    vm.runInContext([fn('async function fetchRetry('), fn('function bakedRows('), 'let bakedLoad=null;', fn('function sweepFallback('), PAGE.match(/const CITY_WAIT=.*\n/)[0], 'let cityRestUntil=0;',
+      fn('async function cityFetch('), fn('async function standIn('), fn('async function sweepOrBaked(')].join('\n'), ctx);
+    return ctx;
+  };
+  const ask = async (ctx, ms) => {
+    let rows; const t0 = Date.now(); let took;
+    const p = vm.runInContext("sweepOrBaked('https://city/x', fb => fb.by['397000'])", ctx).then((r) => r.json()).then((r) => { rows = r; took = Date.now() - t0; }, (e) => { rows = e; took = Date.now() - t0; });
+    await vi.advanceTimersByTimeAsync(ms); return { rows, took, p };
+  };
+  const live = { ok: true, status: 200, json: async () => ['live'] };
+
+  it('gets five seconds, then the baked copy answers', async () => {
+    const r = await ask(page(() => new Promise(() => {})), 6000);
+    expect(r.rows.map((x) => x.corridor)).toEqual(['08th Ave']);
+    expect(r.took).toBe(5000);
+  });
+
+  it('that fails at once is still asked twice first', async () => {
+    const ctx = page(() => Promise.resolve({ ok: false, status: 503 })), r = await ask(ctx, 3000);
+    expect(r.rows).toHaveLength(1); expect(r.took).toBe(1200);
+    expect(ctx.asked.filter((u) => u.startsWith('https'))).toHaveLength(2);
+  });
+
+  it('is left alone for two minutes once the copy has stood in, then asked again', async () => {
+    let up = false; const ctx = page(() => (up ? Promise.resolve(live) : new Promise(() => {})));
+    await ask(ctx, 6000); up = true;
+    expect((await ask(ctx, 10)).took).toBe(0);
+    expect(ctx.asked.filter((u) => u.startsWith('https'))).toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(120000);
+    expect((await ask(ctx, 10)).rows).toEqual(['live']);
+  });
+
+  it('is asked again at once when the copy can\'t load either (the phone is offline)', async () => {
+    const ctx = page(() => Promise.resolve({ ok: false, status: 503 })); ctx.fileOk = false;
+    expect((await ask(ctx, 3000)).rows).toBeInstanceOf(Error);
+    await ask(ctx, 3000);
+    expect(ctx.asked.filter((u) => u.startsWith('https'))).toHaveLength(4);
+  });
+
+  it('that answers is the one the map reads', async () => {
+    const ctx = page(() => Promise.resolve(live));
+    expect((await ask(ctx, 10)).rows).toEqual(['live']);
+    expect(ctx.asked).toEqual(['https://city/x']);
   });
 });

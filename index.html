@@ -1795,11 +1795,28 @@ function bakedRowsIn(fb,w,s,e,n){
   }
   return out;
 }
-// A SWEEP request, or the baked copy's rows as its answer once DataSF has failed (an HTTP error, or a dropped connection
-// after fetchRetry's retry): the caller reads r.json() either way.
+// A DataSF that's down is often slow first (31-Dec-2026: 10 to 23 s before each 500), and nobody waits that long for a map:
+// a request gets CITY_WAIT, its retry included. Once the baked copy has stood in, requests fail at once for CITY_REST, so
+// the next pan doesn't wait again; then the City is asked again.
+const CITY_WAIT=5000, CITY_REST=120000;
+let cityRestUntil=0;
+async function cityFetch(url, wanted){
+  if(Date.now()<cityRestUntil)throw new Error('DataSF failed moments ago');
+  let t;
+  const late=new Promise((_,no)=>{ t=setTimeout(()=>no(new Error(`no answer in ${CITY_WAIT/1000} s`)),CITY_WAIT); });
+  try{ return await Promise.race([fetchRetry(url,wanted),late]); }finally{ clearTimeout(t); }
+}
+// The baked copy, in for DataSF. If it can't load either, the connection is the visitor's own: DataSF isn't left alone.
+async function standIn(){
+  const fb=await sweepFallback();
+  if(Date.now()>=cityRestUntil)cityRestUntil=Date.now()+CITY_REST;
+  return fb;
+}
+// A SWEEP request, or the baked copy's rows as its answer once DataSF has failed (an HTTP error, a dropped connection, no
+// answer in time): the caller reads r.json() either way.
 async function sweepOrBaked(url, baked){
-  try{ const r=await fetchRetry(url); if(r.ok)return r; }catch(_){}
-  const rows=await baked(await sweepFallback());
+  try{ const r=await cityFetch(url); if(r.ok)return r; }catch(_){}
+  const rows=await baked(await standIn());
   return {ok:true, json:async()=>rows};
 }
 let bakedNoticed=false;  // one notice per page view
@@ -1813,14 +1830,16 @@ async function loadViewport(){
   // Wide windows at z15-16 can hold far more blocks than one page (a 2000px-wide z15
   // viewport ≈ 25k rows vs the 2,500 cap) — a truncated fetch draws a random subset and
   // the map looks broken. Count first: over cap → stay on the complete citywide overview.
+  let cityErr=null;
   try{
-    const cr=await fetch(SWEEP+`?$select=count(*)&$where=intersects(line,'${poly}')`);
+    const cr=await cityFetch(SWEEP+`?$select=count(*)&$where=intersects(line,'${poly}')`, ()=>my===fetchTok);
+    if(cr.status>=500)throw new Error('HTTP '+cr.status);
     if(cr.ok){
       const n=+(((await cr.json())[0]||{}).count||0);
       if(my!==fetchTok)return;
       if(n>SEG_CAP){enterOverviewMode(false);return;}
     }
-  }catch(e){}  // count probe failing is not fatal — fall through to the normal fetch
+  }catch(e){ if(my!==fetchTok)return; cityErr=e; }  // DataSF is down: don't ask it for the rows too, the baked copy has them
   ovMode=false;
   if(map.hasLayer(overviewLayer)){ovrDrawTok++;map.removeLayer(overviewLayer);}  // token bump: kill in-flight chunked draws
   hint.style.opacity='0';hint.style.visibility='hidden';  // opacity alone leaves the about-link invisibly clickable
@@ -1828,10 +1847,10 @@ async function loadViewport(){
     const url=SWEEP+`?$select=cnn,corridor,limits,blockside,cnnrightleft,weekday,fromhour,tohour,week1,week2,week3,week4,week5,holidays,line`
       +`&$where=intersects(line,'${poly}')&$limit=${SEG_CAP}`;
     let data, baked=null;
-    try{ const r=await fetchRetry(url, ()=>my===fetchTok); if(!r.ok)throw new Error('HTTP '+r.status); data=await r.json(); }  // the data-load report carries it
+    try{ if(cityErr)throw cityErr; const r=await cityFetch(url, ()=>my===fetchTok); if(!r.ok)throw new Error('HTTP '+r.status); data=await r.json(); }  // the data-load report carries it
     catch(e){  // DataSF is down: the baked copy stands in (sweepFallback); only its failure too reaches the visitor and the report
       if(my!==fetchTok)return;
-      try{ baked=await sweepFallback(); }catch(e2){ throw new Error(String((e&&e.message)||e)+' · '+String((e2&&e2.message)||e2)); }
+      try{ baked=await standIn(); }catch(e2){ throw new Error(String((e&&e.message)||e)+' · '+String((e2&&e2.message)||e2)); }
       data=bakedRowsIn(baked,b.getWest(),b.getSouth(),b.getEast(),b.getNorth());
     }
     if(my!==fetchTok)return;
@@ -4838,7 +4857,7 @@ let sugTimer=null, sugIdx=-1, sugItems=[], corridors=null;
 async function ensureCorridors(){
   if(corridors)return;
   try{
-    const r=await fetch(SWEEP+`?$select=corridor&$group=corridor&$limit=4000`);
+    const r=await sweepOrBaked(SWEEP+`?$select=corridor&$group=corridor&$limit=4000`, fb=>[...new Set(Object.values(fb.by).map(rows=>rows[0].corridor))].map(corridor=>({corridor})));
     if(!r.ok)throw 0;
     corridors=(await r.json()).map(x=>x.corridor).filter(Boolean);
   }catch(_){corridors=null;}  // stay null so the next keystroke retries — don't die for the session
@@ -4920,25 +4939,26 @@ async function doSearch(){
   track('search_used');
   userPicked();
   const addr=normalizedAddressQuery(v);
+  let addrFailed=false;
   if(addr){
     try{
       const url=ADDR+`?$select=address,address_number,street_name,street_type,latitude,longitude,cnn`
         +`&$where=address_number=${addr.number} AND upper(street_name)='${soql(addr.street)}'&$limit=1`;
-      const r=await fetch(url); const d=await r.json();
+      const r=await cityFetch(url); if(!r.ok)throw 0; const d=await r.json();
       if(d.length&&d[0].latitude&&d[0].longitude){
         document.getElementById('q').value=d[0].address||v;
         placeYou(parseFloat(d[0].latitude),parseFloat(d[0].longitude),true,d[0].cnn);
         return;
       }
-    }catch(e){}
+    }catch(e){addrFailed=true;}
   }
   const Q=soql(v.toUpperCase());
   try{
     // encoded: raw % wildcards make DataSF answer 400, which read as "No street matched" (see the Socrata gotcha in CLAUDE.md)
     const url=SWEEP+`?$select=corridor,line&$where=${encodeURIComponent(`upper(corridor) like '%${Q}%' AND line IS NOT NULL`)}&$limit=1`;
-    const r=await fetch(url); if(!r.ok)throw new Error('HTTP '+r.status); const d=await r.json();
+    const r=await sweepOrBaked(url, fb=>fb.blocks.map(b=>b.rows[0]).filter(x=>x.corridor.toUpperCase().includes(v.toUpperCase())).slice(0,1)); const d=await r.json();
     if(d.length&&d[0].line){const c=d[0].line.coordinates[0];map.flyTo([c[1],c[0]],17,{duration:.8});}
-    else toast('No street matched "'+v+'".');
+    else toast(addrFailed?'Search failed. Try again.':'No street matched "'+v+'".');  // the addresses aren't in the baked copy
   }catch(e){toast('Search failed. Try again.');}
 }
 
