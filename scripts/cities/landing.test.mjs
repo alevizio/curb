@@ -39,7 +39,8 @@ describe('a city\'s landing page', () => {
     // "Is there street sweeping today?" said Everett's and Revere's stops on holidays, and their holidays section that the City names none
     if (!Object.keys(c.holidays || {}).length) it(`${id}: names no holidays, so its page never says a rule stops on them`, () => {
       expect(page).not.toMatch(/stops? on the \w+'s holidays|free on the \w+'s holidays|"holidays":"(?:stop|mixed)"/);
-      expect(page).toContain('keep the rules on holidays too');
+      const own = (c.words || {}).holidays;   // a City that says it itself (Utrecht, where you pay on every holiday) keeps its own words
+      expect(page).toContain(own ? own.split('. ')[0] : 'keep the rules on holidays too');
     });
     // a city of kinds of curb (city.json `kinds`: Austin, public since 2026-12-14): the same frame, in its own terms
     if (c.kinds) it(`${id}: asks if you pay today and where, says a blank street isn't free and what a holiday stops, as FAQ data too`, () => {
