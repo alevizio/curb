@@ -1811,6 +1811,55 @@ async function fetchRetry(url, wanted=()=>true, pause=1200){
   await new Promise(res=>setTimeout(res,pause));
   return wanted()?fetch(url):r;
 }
+/* ---------- the baked copy of the City's schedule, for when DataSF fails ----------
+   21-Dec-2026: DataSF answered 503 for an hour and visitors at street zoom got an empty map, taps and shared links timed
+   out. data/sweep-fallback.json (scripts/build-schedules.mjs, refreshed monthly) holds every row as the City publishes
+   it, packed by block; read once, on the first failure, and kept. Expanded rows are shaped exactly like DataSF's JSON,
+   so sf-fixes, drawSegments and the sheets can't tell them apart. */
+const BAKED_NOTICE="The city's data isn't answering, so the map shows CURB's saved rules from {date}.";  // {date} = the bake's day
+const bakedDate=iso=>new Date(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/Los_Angeles'});
+// {generated, by: cnn → rows, blocks: [{rows, w,s,e,n}]} from the packed file (format in build-schedules.mjs)
+function bakedRows(d){
+  const by={}, blocks=[];
+  for(const [cnn,corridor,limits,coords,rs] of d.b){
+    const line=coords.length?{type:'LineString',coordinates:coords}:null;
+    const rows=rs.map(([blockside,lr,weekday,from,to,mask,hol])=>{
+      const r={cnn,corridor,limits,cnnrightleft:lr,weekday,fromhour:String(from),tohour:String(to),
+        week1:mask&1?'1':'0',week2:mask&2?'1':'0',week3:mask&4?'1':'0',week4:mask&8?'1':'0',week5:mask&16?'1':'0',holidays:hol?'1':'0'};
+      if(blockside)r.blockside=blockside;  // DataSF leaves the key out on the ~840 rows without a side
+      if(line)r.line=line;
+      return r;
+    });
+    by[cnn]=rows;
+    if(line){const xs=coords.map(c=>c[0]),ys=coords.map(c=>c[1]);blocks.push({rows,w:Math.min(...xs),s:Math.min(...ys),e:Math.max(...xs),n:Math.max(...ys)});}
+  }
+  return {generated:d._meta.generated, by, blocks};
+}
+let bakedLoad=null;
+function sweepFallback(){
+  if(!bakedLoad)bakedLoad=fetch('data/sweep-fallback.json').then(r=>{if(!r.ok)throw new Error('baked HTTP '+r.status);return r.json();}).then(bakedRows)
+    .catch(e=>{bakedLoad=null;throw e;});  // the next failure tries the file again
+  return bakedLoad;
+}
+// The rows of the blocks whose line reaches into the box (the padded view), or null past SEG_CAP, as the count probe
+// would have said.
+function bakedRowsIn(fb,w,s,e,n){
+  const out=[];
+  for(const b of fb.blocks){
+    if(b.e<w||b.w>e||b.n<s||b.s>n)continue;
+    out.push(...b.rows); if(out.length>SEG_CAP)return null;
+  }
+  return out;
+}
+// A SWEEP request, or the baked copy's rows as its answer once DataSF has failed (an HTTP error, or a dropped connection
+// after fetchRetry's retry): the caller reads r.json() either way.
+async function sweepOrBaked(url, baked){
+  try{ const r=await fetchRetry(url); if(r.ok)return r; }catch(_){}
+  const rows=await baked(await sweepFallback());
+  return {ok:true, json:async()=>rows};
+}
+let bakedNoticed=false;  // one notice per page view
+function bakedNotice(fb){ if(bakedNoticed)return; bakedNoticed=true; toast(BAKED_NOTICE.replace('{date}',bakedDate(fb.generated))); }
 async function loadViewport(){
   const z=map.getZoom(), hint=document.getElementById('hint');
   if(z<MIN_ZOOM_DATA){enterOverviewMode(true);return;}
