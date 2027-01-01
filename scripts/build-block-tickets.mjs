@@ -22,6 +22,7 @@
 // One aggregate query a month (grouped by location, point, violation, weekday, hour), one at a time, ~1.2M rows in all.
 // Run: npm run build:blocktickets   (Node 18+, no deps; ~10 to 15 min, in the monthly data-refresh)
 import { writeFileSync, readFileSync } from 'node:fs';
+import { SourceDown, keepSnapshot } from './source-down.mjs';
 import { pathToFileURL } from 'node:url';
 import { sweepIndex, fixHour, looksMisdated } from './midnight-hour.mjs';
 import '../lib/tickets.js';
@@ -229,9 +230,12 @@ async function soda(base, params, tries = 5) {
     try {
       const r = await fetch(u, { headers: { 'User-Agent': 'curb-block-tickets-build' }, signal: AbortSignal.timeout(240000) });
       if (r.ok) return await r.json();
-      if (r.status === 429 || r.status >= 500) { await sleep(3000 * (i + 1)); continue; }
+      if (r.status === 429 || r.status >= 500) throw new SourceDown(r.status);
       throw new Error(`${r.status} ${(await r.text()).slice(0, 300)}`);
-    } catch (e) { if (i === tries - 1) throw e; log(`  retry ${i + 1}: ${e.message}`); await sleep(3000 * (i + 1)); }
+    } catch (e) {
+      if (i === tries - 1) throw e;
+      log(`  retry ${i + 1}: ${e.message}`); await sleep(3000 * (i + 1));
+    }
   }
 }
 
@@ -393,4 +397,6 @@ async function main() {
     + `${out._meta.keyed_pct}% keyed, ${out._meta.on_curb_blocks_pct}% on CURB's blocks, side check ${out._meta.side_check.parity_pct}%`);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] || '').href) await main();
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
+  await main().catch((e) => keepSnapshot(new URL('data/tickets.json', ROOT), 'build:blocktickets', e));
+}

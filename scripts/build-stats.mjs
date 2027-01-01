@@ -12,6 +12,7 @@
 // except on days the feed already has right (DataSF said on 15 Oct 2026 they are looking into it).
 
 import { sweepIndex, fixHour } from './midnight-hour.mjs';
+import { SourceDown, keepSnapshot } from './source-down.mjs';
 
 const CITES = 'https://data.sf.gov/resource/ab4h-6ztd.json';
 const ADDR = 'https://data.sf.gov/resource/3mea-di5p.json';
@@ -25,11 +26,14 @@ async function soda(base, params, tries = 4) {
   Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(u, { headers: { 'User-Agent': 'curb-stats-build' } });
+      const r = await fetch(u, { headers: { 'User-Agent': 'curb-stats-build' }, signal: AbortSignal.timeout(240000) });
       if (r.ok) return await r.json();
-      if (r.status === 429 || r.status >= 500) { await sleep(2000 * (i + 1)); continue; }
+      if (r.status === 429 || r.status >= 500) throw new SourceDown(r.status);
       throw new Error(`${r.status} ${await r.text()}`);
-    } catch (e) { if (i === tries - 1) throw e; await sleep(2000 * (i + 1)); }
+    } catch (e) {
+      if (i === tries - 1) keepSnapshot(new URL('../data/stats.json', import.meta.url), 'build:stats', e);
+      log(`  retry ${i + 1}: ${e.message}`); await sleep(2000 * (i + 1));
+    }
   }
 }
 
