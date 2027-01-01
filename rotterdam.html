@@ -2311,6 +2311,18 @@ function alertSpotFor(group, side, armNs, armRow){
 // repaints the sheet only when it is about that side
 let sheetSpot=null;
 // The share sheet (in the app, its native one), else the link to the clipboard; `event` is counted once it went out
+// What Share says of a side whose rule isn't a sweep: its kind in the report's words, a paid or time limited one with its card's
+// hours, and a no parking rule in the hover card's, with the day and hours a sweep would get ("Share this block"), or its next
+// window (`arm`: "Share where I parked"). '' for a sweep: the page's own text.
+function shareRule(group,side,arm){
+  const say=t=>(t), r0=side.rows[0], row=arm?arm.row:side.row||r0, k=side.kind||sideKind(side.rows)||(r0.mix?'paid':null);
+  const hours=k==='paid'||k==='disc'?paidHours(r0).map(([d,w])=>d+', '+w).join(' · '):'', season=row&&PLACE.seasonText(row.months);
+  const when=!isBanRow(row)?'':arm?arm.ns&&sweepWords(arm.ns,new Date()).when
+    :side.ns&&dayTag(row).replace(/\B[A-Z]+/g,x=>x.toLowerCase())+' '+fmtHour(row.fromhour)+' to '+fmtHour(row.tohour)+(season?', '+season:'');
+  const rule=[k&&[KIND[k].v,hours].filter(Boolean).map(say).join(' · '),when&&say('no parking'+' '+when)].filter(Boolean).map(x=>x[0].toUpperCase()+x.slice(1)).join('. ');
+  const street=(group.corridor||'This block')+(group.limits?` (${fmtLimits(group.limits)})`:'');
+  return rule&&(arm?' '+rule+'.':street+': '+rule);
+}
 async function shareOut(text,url,copied,event){
   try{
     if(navigator.share)await navigator.share({title:'CURB',text,url});
@@ -2575,7 +2587,7 @@ function openSheet(group, activeKey){
     const url=location.origin+'/rotterdam?b='+group.cnn+(active.blockside?'&side='+encodeURIComponent(active.blockside):'');
     const r0=active.row||active.rows[0];
     const e=enfFor(group.cnn, normDay(r0.weekday));
-    const text=`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
+    const text=shareRule(group,active)||`${group.corridor||'This block'}${group.limits?` (${fmtLimits(group.limits)})`:''}: sweeps ${isHolidayRow(r0)?'on holidays':r0.dates?dayTag(r0).toLowerCase():DAYLBL[normDay(r0.weekday)]||r0.weekday} ${fmtHour(r0.fromhour)} to ${fmtHour(r0.tohour)}`
       +(e?`, tickets usually ~${fmtMin(e.avg)}`:'');
     shareOut(text,url,'Link copied. Text it to whoever asked.','block_shared');
   };
@@ -2584,8 +2596,8 @@ function openSheet(group, activeKey){
   document.getElementById('parkShareBtn').onclick=()=>{
     _choice.hidden=true;
     const url=location.origin+(CITY_PAGE[CITY]||'/')+'?b='+encodeURIComponent(group.cnn)+'&side='+encodeURIComponent(active.key)+'&car='+myCarStyle();
-    const text=`I parked on ${group.corridor||'this block'}${group.limits?` (${fmtLimits(group.limits)})`:''}${active.blockside?', '+(SIDE_ABBR[active.blockside]||active.blockside)+' side':''}.`
-      +(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:'');
+    const text=`I parked on ${group.corridor||'this block'}${group.limits?` (${fmtLimits(group.limits)})`:''}${active.blockside?', '+(SIDE_ABBR[active.blockside]||active.blockside).replace(/ side$/i,'')+' side':''}.`
+      +(shareRule(group,active,{ns:armNs,row:armRow})||(armNs?` Next sweep ${sweepWords(armNs,new Date()).when}${armNs.holiday?' (holiday schedule)':''}.`:''));
     shareOut(text,url,'Link copied. Send it to whoever needs the car.','parked_shared');
   };
   document.querySelectorAll('#carPick button').forEach(b=>{b.onclick=()=>setCarStyle(b.dataset.v);});
