@@ -3660,7 +3660,8 @@ function syncTimer(){
   const peek=document.getElementById('timerSlot'), low=document.getElementById('timerLow'), lowBody=document.getElementById('timerLowBody');
   if(!peek||!low||!lowBody)return;
   const s=TMR.sheet, t=savedTimer();
-  if(!s){peek.innerHTML='';low.hidden=true;return;}
+  // lib/curb-timer.js didn't load (a dropped network with the page from the worker's cache): no timer, the sheet still opens
+  if(!s||!window.curbTimer){peek.innerHTML='';low.hidden=true;return;}
   if(CITY==='sf'&&!LIMITS)loadLimits();
   const inPeek=timerHere(t,s)||!!(CAR.at&&CAR.at.cnn===s.cnn&&CAR.at.key===s.key);
   const info=!!document.querySelector('#tmrInfo[aria-expanded="true"]'), html=timerHtml(s,t,Date.now());
@@ -3687,7 +3688,7 @@ setInterval(()=>{
 },30e3);
 // The Sweep alerts panel's timer row (renderAlertsPanel)
 function apTimer(){
-  const t=savedTimer(); if(!t)return '';
+  const t=savedTimer(); if(!t||!window.curbTimer)return '';
   const end=Date.parse(t.endsISO), away=(t.city||'sf')!==CITY;
   return `<div class="ap-sec"><span>Timer</span></div><div class="ap-row ap-tmr"><div class="ap-nm">⏱ ${esc(alertLabel(t,[t]))}</div>`
     +(t.limits?`<div class="ap-lim">${esc(fmtLimits(t.limits))}</div>`:'')
